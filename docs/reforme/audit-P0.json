@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-20T21:44:05Z",
+  "domain_cdn": 782,
+  "domain_cloud": 118,
+  "domain_www": 47,
+  "package_scope": 0,
+  "any_mention_lines": 2771,
+  "any_mention_files": 1900,
+  "header_ap": 40,
+  "server_context": 86,
+  "mint_oidc": 50,
+  "ai_metadata": 16042,
+  "min_release": 813,
+  "connectors": 779
+}

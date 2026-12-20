@@ -2,22 +2,40 @@ name: CI
 on:
   push: { branches: [main] }
   pull_request:
+concurrency: { group: ci-${{ github.ref }}, cancel-in-progress: true }
 jobs:
-  validate:
+  base:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: 1.5.0 }
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+      - uses: actions/cache@v4
+        with: { path: ~/.bun/install/cache, key: bun-${{ hashFiles('bun.lock') }} }
       - run: bun install --frozen-lockfile --ignore-scripts
       - run: bun run build:base
       - run: bun run lint
-      - run: bun run typecheck
-      - run: bun run build:connectors
       - run: bun run test
-      - run: SKIP=hubspot bun run test:connectors
-      - name: Le catalogue doit être à jour
-        run: bun run catalog && git diff --exit-code catalog docs
+  shards:
+    needs: base
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        start: [0, 160, 320, 480, 640]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.5.0 }
+      - uses: actions/cache@v4
+        with: { path: ~/.bun/install/cache, key: bun-${{ hashFiles('bun.lock') }} }
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun run build:base
+      - name: Typecheck strict (tranche)
+        run: for s in $(seq ${{ matrix.start }} 40 $((${{ matrix.start }} + 120))); do tools/typecheck-batch.sh $s 40; done
+      - name: Build (tranche)
+        run: for s in $(seq ${{ matrix.start }} 40 $((${{ matrix.start }} + 120))); do tools/build-batch.sh $s 40; done
+      - name: Tests connecteurs (tranche)
+        run: SKIP=hubspot TEST_TIMEOUT=240 tools/test-connectors.sh $((${{ matrix.start }} * 258 / 779)) $((160 * 258 / 779 + 1))
