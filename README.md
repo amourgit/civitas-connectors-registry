@@ -78,6 +78,10 @@ Voir [docs/CONNECTOR-GUIDE.md](docs/CONNECTOR-GUIDE.md). Les connecteurs de `cus
 
 `bun run lint`, `bun run typecheck` (strict sur les 779), `bun run test` (paquets), `bun run test:connectors`, `bun run catalog` (régénère `catalog/` et `docs/CONNECTORS.md`).
 
+## Réforme en cours
+
+Le dépôt est en cours de réforme vers une autonomie totale (plus aucune logique Activepieces) : voir [docs/reforme/00-REFORME.md](docs/reforme/00-REFORME.md) et le [plan par phases](docs/reforme/01-PLAN-PHASES.md).
+
 ## Licence
 
 MIT. Voir [LICENSE](LICENSE) et [NOTICE.md](NOTICE.md).
