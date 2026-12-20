@@ -1,12 +1,11 @@
 # Catalogue des connecteurs
 
-Généré par `bun run catalog` — 779 connecteurs.
+Généré par `bun run catalog` — 765 connecteurs.
 
 | Nom | Affichage | Groupe | Actions | Triggers |
 |---|---|---|---|---|
 | `0codekit` | 0CodeKit | community | 75 | 0 |
 | `activecampaign` | ActiveCampaign | community | 45 | 13 |
-| `activepieces` | Activepieces Platform | community | 4 | 0 |
 | `actualbudget` | Actual Budget | community | 15 | 1 |
 | `acuity-scheduling` | Acuity Scheduling | community | 8 | 2 |
 | `acumbamail` | Acumbamail | community | 7 | 0 |
@@ -45,7 +44,6 @@ Généré par `bun run catalog` — 779 connecteurs.
 | `apitemplate-io` | APITemplate.io | community | 13 | 0 |
 | `apollo` | Apollo | community | 7 | 0 |
 | `appfollow` | AppFollow | community | 3 | 2 |
-| `approval` | Approval (Legacy) | core | 2 | 0 |
 | `asana` | Asana | community | 126 | 0 |
 | `ashby` | Ashby | community | 1 | 0 |
 | `ask-handle` | AskHandle | community | 4 | 3 |
@@ -150,7 +148,6 @@ Généré par `bun run catalog` — 779 connecteurs.
 | `cometapi` | CometAPI | community | 2 | 0 |
 | `comfyicu` | Comfy.ICU | community | 4 | 3 |
 | `confluence` | Confluence | community | 123 | 5 |
-| `connections` | Connections | core | 1 | 0 |
 | `connectuc` | ConnectUC | community | 6 | 8 |
 | `constant-contact` | Constant Contact | community | 29 | 3 |
 | `contentful` | Contentful | community | 4 | 0 |
@@ -186,7 +183,6 @@ Généré par `bun run catalog` — 779 connecteurs.
 | `deepl` | DeepL | community | 2 | 0 |
 | `deepseek` | DeepSeek | community | 1 | 0 |
 | `deftform` | Deftform | community | 8 | 1 |
-| `delay` | Delay | core | 2 | 0 |
 | `denser-ai` | Denser.ai | community | 3 | 3 |
 | `descript` | Descript | community | 7 | 1 |
 | `detecting-ai` | DETECTING-AI.COM | community | 4 | 0 |
@@ -242,7 +238,6 @@ Généré par `bun run catalog` — 779 connecteurs.
 | `flipando` | Flipando AI | community | 5 | 0 |
 | `fliqr-ai` | Fliqr AI | community | 3 | 0 |
 | `floqer` | Floqer | community | 4 | 0 |
-| `flow-helper` | Flow Helper | community | 3 | 0 |
 | `flow-parser` | FlowParser | community | 1 | 2 |
 | `flowise` | Flowise | community | 42 | 0 |
 | `flowlu` | Flowlu | community | 36 | 4 |
@@ -251,7 +246,6 @@ Généré par `bun run catalog` — 779 connecteurs.
 | `formbricks` | Formbricks | community | 25 | 3 |
 | `formio` | Form.io | community | 8 | 2 |
 | `formitable` | Formitable | community | 0 | 16 |
-| `forms` | Human Input | core | 1 | 2 |
 | `formsite` | Formsite | community | 0 | 1 |
 | `formspark` | Formspark | community | 0 | 1 |
 | `formstack` | Formstack | community | 5 | 2 |
@@ -413,7 +407,6 @@ Généré par `bun run catalog` — 779 connecteurs.
 | `maileroo` | Maileroo | community | 34 | 0 |
 | `mailgun` | Mailgun | community | 9 | 8 |
 | `mailjet` | Mailjet | community | 120 | 0 |
-| `manual-trigger` | Manual Trigger | core | 0 | 1 |
 | `manus` | Manus | community | 5 | 2 |
 | `manychat` | Manychat | community | 18 | 0 |
 | `mastodon` | Mastodon | community | 86 | 4 |
@@ -423,7 +416,6 @@ Généré par `bun run catalog` — 779 connecteurs.
 | `mattermost` | Mattermost | community | 181 | 0 |
 | `mautic` | Mautic | community | 200 | 4 |
 | `mcp-client` | MCP Client | community | 1 | 0 |
-| `mcp` | MCP | community | 1 | 1 |
 | `medullar` | Medullar | community | 6 | 0 |
 | `meetgeek-ai` | Meetgeek | community | 6 | 1 |
 | `meistertask` | MeisterTask | community | 13 | 9 |
@@ -602,7 +594,6 @@ Généré par `bun run catalog` — 779 connecteurs.
 | `sardis` | Sardis | community | 6 | 0 |
 | `savvycal` | SavvyCal | community | 15 | 3 |
 | `scenario` | Scenario | community | 1 | 0 |
-| `schedule` | Schedule | core | 0 | 6 |
 | `scrapegrapghai` | ScrapeGraphAI | community | 24 | 0 |
 | `scrapeless` | Scrapeless | community | 6 | 0 |
 | `seek-table` | SeekTable | community | 2 | 2 |
@@ -656,12 +647,10 @@ Généré par `bun run catalog` — 779 connecteurs.
 | `square` | Square | community | 39 | 5 |
 | `stability-ai` | Stability AI | community | 21 | 0 |
 | `stable-diffusion-webui` | Stable Dffusion web UI | community | 1 | 0 |
-| `store` | Storage | core | 6 | 0 |
 | `straico` | Straico | community | 17 | 0 |
 | `strale` | Strale | community | 5 | 0 |
 | `streak` | Streak | community | 18 | 11 |
 | `stripe` | Stripe | community | 98 | 13 |
-| `subflows` | Sub Flows | core | 3 | 1 |
 | `supabase` | Supabase | community | 22 | 1 |
 | `supadata` | Supadata | community | 16 | 0 |
 | `surrealdb` | SurrealDB | community | 26 | 1 |
@@ -671,8 +660,6 @@ Généré par `bun run catalog` — 779 connecteurs.
 | `synthesia` | Synthesia | community | 2 | 1 |
 | `systeme-io` | Systeme.io | community | 27 | 6 |
 | `tableau` | Tableau | community | 5 | 9 |
-| `tables` | Tables | core | 9 | 3 |
-| `tags` | Tags | core | 1 | 0 |
 | `talkable` | Talkable | community | 14 | 0 |
 | `tally` | Tally | community | 25 | 1 |
 | `tapfiliate` | Tapfiliate | community | 5 | 0 |
@@ -739,7 +726,6 @@ Généré par `bun run catalog` — 779 connecteurs.
 | `wealthbox` | Wealthbox | community | 11 | 4 |
 | `webex` | Cisco Webex Meetings | community | 6 | 2 |
 | `webflow` | Webflow | community | 91 | 1 |
-| `webhook` | Webhook | core | 2 | 1 |
 | `webling` | Webling | community | 1 | 2 |
 | `webscraping-ai` | WebScraping AI | community | 19 | 0 |
 | `wedof` | Wedof | community | 45 | 28 |

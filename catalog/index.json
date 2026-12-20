@@ -1,5 +1,5 @@
 {
- "total": 779,
+ "total": 765,
  "generatedFrom": "connectors/",
  "items": [
   {
@@ -32,20 +32,6 @@
    "group": "community",
    "actions": 45,
    "triggers": 13,
-   "auth": [
-    "CUSTOM_AUTH"
-   ]
-  },
-  {
-   "name": "activepieces",
-   "displayName": "Activepieces Platform",
-   "description": "Open source no-code business automation",
-   "logoUrl": "https://cdn.activepieces.com/pieces/activepieces.png",
-   "categories": [],
-   "version": "0.5.9",
-   "group": "community",
-   "actions": 4,
-   "triggers": 0,
    "auth": [
     "CUSTOM_AUTH"
    ]
@@ -652,21 +638,6 @@
    "auth": [
     "SECRET_TEXT"
    ]
-  },
-  {
-   "name": "approval",
-   "displayName": "Approval (Legacy)",
-   "description": "Pause a flow until someone approves or disapproves",
-   "logoUrl": "https://cdn.activepieces.com/pieces/new-core/approvals.svg",
-   "categories": [
-    "CORE",
-    "FLOW_CONTROL"
-   ],
-   "version": "0.2.6",
-   "group": "core",
-   "actions": 2,
-   "triggers": 0,
-   "auth": []
   },
   {
    "name": "asana",
@@ -2282,20 +2253,6 @@
    ]
   },
   {
-   "name": "connections",
-   "displayName": "Connections",
-   "description": "Look up a connection's credentials while the flow runs",
-   "logoUrl": "https://cdn.activepieces.com/pieces/new-core/connections.svg",
-   "categories": [
-    "CORE"
-   ],
-   "version": "0.6.6",
-   "group": "core",
-   "actions": 1,
-   "triggers": 0,
-   "auth": []
-  },
-  {
    "name": "connectuc",
    "displayName": "ConnectUC",
    "description": "Business phone system for calls, texts and contacts.",
@@ -2838,21 +2795,6 @@
    "auth": [
     "SECRET_TEXT"
    ]
-  },
-  {
-   "name": "delay",
-   "displayName": "Delay",
-   "description": "Pause your flow for a set duration or until a specific time",
-   "logoUrl": "https://cdn.activepieces.com/pieces/new-core/delay.svg",
-   "categories": [
-    "CORE",
-    "FLOW_CONTROL"
-   ],
-   "version": "0.4.7",
-   "group": "core",
-   "actions": 2,
-   "triggers": 0,
-   "auth": []
   },
   {
    "name": "denser-ai",
@@ -3736,18 +3678,6 @@
    ]
   },
   {
-   "name": "flow-helper",
-   "displayName": "Flow Helper",
-   "description": "Stop or fail a running flow, or get a link to the current run.",
-   "logoUrl": "https://cdn.activepieces.com/pieces/flow-helper.svg",
-   "categories": [],
-   "version": "0.2.6",
-   "group": "community",
-   "actions": 3,
-   "triggers": 0,
-   "auth": []
-  },
-  {
    "name": "flow-parser",
    "displayName": "FlowParser",
    "description": "Upload, process, and manage documents programmatically with FlowParser's REST API.",
@@ -3874,20 +3804,6 @@
    "auth": [
     "SECRET_TEXT"
    ]
-  },
-  {
-   "name": "forms",
-   "displayName": "Human Input",
-   "description": "Trigger a flow through human input.",
-   "logoUrl": "https://cdn.activepieces.com/pieces/new-core/human-input.svg",
-   "categories": [
-    "CORE"
-   ],
-   "version": "0.6.5",
-   "group": "core",
-   "actions": 1,
-   "triggers": 2,
-   "auth": []
   },
   {
    "name": "formsite",
@@ -6456,20 +6372,6 @@
    ]
   },
   {
-   "name": "manual-trigger",
-   "displayName": "Manual Trigger",
-   "description": "Start a flow on demand with a button click.",
-   "logoUrl": "https://cdn.activepieces.com/pieces/new-core/manual-trigger.svg",
-   "categories": [
-    "CORE"
-   ],
-   "version": "0.0.13",
-   "group": "core",
-   "actions": 0,
-   "triggers": 1,
-   "auth": []
-  },
-  {
    "name": "manus",
    "displayName": "Manus",
    "description": "AI-powered automation and task execution platform",
@@ -6612,21 +6514,6 @@
     "CUSTOM_AUTH",
     "OAUTH2"
    ]
-  },
-  {
-   "name": "mcp",
-   "displayName": "MCP",
-   "description": "Connect to your hosted MCP Server using any MCP client to communicate with tools",
-   "logoUrl": "https://cdn.activepieces.com/pieces/new-core/mcp.svg",
-   "categories": [
-    "ARTIFICIAL_INTELLIGENCE",
-    "UNIVERSAL_AI"
-   ],
-   "version": "0.1.1",
-   "group": "community",
-   "actions": 1,
-   "triggers": 1,
-   "auth": []
   },
   {
    "name": "medullar",
@@ -9422,20 +9309,6 @@
    ]
   },
   {
-   "name": "schedule",
-   "displayName": "Schedule",
-   "description": "Trigger flow with fixed schedule",
-   "logoUrl": "https://cdn.activepieces.com/pieces/new-core/schedule.svg",
-   "categories": [
-    "CORE"
-   ],
-   "version": "0.1.28",
-   "group": "core",
-   "actions": 0,
-   "triggers": 6,
-   "auth": []
-  },
-  {
    "name": "scrapegrapghai",
    "displayName": "ScrapeGraphAI",
    "description": "AI-powered web scraping and content extraction.",
@@ -10270,20 +10143,6 @@
    ]
   },
   {
-   "name": "store",
-   "displayName": "Storage",
-   "description": "Save values and read them back across steps, runs and flows.",
-   "logoUrl": "https://cdn.activepieces.com/pieces/new-core/store.svg",
-   "categories": [
-    "CORE"
-   ],
-   "version": "0.7.1",
-   "group": "core",
-   "actions": 6,
-   "triggers": 0,
-   "auth": []
-  },
-  {
    "name": "straico",
    "displayName": "Straico",
    "description": "All-in-one generative AI platform",
@@ -10347,21 +10206,6 @@
    "auth": [
     "SECRET_TEXT"
    ]
-  },
-  {
-   "name": "subflows",
-   "displayName": "Sub Flows",
-   "description": "Call other flows and return their results.",
-   "logoUrl": "https://cdn.activepieces.com/pieces/new-core/subflows.svg",
-   "categories": [
-    "CORE",
-    "FLOW_CONTROL"
-   ],
-   "version": "0.9.2",
-   "group": "core",
-   "actions": 3,
-   "triggers": 1,
-   "auth": []
   },
   {
    "name": "supabase",
@@ -10507,34 +10351,6 @@
    "auth": [
     "CUSTOM_AUTH"
    ]
-  },
-  {
-   "name": "tables",
-   "displayName": "Tables",
-   "description": "",
-   "logoUrl": "https://cdn.activepieces.com/pieces/new-core/tables.svg",
-   "categories": [
-    "CORE"
-   ],
-   "version": "0.7.1",
-   "group": "core",
-   "actions": 9,
-   "triggers": 3,
-   "auth": []
-  },
-  {
-   "name": "tags",
-   "displayName": "Tags",
-   "description": "Tag flow runs so you can filter them later",
-   "logoUrl": "https://cdn.activepieces.com/pieces/new-core/tags.svg",
-   "categories": [
-    "CORE"
-   ],
-   "version": "0.1.1",
-   "group": "core",
-   "actions": 1,
-   "triggers": 0,
-   "auth": []
   },
   {
    "name": "talkable",
@@ -11585,20 +11401,6 @@
    "auth": [
     "OAUTH2"
    ]
-  },
-  {
-   "name": "webhook",
-   "displayName": "Webhook",
-   "description": "Receive HTTP requests and trigger flows using unique URLs.",
-   "logoUrl": "https://cdn.activepieces.com/pieces/new-core/webhooks.svg",
-   "categories": [
-    "CORE"
-   ],
-   "version": "0.3.1",
-   "group": "core",
-   "actions": 2,
-   "triggers": 1,
-   "auth": []
   },
   {
    "name": "webling",

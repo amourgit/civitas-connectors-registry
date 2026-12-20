@@ -2,7 +2,7 @@
   "name": "civitas-connectors-registry",
   "version": "1.0.0",
   "private": true,
-  "description": "Registre de connecteurs autonome (SDK, 779 connecteurs, runtime et API HTTP) extrait d'Activepieces",
+  "description": "Registre de connecteurs autonome (SDK, 765 connecteurs, runtime et API HTTP) extrait d'Activepieces",
   "license": "MIT",
   "workspaces": [
     "packages/*",

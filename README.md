@@ -1,6 +1,6 @@
 # CIVITAS Connectors Registry
 
-Registre de connecteurs **autonome** : un SDK, **779 connecteurs** (14 685 actions, 1 675 triggers) et un service HTTP pour les exécuter depuis n'importe quel microservice. Extrait de la couche « pieces » d'[Activepieces](https://github.com/activepieces/activepieces) (MIT), sans le moteur de workflow, le serveur, ni l'interface.
+Registre de connecteurs **autonome** : un SDK, **765 connecteurs** (14 650 actions, 1 660 triggers) et un service HTTP pour les exécuter depuis n'importe quel microservice. Extrait de la couche « pieces » d'[Activepieces](https://github.com/activepieces/activepieces) (MIT), sans le moteur de workflow, le serveur, ni l'interface.
 
 ## Structure
 
@@ -12,8 +12,8 @@ packages/
   utils/       utilitaires sans dépendance métier
   registry/    découverte + métadonnées + exécution + API HTTP + CLI
 connectors/
-  core/        28 connecteurs utilitaires (http, webhook, schedule, texte, maths, ...)
-  community/   751 connecteurs de services tiers
+  core/        17 connecteurs utilitaires (http, graphql, csv, texte, maths, ...)
+  community/   748 connecteurs de services tiers
   custom/      VOS connecteurs (CIVITAS / EGEN)
 catalog/       catalogue statique généré (index.json + une fiche JSON par connecteur)
 docs/          architecture, guide d'écriture, intégration, CONNECTORS.md (liste complète)
@@ -26,7 +26,7 @@ Paquets : `@civitas/connector-sdk | -common | -types | -utils | -registry` et `@
 
 ```bash
 bun install --ignore-scripts
-bun run build            # paquets de base + 779 connecteurs (long : traité par lots)
+bun run build            # paquets de base + 765 connecteurs (long : traité par lots)
 REGISTRY_API_KEY=secret bun run serve     # API sur :4100
 ```
 
@@ -76,7 +76,7 @@ Voir [docs/CONNECTOR-GUIDE.md](docs/CONNECTOR-GUIDE.md). Les connecteurs de `cus
 
 ## Qualité
 
-`bun run lint`, `bun run typecheck` (strict sur les 779), `bun run test` (paquets), `bun run test:connectors`, `bun run catalog` (régénère `catalog/` et `docs/CONNECTORS.md`).
+`bun run lint`, `bun run typecheck` (strict sur les 765), `bun run test` (paquets), `bun run test:connectors`, `bun run catalog` (régénère `catalog/` et `docs/CONNECTORS.md`).
 
 ## Réforme en cours
 

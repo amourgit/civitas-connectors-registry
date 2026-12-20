@@ -206,10 +206,6 @@ export function validateIndexBound({
     return index
 }
 
-export function isManualPieceTrigger({ pieceName, triggerName }: { pieceName: string, triggerName: string }) {
-    return pieceName === '@civitas/connector-manual-trigger' && triggerName === 'manual_trigger'
-}
-
 export function isEnumValue<T extends { [key: string]: string | number }>(
     enumObj: T,
     value: string | number,

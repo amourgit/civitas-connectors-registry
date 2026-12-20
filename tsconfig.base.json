@@ -35,12 +35,6 @@
       "@civitas/connector-registry": [
         "packages/registry/src/index.ts"
       ],
-      "@civitas/connector-approval": [
-        "connectors/core/approval/src/index.ts"
-      ],
-      "@civitas/connector-connections": [
-        "connectors/core/connections/src/index.ts"
-      ],
       "@civitas/connector-crypto": [
         "connectors/core/crypto/src/index.ts"
       ],
@@ -56,14 +50,8 @@
       "@civitas/connector-date-helper": [
         "connectors/core/date-helper/src/index.ts"
       ],
-      "@civitas/connector-delay": [
-        "connectors/core/delay/src/index.ts"
-      ],
       "@civitas/connector-file-helper": [
         "connectors/core/file-helper/src/index.ts"
-      ],
-      "@civitas/connector-forms": [
-        "connectors/core/forms/src/index.ts"
       ],
       "@civitas/connector-graphql": [
         "connectors/core/graphql/src/index.ts"
@@ -74,9 +62,6 @@
       "@civitas/connector-image-helper": [
         "connectors/core/image-helper/src/index.ts"
       ],
-      "@civitas/connector-manual-trigger": [
-        "connectors/core/manual-trigger/src/index.ts"
-      ],
       "@civitas/connector-math-helper": [
         "connectors/core/math-helper/src/index.ts"
       ],
@@ -86,32 +71,14 @@
       "@civitas/connector-qrcode": [
         "connectors/core/qrcode/src/index.ts"
       ],
-      "@civitas/connector-schedule": [
-        "connectors/core/schedule/src/index.ts"
-      ],
       "@civitas/connector-sftp": [
         "connectors/core/sftp/src/index.ts"
       ],
       "@civitas/connector-smtp": [
         "connectors/core/smtp/src/index.ts"
       ],
-      "@civitas/connector-store": [
-        "connectors/core/store/src/index.ts"
-      ],
-      "@civitas/connector-subflows": [
-        "connectors/core/subflows/src/index.ts"
-      ],
-      "@civitas/connector-tables": [
-        "connectors/core/tables/src/index.ts"
-      ],
-      "@civitas/connector-tags": [
-        "connectors/core/tags/src/index.ts"
-      ],
       "@civitas/connector-text-helper": [
         "connectors/core/text-helper/src/index.ts"
-      ],
-      "@civitas/connector-webhook": [
-        "connectors/core/webhook/src/index.ts"
       ],
       "@civitas/connector-word-documents": [
         "connectors/core/word-documents/src/index.ts"
@@ -124,9 +91,6 @@
       ],
       "@civitas/connector-activecampaign": [
         "connectors/community/activecampaign/src/index.ts"
-      ],
-      "@civitas/connector-activepieces": [
-        "connectors/community/activepieces/src/index.ts"
       ],
       "@civitas/connector-actualbudget": [
         "connectors/community/actualbudget/src/index.ts"
@@ -806,9 +770,6 @@
       "@civitas/connector-floqer": [
         "connectors/community/floqer/src/index.ts"
       ],
-      "@civitas/connector-flow-helper": [
-        "connectors/community/flow-helper/src/index.ts"
-      ],
       "@civitas/connector-flow-parser": [
         "connectors/community/flow-parser/src/index.ts"
       ],
@@ -1327,9 +1288,6 @@
       ],
       "@civitas/connector-mautic": [
         "connectors/community/mautic/src/index.ts"
-      ],
-      "@civitas/connector-mcp": [
-        "connectors/community/mcp/src/index.ts"
       ],
       "@civitas/connector-mcp-client": [
         "connectors/community/mcp-client/src/index.ts"

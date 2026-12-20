@@ -8,9 +8,9 @@ import path from 'node:path'
 const repoRoot = path.resolve(__dirname, '../../..')
 
 describe('discovery', () => {
-  it('découvre les 779 connecteurs du dépôt sans les charger', () => {
+  it('découvre les 765 connecteurs du dépôt sans les charger', () => {
     const registry = ConnectorRegistry.fromRepositoryRoot(repoRoot)
-    expect(registry.size).toBe(779)
+    expect(registry.size).toBe(765)
     expect(registry.has('slack')).toBe(true)
     expect(registry.has('math-helper')).toBe(true)
     expect(registry.list().find((e) => e.name === 'slack')?.packageName).toBe('@civitas/connector-slack')
@@ -19,8 +19,8 @@ describe('discovery', () => {
 
 describe('production (dist + catalogue statique)', () => {
   const registry = ConnectorRegistry.fromRepositoryRoot(repoRoot)
-  it('liste les 779 résumés sans charger les connecteurs', async () => {
-    expect((await registry.summaries()).length).toBe(779)
+  it('liste les 765 résumés sans charger les connecteurs', async () => {
+    expect((await registry.summaries()).length).toBe(765)
   })
   it('décrit depuis le catalogue et en direct de façon identique', async () => {
     const fromCatalog = await registry.describe('slack')
