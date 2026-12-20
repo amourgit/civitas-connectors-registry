@@ -1,0 +1,23 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.5.0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun run build:base
+      - run: bun run lint
+      - run: bun run typecheck
+      - run: bun run build:connectors
+      - run: bun run test
+      - run: SKIP=hubspot bun run test:connectors
+      - name: Le catalogue doit être à jour
+        run: bun run catalog && git diff --exit-code catalog docs

@@ -1,0 +1,21 @@
+{
+  "name": "@civitas/connector-zagomail",
+  "version": "0.1.8",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.lib.json && cp package.json dist/",
+    "bundle": "node ../../../../dist/packages/cli/src/index.js pieces bundle",
+    "lint": "eslint 'src/**/*.ts'"
+  },
+  "dependencies": {
+    "@civitas/connector-common": "workspace:*",
+    "@civitas/connector-sdk": "workspace:*",
+    "dayjs": "1.11.9",
+    "@civitas/connector-types": "workspace:*",
+    "@civitas/connector-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "tslib": "2.6.2"
+  }
+}

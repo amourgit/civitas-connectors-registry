@@ -1,0 +1,24 @@
+{
+  "name": "@civitas/connector-imap",
+  "version": "0.7.4",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "dependencies": {
+    "@civitas/connector-common": "workspace:*",
+    "@civitas/connector-sdk": "workspace:*",
+    "dayjs": "1.11.9",
+    "imapflow": "1.7.8",
+    "mailparser": "3.9.26",
+    "@civitas/connector-types": "workspace:*",
+    "@civitas/connector-utils": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.lib.json && cp package.json dist/",
+    "bundle": "node ../../../../dist/packages/cli/src/index.js pieces bundle",
+    "lint": "eslint 'src/**/*.ts'"
+  },
+  "devDependencies": {
+    "@types/mailparser": "3.4.6",
+    "tslib": "2.6.2"
+  }
+}

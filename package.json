@@ -1,0 +1,38 @@
+{
+  "name": "civitas-connectors-registry",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Registre de connecteurs autonome (SDK, 779 connecteurs, runtime et API HTTP) extrait d'Activepieces",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "connectors/core/*",
+    "connectors/community/*",
+    "connectors/custom/*"
+  ],
+  "packageManager": "bun@1.5.0",
+  "scripts": {
+    "build:base": "for p in utils types sdk common registry; do (cd packages/$p && ../../node_modules/.bin/tsc -p tsconfig.lib.json && cp package.json dist/) || exit 1; done",
+    "build:connectors": "tools/build-all.sh",
+    "build": "bun run build:base && bun run build:connectors",
+    "typecheck": "tools/typecheck-all.sh",
+    "lint": "eslint 'packages/*/src/**/*.ts'",
+    "test": "vitest run --root packages/registry && vitest run --root packages/sdk && vitest run --root packages/common && vitest run --root packages/utils && vitest run --root packages/types",
+    "test:connectors": "tools/test-connectors.sh",
+    "catalog": "tsx --tsconfig tsconfig.base.json tools/generate-catalog.ts 0 100000 && tsx --tsconfig tsconfig.base.json tools/generate-catalog.ts merge",
+    "new:connector": "node tools/create-connector.mjs",
+    "sync:paths": "node tools/sync-paths.mjs",
+    "serve": "node packages/registry/dist/src/cli.js serve",
+    "list": "node packages/registry/dist/src/cli.js list"
+  },
+  "devDependencies": {
+    "@types/node": "24.11.0",
+    "@typescript-eslint/eslint-plugin": "7.18.0",
+    "@typescript-eslint/parser": "7.18.0",
+    "eslint": "8.57.0",
+    "eslint-plugin-unused-imports": "4.4.1",
+    "tsx": "4.21.0",
+    "typescript": "5.5.4",
+    "vitest": "5.0.5"
+  }
+}

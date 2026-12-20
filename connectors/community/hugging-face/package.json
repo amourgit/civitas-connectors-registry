@@ -1,0 +1,24 @@
+{
+  "name": "@civitas/connector-hugging-face",
+  "version": "0.3.6",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "dependencies": {
+    "@civitas/connector-common": "workspace:*",
+    "@civitas/connector-sdk": "workspace:*",
+    "@huggingface/inference": "4.7.1",
+    "@huggingface/tasks": "0.19.85",
+    "@civitas/connector-types": "workspace:*",
+    "@civitas/connector-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "tslib": "2.6.2",
+    "vitest": "5.0.5"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.lib.json && cp package.json dist/",
+    "bundle": "node ../../../../dist/packages/cli/src/index.js pieces bundle",
+    "lint": "eslint 'src/**/*.ts'",
+    "test": "vitest run"
+  }
+}

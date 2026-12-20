@@ -1,0 +1,21 @@
+{
+  "name": "@civitas/connector-ampeco",
+  "version": "0.3.8",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "apiVersion": "3.96.4",
+  "scripts": {
+    "build": "tsc -p tsconfig.lib.json && cp package.json dist/",
+    "bundle": "node ../../../../dist/packages/cli/src/index.js pieces bundle",
+    "lint": "eslint 'src/**/*.ts'"
+  },
+  "dependencies": {
+    "@civitas/connector-common": "workspace:*",
+    "@civitas/connector-sdk": "workspace:*",
+    "@civitas/connector-types": "workspace:*",
+    "@civitas/connector-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "tslib": "2.6.2"
+  }
+}

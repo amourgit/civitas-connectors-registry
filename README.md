@@ -1,0 +1,83 @@
+# CIVITAS Connectors Registry
+
+Registre de connecteurs **autonome** : un SDK, **779 connecteurs** (14 685 actions, 1 675 triggers) et un service HTTP pour les exécuter depuis n'importe quel microservice. Extrait de la couche « pieces » d'[Activepieces](https://github.com/activepieces/activepieces) (MIT), sans le moteur de workflow, le serveur, ni l'interface.
+
+## Structure
+
+```
+packages/
+  sdk/         contrat d'un connecteur (createPiece, createAction, createTrigger, propriétés, auth)
+  common/      client HTTP, OAuth2, validation, helpers partagés par les connecteurs
+  types/       types partagés (contexte d'exécution, connexions, triggers)
+  utils/       utilitaires sans dépendance métier
+  registry/    découverte + métadonnées + exécution + API HTTP + CLI
+connectors/
+  core/        28 connecteurs utilitaires (http, webhook, schedule, texte, maths, ...)
+  community/   751 connecteurs de services tiers
+  custom/      VOS connecteurs (CIVITAS / EGEN)
+catalog/       catalogue statique généré (index.json + une fiche JSON par connecteur)
+docs/          architecture, guide d'écriture, intégration, CONNECTORS.md (liste complète)
+tools/         build par lots, typecheck, catalogue, génération de connecteur
+```
+
+Paquets : `@civitas/connector-sdk | -common | -types | -utils | -registry` et `@civitas/connector-<nom>` pour chaque connecteur.
+
+## Démarrage
+
+```bash
+bun install --ignore-scripts
+bun run build            # paquets de base + 779 connecteurs (long : traité par lots)
+REGISTRY_API_KEY=secret bun run serve     # API sur :4100
+```
+
+Ou avec Docker : `REGISTRY_API_KEY=secret docker compose up --build`.
+
+## API HTTP
+
+Toutes les routes, sauf `/health`, exigent l'en-tête `x-api-key` si `REGISTRY_API_KEY` est défini.
+
+| Route | Rôle |
+|---|---|
+| `GET /health` | état et nombre de connecteurs |
+| `GET /connectors?search=&category=` | catalogue (résumés) |
+| `GET /connectors/:name` | métadonnées complètes : auth, actions, triggers, propriétés |
+| `POST /connectors/:name/auth/validate` | `{auth}` → `{valid}` |
+| `POST /connectors/:name/actions/:action/run` | `{auth, input, connections}` → `{output, durationMs}` |
+| `POST /connectors/:name/actions/:action/options/:prop` | options d'une liste déroulante / propriétés dynamiques |
+| `POST /connectors/:name/triggers/:trigger/:op` | `op` ∈ enable, disable, test, run, handshake |
+
+```bash
+curl -s -X POST localhost:4100/connectors/math-helper/actions/addition_math/run \
+  -H 'x-api-key: secret' -H 'content-type: application/json' \
+  -d '{"input":{"first_number":2,"second_number":40}}'
+# {"output":42,"durationMs":1}
+```
+
+Erreurs : `{"error":{"code","message","details"}}` (400 entrée invalide, 401 clé, 404 inconnu, 501 capacité d'hôte absente, 502 échec du connecteur).
+
+## Utilisation en bibliothèque
+
+```ts
+import { ConnectorRegistry, ConnectorRuntime } from '@civitas/connector-registry'
+
+const registry = ConnectorRegistry.fromRepositoryRoot(process.cwd())
+const runtime = new ConnectorRuntime(registry)
+await runtime.executeAction({ connector: 'slack', action: 'send_channel_message', auth: { access_token }, input: { channel, text } })
+```
+
+## Créer un connecteur
+
+```bash
+bun run new:connector mon-service -- --display "Mon Service"   # crée connectors/custom/mon-service
+bun install --ignore-scripts && bun run sync:paths
+```
+
+Voir [docs/CONNECTOR-GUIDE.md](docs/CONNECTOR-GUIDE.md). Les connecteurs de `custom/` sont chargés automatiquement.
+
+## Qualité
+
+`bun run lint`, `bun run typecheck` (strict sur les 779), `bun run test` (paquets), `bun run test:connectors`, `bun run catalog` (régénère `catalog/` et `docs/CONNECTORS.md`).
+
+## Licence
+
+MIT. Voir [LICENSE](LICENSE) et [NOTICE.md](NOTICE.md).

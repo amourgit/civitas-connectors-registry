@@ -1,0 +1,24 @@
+{
+  "name": "@civitas/connector-mailchimp",
+  "version": "0.7.1",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "dependencies": {
+    "@civitas/connector-common": "workspace:*",
+    "@civitas/connector-sdk": "workspace:*",
+    "@mailchimp/mailchimp_marketing": "3.0.80",
+    "@civitas/connector-types": "workspace:*",
+    "@civitas/connector-utils": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.lib.json && cp package.json dist/",
+    "bundle": "node ../../../../dist/packages/cli/src/index.js pieces bundle",
+    "lint": "eslint 'src/**/*.ts'",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/mailchimp__mailchimp_marketing": "3.0.22",
+    "tslib": "2.6.2",
+    "vitest": "5.0.5"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@civitas/connector-oracle-database",
+  "version": "0.1.17",
+  "type": "commonjs",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "bundleForkedEntries": [
+    "src/lib/common/oracle-runner.ts"
+  ],
+  "dependencies": {
+    "@civitas/connector-common": "workspace:*",
+    "@civitas/connector-sdk": "workspace:*",
+    "dayjs": "1.11.9",
+    "oracledb": "^6.10.0",
+    "@civitas/connector-types": "workspace:*",
+    "@civitas/connector-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/oracledb": "6.10.1",
+    "tslib": "^2.3.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.lib.json && cp package.json dist/",
+    "bundle": "node ../../../../dist/packages/cli/src/index.js pieces bundle",
+    "lint": "eslint 'src/**/*.ts'"
+  }
+}

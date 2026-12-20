@@ -1,0 +1,10 @@
+services:
+  connector-registry:
+    build: .
+    image: civitas/connectors-registry:latest
+    ports: ["4100:4100"]
+    environment:
+      REGISTRY_API_KEY: ${REGISTRY_API_KEY:?définir REGISTRY_API_KEY}
+      REGISTRY_PUBLIC_URL: ${REGISTRY_PUBLIC_URL:-http://localhost:4100}
+      CONNECTORS_ASSETS_BASE_URL: ${CONNECTORS_ASSETS_BASE_URL:-}
+    restart: unless-stopped

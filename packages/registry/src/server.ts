@@ -1,0 +1,102 @@
+import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
+import { timingSafeEqual } from 'node:crypto'
+import { RegistryError } from './errors'
+import type { ConnectorRuntime } from './runtime'
+
+export type ServerOptions = {
+  port?: number
+  host?: string
+  /** Si défini, chaque requête (hors /health) doit porter l'en-tête `x-api-key` correspondant. */
+  apiKey?: string
+  maxBodyBytes?: number
+}
+
+const send = (res: ServerResponse, status: number, body: unknown) => {
+  const payload = JSON.stringify(body)
+  res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'content-length': Buffer.byteLength(payload) })
+  res.end(payload)
+}
+
+async function readJson(req: IncomingMessage, limit: number): Promise<Record<string, unknown>> {
+  const chunks: Buffer[] = []
+  let size = 0
+  for await (const chunk of req) {
+    size += (chunk as Buffer).length
+    if (size > limit) throw new RegistryError('INVALID_INPUT', `Corps de requête trop volumineux (> ${limit} octets)`)
+    chunks.push(chunk as Buffer)
+  }
+  if (size === 0) return {}
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString('utf8')) as Record<string, unknown>
+  } catch {
+    throw new RegistryError('INVALID_INPUT', 'Corps JSON invalide')
+  }
+}
+
+function authorized(req: IncomingMessage, apiKey?: string): boolean {
+  if (!apiKey) return true
+  const given = String(req.headers['x-api-key'] ?? '')
+  const a = Buffer.from(given)
+  const b = Buffer.from(apiKey)
+  return a.length === b.length && timingSafeEqual(a, b)
+}
+
+/**
+ * API HTTP du registre :
+ *  GET  /health
+ *  GET  /connectors?search=&category=
+ *  GET  /connectors/:name
+ *  POST /connectors/:name/auth/validate                 { auth }
+ *  POST /connectors/:name/actions/:action/run           { auth, input, connections }
+ *  POST /connectors/:name/actions/:action/options/:prop { auth, input, searchValue }
+ *  POST /connectors/:name/triggers/:trigger/:operation  { auth, input, payload, webhookUrl }   (enable|disable|test|run|handshake)
+ *  POST /connectors/:name/triggers/:trigger/options/:prop
+ */
+export function createRegistryServer(runtime: ConnectorRuntime, options: ServerOptions = {}): Server {
+  const limit = options.maxBodyBytes ?? 10 * 1024 * 1024
+  const { registry } = runtime
+  return createServer(async (req, res) => {
+    try {
+      const url = new URL(req.url ?? '/', 'http://localhost')
+      const parts = url.pathname.split('/').filter(Boolean).map(decodeURIComponent)
+      const method = req.method ?? 'GET'
+      if (method === 'GET' && url.pathname === '/health') return send(res, 200, { status: 'ok', connectors: registry.size })
+      if (!authorized(req, options.apiKey)) throw new RegistryError('UNAUTHORIZED', 'Clé API invalide ou absente')
+
+      if (method === 'GET' && parts[0] === 'connectors' && parts.length === 1) {
+        const search = (url.searchParams.get('search') ?? '').toLowerCase()
+        const category = url.searchParams.get('category')
+        const items = (await registry.summaries())
+          .filter((s) => (!category || (s.categories ?? []).includes(category as never)) && (!search || `${s.name} ${s.displayName} ${s.description}`.toLowerCase().includes(search)))
+        return send(res, 200, { total: items.length, items })
+      }
+      if (parts[0] === 'connectors' && parts.length >= 2) {
+        const name = parts[1] as string
+        if (method === 'GET' && parts.length === 2) return send(res, 200, await registry.describe(name))
+        if (method === 'POST') {
+          const body = await readJson(req, limit)
+          const common = { connector: name, auth: body['auth'], input: body['input'] as Record<string, unknown> | undefined, connections: body['connections'] as Record<string, unknown> | undefined }
+          if (parts[2] === 'auth' && parts[3] === 'validate') return send(res, 200, await runtime.validateAuth(name, body['auth']))
+          if (parts[2] === 'actions' && parts[4] === 'run') {
+            return send(res, 200, await runtime.executeAction({ ...common, action: parts[3] as string, resumePayload: body['resumePayload'] }))
+          }
+          if (parts[2] === 'actions' && parts[4] === 'options') {
+            return send(res, 200, await runtime.options({ ...common, action: parts[3] as string, property: parts[5] as string, searchValue: body['searchValue'] as string | undefined }))
+          }
+          if (parts[2] === 'triggers' && parts[4] === 'options') {
+            return send(res, 200, await runtime.options({ ...common, trigger: parts[3] as string, property: parts[5] as string, searchValue: body['searchValue'] as string | undefined }))
+          }
+          if (parts[2] === 'triggers' && parts[3] && parts[4]) {
+            return send(res, 200, await runtime.triggerOperation({
+              ...common, trigger: parts[3], operation: parts[4] as never, payload: body['payload'] as never, webhookUrl: body['webhookUrl'] as string | undefined,
+            }))
+          }
+        }
+      }
+      throw new RegistryError('NOT_FOUND', `Route inconnue : ${method} ${url.pathname}`)
+    } catch (error) {
+      if (error instanceof RegistryError) return send(res, error.httpStatus, { error: { code: error.code, message: error.message, details: error.details } })
+      return send(res, 500, { error: { code: 'INTERNAL', message: error instanceof Error ? error.message : String(error) } })
+    }
+  })
+}

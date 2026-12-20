@@ -1,0 +1,2382 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2020",
+    "module": "esnext",
+    "lib": [
+      "es2022",
+      "dom"
+    ],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@civitas/connector-sdk": [
+        "packages/sdk/src/index.ts"
+      ],
+      "@civitas/connector-common": [
+        "packages/common/src/index.ts"
+      ],
+      "@civitas/connector-utils": [
+        "packages/utils/src/index.ts"
+      ],
+      "@civitas/connector-types": [
+        "packages/types/src/index.ts"
+      ],
+      "@civitas/connector-registry": [
+        "packages/registry/src/index.ts"
+      ],
+      "@civitas/connector-approval": [
+        "connectors/core/approval/src/index.ts"
+      ],
+      "@civitas/connector-connections": [
+        "connectors/core/connections/src/index.ts"
+      ],
+      "@civitas/connector-crypto": [
+        "connectors/core/crypto/src/index.ts"
+      ],
+      "@civitas/connector-csv": [
+        "connectors/core/csv/src/index.ts"
+      ],
+      "@civitas/connector-data-mapper": [
+        "connectors/core/data-mapper/src/index.ts"
+      ],
+      "@civitas/connector-data-summarizer": [
+        "connectors/core/data-summarizer/src/index.ts"
+      ],
+      "@civitas/connector-date-helper": [
+        "connectors/core/date-helper/src/index.ts"
+      ],
+      "@civitas/connector-delay": [
+        "connectors/core/delay/src/index.ts"
+      ],
+      "@civitas/connector-file-helper": [
+        "connectors/core/file-helper/src/index.ts"
+      ],
+      "@civitas/connector-forms": [
+        "connectors/core/forms/src/index.ts"
+      ],
+      "@civitas/connector-graphql": [
+        "connectors/core/graphql/src/index.ts"
+      ],
+      "@civitas/connector-http": [
+        "connectors/core/http/src/index.ts"
+      ],
+      "@civitas/connector-image-helper": [
+        "connectors/core/image-helper/src/index.ts"
+      ],
+      "@civitas/connector-manual-trigger": [
+        "connectors/core/manual-trigger/src/index.ts"
+      ],
+      "@civitas/connector-math-helper": [
+        "connectors/core/math-helper/src/index.ts"
+      ],
+      "@civitas/connector-pdf": [
+        "connectors/core/pdf/src/index.ts"
+      ],
+      "@civitas/connector-qrcode": [
+        "connectors/core/qrcode/src/index.ts"
+      ],
+      "@civitas/connector-schedule": [
+        "connectors/core/schedule/src/index.ts"
+      ],
+      "@civitas/connector-sftp": [
+        "connectors/core/sftp/src/index.ts"
+      ],
+      "@civitas/connector-smtp": [
+        "connectors/core/smtp/src/index.ts"
+      ],
+      "@civitas/connector-store": [
+        "connectors/core/store/src/index.ts"
+      ],
+      "@civitas/connector-subflows": [
+        "connectors/core/subflows/src/index.ts"
+      ],
+      "@civitas/connector-tables": [
+        "connectors/core/tables/src/index.ts"
+      ],
+      "@civitas/connector-tags": [
+        "connectors/core/tags/src/index.ts"
+      ],
+      "@civitas/connector-text-helper": [
+        "connectors/core/text-helper/src/index.ts"
+      ],
+      "@civitas/connector-webhook": [
+        "connectors/core/webhook/src/index.ts"
+      ],
+      "@civitas/connector-word-documents": [
+        "connectors/core/word-documents/src/index.ts"
+      ],
+      "@civitas/connector-xml": [
+        "connectors/core/xml/src/index.ts"
+      ],
+      "@civitas/connector-0codekit": [
+        "connectors/community/0codekit/src/index.ts"
+      ],
+      "@civitas/connector-activecampaign": [
+        "connectors/community/activecampaign/src/index.ts"
+      ],
+      "@civitas/connector-activepieces": [
+        "connectors/community/activepieces/src/index.ts"
+      ],
+      "@civitas/connector-actualbudget": [
+        "connectors/community/actualbudget/src/index.ts"
+      ],
+      "@civitas/connector-acuity-scheduling": [
+        "connectors/community/acuity-scheduling/src/index.ts"
+      ],
+      "@civitas/connector-acumbamail": [
+        "connectors/community/acumbamail/src/index.ts"
+      ],
+      "@civitas/connector-add-event": [
+        "connectors/community/add-event/src/index.ts"
+      ],
+      "@civitas/connector-afforai": [
+        "connectors/community/afforai/src/index.ts"
+      ],
+      "@civitas/connector-agentx": [
+        "connectors/community/agentx/src/index.ts"
+      ],
+      "@civitas/connector-ai": [
+        "connectors/community/ai/src/index.ts"
+      ],
+      "@civitas/connector-aianswer": [
+        "connectors/community/aianswer/src/index.ts"
+      ],
+      "@civitas/connector-aidbase": [
+        "connectors/community/aidbase/src/index.ts"
+      ],
+      "@civitas/connector-aiprise": [
+        "connectors/community/aiprise/src/index.ts"
+      ],
+      "@civitas/connector-air-ops": [
+        "connectors/community/air-ops/src/index.ts"
+      ],
+      "@civitas/connector-aircall": [
+        "connectors/community/aircall/src/index.ts"
+      ],
+      "@civitas/connector-airparser": [
+        "connectors/community/airparser/src/index.ts"
+      ],
+      "@civitas/connector-airtable": [
+        "connectors/community/airtable/src/index.ts"
+      ],
+      "@civitas/connector-airtop": [
+        "connectors/community/airtop/src/index.ts"
+      ],
+      "@civitas/connector-alai": [
+        "connectors/community/alai/src/index.ts"
+      ],
+      "@civitas/connector-algolia": [
+        "connectors/community/algolia/src/index.ts"
+      ],
+      "@civitas/connector-alt-text-ai": [
+        "connectors/community/alt-text-ai/src/index.ts"
+      ],
+      "@civitas/connector-alttextify": [
+        "connectors/community/alttextify/src/index.ts"
+      ],
+      "@civitas/connector-amazon-bedrock": [
+        "connectors/community/amazon-bedrock/src/index.ts"
+      ],
+      "@civitas/connector-amazon-lambda": [
+        "connectors/community/amazon-lambda/src/index.ts"
+      ],
+      "@civitas/connector-amazon-redshift": [
+        "connectors/community/amazon-redshift/src/index.ts"
+      ],
+      "@civitas/connector-amazon-s3": [
+        "connectors/community/amazon-s3/src/index.ts"
+      ],
+      "@civitas/connector-amazon-secrets-manager": [
+        "connectors/community/amazon-secrets-manager/src/index.ts"
+      ],
+      "@civitas/connector-amazon-ses": [
+        "connectors/community/amazon-ses/src/index.ts"
+      ],
+      "@civitas/connector-amazon-sns": [
+        "connectors/community/amazon-sns/src/index.ts"
+      ],
+      "@civitas/connector-amazon-sqs": [
+        "connectors/community/amazon-sqs/src/index.ts"
+      ],
+      "@civitas/connector-amazon-textract": [
+        "connectors/community/amazon-textract/src/index.ts"
+      ],
+      "@civitas/connector-aminos": [
+        "connectors/community/aminos/src/index.ts"
+      ],
+      "@civitas/connector-ampeco": [
+        "connectors/community/ampeco/src/index.ts"
+      ],
+      "@civitas/connector-anyhook-graphql": [
+        "connectors/community/anyhook-graphql/src/index.ts"
+      ],
+      "@civitas/connector-anyhook-websocket": [
+        "connectors/community/anyhook-websocket/src/index.ts"
+      ],
+      "@civitas/connector-apache-kafka": [
+        "connectors/community/apache-kafka/src/index.ts"
+      ],
+      "@civitas/connector-apify": [
+        "connectors/community/apify/src/index.ts"
+      ],
+      "@civitas/connector-apitable": [
+        "connectors/community/apitable/src/index.ts"
+      ],
+      "@civitas/connector-apitemplate-io": [
+        "connectors/community/apitemplate-io/src/index.ts"
+      ],
+      "@civitas/connector-apollo": [
+        "connectors/community/apollo/src/index.ts"
+      ],
+      "@civitas/connector-appfollow": [
+        "connectors/community/appfollow/src/index.ts"
+      ],
+      "@civitas/connector-asana": [
+        "connectors/community/asana/src/index.ts"
+      ],
+      "@civitas/connector-ashby": [
+        "connectors/community/ashby/src/index.ts"
+      ],
+      "@civitas/connector-ask-handle": [
+        "connectors/community/ask-handle/src/index.ts"
+      ],
+      "@civitas/connector-asknews": [
+        "connectors/community/asknews/src/index.ts"
+      ],
+      "@civitas/connector-assembled": [
+        "connectors/community/assembled/src/index.ts"
+      ],
+      "@civitas/connector-assemblyai": [
+        "connectors/community/assemblyai/src/index.ts"
+      ],
+      "@civitas/connector-attio": [
+        "connectors/community/attio/src/index.ts"
+      ],
+      "@civitas/connector-autocalls": [
+        "connectors/community/autocalls/src/index.ts"
+      ],
+      "@civitas/connector-avian": [
+        "connectors/community/avian/src/index.ts"
+      ],
+      "@civitas/connector-avoma": [
+        "connectors/community/avoma/src/index.ts"
+      ],
+      "@civitas/connector-aws-bedrock": [
+        "connectors/community/aws-bedrock/src/index.ts"
+      ],
+      "@civitas/connector-azure-ad": [
+        "connectors/community/azure-ad/src/index.ts"
+      ],
+      "@civitas/connector-azure-blob-storage": [
+        "connectors/community/azure-blob-storage/src/index.ts"
+      ],
+      "@civitas/connector-azure-communication-services": [
+        "connectors/community/azure-communication-services/src/index.ts"
+      ],
+      "@civitas/connector-azure-devops": [
+        "connectors/community/azure-devops/src/index.ts"
+      ],
+      "@civitas/connector-azure-openai": [
+        "connectors/community/azure-openai/src/index.ts"
+      ],
+      "@civitas/connector-backblaze": [
+        "connectors/community/backblaze/src/index.ts"
+      ],
+      "@civitas/connector-bamboohr": [
+        "connectors/community/bamboohr/src/index.ts"
+      ],
+      "@civitas/connector-bannerbear": [
+        "connectors/community/bannerbear/src/index.ts"
+      ],
+      "@civitas/connector-barcode-lookup": [
+        "connectors/community/barcode-lookup/src/index.ts"
+      ],
+      "@civitas/connector-baremetrics": [
+        "connectors/community/baremetrics/src/index.ts"
+      ],
+      "@civitas/connector-base44": [
+        "connectors/community/base44/src/index.ts"
+      ],
+      "@civitas/connector-baserow": [
+        "connectors/community/baserow/src/index.ts"
+      ],
+      "@civitas/connector-beamer": [
+        "connectors/community/beamer/src/index.ts"
+      ],
+      "@civitas/connector-beebole": [
+        "connectors/community/beebole/src/index.ts"
+      ],
+      "@civitas/connector-beehiiv": [
+        "connectors/community/beehiiv/src/index.ts"
+      ],
+      "@civitas/connector-bettermode": [
+        "connectors/community/bettermode/src/index.ts"
+      ],
+      "@civitas/connector-bexio": [
+        "connectors/community/bexio/src/index.ts"
+      ],
+      "@civitas/connector-bigcommerce": [
+        "connectors/community/bigcommerce/src/index.ts"
+      ],
+      "@civitas/connector-bigin-by-zoho": [
+        "connectors/community/bigin-by-zoho/src/index.ts"
+      ],
+      "@civitas/connector-bika": [
+        "connectors/community/bika/src/index.ts"
+      ],
+      "@civitas/connector-billplz": [
+        "connectors/community/billplz/src/index.ts"
+      ],
+      "@civitas/connector-binance": [
+        "connectors/community/binance/src/index.ts"
+      ],
+      "@civitas/connector-bird": [
+        "connectors/community/bird/src/index.ts"
+      ],
+      "@civitas/connector-bitly": [
+        "connectors/community/bitly/src/index.ts"
+      ],
+      "@civitas/connector-bland-ai": [
+        "connectors/community/bland-ai/src/index.ts"
+      ],
+      "@civitas/connector-blockscout": [
+        "connectors/community/blockscout/src/index.ts"
+      ],
+      "@civitas/connector-bluesky": [
+        "connectors/community/bluesky/src/index.ts"
+      ],
+      "@civitas/connector-bocha-search": [
+        "connectors/community/bocha-search/src/index.ts"
+      ],
+      "@civitas/connector-bokio": [
+        "connectors/community/bokio/src/index.ts"
+      ],
+      "@civitas/connector-bolna": [
+        "connectors/community/bolna/src/index.ts"
+      ],
+      "@civitas/connector-bonjoro": [
+        "connectors/community/bonjoro/src/index.ts"
+      ],
+      "@civitas/connector-bookedin": [
+        "connectors/community/bookedin/src/index.ts"
+      ],
+      "@civitas/connector-box": [
+        "connectors/community/box/src/index.ts"
+      ],
+      "@civitas/connector-brave-search": [
+        "connectors/community/brave-search/src/index.ts"
+      ],
+      "@civitas/connector-brilliant-directories": [
+        "connectors/community/brilliant-directories/src/index.ts"
+      ],
+      "@civitas/connector-browse-ai": [
+        "connectors/community/browse-ai/src/index.ts"
+      ],
+      "@civitas/connector-browserless": [
+        "connectors/community/browserless/src/index.ts"
+      ],
+      "@civitas/connector-bubble": [
+        "connectors/community/bubble/src/index.ts"
+      ],
+      "@civitas/connector-buffer": [
+        "connectors/community/buffer/src/index.ts"
+      ],
+      "@civitas/connector-bumpups": [
+        "connectors/community/bumpups/src/index.ts"
+      ],
+      "@civitas/connector-bursty-ai": [
+        "connectors/community/bursty-ai/src/index.ts"
+      ],
+      "@civitas/connector-buttondown": [
+        "connectors/community/buttondown/src/index.ts"
+      ],
+      "@civitas/connector-cal-com": [
+        "connectors/community/cal-com/src/index.ts"
+      ],
+      "@civitas/connector-calendly": [
+        "connectors/community/calendly/src/index.ts"
+      ],
+      "@civitas/connector-camb-ai": [
+        "connectors/community/camb-ai/src/index.ts"
+      ],
+      "@civitas/connector-campaign-monitor": [
+        "connectors/community/campaign-monitor/src/index.ts"
+      ],
+      "@civitas/connector-canny": [
+        "connectors/community/canny/src/index.ts"
+      ],
+      "@civitas/connector-canva": [
+        "connectors/community/canva/src/index.ts"
+      ],
+      "@civitas/connector-capsule-crm": [
+        "connectors/community/capsule-crm/src/index.ts"
+      ],
+      "@civitas/connector-captain-data": [
+        "connectors/community/captain-data/src/index.ts"
+      ],
+      "@civitas/connector-carbone": [
+        "connectors/community/carbone/src/index.ts"
+      ],
+      "@civitas/connector-cartloom": [
+        "connectors/community/cartloom/src/index.ts"
+      ],
+      "@civitas/connector-cashfree-payments": [
+        "connectors/community/cashfree-payments/src/index.ts"
+      ],
+      "@civitas/connector-certopus": [
+        "connectors/community/certopus/src/index.ts"
+      ],
+      "@civitas/connector-chain-aware": [
+        "connectors/community/chain-aware/src/index.ts"
+      ],
+      "@civitas/connector-chainalysis-api": [
+        "connectors/community/chainalysis-api/src/index.ts"
+      ],
+      "@civitas/connector-chaindesk": [
+        "connectors/community/chaindesk/src/index.ts"
+      ],
+      "@civitas/connector-chargebee": [
+        "connectors/community/chargebee/src/index.ts"
+      ],
+      "@civitas/connector-chargekeep": [
+        "connectors/community/chargekeep/src/index.ts"
+      ],
+      "@civitas/connector-chartly": [
+        "connectors/community/chartly/src/index.ts"
+      ],
+      "@civitas/connector-chat-aid": [
+        "connectors/community/chat-aid/src/index.ts"
+      ],
+      "@civitas/connector-chat-data": [
+        "connectors/community/chat-data/src/index.ts"
+      ],
+      "@civitas/connector-chatbase": [
+        "connectors/community/chatbase/src/index.ts"
+      ],
+      "@civitas/connector-chatfly": [
+        "connectors/community/chatfly/src/index.ts"
+      ],
+      "@civitas/connector-chatling": [
+        "connectors/community/chatling/src/index.ts"
+      ],
+      "@civitas/connector-chatnode": [
+        "connectors/community/chatnode/src/index.ts"
+      ],
+      "@civitas/connector-chatsistant": [
+        "connectors/community/chatsistant/src/index.ts"
+      ],
+      "@civitas/connector-chatwoot": [
+        "connectors/community/chatwoot/src/index.ts"
+      ],
+      "@civitas/connector-checkout": [
+        "connectors/community/checkout/src/index.ts"
+      ],
+      "@civitas/connector-chess-com": [
+        "connectors/community/chess-com/src/index.ts"
+      ],
+      "@civitas/connector-circle": [
+        "connectors/community/circle/src/index.ts"
+      ],
+      "@civitas/connector-clarifai": [
+        "connectors/community/clarifai/src/index.ts"
+      ],
+      "@civitas/connector-claude": [
+        "connectors/community/claude/src/index.ts"
+      ],
+      "@civitas/connector-clay": [
+        "connectors/community/clay/src/index.ts"
+      ],
+      "@civitas/connector-clearout": [
+        "connectors/community/clearout/src/index.ts"
+      ],
+      "@civitas/connector-clearoutphone": [
+        "connectors/community/clearoutphone/src/index.ts"
+      ],
+      "@civitas/connector-clicdata": [
+        "connectors/community/clicdata/src/index.ts"
+      ],
+      "@civitas/connector-clickfunnels": [
+        "connectors/community/clickfunnels/src/index.ts"
+      ],
+      "@civitas/connector-clicksend": [
+        "connectors/community/clicksend/src/index.ts"
+      ],
+      "@civitas/connector-clickup": [
+        "connectors/community/clickup/src/index.ts"
+      ],
+      "@civitas/connector-clockify": [
+        "connectors/community/clockify/src/index.ts"
+      ],
+      "@civitas/connector-clockodo": [
+        "connectors/community/clockodo/src/index.ts"
+      ],
+      "@civitas/connector-close": [
+        "connectors/community/close/src/index.ts"
+      ],
+      "@civitas/connector-cloudconvert": [
+        "connectors/community/cloudconvert/src/index.ts"
+      ],
+      "@civitas/connector-cloudinary": [
+        "connectors/community/cloudinary/src/index.ts"
+      ],
+      "@civitas/connector-cloutly": [
+        "connectors/community/cloutly/src/index.ts"
+      ],
+      "@civitas/connector-coda": [
+        "connectors/community/coda/src/index.ts"
+      ],
+      "@civitas/connector-cody": [
+        "connectors/community/cody/src/index.ts"
+      ],
+      "@civitas/connector-cognito-forms": [
+        "connectors/community/cognito-forms/src/index.ts"
+      ],
+      "@civitas/connector-cohere": [
+        "connectors/community/cohere/src/index.ts"
+      ],
+      "@civitas/connector-cometapi": [
+        "connectors/community/cometapi/src/index.ts"
+      ],
+      "@civitas/connector-comfyicu": [
+        "connectors/community/comfyicu/src/index.ts"
+      ],
+      "@civitas/connector-confluence": [
+        "connectors/community/confluence/src/index.ts"
+      ],
+      "@civitas/connector-connectuc": [
+        "connectors/community/connectuc/src/index.ts"
+      ],
+      "@civitas/connector-constant-contact": [
+        "connectors/community/constant-contact/src/index.ts"
+      ],
+      "@civitas/connector-contentful": [
+        "connectors/community/contentful/src/index.ts"
+      ],
+      "@civitas/connector-contextual-ai": [
+        "connectors/community/contextual-ai/src/index.ts"
+      ],
+      "@civitas/connector-contiguity": [
+        "connectors/community/contiguity/src/index.ts"
+      ],
+      "@civitas/connector-convertapi": [
+        "connectors/community/convertapi/src/index.ts"
+      ],
+      "@civitas/connector-convertkit": [
+        "connectors/community/convertkit/src/index.ts"
+      ],
+      "@civitas/connector-copper": [
+        "connectors/community/copper/src/index.ts"
+      ],
+      "@civitas/connector-copy-ai": [
+        "connectors/community/copy-ai/src/index.ts"
+      ],
+      "@civitas/connector-coralogix": [
+        "connectors/community/coralogix/src/index.ts"
+      ],
+      "@civitas/connector-couchbase": [
+        "connectors/community/couchbase/src/index.ts"
+      ],
+      "@civitas/connector-coupa": [
+        "connectors/community/coupa/src/index.ts"
+      ],
+      "@civitas/connector-crisp": [
+        "connectors/community/crisp/src/index.ts"
+      ],
+      "@civitas/connector-cryptolens": [
+        "connectors/community/cryptolens/src/index.ts"
+      ],
+      "@civitas/connector-cursor": [
+        "connectors/community/cursor/src/index.ts"
+      ],
+      "@civitas/connector-customer-io": [
+        "connectors/community/customer-io/src/index.ts"
+      ],
+      "@civitas/connector-customgpt": [
+        "connectors/community/customgpt/src/index.ts"
+      ],
+      "@civitas/connector-cyberark": [
+        "connectors/community/cyberark/src/index.ts"
+      ],
+      "@civitas/connector-dappier": [
+        "connectors/community/dappier/src/index.ts"
+      ],
+      "@civitas/connector-dashworks": [
+        "connectors/community/dashworks/src/index.ts"
+      ],
+      "@civitas/connector-databricks": [
+        "connectors/community/databricks/src/index.ts"
+      ],
+      "@civitas/connector-datadog": [
+        "connectors/community/datadog/src/index.ts"
+      ],
+      "@civitas/connector-dataforb2b": [
+        "connectors/community/dataforb2b/src/index.ts"
+      ],
+      "@civitas/connector-datafuel": [
+        "connectors/community/datafuel/src/index.ts"
+      ],
+      "@civitas/connector-datalab": [
+        "connectors/community/datalab/src/index.ts"
+      ],
+      "@civitas/connector-datocms": [
+        "connectors/community/datocms/src/index.ts"
+      ],
+      "@civitas/connector-deepgram": [
+        "connectors/community/deepgram/src/index.ts"
+      ],
+      "@civitas/connector-deepl": [
+        "connectors/community/deepl/src/index.ts"
+      ],
+      "@civitas/connector-deepseek": [
+        "connectors/community/deepseek/src/index.ts"
+      ],
+      "@civitas/connector-deftform": [
+        "connectors/community/deftform/src/index.ts"
+      ],
+      "@civitas/connector-denser-ai": [
+        "connectors/community/denser-ai/src/index.ts"
+      ],
+      "@civitas/connector-descript": [
+        "connectors/community/descript/src/index.ts"
+      ],
+      "@civitas/connector-detecting-ai": [
+        "connectors/community/detecting-ai/src/index.ts"
+      ],
+      "@civitas/connector-devin": [
+        "connectors/community/devin/src/index.ts"
+      ],
+      "@civitas/connector-digital-ocean": [
+        "connectors/community/digital-ocean/src/index.ts"
+      ],
+      "@civitas/connector-digital-pilot": [
+        "connectors/community/digital-pilot/src/index.ts"
+      ],
+      "@civitas/connector-dimo": [
+        "connectors/community/dimo/src/index.ts"
+      ],
+      "@civitas/connector-discord": [
+        "connectors/community/discord/src/index.ts"
+      ],
+      "@civitas/connector-discourse": [
+        "connectors/community/discourse/src/index.ts"
+      ],
+      "@civitas/connector-dittofeed": [
+        "connectors/community/dittofeed/src/index.ts"
+      ],
+      "@civitas/connector-docsbot": [
+        "connectors/community/docsbot/src/index.ts"
+      ],
+      "@civitas/connector-doctly": [
+        "connectors/community/doctly/src/index.ts"
+      ],
+      "@civitas/connector-documentpro": [
+        "connectors/community/documentpro/src/index.ts"
+      ],
+      "@civitas/connector-documerge": [
+        "connectors/community/documerge/src/index.ts"
+      ],
+      "@civitas/connector-docusign": [
+        "connectors/community/docusign/src/index.ts"
+      ],
+      "@civitas/connector-drip": [
+        "connectors/community/drip/src/index.ts"
+      ],
+      "@civitas/connector-dropbox": [
+        "connectors/community/dropbox/src/index.ts"
+      ],
+      "@civitas/connector-drupal": [
+        "connectors/community/drupal/src/index.ts"
+      ],
+      "@civitas/connector-dub": [
+        "connectors/community/dub/src/index.ts"
+      ],
+      "@civitas/connector-duckdb": [
+        "connectors/community/duckdb/src/index.ts"
+      ],
+      "@civitas/connector-dumpling-ai": [
+        "connectors/community/dumpling-ai/src/index.ts"
+      ],
+      "@civitas/connector-dust": [
+        "connectors/community/dust/src/index.ts"
+      ],
+      "@civitas/connector-easy-peasy-ai": [
+        "connectors/community/easy-peasy-ai/src/index.ts"
+      ],
+      "@civitas/connector-echowin": [
+        "connectors/community/echowin/src/index.ts"
+      ],
+      "@civitas/connector-eden-ai": [
+        "connectors/community/eden-ai/src/index.ts"
+      ],
+      "@civitas/connector-editionguard": [
+        "connectors/community/editionguard/src/index.ts"
+      ],
+      "@civitas/connector-elastic-email": [
+        "connectors/community/elastic-email/src/index.ts"
+      ],
+      "@civitas/connector-elevenlabs": [
+        "connectors/community/elevenlabs/src/index.ts"
+      ],
+      "@civitas/connector-emailit": [
+        "connectors/community/emailit/src/index.ts"
+      ],
+      "@civitas/connector-emailoctopus": [
+        "connectors/community/emailoctopus/src/index.ts"
+      ],
+      "@civitas/connector-enrichlayer": [
+        "connectors/community/enrichlayer/src/index.ts"
+      ],
+      "@civitas/connector-esignatures": [
+        "connectors/community/esignatures/src/index.ts"
+      ],
+      "@civitas/connector-eth-name-service": [
+        "connectors/community/eth-name-service/src/index.ts"
+      ],
+      "@civitas/connector-everhour": [
+        "connectors/community/everhour/src/index.ts"
+      ],
+      "@civitas/connector-exa": [
+        "connectors/community/exa/src/index.ts"
+      ],
+      "@civitas/connector-extracta-ai": [
+        "connectors/community/extracta-ai/src/index.ts"
+      ],
+      "@civitas/connector-facebook-leads": [
+        "connectors/community/facebook-leads/src/index.ts"
+      ],
+      "@civitas/connector-facebook-pages": [
+        "connectors/community/facebook-pages/src/index.ts"
+      ],
+      "@civitas/connector-famulor": [
+        "connectors/community/famulor/src/index.ts"
+      ],
+      "@civitas/connector-fathom": [
+        "connectors/community/fathom/src/index.ts"
+      ],
+      "@civitas/connector-fathom-analytics": [
+        "connectors/community/fathom-analytics/src/index.ts"
+      ],
+      "@civitas/connector-feathery": [
+        "connectors/community/feathery/src/index.ts"
+      ],
+      "@civitas/connector-feedhive": [
+        "connectors/community/feedhive/src/index.ts"
+      ],
+      "@civitas/connector-fellow": [
+        "connectors/community/fellow/src/index.ts"
+      ],
+      "@civitas/connector-figma": [
+        "connectors/community/figma/src/index.ts"
+      ],
+      "@civitas/connector-filetopdf": [
+        "connectors/community/filetopdf/src/index.ts"
+      ],
+      "@civitas/connector-fillout-forms": [
+        "connectors/community/fillout-forms/src/index.ts"
+      ],
+      "@civitas/connector-fireberry": [
+        "connectors/community/fireberry/src/index.ts"
+      ],
+      "@civitas/connector-firecrawl": [
+        "connectors/community/firecrawl/src/index.ts"
+      ],
+      "@civitas/connector-fireflies-ai": [
+        "connectors/community/fireflies-ai/src/index.ts"
+      ],
+      "@civitas/connector-fleet": [
+        "connectors/community/fleet/src/index.ts"
+      ],
+      "@civitas/connector-flipando": [
+        "connectors/community/flipando/src/index.ts"
+      ],
+      "@civitas/connector-fliqr-ai": [
+        "connectors/community/fliqr-ai/src/index.ts"
+      ],
+      "@civitas/connector-floqer": [
+        "connectors/community/floqer/src/index.ts"
+      ],
+      "@civitas/connector-flow-helper": [
+        "connectors/community/flow-helper/src/index.ts"
+      ],
+      "@civitas/connector-flow-parser": [
+        "connectors/community/flow-parser/src/index.ts"
+      ],
+      "@civitas/connector-flowise": [
+        "connectors/community/flowise/src/index.ts"
+      ],
+      "@civitas/connector-flowlu": [
+        "connectors/community/flowlu/src/index.ts"
+      ],
+      "@civitas/connector-folk": [
+        "connectors/community/folk/src/index.ts"
+      ],
+      "@civitas/connector-foreplay-co": [
+        "connectors/community/foreplay-co/src/index.ts"
+      ],
+      "@civitas/connector-formbricks": [
+        "connectors/community/formbricks/src/index.ts"
+      ],
+      "@civitas/connector-formio": [
+        "connectors/community/formio/src/index.ts"
+      ],
+      "@civitas/connector-formitable": [
+        "connectors/community/formitable/src/index.ts"
+      ],
+      "@civitas/connector-formsite": [
+        "connectors/community/formsite/src/index.ts"
+      ],
+      "@civitas/connector-formspark": [
+        "connectors/community/formspark/src/index.ts"
+      ],
+      "@civitas/connector-formstack": [
+        "connectors/community/formstack/src/index.ts"
+      ],
+      "@civitas/connector-fountain": [
+        "connectors/community/fountain/src/index.ts"
+      ],
+      "@civitas/connector-fragment": [
+        "connectors/community/fragment/src/index.ts"
+      ],
+      "@civitas/connector-frame": [
+        "connectors/community/frame/src/index.ts"
+      ],
+      "@civitas/connector-free-agent": [
+        "connectors/community/free-agent/src/index.ts"
+      ],
+      "@civitas/connector-freshdesk": [
+        "connectors/community/freshdesk/src/index.ts"
+      ],
+      "@civitas/connector-freshsales": [
+        "connectors/community/freshsales/src/index.ts"
+      ],
+      "@civitas/connector-freshservice": [
+        "connectors/community/freshservice/src/index.ts"
+      ],
+      "@civitas/connector-frill": [
+        "connectors/community/frill/src/index.ts"
+      ],
+      "@civitas/connector-front": [
+        "connectors/community/front/src/index.ts"
+      ],
+      "@civitas/connector-gameball": [
+        "connectors/community/gameball/src/index.ts"
+      ],
+      "@civitas/connector-gamma": [
+        "connectors/community/gamma/src/index.ts"
+      ],
+      "@civitas/connector-gcloud-pubsub": [
+        "connectors/community/gcloud-pubsub/src/index.ts"
+      ],
+      "@civitas/connector-gender-api": [
+        "connectors/community/gender-api/src/index.ts"
+      ],
+      "@civitas/connector-generatebanners": [
+        "connectors/community/generatebanners/src/index.ts"
+      ],
+      "@civitas/connector-getresponse": [
+        "connectors/community/getresponse/src/index.ts"
+      ],
+      "@civitas/connector-ghostcms": [
+        "connectors/community/ghostcms/src/index.ts"
+      ],
+      "@civitas/connector-giftbit": [
+        "connectors/community/giftbit/src/index.ts"
+      ],
+      "@civitas/connector-gistly": [
+        "connectors/community/gistly/src/index.ts"
+      ],
+      "@civitas/connector-gitea": [
+        "connectors/community/gitea/src/index.ts"
+      ],
+      "@civitas/connector-github": [
+        "connectors/community/github/src/index.ts"
+      ],
+      "@civitas/connector-gitlab": [
+        "connectors/community/gitlab/src/index.ts"
+      ],
+      "@civitas/connector-gladia": [
+        "connectors/community/gladia/src/index.ts"
+      ],
+      "@civitas/connector-glide": [
+        "connectors/community/glide/src/index.ts"
+      ],
+      "@civitas/connector-gmail": [
+        "connectors/community/gmail/src/index.ts"
+      ],
+      "@civitas/connector-goodmem": [
+        "connectors/community/goodmem/src/index.ts"
+      ],
+      "@civitas/connector-google-ads": [
+        "connectors/community/google-ads/src/index.ts"
+      ],
+      "@civitas/connector-google-bigquery": [
+        "connectors/community/google-bigquery/src/index.ts"
+      ],
+      "@civitas/connector-google-calendar": [
+        "connectors/community/google-calendar/src/index.ts"
+      ],
+      "@civitas/connector-google-cloud-storage": [
+        "connectors/community/google-cloud-storage/src/index.ts"
+      ],
+      "@civitas/connector-google-contacts": [
+        "connectors/community/google-contacts/src/index.ts"
+      ],
+      "@civitas/connector-google-docs": [
+        "connectors/community/google-docs/src/index.ts"
+      ],
+      "@civitas/connector-google-document-ai": [
+        "connectors/community/google-document-ai/src/index.ts"
+      ],
+      "@civitas/connector-google-drive": [
+        "connectors/community/google-drive/src/index.ts"
+      ],
+      "@civitas/connector-google-forms": [
+        "connectors/community/google-forms/src/index.ts"
+      ],
+      "@civitas/connector-google-gemini": [
+        "connectors/community/google-gemini/src/index.ts"
+      ],
+      "@civitas/connector-google-my-business": [
+        "connectors/community/google-my-business/src/index.ts"
+      ],
+      "@civitas/connector-google-search": [
+        "connectors/community/google-search/src/index.ts"
+      ],
+      "@civitas/connector-google-search-console": [
+        "connectors/community/google-search-console/src/index.ts"
+      ],
+      "@civitas/connector-google-sheets": [
+        "connectors/community/google-sheets/src/index.ts"
+      ],
+      "@civitas/connector-google-slides": [
+        "connectors/community/google-slides/src/index.ts"
+      ],
+      "@civitas/connector-google-tasks": [
+        "connectors/community/google-tasks/src/index.ts"
+      ],
+      "@civitas/connector-google-translate": [
+        "connectors/community/google-translate/src/index.ts"
+      ],
+      "@civitas/connector-google-vertexai": [
+        "connectors/community/google-vertexai/src/index.ts"
+      ],
+      "@civitas/connector-google-workspace": [
+        "connectors/community/google-workspace/src/index.ts"
+      ],
+      "@civitas/connector-googlechat": [
+        "connectors/community/googlechat/src/index.ts"
+      ],
+      "@civitas/connector-gorgias": [
+        "connectors/community/gorgias/src/index.ts"
+      ],
+      "@civitas/connector-gotify": [
+        "connectors/community/gotify/src/index.ts"
+      ],
+      "@civitas/connector-gptzero-detect-ai": [
+        "connectors/community/gptzero-detect-ai/src/index.ts"
+      ],
+      "@civitas/connector-granola": [
+        "connectors/community/granola/src/index.ts"
+      ],
+      "@civitas/connector-gravityforms": [
+        "connectors/community/gravityforms/src/index.ts"
+      ],
+      "@civitas/connector-greenhouse": [
+        "connectors/community/greenhouse/src/index.ts"
+      ],
+      "@civitas/connector-greenpt": [
+        "connectors/community/greenpt/src/index.ts"
+      ],
+      "@civitas/connector-greip": [
+        "connectors/community/greip/src/index.ts"
+      ],
+      "@civitas/connector-griptape": [
+        "connectors/community/griptape/src/index.ts"
+      ],
+      "@civitas/connector-grist": [
+        "connectors/community/grist/src/index.ts"
+      ],
+      "@civitas/connector-grok-xai": [
+        "connectors/community/grok-xai/src/index.ts"
+      ],
+      "@civitas/connector-groq": [
+        "connectors/community/groq/src/index.ts"
+      ],
+      "@civitas/connector-guidelite": [
+        "connectors/community/guidelite/src/index.ts"
+      ],
+      "@civitas/connector-hackernews": [
+        "connectors/community/hackernews/src/index.ts"
+      ],
+      "@civitas/connector-harvest": [
+        "connectors/community/harvest/src/index.ts"
+      ],
+      "@civitas/connector-hashi-corp-vault": [
+        "connectors/community/hashi-corp-vault/src/index.ts"
+      ],
+      "@civitas/connector-hastewire": [
+        "connectors/community/hastewire/src/index.ts"
+      ],
+      "@civitas/connector-heartbeat": [
+        "connectors/community/heartbeat/src/index.ts"
+      ],
+      "@civitas/connector-hedy": [
+        "connectors/community/hedy/src/index.ts"
+      ],
+      "@civitas/connector-help-scout": [
+        "connectors/community/help-scout/src/index.ts"
+      ],
+      "@civitas/connector-heygen": [
+        "connectors/community/heygen/src/index.ts"
+      ],
+      "@civitas/connector-heymarket-sms": [
+        "connectors/community/heymarket-sms/src/index.ts"
+      ],
+      "@civitas/connector-hootsuite": [
+        "connectors/community/hootsuite/src/index.ts"
+      ],
+      "@civitas/connector-housecall-pro": [
+        "connectors/community/housecall-pro/src/index.ts"
+      ],
+      "@civitas/connector-http-oauth2": [
+        "connectors/community/http-oauth2/src/index.ts"
+      ],
+      "@civitas/connector-hubspot": [
+        "connectors/community/hubspot/src/index.ts"
+      ],
+      "@civitas/connector-hugging-face": [
+        "connectors/community/hugging-face/src/index.ts"
+      ],
+      "@civitas/connector-hume-ai": [
+        "connectors/community/hume-ai/src/index.ts"
+      ],
+      "@civitas/connector-hunter": [
+        "connectors/community/hunter/src/index.ts"
+      ],
+      "@civitas/connector-hystruct": [
+        "connectors/community/hystruct/src/index.ts"
+      ],
+      "@civitas/connector-ibm-cognose": [
+        "connectors/community/ibm-cognose/src/index.ts"
+      ],
+      "@civitas/connector-iloveapi": [
+        "connectors/community/iloveapi/src/index.ts"
+      ],
+      "@civitas/connector-image-router": [
+        "connectors/community/image-router/src/index.ts"
+      ],
+      "@civitas/connector-imap": [
+        "connectors/community/imap/src/index.ts"
+      ],
+      "@civitas/connector-imeetify": [
+        "connectors/community/imeetify/src/index.ts"
+      ],
+      "@civitas/connector-influencers-club": [
+        "connectors/community/influencers-club/src/index.ts"
+      ],
+      "@civitas/connector-insightly": [
+        "connectors/community/insightly/src/index.ts"
+      ],
+      "@civitas/connector-insighto-ai": [
+        "connectors/community/insighto-ai/src/index.ts"
+      ],
+      "@civitas/connector-insta-charts": [
+        "connectors/community/insta-charts/src/index.ts"
+      ],
+      "@civitas/connector-instabase": [
+        "connectors/community/instabase/src/index.ts"
+      ],
+      "@civitas/connector-instagram-business": [
+        "connectors/community/instagram-business/src/index.ts"
+      ],
+      "@civitas/connector-instantly-ai": [
+        "connectors/community/instantly-ai/src/index.ts"
+      ],
+      "@civitas/connector-instasent": [
+        "connectors/community/instasent/src/index.ts"
+      ],
+      "@civitas/connector-intercom": [
+        "connectors/community/intercom/src/index.ts"
+      ],
+      "@civitas/connector-intruder": [
+        "connectors/community/intruder/src/index.ts"
+      ],
+      "@civitas/connector-invoiceninja": [
+        "connectors/community/invoiceninja/src/index.ts"
+      ],
+      "@civitas/connector-jina-ai": [
+        "connectors/community/jina-ai/src/index.ts"
+      ],
+      "@civitas/connector-jira-cloud": [
+        "connectors/community/jira-cloud/src/index.ts"
+      ],
+      "@civitas/connector-jira-data-center": [
+        "connectors/community/jira-data-center/src/index.ts"
+      ],
+      "@civitas/connector-jira-service-management": [
+        "connectors/community/jira-service-management/src/index.ts"
+      ],
+      "@civitas/connector-jogg-ai": [
+        "connectors/community/jogg-ai/src/index.ts"
+      ],
+      "@civitas/connector-jotform": [
+        "connectors/community/jotform/src/index.ts"
+      ],
+      "@civitas/connector-jsm-operations": [
+        "connectors/community/jsm-operations/src/index.ts"
+      ],
+      "@civitas/connector-json": [
+        "connectors/community/json/src/index.ts"
+      ],
+      "@civitas/connector-jumpcloud": [
+        "connectors/community/jumpcloud/src/index.ts"
+      ],
+      "@civitas/connector-jungle-grid": [
+        "connectors/community/jungle-grid/src/index.ts"
+      ],
+      "@civitas/connector-just-invoice": [
+        "connectors/community/just-invoice/src/index.ts"
+      ],
+      "@civitas/connector-kallabot-ai": [
+        "connectors/community/kallabot-ai/src/index.ts"
+      ],
+      "@civitas/connector-kapso": [
+        "connectors/community/kapso/src/index.ts"
+      ],
+      "@civitas/connector-katana": [
+        "connectors/community/katana/src/index.ts"
+      ],
+      "@civitas/connector-kimai": [
+        "connectors/community/kimai/src/index.ts"
+      ],
+      "@civitas/connector-kissflow": [
+        "connectors/community/kissflow/src/index.ts"
+      ],
+      "@civitas/connector-kizeo-forms": [
+        "connectors/community/kizeo-forms/src/index.ts"
+      ],
+      "@civitas/connector-klaviyo": [
+        "connectors/community/klaviyo/src/index.ts"
+      ],
+      "@civitas/connector-klenty": [
+        "connectors/community/klenty/src/index.ts"
+      ],
+      "@civitas/connector-klipy": [
+        "connectors/community/klipy/src/index.ts"
+      ],
+      "@civitas/connector-knack": [
+        "connectors/community/knack/src/index.ts"
+      ],
+      "@civitas/connector-knock": [
+        "connectors/community/knock/src/index.ts"
+      ],
+      "@civitas/connector-ko-fi": [
+        "connectors/community/ko-fi/src/index.ts"
+      ],
+      "@civitas/connector-kommo": [
+        "connectors/community/kommo/src/index.ts"
+      ],
+      "@civitas/connector-krisp-call": [
+        "connectors/community/krisp-call/src/index.ts"
+      ],
+      "@civitas/connector-kudosity": [
+        "connectors/community/kudosity/src/index.ts"
+      ],
+      "@civitas/connector-kustomer": [
+        "connectors/community/kustomer/src/index.ts"
+      ],
+      "@civitas/connector-lead-connector": [
+        "connectors/community/lead-connector/src/index.ts"
+      ],
+      "@civitas/connector-leap-ai": [
+        "connectors/community/leap-ai/src/index.ts"
+      ],
+      "@civitas/connector-leexi": [
+        "connectors/community/leexi/src/index.ts"
+      ],
+      "@civitas/connector-lemlist": [
+        "connectors/community/lemlist/src/index.ts"
+      ],
+      "@civitas/connector-lemon-squeezy": [
+        "connectors/community/lemon-squeezy/src/index.ts"
+      ],
+      "@civitas/connector-letmepost": [
+        "connectors/community/letmepost/src/index.ts"
+      ],
+      "@civitas/connector-lets-calendar": [
+        "connectors/community/lets-calendar/src/index.ts"
+      ],
+      "@civitas/connector-letta": [
+        "connectors/community/letta/src/index.ts"
+      ],
+      "@civitas/connector-lever": [
+        "connectors/community/lever/src/index.ts"
+      ],
+      "@civitas/connector-lightfunnels": [
+        "connectors/community/lightfunnels/src/index.ts"
+      ],
+      "@civitas/connector-line": [
+        "connectors/community/line/src/index.ts"
+      ],
+      "@civitas/connector-linear": [
+        "connectors/community/linear/src/index.ts"
+      ],
+      "@civitas/connector-linka": [
+        "connectors/community/linka/src/index.ts"
+      ],
+      "@civitas/connector-linkedin": [
+        "connectors/community/linkedin/src/index.ts"
+      ],
+      "@civitas/connector-linkup": [
+        "connectors/community/linkup/src/index.ts"
+      ],
+      "@civitas/connector-linkupapi": [
+        "connectors/community/linkupapi/src/index.ts"
+      ],
+      "@civitas/connector-livesession": [
+        "connectors/community/livesession/src/index.ts"
+      ],
+      "@civitas/connector-llmrails": [
+        "connectors/community/llmrails/src/index.ts"
+      ],
+      "@civitas/connector-lobstermail": [
+        "connectors/community/lobstermail/src/index.ts"
+      ],
+      "@civitas/connector-localai": [
+        "connectors/community/localai/src/index.ts"
+      ],
+      "@civitas/connector-lofty": [
+        "connectors/community/lofty/src/index.ts"
+      ],
+      "@civitas/connector-logrocket": [
+        "connectors/community/logrocket/src/index.ts"
+      ],
+      "@civitas/connector-logsnag": [
+        "connectors/community/logsnag/src/index.ts"
+      ],
+      "@civitas/connector-lokalise": [
+        "connectors/community/lokalise/src/index.ts"
+      ],
+      "@civitas/connector-loops": [
+        "connectors/community/loops/src/index.ts"
+      ],
+      "@civitas/connector-lucidya": [
+        "connectors/community/lucidya/src/index.ts"
+      ],
+      "@civitas/connector-lusha": [
+        "connectors/community/lusha/src/index.ts"
+      ],
+      "@civitas/connector-luxury-presence": [
+        "connectors/community/luxury-presence/src/index.ts"
+      ],
+      "@civitas/connector-magical-api": [
+        "connectors/community/magical-api/src/index.ts"
+      ],
+      "@civitas/connector-magicslides": [
+        "connectors/community/magicslides/src/index.ts"
+      ],
+      "@civitas/connector-mailchain": [
+        "connectors/community/mailchain/src/index.ts"
+      ],
+      "@civitas/connector-mailchimp": [
+        "connectors/community/mailchimp/src/index.ts"
+      ],
+      "@civitas/connector-mailer-lite": [
+        "connectors/community/mailer-lite/src/index.ts"
+      ],
+      "@civitas/connector-mailercheck": [
+        "connectors/community/mailercheck/src/index.ts"
+      ],
+      "@civitas/connector-maileroo": [
+        "connectors/community/maileroo/src/index.ts"
+      ],
+      "@civitas/connector-mailgun": [
+        "connectors/community/mailgun/src/index.ts"
+      ],
+      "@civitas/connector-mailjet": [
+        "connectors/community/mailjet/src/index.ts"
+      ],
+      "@civitas/connector-manus": [
+        "connectors/community/manus/src/index.ts"
+      ],
+      "@civitas/connector-manychat": [
+        "connectors/community/manychat/src/index.ts"
+      ],
+      "@civitas/connector-mastodon": [
+        "connectors/community/mastodon/src/index.ts"
+      ],
+      "@civitas/connector-matomo": [
+        "connectors/community/matomo/src/index.ts"
+      ],
+      "@civitas/connector-matrix": [
+        "connectors/community/matrix/src/index.ts"
+      ],
+      "@civitas/connector-mattermost": [
+        "connectors/community/mattermost/src/index.ts"
+      ],
+      "@civitas/connector-mautic": [
+        "connectors/community/mautic/src/index.ts"
+      ],
+      "@civitas/connector-mcp": [
+        "connectors/community/mcp/src/index.ts"
+      ],
+      "@civitas/connector-mcp-client": [
+        "connectors/community/mcp-client/src/index.ts"
+      ],
+      "@civitas/connector-medullar": [
+        "connectors/community/medullar/src/index.ts"
+      ],
+      "@civitas/connector-meetgeek-ai": [
+        "connectors/community/meetgeek-ai/src/index.ts"
+      ],
+      "@civitas/connector-meistertask": [
+        "connectors/community/meistertask/src/index.ts"
+      ],
+      "@civitas/connector-mem": [
+        "connectors/community/mem/src/index.ts"
+      ],
+      "@civitas/connector-mempool-space": [
+        "connectors/community/mempool-space/src/index.ts"
+      ],
+      "@civitas/connector-messagebird": [
+        "connectors/community/messagebird/src/index.ts"
+      ],
+      "@civitas/connector-metabase": [
+        "connectors/community/metabase/src/index.ts"
+      ],
+      "@civitas/connector-metatext": [
+        "connectors/community/metatext/src/index.ts"
+      ],
+      "@civitas/connector-microsoft-365-people": [
+        "connectors/community/microsoft-365-people/src/index.ts"
+      ],
+      "@civitas/connector-microsoft-365-planner": [
+        "connectors/community/microsoft-365-planner/src/index.ts"
+      ],
+      "@civitas/connector-microsoft-copilot": [
+        "connectors/community/microsoft-copilot/src/index.ts"
+      ],
+      "@civitas/connector-microsoft-dynamics-365-business-central": [
+        "connectors/community/microsoft-dynamics-365-business-central/src/index.ts"
+      ],
+      "@civitas/connector-microsoft-dynamics-crm": [
+        "connectors/community/microsoft-dynamics-crm/src/index.ts"
+      ],
+      "@civitas/connector-microsoft-excel-365": [
+        "connectors/community/microsoft-excel-365/src/index.ts"
+      ],
+      "@civitas/connector-microsoft-onedrive": [
+        "connectors/community/microsoft-onedrive/src/index.ts"
+      ],
+      "@civitas/connector-microsoft-onenote": [
+        "connectors/community/microsoft-onenote/src/index.ts"
+      ],
+      "@civitas/connector-microsoft-outlook": [
+        "connectors/community/microsoft-outlook/src/index.ts"
+      ],
+      "@civitas/connector-microsoft-outlook-calendar": [
+        "connectors/community/microsoft-outlook-calendar/src/index.ts"
+      ],
+      "@civitas/connector-microsoft-power-bi": [
+        "connectors/community/microsoft-power-bi/src/index.ts"
+      ],
+      "@civitas/connector-microsoft-sharepoint": [
+        "connectors/community/microsoft-sharepoint/src/index.ts"
+      ],
+      "@civitas/connector-microsoft-sql-server": [
+        "connectors/community/microsoft-sql-server/src/index.ts"
+      ],
+      "@civitas/connector-microsoft-teams": [
+        "connectors/community/microsoft-teams/src/index.ts"
+      ],
+      "@civitas/connector-microsoft-teams-bot": [
+        "connectors/community/microsoft-teams-bot/src/index.ts"
+      ],
+      "@civitas/connector-microsoft-todo": [
+        "connectors/community/microsoft-todo/src/index.ts"
+      ],
+      "@civitas/connector-millionverifier": [
+        "connectors/community/millionverifier/src/index.ts"
+      ],
+      "@civitas/connector-mind-studio": [
+        "connectors/community/mind-studio/src/index.ts"
+      ],
+      "@civitas/connector-mindee": [
+        "connectors/community/mindee/src/index.ts"
+      ],
+      "@civitas/connector-missive": [
+        "connectors/community/missive/src/index.ts"
+      ],
+      "@civitas/connector-mistral-ai": [
+        "connectors/community/mistral-ai/src/index.ts"
+      ],
+      "@civitas/connector-mixmax": [
+        "connectors/community/mixmax/src/index.ts"
+      ],
+      "@civitas/connector-mixpanel": [
+        "connectors/community/mixpanel/src/index.ts"
+      ],
+      "@civitas/connector-modelslab": [
+        "connectors/community/modelslab/src/index.ts"
+      ],
+      "@civitas/connector-mollie": [
+        "connectors/community/mollie/src/index.ts"
+      ],
+      "@civitas/connector-monday": [
+        "connectors/community/monday/src/index.ts"
+      ],
+      "@civitas/connector-mongodb": [
+        "connectors/community/mongodb/src/index.ts"
+      ],
+      "@civitas/connector-moonclerk": [
+        "connectors/community/moonclerk/src/index.ts"
+      ],
+      "@civitas/connector-mooninvoice": [
+        "connectors/community/mooninvoice/src/index.ts"
+      ],
+      "@civitas/connector-motion": [
+        "connectors/community/motion/src/index.ts"
+      ],
+      "@civitas/connector-motiontools": [
+        "connectors/community/motiontools/src/index.ts"
+      ],
+      "@civitas/connector-moveo-ai": [
+        "connectors/community/moveo-ai/src/index.ts"
+      ],
+      "@civitas/connector-moxie-crm": [
+        "connectors/community/moxie-crm/src/index.ts"
+      ],
+      "@civitas/connector-muna-ai": [
+        "connectors/community/muna-ai/src/index.ts"
+      ],
+      "@civitas/connector-murf-api": [
+        "connectors/community/murf-api/src/index.ts"
+      ],
+      "@civitas/connector-mycase-piece": [
+        "connectors/community/mycase-piece/src/index.ts"
+      ],
+      "@civitas/connector-mysendingbox": [
+        "connectors/community/mysendingbox/src/index.ts"
+      ],
+      "@civitas/connector-mysql": [
+        "connectors/community/mysql/src/index.ts"
+      ],
+      "@civitas/connector-netlify": [
+        "connectors/community/netlify/src/index.ts"
+      ],
+      "@civitas/connector-netsuite": [
+        "connectors/community/netsuite/src/index.ts"
+      ],
+      "@civitas/connector-neverbounce": [
+        "connectors/community/neverbounce/src/index.ts"
+      ],
+      "@civitas/connector-nifty": [
+        "connectors/community/nifty/src/index.ts"
+      ],
+      "@civitas/connector-ninety": [
+        "connectors/community/ninety/src/index.ts"
+      ],
+      "@civitas/connector-ninjapipe": [
+        "connectors/community/ninjapipe/src/index.ts"
+      ],
+      "@civitas/connector-ninox": [
+        "connectors/community/ninox/src/index.ts"
+      ],
+      "@civitas/connector-nocodb": [
+        "connectors/community/nocodb/src/index.ts"
+      ],
+      "@civitas/connector-notion": [
+        "connectors/community/notion/src/index.ts"
+      ],
+      "@civitas/connector-ntfy": [
+        "connectors/community/ntfy/src/index.ts"
+      ],
+      "@civitas/connector-nuelink": [
+        "connectors/community/nuelink/src/index.ts"
+      ],
+      "@civitas/connector-octopush-sms": [
+        "connectors/community/octopush-sms/src/index.ts"
+      ],
+      "@civitas/connector-odoo": [
+        "connectors/community/odoo/src/index.ts"
+      ],
+      "@civitas/connector-okta": [
+        "connectors/community/okta/src/index.ts"
+      ],
+      "@civitas/connector-omni-co": [
+        "connectors/community/omni-co/src/index.ts"
+      ],
+      "@civitas/connector-omnihr": [
+        "connectors/community/omnihr/src/index.ts"
+      ],
+      "@civitas/connector-omnisend": [
+        "connectors/community/omnisend/src/index.ts"
+      ],
+      "@civitas/connector-oncehub": [
+        "connectors/community/oncehub/src/index.ts"
+      ],
+      "@civitas/connector-oneclickimpact": [
+        "connectors/community/oneclickimpact/src/index.ts"
+      ],
+      "@civitas/connector-onfleet": [
+        "connectors/community/onfleet/src/index.ts"
+      ],
+      "@civitas/connector-open-phone": [
+        "connectors/community/open-phone/src/index.ts"
+      ],
+      "@civitas/connector-open-router": [
+        "connectors/community/open-router/src/index.ts"
+      ],
+      "@civitas/connector-openai": [
+        "connectors/community/openai/src/index.ts"
+      ],
+      "@civitas/connector-openmic-ai": [
+        "connectors/community/openmic-ai/src/index.ts"
+      ],
+      "@civitas/connector-opnform": [
+        "connectors/community/opnform/src/index.ts"
+      ],
+      "@civitas/connector-opportify": [
+        "connectors/community/opportify/src/index.ts"
+      ],
+      "@civitas/connector-oracle-database": [
+        "connectors/community/oracle-database/src/index.ts"
+      ],
+      "@civitas/connector-oracle-fusion-cloud-erp": [
+        "connectors/community/oracle-fusion-cloud-erp/src/index.ts"
+      ],
+      "@civitas/connector-orimon": [
+        "connectors/community/orimon/src/index.ts"
+      ],
+      "@civitas/connector-outseta": [
+        "connectors/community/outseta/src/index.ts"
+      ],
+      "@civitas/connector-paddle": [
+        "connectors/community/paddle/src/index.ts"
+      ],
+      "@civitas/connector-pagerduty": [
+        "connectors/community/pagerduty/src/index.ts"
+      ],
+      "@civitas/connector-pandadoc": [
+        "connectors/community/pandadoc/src/index.ts"
+      ],
+      "@civitas/connector-paperform": [
+        "connectors/community/paperform/src/index.ts"
+      ],
+      "@civitas/connector-parallel": [
+        "connectors/community/parallel/src/index.ts"
+      ],
+      "@civitas/connector-parser-expert": [
+        "connectors/community/parser-expert/src/index.ts"
+      ],
+      "@civitas/connector-parseur": [
+        "connectors/community/parseur/src/index.ts"
+      ],
+      "@civitas/connector-pastebin": [
+        "connectors/community/pastebin/src/index.ts"
+      ],
+      "@civitas/connector-pastefy": [
+        "connectors/community/pastefy/src/index.ts"
+      ],
+      "@civitas/connector-paywhirl": [
+        "connectors/community/paywhirl/src/index.ts"
+      ],
+      "@civitas/connector-pdf-co": [
+        "connectors/community/pdf-co/src/index.ts"
+      ],
+      "@civitas/connector-pdf4me": [
+        "connectors/community/pdf4me/src/index.ts"
+      ],
+      "@civitas/connector-pdfcrowd": [
+        "connectors/community/pdfcrowd/src/index.ts"
+      ],
+      "@civitas/connector-pdfmonkey": [
+        "connectors/community/pdfmonkey/src/index.ts"
+      ],
+      "@civitas/connector-peekshot": [
+        "connectors/community/peekshot/src/index.ts"
+      ],
+      "@civitas/connector-pendo": [
+        "connectors/community/pendo/src/index.ts"
+      ],
+      "@civitas/connector-perplexity-ai": [
+        "connectors/community/perplexity-ai/src/index.ts"
+      ],
+      "@civitas/connector-personal-ai": [
+        "connectors/community/personal-ai/src/index.ts"
+      ],
+      "@civitas/connector-phantombuster": [
+        "connectors/community/phantombuster/src/index.ts"
+      ],
+      "@civitas/connector-phone-validator": [
+        "connectors/community/phone-validator/src/index.ts"
+      ],
+      "@civitas/connector-photoroom": [
+        "connectors/community/photoroom/src/index.ts"
+      ],
+      "@civitas/connector-pinch-payments": [
+        "connectors/community/pinch-payments/src/index.ts"
+      ],
+      "@civitas/connector-pinecone": [
+        "connectors/community/pinecone/src/index.ts"
+      ],
+      "@civitas/connector-pinterest": [
+        "connectors/community/pinterest/src/index.ts"
+      ],
+      "@civitas/connector-pipedrive": [
+        "connectors/community/pipedrive/src/index.ts"
+      ],
+      "@civitas/connector-placid": [
+        "connectors/community/placid/src/index.ts"
+      ],
+      "@civitas/connector-plausible": [
+        "connectors/community/plausible/src/index.ts"
+      ],
+      "@civitas/connector-plunk": [
+        "connectors/community/plunk/src/index.ts"
+      ],
+      "@civitas/connector-pocketbase": [
+        "connectors/community/pocketbase/src/index.ts"
+      ],
+      "@civitas/connector-podio": [
+        "connectors/community/podio/src/index.ts"
+      ],
+      "@civitas/connector-pollybot-ai": [
+        "connectors/community/pollybot-ai/src/index.ts"
+      ],
+      "@civitas/connector-polydoc": [
+        "connectors/community/polydoc/src/index.ts"
+      ],
+      "@civitas/connector-poper": [
+        "connectors/community/poper/src/index.ts"
+      ],
+      "@civitas/connector-postgres": [
+        "connectors/community/postgres/src/index.ts"
+      ],
+      "@civitas/connector-posthog": [
+        "connectors/community/posthog/src/index.ts"
+      ],
+      "@civitas/connector-postiz": [
+        "connectors/community/postiz/src/index.ts"
+      ],
+      "@civitas/connector-postmark": [
+        "connectors/community/postmark/src/index.ts"
+      ],
+      "@civitas/connector-predict-leads": [
+        "connectors/community/predict-leads/src/index.ts"
+      ],
+      "@civitas/connector-predis-ai": [
+        "connectors/community/predis-ai/src/index.ts"
+      ],
+      "@civitas/connector-presentation": [
+        "connectors/community/presentation/src/index.ts"
+      ],
+      "@civitas/connector-productboard": [
+        "connectors/community/productboard/src/index.ts"
+      ],
+      "@civitas/connector-produktly": [
+        "connectors/community/produktly/src/index.ts"
+      ],
+      "@civitas/connector-promotekit": [
+        "connectors/community/promotekit/src/index.ts"
+      ],
+      "@civitas/connector-prompthub": [
+        "connectors/community/prompthub/src/index.ts"
+      ],
+      "@civitas/connector-promptmate": [
+        "connectors/community/promptmate/src/index.ts"
+      ],
+      "@civitas/connector-provenexpert": [
+        "connectors/community/provenexpert/src/index.ts"
+      ],
+      "@civitas/connector-proxycurl": [
+        "connectors/community/proxycurl/src/index.ts"
+      ],
+      "@civitas/connector-pubrio": [
+        "connectors/community/pubrio/src/index.ts"
+      ],
+      "@civitas/connector-pushbullet": [
+        "connectors/community/pushbullet/src/index.ts"
+      ],
+      "@civitas/connector-pushover": [
+        "connectors/community/pushover/src/index.ts"
+      ],
+      "@civitas/connector-pylon": [
+        "connectors/community/pylon/src/index.ts"
+      ],
+      "@civitas/connector-qawafel": [
+        "connectors/community/qawafel/src/index.ts"
+      ],
+      "@civitas/connector-qdrant": [
+        "connectors/community/qdrant/src/index.ts"
+      ],
+      "@civitas/connector-quaderno": [
+        "connectors/community/quaderno/src/index.ts"
+      ],
+      "@civitas/connector-queue": [
+        "connectors/community/queue/src/index.ts"
+      ],
+      "@civitas/connector-quickbase": [
+        "connectors/community/quickbase/src/index.ts"
+      ],
+      "@civitas/connector-quickbooks": [
+        "connectors/community/quickbooks/src/index.ts"
+      ],
+      "@civitas/connector-quickbooks-desktop-conductor": [
+        "connectors/community/quickbooks-desktop-conductor/src/index.ts"
+      ],
+      "@civitas/connector-quickbooks-sandbox": [
+        "connectors/community/quickbooks-sandbox/src/index.ts"
+      ],
+      "@civitas/connector-quickzu": [
+        "connectors/community/quickzu/src/index.ts"
+      ],
+      "@civitas/connector-quizell": [
+        "connectors/community/quizell/src/index.ts"
+      ],
+      "@civitas/connector-qwilr": [
+        "connectors/community/qwilr/src/index.ts"
+      ],
+      "@civitas/connector-rabbitmq": [
+        "connectors/community/rabbitmq/src/index.ts"
+      ],
+      "@civitas/connector-raia-ai": [
+        "connectors/community/raia-ai/src/index.ts"
+      ],
+      "@civitas/connector-raindrop": [
+        "connectors/community/raindrop/src/index.ts"
+      ],
+      "@civitas/connector-rapidtext-ai": [
+        "connectors/community/rapidtext-ai/src/index.ts"
+      ],
+      "@civitas/connector-razorpay": [
+        "connectors/community/razorpay/src/index.ts"
+      ],
+      "@civitas/connector-reachinbox": [
+        "connectors/community/reachinbox/src/index.ts"
+      ],
+      "@civitas/connector-readwise": [
+        "connectors/community/readwise/src/index.ts"
+      ],
+      "@civitas/connector-recall-ai": [
+        "connectors/community/recall-ai/src/index.ts"
+      ],
+      "@civitas/connector-recurly": [
+        "connectors/community/recurly/src/index.ts"
+      ],
+      "@civitas/connector-reddit": [
+        "connectors/community/reddit/src/index.ts"
+      ],
+      "@civitas/connector-rendex": [
+        "connectors/community/rendex/src/index.ts"
+      ],
+      "@civitas/connector-reoon-verifier": [
+        "connectors/community/reoon-verifier/src/index.ts"
+      ],
+      "@civitas/connector-reply-io": [
+        "connectors/community/reply-io/src/index.ts"
+      ],
+      "@civitas/connector-resend": [
+        "connectors/community/resend/src/index.ts"
+      ],
+      "@civitas/connector-respaid": [
+        "connectors/community/respaid/src/index.ts"
+      ],
+      "@civitas/connector-respond-io": [
+        "connectors/community/respond-io/src/index.ts"
+      ],
+      "@civitas/connector-retable": [
+        "connectors/community/retable/src/index.ts"
+      ],
+      "@civitas/connector-retell-ai": [
+        "connectors/community/retell-ai/src/index.ts"
+      ],
+      "@civitas/connector-retune": [
+        "connectors/community/retune/src/index.ts"
+      ],
+      "@civitas/connector-returning-ai": [
+        "connectors/community/returning-ai/src/index.ts"
+      ],
+      "@civitas/connector-ringcentral": [
+        "connectors/community/ringcentral/src/index.ts"
+      ],
+      "@civitas/connector-robolly": [
+        "connectors/community/robolly/src/index.ts"
+      ],
+      "@civitas/connector-roe-ai": [
+        "connectors/community/roe-ai/src/index.ts"
+      ],
+      "@civitas/connector-rounded-studio": [
+        "connectors/community/rounded-studio/src/index.ts"
+      ],
+      "@civitas/connector-rss": [
+        "connectors/community/rss/src/index.ts"
+      ],
+      "@civitas/connector-runware": [
+        "connectors/community/runware/src/index.ts"
+      ],
+      "@civitas/connector-runway": [
+        "connectors/community/runway/src/index.ts"
+      ],
+      "@civitas/connector-saastic": [
+        "connectors/community/saastic/src/index.ts"
+      ],
+      "@civitas/connector-sage-accounting": [
+        "connectors/community/sage-accounting/src/index.ts"
+      ],
+      "@civitas/connector-sage-intacct": [
+        "connectors/community/sage-intacct/src/index.ts"
+      ],
+      "@civitas/connector-saleor": [
+        "connectors/community/saleor/src/index.ts"
+      ],
+      "@civitas/connector-salesforce": [
+        "connectors/community/salesforce/src/index.ts"
+      ],
+      "@civitas/connector-salesloft": [
+        "connectors/community/salesloft/src/index.ts"
+      ],
+      "@civitas/connector-salla": [
+        "connectors/community/salla/src/index.ts"
+      ],
+      "@civitas/connector-sap-ariba": [
+        "connectors/community/sap-ariba/src/index.ts"
+      ],
+      "@civitas/connector-sardis": [
+        "connectors/community/sardis/src/index.ts"
+      ],
+      "@civitas/connector-savvycal": [
+        "connectors/community/savvycal/src/index.ts"
+      ],
+      "@civitas/connector-scenario": [
+        "connectors/community/scenario/src/index.ts"
+      ],
+      "@civitas/connector-scrapegrapghai": [
+        "connectors/community/scrapegrapghai/src/index.ts"
+      ],
+      "@civitas/connector-scrapeless": [
+        "connectors/community/scrapeless/src/index.ts"
+      ],
+      "@civitas/connector-seek-table": [
+        "connectors/community/seek-table/src/index.ts"
+      ],
+      "@civitas/connector-segment": [
+        "connectors/community/segment/src/index.ts"
+      ],
+      "@civitas/connector-send-it": [
+        "connectors/community/send-it/src/index.ts"
+      ],
+      "@civitas/connector-sender": [
+        "connectors/community/sender/src/index.ts"
+      ],
+      "@civitas/connector-sendfox": [
+        "connectors/community/sendfox/src/index.ts"
+      ],
+      "@civitas/connector-sendgrid": [
+        "connectors/community/sendgrid/src/index.ts"
+      ],
+      "@civitas/connector-sendinblue": [
+        "connectors/community/sendinblue/src/index.ts"
+      ],
+      "@civitas/connector-sendpulse": [
+        "connectors/community/sendpulse/src/index.ts"
+      ],
+      "@civitas/connector-sendr": [
+        "connectors/community/sendr/src/index.ts"
+      ],
+      "@civitas/connector-sendy": [
+        "connectors/community/sendy/src/index.ts"
+      ],
+      "@civitas/connector-senja": [
+        "connectors/community/senja/src/index.ts"
+      ],
+      "@civitas/connector-serp-api": [
+        "connectors/community/serp-api/src/index.ts"
+      ],
+      "@civitas/connector-serpstat": [
+        "connectors/community/serpstat/src/index.ts"
+      ],
+      "@civitas/connector-service-now": [
+        "connectors/community/service-now/src/index.ts"
+      ],
+      "@civitas/connector-sessions-us": [
+        "connectors/community/sessions-us/src/index.ts"
+      ],
+      "@civitas/connector-seven": [
+        "connectors/community/seven/src/index.ts"
+      ],
+      "@civitas/connector-shippo": [
+        "connectors/community/shippo/src/index.ts"
+      ],
+      "@civitas/connector-shopify": [
+        "connectors/community/shopify/src/index.ts"
+      ],
+      "@civitas/connector-short-io": [
+        "connectors/community/short-io/src/index.ts"
+      ],
+      "@civitas/connector-sign-now": [
+        "connectors/community/sign-now/src/index.ts"
+      ],
+      "@civitas/connector-signrequest": [
+        "connectors/community/signrequest/src/index.ts"
+      ],
+      "@civitas/connector-simplepdf": [
+        "connectors/community/simplepdf/src/index.ts"
+      ],
+      "@civitas/connector-simpliroute": [
+        "connectors/community/simpliroute/src/index.ts"
+      ],
+      "@civitas/connector-simplybookme": [
+        "connectors/community/simplybookme/src/index.ts"
+      ],
+      "@civitas/connector-simplyprint": [
+        "connectors/community/simplyprint/src/index.ts"
+      ],
+      "@civitas/connector-sitespeakai": [
+        "connectors/community/sitespeakai/src/index.ts"
+      ],
+      "@civitas/connector-skyprep": [
+        "connectors/community/skyprep/src/index.ts"
+      ],
+      "@civitas/connector-skyvern": [
+        "connectors/community/skyvern/src/index.ts"
+      ],
+      "@civitas/connector-slack": [
+        "connectors/community/slack/src/index.ts"
+      ],
+      "@civitas/connector-slashed": [
+        "connectors/community/slashed/src/index.ts"
+      ],
+      "@civitas/connector-slidespeak": [
+        "connectors/community/slidespeak/src/index.ts"
+      ],
+      "@civitas/connector-slite": [
+        "connectors/community/slite/src/index.ts"
+      ],
+      "@civitas/connector-smaily": [
+        "connectors/community/smaily/src/index.ts"
+      ],
+      "@civitas/connector-smartlead": [
+        "connectors/community/smartlead/src/index.ts"
+      ],
+      "@civitas/connector-smartsheet": [
+        "connectors/community/smartsheet/src/index.ts"
+      ],
+      "@civitas/connector-smartsuite": [
+        "connectors/community/smartsuite/src/index.ts"
+      ],
+      "@civitas/connector-smoove": [
+        "connectors/community/smoove/src/index.ts"
+      ],
+      "@civitas/connector-smsmode": [
+        "connectors/community/smsmode/src/index.ts"
+      ],
+      "@civitas/connector-snowflake": [
+        "connectors/community/snowflake/src/index.ts"
+      ],
+      "@civitas/connector-soap": [
+        "connectors/community/soap/src/index.ts"
+      ],
+      "@civitas/connector-socialkit": [
+        "connectors/community/socialkit/src/index.ts"
+      ],
+      "@civitas/connector-softr": [
+        "connectors/community/softr/src/index.ts"
+      ],
+      "@civitas/connector-sofya": [
+        "connectors/community/sofya/src/index.ts"
+      ],
+      "@civitas/connector-sperse": [
+        "connectors/community/sperse/src/index.ts"
+      ],
+      "@civitas/connector-splitwise": [
+        "connectors/community/splitwise/src/index.ts"
+      ],
+      "@civitas/connector-spotify": [
+        "connectors/community/spotify/src/index.ts"
+      ],
+      "@civitas/connector-square": [
+        "connectors/community/square/src/index.ts"
+      ],
+      "@civitas/connector-stability-ai": [
+        "connectors/community/stability-ai/src/index.ts"
+      ],
+      "@civitas/connector-stable-diffusion-webui": [
+        "connectors/community/stable-diffusion-webui/src/index.ts"
+      ],
+      "@civitas/connector-straico": [
+        "connectors/community/straico/src/index.ts"
+      ],
+      "@civitas/connector-strale": [
+        "connectors/community/strale/src/index.ts"
+      ],
+      "@civitas/connector-streak": [
+        "connectors/community/streak/src/index.ts"
+      ],
+      "@civitas/connector-stripe": [
+        "connectors/community/stripe/src/index.ts"
+      ],
+      "@civitas/connector-supabase": [
+        "connectors/community/supabase/src/index.ts"
+      ],
+      "@civitas/connector-supadata": [
+        "connectors/community/supadata/src/index.ts"
+      ],
+      "@civitas/connector-surrealdb": [
+        "connectors/community/surrealdb/src/index.ts"
+      ],
+      "@civitas/connector-surveymonkey": [
+        "connectors/community/surveymonkey/src/index.ts"
+      ],
+      "@civitas/connector-surveytale": [
+        "connectors/community/surveytale/src/index.ts"
+      ],
+      "@civitas/connector-swarmnode": [
+        "connectors/community/swarmnode/src/index.ts"
+      ],
+      "@civitas/connector-synthesia": [
+        "connectors/community/synthesia/src/index.ts"
+      ],
+      "@civitas/connector-systeme-io": [
+        "connectors/community/systeme-io/src/index.ts"
+      ],
+      "@civitas/connector-tableau": [
+        "connectors/community/tableau/src/index.ts"
+      ],
+      "@civitas/connector-talkable": [
+        "connectors/community/talkable/src/index.ts"
+      ],
+      "@civitas/connector-tally": [
+        "connectors/community/tally/src/index.ts"
+      ],
+      "@civitas/connector-tapfiliate": [
+        "connectors/community/tapfiliate/src/index.ts"
+      ],
+      "@civitas/connector-tarvent": [
+        "connectors/community/tarvent/src/index.ts"
+      ],
+      "@civitas/connector-taskade": [
+        "connectors/community/taskade/src/index.ts"
+      ],
+      "@civitas/connector-tavily": [
+        "connectors/community/tavily/src/index.ts"
+      ],
+      "@civitas/connector-teable": [
+        "connectors/community/teable/src/index.ts"
+      ],
+      "@civitas/connector-teamhood": [
+        "connectors/community/teamhood/src/index.ts"
+      ],
+      "@civitas/connector-teamleader": [
+        "connectors/community/teamleader/src/index.ts"
+      ],
+      "@civitas/connector-teamwork": [
+        "connectors/community/teamwork/src/index.ts"
+      ],
+      "@civitas/connector-telegram-bot": [
+        "connectors/community/telegram-bot/src/index.ts"
+      ],
+      "@civitas/connector-telnyx": [
+        "connectors/community/telnyx/src/index.ts"
+      ],
+      "@civitas/connector-tenzo": [
+        "connectors/community/tenzo/src/index.ts"
+      ],
+      "@civitas/connector-textcortex-ai": [
+        "connectors/community/textcortex-ai/src/index.ts"
+      ],
+      "@civitas/connector-thankster": [
+        "connectors/community/thankster/src/index.ts"
+      ],
+      "@civitas/connector-ticktick": [
+        "connectors/community/ticktick/src/index.ts"
+      ],
+      "@civitas/connector-tidely": [
+        "connectors/community/tidely/src/index.ts"
+      ],
+      "@civitas/connector-tidycal": [
+        "connectors/community/tidycal/src/index.ts"
+      ],
+      "@civitas/connector-time-ops": [
+        "connectors/community/time-ops/src/index.ts"
+      ],
+      "@civitas/connector-timelines-ai": [
+        "connectors/community/timelines-ai/src/index.ts"
+      ],
+      "@civitas/connector-tiny-talk-ai": [
+        "connectors/community/tiny-talk-ai/src/index.ts"
+      ],
+      "@civitas/connector-tl-dv": [
+        "connectors/community/tl-dv/src/index.ts"
+      ],
+      "@civitas/connector-todoist": [
+        "connectors/community/todoist/src/index.ts"
+      ],
+      "@civitas/connector-toggl-track": [
+        "connectors/community/toggl-track/src/index.ts"
+      ],
+      "@civitas/connector-totalcms": [
+        "connectors/community/totalcms/src/index.ts"
+      ],
+      "@civitas/connector-trello": [
+        "connectors/community/trello/src/index.ts"
+      ],
+      "@civitas/connector-truelayer": [
+        "connectors/community/truelayer/src/index.ts"
+      ],
+      "@civitas/connector-trust": [
+        "connectors/community/trust/src/index.ts"
+      ],
+      "@civitas/connector-twenty": [
+        "connectors/community/twenty/src/index.ts"
+      ],
+      "@civitas/connector-twilio": [
+        "connectors/community/twilio/src/index.ts"
+      ],
+      "@civitas/connector-twin-labs": [
+        "connectors/community/twin-labs/src/index.ts"
+      ],
+      "@civitas/connector-twitch": [
+        "connectors/community/twitch/src/index.ts"
+      ],
+      "@civitas/connector-twitter": [
+        "connectors/community/twitter/src/index.ts"
+      ],
+      "@civitas/connector-typeform": [
+        "connectors/community/typeform/src/index.ts"
+      ],
+      "@civitas/connector-typefully": [
+        "connectors/community/typefully/src/index.ts"
+      ],
+      "@civitas/connector-umami": [
+        "connectors/community/umami/src/index.ts"
+      ],
+      "@civitas/connector-upgradechat": [
+        "connectors/community/upgradechat/src/index.ts"
+      ],
+      "@civitas/connector-uptimerobot": [
+        "connectors/community/uptimerobot/src/index.ts"
+      ],
+      "@civitas/connector-uscreen": [
+        "connectors/community/uscreen/src/index.ts"
+      ],
+      "@civitas/connector-useinbox": [
+        "connectors/community/useinbox/src/index.ts"
+      ],
+      "@civitas/connector-uxsniff": [
+        "connectors/community/uxsniff/src/index.ts"
+      ],
+      "@civitas/connector-vadoo-ai": [
+        "connectors/community/vadoo-ai/src/index.ts"
+      ],
+      "@civitas/connector-validatedmails": [
+        "connectors/community/validatedmails/src/index.ts"
+      ],
+      "@civitas/connector-valyu": [
+        "connectors/community/valyu/src/index.ts"
+      ],
+      "@civitas/connector-vapi": [
+        "connectors/community/vapi/src/index.ts"
+      ],
+      "@civitas/connector-vbout": [
+        "connectors/community/vbout/src/index.ts"
+      ],
+      "@civitas/connector-vercel": [
+        "connectors/community/vercel/src/index.ts"
+      ],
+      "@civitas/connector-vero": [
+        "connectors/community/vero/src/index.ts"
+      ],
+      "@civitas/connector-videoask": [
+        "connectors/community/videoask/src/index.ts"
+      ],
+      "@civitas/connector-vidlab7": [
+        "connectors/community/vidlab7/src/index.ts"
+      ],
+      "@civitas/connector-vidnoz": [
+        "connectors/community/vidnoz/src/index.ts"
+      ],
+      "@civitas/connector-village": [
+        "connectors/community/village/src/index.ts"
+      ],
+      "@civitas/connector-vimeo": [
+        "connectors/community/vimeo/src/index.ts"
+      ],
+      "@civitas/connector-visible": [
+        "connectors/community/visible/src/index.ts"
+      ],
+      "@civitas/connector-vlm-run": [
+        "connectors/community/vlm-run/src/index.ts"
+      ],
+      "@civitas/connector-voipstudio": [
+        "connectors/community/voipstudio/src/index.ts"
+      ],
+      "@civitas/connector-vouchery-io": [
+        "connectors/community/vouchery-io/src/index.ts"
+      ],
+      "@civitas/connector-vtex": [
+        "connectors/community/vtex/src/index.ts"
+      ],
+      "@civitas/connector-vtiger": [
+        "connectors/community/vtiger/src/index.ts"
+      ],
+      "@civitas/connector-wafeq": [
+        "connectors/community/wafeq/src/index.ts"
+      ],
+      "@civitas/connector-waitwhile": [
+        "connectors/community/waitwhile/src/index.ts"
+      ],
+      "@civitas/connector-wayfront": [
+        "connectors/community/wayfront/src/index.ts"
+      ],
+      "@civitas/connector-wealthbox": [
+        "connectors/community/wealthbox/src/index.ts"
+      ],
+      "@civitas/connector-webex": [
+        "connectors/community/webex/src/index.ts"
+      ],
+      "@civitas/connector-webflow": [
+        "connectors/community/webflow/src/index.ts"
+      ],
+      "@civitas/connector-webling": [
+        "connectors/community/webling/src/index.ts"
+      ],
+      "@civitas/connector-webscraping-ai": [
+        "connectors/community/webscraping-ai/src/index.ts"
+      ],
+      "@civitas/connector-wedof": [
+        "connectors/community/wedof/src/index.ts"
+      ],
+      "@civitas/connector-week-done": [
+        "connectors/community/week-done/src/index.ts"
+      ],
+      "@civitas/connector-weekdone": [
+        "connectors/community/weekdone/src/index.ts"
+      ],
+      "@civitas/connector-what-converts": [
+        "connectors/community/what-converts/src/index.ts"
+      ],
+      "@civitas/connector-whatsable": [
+        "connectors/community/whatsable/src/index.ts"
+      ],
+      "@civitas/connector-whatsapp": [
+        "connectors/community/whatsapp/src/index.ts"
+      ],
+      "@civitas/connector-whatsscale": [
+        "connectors/community/whatsscale/src/index.ts"
+      ],
+      "@civitas/connector-wistia": [
+        "connectors/community/wistia/src/index.ts"
+      ],
+      "@civitas/connector-wonderchat": [
+        "connectors/community/wonderchat/src/index.ts"
+      ],
+      "@civitas/connector-woocommerce": [
+        "connectors/community/woocommerce/src/index.ts"
+      ],
+      "@civitas/connector-woodpecker": [
+        "connectors/community/woodpecker/src/index.ts"
+      ],
+      "@civitas/connector-wootric": [
+        "connectors/community/wootric/src/index.ts"
+      ],
+      "@civitas/connector-wordpress": [
+        "connectors/community/wordpress/src/index.ts"
+      ],
+      "@civitas/connector-workable": [
+        "connectors/community/workable/src/index.ts"
+      ],
+      "@civitas/connector-workday": [
+        "connectors/community/workday/src/index.ts"
+      ],
+      "@civitas/connector-wrike": [
+        "connectors/community/wrike/src/index.ts"
+      ],
+      "@civitas/connector-writesonic-bulk": [
+        "connectors/community/writesonic-bulk/src/index.ts"
+      ],
+      "@civitas/connector-wufoo": [
+        "connectors/community/wufoo/src/index.ts"
+      ],
+      "@civitas/connector-xero": [
+        "connectors/community/xero/src/index.ts"
+      ],
+      "@civitas/connector-xquik": [
+        "connectors/community/xquik/src/index.ts"
+      ],
+      "@civitas/connector-youcanbookme": [
+        "connectors/community/youcanbookme/src/index.ts"
+      ],
+      "@civitas/connector-youform": [
+        "connectors/community/youform/src/index.ts"
+      ],
+      "@civitas/connector-youtrack": [
+        "connectors/community/youtrack/src/index.ts"
+      ],
+      "@civitas/connector-youtube": [
+        "connectors/community/youtube/src/index.ts"
+      ],
+      "@civitas/connector-zagomail": [
+        "connectors/community/zagomail/src/index.ts"
+      ],
+      "@civitas/connector-zendesk": [
+        "connectors/community/zendesk/src/index.ts"
+      ],
+      "@civitas/connector-zendesk-sell": [
+        "connectors/community/zendesk-sell/src/index.ts"
+      ],
+      "@civitas/connector-zeplin": [
+        "connectors/community/zeplin/src/index.ts"
+      ],
+      "@civitas/connector-zerobounce": [
+        "connectors/community/zerobounce/src/index.ts"
+      ],
+      "@civitas/connector-zoho-bookings": [
+        "connectors/community/zoho-bookings/src/index.ts"
+      ],
+      "@civitas/connector-zoho-books": [
+        "connectors/community/zoho-books/src/index.ts"
+      ],
+      "@civitas/connector-zoho-campaigns": [
+        "connectors/community/zoho-campaigns/src/index.ts"
+      ],
+      "@civitas/connector-zoho-crm": [
+        "connectors/community/zoho-crm/src/index.ts"
+      ],
+      "@civitas/connector-zoho-desk": [
+        "connectors/community/zoho-desk/src/index.ts"
+      ],
+      "@civitas/connector-zoho-invoice": [
+        "connectors/community/zoho-invoice/src/index.ts"
+      ],
+      "@civitas/connector-zoho-mail": [
+        "connectors/community/zoho-mail/src/index.ts"
+      ],
+      "@civitas/connector-zoo": [
+        "connectors/community/zoo/src/index.ts"
+      ],
+      "@civitas/connector-zoom": [
+        "connectors/community/zoom/src/index.ts"
+      ],
+      "@civitas/connector-zuora": [
+        "connectors/community/zuora/src/index.ts"
+      ]
+    },
+    "resolveJsonModule": true
+  },
+  "exclude": [
+    "node_modules",
+    "tmp"
+  ]
+}

@@ -1,0 +1,5 @@
+# pieces-data-mapper
+
+## Building
+
+Run `turbo run build --filter=@civitas/connector-data-mapper` to build the library.

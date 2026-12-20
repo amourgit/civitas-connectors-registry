@@ -1,0 +1,217 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import type { Action, Piece, Trigger } from '@civitas/connector-sdk'
+import { RegistryError } from './errors'
+
+export type CatalogEntry = {
+  /** Nom court du connecteur (ex: "slack"), identique au nom du dossier. */
+  name: string
+  /** Nom du paquet npm (ex: "@civitas/connector-slack"). */
+  packageName: string
+  version: string
+  group: 'core' | 'community' | 'custom' | 'external'
+  directory: string
+  main: string
+}
+
+export type ConnectorModule = Record<string, unknown>
+
+type Loader = () => Piece<any> | Promise<Piece<any>> // eslint-disable-line @typescript-eslint/no-explicit-any
+
+export type RegistryOptions = {
+  /** Remplace le préfixe des logos (ex: servir les images depuis votre propre CDN). */
+  assetsBaseUrl?: string
+  /** Préfixe d'origine des logos dans les connecteurs. */
+  originalAssetsBaseUrl?: string
+  /** Dossier du catalogue statique (index.json + connectors/<nom>.json). Détecté automatiquement à la racine du dépôt. */
+  catalogDir?: string
+}
+
+const ORIGINAL_ASSETS = 'https://cdn.activepieces.com/pieces/'
+
+export function isPiece(value: unknown): value is Piece<any> { // eslint-disable-line @typescript-eslint/no-explicit-any
+  return !!value && typeof value === 'object' && typeof (value as Piece).metadata === 'function' && typeof (value as Piece).actions === 'function'
+}
+
+export function jsonSafe(value: unknown): unknown {
+  const text = JSON.stringify(value, (_key, v) => (typeof v === 'function' ? undefined : v))
+  return text === undefined ? undefined : JSON.parse(text)
+}
+
+function serializeProps(props: Record<string, any> | undefined) { // eslint-disable-line @typescript-eslint/no-explicit-any
+  const out: Record<string, unknown> = {}
+  for (const [key, prop] of Object.entries(props ?? {})) {
+    const dynamic = typeof prop?.options === 'function' || typeof prop?.props === 'function'
+    out[key] = { ...(jsonSafe(prop) as object), ...(dynamic ? { dynamic: true } : {}) }
+  }
+  return out
+}
+
+export class ConnectorRegistry {
+  private readonly entries = new Map<string, CatalogEntry>()
+  private readonly loaders = new Map<string, Loader>()
+  private readonly cache = new Map<string, Piece<any>>() // eslint-disable-line @typescript-eslint/no-explicit-any
+  private catalogDir?: string
+  constructor(private readonly options: RegistryOptions = {}) {
+    this.catalogDir = options.catalogDir
+  }
+
+  /** Découvre les connecteurs dans un ou plusieurs dossiers `connectors/<groupe>/<nom>/package.json`. */
+  static fromDirectories(roots: string[], options: RegistryOptions = {}): ConnectorRegistry {
+    const registry = new ConnectorRegistry(options)
+    for (const root of roots) registry.scan(resolve(root))
+    return registry
+  }
+
+  /** Découvre les connecteurs à partir de la racine du dépôt (dossiers core/ et community/). */
+  static fromRepositoryRoot(root: string, options: RegistryOptions = {}): ConnectorRegistry {
+    const dir = existsSync(join(root, 'connectors')) ? join(root, 'connectors') : root
+    const catalogDir = options.catalogDir ?? (existsSync(join(root, 'catalog', 'index.json')) ? join(root, 'catalog') : undefined)
+    return ConnectorRegistry.fromDirectories([dir], { ...options, catalogDir })
+  }
+
+  scan(root: string): void {
+    for (const group of readdirSync(root, { withFileTypes: true })) {
+      if (!group.isDirectory()) continue
+      const groupDir = join(root, group.name)
+      if (existsSync(join(groupDir, 'package.json'))) {
+        this.addDirectory(groupDir, 'external')
+        continue
+      }
+      for (const c of readdirSync(groupDir, { withFileTypes: true })) {
+        if (c.isDirectory() && existsSync(join(groupDir, c.name, 'package.json'))) {
+          this.addDirectory(join(groupDir, c.name), group.name === 'core' || group.name === 'community' || group.name === 'custom' ? group.name : 'external')
+        }
+      }
+    }
+  }
+
+  private addDirectory(directory: string, group: CatalogEntry['group']): void {
+    const pkg = JSON.parse(readFileSync(join(directory, 'package.json'), 'utf8')) as { name: string; version: string; main?: string }
+    const name = pkg.name.replace(/^@[^/]+\/connector-/, '')
+    this.entries.set(name, { name, packageName: pkg.name, version: pkg.version, group, directory, main: join(directory, pkg.main ?? './dist/src/index.js') })
+  }
+
+  /** Enregistre un connecteur déjà instancié (tests, connecteurs maison). */
+  register(name: string, piece: Piece<any> | Loader, info: Partial<CatalogEntry> = {}): void { // eslint-disable-line @typescript-eslint/no-explicit-any
+    this.entries.set(name, { name, packageName: info.packageName ?? name, version: info.version ?? '0.0.0', group: info.group ?? 'external', directory: info.directory ?? '', main: info.main ?? '' })
+    this.loaders.set(name, typeof piece === 'function' ? piece : () => piece)
+    this.cache.delete(name)
+  }
+
+  list(): CatalogEntry[] {
+    return [...this.entries.values()].sort((a, b) => a.name.localeCompare(b.name))
+  }
+
+  has(name: string): boolean {
+    return this.entries.has(name)
+  }
+
+  get size(): number {
+    return this.entries.size
+  }
+
+  async load(name: string): Promise<Piece<any>> { // eslint-disable-line @typescript-eslint/no-explicit-any
+    const cached = this.cache.get(name)
+    if (cached) return cached
+    const entry = this.entries.get(name)
+    if (!entry) throw new RegistryError('CONNECTOR_NOT_FOUND', `Connecteur inconnu : ${name}`)
+    const loader = this.loaders.get(name)
+    let piece: unknown
+    if (loader) {
+      piece = await loader()
+    } else {
+      if (!existsSync(entry.main)) {
+        throw new RegistryError('CONNECTOR_NOT_FOUND', `Connecteur "${name}" non compilé (${entry.main} introuvable). Lancez "bun run build".`)
+      }
+      const mod = require(entry.main) as ConnectorModule // eslint-disable-line @typescript-eslint/no-var-requires
+      piece = Object.values(mod).find(isPiece)
+    }
+    if (!isPiece(piece)) throw new RegistryError('CONNECTOR_NOT_FOUND', `Le module "${name}" n'exporte aucun connecteur`)
+    this.cache.set(name, piece)
+    return piece
+  }
+
+  async getAction(name: string, action: string): Promise<{ piece: Piece<any>; action: Action }> { // eslint-disable-line @typescript-eslint/no-explicit-any
+    const piece = await this.load(name)
+    const found = piece.getAction(action)
+    if (!found) throw new RegistryError('ACTION_NOT_FOUND', `Action inconnue : ${name}/${action}`)
+    return { piece, action: found }
+  }
+
+  async getTrigger(name: string, trigger: string): Promise<{ piece: Piece<any>; trigger: Trigger }> { // eslint-disable-line @typescript-eslint/no-explicit-any
+    const piece = await this.load(name)
+    const found = piece.getTrigger(trigger)
+    if (!found) throw new RegistryError('TRIGGER_NOT_FOUND', `Trigger inconnu : ${name}/${trigger}`)
+    return { piece, trigger: found }
+  }
+
+  private logo(url: string): string {
+    const to = this.options.assetsBaseUrl
+    const from = this.options.originalAssetsBaseUrl ?? ORIGINAL_ASSETS
+    return to && url.startsWith(from) ? to.replace(/\/?$/, '/') + url.slice(from.length) : url
+  }
+
+  /** Métadonnées sérialisables (JSON) d'un connecteur : auth, actions, triggers et leurs propriétés. */
+  async describe(name: string) {
+    const entry = this.entries.get(name)
+    if (!entry) throw new RegistryError('CONNECTOR_NOT_FOUND', `Connecteur inconnu : ${name}`)
+    const staticFile = this.catalogDir && !this.loaders.has(name) ? join(this.catalogDir, 'connectors', `${name}.json`) : undefined
+    if (staticFile && existsSync(staticFile)) {
+      const doc = JSON.parse(readFileSync(staticFile, 'utf8')) as { logoUrl: string }
+      return { ...doc, logoUrl: this.logo(doc.logoUrl) } as unknown as Awaited<ReturnType<ConnectorRegistry['describeLive']>>
+    }
+    return this.describeLive(name)
+  }
+
+  /** Charge réellement le connecteur et calcule ses métadonnées (ignore le catalogue statique). */
+  async describeLive(name: string) {
+    const entry = this.entries.get(name)
+    if (!entry) throw new RegistryError('CONNECTOR_NOT_FOUND', `Connecteur inconnu : ${name}`)
+    const piece = await this.load(name)
+    const meta = piece.metadata()
+    const actions = Object.values(meta.actions).map((a: any) => ({ // eslint-disable-line @typescript-eslint/no-explicit-any
+      name: a.name, displayName: a.displayName, description: a.description, requireAuth: a.requireAuth,
+      classification: a.classification, props: serializeProps(a.props),
+    }))
+    const triggers = Object.values(meta.triggers).map((t: any) => ({ // eslint-disable-line @typescript-eslint/no-explicit-any
+      name: t.name, displayName: t.displayName, description: t.description, type: t.type, requireAuth: t.requireAuth,
+      props: serializeProps(t.props), sampleData: jsonSafe(t.sampleData),
+    }))
+    return {
+      name,
+      packageName: entry.packageName,
+      version: entry.version,
+      group: entry.group,
+      displayName: meta.displayName,
+      description: meta.description,
+      logoUrl: this.logo(meta.logoUrl),
+      categories: meta.categories,
+      authors: meta.authors,
+      deprecated: meta.deprecated ?? false,
+      auth: jsonSafe(meta.auth),
+      actions,
+      triggers,
+    }
+  }
+
+  /** Résumés de tous les connecteurs (lecture du catalogue statique si présent : aucun connecteur n'est chargé). */
+  async summaries() {
+    const index = this.catalogDir ? join(this.catalogDir, 'index.json') : undefined
+    if (index && existsSync(index)) {
+      const { items } = JSON.parse(readFileSync(index, 'utf8')) as { items: Array<{ name: string; logoUrl: string }> }
+      return items.filter((i) => this.entries.has(i.name)).map((i) => ({ ...i, logoUrl: this.logo(i.logoUrl) })) as Array<Awaited<ReturnType<ConnectorRegistry['summarize']>>>
+    }
+    const all = await Promise.all(this.list().map((e) => this.summarize(e.name).catch(() => undefined)))
+    return all.filter((s): s is NonNullable<typeof s> => !!s)
+  }
+
+  /** Vue légère pour le catalogue (sans propriétés). */
+  async summarize(name: string) {
+    const d = await this.describe(name)
+    return {
+      name: d.name, displayName: d.displayName, description: d.description, logoUrl: d.logoUrl, categories: d.categories,
+      version: d.version, group: d.group, actions: d.actions.length, triggers: d.triggers.length,
+    }
+  }
+}

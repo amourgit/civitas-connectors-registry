@@ -1,0 +1,29 @@
+{
+  "name": "@civitas/connector-notion",
+  "version": "0.8.9",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "dependencies": {
+    "@civitas/connector-common": "workspace:*",
+    "@civitas/connector-sdk": "workspace:*",
+    "@notionhq/client": "2.2.14",
+    "@tryfabric/martian": "1.2.4",
+    "dayjs": "1.11.9",
+    "notion-to-md": "3.1.1",
+    "@civitas/connector-types": "workspace:*",
+    "@civitas/connector-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "tslib": "2.6.2",
+    "vitest": "5.0.5"
+  },
+  "overrides": {
+    "@notionhq/client": "2.2.14"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.lib.json && cp package.json dist/",
+    "bundle": "node ../../../../dist/packages/cli/src/index.js pieces bundle",
+    "lint": "eslint 'src/**/*.ts'",
+    "test": "vitest run"
+  }
+}

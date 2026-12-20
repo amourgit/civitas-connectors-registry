@@ -1,0 +1,91 @@
+import type { AddressInfo } from 'node:net'
+import { math } from '@civitas/connector-math-helper'
+import { textHelper } from '@civitas/connector-text-helper'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { ConnectorRegistry, ConnectorRuntime, createRegistryServer, RegistryError } from '../src'
+import path from 'node:path'
+
+const repoRoot = path.resolve(__dirname, '../../..')
+
+describe('discovery', () => {
+  it('découvre les 779 connecteurs du dépôt sans les charger', () => {
+    const registry = ConnectorRegistry.fromRepositoryRoot(repoRoot)
+    expect(registry.size).toBe(779)
+    expect(registry.has('slack')).toBe(true)
+    expect(registry.has('math-helper')).toBe(true)
+    expect(registry.list().find((e) => e.name === 'slack')?.packageName).toBe('@civitas/connector-slack')
+  })
+})
+
+describe('production (dist + catalogue statique)', () => {
+  const registry = ConnectorRegistry.fromRepositoryRoot(repoRoot)
+  it('liste les 779 résumés sans charger les connecteurs', async () => {
+    expect((await registry.summaries()).length).toBe(779)
+  })
+  it('décrit depuis le catalogue et en direct de façon identique', async () => {
+    const fromCatalog = await registry.describe('slack')
+    const live = await registry.describeLive('slack')
+    expect(fromCatalog.actions.length).toBe(live.actions.length)
+    expect(fromCatalog.displayName).toBe(live.displayName)
+  })
+  it('exécute une action d\'un connecteur compilé', async () => {
+    const r = await new ConnectorRuntime(registry).executeAction({ connector: 'math-helper', action: 'addition_math', input: { first_number: 1, second_number: 2 } })
+    expect(r.output).toBe(3)
+  })
+})
+
+describe('runtime', () => {
+  const registry = new ConnectorRegistry({ assetsBaseUrl: 'https://assets.example.org/c/' })
+  registry.register('math-helper', math)
+  registry.register('text-helper', textHelper)
+  const runtime = new ConnectorRuntime(registry)
+
+  it('décrit un connecteur en JSON sérialisable', async () => {
+    const d = await registry.describe('math-helper')
+    expect(d.actions.map((a) => a.name)).toContain('addition_math')
+    expect(JSON.stringify(d).length).toBeGreaterThan(100)
+    expect(d.logoUrl.startsWith('https://assets.example.org/c/')).toBe(true)
+  })
+
+  it('exécute une action', async () => {
+    const r = await runtime.executeAction({ connector: 'math-helper', action: 'addition_math', input: { first_number: 2, second_number: 40 } })
+    expect(r.output).toBe(42)
+  })
+
+  it('refuse une entrée incomplète', async () => {
+    await expect(runtime.executeAction({ connector: 'math-helper', action: 'addition_math', input: { first_number: 2 } })).rejects.toMatchObject({ code: 'INVALID_INPUT' })
+  })
+
+  it('signale connecteur et action inconnus', async () => {
+    await expect(runtime.executeAction({ connector: 'nope', action: 'x' })).rejects.toBeInstanceOf(RegistryError)
+    await expect(runtime.executeAction({ connector: 'math-helper', action: 'nope' })).rejects.toMatchObject({ code: 'ACTION_NOT_FOUND' })
+  })
+})
+
+describe('API HTTP', () => {
+  const registry = new ConnectorRegistry()
+  registry.register('math-helper', math)
+  const server = createRegistryServer(new ConnectorRuntime(registry), { apiKey: 'secret' })
+  let base = ''
+  beforeAll(async () => {
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
+    base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
+  })
+  afterAll(() => new Promise<void>((resolve) => server.close(() => resolve())))
+
+  it('/health est public', async () => {
+    const res = await fetch(`${base}/health`)
+    expect(res.status).toBe(200)
+  })
+  it('exige la clé API', async () => {
+    expect((await fetch(`${base}/connectors`)).status).toBe(401)
+  })
+  it('liste, décrit et exécute', async () => {
+    const h = { 'x-api-key': 'secret', 'content-type': 'application/json' }
+    const list = await (await fetch(`${base}/connectors`, { headers: h })).json() as { total: number }
+    expect(list.total).toBe(1)
+    const run = await fetch(`${base}/connectors/math-helper/actions/multiplication_math/run`, { method: 'POST', headers: h, body: JSON.stringify({ input: { first_number: 6, second_number: 7 } }) })
+    expect(((await run.json()) as { output: number }).output).toBe(42)
+    expect((await fetch(`${base}/connectors/zzz`, { headers: h })).status).toBe(404)
+  })
+})

@@ -1,0 +1,23 @@
+{
+  "name": "@civitas/connector-registry",
+  "version": "1.0.0",
+  "description": "Registre de connecteurs autonome : découverte, métadonnées, exécution d'actions/triggers et API HTTP",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "bin": { "connector-registry": "./dist/src/cli.js" },
+  "scripts": {
+    "build": "tsc -p tsconfig.lib.json && cp package.json dist/",
+    "lint": "eslint 'src/**/*.ts'",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@civitas/connector-sdk": "workspace:*",
+    "@civitas/connector-common": "workspace:*",
+    "@civitas/connector-types": "workspace:*",
+    "@civitas/connector-utils": "workspace:*",
+    "tslib": "2.6.2"
+  },
+  "devDependencies": { "vitest": "5.0.5" }
+}
