@@ -23,6 +23,7 @@ export const PieceBase = z.object({
   version: z.string(),
   categories: z.optional(z.array(z.enum(PieceCategory))),
   minimumSupportedRelease: z.optional(z.string()),
+  requires: z.optional(z.array(z.string())),
   maximumSupportedRelease: z.optional(z.string()),
   deprecated: z.optional(z.boolean()),
   i18n: I18nForPiece,
@@ -41,6 +42,7 @@ export type PieceBase = {
   version: string;
   categories?: PieceCategory[];
   minimumSupportedRelease?: string;
+  requires?: string[];
   maximumSupportedRelease?: string;
   deprecated?: boolean;
   i18n?: Partial<Record<LocalesEnum, Record<string, string>>>

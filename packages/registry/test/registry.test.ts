@@ -87,5 +87,10 @@ describe('API HTTP', () => {
     const run = await fetch(`${base}/connectors/math-helper/actions/multiplication_math/run`, { method: 'POST', headers: h, body: JSON.stringify({ input: { first_number: 6, second_number: 7 } }) })
     expect(((await run.json()) as { output: number }).output).toBe(42)
     expect((await fetch(`${base}/connectors/zzz`, { headers: h })).status).toBe(404)
+    const detail = await (await fetch(`${base}/connectors/math-helper`, { headers: h })).json() as { availability: { status: string }; requires: string[] }
+    expect(detail.availability.status).toBe('available')
+    expect(Array.isArray(detail.requires)).toBe(true)
+    const onlyUnavailable = await (await fetch(`${base}/connectors?available=false`, { headers: h })).json() as { total: number }
+    expect(onlyUnavailable.total).toBe(0)
   })
 })

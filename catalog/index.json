@@ -13,6 +13,9 @@
    ],
    "version": "0.1.7",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 75,
    "triggers": 0,
    "auth": [
@@ -30,6 +33,10 @@
    ],
    "version": "0.3.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 45,
    "triggers": 13,
    "auth": [
@@ -46,6 +53,9 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 15,
    "triggers": 1,
    "auth": [
@@ -63,6 +73,10 @@
    ],
    "version": "0.3.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 8,
    "triggers": 2,
    "auth": [
@@ -77,6 +91,7 @@
    "categories": [],
    "version": "0.3.2",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 0,
    "auth": [
@@ -93,6 +108,7 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 9,
    "triggers": 2,
    "auth": [
@@ -109,6 +125,7 @@
    ],
    "version": "0.2.2",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -125,6 +142,7 @@
    ],
    "version": "0.1.12",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 2,
    "auth": [
@@ -142,6 +160,11 @@
    ],
    "version": "0.16.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "legacy:host-api"
+   ],
    "actions": 6,
    "triggers": 0,
    "auth": []
@@ -158,6 +181,7 @@
    ],
    "version": "0.2.8",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -175,6 +199,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 8,
    "auth": [
@@ -191,6 +216,7 @@
    ],
    "version": "0.2.8",
    "group": "community",
+   "requires": [],
    "actions": 17,
    "triggers": 0,
    "auth": [
@@ -207,6 +233,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -224,6 +251,10 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 8,
    "triggers": 5,
    "auth": [
@@ -240,6 +271,9 @@
    ],
    "version": "0.2.2",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 10,
    "triggers": 1,
    "auth": [
@@ -256,6 +290,9 @@
    ],
    "version": "0.11.2",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 34,
    "triggers": 2,
    "auth": [
@@ -270,6 +307,7 @@
    "categories": [],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 12,
    "triggers": 0,
    "auth": [
@@ -287,6 +325,9 @@
    ],
    "version": "0.4.2",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 16,
    "triggers": 0,
    "auth": [
@@ -303,6 +344,7 @@
    ],
    "version": "0.2.3",
    "group": "community",
+   "requires": [],
    "actions": 10,
    "triggers": 0,
    "auth": [
@@ -319,6 +361,7 @@
    ],
    "version": "0.3.2",
    "group": "community",
+   "requires": [],
    "actions": 8,
    "triggers": 0,
    "auth": [
@@ -335,6 +378,10 @@
    ],
    "version": "0.3.3",
    "group": "community",
+   "requires": [
+    "kv",
+    "files"
+   ],
    "actions": 5,
    "triggers": 1,
    "auth": [
@@ -351,6 +398,11 @@
    ],
    "version": "0.5.3",
    "group": "community",
+   "requires": [
+    "files",
+    "identity:oidc",
+    "legacy:host-api"
+   ],
    "actions": 35,
    "triggers": 0,
    "auth": [
@@ -368,6 +420,10 @@
    ],
    "version": "0.0.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "legacy:host-api"
+   ],
    "actions": 3,
    "triggers": 1,
    "auth": [
@@ -386,6 +442,11 @@
    ],
    "version": "0.0.4",
    "group": "community",
+   "requires": [
+    "kv",
+    "identity:oidc",
+    "legacy:host-api"
+   ],
    "actions": 5,
    "triggers": 2,
    "auth": [
@@ -403,6 +464,11 @@
    ],
    "version": "0.9.2",
    "group": "community",
+   "requires": [
+    "files",
+    "identity:oidc",
+    "legacy:host-api"
+   ],
    "actions": 19,
    "triggers": 1,
    "auth": [
@@ -420,6 +486,10 @@
    ],
    "version": "0.2.3",
    "group": "community",
+   "requires": [
+    "identity:oidc",
+    "legacy:host-api"
+   ],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -435,6 +505,7 @@
    "categories": [],
    "version": "0.1.9",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 0,
    "auth": [
@@ -449,6 +520,7 @@
    "categories": [],
    "version": "0.2.1",
    "group": "community",
+   "requires": [],
    "actions": 10,
    "triggers": 0,
    "auth": [
@@ -463,6 +535,9 @@
    "categories": [],
    "version": "0.2.7",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 17,
    "triggers": 1,
    "auth": [
@@ -479,6 +554,10 @@
    ],
    "version": "0.4.7",
    "group": "community",
+   "requires": [
+    "identity:oidc",
+    "legacy:host-api"
+   ],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -496,6 +575,7 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -510,6 +590,10 @@
    "categories": [],
    "version": "0.3.8",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 377,
    "triggers": 1,
    "auth": [
@@ -524,6 +608,10 @@
    "categories": [],
    "version": "0.1.9",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 0,
    "triggers": 1,
    "auth": [
@@ -538,6 +626,10 @@
    "categories": [],
    "version": "0.1.9",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 0,
    "triggers": 1,
    "auth": [
@@ -554,6 +646,7 @@
    ],
    "version": "0.1.3",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 2,
    "auth": [
@@ -570,6 +663,11 @@
    ],
    "version": "0.4.8",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 38,
    "triggers": 2,
    "auth": [
@@ -586,6 +684,7 @@
    ],
    "version": "0.5.9",
    "group": "community",
+   "requires": [],
    "actions": 12,
    "triggers": 1,
    "auth": [
@@ -603,6 +702,7 @@
    ],
    "version": "0.4.2",
    "group": "community",
+   "requires": [],
    "actions": 13,
    "triggers": 0,
    "auth": [
@@ -617,6 +717,7 @@
    "categories": [],
    "version": "0.3.2",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 0,
    "auth": [
@@ -633,6 +734,7 @@
    ],
    "version": "0.2.8",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 2,
    "auth": [
@@ -649,6 +751,7 @@
    ],
    "version": "0.8.6",
    "group": "community",
+   "requires": [],
    "actions": 126,
    "triggers": 0,
    "auth": [
@@ -663,6 +766,7 @@
    "categories": [],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -677,6 +781,10 @@
    "categories": [],
    "version": "0.1.10",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 4,
    "triggers": 3,
    "auth": [
@@ -693,6 +801,10 @@
    ],
    "version": "0.2.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 8,
    "triggers": 1,
    "auth": [
@@ -710,6 +822,9 @@
    ],
    "version": "0.1.16",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 6,
    "triggers": 3,
    "auth": [
@@ -726,6 +841,9 @@
    ],
    "version": "1.2.2",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 14,
    "triggers": 0,
    "auth": [
@@ -742,6 +860,11 @@
    ],
    "version": "0.4.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 92,
    "triggers": 5,
    "auth": [
@@ -756,6 +879,9 @@
    "categories": [],
    "version": "0.1.10",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 5,
    "triggers": 3,
    "auth": [
@@ -772,6 +898,7 @@
    ],
    "version": "0.0.10",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -786,6 +913,9 @@
    "categories": [],
    "version": "0.1.9",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 3,
    "triggers": 4,
    "auth": [
@@ -802,6 +932,11 @@
    ],
    "version": "0.3.8",
    "group": "community",
+   "requires": [
+    "files",
+    "identity:oidc",
+    "legacy:host-api"
+   ],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -819,6 +954,9 @@
    ],
    "version": "0.3.11",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 17,
    "triggers": 3,
    "auth": [
@@ -833,6 +971,9 @@
    "categories": [],
    "version": "0.1.12",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 9,
    "triggers": 0,
    "auth": [
@@ -850,6 +991,7 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -866,6 +1008,10 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 6,
    "triggers": 2,
    "auth": [
@@ -880,6 +1026,7 @@
    "categories": [],
    "version": "0.3.2",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -896,6 +1043,9 @@
    ],
    "version": "0.1.10",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 2,
    "triggers": 1,
    "auth": [
@@ -910,6 +1060,9 @@
    "categories": [],
    "version": "0.3.8",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 1,
    "triggers": 1,
    "auth": [
@@ -926,6 +1079,9 @@
    ],
    "version": "0.6.7",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 12,
    "triggers": 1,
    "auth": [
@@ -942,6 +1098,7 @@
    ],
    "version": "0.0.11",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -958,6 +1115,7 @@
    ],
    "version": "0.0.11",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -976,6 +1134,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 1,
    "auth": [
@@ -992,6 +1151,10 @@
    ],
    "version": "0.12.8",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 46,
    "triggers": 7,
    "auth": [
@@ -1008,6 +1171,9 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 5,
    "triggers": 1,
    "auth": [
@@ -1025,6 +1191,7 @@
    ],
    "version": "0.2.8",
    "group": "community",
+   "requires": [],
    "actions": 8,
    "triggers": 0,
    "auth": [
@@ -1041,6 +1208,11 @@
    ],
    "version": "0.6.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 30,
    "triggers": 4,
    "auth": [
@@ -1057,6 +1229,10 @@
    ],
    "version": "0.4.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "files"
+   ],
    "actions": 44,
    "triggers": 3,
    "auth": [
@@ -1073,6 +1249,10 @@
    ],
    "version": "0.3.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "files"
+   ],
    "actions": 127,
    "triggers": 7,
    "auth": [
@@ -1087,6 +1267,10 @@
    "categories": [],
    "version": "0.2.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 16,
    "triggers": 11,
    "auth": [
@@ -1103,6 +1287,10 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 34,
    "triggers": 9,
    "auth": [
@@ -1119,6 +1307,7 @@
    ],
    "version": "0.4.2",
    "group": "community",
+   "requires": [],
    "actions": 14,
    "triggers": 0,
    "auth": [
@@ -1133,6 +1322,7 @@
    "categories": [],
    "version": "0.0.12",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 1,
    "auth": [
@@ -1147,6 +1337,7 @@
    "categories": [],
    "version": "0.6.2",
    "group": "community",
+   "requires": [],
    "actions": 11,
    "triggers": 0,
    "auth": []
@@ -1162,6 +1353,7 @@
    ],
    "version": "0.0.1",
    "group": "community",
+   "requires": [],
    "actions": 17,
    "triggers": 0,
    "auth": [
@@ -1178,6 +1370,9 @@
    ],
    "version": "0.3.2",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 6,
    "triggers": 1,
    "auth": [
@@ -1194,6 +1389,7 @@
    ],
    "version": "0.2.8",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -1208,6 +1404,7 @@
    "categories": [],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 34,
    "triggers": 0,
    "auth": []
@@ -1222,6 +1419,9 @@
    ],
    "version": "0.3.2",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 40,
    "triggers": 6,
    "auth": [
@@ -1238,6 +1438,7 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -1254,6 +1455,7 @@
    ],
    "version": "0.1.6",
    "group": "community",
+   "requires": [],
    "actions": 11,
    "triggers": 0,
    "auth": [
@@ -1268,6 +1470,9 @@
    "categories": [],
    "version": "0.2.6",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 2,
    "triggers": 1,
    "auth": [
@@ -1284,6 +1489,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -1300,6 +1506,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 0,
    "auth": [
@@ -1316,6 +1523,10 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 1,
    "triggers": 3,
    "auth": [
@@ -1330,6 +1541,7 @@
    "categories": [],
    "version": "0.3.2",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 0,
    "auth": [
@@ -1344,6 +1556,7 @@
    "categories": [],
    "version": "0.2.9",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -1360,6 +1573,10 @@
    ],
    "version": "0.3.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 4,
    "triggers": 2,
    "auth": [
@@ -1376,6 +1593,9 @@
    ],
    "version": "0.3.2",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 19,
    "triggers": 0,
    "auth": [
@@ -1392,6 +1612,7 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": []
@@ -1406,6 +1627,10 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "files"
+   ],
    "actions": 15,
    "triggers": 3,
    "auth": [
@@ -1420,6 +1645,7 @@
    "categories": [],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 0,
    "auth": [
@@ -1436,6 +1662,7 @@
    ],
    "version": "0.1.10",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -1453,6 +1680,10 @@
    ],
    "version": "0.0.14",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 4,
    "triggers": 3,
    "auth": [
@@ -1469,6 +1700,10 @@
    ],
    "version": "0.6.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 26,
    "triggers": 3,
    "auth": [
@@ -1485,6 +1720,10 @@
    ],
    "version": "0.7.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 27,
    "triggers": 2,
    "auth": [
@@ -1501,6 +1740,9 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -1517,6 +1759,10 @@
    ],
    "version": "0.2.3",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 23,
    "triggers": 4,
    "auth": [
@@ -1533,6 +1779,7 @@
    ],
    "version": "0.2.4",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 4,
    "auth": [
@@ -1549,6 +1796,7 @@
    ],
    "version": "0.3.7",
    "group": "community",
+   "requires": [],
    "actions": 30,
    "triggers": 0,
    "auth": [
@@ -1563,6 +1811,10 @@
    "categories": [],
    "version": "0.2.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 31,
    "triggers": 4,
    "auth": [
@@ -1577,6 +1829,7 @@
    "categories": [],
    "version": "0.3.3",
    "group": "community",
+   "requires": [],
    "actions": 14,
    "triggers": 0,
    "auth": [
@@ -1593,6 +1846,9 @@
    ],
    "version": "0.2.3",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 15,
    "triggers": 0,
    "auth": [
@@ -1609,6 +1865,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 8,
    "triggers": 0,
    "auth": [
@@ -1623,6 +1880,7 @@
    "categories": [],
    "version": "0.1.10",
    "group": "community",
+   "requires": [],
    "actions": 9,
    "triggers": 0,
    "auth": [
@@ -1637,6 +1895,7 @@
    "categories": [],
    "version": "0.4.2",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -1653,6 +1912,7 @@
    ],
    "version": "0.1.6",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -1667,6 +1927,7 @@
    "categories": [],
    "version": "0.1.9",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -1683,6 +1944,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 12,
    "triggers": 0,
    "auth": [
@@ -1700,6 +1962,10 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 19,
    "triggers": 8,
    "auth": [
@@ -1717,6 +1983,10 @@
    ],
    "version": "0.5.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 12,
    "triggers": 3,
    "auth": [
@@ -1734,6 +2004,7 @@
    ],
    "version": "0.0.11",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -1750,6 +2021,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -1764,6 +2036,7 @@
    "categories": [],
    "version": "0.1.10",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -1780,6 +2053,7 @@
    ],
    "version": "0.3.2",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -1796,6 +2070,7 @@
    ],
    "version": "0.1.10",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -1812,6 +2087,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 2,
    "auth": [
@@ -1829,6 +2105,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -1843,6 +2120,9 @@
    "categories": [],
    "version": "0.2.7",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 2,
    "triggers": 1,
    "auth": [
@@ -1857,6 +2137,10 @@
    "categories": [],
    "version": "0.2.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 2,
    "triggers": 1,
    "auth": [
@@ -1871,6 +2155,10 @@
    "categories": [],
    "version": "0.1.9",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 7,
    "triggers": 2,
    "auth": [
@@ -1885,6 +2173,7 @@
    "categories": [],
    "version": "0.0.9",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": []
@@ -1897,6 +2186,7 @@
    "categories": [],
    "version": "0.3.2",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 2,
    "auth": [
@@ -1913,6 +2203,9 @@
    ],
    "version": "0.4.7",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 10,
    "triggers": 0,
    "auth": [
@@ -1929,6 +2222,7 @@
    ],
    "version": "0.9.5",
    "group": "community",
+   "requires": [],
    "actions": 12,
    "triggers": 0,
    "auth": [
@@ -1945,6 +2239,9 @@
    ],
    "version": "0.2.4",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 4,
    "triggers": 1,
    "auth": [
@@ -1961,6 +2258,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -1977,6 +2275,7 @@
    ],
    "version": "0.1.11",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -1993,6 +2292,7 @@
    ],
    "version": "0.0.12",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -2012,6 +2312,9 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 7,
    "triggers": 8,
    "auth": [
@@ -2028,6 +2331,10 @@
    ],
    "version": "0.3.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 10,
    "triggers": 1,
    "auth": [
@@ -2044,6 +2351,10 @@
    ],
    "version": "0.10.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 90,
    "triggers": 30,
    "auth": [
@@ -2058,6 +2369,10 @@
    "categories": [],
    "version": "0.3.10",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 97,
    "triggers": 3,
    "auth": [
@@ -2074,6 +2389,9 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 64,
    "triggers": 2,
    "auth": [
@@ -2088,6 +2406,10 @@
    "categories": [],
    "version": "0.3.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 46,
    "triggers": 3,
    "auth": [
@@ -2105,6 +2427,11 @@
    ],
    "version": "0.3.6",
    "group": "community",
+   "requires": [
+    "files",
+    "public-url",
+    "legacy:host-api"
+   ],
    "actions": 7,
    "triggers": 3,
    "auth": [
@@ -2121,6 +2448,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 70,
    "triggers": 2,
    "auth": [
@@ -2137,6 +2465,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -2153,6 +2482,7 @@
    ],
    "version": "0.3.9",
    "group": "community",
+   "requires": [],
    "actions": 41,
    "triggers": 1,
    "auth": [
@@ -2167,6 +2497,7 @@
    "categories": [],
    "version": "0.3.7",
    "group": "community",
+   "requires": [],
    "actions": 26,
    "triggers": 0,
    "auth": [
@@ -2184,6 +2515,10 @@
    ],
    "version": "0.4.5",
    "group": "community",
+   "requires": [
+    "files",
+    "public-url"
+   ],
    "actions": 14,
    "triggers": 2,
    "auth": [
@@ -2198,6 +2533,7 @@
    "categories": [],
    "version": "0.2.2",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -2214,6 +2550,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -2230,6 +2567,7 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 3,
    "auth": [
@@ -2246,6 +2584,9 @@
    ],
    "version": "0.4.9",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 123,
    "triggers": 5,
    "auth": [
@@ -2262,6 +2603,10 @@
    ],
    "version": "0.1.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 6,
    "triggers": 8,
    "auth": [
@@ -2278,6 +2623,10 @@
    ],
    "version": "0.4.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "files"
+   ],
    "actions": 29,
    "triggers": 3,
    "auth": [
@@ -2294,6 +2643,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -2310,6 +2660,7 @@
    ],
    "version": "0.1.12",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 1,
    "auth": [
@@ -2326,6 +2677,7 @@
    ],
    "version": "0.4.2",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -2342,6 +2694,9 @@
    ],
    "version": "0.0.8",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -2358,6 +2713,10 @@
    ],
    "version": "0.5.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 69,
    "triggers": 12,
    "auth": [
@@ -2375,6 +2734,10 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 20,
    "triggers": 11,
    "auth": [
@@ -2391,6 +2754,10 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 3,
    "triggers": 1,
    "auth": [
@@ -2405,6 +2772,10 @@
    "categories": [],
    "version": "0.2.10",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 10,
    "triggers": 2,
    "auth": [
@@ -2419,6 +2790,7 @@
    "categories": [],
    "version": "0.1.10",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -2435,6 +2807,7 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 13,
    "triggers": 1,
    "auth": [
@@ -2451,6 +2824,7 @@
    ],
    "version": "0.2.8",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 2,
    "auth": [
@@ -2467,6 +2841,9 @@
    ],
    "version": "0.1.7",
    "group": "core",
+   "requires": [
+    "files"
+   ],
    "actions": 7,
    "triggers": 0,
    "auth": []
@@ -2481,6 +2858,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 1,
    "auth": [
@@ -2497,6 +2875,9 @@
    ],
    "version": "0.6.4",
    "group": "core",
+   "requires": [
+    "files"
+   ],
    "actions": 12,
    "triggers": 0,
    "auth": []
@@ -2511,6 +2892,10 @@
    ],
    "version": "0.1.11",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 4,
    "triggers": 5,
    "auth": [
@@ -2527,6 +2912,10 @@
    ],
    "version": "0.6.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 3,
    "triggers": 1,
    "auth": [
@@ -2543,6 +2932,7 @@
    ],
    "version": "0.1.10",
    "group": "community",
+   "requires": [],
    "actions": 8,
    "triggers": 1,
    "auth": [
@@ -2559,6 +2949,7 @@
    ],
    "version": "0.1.10",
    "group": "community",
+   "requires": [],
    "actions": 17,
    "triggers": 0,
    "auth": [
@@ -2576,6 +2967,7 @@
    ],
    "version": "0.2.2",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -2592,6 +2984,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -2608,6 +3001,7 @@
    ],
    "version": "0.4.2",
    "group": "core",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": []
@@ -2622,6 +3016,7 @@
    ],
    "version": "0.1.1",
    "group": "core",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": []
@@ -2637,6 +3032,7 @@
    ],
    "version": "0.0.4",
    "group": "community",
+   "requires": [],
    "actions": 9,
    "triggers": 0,
    "auth": [
@@ -2653,6 +3049,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -2669,6 +3066,7 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 0,
    "auth": [
@@ -2683,6 +3081,7 @@
    "categories": [],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -2700,6 +3099,9 @@
    ],
    "version": "0.0.5",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 13,
    "triggers": 0,
    "auth": [
@@ -2716,6 +3118,7 @@
    ],
    "version": "0.2.6",
    "group": "core",
+   "requires": [],
    "actions": 9,
    "triggers": 0,
    "auth": []
@@ -2728,6 +3131,7 @@
    "categories": [],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -2744,6 +3148,9 @@
    ],
    "version": "0.3.10",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 33,
    "triggers": 0,
    "auth": [
@@ -2758,6 +3165,7 @@
    "categories": [],
    "version": "0.3.2",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -2774,6 +3182,7 @@
    ],
    "version": "0.2.2",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -2790,6 +3199,9 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 8,
    "triggers": 1,
    "auth": [
@@ -2806,6 +3218,9 @@
    ],
    "version": "0.2.1",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 3,
    "triggers": 3,
    "auth": [
@@ -2822,6 +3237,7 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 1,
    "auth": [
@@ -2838,6 +3254,7 @@
    ],
    "version": "0.1.6",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -2854,6 +3271,7 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -2870,6 +3288,7 @@
    ],
    "version": "0.1.7",
    "group": "community",
+   "requires": [],
    "actions": 11,
    "triggers": 0,
    "auth": [
@@ -2885,6 +3304,10 @@
    "categories": [],
    "version": "0.1.9",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 2,
    "triggers": 2,
    "auth": [
@@ -2899,6 +3322,10 @@
    "categories": [],
    "version": "0.3.9",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 38,
    "triggers": 9,
    "auth": [
@@ -2915,6 +3342,7 @@
    ],
    "version": "0.9.5",
    "group": "community",
+   "requires": [],
    "actions": 61,
    "triggers": 2,
    "auth": [
@@ -2931,6 +3359,11 @@
    ],
    "version": "0.4.1",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 57,
    "triggers": 5,
    "auth": [
@@ -2948,6 +3381,7 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [],
    "actions": 12,
    "triggers": 0,
    "auth": [
@@ -2965,6 +3399,7 @@
    ],
    "version": "0.2.8",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -2981,6 +3416,7 @@
    ],
    "version": "0.3.6",
    "group": "community",
+   "requires": [],
    "actions": 15,
    "triggers": 0,
    "auth": [
@@ -2997,6 +3433,9 @@
    ],
    "version": "0.2.9",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 3,
    "triggers": 1,
    "auth": [
@@ -3013,6 +3452,10 @@
    ],
    "version": "0.1.10",
    "group": "community",
+   "requires": [
+    "files",
+    "public-url"
+   ],
    "actions": 5,
    "triggers": 2,
    "auth": [
@@ -3027,6 +3470,11 @@
    "categories": [],
    "version": "0.3.10",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 8,
    "triggers": 11,
    "auth": [
@@ -3043,6 +3491,10 @@
    ],
    "version": "0.6.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 36,
    "triggers": 10,
    "auth": [
@@ -3059,6 +3511,10 @@
    ],
    "version": "0.10.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "files"
+   ],
    "actions": 40,
    "triggers": 1,
    "auth": [
@@ -3079,6 +3535,10 @@
    ],
    "version": "1.2.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 6,
    "triggers": 3,
    "auth": [
@@ -3096,6 +3556,9 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 6,
    "triggers": 2,
    "auth": [
@@ -3112,6 +3575,9 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 6,
    "triggers": 0,
    "auth": []
@@ -3127,6 +3593,7 @@
    ],
    "version": "0.3.2",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 0,
    "auth": [
@@ -3141,6 +3608,7 @@
    "categories": [],
    "version": "0.3.6",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 0,
    "auth": [
@@ -3157,6 +3625,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -3173,6 +3642,7 @@
    ],
    "version": "0.1.10",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 1,
    "auth": [
@@ -3189,6 +3659,7 @@
    ],
    "version": "0.3.2",
    "group": "community",
+   "requires": [],
    "actions": 13,
    "triggers": 0,
    "auth": [
@@ -3205,6 +3676,7 @@
    ],
    "version": "0.2.8",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -3221,6 +3693,7 @@
    ],
    "version": "0.3.8",
    "group": "community",
+   "requires": [],
    "actions": 11,
    "triggers": 0,
    "auth": [
@@ -3237,6 +3710,9 @@
    ],
    "version": "0.5.2",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 89,
    "triggers": 0,
    "auth": [
@@ -3254,6 +3730,9 @@
    ],
    "version": "0.3.2",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 28,
    "triggers": 0,
    "auth": [
@@ -3270,6 +3749,9 @@
    ],
    "version": "0.3.6",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 33,
    "triggers": 5,
    "auth": [
@@ -3286,6 +3768,7 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 26,
    "triggers": 0,
    "auth": [
@@ -3302,6 +3785,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -3316,6 +3800,7 @@
    "categories": [],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -3330,6 +3815,7 @@
    "categories": [],
    "version": "0.2.8",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -3347,6 +3833,10 @@
    ],
    "version": "0.4.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 12,
    "triggers": 1,
    "auth": [
@@ -3363,6 +3853,10 @@
    ],
    "version": "0.2.1",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 9,
    "triggers": 2,
    "auth": [
@@ -3379,6 +3873,7 @@
    ],
    "version": "0.5.7",
    "group": "community",
+   "requires": [],
    "actions": 9,
    "triggers": 1,
    "auth": [
@@ -3395,6 +3890,7 @@
    ],
    "version": "0.4.8",
    "group": "community",
+   "requires": [],
    "actions": 19,
    "triggers": 0,
    "auth": [
@@ -3411,6 +3907,9 @@
    ],
    "version": "0.2.8",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 25,
    "triggers": 4,
    "auth": [
@@ -3428,6 +3927,7 @@
    ],
    "version": "0.2.1",
    "group": "community",
+   "requires": [],
    "actions": 18,
    "triggers": 2,
    "auth": [
@@ -3444,6 +3944,10 @@
    ],
    "version": "0.4.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 14,
    "triggers": 1,
    "auth": [
@@ -3461,6 +3965,7 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 3,
    "auth": [
@@ -3477,6 +3982,9 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 8,
    "triggers": 2,
    "auth": [
@@ -3494,6 +4002,7 @@
    ],
    "version": "0.2.8",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 1,
    "auth": [
@@ -3510,6 +4019,11 @@
    ],
    "version": "0.7.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 16,
    "triggers": 5,
    "auth": [
@@ -3526,6 +4040,9 @@
    ],
    "version": "0.3.6",
    "group": "core",
+   "requires": [
+    "files"
+   ],
    "actions": 7,
    "triggers": 0,
    "auth": []
@@ -3541,6 +4058,9 @@
    ],
    "version": "0.1.4",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 7,
    "triggers": 0,
    "auth": [
@@ -3557,6 +4077,10 @@
    ],
    "version": "0.3.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 4,
    "triggers": 1,
    "auth": [
@@ -3573,6 +4097,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 12,
    "triggers": 1,
    "auth": [
@@ -3589,6 +4114,10 @@
    ],
    "version": "0.7.8",
    "group": "community",
+   "requires": [
+    "files",
+    "public-url"
+   ],
    "actions": 21,
    "triggers": 0,
    "auth": [
@@ -3605,6 +4134,11 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 23,
    "triggers": 2,
    "auth": [
@@ -3621,6 +4155,11 @@
    ],
    "version": "0.1.1",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 12,
    "triggers": 3,
    "auth": [
@@ -3637,6 +4176,7 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -3655,6 +4195,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -3671,6 +4212,7 @@
    ],
    "version": "0.1.7",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -3687,6 +4229,7 @@
    ],
    "version": "0.1.12",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 2,
    "auth": [
@@ -3703,6 +4246,7 @@
    ],
    "version": "0.3.8",
    "group": "community",
+   "requires": [],
    "actions": 42,
    "triggers": 0,
    "auth": [
@@ -3719,6 +4263,9 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 36,
    "triggers": 4,
    "auth": [
@@ -3735,6 +4282,11 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 37,
    "triggers": 8,
    "auth": [
@@ -3751,6 +4303,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 27,
    "triggers": 3,
    "auth": [
@@ -3767,6 +4320,10 @@
    ],
    "version": "0.4.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 25,
    "triggers": 3,
    "auth": [
@@ -3783,6 +4340,10 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 8,
    "triggers": 2,
    "auth": [
@@ -3799,6 +4360,10 @@
    ],
    "version": "0.0.10",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 0,
    "triggers": 16,
    "auth": [
@@ -3815,6 +4380,9 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 0,
    "triggers": 1,
    "auth": []
@@ -3829,6 +4397,9 @@
    ],
    "version": "0.1.7",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 0,
    "triggers": 1,
    "auth": []
@@ -3841,6 +4412,7 @@
    "categories": [],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 2,
    "auth": [
@@ -3855,6 +4427,9 @@
    "categories": [],
    "version": "0.1.9",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 10,
    "triggers": 4,
    "auth": [
@@ -3869,6 +4444,7 @@
    "categories": [],
    "version": "0.1.14",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 2,
    "auth": [
@@ -3885,6 +4461,10 @@
    ],
    "version": "0.3.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 1,
    "triggers": 3,
    "auth": [
@@ -3901,6 +4481,7 @@
    ],
    "version": "0.1.11",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 4,
    "auth": [
@@ -3917,6 +4498,7 @@
    ],
    "version": "0.3.8",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -3933,6 +4515,7 @@
    ],
    "version": "0.6.6",
    "group": "community",
+   "requires": [],
    "actions": 39,
    "triggers": 5,
    "auth": [
@@ -3949,6 +4532,10 @@
    ],
    "version": "0.3.3",
    "group": "community",
+   "requires": [
+    "kv",
+    "files"
+   ],
    "actions": 33,
    "triggers": 8,
    "auth": [
@@ -3965,6 +4552,7 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [],
    "actions": 9,
    "triggers": 2,
    "auth": [
@@ -3981,6 +4569,9 @@
    ],
    "version": "0.3.3",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 21,
    "triggers": 5,
    "auth": [
@@ -3995,6 +4586,7 @@
    "categories": [],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -4012,6 +4604,7 @@
    ],
    "version": "0.2.2",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -4028,6 +4621,10 @@
    ],
    "version": "0.1.12",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 1,
    "triggers": 1,
    "auth": [
@@ -4042,6 +4639,7 @@
    "categories": [],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -4058,6 +4656,7 @@
    ],
    "version": "0.5.2",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -4074,6 +4673,7 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -4091,6 +4691,10 @@
    ],
    "version": "0.4.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 69,
    "triggers": 6,
    "auth": [
@@ -4107,6 +4711,7 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -4125,6 +4730,7 @@
    ],
    "version": "0.1.13",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -4141,6 +4747,10 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 4,
    "triggers": 4,
    "auth": [
@@ -4157,6 +4767,10 @@
    ],
    "version": "0.12.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 93,
    "triggers": 14,
    "auth": [
@@ -4175,6 +4789,10 @@
    ],
    "version": "0.4.11",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 114,
    "triggers": 1,
    "auth": [
@@ -4191,6 +4809,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -4207,6 +4826,7 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -4224,6 +4844,10 @@
    ],
    "version": "0.19.11",
    "group": "community",
+   "requires": [
+    "kv",
+    "files"
+   ],
    "actions": 37,
    "triggers": 4,
    "auth": [
@@ -4241,6 +4865,7 @@
    ],
    "version": "0.1.4",
    "group": "community",
+   "requires": [],
    "actions": 11,
    "triggers": 0,
    "auth": [
@@ -4257,6 +4882,9 @@
    ],
    "version": "0.0.8",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 8,
    "triggers": 1,
    "auth": [
@@ -4273,6 +4901,7 @@
    ],
    "version": "0.1.10",
    "group": "community",
+   "requires": [],
    "actions": 10,
    "triggers": 4,
    "auth": [
@@ -4290,6 +4919,10 @@
    ],
    "version": "0.15.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 25,
    "triggers": 7,
    "auth": [
@@ -4307,6 +4940,12 @@
    ],
    "version": "0.2.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url",
+    "identity:oidc",
+    "legacy:host-api"
+   ],
    "actions": 12,
    "triggers": 2,
    "auth": [
@@ -4324,6 +4963,7 @@
    ],
    "version": "0.6.6",
    "group": "community",
+   "requires": [],
    "actions": 23,
    "triggers": 1,
    "auth": [
@@ -4340,6 +4980,9 @@
    ],
    "version": "0.7.8",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 43,
    "triggers": 1,
    "auth": [
@@ -4358,6 +5001,7 @@
    ],
    "version": "0.0.7",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -4375,6 +5019,10 @@
    ],
    "version": "0.14.8",
    "group": "community",
+   "requires": [
+    "kv",
+    "files"
+   ],
    "actions": 53,
    "triggers": 3,
    "auth": [
@@ -4392,6 +5040,9 @@
    ],
    "version": "0.9.5",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 4,
    "triggers": 1,
    "auth": [
@@ -4409,6 +5060,9 @@
    ],
    "version": "0.5.9",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 11,
    "triggers": 0,
    "auth": [
@@ -4425,6 +5079,7 @@
    ],
    "version": "0.6.6",
    "group": "community",
+   "requires": [],
    "actions": 18,
    "triggers": 1,
    "auth": [
@@ -4441,6 +5096,9 @@
    ],
    "version": "0.5.2",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 17,
    "triggers": 0,
    "auth": [
@@ -4455,6 +5113,7 @@
    "categories": [],
    "version": "0.0.11",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -4471,6 +5130,11 @@
    ],
    "version": "0.21.9",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 61,
    "triggers": 4,
    "auth": [
@@ -4486,6 +5150,9 @@
    "categories": [],
    "version": "0.4.9",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 35,
    "triggers": 0,
    "auth": [
@@ -4503,6 +5170,9 @@
    ],
    "version": "0.8.7",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 11,
    "triggers": 1,
    "auth": [
@@ -4519,6 +5189,7 @@
    ],
    "version": "0.0.8",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -4535,6 +5206,9 @@
    ],
    "version": "0.2.2",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -4551,6 +5225,10 @@
    ],
    "version": "0.0.3",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 9,
    "triggers": 3,
    "auth": [
@@ -4568,6 +5246,9 @@
    ],
    "version": "0.1.10",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 6,
    "triggers": 2,
    "auth": [
@@ -4584,6 +5265,7 @@
    ],
    "version": "0.1.6",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 0,
    "auth": [
@@ -4600,6 +5282,7 @@
    ],
    "version": "0.6.2",
    "group": "community",
+   "requires": [],
    "actions": 12,
    "triggers": 0,
    "auth": [
@@ -4616,6 +5299,7 @@
    ],
    "version": "0.1.10",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -4632,6 +5316,7 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 2,
    "auth": [
@@ -4648,6 +5333,7 @@
    ],
    "version": "0.1.1",
    "group": "core",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": []
@@ -4662,6 +5348,9 @@
    ],
    "version": "0.3.2",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 21,
    "triggers": 1,
    "auth": [
@@ -4678,6 +5367,7 @@
    ],
    "version": "0.1.7",
    "group": "community",
+   "requires": [],
    "actions": 8,
    "triggers": 6,
    "auth": [
@@ -4694,6 +5384,7 @@
    ],
    "version": "0.3.2",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -4710,6 +5401,9 @@
    ],
    "version": "0.1.10",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 6,
    "triggers": 5,
    "auth": [
@@ -4727,6 +5421,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 4,
    "auth": [
@@ -4743,6 +5438,11 @@
    ],
    "version": "0.4.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 28,
    "triggers": 2,
    "auth": [
@@ -4759,6 +5459,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -4775,6 +5476,9 @@
    ],
    "version": "0.6.6",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 11,
    "triggers": 0,
    "auth": [
@@ -4791,6 +5495,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 1,
    "auth": [
@@ -4805,6 +5510,7 @@
    "categories": [],
    "version": "0.6.2",
    "group": "community",
+   "requires": [],
    "actions": 12,
    "triggers": 0,
    "auth": []
@@ -4819,6 +5525,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 11,
    "triggers": 0,
    "auth": [
@@ -4835,6 +5542,7 @@
    ],
    "version": "0.1.6",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -4851,6 +5559,7 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -4867,6 +5576,10 @@
    ],
    "version": "0.3.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 46,
    "triggers": 5,
    "auth": [
@@ -4884,6 +5597,10 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 19,
    "triggers": 5,
    "auth": [
@@ -4900,6 +5617,10 @@
    ],
    "version": "0.3.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 24,
    "triggers": 4,
    "auth": [
@@ -4916,6 +5637,10 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 10,
    "triggers": 2,
    "auth": [
@@ -4932,6 +5657,9 @@
    ],
    "version": "0.1.7",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 5,
    "triggers": 2,
    "auth": [
@@ -4948,6 +5676,9 @@
    ],
    "version": "0.2.2",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 4,
    "triggers": 2,
    "auth": [
@@ -4964,6 +5695,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 46,
    "triggers": 0,
    "auth": [
@@ -4978,6 +5710,7 @@
    "categories": [],
    "version": "0.4.7",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -4994,6 +5727,7 @@
    ],
    "version": "0.13.8",
    "group": "core",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": []
@@ -5008,6 +5742,9 @@
    ],
    "version": "0.16.1",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 54,
    "triggers": 24,
    "auth": [
@@ -5025,6 +5762,7 @@
    ],
    "version": "0.3.6",
    "group": "community",
+   "requires": [],
    "actions": 84,
    "triggers": 0,
    "auth": [
@@ -5041,6 +5779,10 @@
    ],
    "version": "0.2.1",
    "group": "community",
+   "requires": [
+    "kv",
+    "files"
+   ],
    "actions": 6,
    "triggers": 1,
    "auth": [
@@ -5057,6 +5799,10 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "files"
+   ],
    "actions": 24,
    "triggers": 1,
    "auth": [
@@ -5073,6 +5819,9 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 1,
    "triggers": 1,
    "auth": [
@@ -5089,6 +5838,7 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 9,
    "triggers": 0,
    "auth": [
@@ -5105,6 +5855,11 @@
    ],
    "version": "0.1.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 36,
    "triggers": 11,
    "auth": [
@@ -5121,6 +5876,9 @@
    ],
    "version": "0.2.1",
    "group": "core",
+   "requires": [
+    "files"
+   ],
    "actions": 7,
    "triggers": 0,
    "auth": []
@@ -5135,6 +5893,9 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 11,
    "triggers": 0,
    "auth": [
@@ -5151,6 +5912,10 @@
    ],
    "version": "0.7.4",
    "group": "community",
+   "requires": [
+    "kv",
+    "files"
+   ],
    "actions": 19,
    "triggers": 1,
    "auth": [
@@ -5167,6 +5932,9 @@
    ],
    "version": "0.0.6",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 0,
    "triggers": 1,
    "auth": []
@@ -5181,6 +5949,7 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -5195,6 +5964,10 @@
    "categories": [],
    "version": "0.1.9",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 5,
    "triggers": 3,
    "auth": [
@@ -5212,6 +5985,10 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 4,
    "triggers": 3,
    "auth": [
@@ -5229,6 +6006,9 @@
    ],
    "version": "0.0.9",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -5245,6 +6025,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 1,
    "auth": [
@@ -5261,6 +6042,7 @@
    ],
    "version": "1.1.6",
    "group": "community",
+   "requires": [],
    "actions": 27,
    "triggers": 0,
    "auth": [
@@ -5278,6 +6060,9 @@
    ],
    "version": "0.2.9",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 6,
    "triggers": 2,
    "auth": [
@@ -5294,6 +6079,7 @@
    ],
    "version": "0.2.1",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -5310,6 +6096,9 @@
    ],
    "version": "0.10.1",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 57,
    "triggers": 22,
    "auth": [
@@ -5327,6 +6116,7 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -5343,6 +6133,7 @@
    ],
    "version": "0.5.7",
    "group": "community",
+   "requires": [],
    "actions": 69,
    "triggers": 0,
    "auth": [
@@ -5359,6 +6150,7 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [],
    "actions": 13,
    "triggers": 0,
    "auth": [
@@ -5375,6 +6167,10 @@
    ],
    "version": "0.7.4",
    "group": "community",
+   "requires": [
+    "kv",
+    "files"
+   ],
    "actions": 77,
    "triggers": 9,
    "auth": [
@@ -5391,6 +6187,9 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 16,
    "triggers": 3,
    "auth": [
@@ -5407,6 +6206,9 @@
    ],
    "version": "0.0.3",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 13,
    "triggers": 1,
    "auth": [
@@ -5425,6 +6227,10 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 8,
    "triggers": 2,
    "auth": [
@@ -5441,6 +6247,10 @@
    ],
    "version": "0.6.3",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 45,
    "triggers": 1,
    "auth": [
@@ -5457,6 +6267,7 @@
    ],
    "version": "0.0.6",
    "group": "community",
+   "requires": [],
    "actions": 16,
    "triggers": 1,
    "auth": [
@@ -5472,6 +6283,7 @@
    "categories": [],
    "version": "0.2.2",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": []
@@ -5486,6 +6298,9 @@
    ],
    "version": "0.0.6",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 16,
    "triggers": 1,
    "auth": [
@@ -5503,6 +6318,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 10,
    "triggers": 0,
    "auth": [
@@ -5517,6 +6333,7 @@
    "categories": [],
    "version": "0.0.9",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -5533,6 +6350,9 @@
    ],
    "version": "0.4.8",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 8,
    "triggers": 1,
    "auth": [
@@ -5549,6 +6369,9 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 15,
    "triggers": 2,
    "auth": [
@@ -5565,6 +6388,7 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -5581,6 +6405,7 @@
    ],
    "version": "0.3.7",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -5597,6 +6422,9 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -5613,6 +6441,10 @@
    ],
    "version": "0.5.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 11,
    "triggers": 6,
    "auth": [
@@ -5629,6 +6461,10 @@
    ],
    "version": "0.3.4",
    "group": "community",
+   "requires": [
+    "kv",
+    "files"
+   ],
    "actions": 27,
    "triggers": 3,
    "auth": [
@@ -5647,6 +6483,7 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -5663,6 +6500,7 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -5679,6 +6517,7 @@
    ],
    "version": "0.3.5",
    "group": "community",
+   "requires": [],
    "actions": 11,
    "triggers": 0,
    "auth": [
@@ -5695,6 +6534,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 0,
    "auth": [
@@ -5711,6 +6551,9 @@
    ],
    "version": "0.0.6",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 0,
    "triggers": 4,
    "auth": [
@@ -5728,6 +6571,10 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 8,
    "triggers": 4,
    "auth": [
@@ -5744,6 +6591,10 @@
    ],
    "version": "0.2.1",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 4,
    "triggers": 5,
    "auth": [
@@ -5760,6 +6611,10 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 7,
    "triggers": 3,
    "auth": [
@@ -5776,6 +6631,7 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -5792,6 +6648,7 @@
    ],
    "version": "0.4.7",
    "group": "community",
+   "requires": [],
    "actions": 11,
    "triggers": 4,
    "auth": [
@@ -5808,6 +6665,7 @@
    ],
    "version": "0.0.9",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -5825,6 +6683,7 @@
    ],
    "version": "0.3.6",
    "group": "community",
+   "requires": [],
    "actions": 9,
    "triggers": 1,
    "auth": [
@@ -5839,6 +6698,10 @@
    "categories": [],
    "version": "0.2.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 68,
    "triggers": 2,
    "auth": [
@@ -5853,6 +6716,10 @@
    "categories": [],
    "version": "0.3.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 37,
    "triggers": 16,
    "auth": [
@@ -5869,6 +6736,10 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 13,
    "triggers": 2,
    "auth": [
@@ -5885,6 +6756,7 @@
    ],
    "version": "0.1.7",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 1,
    "auth": [
@@ -5901,6 +6773,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 32,
    "triggers": 2,
    "auth": [
@@ -5917,6 +6790,7 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -5934,6 +6808,10 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 10,
    "triggers": 2,
    "auth": [
@@ -5950,6 +6828,9 @@
    ],
    "version": "0.3.5",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 2,
    "triggers": 1,
    "auth": [
@@ -5966,6 +6847,11 @@
    ],
    "version": "0.9.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 58,
    "triggers": 8,
    "auth": [
@@ -5982,6 +6868,10 @@
    ],
    "version": "0.1.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 6,
    "triggers": 3,
    "auth": [
@@ -5998,6 +6888,7 @@
    ],
    "version": "0.6.8",
    "group": "community",
+   "requires": [],
    "actions": 9,
    "triggers": 0,
    "auth": [
@@ -6014,6 +6905,7 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -6031,6 +6923,10 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 12,
    "triggers": 2,
    "auth": [
@@ -6047,6 +6943,10 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 1,
    "triggers": 1,
    "auth": [
@@ -6063,6 +6963,7 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -6079,6 +6980,10 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 10,
    "triggers": 5,
    "auth": [
@@ -6095,6 +7000,9 @@
    ],
    "version": "0.4.1",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -6111,6 +7019,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -6127,6 +7036,9 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 2,
    "triggers": 1,
    "auth": [
@@ -6141,6 +7053,10 @@
    "categories": [],
    "version": "0.1.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 2,
    "triggers": 1,
    "auth": [
@@ -6157,6 +7073,7 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 12,
    "triggers": 3,
    "auth": [
@@ -6174,6 +7091,7 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 14,
    "triggers": 0,
    "auth": [
@@ -6190,6 +7108,9 @@
    ],
    "version": "0.0.9",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 0,
    "triggers": 1,
    "auth": [
@@ -6204,6 +7125,7 @@
    "categories": [],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -6220,6 +7142,10 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 0,
    "triggers": 1,
    "auth": [
@@ -6238,6 +7164,7 @@
    ],
    "version": "0.4.1",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 0,
    "auth": [
@@ -6252,6 +7179,7 @@
    "categories": [],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -6266,6 +7194,7 @@
    "categories": [],
    "version": "0.1.7",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -6282,6 +7211,10 @@
    ],
    "version": "0.7.1",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 49,
    "triggers": 9,
    "auth": [
@@ -6298,6 +7231,10 @@
    ],
    "version": "0.10.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 48,
    "triggers": 4,
    "auth": [
@@ -6314,6 +7251,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -6332,6 +7270,7 @@
    ],
    "version": "0.3.5",
    "group": "community",
+   "requires": [],
    "actions": 34,
    "triggers": 0,
    "auth": [
@@ -6349,6 +7288,10 @@
    ],
    "version": "0.1.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 9,
    "triggers": 8,
    "auth": [
@@ -6365,6 +7308,7 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [],
    "actions": 120,
    "triggers": 0,
    "auth": [
@@ -6381,6 +7325,9 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 5,
    "triggers": 2,
    "auth": [
@@ -6397,6 +7344,7 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [],
    "actions": 18,
    "triggers": 0,
    "auth": [
@@ -6413,6 +7361,7 @@
    ],
    "version": "0.9.6",
    "group": "community",
+   "requires": [],
    "actions": 86,
    "triggers": 4,
    "auth": [
@@ -6429,6 +7378,7 @@
    ],
    "version": "0.2.4",
    "group": "core",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": []
@@ -6443,6 +7393,7 @@
    ],
    "version": "0.2.8",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -6459,6 +7410,9 @@
    ],
    "version": "0.6.9",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 24,
    "triggers": 0,
    "auth": [
@@ -6475,6 +7429,9 @@
    ],
    "version": "0.6.7",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 181,
    "triggers": 0,
    "auth": [
@@ -6491,6 +7448,11 @@
    ],
    "version": "0.7.4",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 200,
    "triggers": 4,
    "auth": [
@@ -6508,6 +7470,7 @@
    ],
    "version": "0.0.12",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -6526,6 +7489,7 @@
    ],
    "version": "0.3.8",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -6543,6 +7507,9 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 6,
    "triggers": 1,
    "auth": [
@@ -6559,6 +7526,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 13,
    "triggers": 9,
    "auth": [
@@ -6575,6 +7543,7 @@
    ],
    "version": "0.3.5",
    "group": "community",
+   "requires": [],
    "actions": 21,
    "triggers": 2,
    "auth": [
@@ -6589,6 +7558,7 @@
    "categories": [],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 35,
    "triggers": 0,
    "auth": []
@@ -6604,6 +7574,7 @@
    ],
    "version": "0.3.7",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -6618,6 +7589,9 @@
    "categories": [],
    "version": "0.4.5",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 131,
    "triggers": 0,
    "auth": [
@@ -6634,6 +7608,7 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -6648,6 +7623,7 @@
    "categories": [],
    "version": "0.3.7",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 1,
    "auth": [
@@ -6662,6 +7638,7 @@
    "categories": [],
    "version": "0.4.5",
    "group": "community",
+   "requires": [],
    "actions": 40,
    "triggers": 3,
    "auth": [
@@ -6676,6 +7653,10 @@
    "categories": [],
    "version": "0.2.9",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -6692,6 +7673,7 @@
    ],
    "version": "0.3.6",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 1,
    "auth": [
@@ -6708,6 +7690,9 @@
    ],
    "version": "0.5.5",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 40,
    "triggers": 5,
    "auth": [
@@ -6724,6 +7709,9 @@
    ],
    "version": "0.16.3",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 33,
    "triggers": 4,
    "auth": [
@@ -6740,6 +7728,9 @@
    ],
    "version": "0.7.1",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 41,
    "triggers": 1,
    "auth": [
@@ -6756,6 +7747,9 @@
    ],
    "version": "0.5.7",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 31,
    "triggers": 1,
    "auth": [
@@ -6772,6 +7766,7 @@
    ],
    "version": "0.5.1",
    "group": "community",
+   "requires": [],
    "actions": 51,
    "triggers": 0,
    "auth": [
@@ -6788,6 +7783,10 @@
    ],
    "version": "0.8.1",
    "group": "community",
+   "requires": [
+    "kv",
+    "files"
+   ],
    "actions": 57,
    "triggers": 3,
    "auth": [
@@ -6804,6 +7803,9 @@
    ],
    "version": "0.4.8",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 9,
    "triggers": 0,
    "auth": [
@@ -6820,6 +7822,11 @@
    ],
    "version": "0.7.1",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 162,
    "triggers": 8,
    "auth": [
@@ -6836,6 +7843,7 @@
    ],
    "version": "0.2.4",
    "group": "community",
+   "requires": [],
    "actions": 26,
    "triggers": 1,
    "auth": [
@@ -6852,6 +7860,7 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -6869,6 +7878,9 @@
    ],
    "version": "0.10.7",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 75,
    "triggers": 4,
    "auth": [
@@ -6885,6 +7897,11 @@
    ],
    "version": "0.6.1",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 42,
    "triggers": 4,
    "auth": [
@@ -6901,6 +7918,7 @@
    ],
    "version": "0.2.2",
    "group": "community",
+   "requires": [],
    "actions": 10,
    "triggers": 0,
    "auth": [
@@ -6917,6 +7935,7 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -6934,6 +7953,9 @@
    ],
    "version": "0.5.1",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 21,
    "triggers": 0,
    "auth": [
@@ -6951,6 +7973,9 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 6,
    "triggers": 5,
    "auth": [
@@ -6967,6 +7992,9 @@
    ],
    "version": "0.5.6",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 48,
    "triggers": 0,
    "auth": [
@@ -6984,6 +8012,7 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -7000,6 +8029,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -7016,6 +8046,7 @@
    ],
    "version": "0.0.6",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -7032,6 +8063,10 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 8,
    "triggers": 7,
    "auth": [
@@ -7048,6 +8083,10 @@
    ],
    "version": "0.5.1",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 100,
    "triggers": 2,
    "auth": [
@@ -7064,6 +8103,7 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [],
    "actions": 27,
    "triggers": 0,
    "auth": [
@@ -7080,6 +8120,9 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 2,
    "triggers": 5,
    "auth": [
@@ -7094,6 +8137,7 @@
    "categories": [],
    "version": "0.0.10",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 0,
    "auth": [
@@ -7110,6 +8154,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 1,
    "auth": [
@@ -7124,6 +8169,9 @@
    "categories": [],
    "version": "0.1.8",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 2,
    "triggers": 5,
    "auth": [
@@ -7140,6 +8188,9 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 1,
    "triggers": 2,
    "auth": [
@@ -7156,6 +8207,10 @@
    ],
    "version": "0.4.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 59,
    "triggers": 32,
    "auth": [
@@ -7172,6 +8227,7 @@
    ],
    "version": "0.1.6",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -7188,6 +8244,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -7202,6 +8259,10 @@
    "categories": [],
    "version": "0.1.8",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 37,
    "triggers": 5,
    "auth": [
@@ -7216,6 +8277,7 @@
    "categories": [],
    "version": "0.1.6",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -7232,6 +8294,7 @@
    ],
    "version": "0.5.5",
    "group": "community",
+   "requires": [],
    "actions": 25,
    "triggers": 0,
    "auth": [
@@ -7248,6 +8311,10 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 25,
    "triggers": 4,
    "auth": [
@@ -7264,6 +8331,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -7280,6 +8348,7 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -7296,6 +8365,9 @@
    ],
    "version": "0.4.1",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 22,
    "triggers": 3,
    "auth": [
@@ -7312,6 +8384,7 @@
    ],
    "version": "0.1.6",
    "group": "community",
+   "requires": [],
    "actions": 14,
    "triggers": 3,
    "auth": [
@@ -7328,6 +8401,9 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 77,
    "triggers": 8,
    "auth": [
@@ -7342,6 +8418,9 @@
    "categories": [],
    "version": "0.2.7",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 8,
    "triggers": 1,
    "auth": [
@@ -7356,6 +8435,7 @@
    "categories": [],
    "version": "0.7.1",
    "group": "community",
+   "requires": [],
    "actions": 17,
    "triggers": 0,
    "auth": [
@@ -7372,6 +8452,7 @@
    ],
    "version": "0.8.9",
    "group": "community",
+   "requires": [],
    "actions": 37,
    "triggers": 4,
    "auth": [
@@ -7389,6 +8470,9 @@
    ],
    "version": "0.5.1",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 13,
    "triggers": 1,
    "auth": [
@@ -7406,6 +8490,9 @@
    ],
    "version": "0.2.9",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 29,
    "triggers": 1,
    "auth": [
@@ -7423,6 +8510,7 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -7437,6 +8525,10 @@
    "categories": [],
    "version": "0.4.1",
    "group": "community",
+   "requires": [
+    "kv",
+    "files"
+   ],
    "actions": 49,
    "triggers": 5,
    "auth": [
@@ -7453,6 +8545,10 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 10,
    "triggers": 1,
    "auth": [
@@ -7469,6 +8565,7 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 9,
    "triggers": 0,
    "auth": [
@@ -7485,6 +8582,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -7502,6 +8600,7 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -7518,6 +8617,10 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 3,
    "triggers": 9,
    "auth": [
@@ -7532,6 +8635,7 @@
    "categories": [],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -7546,6 +8650,10 @@
    "categories": [],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 33,
    "triggers": 18,
    "auth": [
@@ -7560,6 +8668,10 @@
    "categories": [],
    "version": "0.2.1",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 4,
    "triggers": 5,
    "auth": [
@@ -7576,6 +8688,7 @@
    ],
    "version": "0.4.5",
    "group": "community",
+   "requires": [],
    "actions": 9,
    "triggers": 0,
    "auth": [
@@ -7592,6 +8705,9 @@
    ],
    "version": "0.13.8",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 19,
    "triggers": 0,
    "auth": [
@@ -7608,6 +8724,9 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 6,
    "triggers": 1,
    "auth": [
@@ -7624,6 +8743,10 @@
    ],
    "version": "0.4.1",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 17,
    "triggers": 1,
    "auth": [
@@ -7638,6 +8761,7 @@
    "categories": [],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -7654,6 +8778,7 @@
    ],
    "version": "0.1.17",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 1,
    "auth": [
@@ -7670,6 +8795,7 @@
    ],
    "version": "0.1.6",
    "group": "community",
+   "requires": [],
    "actions": 23,
    "triggers": 0,
    "auth": [
@@ -7684,6 +8810,9 @@
    "categories": [],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 2,
    "triggers": 1,
    "auth": [
@@ -7700,6 +8829,9 @@
    ],
    "version": "0.3.7",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 44,
    "triggers": 6,
    "auth": [
@@ -7717,6 +8849,10 @@
    ],
    "version": "0.1.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 6,
    "triggers": 5,
    "auth": [
@@ -7733,6 +8869,9 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 6,
    "triggers": 3,
    "auth": [
@@ -7750,6 +8889,11 @@
    ],
    "version": "0.3.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 31,
    "triggers": 6,
    "auth": [
@@ -7766,6 +8910,10 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 14,
    "triggers": 2,
    "auth": [
@@ -7782,6 +8930,7 @@
    ],
    "version": "0.1.7",
    "group": "community",
+   "requires": [],
    "actions": 9,
    "triggers": 0,
    "auth": [
@@ -7798,6 +8947,7 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -7812,6 +8962,10 @@
    "categories": [],
    "version": "0.3.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 31,
    "triggers": 5,
    "auth": [
@@ -7826,6 +8980,7 @@
    "categories": [],
    "version": "0.4.1",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -7842,6 +8997,9 @@
    ],
    "version": "0.4.6",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 17,
    "triggers": 1,
    "auth": [
@@ -7859,6 +9017,7 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -7876,6 +9035,9 @@
    ],
    "version": "0.2.3",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 37,
    "triggers": 0,
    "auth": [
@@ -7892,6 +9054,9 @@
    ],
    "version": "0.8.6",
    "group": "core",
+   "requires": [
+    "files"
+   ],
    "actions": 11,
    "triggers": 0,
    "auth": []
@@ -7906,6 +9071,7 @@
    ],
    "version": "0.1.6",
    "group": "community",
+   "requires": [],
    "actions": 8,
    "triggers": 0,
    "auth": [
@@ -7922,6 +9088,9 @@
    ],
    "version": "0.4.2",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 11,
    "triggers": 0,
    "auth": [
@@ -7938,6 +9107,9 @@
    ],
    "version": "0.4.1",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 13,
    "triggers": 1,
    "auth": [
@@ -7954,6 +9126,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -7970,6 +9143,7 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -7986,6 +9160,9 @@
    ],
    "version": "0.6.3",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 27,
    "triggers": 0,
    "auth": [
@@ -8002,6 +9179,7 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [],
    "actions": 10,
    "triggers": 0,
    "auth": [
@@ -8019,6 +9197,9 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 2,
    "triggers": 1,
    "auth": [
@@ -8035,6 +9216,7 @@
    ],
    "version": "0.0.9",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -8051,6 +9233,9 @@
    ],
    "version": "0.2.2",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -8067,6 +9252,10 @@
    ],
    "version": "0.0.12",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 8,
    "triggers": 14,
    "auth": [
@@ -8083,6 +9272,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 62,
    "triggers": 0,
    "auth": [
@@ -8099,6 +9289,9 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 35,
    "triggers": 3,
    "auth": [
@@ -8115,6 +9308,10 @@
    ],
    "version": "0.10.8",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 62,
    "triggers": 14,
    "auth": [
@@ -8132,6 +9329,7 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 8,
    "triggers": 0,
    "auth": [
@@ -8148,6 +9346,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 20,
    "triggers": 1,
    "auth": [
@@ -8165,6 +9364,7 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -8181,6 +9381,9 @@
    ],
    "version": "0.1.2",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 33,
    "triggers": 0,
    "auth": [
@@ -8195,6 +9398,11 @@
    "categories": [],
    "version": "0.3.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 365,
    "triggers": 6,
    "auth": [
@@ -8211,6 +9419,9 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 5,
    "triggers": 1,
    "auth": [
@@ -8228,6 +9439,10 @@
    ],
    "version": "0.1.7",
    "group": "community",
+   "requires": [
+    "files",
+    "public-url"
+   ],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -8244,6 +9459,9 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 0,
    "triggers": 1,
    "auth": []
@@ -8258,6 +9476,9 @@
    ],
    "version": "0.7.5",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 25,
    "triggers": 1,
    "auth": [
@@ -8274,6 +9495,9 @@
    ],
    "version": "0.7.7",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 42,
    "triggers": 1,
    "auth": [
@@ -8290,6 +9514,7 @@
    ],
    "version": "0.1.7",
    "group": "community",
+   "requires": [],
    "actions": 9,
    "triggers": 1,
    "auth": [
@@ -8307,6 +9532,7 @@
    ],
    "version": "0.1.6",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -8325,6 +9551,7 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 12,
    "triggers": 0,
    "auth": [
@@ -8339,6 +9566,9 @@
    "categories": [],
    "version": "0.0.9",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 1,
    "triggers": 1,
    "auth": [
@@ -8356,6 +9586,7 @@
    ],
    "version": "0.4.1",
    "group": "community",
+   "requires": [],
    "actions": 17,
    "triggers": 1,
    "auth": [
@@ -8372,6 +9603,10 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 4,
    "triggers": 3,
    "auth": [
@@ -8389,6 +9624,7 @@
    ],
    "version": "0.1.6",
    "group": "community",
+   "requires": [],
    "actions": 15,
    "triggers": 4,
    "auth": [
@@ -8405,6 +9641,9 @@
    ],
    "version": "0.4.7",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 14,
    "triggers": 3,
    "auth": [
@@ -8419,6 +9658,7 @@
    "categories": [],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -8435,6 +9675,10 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 9,
    "triggers": 1,
    "auth": [
@@ -8452,6 +9696,7 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -8468,6 +9713,7 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -8482,6 +9728,7 @@
    "categories": [],
    "version": "0.1.6",
    "group": "community",
+   "requires": [],
    "actions": 28,
    "triggers": 1,
    "auth": [
@@ -8498,6 +9745,7 @@
    ],
    "version": "0.3.5",
    "group": "community",
+   "requires": [],
    "actions": 11,
    "triggers": 1,
    "auth": [
@@ -8514,6 +9762,7 @@
    ],
    "version": "0.3.6",
    "group": "community",
+   "requires": [],
    "actions": 20,
    "triggers": 0,
    "auth": [
@@ -8528,6 +9777,7 @@
    "categories": [],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -8544,6 +9794,10 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 15,
    "triggers": 8,
    "auth": [
@@ -8560,6 +9814,7 @@
    ],
    "version": "0.4.1",
    "group": "community",
+   "requires": [],
    "actions": 38,
    "triggers": 0,
    "auth": [
@@ -8576,6 +9831,9 @@
    ],
    "version": "0.1.4",
    "group": "core",
+   "requires": [
+    "files"
+   ],
    "actions": 1,
    "triggers": 0,
    "auth": []
@@ -8590,6 +9848,7 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -8604,6 +9863,9 @@
    "categories": [],
    "version": "0.3.1",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 5,
    "triggers": 0,
    "auth": []
@@ -8618,6 +9880,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 2,
    "auth": [
@@ -8634,6 +9897,7 @@
    ],
    "version": "0.1.7",
    "group": "community",
+   "requires": [],
    "actions": 8,
    "triggers": 2,
    "auth": [
@@ -8648,6 +9912,9 @@
    "categories": [],
    "version": "0.3.6",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 214,
    "triggers": 8,
    "auth": [
@@ -8662,6 +9929,7 @@
    "categories": [],
    "version": "0.3.7",
    "group": "community",
+   "requires": [],
    "actions": 13,
    "triggers": 8,
    "auth": [
@@ -8676,6 +9944,9 @@
    "categories": [],
    "version": "0.2.2",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 17,
    "triggers": 1,
    "auth": [
@@ -8693,6 +9964,7 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 8,
    "triggers": 0,
    "auth": [
@@ -8710,6 +9982,10 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 2,
    "triggers": 7,
    "auth": [
@@ -8724,6 +10000,7 @@
    "categories": [],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 8,
    "triggers": 1,
    "auth": [
@@ -8738,6 +10015,7 @@
    "categories": [],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -8755,6 +10033,9 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 57,
    "triggers": 0,
    "auth": [
@@ -8771,6 +10052,7 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -8785,6 +10067,7 @@
    "categories": [],
    "version": "0.3.1",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -8801,6 +10084,9 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 13,
    "triggers": 7,
    "auth": [
@@ -8817,6 +10103,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 1,
    "auth": [
@@ -8833,6 +10120,7 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -8850,6 +10138,7 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -8866,6 +10155,7 @@
    ],
    "version": "0.5.1",
    "group": "community",
+   "requires": [],
    "actions": 57,
    "triggers": 0,
    "auth": [
@@ -8883,6 +10173,11 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 15,
    "triggers": 1,
    "auth": [
@@ -8899,6 +10194,7 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -8916,6 +10212,7 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 10,
    "triggers": 0,
    "auth": [
@@ -8932,6 +10229,10 @@
    ],
    "version": "0.6.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 58,
    "triggers": 1,
    "auth": [
@@ -8946,6 +10247,9 @@
    "categories": [],
    "version": "0.1.8",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 4,
    "triggers": 10,
    "auth": [
@@ -8960,6 +10264,9 @@
    "categories": [],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 9,
    "triggers": 7,
    "auth": [
@@ -8976,6 +10283,7 @@
    ],
    "version": "0.2.4",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 0,
    "auth": [
@@ -8994,6 +10302,10 @@
    ],
    "version": "0.3.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 49,
    "triggers": 3,
    "auth": [
@@ -9010,6 +10322,7 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -9024,6 +10337,7 @@
    "categories": [],
    "version": "0.3.1",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -9040,6 +10354,11 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 8,
    "triggers": 3,
    "auth": [
@@ -9056,6 +10375,7 @@
    ],
    "version": "0.4.1",
    "group": "community",
+   "requires": [],
    "actions": 11,
    "triggers": 0,
    "auth": [
@@ -9070,6 +10390,7 @@
    "categories": [],
    "version": "0.1.6",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -9084,6 +10405,7 @@
    "categories": [],
    "version": "0.3.6",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -9098,6 +10420,9 @@
    "categories": [],
    "version": "0.8.3",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 3,
    "triggers": 2,
    "auth": []
@@ -9112,6 +10437,7 @@
    ],
    "version": "0.1.11",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -9128,6 +10454,9 @@
    ],
    "version": "0.2.1",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -9144,6 +10473,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -9160,6 +10490,7 @@
    ],
    "version": "0.0.2",
    "group": "community",
+   "requires": [],
    "actions": 30,
    "triggers": 8,
    "auth": [
@@ -9176,6 +10507,9 @@
    ],
    "version": "0.0.3",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 21,
    "triggers": 5,
    "auth": [
@@ -9190,6 +10524,7 @@
    "categories": [],
    "version": "0.1.7",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -9206,6 +10541,11 @@
    ],
    "version": "0.11.1",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 104,
    "triggers": 9,
    "auth": [
@@ -9222,6 +10562,7 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 8,
    "triggers": 0,
    "auth": [
@@ -9238,6 +10579,10 @@
    ],
    "version": "0.2.4",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 56,
    "triggers": 14,
    "auth": [
@@ -9255,6 +10600,7 @@
    ],
    "version": "0.0.9",
    "group": "community",
+   "requires": [],
    "actions": 14,
    "triggers": 0,
    "auth": [
@@ -9271,6 +10617,7 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -9287,6 +10634,10 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 15,
    "triggers": 3,
    "auth": [
@@ -9302,6 +10653,7 @@
    "categories": [],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -9318,6 +10670,9 @@
    ],
    "version": "0.4.1",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 24,
    "triggers": 0,
    "auth": [
@@ -9334,6 +10689,7 @@
    ],
    "version": "0.2.8",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -9348,6 +10704,7 @@
    "categories": [],
    "version": "0.0.10",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 2,
    "auth": [
@@ -9362,6 +10719,7 @@
    "categories": [],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -9378,6 +10736,10 @@
    ],
    "version": "0.3.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 14,
    "triggers": 3,
    "auth": [
@@ -9394,6 +10756,10 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 60,
    "triggers": 7,
    "auth": [
@@ -9410,6 +10776,7 @@
    ],
    "version": "0.4.2",
    "group": "community",
+   "requires": [],
    "actions": 24,
    "triggers": 0,
    "auth": [
@@ -9427,6 +10794,7 @@
    ],
    "version": "0.7.1",
    "group": "community",
+   "requires": [],
    "actions": 8,
    "triggers": 0,
    "auth": [
@@ -9444,6 +10812,10 @@
    ],
    "version": "0.6.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 39,
    "triggers": 8,
    "auth": [
@@ -9458,6 +10830,10 @@
    "categories": [],
    "version": "0.2.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 6,
    "triggers": 3,
    "auth": [
@@ -9474,6 +10850,10 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 19,
    "triggers": 4,
    "auth": [
@@ -9490,6 +10870,7 @@
    ],
    "version": "0.1.10",
    "group": "community",
+   "requires": [],
    "actions": 10,
    "triggers": 0,
    "auth": [
@@ -9506,6 +10887,9 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 11,
    "triggers": 1,
    "auth": [
@@ -9520,6 +10904,7 @@
    "categories": [],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 21,
    "triggers": 0,
    "auth": [
@@ -9536,6 +10921,7 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -9552,6 +10938,7 @@
    ],
    "version": "0.3.7",
    "group": "community",
+   "requires": [],
    "actions": 17,
    "triggers": 3,
    "auth": [
@@ -9568,6 +10955,9 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 4,
    "triggers": 13,
    "auth": [
@@ -9584,6 +10974,10 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 4,
    "triggers": 1,
    "auth": [
@@ -9601,6 +10995,9 @@
    ],
    "version": "0.6.2",
    "group": "core",
+   "requires": [
+    "files"
+   ],
    "actions": 8,
    "triggers": 1,
    "auth": [
@@ -9615,6 +11012,7 @@
    "categories": [],
    "version": "0.1.9",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 2,
    "auth": [
@@ -9631,6 +11029,10 @@
    ],
    "version": "0.11.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 291,
    "triggers": 6,
    "auth": [
@@ -9646,6 +11048,10 @@
    "categories": [],
    "version": "0.3.9",
    "group": "community",
+   "requires": [
+    "kv",
+    "files"
+   ],
    "actions": 35,
    "triggers": 1,
    "auth": [
@@ -9662,6 +11068,10 @@
    ],
    "version": "0.0.14",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 8,
    "triggers": 5,
    "auth": [
@@ -9679,6 +11089,10 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -9695,6 +11109,9 @@
    ],
    "version": "1.2.1",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 0,
    "triggers": 1,
    "auth": []
@@ -9710,6 +11127,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 35,
    "triggers": 0,
    "auth": [
@@ -9724,6 +11142,7 @@
    "categories": [],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 10,
    "triggers": 6,
    "auth": [
@@ -9740,6 +11159,11 @@
    ],
    "version": "0.6.8",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 63,
    "triggers": 62,
    "auth": [
@@ -9756,6 +11180,7 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 1,
    "auth": [
@@ -9770,6 +11195,7 @@
    "categories": [],
    "version": "0.0.11",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 3,
    "auth": [
@@ -9784,6 +11210,9 @@
    "categories": [],
    "version": "0.3.1",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -9800,6 +11229,10 @@
    ],
    "version": "0.24.4",
    "group": "community",
+   "requires": [
+    "files",
+    "public-url"
+   ],
    "actions": 73,
    "triggers": 15,
    "auth": [
@@ -9817,6 +11250,7 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -9834,6 +11268,10 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 5,
    "triggers": 1,
    "auth": [
@@ -9850,6 +11288,7 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 9,
    "triggers": 0,
    "auth": [
@@ -9866,6 +11305,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -9883,6 +11323,10 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 21,
    "triggers": 1,
    "auth": [
@@ -9899,6 +11343,10 @@
    ],
    "version": "0.1.12",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 6,
    "triggers": 4,
    "auth": [
@@ -9915,6 +11363,10 @@
    ],
    "version": "0.3.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 46,
    "triggers": 2,
    "auth": [
@@ -9931,6 +11383,7 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 4,
    "auth": [
@@ -9947,6 +11400,7 @@
    ],
    "version": "0.1.6",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -9963,6 +11417,7 @@
    ],
    "version": "0.6.0",
    "group": "core",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -9979,6 +11434,9 @@
    ],
    "version": "0.4.7",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 44,
    "triggers": 5,
    "auth": [
@@ -9994,6 +11452,7 @@
    "categories": [],
    "version": "0.1.7",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -10010,6 +11469,7 @@
    ],
    "version": "0.2.4",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -10027,6 +11487,7 @@
    ],
    "version": "0.4.1",
    "group": "community",
+   "requires": [],
    "actions": 32,
    "triggers": 1,
    "auth": [
@@ -10043,6 +11504,7 @@
    ],
    "version": "0.1.6",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -10060,6 +11522,10 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 6,
    "triggers": 3,
    "auth": [
@@ -10076,6 +11542,7 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 1,
    "auth": [
@@ -10090,6 +11557,9 @@
    "categories": [],
    "version": "0.8.1",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 42,
    "triggers": 4,
    "auth": [
@@ -10106,6 +11576,9 @@
    ],
    "version": "1.0.8",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 39,
    "triggers": 5,
    "auth": [
@@ -10122,6 +11595,9 @@
    ],
    "version": "0.4.5",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 21,
    "triggers": 0,
    "auth": [
@@ -10136,6 +11612,9 @@
    "categories": [],
    "version": "0.1.7",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -10152,6 +11631,7 @@
    ],
    "version": "0.4.1",
    "group": "community",
+   "requires": [],
    "actions": 17,
    "triggers": 0,
    "auth": [
@@ -10168,6 +11648,7 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -10184,6 +11665,10 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 18,
    "triggers": 11,
    "auth": [
@@ -10201,6 +11686,10 @@
    ],
    "version": "0.10.4",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 98,
    "triggers": 13,
    "auth": [
@@ -10217,6 +11706,10 @@
    ],
    "version": "0.4.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 22,
    "triggers": 1,
    "auth": [
@@ -10235,6 +11728,7 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [],
    "actions": 16,
    "triggers": 0,
    "auth": [
@@ -10251,6 +11745,9 @@
    ],
    "version": "0.2.1",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 26,
    "triggers": 1,
    "auth": [
@@ -10267,6 +11764,10 @@
    ],
    "version": "0.3.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 1,
    "triggers": 1,
    "auth": [
@@ -10284,6 +11785,10 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 1,
    "triggers": 3,
    "auth": [
@@ -10298,6 +11803,7 @@
    "categories": [],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -10314,6 +11820,10 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 2,
    "triggers": 1,
    "auth": [
@@ -10330,6 +11840,10 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 27,
    "triggers": 6,
    "auth": [
@@ -10346,6 +11860,11 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 5,
    "triggers": 9,
    "auth": [
@@ -10362,6 +11881,7 @@
    ],
    "version": "0.3.7",
    "group": "community",
+   "requires": [],
    "actions": 14,
    "triggers": 0,
    "auth": [
@@ -10378,6 +11898,10 @@
    ],
    "version": "0.7.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 25,
    "triggers": 1,
    "auth": [
@@ -10395,6 +11919,7 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -10412,6 +11937,11 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 40,
    "triggers": 17,
    "auth": [
@@ -10428,6 +11958,10 @@
    ],
    "version": "0.3.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 42,
    "triggers": 6,
    "auth": [
@@ -10444,6 +11978,7 @@
    ],
    "version": "0.4.3",
    "group": "community",
+   "requires": [],
    "actions": 8,
    "triggers": 0,
    "auth": [
@@ -10460,6 +11995,7 @@
    ],
    "version": "0.4.1",
    "group": "community",
+   "requires": [],
    "actions": 22,
    "triggers": 2,
    "auth": [
@@ -10477,6 +12013,7 @@
    ],
    "version": "0.1.6",
    "group": "community",
+   "requires": [],
    "actions": 8,
    "triggers": 3,
    "auth": [
@@ -10494,6 +12031,9 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 13,
    "triggers": 5,
    "auth": [
@@ -10510,6 +12050,10 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 18,
    "triggers": 7,
    "auth": [
@@ -10526,6 +12070,10 @@
    ],
    "version": "0.9.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 41,
    "triggers": 1,
    "auth": [
@@ -10543,6 +12091,9 @@
    ],
    "version": "0.1.7",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 3,
    "triggers": 1,
    "auth": [
@@ -10559,6 +12110,7 @@
    ],
    "version": "0.0.10",
    "group": "community",
+   "requires": [],
    "actions": 0,
    "triggers": 3,
    "auth": [
@@ -10577,6 +12129,7 @@
    ],
    "version": "0.7.1",
    "group": "core",
+   "requires": [],
    "actions": 12,
    "triggers": 0,
    "auth": []
@@ -10591,6 +12144,7 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 9,
    "triggers": 0,
    "auth": [
@@ -10605,6 +12159,7 @@
    "categories": [],
    "version": "0.1.9",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -10619,6 +12174,9 @@
    "categories": [],
    "version": "0.4.1",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 54,
    "triggers": 1,
    "auth": [
@@ -10633,6 +12191,7 @@
    "categories": [],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -10649,6 +12208,7 @@
    ],
    "version": "0.3.6",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 3,
    "auth": [
@@ -10665,6 +12225,7 @@
    ],
    "version": "0.1.7",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 4,
    "auth": [
@@ -10682,6 +12243,10 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 11,
    "triggers": 7,
    "auth": [
@@ -10696,6 +12261,7 @@
    "categories": [],
    "version": "0.1.9",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -10712,6 +12278,9 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 5,
    "triggers": 2,
    "auth": [
@@ -10728,6 +12297,9 @@
    ],
    "version": "0.6.17",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 47,
    "triggers": 1,
    "auth": [
@@ -10744,6 +12316,9 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 36,
    "triggers": 7,
    "auth": [
@@ -10761,6 +12336,9 @@
    ],
    "version": "1.0.8",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 31,
    "triggers": 3,
    "auth": [
@@ -10777,6 +12355,10 @@
    ],
    "version": "0.10.0",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 75,
    "triggers": 3,
    "auth": [
@@ -10793,6 +12375,7 @@
    ],
    "version": "0.2.8",
    "group": "community",
+   "requires": [],
    "actions": 39,
    "triggers": 0,
    "auth": [
@@ -10809,6 +12392,7 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 12,
    "triggers": 1,
    "auth": [
@@ -10825,6 +12409,7 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 21,
    "triggers": 2,
    "auth": [
@@ -10841,6 +12426,10 @@
    ],
    "version": "0.7.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "files"
+   ],
    "actions": 6,
    "triggers": 5,
    "auth": [
@@ -10855,6 +12444,7 @@
    "categories": [],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -10869,6 +12459,7 @@
    "categories": [],
    "version": "0.2.6",
    "group": "community",
+   "requires": [],
    "actions": 52,
    "triggers": 1,
    "auth": [
@@ -10885,6 +12476,7 @@
    ],
    "version": "0.6.4",
    "group": "community",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": [
@@ -10901,6 +12493,10 @@
    ],
    "version": "0.7.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 28,
    "triggers": 1,
    "auth": [
@@ -10917,6 +12513,9 @@
    ],
    "version": "0.3.8",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 9,
    "triggers": 1,
    "auth": [
@@ -10933,6 +12532,7 @@
    ],
    "version": "0.3.6",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 2,
    "auth": [
@@ -10950,6 +12550,10 @@
    ],
    "version": "0.1.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 6,
    "triggers": 3,
    "auth": [
@@ -10966,6 +12570,7 @@
    ],
    "version": "0.0.7",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 0,
    "auth": [
@@ -10983,6 +12588,9 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 3,
    "triggers": 5,
    "auth": [
@@ -11000,6 +12608,10 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 7,
    "triggers": 6,
    "auth": [
@@ -11017,6 +12629,7 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 2,
    "auth": [
@@ -11033,6 +12646,7 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -11049,6 +12663,7 @@
    ],
    "version": "0.1.6",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 0,
    "auth": [
@@ -11066,6 +12681,7 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 0,
    "auth": [
@@ -11082,6 +12698,7 @@
    ],
    "version": "0.1.6",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -11098,6 +12715,7 @@
    ],
    "version": "0.2.1",
    "group": "community",
+   "requires": [],
    "actions": 10,
    "triggers": 0,
    "auth": [
@@ -11114,6 +12732,7 @@
    ],
    "version": "0.1.7",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -11130,6 +12749,9 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 7,
    "triggers": 11,
    "auth": [
@@ -11146,6 +12768,9 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 6,
    "triggers": 4,
    "auth": [
@@ -11162,6 +12787,9 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -11178,6 +12806,7 @@
    ],
    "version": "0.0.9",
    "group": "community",
+   "requires": [],
    "actions": 2,
    "triggers": 1,
    "auth": [
@@ -11195,6 +12824,7 @@
    ],
    "version": "0.4.7",
    "group": "community",
+   "requires": [],
    "actions": 40,
    "triggers": 0,
    "auth": [
@@ -11211,6 +12841,7 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 4,
    "auth": [
@@ -11225,6 +12856,7 @@
    "categories": [],
    "version": "0.0.14",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -11242,6 +12874,7 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 0,
    "auth": [
@@ -11258,6 +12891,9 @@
    ],
    "version": "0.2.7",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 6,
    "triggers": 7,
    "auth": [
@@ -11272,6 +12908,7 @@
    "categories": [],
    "version": "0.1.6",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": [
@@ -11288,6 +12925,7 @@
    ],
    "version": "0.3.5",
    "group": "community",
+   "requires": [],
    "actions": 17,
    "triggers": 0,
    "auth": [
@@ -11304,6 +12942,9 @@
    ],
    "version": "1.5.8",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 32,
    "triggers": 1,
    "auth": [
@@ -11320,6 +12961,9 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 15,
    "triggers": 4,
    "auth": [
@@ -11336,6 +12980,10 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 5,
    "triggers": 2,
    "auth": [
@@ -11350,6 +12998,7 @@
    "categories": [],
    "version": "0.0.6",
    "group": "community",
+   "requires": [],
    "actions": 11,
    "triggers": 0,
    "auth": [
@@ -11364,6 +13013,7 @@
    "categories": [],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 11,
    "triggers": 4,
    "auth": [
@@ -11380,6 +13030,10 @@
    ],
    "version": "0.1.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 6,
    "triggers": 2,
    "auth": [
@@ -11396,6 +13050,10 @@
    ],
    "version": "0.5.1",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 91,
    "triggers": 1,
    "auth": [
@@ -11412,6 +13070,9 @@
    ],
    "version": "0.2.1",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 1,
    "triggers": 2,
    "auth": [
@@ -11429,6 +13090,7 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [],
    "actions": 19,
    "triggers": 0,
    "auth": [
@@ -11447,6 +13109,10 @@
    ],
    "version": "1.4.11",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 45,
    "triggers": 28,
    "auth": [
@@ -11463,6 +13129,7 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 14,
    "triggers": 0,
    "auth": [
@@ -11479,6 +13146,7 @@
    ],
    "version": "0.1.6",
    "group": "community",
+   "requires": [],
    "actions": 5,
    "triggers": 2,
    "auth": [
@@ -11496,6 +13164,7 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 2,
    "auth": [
@@ -11510,6 +13179,7 @@
    "categories": [],
    "version": "0.2.1",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -11526,6 +13196,10 @@
    ],
    "version": "1.1.4",
    "group": "community",
+   "requires": [
+    "files",
+    "public-url"
+   ],
    "actions": 23,
    "triggers": 4,
    "auth": [
@@ -11544,6 +13218,10 @@
    ],
    "version": "1.1.5",
    "group": "community",
+   "requires": [
+    "files",
+    "public-url"
+   ],
    "actions": 56,
    "triggers": 5,
    "auth": [
@@ -11561,6 +13239,7 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 8,
    "triggers": 2,
    "auth": [
@@ -11577,6 +13256,7 @@
    ],
    "version": "0.1.9",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 1,
    "auth": [
@@ -11593,6 +13273,10 @@
    ],
    "version": "0.5.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 55,
    "triggers": 12,
    "auth": [
@@ -11609,6 +13293,9 @@
    ],
    "version": "0.1.5",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 6,
    "triggers": 20,
    "auth": [
@@ -11623,6 +13310,7 @@
    "categories": [],
    "version": "0.1.7",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -11639,6 +13327,9 @@
    ],
    "version": "0.0.3",
    "group": "core",
+   "requires": [
+    "files"
+   ],
    "actions": 2,
    "triggers": 0,
    "auth": []
@@ -11653,6 +13344,9 @@
    ],
    "version": "0.9.6",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 35,
    "triggers": 1,
    "auth": [
@@ -11669,6 +13363,10 @@
    ],
    "version": "0.3.5",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 23,
    "triggers": 2,
    "auth": [
@@ -11685,6 +13383,7 @@
    ],
    "version": "0.3.5",
    "group": "community",
+   "requires": [],
    "actions": 25,
    "triggers": 14,
    "auth": [
@@ -11702,6 +13401,10 @@
    ],
    "version": "0.2.6",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 9,
    "triggers": 3,
    "auth": [
@@ -11719,6 +13422,7 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [],
    "actions": 11,
    "triggers": 0,
    "auth": [
@@ -11733,6 +13437,10 @@
    "categories": [],
    "version": "0.2.7",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 5,
    "triggers": 2,
    "auth": [
@@ -11749,6 +13457,11 @@
    ],
    "version": "0.9.1",
    "group": "community",
+   "requires": [
+    "kv",
+    "files",
+    "public-url"
+   ],
    "actions": 58,
    "triggers": 13,
    "auth": [
@@ -11765,6 +13478,7 @@
    ],
    "version": "0.3.1",
    "group": "core",
+   "requires": [],
    "actions": 3,
    "triggers": 0,
    "auth": []
@@ -11780,6 +13494,7 @@
    ],
    "version": "0.1.6",
    "group": "community",
+   "requires": [],
    "actions": 7,
    "triggers": 0,
    "auth": [
@@ -11796,6 +13511,9 @@
    ],
    "version": "0.2.5",
    "group": "community",
+   "requires": [
+    "public-url"
+   ],
    "actions": 3,
    "triggers": 1,
    "auth": [
@@ -11812,6 +13530,10 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 4,
    "triggers": 1,
    "auth": [
@@ -11828,6 +13550,7 @@
    ],
    "version": "0.3.5",
    "group": "community",
+   "requires": [],
    "actions": 42,
    "triggers": 2,
    "auth": [
@@ -11844,6 +13567,7 @@
    ],
    "version": "0.9.10",
    "group": "community",
+   "requires": [],
    "actions": 33,
    "triggers": 1,
    "auth": [
@@ -11860,6 +13584,10 @@
    ],
    "version": "0.1.8",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 6,
    "triggers": 3,
    "auth": [
@@ -11876,6 +13604,9 @@
    ],
    "version": "0.2.8",
    "group": "community",
+   "requires": [
+    "kv"
+   ],
    "actions": 12,
    "triggers": 8,
    "auth": [
@@ -11892,6 +13623,10 @@
    ],
    "version": "0.6.2",
    "group": "community",
+   "requires": [
+    "kv",
+    "public-url"
+   ],
    "actions": 117,
    "triggers": 10,
    "auth": [
@@ -11907,6 +13642,7 @@
    "categories": [],
    "version": "0.1.5",
    "group": "community",
+   "requires": [],
    "actions": 6,
    "triggers": 2,
    "auth": [
@@ -11921,6 +13657,7 @@
    "categories": [],
    "version": "0.1.10",
    "group": "community",
+   "requires": [],
    "actions": 1,
    "triggers": 0,
    "auth": [
@@ -11935,6 +13672,7 @@
    "categories": [],
    "version": "0.2.1",
    "group": "community",
+   "requires": [],
    "actions": 34,
    "triggers": 0,
    "auth": [
@@ -11951,6 +13689,9 @@
    ],
    "version": "0.3.9",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 154,
    "triggers": 0,
    "auth": [
@@ -11965,6 +13706,7 @@
    "categories": [],
    "version": "0.3.6",
    "group": "community",
+   "requires": [],
    "actions": 42,
    "triggers": 3,
    "auth": [
@@ -11981,6 +13723,10 @@
    ],
    "version": "0.5.1",
    "group": "community",
+   "requires": [
+    "kv",
+    "files"
+   ],
    "actions": 45,
    "triggers": 3,
    "auth": [
@@ -11997,6 +13743,9 @@
    ],
    "version": "0.4.1",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 266,
    "triggers": 0,
    "auth": [
@@ -12013,6 +13762,9 @@
    ],
    "version": "0.3.5",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 197,
    "triggers": 1,
    "auth": [
@@ -12029,6 +13781,9 @@
    ],
    "version": "0.3.1",
    "group": "community",
+   "requires": [
+    "files"
+   ],
    "actions": 8,
    "triggers": 1,
    "auth": [
@@ -12045,6 +13800,7 @@
    ],
    "version": "0.1.12",
    "group": "community",
+   "requires": [],
    "actions": 81,
    "triggers": 0,
    "auth": [
@@ -12061,6 +13817,7 @@
    ],
    "version": "0.10.1",
    "group": "community",
+   "requires": [],
    "actions": 12,
    "triggers": 0,
    "auth": [
@@ -12078,6 +13835,7 @@
    ],
    "version": "0.1.7",
    "group": "community",
+   "requires": [],
    "actions": 4,
    "triggers": 0,
    "auth": [

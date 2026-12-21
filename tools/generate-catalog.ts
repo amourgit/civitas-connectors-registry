@@ -17,7 +17,7 @@ async function main() {
     const files = readdirSync(perDir).filter((f) => f.endsWith('.json')).sort()
     const items = files.map((f) => {
       const d = JSON.parse(readFileSync(join(perDir, f), 'utf8'))
-      return { name: d.name, displayName: d.displayName, description: d.description, logoUrl: d.logoUrl, categories: d.categories, version: d.version, group: d.group, actions: d.actions.length, triggers: d.triggers.length, auth: d.auth ? (Array.isArray(d.auth) ? d.auth.map((a: { type: string }) => a.type) : [d.auth.type]) : [] }
+      return { name: d.name, displayName: d.displayName, description: d.description, logoUrl: d.logoUrl, categories: d.categories, version: d.version, group: d.group, requires: d.requires ?? [], actions: d.actions.length, triggers: d.triggers.length, auth: d.auth ? (Array.isArray(d.auth) ? d.auth.map((a: { type: string }) => a.type) : [d.auth.type]) : [] }
     })
     writeFileSync(join(outDir, 'index.json'), JSON.stringify({ total: items.length, generatedFrom: 'connectors/', items }, null, 1))
     mkdirSync(join(root, 'docs'), { recursive: true })

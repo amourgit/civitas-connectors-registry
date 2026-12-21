@@ -44,7 +44,7 @@ function authorized(req: IncomingMessage, apiKey?: string): boolean {
 /**
  * API HTTP du registre :
  *  GET  /health
- *  GET  /connectors?search=&category=
+ *  GET  /connectors?search=&category=&available=
  *  GET  /connectors/:name
  *  POST /connectors/:name/auth/validate                 { auth }
  *  POST /connectors/:name/actions/:action/run           { auth, input, connections }
@@ -66,16 +66,22 @@ export function createRegistryServer(runtime: ConnectorRuntime, options: ServerO
       if (method === 'GET' && parts[0] === 'connectors' && parts.length === 1) {
         const search = (url.searchParams.get('search') ?? '').toLowerCase()
         const category = url.searchParams.get('category')
+        const onlyAvailable = url.searchParams.get('available')
         const items = (await registry.summaries())
           .filter((s) => (!category || (s.categories ?? []).includes(category as never)) && (!search || `${s.name} ${s.displayName} ${s.description}`.toLowerCase().includes(search)))
-        return send(res, 200, { total: items.length, items })
+        const withAvailability = items.map((i) => ({ ...i, availability: runtime.availabilityOf((i as { requires?: string[] }).requires, i.name) }))
+          .filter((i) => onlyAvailable === null || (onlyAvailable === 'true') === (i.availability.status !== 'unavailable'))
+        return send(res, 200, { total: withAvailability.length, items: withAvailability })
       }
       if (parts[0] === 'connectors' && parts.length >= 2) {
         const name = parts[1] as string
-        if (method === 'GET' && parts.length === 2) return send(res, 200, await registry.describe(name))
+        if (method === 'GET' && parts.length === 2) {
+          const d = await registry.describe(name)
+          return send(res, 200, { ...d, availability: runtime.availabilityOf(d.requires, name) })
+        }
         if (method === 'POST') {
           const body = await readJson(req, limit)
-          const common = { connector: name, auth: body['auth'], input: body['input'] as Record<string, unknown> | undefined, connections: body['connections'] as Record<string, unknown> | undefined }
+          const common = { connector: name, auth: body['auth'], input: body['input'] as Record<string, unknown> | undefined }
           if (parts[2] === 'auth' && parts[3] === 'validate') return send(res, 200, await runtime.validateAuth(name, body['auth']))
           if (parts[2] === 'actions' && parts[4] === 'run') {
             return send(res, 200, await runtime.executeAction({ ...common, action: parts[3] as string, resumePayload: body['resumePayload'] }))

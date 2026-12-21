@@ -1,3 +1,4 @@
+import type { Capability } from './ports';
 import { Trigger } from './trigger/trigger';
 import { Action } from './action/action';
 import {
@@ -32,6 +33,7 @@ export class Piece<PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | u
     public readonly maximumSupportedRelease?: string,
     public readonly description = '',
     public readonly deprecated?: boolean,
+    public readonly requires?: Capability[],
   ) {
     if (!isValidSimpleSemver(minimumSupportedRelease) || isSemverLessThan(minimumSupportedRelease, MINIMUM_SUPPORTED_RELEASE_AFTER_LATEST_CONTEXT_VERSION)) {
       this.minimumSupportedRelease = MINIMUM_SUPPORTED_RELEASE_AFTER_LATEST_CONTEXT_VERSION;
@@ -54,6 +56,7 @@ export class Piece<PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | u
       minimumSupportedRelease: this.minimumSupportedRelease,
       maximumSupportedRelease: this.maximumSupportedRelease,
       deprecated: this.deprecated,
+      requires: this.requires,
       contextInfo: this.getContextInfo?.()
     };
   }
@@ -99,6 +102,7 @@ export const createPiece = <PieceAuth extends PieceAuthProperty | PieceAuthPrope
     params.maximumSupportedRelease,
     params.description,
     params.deprecated,
+    params.requires,
   );
 };
 
@@ -117,6 +121,8 @@ type CreatePieceParams<
   triggers: Trigger[];
   categories?: PieceCategory[];
   deprecated?: boolean;
+  /** Capacités d'hôte nécessaires (voir ports.ts). */
+  requires?: Capability[];
 };
 
 type PieceEventProcessors = {

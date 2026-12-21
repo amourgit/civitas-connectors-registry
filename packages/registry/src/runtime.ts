@@ -1,10 +1,13 @@
 import { ExecutionType } from '@civitas/connector-types'
 import type { ConnectorRegistry } from './registry'
 import { jsonSafe } from './registry'
-import { createDefaultHost, type HostAdapter } from './host'
+import type { HostPorts } from '@civitas/connector-sdk'
+import { availability as computeAvailability } from '@civitas/connector-sdk'
+import { createInMemoryPorts } from './ports'
+import { legacyContext, legacyServer } from './legacy-context'
 import { HostCapabilityError, RegistryError } from './errors'
 
-export type HostFactory = (request: { connector: string; connections?: Record<string, unknown> }) => HostAdapter
+export type PortsFactory = (request: { connector: string }) => HostPorts
 
 type Json = Record<string, unknown>
 
@@ -15,8 +18,6 @@ export type ExecuteActionRequest = {
   auth?: unknown
   /** Valeurs des propriétés de l'action. */
   input?: Json
-  /** Connexions nommées exposées via `context.connections`. */
-  connections?: Record<string, unknown>
   /** Reprise après attente : payload de reprise. */
   resumePayload?: unknown
 }
@@ -40,7 +41,6 @@ export type OptionsRequest = {
   auth?: unknown
   input?: Json
   searchValue?: string
-  connections?: Record<string, unknown>
 }
 
 export type TriggerOperation = 'enable' | 'disable' | 'test' | 'run' | 'handshake'
@@ -54,7 +54,6 @@ export type TriggerRequest = {
   /** Payload d'un webhook entrant (opérations run / handshake). */
   payload?: { body?: unknown; headers?: Record<string, string>; queryParams?: Record<string, string> }
   webhookUrl?: string
-  connections?: Record<string, unknown>
 }
 
 const isNil = (v: unknown): v is null | undefined => v === null || v === undefined
@@ -72,30 +71,33 @@ function resolveProps(defs: Record<string, any> | undefined, input: Json | undef
   return values
 }
 
+/** Ports en mémoire partagés entre les appels (le kv persiste pendant la vie du processus). */
+function sharedInMemoryPorts(): PortsFactory {
+  const ports = createInMemoryPorts()
+  return () => ports
+}
+
 export class ConnectorRuntime {
   constructor(
     public readonly registry: ConnectorRegistry,
-    private readonly hostFactory: HostFactory = ({ connections }) => createDefaultHost({ connections }),
+    private readonly portsFactory: PortsFactory = sharedInMemoryPorts(),
   ) {}
 
-  private baseContext(host: HostAdapter, auth: unknown, propsValue: Json) {
-    return {
-      auth,
-      propsValue,
-      store: host.store,
-      connections: host.connections,
-      project: host.project,
-      flows: host.flows,
-      step: { name: 'step' },
-      server: host.server,
-      tags: host.tags,
-      files: host.files,
-      output: { update: async () => undefined },
-      agent: {
-        tools: async () => {
-          throw new HostCapabilityError('agent.tools')
-        },
-      },
+  /** Disponibilité d'un connecteur au regard des ports fournis par cet hôte. */
+  async availability(connector: string, ports: Partial<HostPorts> = this.portsFactory({ connector })) {
+    const meta = await this.registry.describe(connector)
+    return computeAvailability(meta.requires as never, ports)
+  }
+
+  /** Disponibilité à partir d'une liste de capacités requises (sans charger le connecteur). */
+  availabilityOf(requires: readonly string[] | undefined, connector = '') {
+    return computeAvailability(requires as never, this.portsFactory({ connector }))
+  }
+
+  private async assertAvailable(connector: string, ports: HostPorts) {
+    const a = await this.availability(connector, ports)
+    if (a.status === 'unavailable') {
+      throw new RegistryError('HOST_CAPABILITY_UNAVAILABLE', `Le connecteur "${connector}" requiert : ${a.missing.join(', ')}`, { missing: a.missing })
     }
   }
 
@@ -104,11 +106,12 @@ export class ConnectorRuntime {
     if (!isNil(piece.auth) && action.requireAuth && isNil(req.auth)) {
       throw new RegistryError('AUTH_REQUIRED', `L'action ${req.connector}/${req.action} requiert une authentification`)
     }
-    const host = this.hostFactory({ connector: req.connector, connections: req.connections })
+    const ports = this.portsFactory({ connector: req.connector })
+    await this.assertAvailable(req.connector, ports)
     const propsValue = resolveProps(action.props as Record<string, unknown>, req.input, `${req.connector}/${req.action}`)
     const state: { stop?: unknown; respond?: unknown; paused: boolean } = { paused: false }
     const context = {
-      ...this.baseContext(host, req.auth, propsValue),
+      ...legacyContext(ports, req.auth, propsValue),
       executionType: isNil(req.resumePayload) ? ExecutionType.BEGIN : ExecutionType.RESUME,
       resumePayload: req.resumePayload,
       run: {
@@ -117,13 +120,10 @@ export class ConnectorRuntime {
         stop: (p?: { response?: unknown }) => { state.stop = p?.response ?? true },
         respond: (p?: { response?: unknown }) => { state.respond = p?.response ?? true },
         pause: () => { state.paused = true },
-        createWaitpoint: async (p: unknown) => {
-          if (!host.createWaitpoint) throw new HostCapabilityError('waitpoint')
-          return host.createWaitpoint(p)
-        },
+        createWaitpoint: async () => { throw new HostCapabilityError('waitpoint') },
         waitForWaitpoint: () => { state.paused = true },
       },
-      generateResumeUrl: () => `${host.server.publicUrl}/resume`,
+      generateResumeUrl: () => { throw new HostCapabilityError('resume') },
     }
     const started = Date.now()
     try {
@@ -148,10 +148,11 @@ export class ConnectorRuntime {
     const def = Array.isArray(piece.auth) ? piece.auth[authIndex] : piece.auth
     if (!def) return { valid: true }
     if (typeof def.validate !== 'function') return { valid: true }
-    const host = this.hostFactory({ connector })
+    const ports = this.portsFactory({ connector })
+    const server = legacyServer(ports)
     const result = await def.validate({
       auth: auth as never,
-      server: { apiUrl: host.server.apiUrl, publicUrl: host.server.publicUrl, mintOidcToken: async () => { throw new HostCapabilityError('oidc') } },
+      server: { ...server, mintOidcToken: (server as { mintOidcToken?: (p: { audience: string }) => Promise<string> }).mintOidcToken ?? (async () => { throw new HostCapabilityError('identity:oidc') }) },
     })
     return result.valid ? { valid: true } : { valid: false, error: result.error }
   }
@@ -164,11 +165,9 @@ export class ConnectorRuntime {
       : (await this.registry.getTrigger(req.connector, req.trigger as string)).trigger.props
     const prop = (props as Record<string, any>)[req.property] // eslint-disable-line @typescript-eslint/no-explicit-any
     if (!prop) throw new RegistryError('PROPERTY_NOT_FOUND', `Propriété inconnue : ${req.property}`)
-    const host = this.hostFactory({ connector: req.connector, connections: req.connections })
-    const ctx = {
-      auth: req.auth, server: host.server, project: host.project, flows: host.flows,
-      connections: host.connections, searchValue: req.searchValue,
-    }
+    const ports = this.portsFactory({ connector: req.connector })
+    const base = legacyContext(ports, req.auth, {})
+    const ctx = { auth: req.auth, server: base.server, project: base.project, flows: base.flows, connections: base.connections, searchValue: req.searchValue }
     const input = req.input ?? {}
     try {
       if (typeof prop.options === 'function') return jsonSafe(await prop.options({ ...input, auth: req.auth }, ctx))
@@ -181,13 +180,14 @@ export class ConnectorRuntime {
 
   async triggerOperation(req: TriggerRequest): Promise<{ operation: TriggerOperation; result: unknown }> {
     const { trigger } = await this.registry.getTrigger(req.connector, req.trigger)
-    const host = this.hostFactory({ connector: req.connector, connections: req.connections })
+    const ports = this.portsFactory({ connector: req.connector })
+    await this.assertAvailable(req.connector, ports)
     const propsValue = resolveProps(trigger.props as Record<string, unknown>, req.input, `${req.connector}/${req.trigger}`)
     const schedule: unknown[] = []
     const listeners: unknown[] = []
-    const webhookUrl = req.webhookUrl ?? `${host.server.publicUrl}/webhooks/${req.connector}/${req.trigger}`
+    const webhookUrl = req.webhookUrl ?? `${ports.publicUrl ?? ''}/webhooks/${req.connector}/${req.trigger}`
     const context = {
-      ...this.baseContext(host, req.auth, propsValue),
+      ...legacyContext(ports, req.auth, propsValue),
       webhookUrl,
       payload: { body: req.payload?.body ?? {}, headers: req.payload?.headers ?? {}, queryParams: req.payload?.queryParams ?? {} },
       setSchedule: (s: unknown) => { schedule.push(s) },
@@ -197,7 +197,7 @@ export class ConnectorRuntime {
       switch (req.operation) {
         case 'enable':
           await trigger.onEnable(context as never)
-          return { operation: 'enable', result: { schedule, listeners, store: 'host' } }
+          return { operation: 'enable', result: { schedule, listeners } }
         case 'disable':
           await trigger.onDisable(context as never)
           return { operation: 'disable', result: { ok: true } }

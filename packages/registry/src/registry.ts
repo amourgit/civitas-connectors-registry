@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import type { Action, Piece, Trigger } from '@civitas/connector-sdk'
+import { inferCapabilities } from './capabilities'
 import { RegistryError } from './errors'
 
 export type CatalogEntry = {
@@ -189,6 +190,7 @@ export class ConnectorRegistry {
       categories: meta.categories,
       authors: meta.authors,
       deprecated: meta.deprecated ?? false,
+      requires: (meta.requires ?? (entry.directory ? inferCapabilities(entry.directory) : [])) as string[],
       auth: jsonSafe(meta.auth),
       actions,
       triggers,
@@ -211,7 +213,7 @@ export class ConnectorRegistry {
     const d = await this.describe(name)
     return {
       name: d.name, displayName: d.displayName, description: d.description, logoUrl: d.logoUrl, categories: d.categories,
-      version: d.version, group: d.group, actions: d.actions.length, triggers: d.triggers.length,
+      version: d.version, group: d.group, actions: d.actions.length, triggers: d.triggers.length, requires: d.requires,
     }
   }
 }

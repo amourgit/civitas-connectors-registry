@@ -39,8 +39,8 @@ Toutes les routes, sauf `/health`, exigent l'en-tête `x-api-key` si `REGISTRY_A
 | Route | Rôle |
 |---|---|
 | `GET /health` | état et nombre de connecteurs |
-| `GET /connectors?search=&category=` | catalogue (résumés) |
-| `GET /connectors/:name` | métadonnées complètes : auth, actions, triggers, propriétés |
+| `GET /connectors?search=&category=&available=` | catalogue (résumés, capacités requises, disponibilité) |
+| `GET /connectors/:name` | métadonnées complètes : auth, actions, triggers, propriétés, `requires`, `availability` |
 | `POST /connectors/:name/auth/validate` | `{auth}` → `{valid}` |
 | `POST /connectors/:name/actions/:action/run` | `{auth, input, connections}` → `{output, durationMs}` |
 | `POST /connectors/:name/actions/:action/options/:prop` | options d'une liste déroulante / propriétés dynamiques |

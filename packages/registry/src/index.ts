@@ -1,5 +1,6 @@
 export * from './errors'
-export * from './host'
+export * from './ports'
+export * from './capabilities'
 export * from './registry'
 export * from './runtime'
 export * from './server'
