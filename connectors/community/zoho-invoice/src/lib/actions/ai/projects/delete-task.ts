@@ -13,7 +13,7 @@ export const deleteTaskAction = createAction({
 	description: 'Deletes a task from a project.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one task from a project. Use List Projects for the project ID and List Tasks for the task ID. Cannot be undone.',
 		idempotent: false,

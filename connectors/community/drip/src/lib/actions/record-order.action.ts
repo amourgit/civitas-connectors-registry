@@ -13,7 +13,7 @@ export const recordOrderAction = createAction({
   description: 'Sends an order event (placed, updated, paid, fulfilled, refunded or canceled) to Drip Shopper Activity.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends an e-commerce order event (placed, updated, paid, fulfilled, refunded or canceled) for a customer to Drip Shopper Activity, updating their order history and lifetime value; Drip creates the person if needed (subscribed unless New Person Status says otherwise) and workflows listening for order events may run. Drip queues it and returns a request ID. Not idempotent: each call adds an event to the timeline.',
     idempotent: false,

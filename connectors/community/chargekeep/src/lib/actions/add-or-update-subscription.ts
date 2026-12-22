@@ -9,7 +9,7 @@ export const addOrUpdateSubscription = createAction({
   displayName: 'Add or Update Subscription',
   description: 'Adds a product subscription to a contact, or replaces the one for that product.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates or replaces a product subscription for one contact in the ChargeKeep/Sperse CRM. Identify the contact by contactId (number) or contactXref (your external ID); give the productCode (SKU) of an existing subscription product and a paymentPeriodType that the product offers (Monthly, Annual, LifeTime, OneTime, Custom). Does not charge a card. Running it again for the same contact and product replaces that subscription (new subscription ID, start date reset) instead of adding a second one. Returns the contact ID and the resulting subscription.',
     idempotent: false,
   },

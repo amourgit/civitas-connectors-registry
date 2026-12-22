@@ -12,7 +12,7 @@ export const formatRowAction = createAction({
 	classification: 'WRITE',
 	description: 'Apply colour and text styling to one or more rows.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Applies cell formatting (background color, text color, bold, italic, strikethrough) to a range of rows in a worksheet, leaving cell values untouched. Use when an agent needs to style rows rather than change data. Colors are given as HEX codes; idempotent — re-applying the same formatting produces the same appearance.',
 		idempotent: true,

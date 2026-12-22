@@ -11,7 +11,7 @@ export const downloadAttachmentAiAction = createAction({
 	displayName: 'Download Attachment',
 	description: 'Downloads an attachment file and its metadata.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Download an attachment by attachment ID and return its file together with its name, MIME type, size, author and creation date. Attachment IDs are in the attachment field of Fetch Issue. Read-only.',
 		idempotent: true,

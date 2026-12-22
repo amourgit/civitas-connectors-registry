@@ -13,7 +13,7 @@ export const getReminderAction = createAction({
   description: 'Gets the reminder set on a task or item.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the reminder of the connected user on one Podio task or item: how many minutes before the due date it fires.',
     idempotent: true,

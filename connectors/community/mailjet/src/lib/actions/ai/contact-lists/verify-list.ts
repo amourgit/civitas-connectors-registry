@@ -13,7 +13,7 @@ export const mailjetVerifyListAction = createAction({
 	description: 'Starts an email verification job for a contact list.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Starts an asynchronous email verification of a contact list. Spends email-verification credits from the account. Returns a job ID; read the result with Get Verify Contact List Job.',
 		idempotent: false,

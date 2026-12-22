@@ -14,7 +14,7 @@ export const zohoDeskMergeTicketsAction = createAction({
 	description: 'Merges other tickets into one ticket.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Merges the listed tickets into the target ticket, combining their threads, comments and attachments; the merged tickets are removed. This cannot be undone.',
 		idempotent: false,

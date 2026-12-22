@@ -15,7 +15,7 @@ export const getInvoiceDashboardAction = createAction({
   description: 'Gets the Zoho Books invoice dashboard with summary metrics.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the invoice dashboard of the organization with its summary metrics. Use List Invoices for the invoices themselves.',
     idempotent: true,

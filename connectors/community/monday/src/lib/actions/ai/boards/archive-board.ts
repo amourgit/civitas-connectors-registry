@@ -11,7 +11,7 @@ export const archiveBoardAction = createAction({
   displayName: 'Archive Board',
   description: 'Archives a board.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Archive a monday.com board so it leaves active views but can be restored from the archive in the monday.com UI. Prefer this over Delete Board when a board is no longer needed. Fails if the board is already archived.',
     idempotent: false,

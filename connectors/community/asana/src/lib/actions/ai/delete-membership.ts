@@ -11,7 +11,7 @@ export const asanaDeleteMembershipAction = createAction({
   displayName: 'Delete Membership',
   description: 'Revoke a user\'s or team\'s access to a project, goal or portfolio.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one membership, revoking that user\'s or team\'s access to the project, goal or portfolio. Access can only come back through a new membership. Not idempotent: repeating the call on the same membership fails.',
     idempotent: false,

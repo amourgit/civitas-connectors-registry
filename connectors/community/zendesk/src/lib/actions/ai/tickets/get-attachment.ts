@@ -13,7 +13,7 @@ export const zendeskGetAttachment = createAction({
   description: 'Get an attachment, including its download URL.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one attachment by ID, with file name, content type, size, malware scan result and content_url to download it. Attachment IDs come from the attachments of List Ticket Comments.',
     idempotent: true,

@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import {
   ContentfulCreateRecordAction,
   ContentfulGetRecordAction,
@@ -8,14 +8,13 @@ import {
 } from './lib/actions/records';
 import { ContentfulAuth } from './lib/common';
 
-export const contentful = createPiece({
+export const contentful = createConnector({
   displayName: 'Contentful',
   description: 'Content infrastructure for digital teams',
 
   auth: ContentfulAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/contentful.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ["cyrilselasi","kishanprmr","MoShizzle","abuaboud"],
   actions: [
     ContentfulSearchRecordsAction,

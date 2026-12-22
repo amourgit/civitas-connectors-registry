@@ -14,7 +14,7 @@ export const updateEstimateBillingAddressAction = createAction({
 	description: 'Changes the billing address printed on one estimate.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Changes the billing address on one estimate only, not on the customer's contact. Fields left empty keep their current value. Use List Estimates to find the ID.",
 		idempotent: true,

@@ -12,7 +12,7 @@ const mergeLeads = createAction({
   displayName: 'Merge Leads',
   description: 'Merge a duplicate lead into another lead.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Merges a duplicate Close lead (source, lead_...) into another lead (destination, lead_...). Contacts, opportunities, tasks and activities move to the destination and the source lead is deleted; this cannot be undone. Returns the destination lead after the merge. Repeating it fails because the source no longer exists.',
     idempotent: false,
   },

@@ -12,7 +12,7 @@ export const listCompanies = createAction({
 	displayName: 'List Companies',
 	description: 'List and filter Brevo CRM companies.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists Brevo CRM companies with pagination, sorting and an optional raw filter string, and can filter by linked contact or deal ids. Use this to find a company id before calling Get Company, Delete Company, or to check whether a company already exists before Create Company. Read-only and idempotent.',
 		idempotent: true,

@@ -11,7 +11,7 @@ export const deleteFieldAction = createAction({
 	displayName: 'Delete Field',
 	description: 'Delete a custom field.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently delete a MailerLite custom field by ID. This also removes that field\'s value from every subscriber. Cannot be undone. Get the ID from list_fields. Not idempotent: a repeat call returns a 404 error.',
 		idempotent: false,

@@ -11,7 +11,7 @@ export const createEventTypeAction = createAction({
   displayName: 'Create Event Type',
   description: 'Creates a one-on-one event type.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new one-on-one (solo) Calendly event type owned by a user (defaults to the connected user). Only one-on-one event types can be created through the API. Returns the new event type with its URI and scheduling URL. Not idempotent: each call creates another event type.',
     idempotent: false,

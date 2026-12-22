@@ -1,8 +1,8 @@
-import { AppConnectionType, PieceAuth, tryCatch } from '@civitas/connector-sdk';
+import { CredentialType, ConnectorAuth, tryCatch } from '@civitas/connector-sdk';
 
 import { senderApi } from './common/api';
 
-export const senderAuth = PieceAuth.SecretText({
+export const senderAuth = ConnectorAuth.SecretText({
 	displayName: 'API Token',
 	description: `To get your API token:
 1. Sign in to [Sender](https://app.sender.net) and open the [API access tokens](https://app.sender.net/settings/tokens) settings.
@@ -12,7 +12,7 @@ export const senderAuth = PieceAuth.SecretText({
 	validate: async ({ auth }) => {
 		const { error } = await tryCatch(() =>
 			senderApi.listGroups({
-				auth: { type: AppConnectionType.SECRET_TEXT, secret_text: auth },
+				auth: { type: CredentialType.SECRET_TEXT, secret_text: auth },
 				limit: 1,
 			}),
 		);
@@ -25,7 +25,7 @@ export const senderAuth = PieceAuth.SecretText({
 	},
 	getConnectionIdentifier: async ({ auth }) => {
 		const { data } = await tryCatch(() =>
-			senderApi.getMe({ auth: { type: AppConnectionType.SECRET_TEXT, secret_text: auth } }),
+			senderApi.getMe({ auth: { type: CredentialType.SECRET_TEXT, secret_text: auth } }),
 		);
 		return data?.email ?? data?.username;
 	},

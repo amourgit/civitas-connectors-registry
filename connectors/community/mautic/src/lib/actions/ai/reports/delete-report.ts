@@ -13,7 +13,7 @@ export const mauticDeleteReportAction = createAction({
 	description: 'Permanently deletes a Mautic report.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a report. Cannot be undone.',
 		idempotent: false,
 	},

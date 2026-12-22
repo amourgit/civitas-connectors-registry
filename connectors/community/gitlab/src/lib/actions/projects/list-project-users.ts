@@ -12,7 +12,7 @@ export const listProjectUsersAction = createAction({
   description: 'Lists the users who can be mentioned or assigned in a project.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the users of a GitLab project (everyone who can be assigned or mentioned there), with optional name or username search, without roles. Returns one page plus nextPage/hasMore. Use List Project Members to see access levels.',
     idempotent: true,
   },

@@ -11,7 +11,7 @@ export const deleteFile = createAction({
   displayName: 'Delete File',
   description: 'Delete a file from your bucket.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Deletes a single object from the configured S3 bucket by its full key (path). Use to remove a known file. Idempotent: deleting an already-absent key succeeds without error, so repeating the call has no further effect.',
     idempotent: true,
   },

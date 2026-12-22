@@ -11,7 +11,7 @@ export const declareRegistrationFolderIntraining = createAction({
   displayName: 'Passer à « En formation » le dossier de formation',
   description: "Enregistre l'entrée en formation du dossier de formation.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Transitions a training registration folder into the 'in training' state, optionally recording the training start date. Not idempotent: it advances the folder's lifecycle and should be called once when training begins. Use the terminated and service-done actions for later lifecycle steps.",
     idempotent: false,

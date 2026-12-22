@@ -1,18 +1,17 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { createEvent } from './lib/actions/create-event';
 import { newEventCreated } from './lib/triggers/new-event-created';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const logsnagAuth = PieceAuth.SecretText({
+export const logsnagAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: 'Your LogSnag API key specific to the project',
 });
 
-export const logsnag = createPiece({
+export const logsnag = createConnector({
   displayName: 'LogSnag',
   auth: logsnagAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/logsnag.png',
   authors: [],
   actions: [

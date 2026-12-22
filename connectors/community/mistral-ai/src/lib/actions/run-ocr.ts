@@ -1,4 +1,4 @@
-import { createAction, InputPropertyMap, PieceAuth, Property } from '@civitas/connector-sdk';
+import { createAction, InputPropertyMap, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { HttpMethod, httpClient } from '@civitas/connector-common';
 import { mistralAuth } from '../common/auth';
 import { parseMistralError } from '../common/props';
@@ -20,7 +20,7 @@ export const runOcr = createAction({
 		{ key: 'settings', display: 'section', label: 'Settings', icon: 'sliders', props: ['model'] },
 		{ key: 'document', display: 'section', label: 'Document', icon: 'file', props: ['documentSource', 'sourceFields', 'pages'] },
 	],
-	aiMetadata: { description: 'Extracts the text of a PDF or image as Markdown with a Mistral OCR model, taking the document either from a public URL or from a Mistral file id (that mode first resolves a short-lived signed URL); optional zero-based page indices narrow the run and embedded images can come back as base64. Pick this to read text out of a document that already exists, and Ask Mistral when the answer has to be generated or reasoned about rather than transcribed. The file-id mode only works for a file that Upload File stored with purpose=ocr, and the document type must be set to PDF or image to match the source. Read-only extraction that stores nothing, so repeat calls are idempotent.', idempotent: true },
+	usageHints: { description: 'Extracts the text of a PDF or image as Markdown with a Mistral OCR model, taking the document either from a public URL or from a Mistral file id (that mode first resolves a short-lived signed URL); optional zero-based page indices narrow the run and embedded images can come back as base64. Pick this to read text out of a document that already exists, and Ask Mistral when the answer has to be generated or reasoned about rather than transcribed. The file-id mode only works for a file that Upload File stored with purpose=ocr, and the document type must be set to PDF or image to match the source. Read-only extraction that stores nothing, so repeat calls are idempotent.', idempotent: true },
 	props: {
 		model: Property.StaticDropdown({
 			displayName: 'Model',
@@ -47,7 +47,7 @@ export const runOcr = createAction({
 			displayName: 'Document',
 			required: true,
 			refreshers: ['documentSource'],
-			auth: PieceAuth.None(),
+			auth: ConnectorAuth.None(),
 			props: async (propsValue) => {
 				const source = propsValue['documentSource'] as unknown as DocumentSource;
 				if (source === 'fileId') {

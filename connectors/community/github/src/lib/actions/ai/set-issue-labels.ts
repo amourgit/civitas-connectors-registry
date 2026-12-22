@@ -12,7 +12,7 @@ export const githubSetIssueLabelsAction = createAction({
   displayName: 'Set Issue Labels (Agent)',
   description: 'Replaces the entire label set on an issue or pull request.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces ALL labels on an issue with the provided set (PUT /repos/{owner}/{repo}/issues/{issue_number}/labels). Differs from Add Labels to Issue (additive): any label not in the list is removed. Pass an empty array to clear all labels. Works on pull request numbers too. Resolve names via List Repository Labels. Idempotent: re-applying the same set converges to that exact set.',
     idempotent: true,

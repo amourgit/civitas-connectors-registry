@@ -14,7 +14,7 @@ export const createTaxAction = createAction({
 	description: 'Creates a tax rate in a Zoho Invoice organization.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a tax rate that can be applied to line items and grouped with Create Tax Group. Needs the Admin role. Not idempotent: each call creates a new tax.',
 		idempotent: false,

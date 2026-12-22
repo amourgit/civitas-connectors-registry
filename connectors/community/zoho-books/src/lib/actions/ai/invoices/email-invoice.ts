@@ -16,7 +16,7 @@ export const emailInvoiceAction = createAction({
   description: 'Emails an invoice to the customer from Zoho Books.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Emails one invoice to the given recipients; subject and body default to the invoice email template (see Get Invoice Email Content). Each call sends another email. A draft invoice is marked as sent.',
     idempotent: false,

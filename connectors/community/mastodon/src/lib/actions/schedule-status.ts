@@ -18,7 +18,7 @@ export const scheduleStatus = createAction({
   displayName: 'Schedule Status',
   description: 'Schedule a status to be published at a later time.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Schedules a status to be published by Mastodon at a future date-time (at least 5 minutes ahead) and returns the scheduled status, not a published post. Use Create Status to post immediately; manage the result with List Scheduled Statuses, Reschedule Status or Cancel Scheduled Status. Each call schedules another post.',
     idempotent: false,

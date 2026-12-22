@@ -5,7 +5,7 @@ export const newBoxTrigger = createPipelineWebhookTrigger({
   name: 'new_box',
   displayName: 'New Box',
   description: 'Triggers when a new box is created in the selected pipeline.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new box (CRM record such as a deal or lead) is created in the selected Streak pipeline, representing a freshly added record.',
   },

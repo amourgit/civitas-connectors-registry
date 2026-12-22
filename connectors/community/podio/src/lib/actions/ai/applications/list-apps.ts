@@ -14,7 +14,7 @@ export const listAppsAction = createAction({
   description: 'Lists or searches the apps the user can access, across all workspaces.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Podio apps the connected user can access across all workspaces, optionally matching a search text against app, item and workspace names. Returns app ids for every other app action. For the apps of one workspace use List Apps in Space. Podio returns 4 apps unless Limit is set.',
     idempotent: true,

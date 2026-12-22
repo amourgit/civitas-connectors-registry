@@ -13,7 +13,7 @@ export const searchCompanies = createAction({
   description:
     'Searches LinkedIn Sales Navigator companies with a query and returns one page of up to 25 results. Costs 1 credit plus 1 credit per result.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs a Sales Navigator company search and returns one page (up to 25) of companies with uid, name, description, LinkedIn URLs, category and employee count. Costs 1 credit plus 1 per result, so keep queries narrow. query is the Sales Navigator query string (the part after "?query=" in a Sales Navigator company (account) search URL). It must use Sales Navigator filter syntax, e.g. (keywords:CEO); plain text such as CEO is rejected, and account-specific filters are not supported. When has_more is true, call again with cursor set to next_cursor; cursors expire after 24 hours, and an expired cursor means starting again from the first page. Pass uid or li_company_id to Find Company Employees or li_company_url to Enrich Company.',
     idempotent: true,

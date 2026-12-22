@@ -1,6 +1,6 @@
 import {
-    AppConnectionType,
-    AppConnectionValueForAuthProperty,
+    CredentialType,
+    CredentialValueForAuthProperty,
     InputPropertyMap,
     StaticPropsValue,
     Store,
@@ -12,9 +12,9 @@ import { salesforceAuth } from '../../src'
 
 export const DEFAULT_INSTANCE_URL = 'https://acme.my.salesforce.com'
 
-export function salesforceTestAuth({ instanceUrl }: { instanceUrl: string }): AppConnectionValueForAuthProperty<typeof salesforceAuth> {
+export function salesforceTestAuth({ instanceUrl }: { instanceUrl: string }): CredentialValueForAuthProperty<typeof salesforceAuth> {
     return {
-        type: AppConnectionType.OAUTH2,
+        type: CredentialType.OAUTH2,
         access_token: 'token',
         refresh_token: 'refresh',
         client_id: 'client',
@@ -47,12 +47,12 @@ export function memoryStore(): Store & { has: (key: string) => boolean } {
     }
 }
 
-export function pollingContext<P extends InputPropertyMap>({ propsValue, store, instanceUrl, isRepublish }: PollingContextParams<P>) {
+export function pollingContext<P extends InputPropertyMap>({ propsValue, store, instanceUrl, isResubscribe }: PollingContextParams<P>) {
     return {
         ...createMockPollingTriggerContext<P>({ propsValue }),
         auth: salesforceTestAuth({ instanceUrl: instanceUrl ?? DEFAULT_INSTANCE_URL }),
         store,
-        isRepublish: isRepublish ?? false,
+        isResubscribe: isResubscribe ?? false,
         files: createMockActionContext({ propsValue: {} }).files,
     }
 }
@@ -102,7 +102,7 @@ type PollingContextParams<P extends InputPropertyMap> = {
     propsValue: StaticPropsValue<P>
     store: Store
     instanceUrl?: string
-    isRepublish?: boolean
+    isResubscribe?: boolean
 }
 
 type WebhookContextParams<P extends InputPropertyMap> = {

@@ -14,7 +14,7 @@ export const workflowPredictAction = createAction({
   classification: 'READ',
   description: 'Call a Clarifai workflow',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs a single input (image, video, text, or audio) through a multi-model Clarifai workflow and returns the per-model results. Use to apply a chained pipeline of Clarifai models in one call; supply the workflow URL and a file as a URL or base64 bytes, matching the data type the workflow expects. Read-only prediction that stores nothing, so repeating the call yields the same results.',
     idempotent: true,

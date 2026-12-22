@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { create1stopBooking } from './lib/actions/create-1-stop-booking';
 import { create2stopBooking } from './lib/actions/create-2-stop-booking';
 import { motiontoolsAuth } from './lib/common/auth';
@@ -8,12 +8,11 @@ import { bookingStopStatusUpdate } from './lib/triggers/booking-stop-status-upda
 import { packageCreated } from './lib/triggers/package-created';
 import { packageStatusUpdate } from './lib/triggers/package-status-update';
 
-export const motiontools = createPiece({
+export const motiontools = createConnector({
   displayName: 'MotionTools',
   auth: motiontoolsAuth,
   description:
     'Digitize processes, boost efficiency and excite users with MotionTools, the operating system for fleet-based service providers.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/motiontools.png',
   authors: ['sanket-a11y'],
   actions: [create1stopBooking, create2stopBooking],

@@ -15,7 +15,7 @@ export const zohoDeskUpdateManyContractsAction = createAction({
 	description: 'Sets one field to the same value on several contracts.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Sets one field (by API name) to the same value on several contracts at once.',
 		idempotent: true,
 	},

@@ -13,7 +13,7 @@ export const gristDeleteRecordsAction = createAction({
   description: 'Deletes rows from a Grist table by row ID.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes rows by row ID (get IDs from **List Records**). Rows that no longer exist are ignored by Grist, so repeating the call is harmless.',
     idempotent: true,

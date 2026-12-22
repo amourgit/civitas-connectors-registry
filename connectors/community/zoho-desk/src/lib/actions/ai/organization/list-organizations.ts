@@ -12,7 +12,7 @@ export const zohoDeskListOrganizationsAction = createAction({
 	description: 'Lists the Zoho Desk organizations the connection can access.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the Zoho Desk organizations (portals) the connected user belongs to. Every other action needs one of these IDs as Organization ID.',
 		idempotent: true,

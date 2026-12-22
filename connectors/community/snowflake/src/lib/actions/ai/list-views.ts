@@ -13,7 +13,7 @@ export const listViewsAction = createAction({
   displayName: 'List Views',
   description: 'List views in a schema or database.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists views (SHOW VIEWS) in a schema, a whole database, or the connection default schema, with owner, secure and materialized flags and definition text; filter with a LIKE name pattern. Safe to retry.',
     idempotent: true,

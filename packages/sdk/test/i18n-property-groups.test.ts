@@ -1,15 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { LocalesEnum } from '@civitas/connector-utils';
-import { PackageType, PieceType } from '@civitas/connector-types';
 import { createAction } from '../src/lib/action/action';
-import { pieceTranslation } from '../src/lib/i18n';
-import { createPiece } from '../src/lib/piece';
-import { PieceMetadataModel } from '../src/lib/piece-metadata';
+import { connectorTranslation } from '../src/lib/i18n';
+import { createConnector } from '../src/lib/connector';
+import { ConnectorMetadataModel } from '../src/lib/connector-metadata';
 import { Property } from '../src/lib/property';
 
-describe('translatePiece and property groups', () => {
+describe('translateConnector and property groups', () => {
   it('translates the label and description of each group', () => {
-    const translated = pieceTranslation.translatePiece({ piece: buildPiece(), locale: LocalesEnum.GERMAN });
+    const translated = connectorTranslation.translateConnector({ connector: buildConnector(), locale: LocalesEnum.GERMAN });
 
     expect(translated.actions['add_contact'].propertyGroups).toEqual([
       { key: 'name', display: 'section', label: 'Name (de)', icon: 'user', props: ['firstName'] },
@@ -18,9 +17,9 @@ describe('translatePiece and property groups', () => {
   });
 
   it('leaves a group label without a translation as it is', () => {
-    const piece = buildPiece();
-    const translated = pieceTranslation.translatePiece({
-      piece: { ...piece, i18n: { [LocalesEnum.GERMAN]: { Work: 'Arbeit' } } },
+    const connector = buildConnector();
+    const translated = connectorTranslation.translateConnector({
+      connector: { ...connector, i18n: { [LocalesEnum.GERMAN]: { Work: 'Arbeit' } } },
       locale: LocalesEnum.GERMAN,
     });
 
@@ -28,7 +27,7 @@ describe('translatePiece and property groups', () => {
   });
 
   it('lists the group paths among the values to translate', () => {
-    expect(pieceTranslation.pathsToValuesToTranslate).toEqual(
+    expect(connectorTranslation.pathsToValuesToTranslate).toEqual(
       expect.arrayContaining([
         'actions.*.propertyGroups.*.label',
         'actions.*.propertyGroups.*.description',
@@ -39,8 +38,8 @@ describe('translatePiece and property groups', () => {
   });
 });
 
-function buildPiece(): PieceMetadataModel {
-  const metadata = createPiece({
+function buildConnector(): ConnectorMetadataModel {
+  const metadata = createConnector({
     displayName: 'Contacts',
     logoUrl: 'https://example.com/logo.png',
     auth: undefined,
@@ -69,8 +68,6 @@ function buildPiece(): PieceMetadataModel {
     version: '0.1.0',
     authors: [],
     projectUsage: 0,
-    pieceType: PieceType.OFFICIAL,
-    packageType: PackageType.REGISTRY,
     i18n: {
       [LocalesEnum.GERMAN]: {
         Name: 'Name (de)',

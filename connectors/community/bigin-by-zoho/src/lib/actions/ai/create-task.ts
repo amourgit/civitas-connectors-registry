@@ -14,7 +14,7 @@ export const biginCreateTaskAi = createAction({
   description: 'Create a new task in Bigin.',
   audience: 'ai',
   outputSchema: biginOutputSchemas.aiCreateResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new task in Bigin, optionally linked to a contact, company or deal. Subject is required. Not idempotent: each call creates a new task. Returns the new id and the saved record.',
     idempotent: false,

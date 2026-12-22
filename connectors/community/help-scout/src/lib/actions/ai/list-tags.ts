@@ -10,7 +10,7 @@ export const listTags = createAction({
   displayName: 'List Tags',
   description: 'Lists the tags defined in the account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tags defined in the Help Scout account with name, color and usage count. Use to pick existing tag names before Update Conversation Tags or Search Conversations. Read-only and idempotent.',
     idempotent: true,

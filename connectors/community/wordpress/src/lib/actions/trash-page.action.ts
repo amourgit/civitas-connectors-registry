@@ -11,7 +11,7 @@ export const trashPageAction = createAction({
   displayName: 'Move Page to Trash',
   description: 'Moves a page to the trash, where it can still be restored.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves a WordPress static page to the trash; it can be restored from the WordPress admin until the trash is emptied. Child pages are not trashed. Calling it on a page that is already trashed returns the page unchanged, so it is safe to retry.',
     idempotent: true,

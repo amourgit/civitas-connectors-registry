@@ -1,4 +1,4 @@
-import type { AppConnectionType } from '@civitas/connector-sdk';
+import type { CredentialType } from '@civitas/connector-sdk';
 import type {
   PlannerBucket,
   PlannerTask,
@@ -17,9 +17,7 @@ export type {
 
 export type Microsoft365PlannerAuthValue = {
   type:
-    | AppConnectionType.OAUTH2
-    | AppConnectionType.CLOUD_OAUTH2
-    | AppConnectionType.PLATFORM_OAUTH2;
+    | CredentialType.OAUTH2;
   access_token: string;
   props?: { cloud?: string | null };
 };

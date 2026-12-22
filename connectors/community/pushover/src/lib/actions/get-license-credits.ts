@@ -11,7 +11,7 @@ export const getLicenseCredits = createAction({
   displayName: 'Get License Credits',
   description: 'Read how many prepaid Pushover license credits remain',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read how many prepaid Pushover license credits the application still holds. Call it before Assign License, which spends one credit irreversibly. Takes no input. Safe to retry.',
     idempotent: true,

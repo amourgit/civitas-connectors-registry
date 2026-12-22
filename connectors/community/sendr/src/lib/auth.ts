@@ -1,7 +1,7 @@
-﻿import { PieceAuth } from '@civitas/connector-sdk';
+﻿import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
-export const sendrAuth = PieceAuth.SecretText({
+export const sendrAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `
 **How to get your API key:**

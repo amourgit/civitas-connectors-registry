@@ -1,6 +1,6 @@
 import { Readable } from 'node:stream';
 import { HttpError } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { youtrack } from '../src/index';
 import { youtrackAuth } from '../src/lib/auth';
@@ -54,7 +54,7 @@ vi.mock('@civitas/connector-common', async (importOriginal) => {
 });
 
 const AUTH = {
-  type: AppConnectionType.CUSTOM_AUTH,
+  type: CredentialType.CUSTOM_AUTH,
   props: { baseUrl: ' example.youtrack.cloud/api/ ', apiToken: ' perm:abc ' },
 };
 const BASE = 'https://example.youtrack.cloud/api';
@@ -1011,25 +1011,25 @@ describe('new actions send the documented request', () => {
 
 describe('piece wiring', () => {
   it('idempotent flags match the live repeat calls', () => {
-    expect(deleteAttachmentAction.aiMetadata?.idempotent).toBe(false);
-    expect(removeTagFromIssueAction.aiMetadata?.idempotent).toBe(false);
+    expect(deleteAttachmentAction.usageHints?.idempotent).toBe(false);
+    expect(removeTagFromIssueAction.usageHints?.idempotent).toBe(false);
   });
 
-  it('registers 41 actions plus Custom API Call, every hand-written one for both audiences with aiMetadata', () => {
+  it('registers 41 actions plus Custom API Call, every hand-written one for both audiences with usageHints', () => {
     const actions = Object.values(youtrack.actions());
     expect(actions).toHaveLength(42);
     for (const action of actions.filter((a) => a.name !== 'custom_api_call')) {
       expect(action.audience).toBe('both');
-      expect(action.aiMetadata?.description).toBeTruthy();
+      expect(action.usageHints?.description).toBeTruthy();
       expect(action.outputSchema).toBeDefined();
     }
   });
 
-  it('aiMetadata and prop descriptions only name actions that exist', () => {
+  it('usageHints and prop descriptions only name actions that exist', () => {
     const actions = Object.values(youtrack.actions());
     const names = actions.map((a) => a.displayName);
     const texts = actions.flatMap((a) => [
-      a.aiMetadata?.description ?? '',
+      a.usageHints?.description ?? '',
       ...Object.values(a.props).map((p) => p.description ?? ''),
     ]);
     const unknown: string[] = [];

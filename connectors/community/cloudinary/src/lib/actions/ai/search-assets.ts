@@ -13,7 +13,7 @@ export const cloudinarySearchAssets = createAction({
   description: 'Searches assets with a Cloudinary search expression.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches all assets with a Lucene-like expression, e.g. `resource_type:image AND tags:sale AND uploaded_at>1d`, `folder:products/*`, `format:png AND bytes>1mb`, or `metadata.sku=123`. Use this for any attribute filter; simple browsing by type or tag can use List Resources or List Resources by Tag. Newly uploaded assets can take a few seconds to become searchable. Pages with next_cursor (max 500).',
     idempotent: true,

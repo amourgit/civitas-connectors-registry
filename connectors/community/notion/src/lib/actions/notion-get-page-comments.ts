@@ -11,7 +11,7 @@ export const notionGetPageComments = createAction({
   displayName: 'Get Page Comments',
   description: 'Lists all comments on a page, grouped into discussion threads.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all comments on a page, grouped into discussion threads. Use to read existing feedback or review discussions. Requires the "Read comments" capability and the page shared with the integration. Read-only.',
     idempotent: true,

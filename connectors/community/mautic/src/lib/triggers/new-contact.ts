@@ -18,7 +18,7 @@ export const newContactTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Contact',
 	description: 'Triggers when a new contact is created.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new contact (lead) is created in Mautic, representing a freshly added person. Use to react to contact creation; for changes to existing contacts use the Contact Updated trigger.',
 	},

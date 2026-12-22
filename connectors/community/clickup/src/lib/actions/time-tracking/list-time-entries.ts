@@ -14,7 +14,7 @@ export const clickupListTimeEntries = createAction({
   displayName: 'List Time Entries',
   description: 'Retrieves time entries filtered by start and end date.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List tracked time entries across a ClickUp workspace, optionally narrowed by date range, assignee, and a single scope (task, list, folder, or space). Pick this to report on or audit logged time over a period; use Get Time Entry for one known entry ID or Get Running Time Entry for the timer in progress. Read-only and idempotent; scope filters are mutually exclusive (task takes precedence over list, folder, then space).',
     idempotent: true,

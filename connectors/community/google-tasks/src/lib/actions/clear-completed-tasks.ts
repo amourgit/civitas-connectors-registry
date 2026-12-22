@@ -16,7 +16,7 @@ export const googleTasksClearCompletedTasksAction = createAction({
   displayName: 'Clear Completed Tasks',
   description: 'Hide all completed tasks in a task list.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Hide all completed tasks in a task list (they are marked hidden and drop out of the default view, not permanently deleted). Use to tidy a list after a batch of completions. Affects every completed task at once — there is no per-task selection; to remove a single task use Delete Task. Not idempotent — operates on whatever is completed at call time.',
     idempotent: false,

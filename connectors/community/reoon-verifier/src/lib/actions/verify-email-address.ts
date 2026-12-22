@@ -10,7 +10,7 @@ export const verifyEmailAddress = createAction({
   displayName: 'Verify Email Address',
   description: 'Verify a single email address synchronously.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Verifies a single email address synchronously via Reoon and returns deliverability and risk signals (valid / invalid / disposable / role-based, etc.). Use this for one address at a time and when you need the result immediately; for many addresses use Create Bulk Email Verification instead. Each call consumes Reoon verification credits, and Power mode (more accurate, slower) costs more than Quick mode.',
     idempotent: true,

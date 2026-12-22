@@ -11,7 +11,7 @@ export const createProject = createAction({
   description: 'Create a new project.',
   audience: 'human',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Nifty project, optionally in a portfolio picked from a dropdown (agents: use nifty_project_create). Not idempotent: each call creates another project.',
     idempotent: false,

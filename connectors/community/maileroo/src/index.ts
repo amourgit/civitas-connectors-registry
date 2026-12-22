@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { sendEmail } from './lib/actions/send-email';
 import { sendFromTemplate } from './lib/actions/send-from-template';
 import { verifyEmail } from './lib/actions/verify-email';
@@ -36,15 +36,14 @@ import { mailerooSendEmail } from './lib/actions/ai/send-email';
 import { mailerooUpdateDomainSettings } from './lib/actions/ai/update-domain-settings';
 import { mailerooUpdateInboundRoute } from './lib/actions/ai/update-inbound-route';
 
-export const maileroo = createPiece({
+export const maileroo = createConnector({
   displayName: 'Maileroo',
   auth: mailerooAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/maileroo.png',
   categories: [
-    PieceCategory.MARKETING,
-    PieceCategory.BUSINESS_INTELLIGENCE,
-    PieceCategory.COMMUNICATION,
+    ConnectorCategory.MARKETING,
+    ConnectorCategory.BUSINESS_INTELLIGENCE,
+    ConnectorCategory.COMMUNICATION,
   ],
   description: 'Email Delivery Service with Real-Time Analytics and Reporting',
   authors: ['codegino', 'Talaljaber'],

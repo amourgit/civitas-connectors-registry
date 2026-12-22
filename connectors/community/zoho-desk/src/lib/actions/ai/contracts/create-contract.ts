@@ -14,7 +14,7 @@ export const zohoDeskCreateContractAction = createAction({
 	description: 'Creates a support contract for an account.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a support contract for an account, with a support plan, owner, department and start date. Not idempotent: each call creates a new contract.',
 		idempotent: false,

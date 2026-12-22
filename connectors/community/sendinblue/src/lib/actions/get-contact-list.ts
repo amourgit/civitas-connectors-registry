@@ -12,7 +12,7 @@ export const getContactList = createAction({
 	displayName: 'Get Contact List',
 	description: 'Get the details of a single Brevo contact list by id.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetches a single Brevo contact list by its numeric id, including subscriber counts and folder id. Pass start_date and end_date together to also include the list campaign statistics for that window. Returns found:false instead of failing when the list id does not exist, so it is safe to branch on. Read-only and idempotent.',
 		idempotent: true,

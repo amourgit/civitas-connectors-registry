@@ -11,7 +11,7 @@ export const todoistGetSectionAction = createAction({
   displayName: 'Get Section',
   description: 'Get a single Todoist section by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches the full record of one Todoist section by its section_id (including its name and parent project_id). Use when you already have a section ID and need its current details; to find a section by name use Search Sections or List Sections instead. Read-only and idempotent.',
     idempotent: true,

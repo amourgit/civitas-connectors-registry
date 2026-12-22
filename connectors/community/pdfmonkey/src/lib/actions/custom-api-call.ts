@@ -38,7 +38,7 @@ export const pdfmonkeyCustomApiCall = createAction({
   audience: 'human',
   classification: 'WRITE',
   outputSchema: pdfmonkeySchemas.customApiCall,
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends any request to the PDFMonkey API at https://api.pdfmonkey.io/api/v1 with the connection API key, for endpoints the other actions do not cover. Returns the status, headers and body. Can change data depending on the method.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const createCommentReplyAction = createAction({
 	description: 'Replies to a comment thread.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a reply to a Designer comment thread; each call adds another reply. Mention a user with [[userId]] in the content. Get the site id from List Sites and the thread id from List Comment Threads.',
 		idempotent: false,

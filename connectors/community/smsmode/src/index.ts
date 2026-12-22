@@ -1,16 +1,15 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { smsmodeAuth } from './lib/common/auth';
 import { sendMessage } from './lib/actions/send-message';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const smsmode = createPiece({
+export const smsmode = createConnector({
   displayName: 'smsmode',
   auth: smsmodeAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/smsmode.png',
   authors: ['sanket-a11y'],
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   description:
     'smsmode is an SMS messaging platform that allows you to send and receive SMS messages easily.',
   actions: [

@@ -12,7 +12,7 @@ export const listContactNotesAction = createAction({
 	displayName: 'List Contact Notes',
 	description: 'Lists the internal notes on a contact.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the internal notes on one contact, newest first, one page at a time; pass next_page to continue. Read-only and safe to retry.',
 		idempotent: true,

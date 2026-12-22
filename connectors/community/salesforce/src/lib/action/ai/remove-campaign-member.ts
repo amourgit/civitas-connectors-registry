@@ -13,7 +13,7 @@ export const removeCampaignMember = createAction({
 	displayName: 'Remove Campaign Member',
 	description: 'Remove a lead or contact from a campaign.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes a Lead or Contact from a Campaign by deleting its CampaignMember record; give the campaign id and exactly one of lead id or contact id. The lead or contact itself is not deleted. Use Add Lead to Campaign / Add Contact to Campaign to enroll again. Reports deleted: false when it is not a member. Not idempotent: it deletes a record.',
 		idempotent: false,

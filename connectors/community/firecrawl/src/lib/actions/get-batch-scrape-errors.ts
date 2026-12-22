@@ -12,7 +12,7 @@ export const getBatchScrapeErrors = createAction({
   description: 'List the URLs that failed in a batch scrape job.',
   audience: 'ai',
   outputSchema: getBatchScrapeErrorsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the URLs that failed (and why) within a batch scrape job, so you can decide which ones to re-scrape. Pick this for retry triage after Get Batch Scrape Results shows failures; it complements, not replaces, the results poller. Read-only, so repeating the call is safe.',
     idempotent: true,

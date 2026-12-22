@@ -14,7 +14,7 @@ export const zohoDeskCreateTaskCommentAction = createAction({
 	description: 'Adds a comment to a task.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds an internal comment to one task. Not idempotent: each call adds another comment.',
 		idempotent: false,

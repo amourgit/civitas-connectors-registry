@@ -29,7 +29,7 @@ export const downloadAttachmentAction = createAction({
   description: 'Downloads an image attachment of a Vtiger record as a file.',
   classification: 'READ',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Downloads one attachment (e.g. a contact photo or product image) and returns it as a file. The input is an attachment ID taken from a record's imageattachmentids field (Get Record by ID), not the record ID.",
     idempotent: true,

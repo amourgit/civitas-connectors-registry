@@ -101,13 +101,13 @@ function pollingTrigger() {
   return youtubeNewVideoTrigger;
 }
 
-function hookContext({ store, channel = CHANNEL_A, isRepublish }: { store: Store; channel?: string; isRepublish?: boolean }) {
+function hookContext({ store, channel = CHANNEL_A, isResubscribe }: { store: Store; channel?: string; isResubscribe?: boolean }) {
   return {
     ...createMockPollingTriggerContext<typeof trigger.props>({ propsValue: { channel_identifier: channel } }),
     auth: undefined,
     store,
     files: createMockActionContext({ propsValue: {} }).files,
-    isRepublish,
+    isResubscribe,
   };
 }
 
@@ -137,9 +137,9 @@ function sampleDataKeys(): string[] {
 }
 
 async function republish({ store, from = CHANNEL_A, to = from }: { store: Store; from?: string; to?: string }) {
-  const isRepublish = from === to;
-  await trigger.onDisable(hookContext({ store, channel: from, isRepublish }));
-  await trigger.onEnable(hookContext({ store, channel: to, isRepublish }));
+  const isResubscribe = from === to;
+  await trigger.onDisable(hookContext({ store, channel: from, isResubscribe }));
+  await trigger.onEnable(hookContext({ store, channel: to, isResubscribe }));
 }
 
 beforeEach(() => {
@@ -205,7 +205,7 @@ describe('YouTube New Video behaviour', () => {
   it('keeps the seen list bounded', async () => {
     seedChannel({ channel: CHANNEL_A, prefix: 'v', count: 15 });
     const { store, data } = memoryStore({ channelId: CHANNEL_A, _seenVideoIds: Array.from({ length: 400 }, (_, index) => `yt:video:ancient${index}`) });
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
     await trigger.run(hookContext({ store }));
     const seen = seenIds({ data });
     expect(seen).toHaveLength(300);
@@ -296,7 +296,7 @@ describe('YouTube New Video behaviour', () => {
     seedChannel({ channel: CHANNEL_A, prefix: 'a', count: 2 });
     const { store, data } = memoryStore({ channelId: CHANNEL_A });
     await trigger.onEnable(hookContext({ store }));
-    await trigger.onDisable(hookContext({ store, isRepublish: true }));
+    await trigger.onDisable(hookContext({ store, isResubscribe: true }));
     expect([...data.keys()].sort()).toEqual(['_channel', '_seenVideoIds']);
     await trigger.onDisable(hookContext({ store }));
     expect(data.size).toBe(0);

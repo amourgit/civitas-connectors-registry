@@ -13,7 +13,7 @@ export const listEventsAction = createAction({
   classification: 'SEARCH',
   description: 'Get every event in a calendar, optionally filtered.',
   audience: 'human',
-  aiMetadata: { description: 'Retrieves events from a specified Microsoft Outlook calendar. Leave the filter empty to fetch all events, or supply an OData $filter expression to narrow results to matching events. Use to look up or browse existing events. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Retrieves events from a specified Microsoft Outlook calendar. Leave the filter empty to fetch all events, or supply an OData $filter expression to narrow results to matching events. Use to look up or browse existing events. Read-only and idempotent.', idempotent: true },
   displayName: 'List Events',
   props: {
     calendarId: outlookCalendarProps.calendarId({ required: true }),

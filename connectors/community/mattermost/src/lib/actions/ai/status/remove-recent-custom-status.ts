@@ -12,7 +12,7 @@ export const removeRecentCustomStatusAction = createAction({
   description: 'Removes an entry from the connected user\'s recent custom statuses.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one entry from the connected user\'s recent custom statuses list. All four fields must match the entry exactly; the list is the "recentCustomStatuses" JSON in props from Get User with "me". Only works for the connected account.',
     idempotent: false,

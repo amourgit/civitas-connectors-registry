@@ -12,7 +12,7 @@ export const gristListOrganizationsAction = createAction({
   description: 'Lists the organizations you can access.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the Grist orgs (team sites and personal areas) the API key can access, with their IDs and your access level.',
     idempotent: true,

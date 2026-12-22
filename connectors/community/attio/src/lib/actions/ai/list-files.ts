@@ -13,7 +13,7 @@ export const attioListFilesAction = createAction({
 	description: 'Lists files and folders on a record.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists files and folders attached to a record, optionally inside one folder or from one storage provider.',
 		idempotent: true,
 	},

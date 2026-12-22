@@ -22,7 +22,7 @@ export const apifyListRuns = createAction({
   description: 'Lists Actor runs across the whole account.',
   audience: 'ai',
   outputSchema: listRunsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'List Actor runs across the entire account, newest first, optionally filtered by status. Use this when you do not know which actor produced a run; use List Actor Runs to scope to a single actor. Read-only and idempotent.',
     idempotent: true,

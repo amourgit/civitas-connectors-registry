@@ -1,16 +1,15 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { mattermostAiActions } from './lib/actions/ai';
 import { sendMessageAction } from './lib/actions/send-message';
 import { mattermostAuth } from './lib/auth';
 import { mattermostClient } from './lib/common/client';
 
-export const mattermost = createPiece({
+export const mattermost = createConnector({
   displayName: 'Mattermost',
   description: 'Open-source, self-hosted Slack alternative',
   logoUrl: 'https://cdn.activepieces.com/pieces/mattermost.png',
-  minimumSupportedRelease: '0.88.2',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   authors: ['kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud'],
   auth: mattermostAuth,
   actions: [

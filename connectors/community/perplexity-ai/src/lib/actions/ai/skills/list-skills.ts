@@ -13,7 +13,7 @@ export const listSkillsAction = createAction({
   description: 'List the skills in your Perplexity project.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists custom skills in the API key's project, newest first, with each skill id, name and revision. Pass next_page_token back as Page Token for the next page. Use a skill name in Create Agent Response Skills.",
     idempotent: true,

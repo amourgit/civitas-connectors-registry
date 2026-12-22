@@ -12,7 +12,7 @@ export const archivePagesAction = createAction({
 	description: 'Archives one or more pages.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Starts archiving one or more Confluence pages (recoverable from the space archive) and returns a long task ID; poll it with Get Long Task Status. Needs the Archive permission and a paid plan. Idempotent in effect, but archiving an already archived page fails.',
 		idempotent: true,

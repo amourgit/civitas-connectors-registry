@@ -14,7 +14,7 @@ export const updateCustomerPaymentCustomFieldsAction = createAction({
 	description: 'Changes custom field values on a customer payment.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Sets custom field values on a customer payment without touching its amount or invoice allocation; prefer it over Update Customer Payment for custom fields. Use List Customer Payments to find the ID. Get Customer Payment lists a custom field's customfield_id only once that field has a value on the payment; otherwise ask the user for the ID.",
 		idempotent: true,

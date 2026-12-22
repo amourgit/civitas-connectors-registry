@@ -13,7 +13,7 @@ export const zohoBookingsDeleteServiceAction = createAction({
 	description: 'Permanently delete a one-on-one service.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently delete a one-on-one service by ID. To hide it instead, set its status to inactive with Update Service. Use List Services for the ID.',
 		idempotent: false,

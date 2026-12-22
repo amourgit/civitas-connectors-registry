@@ -2,7 +2,7 @@ import {
   createTrigger,
   TriggerStrategy,
   StaticPropsValue,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -15,7 +15,7 @@ import { shippoAuth } from '../auth';
 
 const props = {};
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof shippoAuth>, StaticPropsValue<typeof props>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof shippoAuth>, StaticPropsValue<typeof props>> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ auth,  lastFetchEpochMS }) => {
     const client = new ShippoClient({
@@ -43,7 +43,7 @@ export const newOrder = createTrigger({
   classification: 'READ',
   displayName: 'New Order',
   description: 'Trigger when a new order is created',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new order is created in the connected Shippo account, polling for orders placed since the last check (compared by order placed-at time).',
   },
   type: TriggerStrategy.POLLING,

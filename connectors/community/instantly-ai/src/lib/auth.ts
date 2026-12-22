@@ -1,10 +1,10 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 const markdownDescription = `
 You can obtain an API key from **Settings->Integrations->API Keys**.
 `;
 
-export const instantlyAiAuth = PieceAuth.SecretText({
+export const instantlyAiAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: markdownDescription,
   required: true,

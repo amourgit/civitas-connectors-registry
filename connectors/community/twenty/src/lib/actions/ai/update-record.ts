@@ -13,7 +13,7 @@ export const updateRecordAction = createAction({
 	description: 'Updates fields on one record of any object.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates one record by its UUID (from List Records), changing only the fields present in the JSON; other fields stay as they are. A composite field (name, emails, address, amount) is replaced as a whole, so send all of its sub-fields. Set a field to null to clear it.',
 		idempotent: true,

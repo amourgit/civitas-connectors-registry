@@ -14,7 +14,7 @@ export const raindropAddHighlightAction = createAction({
   description: 'Adds a highlighted quote to a bookmark.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Adds one highlight (a quoted passage) to a bookmark, with an optional color (yellow by default). Not idempotent: each call adds another highlight, even with the same text. The new highlight ID is in the returned bookmark's highlights list; use Update Highlight to change an existing one.",
     idempotent: false,

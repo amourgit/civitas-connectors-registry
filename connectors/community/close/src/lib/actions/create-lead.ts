@@ -12,7 +12,7 @@ export const createLead = createAction({
 	displayName: 'Create Lead',
 	description: 'Creates a new lead.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a new lead (company/account) in Close CRM, optionally with an inline list of contacts, custom fields, and an initial status. Use to add a prospect or account to the CRM. Each call creates a separate lead, so it is not idempotent; repeated calls produce duplicates. Lead name is required.',
 		idempotent: false,
 	},

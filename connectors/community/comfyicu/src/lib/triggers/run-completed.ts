@@ -1,6 +1,6 @@
 import { comfyIcuAuth } from '../auth';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -14,7 +14,7 @@ import {
 import dayjs from 'dayjs';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof comfyIcuAuth>,
+  CredentialValueForAuthProperty<typeof comfyIcuAuth>,
   { workflow_id: string }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -61,7 +61,7 @@ export const runCompletedTrigger = createTrigger({
   name: 'run-completed',
   displayName: 'Run Completed',
   description: 'Triggers when a workflow run is successfully completed.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a run of the selected Comfy.ICU workflow reaches COMPLETED status, emitting the finished run with its outputs. Scoped to a single workflow chosen by workflow ID; polls that workflow\'s runs for newly completed ones.',
   },
   props: {

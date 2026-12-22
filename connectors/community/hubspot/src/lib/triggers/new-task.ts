@@ -8,7 +8,7 @@ import { MarkdownVariant } from '@civitas/connector-sdk';
 import { OBJECT_TYPE } from '../common/constants';
 import { getDefaultPropertiesForObject, standardObjectPropertiesDropdown } from '../common/props';
 
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 type Props = {
 	additionalPropertiesToRetrieve?: string | string[];
@@ -32,7 +32,7 @@ const polling = {
 			properties: propertiesToRetrieve,
 		});
 	},
-} satisfies Polling<AppConnectionValueForAuthProperty<typeof hubspotAuth>, Props>;
+} satisfies Polling<CredentialValueForAuthProperty<typeof hubspotAuth>, Props>;
 
 export const newTaskTrigger = createTrigger({
 	auth: hubspotAuth,
@@ -40,7 +40,7 @@ export const newTaskTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Task',
 	description: 'Triggers when a new task is created.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new task is created in the HubSpot CRM. Each event represents one task record (call, to-do, or email follow-up) with its properties such as subject, type, priority, owner, due timestamp, and associated contacts/companies/deals. Polls for tasks by creation date.',
 	},

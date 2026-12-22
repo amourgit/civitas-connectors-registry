@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { ILoveApiError, iLoveApi } from './client';
 
-export const iloveapiAuth = PieceAuth.SecretText({
+export const iloveapiAuth = ConnectorAuth.SecretText({
   displayName: 'Project Public Key',
   required: true,
   description: `

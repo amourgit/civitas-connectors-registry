@@ -14,7 +14,7 @@ export const getOrganizationTaskSummaryAction = createAction({
   description: 'Summarizes the open tasks in an organization by due date.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Summarizes the tasks of the connected user in one Podio organization: returns the open tasks grouped into overdue, due today and other, each group with its total and up to Limit tasks. The org id comes from List Organizations.',
     idempotent: true,

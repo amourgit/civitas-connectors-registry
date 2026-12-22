@@ -14,7 +14,7 @@ export const listFileActivitiesAction = createAction({
   description: 'Lists recent activities on a file or folder in a SharePoint document library.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the recent activities (views, edits, deletes and more, with who and when) on one file or folder and the items under it, one page at a time. Use List Drive Activities for the whole library; List Folder Children, Find File or Search return the item ID.',
     idempotent: true,

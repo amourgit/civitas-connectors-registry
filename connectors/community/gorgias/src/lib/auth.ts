@@ -1,11 +1,11 @@
-import { AppConnectionValueForAuthProperty, PieceAuth, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import {
   AuthenticationType,
   httpClient,
   HttpMethod,
 } from '@civitas/connector-common';
 
-export type GorgiasAuth = AppConnectionValueForAuthProperty<typeof gorgiasAuth>
+export type GorgiasAuth = CredentialValueForAuthProperty<typeof gorgiasAuth>
 
 export function normalizeGorgiasDomain(input: string): string {
   return input
@@ -20,7 +20,7 @@ export function getGorgiasBaseUrl(domain: string): string {
   return `https://${normalizeGorgiasDomain(domain)}.gorgias.com/api`;
 }
 
-export const gorgiasAuth = PieceAuth.CustomAuth({
+export const gorgiasAuth = ConnectorAuth.CustomAuth({
   displayName: 'Gorgias',
   required: true,
   description: `To connect your Gorgias account:
@@ -41,7 +41,7 @@ Authentication uses HTTP Basic auth with \`email:api_key\`.`,
       description: 'The email address associated with your Gorgias API key.',
       required: true,
     }),
-    api_key: PieceAuth.SecretText({
+    api_key: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Your Gorgias API key.',
       required: true,

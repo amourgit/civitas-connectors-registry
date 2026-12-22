@@ -14,7 +14,7 @@ export const mailerooSendBulkEmails = createAction({
   description: 'Sends up to 500 personalized emails in one request.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Sends many emails in one call, each with its own recipients and template_data, sharing one subject and body (HTML, plain text or a template ID). Messages is a JSON array of up to 500 objects like {"from":{"address":"a@x.com","display_name":"A"},"to":[{"address":"b@y.com"}],"template_data":{"first_name":"B"}}; Subject and body support {{ variable }} placeholders. Returns one reference ID per message. Use maileroo_send_email for a single email. Requires a Sending Key connection. Not idempotent: each call sends every message again.',
     idempotent: false,
   },

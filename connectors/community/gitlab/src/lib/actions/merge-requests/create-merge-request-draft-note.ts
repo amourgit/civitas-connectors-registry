@@ -15,7 +15,7 @@ export const createMergeRequestDraftNoteAction = createAction({
   description: 'Adds an unpublished review comment to a merge request.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a draft (unpublished, pending review) comment to a GitLab merge request; it is visible only to its author until the review is submitted in GitLab. Not idempotent: each call adds another draft.',
     idempotent: false,

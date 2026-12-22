@@ -11,7 +11,7 @@ export const lookupVatRatesAction = createAction({
     displayName: 'Lookup VAT Rates',
     description: 'Get the standard and reduced VAT rates of an EU country.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Return the standard, reduced, super-reduced and parking VAT rates (in percent) of an EU member state. Rates a country does not have are returned as null. Read-only and safe to retry.',
         idempotent: true,

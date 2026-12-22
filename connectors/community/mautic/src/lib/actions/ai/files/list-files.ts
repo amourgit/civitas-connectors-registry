@@ -12,7 +12,7 @@ export const mauticListFilesAction = createAction({
 	description: 'Lists the files in the Mautic media folders.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the file names in the images or media (asset uploads) folder, or a subfolder of it.',
 		idempotent: true,

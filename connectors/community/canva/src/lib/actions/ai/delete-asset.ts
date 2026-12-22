@@ -12,7 +12,7 @@ export const canvaDeleteAssetAi = createAction({
   audience: 'ai',
   classification: 'DESTRUCTIVE',
   outputSchema: canvaOutputSchemas.aiDeleteAsset,
-  aiMetadata: {
+  usageHints: {
     description:
       "Deletes one image or video from the user's Canva library by asset ID (moves it to Canva's trash). Only use when the user clearly asked to delete that asset; confirm the ID with canva_get_asset first. Not idempotent: a second call for the same ID fails with not found.",
     idempotent: false,

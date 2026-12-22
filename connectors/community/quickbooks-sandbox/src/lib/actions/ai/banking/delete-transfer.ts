@@ -12,7 +12,7 @@ export const deleteTransferAction = createAction({
 	description: 'Permanently deletes a transfer.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one transfer; it cannot be restored. Reads the latest SyncToken first. Get the id from List Transfers.',
 		idempotent: false,

@@ -13,7 +13,7 @@ export const mauticGetSmsAction = createAction({
 	description: 'Gets one Mautic text message by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a single text message by its numeric id.',
 		idempotent: true,
 	},

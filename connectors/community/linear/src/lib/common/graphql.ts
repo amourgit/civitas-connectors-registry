@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { linearAuth } from '../..';
 import { makeClient } from './client';
 import { LinearIssueLabel, LinearIssueLabelConnection, LinearIssueNode } from './mappers';
@@ -395,7 +395,7 @@ export const linearGraphql = {
   FOLLOW_UP_CONCURRENCY,
 };
 
-export type LinearAuth = AppConnectionValueForAuthProperty<typeof linearAuth>;
+export type LinearAuth = CredentialValueForAuthProperty<typeof linearAuth>;
 
 type RequestParams = {
   auth: LinearAuth;

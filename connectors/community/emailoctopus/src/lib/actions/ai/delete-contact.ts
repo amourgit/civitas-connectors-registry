@@ -13,7 +13,7 @@ export const deleteContactAction = createAction({
 	description: 'Permanently deletes a contact from a list.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a contact from an EmailOctopus list, found by contact ID or email address. This is a hard delete and cannot be undone; to stop emailing someone but keep the record, use Update Contact with status unsubscribed.',
 		idempotent: false,

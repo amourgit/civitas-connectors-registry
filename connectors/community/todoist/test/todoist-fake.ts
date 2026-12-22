@@ -1,6 +1,6 @@
 import '../src';
 import { expect, vi } from 'vitest';
-import { AppConnectionType, AppConnectionValueForAuthProperty, TriggerStrategy } from '@civitas/connector-sdk';
+import { CredentialType, CredentialValueForAuthProperty, TriggerStrategy } from '@civitas/connector-sdk';
 import { createMockActionContext, createMockPollingTriggerContext } from '@civitas/connector-sdk';
 import { todoistAuth } from '../src';
 import { todoistTaskCompletedTrigger } from '../src/lib/triggers/task-completed-trigger';
@@ -169,8 +169,8 @@ function memoryStore(initial: Record<string, unknown> = {}): MemoryStore {
   };
 }
 
-const auth: AppConnectionValueForAuthProperty<typeof todoistAuth> = {
-  type: AppConnectionType.OAUTH2,
+const auth: CredentialValueForAuthProperty<typeof todoistAuth> = {
+  type: CredentialType.OAUTH2,
   access_token: 'token',
   refresh_token: 'refresh',
   token_type: 'Bearer',
@@ -191,12 +191,12 @@ function pollingTrigger() {
   return todoistTaskCompletedTrigger;
 }
 
-function ctx({ store, isRepublish, projectId }: { store: MemoryStore; isRepublish?: boolean; projectId?: string }) {
+function ctx({ store, isResubscribe, projectId }: { store: MemoryStore; isResubscribe?: boolean; projectId?: string }) {
   return {
     ...createMockPollingTriggerContext<typeof todoistTaskCompletedTrigger.props>({ propsValue: { project_id: projectId } }),
     store,
     auth,
-    isRepublish,
+    isResubscribe,
     files: createMockActionContext({ propsValue: {} }).files,
   };
 }

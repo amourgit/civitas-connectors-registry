@@ -11,7 +11,7 @@ export const updateContactTags = createAction({
   displayName: 'Add/Remove Contact Tag',
   description: 'Adds or removes tags on a contact.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds tags to, or removes tags from, one Tarvent contact (by audience ID and contact ID). Tags are free text; up to 100 per call. Use to label or unlabel a contact for segmentation. Returns the contact ID, the action and the tags sent. Idempotent: tags behave as a set, so repeating the same call leaves the same tags.',
     idempotent: true,

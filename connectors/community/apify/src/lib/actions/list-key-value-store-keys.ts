@@ -11,7 +11,7 @@ export const apifyListKeyValueStoreKeys = createAction({
   description: 'Lists the record keys in an Apify key-value store.',
   audience: 'ai',
   outputSchema: listKeyValueStoreKeysActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'List the record keys (and sizes) in a key-value store by its store ID, optionally filtered by key prefix. This is the prerequisite to reading a record: use it to discover which key to pass to Get Key-Value Store Record. Obtain the store ID from List Key-Value Stores. Read-only and idempotent.',
     idempotent: true,

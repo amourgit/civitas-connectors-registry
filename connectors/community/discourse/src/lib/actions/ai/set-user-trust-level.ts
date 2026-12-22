@@ -11,7 +11,7 @@ export const setUserTrustLevelAction = createAction({
   displayName: 'Set User Trust Level',
   description: 'Sets the trust level (0 to 4) of a Discourse user.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Set a Discourse user trust level (0 new, 1 basic, 2 member, 3 regular, 4 leader) by numeric user ID, which changes what they can do on the forum. Needs an admin key. Fails if the level is locked or the user would lose it by automatic rules. Sets an absolute level, so safe to retry.',
     idempotent: true,

@@ -15,7 +15,7 @@ export const shopifyAiCountLocations = createAction({
   displayName: 'Count Locations',
   description: 'Count the store\'s locations, optionally filtered.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Counts the store\'s locations, optionally filtered with search syntax such as "name:Warehouse*". precision is AT_LEAST when Shopify stopped counting at its limit. Use list_locations to see them. Needs the read_locations access scope. Read-only.',
     idempotent: true,

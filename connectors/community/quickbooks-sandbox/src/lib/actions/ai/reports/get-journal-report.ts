@@ -12,7 +12,7 @@ export const getJournalReportAction = createAction({
 	description: 'Runs the Journal report.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs the Journal report: every transaction in the period with its debit and credit lines per account, for a date range or named period. Pick Get General Ledger Report to see the same postings grouped by account. Returns QuickBooks\' report body: Header, Columns and nested Rows.',
 		idempotent: true,

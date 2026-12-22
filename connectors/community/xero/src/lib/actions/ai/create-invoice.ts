@@ -12,7 +12,7 @@ export const xeroCreateInvoiceAi = createAction({
   displayName: 'Create Invoice or Bill',
   description: 'Creates a sales invoice or a supplier bill for a contact ID with line items.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one sales invoice (Type ACCREC) or supplier bill (Type ACCPAY) for an existing ContactID with JSON line items, saved as DRAFT unless Status says SUBMITTED or AUTHORISED. Resolve the contact with Find Contact and account codes with List Accounts first; use Update Invoice to change an existing one. Not idempotent: each call creates another invoice, so pass a unique Reference and check Search Invoices before retrying.',
     idempotent: false,

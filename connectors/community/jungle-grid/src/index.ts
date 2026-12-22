@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { cancelJob } from './lib/actions/cancel-job';
 import { estimateJob } from './lib/actions/estimate-job';
 import { getArtifactDownloadUrl } from './lib/actions/get-artifact-download-url';
@@ -12,16 +12,15 @@ import { submitJob } from './lib/actions/submit-job';
 import { jungleGridAuth } from './lib/auth';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const jungleGrid = createPiece({
+export const jungleGrid = createConnector({
   displayName: 'Jungle Grid',
   description:
     'Submit async compute jobs, monitor status and logs, and retrieve artifacts from Jungle Grid.',
   auth: jungleGridAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/jungle-grid.png',
   categories: [
-    PieceCategory.ARTIFICIAL_INTELLIGENCE,
-    PieceCategory.DEVELOPER_TOOLS,
+    ConnectorCategory.ARTIFICIAL_INTELLIGENCE,
+    ConnectorCategory.DEVELOPER_TOOLS,
   ],
   authors: ['junglegrid','dejaguarkyng'],
   actions: [

@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   isNil,
   TriggerStrategy,
@@ -16,7 +16,7 @@ import { togglTimeEntries } from '../common/time-entries';
 import { togglOutputSchemas } from '../output-schemas';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof togglTrackAuth>,
+  CredentialValueForAuthProperty<typeof togglTrackAuth>,
   { workspace_id: unknown }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -69,7 +69,7 @@ export const newTimeEntryStarted = createTrigger({
   displayName: 'New Time Entry Started',
   description:
     'Fires when a new time entry is started and is currently running.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a running timer starts for the connected user, delivering the running entry. Polls Toggl; on Toggl 2.0 a timer started and stopped between two polls is missed.',
   },

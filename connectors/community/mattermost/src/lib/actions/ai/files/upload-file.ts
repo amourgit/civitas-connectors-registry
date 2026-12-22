@@ -13,7 +13,7 @@ export const uploadFileAction = createAction({
   description: 'Uploads a file to a channel so it can be attached to a post.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a file into a channel and returns its file ID; the file stays hidden until a post attaches it, so pass the ID to Create Post (File IDs) or Create Bookmark. Not idempotent: each call stores a new file.',
     idempotent: false,

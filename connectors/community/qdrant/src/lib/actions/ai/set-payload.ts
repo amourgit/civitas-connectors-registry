@@ -14,7 +14,7 @@ export const setPayloadAction = createAction({
 	description: 'Sets payload keys on points.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Set payload keys on the points selected by exactly one of Point IDs or Filter. Only the given keys change; other keys stay. Use Overwrite Payload to replace the whole payload.',
 		idempotent: true,

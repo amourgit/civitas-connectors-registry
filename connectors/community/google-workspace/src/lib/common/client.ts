@@ -1,7 +1,7 @@
 import { createHash, createSign } from 'node:crypto';
 
 import { HttpMethod } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 import type {
   GoogleWorkspaceAuthValue,
@@ -132,7 +132,7 @@ async function resolveAuth(
   if (!auth) {
     throw new Error('A Google Workspace connection is required.');
   }
-  if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+  if (auth.type === CredentialType.CUSTOM_AUTH) {
     return { access_token: await mintServiceAccountToken({ creds: auth.props, scopes: SCOPES }) };
   }
   if (!auth.access_token) {

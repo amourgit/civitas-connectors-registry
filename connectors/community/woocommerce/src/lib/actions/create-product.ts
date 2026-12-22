@@ -15,7 +15,7 @@ export const wooCreateProduct = createAction({
   displayName: 'Create Product',
   description: 'Add a new product to your store',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new product in a WooCommerce store with a name, type (simple, grouped, external, or variable), regular price, descriptions, category IDs, and image URLs (categories and images are comma-separated lists). Use when an agent needs to add a catalog item. Not idempotent: each call creates a new product.',
     idempotent: false,

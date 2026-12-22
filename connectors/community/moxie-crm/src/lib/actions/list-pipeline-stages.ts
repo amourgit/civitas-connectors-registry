@@ -10,7 +10,7 @@ export const moxieListPipelineStagesAction = createAction({
   displayName: 'List Pipeline Stages',
   description: 'Retrieve the opportunity pipeline stages of the workspace.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the Moxie pipeline stages, each with its id, label, colour and stage type (New, InProgress, OnHold, ClosedWon, ClosedLost or Complete). Use to get the stage label for Create Opportunity or the stage id for Update Opportunity. Read-only and idempotent.',
     idempotent: true,

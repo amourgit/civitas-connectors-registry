@@ -14,7 +14,7 @@ export const zohoDeskGetTicketTimeEntryAction = createAction({
 	description: 'Gets one time entry on a ticket.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one time entry on a ticket with its duration, owner, billing and cost.',
 		idempotent: true,
 	},

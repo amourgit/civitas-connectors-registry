@@ -10,7 +10,7 @@ export const deleteAgent = createAction({
   displayName: 'Delete Agent',
   description: 'Delete a cloud agent. This action is permanent and cannot be undone.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a Cursor cloud agent by its agent id. Use to clean up or stop an agent run; this cannot be undone. The first call removes the agent and subsequent calls for the same id will not find it, so it is not idempotent.',
     idempotent: false,
   },

@@ -14,7 +14,7 @@ export const zohoDeskListContactTimeEntriesAction = createAction({
 	description: 'List Contact Time Entries.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: "Lists the time entries logged on one contact's tickets and tasks.",
 		idempotent: true,
 	},

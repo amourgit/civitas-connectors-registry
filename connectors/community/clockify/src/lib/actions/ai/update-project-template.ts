@@ -13,7 +13,7 @@ export const updateProjectTemplateAction = createAction({
 	description: 'Marks a project as a template or not.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Marks a project as a template (Is Template = true) so Create Project from Template can copy it, or turns that off. Needs a Clockify plan with project templates (Pro or higher).',
 		idempotent: true,

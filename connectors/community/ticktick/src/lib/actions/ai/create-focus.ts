@@ -13,7 +13,7 @@ export const createFocusAction = createAction({
 	description: 'Logs a focus (pomodoro or timing) record.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Logs a focus session, optionally tied to a task (taskId) with start/end time, duration in seconds and a note. Returns it with its id. Not idempotent: each call logs a new record.',
 		idempotent: false,

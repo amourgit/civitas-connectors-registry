@@ -12,7 +12,7 @@ export const deleteSobjectRecord = createAction({
 	displayName: 'Delete Record',
 	description: 'Delete one record of any object.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes a single record of any Salesforce object by id; the record goes to the Recycle Bin (recoverable for about 15 days) and cascade-deletes master-detail children. For up to 200 ids in one call use Delete Records Batch. Not idempotent: a second call on the same id fails because the record is already deleted.',
 		idempotent: false,

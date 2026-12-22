@@ -3,7 +3,7 @@ import {
   HttpMethod,
   AuthenticationType,
 } from '@civitas/connector-common';
-import { AppConnectionType, ServerContext } from '@civitas/connector-sdk';
+import { CredentialType, ServerContext } from '@civitas/connector-sdk';
 
 import type { GoogleCloudStorageAuthValue } from './types';
 import { gcsUtils } from './utils';
@@ -16,7 +16,7 @@ async function getAccessToken({
   auth: GoogleCloudStorageAuthValue;
   server: ServerContext;
 }): Promise<string> {
-  if (auth.type === AppConnectionType.OIDC) {
+  if (auth.type === CredentialType.OIDC) {
     return gcsWorkloadIdentity.exchangeAccessToken({ props: auth.props, server });
   }
   return auth.access_token;

@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { addToGlobalSuppression } from './lib/actions/add-to-global-suppression';
 import { checkGlobalSuppression } from './lib/actions/check-global-suppression';
 import { createOrUpdateContact } from './lib/actions/create-or-update-contact';
@@ -18,15 +18,14 @@ import {
 
 export { sendgridAuth, SendgridAuthValue } from './lib/common';
 
-export const sendgrid = createPiece({
+export const sendgrid = createConnector({
   displayName: 'SendGrid',
   description:
     'Email delivery service for sending transactional and marketing emails',
 
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/sendgrid.png',
   authors: ['ashrafsamhouri', 'kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'Thijs-Attenza', 'sanket-a11y'],
-  categories: [PieceCategory.COMMUNICATION, PieceCategory.MARKETING],
+  categories: [ConnectorCategory.COMMUNICATION, ConnectorCategory.MARKETING],
   auth: sendgridAuth,
   actions: [
     sendEmail,

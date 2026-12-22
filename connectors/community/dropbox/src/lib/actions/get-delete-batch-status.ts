@@ -10,7 +10,7 @@ export const dropboxGetDeleteBatchStatus = createAction({
   displayName: 'Get Delete Batch Status',
   description: 'Check the status of a delete batch job',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the status of a delete batch started by Start Delete Batch, returning in_progress, complete with one result per entry, or failed. Check each entry as well as the overall status, since individual paths can fail inside a complete job. Call once per check rather than looping. Read-only.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const updateTaskAction = createAction({
 	description: "Changes a project task's name, description, rate or budget hours.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Changes a project task's name, description, rate or budget hours. Fields left empty keep their current value. Use List Projects for the project ID and List Tasks for the task ID.",
 		idempotent: true,

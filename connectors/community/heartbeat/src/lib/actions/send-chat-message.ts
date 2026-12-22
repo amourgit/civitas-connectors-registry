@@ -13,7 +13,7 @@ export const sendChatMessageAction = createAction({
   displayName: 'Send Channel Chat Message',
   description: 'Sends a message to a chat channel.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Sends a message to a chat channel (type CHAT from List Channels) as the API-key admin or another admin; members of the channel can be notified. Returns the message ID when it can be matched right after sending, otherwise null. Not idempotent: each call sends another message.',
     idempotent: false,
   },

@@ -12,7 +12,7 @@ export const searchUsers = createAction({
   displayName: 'Search Users',
   description: 'Search the user directory by name or user ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Searches the homeserver user directory by display name or user ID and returns up to limit (1-50, default 10) users. Most servers only return users who share a room with this account or are in public rooms. limited true means more matched than returned; refine the term. Read-only.',
     idempotent: true,
   },

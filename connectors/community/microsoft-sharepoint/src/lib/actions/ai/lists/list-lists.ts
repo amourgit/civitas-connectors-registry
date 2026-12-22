@@ -14,7 +14,7 @@ export const listListsAction = createAction({
   description: 'Lists the lists and document libraries of a SharePoint site.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the lists and document libraries of a SharePoint site with their IDs, names, templates and URLs, one page at a time. Use Get List to read one list again.',
     idempotent: true,

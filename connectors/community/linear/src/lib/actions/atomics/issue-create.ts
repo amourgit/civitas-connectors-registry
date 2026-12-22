@@ -13,7 +13,7 @@ export const linearIssueCreateAtomic = createAction({
   displayName: 'Create Issue (AI)',
   description: 'Create an issue from IDs, with optional project, cycle, parent, due date and estimate.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one Linear issue in a team from plain IDs: title plus optional description (markdown), assignee, status, priority, labels, project, milestone, cycle, parent (making it a sub-issue), due date, estimate and template. Resolve IDs first with List Teams, List Workflow States, List Users, List Issue Labels, List Projects and List Cycles, and check for duplicates with Search Issues. Not idempotent: each call creates a new issue. labels_complete is false when Linear did not return every label page; label_ids and label_names then hold only the labels read.',
     idempotent: false,

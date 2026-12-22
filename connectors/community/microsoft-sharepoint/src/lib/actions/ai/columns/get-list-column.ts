@@ -15,7 +15,7 @@ export const getListColumnAction = createAction({
   description: 'Gets one column of a SharePoint list.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the definition of one column of a SharePoint list: its name, type and settings. List List Columns returns the column IDs.',
     idempotent: true,

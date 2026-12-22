@@ -20,7 +20,7 @@ export const archiveEmails = createAction({
   displayName: 'Archive Emails',
   description: 'Moves emails to the Archive folder.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves one or more emails by UID out of a folder into the mailbox Archive folder, found automatically (on Gmail, All Mail). When special_use_source is "name", the Archive folder was guessed from its name. Fails, naming move_emails, if no Archive folder exists. uid_validity is required and must come from the search_emails call that produced these UIDs; a mismatch fails the call so stale UIDs cannot archive the wrong emails. Not idempotent: archived UIDs are gone from the source.',
     idempotent: false,

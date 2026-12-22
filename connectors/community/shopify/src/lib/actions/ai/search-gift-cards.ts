@@ -20,7 +20,7 @@ export const shopifyAiSearchGiftCards = createAction({
   displayName: 'Search Gift Cards',
   description: 'Search gift cards by status, balance, customer, code ending and more.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the store\'s gift cards with Shopify search syntax, for example "status:enabled", "balance_status:partial", "initial_value:10", "customer_id:123" or "created_at:>2026-01-01". To find a card by its code, pass the full code or its last 4 characters as plain text (for example "1234"); Shopify ignores a "last_characters:" filter and would return every card. Plain text does not match the note. Returns balance, initial value, status, expiry, owner and the last characters of each code (never the full code). Paged: pass end_cursor back as the cursor while has_next_page is true. Needs the read_gift_cards access scope. Read-only.',
     idempotent: true,

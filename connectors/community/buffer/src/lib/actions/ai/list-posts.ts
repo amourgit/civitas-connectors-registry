@@ -12,7 +12,7 @@ export const listPosts = createAction({
   displayName: 'List Posts',
   description: 'Search the posts of a Buffer organization by status, channel, tag and date.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches posts in one Buffer organization, filtered by status (draft, needs_approval, scheduled, sending, sent, error), channels, tags and scheduled/created time windows, sorted by createdAt or dueAt. Each post includes its Post ID and allowedActions (check for updatePost or deletePost before Edit a Post or Delete a Post). Returns one page; when hasNextPage is true, call again with nextCursor and the same filters. Set Include Metrics to yes only when analytics are needed, since it makes the response much larger. Read-only.',
     idempotent: true,

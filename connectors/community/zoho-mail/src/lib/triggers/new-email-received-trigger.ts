@@ -6,7 +6,7 @@ import {
 	pollingHelper,
 } from '@civitas/connector-common';
 import {
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	TriggerStrategy,
 	createTrigger,
 } from '@civitas/connector-sdk';
@@ -19,7 +19,7 @@ type Props = {
 	folderId?: string;
 };
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof zohoMailAuth>, Props> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof zohoMailAuth>, Props> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, propsValue, lastFetchEpochMS }) {
 		const { accountId, folderId } = propsValue;
@@ -84,7 +84,7 @@ export const newEmailReceivedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Email Received',
 	description: 'Triggers when a new email is received in a specified folder (or inbox).',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new email arrives in the chosen Zoho Mail account. Scoped to a specific folder if one is selected, otherwise watches the account default (inbox/all messages). Each event represents one newly received message and its metadata.',
 	},

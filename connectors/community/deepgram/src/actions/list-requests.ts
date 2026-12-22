@@ -19,7 +19,7 @@ export const listRequestsAction = createAction({
   description:
     'Lists past API requests of a Deepgram project with status, duration and cost.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists past API requests of a Deepgram project, newest first, with status code, audio duration and cost in USD, filterable by date range, endpoint, method and success. Use to audit usage or find a request ID. Returns one page; has_more is true when the page is full, so ask for the next page number. Read-only and idempotent.',
     idempotent: true,

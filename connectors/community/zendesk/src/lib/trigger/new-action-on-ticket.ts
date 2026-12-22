@@ -32,7 +32,7 @@ export const newActionOnTicket = createTrigger({
   classification: 'READ',
   displayName: 'New Action on Ticket',
   description: 'Fires when one specific ticket is updated.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when any update or activity (comment, field change, etc.) occurs on one specific ticket, delivered via a registered webhook. The target ticket ID to monitor is required; updates to all other tickets are ignored. Requires a Zendesk Trigger configured to notify the active webhook.',
   },
   auth: zendeskAuth,

@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { addUsersToGroup } from './lib/actions/add-users-to-group.action';
 import { changeUserTrustLevel } from './lib/actions/change-trust-level.action';
 import { createPost } from './lib/actions/create-post.action';
@@ -63,13 +63,12 @@ import { postEditedTrigger } from './lib/triggers/post-edited';
 import { userAddedToGroupTrigger } from './lib/triggers/user-added-to-group';
 import { discourseAuth } from './lib/auth';
 
-export const discourse = createPiece({
+export const discourse = createConnector({
   displayName: 'Discourse',
   description: 'Modern open source forum software',
   auth: discourseAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/discourse.png',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   authors: ['pfernandez98', 'kishanprmr', 'MoShizzle', 'abuaboud'],
   actions: [
     createPost,

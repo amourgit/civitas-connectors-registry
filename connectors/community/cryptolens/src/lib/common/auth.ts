@@ -1,5 +1,5 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 const CRYPTOLENS_API_BASE_URL = 'https://api.cryptolens.io/api';
 
@@ -17,7 +17,7 @@ async function validateAccessToken(token: string): Promise<boolean> {
   }
 }
 
-export const cryptolensAuth = PieceAuth.SecretText({
+export const cryptolensAuth = ConnectorAuth.SecretText({
   displayName: 'Access Token',
   description:
     'Your Cryptolens access token. Get it from https://app.cryptolens.io/User/AccessToken',

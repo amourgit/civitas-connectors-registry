@@ -16,7 +16,7 @@ export const listCampaignsAction = createAction({
 	description: 'Lists campaigns, newest first, optionally filtered by status or name.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists campaigns with their campaign keys, names, statuses and creation times, filtered by status and paged with From Index and Range. Name Contains keeps only campaigns whose name contains the text (case-insensitive) within the returned page. Use it to find the campaign key other actions need.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const flowluProjectCreate = createAction({
   displayName: 'Create Project',
   description: 'Creates a project in Flowlu.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one Flowlu project with a name and optional manager, CRM customer (organization and contact), source opportunity, dates, priority, template, portfolio, task workflow and planned revenue/expenses. Use when work for a client or deal needs its own project; add tasks to it afterwards with flowlu_task_create and project_id. Not idempotent: each call creates a new project.',
     idempotent: false,

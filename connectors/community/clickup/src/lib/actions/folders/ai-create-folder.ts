@@ -10,7 +10,7 @@ export const clickupCreateFolder = createAction({
   classification: 'WRITE',
   description: 'Create a new folder in a ClickUp space',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new folder inside a ClickUp space to group lists. Pick this to add an organizational container under a space; to add a list directly, use Create Folderless List. Each call creates a new folder even with the same name, so retries duplicate it.',
     idempotent: false,

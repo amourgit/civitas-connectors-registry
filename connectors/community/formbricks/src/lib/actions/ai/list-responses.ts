@@ -11,7 +11,7 @@ export const listResponsesAiAction = createAction({
   displayName: 'List Responses (AI)',
   description: 'Lists Formbricks responses filtered by survey, contact and date.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List Formbricks survey responses (answers keyed by question ID, finished flag, contact, meta), filtered by surveyId, contactId and a date range on createdAt or updatedAt. Paged with limit (max 250) and skip; has_more tells you to fetch the next page. Read-only, safe to retry.',
     idempotent: true,

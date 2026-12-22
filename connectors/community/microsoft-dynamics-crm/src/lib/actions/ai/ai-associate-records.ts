@@ -11,7 +11,7 @@ export const aiAssociateRecordsAction = createAction({
   displayName: 'Associate or Disassociate Records',
   description: 'Links or unlinks two records through a collection relationship.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Links (associate) or unlinks (disassociate) two Dynamics 365 records through a one-to-many or many-to-many relationship; take navigationProperty and relatedEntitySet from collectionRelationships in Describe Entity. Records are never deleted. Not idempotent: a repeated many-to-many link or a repeated unlink fails.',
     idempotent: false,

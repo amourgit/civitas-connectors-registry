@@ -12,7 +12,7 @@ export const getDubbing = createAction({
   description: 'Get the status of a dubbing job',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns a dubbing job with its status (dubbing, dubbed or failed), languages and any error. Poll this after Create Dubbing.',
     idempotent: true,
   },

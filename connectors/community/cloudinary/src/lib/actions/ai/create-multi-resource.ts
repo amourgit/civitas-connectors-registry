@@ -13,7 +13,7 @@ export const cloudinaryCreateMultiResource = createAction({
   description: 'Combines images into an animated GIF, a video or a multi-page PDF.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Combines all images carrying a tag (in public ID order), or an ordered list of image URLs, into one animated image, video or PDF. Set Format to gif, webp, mp4 or pdf, and optionally a transformation such as "dl_200" for frame delay. Returns the new asset\'s URL. Not idempotent.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const updateRows = createAction({
   description: 'Updates every row where a column equals a value.',
   audience: 'both',
   outputSchema: updateRowsOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Sets new values on every row of an Amazon Redshift table whose search column equals the search value; only the filled fields change. Returns the number of rows updated. Use Run Query for more complex conditions. Idempotent: repeating the call sets the same values again.',
     idempotent: true,
   },

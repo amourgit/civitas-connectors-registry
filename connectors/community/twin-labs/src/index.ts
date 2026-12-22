@@ -1,17 +1,16 @@
 
-    import { createPiece, PieceAuth } from "@civitas/connector-sdk";
+    import { createConnector, ConnectorAuth } from "@civitas/connector-sdk";
     import { startBrowsingTask } from "./lib/actions/start-browsing-task";
     
-    export const twinLabsAuth = PieceAuth.SecretText({
+    export const twinLabsAuth = ConnectorAuth.SecretText({
       displayName:'API Key',
       required:true,
       description:"Please use ***your-twin-labs-api-key*** as value for API Key"
     });
 
-    export const twinLabs = createPiece({
+    export const twinLabs = createConnector({
       displayName: "Twin Web Agent",
       auth: twinLabsAuth,
-      minimumSupportedRelease: '0.20.0',
       logoUrl: "https://cdn.activepieces.com/pieces/twin-labs.png",
       authors: [],
       actions: [startBrowsingTask],

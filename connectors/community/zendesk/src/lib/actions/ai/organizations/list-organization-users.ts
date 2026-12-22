@@ -13,7 +13,7 @@ export const zendeskListOrganizationUsers = createAction({
   description: 'List the users in an organization.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the users that belong to one organization, optionally only one role. Use List Organization Memberships for the membership records and their IDs.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const moxieListWorkspaceUsersAction = createAction({
   displayName: 'List Workspace Users',
   description: 'Retrieve the users of the workspace and their access.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the users in the Moxie workspace with their user type, contact details and project and feature access. Use to resolve the email address of an assignee before creating a task. Read-only and idempotent.',
     idempotent: true,

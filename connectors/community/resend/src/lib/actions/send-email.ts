@@ -15,7 +15,7 @@ export const sendEmail = createAction({
   outputSchema: sendEmailOutputSchema,
   description: 'Send a plain-text or HTML email.',
   audience: 'both',
-  aiMetadata: { description: 'Sends a single transactional email (plain text or HTML) to one or more recipients via Resend. Use this for one-off messages; the sender address must be on a domain you have verified in Resend. Not idempotent — each call sends a new email.', idempotent: false },
+  usageHints: { description: 'Sends a single transactional email (plain text or HTML) to one or more recipients via Resend. Use this for one-off messages; the sender address must be on a domain you have verified in Resend. Not idempotent — each call sends a new email.', idempotent: false },
   propertyGroups: [
     {
       key: 'recipients',

@@ -12,7 +12,7 @@ export const getBatchAction = createAction({
   description: "Get a batch's status and results file.",
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one batch once: status, request counts and, when done, output_file_id and error_file_id for Download Batch File Content. Use it to poll a batch from Create Batch; it never waits itself.',
     idempotent: true,

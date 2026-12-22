@@ -10,7 +10,7 @@ export const makeCallAction = createAction({
   displayName: 'Make Call',
   description: 'Place an outbound call through a Call Control Application.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Places an outbound voice call via the Telnyx Call Control API from a caller ID (E.164) to a destination number or SIP URI, using a required Call Control Application (connection) ID; can optionally play an audio file (WAV/MP3) on answer and override the webhook destination and ring timeout. Use to dial a recipient programmatically. Not idempotent: each call initiates a new call.',
     idempotent: false,

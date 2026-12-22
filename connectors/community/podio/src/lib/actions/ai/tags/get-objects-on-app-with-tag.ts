@@ -14,7 +14,7 @@ export const getObjectsOnAppWithTagAction = createAction({
   description: 'Lists the items in an app that carry a tag.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the items in a Podio app that carry the given tag, most recently tagged first. Tag texts come from Get Tags On App. The app id comes from List Apps In Space.',
     idempotent: true,

@@ -111,7 +111,7 @@ export const newFunctionCreated = createTrigger({
   requireAuth: true,
   type: TriggerStrategy.POLLING,
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts a flow once for each AWS Lambda function that appears in the connection\'s region since the last check. Functions that already existed when the trigger was turned on are ignored.',
   },
@@ -124,7 +124,7 @@ export const newFunctionCreated = createTrigger({
     LastModified: '2026-09-28T12:00:00.000+0000',
   },
   async onEnable(context) {
-    if (context.isRepublish === true && (await readPointer(context.store)) !== null) {
+    if (context.isResubscribe === true && (await readPointer(context.store)) !== null) {
       return;
     }
     const functions = await listFunctions({ auth: context.auth.props, server: context.server });

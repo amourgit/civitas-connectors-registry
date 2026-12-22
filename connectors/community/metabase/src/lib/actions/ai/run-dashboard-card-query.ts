@@ -13,7 +13,7 @@ export const runDashboardCardQueryAction = createAction({
   description: "Run one card on a dashboard with the dashboard's filters.",
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs one card as it appears on a dashboard and returns its rows, applying dashboard filter values by slug (from the `parameters` of Get Dashboard); an unknown slug fails the call. Get the dashcard id and card id from Get Dashboard. Read-only.',
     idempotent: true,

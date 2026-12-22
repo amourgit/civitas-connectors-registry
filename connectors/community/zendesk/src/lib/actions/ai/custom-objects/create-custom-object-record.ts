@@ -13,7 +13,7 @@ export const zendeskCreateCustomObjectRecord = createAction({
   description: 'Create a record of a custom object.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one record of a custom object with a name and field values keyed by the field keys from List Custom Object Fields. Not idempotent; use Upsert Custom Object Record with an external ID to avoid duplicates.',
     idempotent: false,

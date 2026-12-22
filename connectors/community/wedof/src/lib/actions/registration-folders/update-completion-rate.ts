@@ -10,7 +10,7 @@ export const updateCompletionRate = createAction({
   displayName: "Mettre à jour l'assiduité d'un apprenant",
   description: "Met à jour le taux d'assiduité d'un apprenant sur un dossier de formation.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Sets a learner's attendance/progress completion rate (an integer 0-100 percent) on a single training registration folder. Idempotent: it overwrites the stored rate, so repeating with the same value is safe. Only valid while the folder is in the 'in training' or 'terminated' state. Use this when only the completion rate needs changing; use the general update-folder action for multiple fields.",
     idempotent: true,

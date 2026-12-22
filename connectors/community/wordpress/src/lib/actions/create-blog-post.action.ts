@@ -12,7 +12,7 @@ export const createBlogPostAction = createAction({
   displayName: 'Create Blog Post',
   description: 'Creates a blog post. Saved as a draft unless a status is given.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a WordPress blog post from HTML content, optionally with categories, tags and a featured image. With no status the post is saved as a draft; set status "publish" to publish now, or "future" with a Publish Date to schedule (a past date publishes immediately). Custom ACF fields can be set by field name when the site exposes ACF over the REST API. Use create_site_page for static pages. Each call creates a new post, so retries duplicate.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const getRecordingTranscript = createAction({
   displayName: 'Get Recording Transcript',
   description: 'Get the transcript of a meeting recording.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves the speaker-attributed transcript of one Fathom recording picked from a list of recent meetings, or asks Fathom to POST it to a destination URL instead. Agents should use Get Recording Transcript (AI), which takes a recording ID. Read-only and idempotent.',
     idempotent: true,

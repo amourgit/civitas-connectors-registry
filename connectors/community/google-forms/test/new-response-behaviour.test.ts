@@ -1,5 +1,5 @@
 import { HttpRequest, HttpResponse, httpClient } from '@civitas/connector-common';
-import { AppConnectionType, Store, TriggerStrategy } from '@civitas/connector-sdk';
+import { CredentialType, Store, TriggerStrategy } from '@civitas/connector-sdk';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createMockPollingTriggerContext } from '@civitas/connector-sdk';
 import { newResponse } from '../src/lib/triggers/new-form-response';
@@ -122,12 +122,12 @@ function memoryStore(): { data: Map<string, string>; store: Store } {
 
 function hookContext({
   store,
-  isRepublish,
+  isResubscribe,
   runOn,
   formId = FORM_ID,
 }: {
   store: Store;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
   runOn?: string;
   formId?: string;
 }): HookContext {
@@ -136,7 +136,7 @@ function hookContext({
     ...createMockPollingTriggerContext<typeof newResponse.props>({ propsValue }),
     auth: CONNECTION,
     store,
-    isRepublish,
+    isResubscribe,
     files: { write: async () => 'file-url', upload: async () => ({ id: 'file-id', url: 'file-url' }) },
   };
 }
@@ -192,22 +192,22 @@ describe.each(['new_only', 'new_and_edited', undefined])('New Response behaviour
     expect(await poll({ store, runOn })).toEqual(['new-1']);
     expect(await poll({ store, runOn })).toEqual([]);
     submit({ id: 'between' });
-    await trigger.onDisable(hookContext({ store, runOn, isRepublish: true }));
-    await trigger.onEnable(hookContext({ store, runOn, isRepublish: true }));
+    await trigger.onDisable(hookContext({ store, runOn, isResubscribe: true }));
+    await trigger.onEnable(hookContext({ store, runOn, isResubscribe: true }));
     expect(await poll({ store, runOn })).toEqual(['between']);
     expect(await poll({ store, runOn })).toEqual([]);
     submit({ id: 'new-2' });
     expect(await poll({ store, runOn })).toEqual(['new-2']);
   });
 
-  it('keeps the checkpoint when an older server calls onDisable without isRepublish during a republish', async () => {
+  it('keeps the checkpoint when an older server calls onDisable without isResubscribe during a republish', async () => {
     tick({ minutes: 1 });
     const { store } = await enabled({ runOn });
     submit({ id: 'new-1' });
     expect(await poll({ store, runOn })).toEqual(['new-1']);
     submit({ id: 'between' });
     await trigger.onDisable(hookContext({ store, runOn }));
-    await trigger.onEnable(hookContext({ store, runOn, isRepublish: true }));
+    await trigger.onEnable(hookContext({ store, runOn, isResubscribe: true }));
     expect(await poll({ store, runOn })).toEqual(['between']);
     expect(await poll({ store, runOn })).toEqual([]);
   });
@@ -278,7 +278,7 @@ describe.each(['new_only', 'new_and_edited', undefined])('New Response behaviour
     const { store } = await enabled({ runOn });
     submit({ id: 'other-form-old', formId: OTHER_FORM_ID });
     tick({ minutes: 1 });
-    await trigger.onEnable(hookContext({ store, runOn, isRepublish: true, formId: OTHER_FORM_ID }));
+    await trigger.onEnable(hookContext({ store, runOn, isResubscribe: true, formId: OTHER_FORM_ID }));
     expect(await trigger.run(hookContext({ store, runOn, formId: OTHER_FORM_ID }))).toEqual([]);
     submit({ id: 'other-form-new', formId: OTHER_FORM_ID });
     const fired = await trigger.run(hookContext({ store, runOn, formId: OTHER_FORM_ID }));
@@ -325,8 +325,8 @@ describe('New Response edits', () => {
     edit({ id: 'alice' });
     expect(await poll({ store, runOn: 'new_only' })).toEqual([]);
     tick({ minutes: 1 });
-    await trigger.onDisable(hookContext({ store, runOn: 'new_and_edited', isRepublish: true }));
-    await trigger.onEnable(hookContext({ store, runOn: 'new_and_edited', isRepublish: true }));
+    await trigger.onDisable(hookContext({ store, runOn: 'new_and_edited', isResubscribe: true }));
+    await trigger.onEnable(hookContext({ store, runOn: 'new_and_edited', isResubscribe: true }));
     expect(await poll({ store, runOn: 'new_and_edited' })).toEqual([]);
     edit({ id: 'alice' });
     expect(await poll({ store, runOn: 'new_and_edited' })).toEqual(['alice']);
@@ -340,7 +340,7 @@ describe('New Response edits', () => {
     submit({ id: 'alice' });
     expect(await poll({ store, runOn: 'new_and_edited' })).toEqual(['alice']);
     tick({ minutes: 1 });
-    await trigger.onEnable(hookContext({ store, runOn: 'new_only', isRepublish: true }));
+    await trigger.onEnable(hookContext({ store, runOn: 'new_only', isResubscribe: true }));
     expect(await poll({ store, runOn: 'new_only' })).toEqual([]);
     edit({ id: 'alice' });
     submit({ id: 'bob' });
@@ -431,7 +431,7 @@ describe('New Response store written by 0.7.x', () => {
     const { store } = memoryStore();
     await store.put('lastPoll', lastPoll);
     submit({ id: 'during-upgrade' });
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
     expect(await poll({ store })).toEqual(['during-upgrade']);
   });
 
@@ -443,7 +443,7 @@ describe('New Response store written by 0.7.x', () => {
     await store.put('lastPoll', lastPoll);
     edit({ id: 'older-edited' });
     submit({ id: 'created-after-last-poll' });
-    await trigger.onEnable(hookContext({ store, runOn: 'new_only', isRepublish: true }));
+    await trigger.onEnable(hookContext({ store, runOn: 'new_only', isResubscribe: true }));
     expect(await poll({ store, runOn: 'new_only' })).toEqual(['created-after-last-poll']);
     expect(await poll({ store, runOn: 'new_only' })).toEqual([]);
     edit({ id: 'created-after-last-poll' });
@@ -531,7 +531,7 @@ const OTHER_FORM_ID = 'form-other';
 const trigger = asPollingTrigger(newResponse);
 
 const CONNECTION: HookContext['auth'] = {
-  type: AppConnectionType.OAUTH2,
+  type: CredentialType.OAUTH2,
   access_token: 'access-token',
   refresh_token: 'refresh-token',
   client_id: 'client-id',

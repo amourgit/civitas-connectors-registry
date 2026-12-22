@@ -14,7 +14,7 @@ export const imageToImage = createAction({
   description:
     'Create a new image from a starting image and a prompt with Stable Image Ultra (8 credits) or Stable Diffusion 3.5 (3.5 to 6.5 credits).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new image that starts from an input image and follows an English prompt; Strength sets how far it may drift from the original (0 keeps it, 1 ignores it). Use Generate Image when there is no starting image, and the Edit actions (Inpaint, Search and Replace) for targeted changes. Costs 8 credits on Ultra, 3.5 to 6.5 on SD 3.5. A CONTENT_FILTERED finish reason means the image was blurred and still charged. Each call is charged.',
     idempotent: false,

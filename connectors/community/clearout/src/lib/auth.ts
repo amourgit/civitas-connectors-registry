@@ -1,15 +1,15 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { getCredits } from './api';
 import * as z from 'zod/mini'
 import { propsValidation } from '@civitas/connector-common';
 
 export type ClearoutAuthType = { apiKey: string };
 
-export const clearoutAuth = PieceAuth.CustomAuth({
+export const clearoutAuth = ConnectorAuth.CustomAuth({
   description:
     'Authenticate with your Clearout account. Get your API token from your Clearout account under Settings > API.',
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Token',
       description: 'The API token for your Clearout account',
       required: true,

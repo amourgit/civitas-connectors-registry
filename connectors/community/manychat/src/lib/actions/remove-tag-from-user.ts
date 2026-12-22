@@ -11,7 +11,7 @@ export const removeTagFromUserAction = createAction({
 	displayName: 'Remove Tag from Subscriber',
 	description: 'Removes a tag from a subscriber and returns the updated subscriber.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes a tag from a ManyChat subscriber by subscriber ID and tag ID, then returns the updated subscriber. Use to unlabel or de-segment a known contact; get tag IDs from "List Tags". If the subscriber already lacks the tag, ManyChat refuses the removal; the action then re-reads the subscriber and succeeds, so repeating it is safe.',
 		idempotent: true,

@@ -15,7 +15,7 @@ export const stripeUpdateDispute = createAction({
   displayName: 'Update Dispute (Agent)',
   description: 'Submit or update evidence on a dispute.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Submits or updates evidence and metadata on a Stripe dispute (chargeback) to contest it. Set submit=true to finalize and submit the evidence to the bank — once submitted, evidence can no longer be changed. Prefer this (contest with evidence) over Close Dispute (which concedes). Idempotent for metadata/evidence edits; submitting is a one-way action.',
     idempotent: true,

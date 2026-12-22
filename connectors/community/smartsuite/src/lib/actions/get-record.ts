@@ -12,7 +12,7 @@ export const getRecord = createAction({
 	displayName: 'Get a Record',
 	description: 'Retrieves a specific record by ID',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fetches a single SmartSuite record by its record ID, with fields keyed by their table label (for example "Title", "Status"). Agents should use Get Record (by ID), which returns values keyed by field slug. Read-only and idempotent.',
 		idempotent: true,
 	},

@@ -12,7 +12,7 @@ export const notionArchiveDatabaseItem = createAction({
   description:
     'Archives (soft-deletes) a Notion database item by its page id, keeping it recoverable.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Soft-deletes a database row by setting its archived flag, keeping it recoverable via notion_restore_database_item. Use to remove a record from active views without permanent deletion; resolve the row's page id via notion_query_database or notion_find_database_item. Safe to retry — re-archiving an already-archived item is a no-op.",
     idempotent: true,

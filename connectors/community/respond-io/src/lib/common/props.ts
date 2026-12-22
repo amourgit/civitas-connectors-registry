@@ -1,7 +1,7 @@
 import { Property } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { respondIoApiCall } from './client';
-import { PiecePropValueSchema } from '@civitas/connector-sdk';
+import { ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { respondIoAuth } from './auth';
 
 // --- Interfaces for Contact Dropdown ---

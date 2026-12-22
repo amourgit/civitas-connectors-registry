@@ -1,5 +1,5 @@
 import { LambdaClient, ListFunctionsCommand } from '@aws-sdk/client-lambda';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 import { LambdaApiError } from './common/errors';
 import { AWS_REGIONS } from './common/regions';
@@ -68,7 +68,7 @@ export function isOidcAuth(auth: LambdaAuthProps): auth is OidcAuthProps {
   return 'roleArn' in auth;
 }
 
-export const awsLambdaAccessKeyAuth = PieceAuth.CustomAuth({
+export const awsLambdaAccessKeyAuth = ConnectorAuth.CustomAuth({
   displayName: 'AWS Lambda (Access Key)',
   description: accessKeyDescription,
   required: true,
@@ -78,7 +78,7 @@ export const awsLambdaAccessKeyAuth = PieceAuth.CustomAuth({
       description: 'Found in AWS IAM Console → Users → Security credentials.',
       required: true,
     }),
-    secretAccessKey: PieceAuth.SecretText({
+    secretAccessKey: ConnectorAuth.SecretText({
       displayName: 'Secret Access Key',
       description: 'Shown only once when the access key is created.',
       required: true,
@@ -105,7 +105,7 @@ export const awsLambdaAccessKeyAuth = PieceAuth.CustomAuth({
   },
 });
 
-export const awsLambdaOidcAuth = PieceAuth.OIDC({
+export const awsLambdaOidcAuth = ConnectorAuth.OIDC({
   displayName: 'AWS Lambda (IAM Role / OIDC)',
   description: oidcDescription,
   required: true,

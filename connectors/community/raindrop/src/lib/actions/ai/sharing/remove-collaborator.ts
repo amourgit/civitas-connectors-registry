@@ -14,7 +14,7 @@ export const raindropRemoveCollaboratorAction = createAction({
   description: 'Removes a person from a shared collection.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one collaborator from a shared collection; they lose access until invited again with Share Collection. Collection ID comes from List Collections, User ID from List Collaborators. To remove everyone at once use Unshare Collection.',
     idempotent: false,

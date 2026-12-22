@@ -18,7 +18,7 @@ export const contactChannelSubscriptionChangedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Contact Channel Subscription Changed',
 	description: 'Triggers when a contact opts in or out of a channel, such as email.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Fires when a contact's subscription status for a communication channel (such as email) changes in Mautic — for example when they opt in or out of receiving messages. Use to react to contactability/consent changes for a channel.",
 	},

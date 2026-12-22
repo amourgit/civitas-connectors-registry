@@ -48,7 +48,7 @@ export const getCompanySearch = createAction({
   audience: 'both',
   classification: 'SEARCH',
   outputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Discover companies matching filters such as industry, location, size, founding year, or funding across the full dataset, returning matching company URLs. Read-only and safe to retry. Use when you do not know a specific company and need to find candidates by attributes; to resolve one known company use Look Up Company instead. Enriching profiles inline costs extra credits per result.',
     idempotent: true,

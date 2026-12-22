@@ -12,7 +12,7 @@ export const telegramSendChatAction = createAction({
   description:
     'Show a status (typing, uploading photo, recording voice, etc.) on behalf of the bot in a chat. The status is shown for up to 5 seconds.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Broadcasts a transient activity status (such as typing or uploading photo) in a chat addressed by chat_id (a numeric id or @channelusername the bot can reach), shown for up to 5 seconds. Use just before a slower action to signal the bot is working; it sends no message and produces no persistent content. Not idempotent: each call re-broadcasts the status.',
     idempotent: false,

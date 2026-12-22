@@ -15,7 +15,7 @@ export const updateFileAction = createAction({
   description: 'Replaces the content of an existing file with a commit.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Replaces the whole content of an existing file on a branch of a GitLab repository as one commit. Pass Last Commit ID (from Get File) to fail instead of overwriting someone else's newer change. Not idempotent: each call makes a new commit.",
     idempotent: false,

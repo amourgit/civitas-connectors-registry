@@ -15,7 +15,7 @@ export const createContactAction = createAction({
   displayName: 'Create Contact',
   description: 'Create a new Person or Organisation in Capsule CRM.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new person or organisation in Capsule CRM and returns the created party. Each call creates a separate record.',
     idempotent: false,

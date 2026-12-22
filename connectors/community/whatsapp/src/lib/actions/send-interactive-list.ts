@@ -14,7 +14,7 @@ export const sendInteractiveList = createAction({
 	displayName: 'Send Interactive List',
 	description: 'Sends a message that opens a menu of up to ten selectable rows.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a WhatsApp list message: a button that opens a menu of up to ten rows grouped in sections, and the recipient selection arrives as an incoming interactive message carrying the row id. Choose this over Send Interactive Buttons when there are more than three options. Free-form, so it only delivers inside the 24-hour customer service window. Not idempotent — each call sends a new message.',
 		idempotent: false,

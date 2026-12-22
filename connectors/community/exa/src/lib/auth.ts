@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { exaApi } from './common/client';
 
@@ -6,7 +6,7 @@ const markdownDescription = `
 Get your API key from the [Exa dashboard](https://dashboard.exa.ai/api-keys).
 `;
 
-export const exaAuth = PieceAuth.SecretText({
+export const exaAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: markdownDescription,
   required: true,

@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { AuthenticationType, httpClient, HttpMethod } from '@civitas/connector-common';
 
 const markdown = `
@@ -22,11 +22,11 @@ const markdown = `
 - For organization accounts: \`https://your-organization.instabase.com/api\` (replace with your custom domain)
 `;
 
-export const instabaseAuth = PieceAuth.CustomAuth({
+export const instabaseAuth = ConnectorAuth.CustomAuth({
   required: true,
   description: markdown,
   props: {
-    apiToken: PieceAuth.SecretText({
+    apiToken: ConnectorAuth.SecretText({
       displayName: 'API Token',
       description: 'Your Instabase API token',
       required: true,

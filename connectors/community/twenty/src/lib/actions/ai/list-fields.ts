@@ -13,7 +13,7 @@ export const listFieldsAction = createAction({
 	description: 'Lists field definitions across all objects in the workspace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists field definitions across every object in the workspace, one page at a time. It cannot filter by object, so prefer Get Object to see one object's fields. Needs the API key's role to have the Data Model settings permission.",
 		idempotent: true,

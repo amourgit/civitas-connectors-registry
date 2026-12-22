@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { telnyxRequest } from './common/client';
 
-export const telnyxAuth = PieceAuth.SecretText({
+export const telnyxAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Your Telnyx API key.',
   required: true,

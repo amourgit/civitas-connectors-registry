@@ -11,7 +11,7 @@ export const enrichCompany = createAction({
   classification: 'READ',
   description: "Get a company's profile from its website domain.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Look up and enrich a single company in the Apollo database by its web domain, returning the organization profile. Use when you have a company domain and need firmographic details. Read-only and idempotent; an optional project-store cache may return a previously fetched result for the same domain.',
     idempotent: true,
   },
@@ -45,7 +45,7 @@ export const enrichCompany = createAction({
     if (propsValue.cacheResponse) {
       const cachedResult = await store.get(
         `_apollo_org_${propsValue.domain}`,
-        StoreScope.PROJECT
+        StoreScope.SHARED
       );
       if (cachedResult) {
         return cachedResult;
@@ -66,7 +66,7 @@ export const enrichCompany = createAction({
       await store.put(
         `_apollo_org_${propsValue.domain}`,
         resultOrg,
-        StoreScope.PROJECT
+        StoreScope.SHARED
       );
     }
     return resultOrg;

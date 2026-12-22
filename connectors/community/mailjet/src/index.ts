@@ -1,18 +1,17 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { mailjetAiActions } from './lib/actions/ai';
 import { sendEmailAction } from './lib/actions/send-email';
 import { mailjetAuth } from './lib/auth';
 import { mailjetClient } from './lib/common/client';
 
-export const mailjet = createPiece({
+export const mailjet = createConnector({
   displayName: 'Mailjet',
   description: 'Email delivery service for sending transactional and marketing emails',
   auth: mailjetAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/mailjet.svg',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   authors: ['christian-schab', 'Talaljaber'],
   actions: [
     sendEmailAction,

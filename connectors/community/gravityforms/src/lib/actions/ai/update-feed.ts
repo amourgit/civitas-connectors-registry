@@ -14,7 +14,7 @@ export const updateFeedAction = createAction({
   description: 'Changes some of an add-on feed\'s settings, or turns it on or off.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an add-on feed by id, changing only what you set: Meta keys you send replace those keys and other meta is kept; Active turns the feed on or off. Feed ids come from List Feeds.',
     idempotent: true,

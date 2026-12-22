@@ -9,7 +9,7 @@ export const getUser = createAction({
     displayName: 'Get User',
     description: 'Gets a single user\'s Auth record by ID. Requires the Service Role Key.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description: "Returns a single user's Auth record (email, phone, metadata, confirmation and sign-in timestamps) by user ID. Requires the Service Role Key. Use after List Users to inspect one account in full. Read-only and idempotent.",
         idempotent: true,
     },

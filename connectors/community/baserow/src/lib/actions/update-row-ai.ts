@@ -12,7 +12,7 @@ export const updateRowAiAction = createAction({
   displayName: 'Update Row',
   description: 'Updates only the given fields of a row.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing Baserow row by ID, writing only the fields present in the JSON object and leaving all others unchanged. Pass null (or [] for select, link and file fields) to clear a cell. To update many rows use Batch Update Rows; to create-or-update by a key use Upsert Row. Idempotent — repeating the same values converges on the same state.',
     idempotent: true,

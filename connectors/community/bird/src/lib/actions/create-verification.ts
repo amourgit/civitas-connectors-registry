@@ -13,7 +13,7 @@ export const createVerificationAction = createAction({
   description: 'Send a one-time code to an email address or phone number.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Send a passcode to verify an email address or phone number. Use an email address, phone number or both to start a verification and deliver a passcode. Keep the same original recipient set for later checks and channel fallback. This action sends a message and changes verification state.',
     idempotent: false,

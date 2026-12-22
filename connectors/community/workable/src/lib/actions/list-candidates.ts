@@ -12,7 +12,7 @@ export const listCandidates = createAction({
   displayName: 'List Candidates',
   description: 'Finds candidates by email, job, stage or date, one page at a time.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Workable candidates. Filter by exact email, job shortcode, stage slug (needs a job shortcode), created after or updated after a date. Returns one page of up to 100 candidates; when hasMore is true pass nextCursor as Cursor for the next page. Use to find a candidate ID. Read-only.',
     idempotent: true,

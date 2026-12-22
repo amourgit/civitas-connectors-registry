@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { AuthenticationType, httpClient, HttpMethod } from '@civitas/connector-common';
 
-export const smailyAuth = PieceAuth.CustomAuth({
+export const smailyAuth = ConnectorAuth.CustomAuth({
   description: `
   1. Click on profile pic (top right corner), navigate to **Preferences**.
   2. Go to **Integrations** tab and click on **Create a New User**.

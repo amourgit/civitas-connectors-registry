@@ -20,7 +20,7 @@ export const newCalendar = createTrigger({
   classification: 'READ',
   displayName: 'New Calendar',
   description: 'Fires when a new calendar is created or becomes accessible.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a calendar newly appears in the connected account\'s calendar list, whether created or shared in, detected by polling. Each fired item is the new calendar. Can be filtered by access role, a name/description text match, and an option to exclude shared calendars; changing a filter later does not fire for calendars that already existed, and hiding a calendar from the list and showing it again does not fire it.',
   },
   propertyGroups: [
@@ -76,7 +76,7 @@ export const newCalendar = createTrigger({
 
   async onEnable(context) {
     if (
-      context.isRepublish &&
+      context.isResubscribe &&
       !isNil(await readKnown({ store: context.store }))
     ) {
       return;

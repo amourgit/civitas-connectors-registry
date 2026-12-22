@@ -12,7 +12,7 @@ export const saveDepotAction = createAction({
   displayName: 'Add File to Depot',
   description: 'Adds a file to a depot (file library) object.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one file (file or public URL) to a Total CMS depot object, optionally inside a folder, creating the object if the ID is new. Each call adds another file, so retries add duplicates.',
     idempotent: false,

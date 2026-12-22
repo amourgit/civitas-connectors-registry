@@ -11,7 +11,7 @@ export const listMessages = createAction({
   displayName: 'List Messages',
   description: 'List messages, newest first, optionally for one application.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Gotify messages newest first (all applications, or one application when applicationId is given). Returns up to limit (1-200, default 100) messages plus hasMore and nextSince; pass nextSince back as since to get the next older page. Needs the Client Token. Read-only.',
     idempotent: true,

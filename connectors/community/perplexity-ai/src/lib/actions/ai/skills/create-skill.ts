@@ -13,7 +13,7 @@ export const createSkillAction = createAction({
   description: 'Create a skill from a zip bundle containing SKILL.md.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Creates a custom skill in the project from a zip bundle; the bundle's SKILL.md supplies the name and description. Returns the skill id and revision, needed by Update Skill and Delete Skill. Not idempotent: each call creates another skill, and a duplicate name fails with 409.",
     idempotent: false,

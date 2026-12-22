@@ -12,7 +12,7 @@ export const createDiscussionAction = createAction({
   displayName: 'Create Discussion Post',
   description: 'Create a new discussion post in a space',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Publishes a new post of the community post type named exactly "Discussion" into a space the connected member has joined. Agents should use List Post Types and Create Post instead. Each call creates a separate post, so retries duplicate.',
     idempotent: false,

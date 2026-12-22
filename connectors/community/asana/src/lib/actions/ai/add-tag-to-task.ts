@@ -11,7 +11,7 @@ export const asanaAddTagToTaskAction = createAction({
   displayName: 'Add Tag to Task',
   description: 'Apply a tag to an Asana task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Applies an existing tag to a task, by tag gid (resolve a name with List Tags or Search Workspace Objects, or make a new tag with Create Tag). Applying a tag the task already has converges, so it is safe to retry.',
     idempotent: true,

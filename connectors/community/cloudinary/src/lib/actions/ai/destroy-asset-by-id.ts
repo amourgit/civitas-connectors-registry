@@ -13,7 +13,7 @@ export const cloudinaryDestroyAssetById = createAction({
   description: 'Permanently deletes one asset by its immutable asset ID.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a single asset identified by its asset_id, regardless of resource type or delivery type. Returns result "ok", or "not found" when nothing matched. For several assets by public ID use Delete Resources.',
     idempotent: false,

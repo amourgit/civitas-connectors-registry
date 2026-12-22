@@ -11,7 +11,7 @@ export const verifyCredentialsBulk = createAction({
   description:
     'Marks multiple accounts for verification by the CPM',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Flags a list of CyberArk accounts (by account ID) for credential verification by the CPM, which checks that the stored credential still matches the target device. Use to trigger a verification sweep across many accounts at once. Effectively idempotent: it only marks the accounts for verification rather than mutating any credential.',
     idempotent: true,
   },

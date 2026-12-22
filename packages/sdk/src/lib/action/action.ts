@@ -1,12 +1,12 @@
 import * as z from "zod/mini";
 import { ActionContext } from '../context';
 import type { OutputSchema } from '../output-schema';
-import { ActionBase, Audience, AiMetadata, ActionClassification, PropertyGroup } from '../piece-metadata';
+import { ActionBase, Audience, AiMetadata, ActionClassification, PropertyGroup } from '../connector-metadata';
 import { InputPropertyMap } from '../property';
-import { ExtractPieceAuthPropertyTypeForMethods, PieceAuthProperty } from '../property/authentication';
+import { ExtractConnectorAuthPropertyTypeForMethods, ConnectorAuthProperty } from '../property/authentication';
 
-export type ActionRunner<PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined = PieceAuthProperty, ActionProps extends InputPropertyMap = InputPropertyMap> =
-  (ctx: ActionContext<PieceAuth, ActionProps>) => Promise<unknown | void>
+export type ActionRunner<ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined = ConnectorAuthProperty, ActionProps extends InputPropertyMap = InputPropertyMap> =
+  (ctx: ActionContext<ConnectorAuth, ActionProps>) => Promise<unknown | void>
 
 export const ErrorHandlingOptionsParam = z.object({
   retryOnFailure: z.object({
@@ -20,60 +20,60 @@ export const ErrorHandlingOptionsParam = z.object({
 })
 export type ErrorHandlingOptionsParam = z.infer<typeof ErrorHandlingOptionsParam>
 
-type CreateActionParams<PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined, ActionProps extends InputPropertyMap> = {
+type CreateActionParams<ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined, ActionProps extends InputPropertyMap> = {
   /**
-   * A dummy parameter used to infer {@code PieceAuth} type
+   * A dummy parameter used to infer {@code ConnectorAuth} type
    */
   name: string
   /**
-   * this parameter is used to infer the type of the piece auth value in run and test methods
+   * this parameter is used to infer the type of the connector auth value in run and test methods
    */
-  auth?: PieceAuth
+  auth?: ConnectorAuth
   displayName: string
   description: string
   props: ActionProps
   propertyGroups?: PropertyGroup[]
-  run: ActionRunner<ExtractPieceAuthPropertyTypeForMethods<PieceAuth>, ActionProps>
-  test?: ActionRunner<ExtractPieceAuthPropertyTypeForMethods<PieceAuth>, ActionProps>
+  run: ActionRunner<ExtractConnectorAuthPropertyTypeForMethods<ConnectorAuth>, ActionProps>
+  test?: ActionRunner<ExtractConnectorAuthPropertyTypeForMethods<ConnectorAuth>, ActionProps>
   requireAuth?: boolean
   errorHandlingOptions?: ErrorHandlingOptionsParam
   outputSchema?: OutputSchema
   audience?: Audience
-  aiMetadata?: AiMetadata
+  usageHints?: AiMetadata
   classification?: ActionClassification
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export class IAction<PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined = any, ActionProps extends InputPropertyMap = InputPropertyMap> implements ActionBase {
+export class IAction<ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined = any, ActionProps extends InputPropertyMap = InputPropertyMap> implements ActionBase {
   constructor(
     public readonly name: string,
     public readonly displayName: string,
     public readonly description: string,
     public readonly props: ActionProps,
     public readonly propertyGroups: PropertyGroup[] | undefined,
-    public readonly run: ActionRunner<ExtractPieceAuthPropertyTypeForMethods<PieceAuth>, ActionProps>,
-    public readonly test: ActionRunner<ExtractPieceAuthPropertyTypeForMethods<PieceAuth>, ActionProps>,
+    public readonly run: ActionRunner<ExtractConnectorAuthPropertyTypeForMethods<ConnectorAuth>, ActionProps>,
+    public readonly test: ActionRunner<ExtractConnectorAuthPropertyTypeForMethods<ConnectorAuth>, ActionProps>,
     public readonly requireAuth: boolean,
     public readonly errorHandlingOptions: ErrorHandlingOptionsParam,
     public readonly outputSchema?: OutputSchema,
     public readonly audience?: Audience,
-    public readonly aiMetadata?: AiMetadata,
+    public readonly usageHints?: AiMetadata,
     public readonly classification?: ActionClassification,
   ) { }
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Action<
-  PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined = any,
+  ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined = any,
   ActionProps extends InputPropertyMap = any,
-> = IAction<PieceAuth, ActionProps>
+> = IAction<ConnectorAuth, ActionProps>
 
 export const createAction = <
-  PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined = PieceAuthProperty,
+  ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined = ConnectorAuthProperty,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   ActionProps extends InputPropertyMap = any
 >(
-  params: CreateActionParams<PieceAuth, ActionProps>,
+  params: CreateActionParams<ConnectorAuth, ActionProps>,
 ) => {
   return new IAction(
     params.name,
@@ -94,7 +94,7 @@ export const createAction = <
     },
     params.outputSchema,
     params.audience,
-    params.aiMetadata,
+    params.usageHints,
     params.classification,
   )
 }

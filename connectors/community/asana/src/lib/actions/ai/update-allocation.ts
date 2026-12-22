@@ -10,7 +10,7 @@ export const asanaUpdateAllocationAction = createAction({
   displayName: 'Update Allocation',
   description: 'Change the dates, effort or assignee of an Asana allocation (Advanced Asana plans and up).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates only the allocation fields you set (start date, end date, effort, assignee); everything else is left unchanged, and it returns the updated allocation. Effort Unit and Effort Value go together. When you change only one date, make sure the range stays valid against the other date (read it with Get Allocation). Allocations need an Advanced or higher Asana plan. Setting the same values again converges, so it is safe to retry.',
     idempotent: true,

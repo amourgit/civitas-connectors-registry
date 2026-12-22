@@ -13,7 +13,7 @@ export const stopCrawlAction = createAction({
 	description: 'Stops a running crawl job.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Stops a running crawl from Start Crawl; its status becomes "paused", pages already fetched stay available and no new URLs are followed. Resume it with Resume Crawl. A crawl that already finished returns a 410 "Crawl session expired" error.',
 		idempotent: true,

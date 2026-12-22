@@ -10,7 +10,7 @@ export const replyToTopicAction = createAction({
   displayName: 'Reply to Topic',
   description: 'Posts a reply in a Discourse topic or private message.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Post a Markdown reply in an existing Discourse topic or private message conversation by numeric topic ID, optionally as a reply to a specific post number. Use Create Topic (AI) to start a new thread instead. Each call creates a new post, so retries duplicate.',
     idempotent: false,

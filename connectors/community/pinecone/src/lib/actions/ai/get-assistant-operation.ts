@@ -12,7 +12,7 @@ export const pineconeGetAssistantOperationAction = createAction({
 	description: 'Gets the status of one assistant file operation.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one assistant file operation by ID, once: status, percent done and any error. Use it to poll Upload, Replace or Delete Assistant File.',
 		idempotent: true,

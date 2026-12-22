@@ -15,7 +15,7 @@ export const createSectionGroupAction = createAction({
   description: 'Creates a OneNote section group.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a section group in a notebook (Notebook ID from List Notebooks) or nested in another section group (Parent Section Group ID from List Section Groups) and returns it with its ID. Set exactly one of the two.',
     idempotent: false,

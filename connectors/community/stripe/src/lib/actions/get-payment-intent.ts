@@ -15,7 +15,7 @@ export const stripeGetPaymentIntent = createAction({
   displayName: 'Get Payment Intent (Agent)',
   description: 'Retrieve a payment by its PaymentIntent ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single payment by its PaymentIntent ID (e.g., pi_...). Use when you have the exact ID and need the current status, amount, or associated charge; use List/Search Payment Intents to discover IDs. Read-only and idempotent.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const zohoDeskListUserBadgesAction = createAction({
 	description: 'Lists the badges a help-center user has earned.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the community badges one help-center user has, optionally only custom or default ones.',
 		idempotent: true,

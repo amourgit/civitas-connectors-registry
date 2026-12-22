@@ -1,4 +1,4 @@
-import { PieceAuth, Property, AppConnectionType } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property, CredentialType } from '@civitas/connector-sdk';
 import { createClient, ELEVEN_RESIDENCY, ElevenResidency } from './common';
 
 const markdownDescription = `
@@ -9,7 +9,7 @@ Follow these instructions to get your API Key:
 4. Create or copy your API Key. Enable the permissions for every area you plan to use: user, text to speech, speech to speech, voices, models, history, dubbing, Audio Native, pronunciation dictionaries, and Conversational AI (agents, tests, conversations, knowledge base, tools and secrets). An action whose area is not enabled on the key returns a permission error from ElevenLabs.
 `;
 
-export const elevenlabsAuth = PieceAuth.CustomAuth({
+export const elevenlabsAuth = ConnectorAuth.CustomAuth({
   required: true,
   description: markdownDescription,
   props: {
@@ -26,7 +26,7 @@ export const elevenlabsAuth = PieceAuth.CustomAuth({
         ],
       },
     }),
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'The key you created in your ElevenLabs dashboard.',
       required: true,
@@ -35,7 +35,7 @@ export const elevenlabsAuth = PieceAuth.CustomAuth({
   validate: async ({ auth }) => {
     try {
       const elevenlabs = createClient({
-        type: AppConnectionType.CUSTOM_AUTH,
+        type: CredentialType.CUSTOM_AUTH,
         props: auth,
       });
       await elevenlabs.user.get();

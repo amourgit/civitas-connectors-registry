@@ -16,7 +16,7 @@ export const unlinkInvoicesFromSalesOrdersAction = createAction({
   description: 'Removes the link between Zoho Books invoices and their sales orders.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the link between the given invoices and their sales orders, undoing Link Invoices To Sales Order. Needs sales orders enabled in Zoho Books.',
     idempotent: true,

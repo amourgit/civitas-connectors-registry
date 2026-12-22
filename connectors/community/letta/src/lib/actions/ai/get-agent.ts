@@ -12,7 +12,7 @@ export const lettaGetAgent = createAction({
   classification: 'READ',
   audience: 'ai',
   outputSchema: lettaSchemas.agent,
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves one Letta agent by ID, including its system prompt, model, core memory blocks (label, value, limit), attached tools and identity IDs. Use before editing an agent or its memory. Read-only.',
     idempotent: true,

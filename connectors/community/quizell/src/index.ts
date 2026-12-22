@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { quizellApiCall } from './lib/common/client';
 import { createCustomer } from './lib/actions/create-customer';
@@ -11,7 +11,7 @@ import { searchProducts } from './lib/actions/search-products';
 import { createProduct } from './lib/actions/create-product';
 import { updateProduct } from './lib/actions/update-product';
 
-export const quizellAuth = PieceAuth.SecretText({
+export const quizellAuth = ConnectorAuth.SecretText({
   displayName: 'API Token',
   description: `To get your Quizell API token:
 1. Log in to your [Quizell](https://quizell.com) account.
@@ -36,12 +36,11 @@ Need help? See [Quizell API Docs](https://docs.quizell.com).`,
   },
 });
 
-export const quizell = createPiece({
+export const quizell = createConnector({
   displayName: 'Quizell',
   description: 'Quiz-based product recommendation and lead capture platform.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/quizell.png',
-  categories: [PieceCategory.MARKETING, PieceCategory.COMMERCE],
+  categories: [ConnectorCategory.MARKETING, ConnectorCategory.COMMERCE],
   auth: quizellAuth,
   authors: ['sanket-a11y'],
   actions: [

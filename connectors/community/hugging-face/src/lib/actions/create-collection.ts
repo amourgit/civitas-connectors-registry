@@ -56,7 +56,7 @@ export const createCollection = createAction({
   displayName: 'Create Collection',
   description: 'Create a Hugging Face collection, or return it if one with the same title already exists.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Creates a collection (a curated list of models, datasets, Spaces and papers) under the connected user or an organization, private by default, optionally seeded with one item. If a collection with that title already exists in the namespace it is returned unchanged with created:false (the seed item is then not added), so retries are safe. Returns the slug that Add Item to Collection and Get Collection need. Only make it public when the user asks. Requires a write-role token.",
     idempotent: true,

@@ -12,7 +12,7 @@ export const updateContactPaymentAction = createAction({
   displayName: 'Update Contact Payment',
   description: 'Updates an existing contact payment in Sage Accounting.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update fields on an existing Sage Accounting contact payment, identified by its ID. Only the fields you provide are changed. Safe to retry with the same values.',
     idempotent: true,

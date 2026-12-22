@@ -10,7 +10,7 @@ export const getWorkerSchedule = createAction({
   displayName: 'Get Worker Schedule',
   description: "Get an existing worker's schedule",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Retrieve a specific Onfleet worker's schedule, selected by worker. Read-only and idempotent. Use to check a worker's scheduled shifts/availability.",
     idempotent: true,

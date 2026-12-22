@@ -12,7 +12,7 @@ export const createCommentAction = createAction({
   displayName: 'Create Comment',
   description: 'Adds a comment, or a reply to a comment, on a published post or page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a comment as the connected WordPress user on a published post or page, or replies to an existing comment. Fails if the post is not published or its comments are closed. Each call adds a new comment, so retries duplicate (WordPress rejects an exact duplicate).',
     idempotent: false,

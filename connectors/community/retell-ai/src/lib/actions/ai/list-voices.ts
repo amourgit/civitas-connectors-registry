@@ -12,7 +12,7 @@ export const listVoicesAction = createAction({
   displayName: 'List Voices',
   description: 'Lists the voices available to agents.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every voice available in the workspace with provider, gender, accent and a preview link, optionally filtered by provider, gender or a name search. Use it to pick a voice_id for Update Agent. Read-only.',
     idempotent: true,

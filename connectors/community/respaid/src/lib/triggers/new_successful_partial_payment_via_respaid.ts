@@ -22,7 +22,7 @@ export const newSuccessfulPartialPaymentViaRespaid = createTrigger({
     classification: 'READ',
     displayName: 'New Successful Partial Payment via Respaid',
     description: "Triggers when the debt is partially paid via Respaid's payment link.",
-    aiMetadata: {
+    usageHints: {
       description: "Fires when a debt is partially paid online through Respaid's payment link, carrying the debtor/invoice details, the paid amount, and the remaining balance. Use to react to a partial settlement collected via Respaid.",
     },
     auth: respaidAuth,

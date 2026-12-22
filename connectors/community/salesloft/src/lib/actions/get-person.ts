@@ -10,7 +10,7 @@ export const getPersonAction = createAction({
   displayName: 'Get Person',
   description: 'Fetch a single person by ID from Salesloft.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves a single Salesloft person record by its numeric person ID. Use to look up a known contact\'s current details. Read-only and idempotent.',
     idempotent: true,

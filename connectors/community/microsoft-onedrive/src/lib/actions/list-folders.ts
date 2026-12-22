@@ -16,7 +16,7 @@ export const listFolders = createAction({
   classification: 'SEARCH',
   description: 'List the subfolders of a OneDrive folder.',
   audience: 'human',
-  aiMetadata: { description: 'List the subfolders contained in a Microsoft OneDrive folder (file items are excluded). Provide a parent folder ID to scope the listing, or leave it empty to list folders at the drive root; useful for discovering a folder ID to pass to other actions. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'List the subfolders contained in a Microsoft OneDrive folder (file items are excluded). Provide a parent folder ID to scope the listing, or leave it empty to list folders at the drive root; useful for discovering a folder ID to pass to other actions. Read-only and idempotent.', idempotent: true },
   displayName: 'List Folders',
   outputSchema: listFoldersOutputSchema,
   props: {

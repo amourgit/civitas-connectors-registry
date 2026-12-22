@@ -11,7 +11,7 @@ export const listVariants = createAction({
   description: 'List product variants, optionally for one product.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Lemon Squeezy product variants (the purchasable price options), optionally for one product ID and status, with page-based pagination. Use to find a variant ID for checkouts or plan changes. Read-only and idempotent.',
     idempotent: true,

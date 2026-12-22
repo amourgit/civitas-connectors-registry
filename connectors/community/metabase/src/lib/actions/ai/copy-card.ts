@@ -13,7 +13,7 @@ export const copyCardAction = createAction({
   description: 'Duplicate a saved question.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a copy of a question (card) in the same collection and returns the new card. Each call creates another copy.',
     idempotent: false,

@@ -14,7 +14,7 @@ export const listDocumentSetVersionsAction = createAction({
   description: 'Lists the captured versions of a document set in a document library.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the captured versions of a document set, with their IDs, comments and the item versions each one holds, one page at a time. Works only on a document set item in a library with the Document Sets feature enabled; List List Items returns the item ID.',
     idempotent: true,

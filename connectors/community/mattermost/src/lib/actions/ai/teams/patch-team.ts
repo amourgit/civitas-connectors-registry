@@ -14,7 +14,7 @@ export const patchTeamAction = createAction({
   description: 'Updates a team\'s display name, description, company name or open invite setting.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the team fields you set and leaves the rest as they are. To switch between open and invite-only use Update Team Privacy; to rotate the invite link use Regenerate Team Invite ID. Needs the manage_team permission.',
     idempotent: true,

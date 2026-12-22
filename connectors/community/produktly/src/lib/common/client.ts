@@ -1,5 +1,5 @@
 import { AuthenticationType, HttpMessageBody, HttpMethod, HttpResponse, QueryParams, httpClient } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { produktlyAuth } from './auth';
 
 export async function produktlyApiCall<T extends HttpMessageBody>({
@@ -29,4 +29,4 @@ export async function produktlyApiCall<T extends HttpMessageBody>({
 
 export const PRODUKTLY_BASE_URL = 'https://api.produktly.com/api/v1';
 
-export type ProduktlyAuth = AppConnectionValueForAuthProperty<typeof produktlyAuth>;
+export type ProduktlyAuth = CredentialValueForAuthProperty<typeof produktlyAuth>;

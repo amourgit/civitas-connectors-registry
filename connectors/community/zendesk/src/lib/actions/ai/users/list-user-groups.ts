@@ -13,7 +13,7 @@ export const zendeskListUserGroups = createAction({
   description: 'List the groups an agent belongs to.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the groups one agent belongs to. End users belong to no groups. Use List Group Users for the reverse lookup.',
     idempotent: true,

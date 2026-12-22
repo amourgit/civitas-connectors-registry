@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { tldvCommon } from './client';
 
-export const tldvAuth = PieceAuth.SecretText({
+export const tldvAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Your tl;dv API key. You can find this at https://tldv.io/app/settings/personal-settings/api-keys',
   required: true,

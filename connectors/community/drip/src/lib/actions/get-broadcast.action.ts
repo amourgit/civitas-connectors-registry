@@ -12,7 +12,7 @@ export const getBroadcastAction = createAction({
   description: 'Gets one Single-Email Campaign (broadcast) by ID.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Drip Single-Email Campaign (broadcast) by ID with name, status, subject, sender, send time and preview URL. Use after List Broadcasts to inspect one; this cannot send it. Read-only and idempotent.',
     idempotent: true,

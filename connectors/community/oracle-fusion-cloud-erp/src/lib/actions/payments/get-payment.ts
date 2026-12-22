@@ -9,7 +9,7 @@ export const getPayment = createAction({
     displayName: 'Get Payment',
     description: 'Retrieves details of a specific payment by Check ID.',
     audience: 'both',
-    aiMetadata: { description: 'Fetch one payables payment by its CheckId. Read-only and idempotent. Use when you already have the payment/check identifier to inspect its status, amount, or payee before voiding or stopping it.', idempotent: true },
+    usageHints: { description: 'Fetch one payables payment by its CheckId. Read-only and idempotent. Use when you already have the payment/check identifier to inspect its status, amount, or payee before voiding or stopping it.', idempotent: true },
     props: {
         checkId: Property.ShortText({
             displayName: 'Check ID',

@@ -10,7 +10,7 @@ export const templateStatusUpdated = createTrigger({
 	classification: 'READ',
 	displayName: 'Template Status Updated',
 	description: 'Fires when Meta approves, rejects, pauses or otherwise changes a message template.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires once per status change on a WhatsApp message template: APPROVED, REJECTED, PAUSED, DISABLED, PENDING and related events. The payload names the template, its language, the new event and, for rejections, the reason and Meta\'s recommendation. Subscribe your app to the message_template_status_update webhook field for this to fire.',
 	},

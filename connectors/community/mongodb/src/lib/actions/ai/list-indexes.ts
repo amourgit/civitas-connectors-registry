@@ -13,7 +13,7 @@ export const listIndexesAction = createAction({
   description: 'List the indexes on a collection.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the indexes on a collection with their name, keys and options such as unique. Use it before Create Index to avoid duplicates, or to get the name Drop Index needs.',
     idempotent: true,
   },

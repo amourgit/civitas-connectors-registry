@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { microsoftCloudProperty } from './common/microsoft-cloud';
 
 const authDesc = `
@@ -8,7 +8,7 @@ If you'd like to use your own custom Azure app instead of the default app, follo
  - Sites.ReadWrite.All
  - offline_access`;
 
-export const excelAuth = PieceAuth.OAuth2({
+export const excelAuth = ConnectorAuth.OAuth2({
   description: authDesc,
   props: {
     cloud: microsoftCloudProperty,

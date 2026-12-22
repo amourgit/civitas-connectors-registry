@@ -12,7 +12,7 @@ export const githubListReleasesAction = createAction({
   displayName: 'List Releases (Agent)',
   description: 'Lists the releases in a repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the releases in a repository (GET /repos/{owner}/{repo}/releases), newest first, including drafts and prereleases. For just the latest published one use Get Latest Release. Returns all pages. Read-only and idempotent.',
     idempotent: true,

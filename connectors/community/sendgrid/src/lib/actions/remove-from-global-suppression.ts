@@ -13,7 +13,7 @@ export const removeFromGlobalSuppression = createAction({
   displayName: 'Remove from Global Unsubscribe List',
   description: 'Let an address receive your emails again',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Removes an email address from SendGrid's global suppression (unsubscribe) list, re-enabling delivery to it. Use when reactivating a previously offboarded or dormant recipient. Idempotent — the end state is the email removed from the list.",
     idempotent: true,

@@ -15,7 +15,7 @@ export const getFolderStatus = createAction({
   displayName: 'Get Folder Status',
   description: 'Gets message counts and UID information for a folder.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the total, unread and recent message counts plus uid_next and uid_validity of one IMAP folder without opening it. Use for a quick unread count or to check whether UIDs from an earlier search are still valid; use search_emails to list the messages themselves. Read-only, safe to retry.',
     idempotent: true,

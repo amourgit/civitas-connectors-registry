@@ -13,7 +13,7 @@ export const mailjetDeleteImageAction = createAction({
 	description: 'Deletes a gallery image.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes an image from the gallery. Emails already sent keep working only if they host their own copy.',
 		idempotent: false,

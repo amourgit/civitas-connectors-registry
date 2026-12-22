@@ -14,7 +14,7 @@ export const zohoDeskGetSuggestedArticlesAction = createAction({
 	description: 'Gets knowledge-base articles suggested for a ticket.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Gets knowledge-base articles Zoho suggests for one ticket, based on its content. Use Get Article for an article's full text and Link Articles To Ticket to record that one was used.",
 		idempotent: true,

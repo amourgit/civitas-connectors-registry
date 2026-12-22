@@ -12,7 +12,7 @@ export const removeListItems = createAction({
   description:
     'Remove items from a list by their item IDs (obtained from get_list). Returns the count of successfully removed items.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Remove up to 100 items from a list by their list-item IDs, which you must first obtain from Get a list (these are not entity/person IDs). Effectively idempotent: removing an item already gone is a no-op rather than an error.',
     idempotent: true,

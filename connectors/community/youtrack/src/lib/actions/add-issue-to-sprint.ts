@@ -13,7 +13,7 @@ export const addIssueToSprintAction = createAction({
   displayName: 'Add Issue to Sprint',
   description: 'Adds an issue to a sprint of an agile board.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Add an issue (ID like "2-38" or "APT-5") to a sprint (board ID from List Agile Boards, sprint ID from List Sprints). Works on boards with manual and with automatic sprint assignment. Idempotent: adding an issue already in the sprint leaves it there.',
     idempotent: true,

@@ -3,7 +3,7 @@ import {
   DropdownOption,
   DynamicPropsValue,
   OAuth2PropertyValue,
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
   Property,
 } from '@civitas/connector-sdk';
 import { getGraphBaseUrl } from './microsoft-cloud';
@@ -37,7 +37,7 @@ const createDriveDropdown = (params: {
           options: [],
         };
       }
-      const authValue = auth as PiecePropValueSchema<
+      const authValue = auth as ConnectorPropValueSchema<
         typeof microsoftSharePointAuth
       >;
       const cloud = (authValue as OAuth2PropertyValue).props?.['cloud'] as string | undefined;
@@ -86,7 +86,7 @@ export const microsoftSharePointCommon = {
           options: [],
         };
       }
-      const authValue = auth as PiecePropValueSchema<
+      const authValue = auth as ConnectorPropValueSchema<
         typeof microsoftSharePointAuth
       >;
       const cloud = (authValue as OAuth2PropertyValue).props?.['cloud'] as string | undefined;
@@ -140,7 +140,7 @@ export const microsoftSharePointCommon = {
           options: [],
         };
       }
-      const authValue = auth as PiecePropValueSchema<
+      const authValue = auth as ConnectorPropValueSchema<
         typeof microsoftSharePointAuth
       >;
       const cloud = (authValue as OAuth2PropertyValue).props?.['cloud'] as string | undefined;
@@ -194,7 +194,7 @@ export const microsoftSharePointCommon = {
           options: [],
         };
       }
-      const authValue = auth as PiecePropValueSchema<
+      const authValue = auth as ConnectorPropValueSchema<
         typeof microsoftSharePointAuth
       >;
       const cloud = (authValue as OAuth2PropertyValue).props?.['cloud'] as string | undefined;
@@ -242,7 +242,7 @@ export const microsoftSharePointCommon = {
           options: [],
         };
       }
-      const authValue = auth as PiecePropValueSchema<
+      const authValue = auth as ConnectorPropValueSchema<
         typeof microsoftSharePointAuth
       >;
       const cloud = (authValue as OAuth2PropertyValue).props?.['cloud'] as string | undefined;
@@ -290,7 +290,7 @@ export const microsoftSharePointCommon = {
           options: [],
         };
       }
-      const authValue = auth as PiecePropValueSchema<
+      const authValue = auth as ConnectorPropValueSchema<
         typeof microsoftSharePointAuth
       >;
       const cloud = (authValue as OAuth2PropertyValue).props?.['cloud'] as string | undefined;
@@ -339,7 +339,7 @@ export const microsoftSharePointCommon = {
           options: [],
         };
       }
-      const authValue = auth as PiecePropValueSchema<
+      const authValue = auth as ConnectorPropValueSchema<
         typeof microsoftSharePointAuth
       >;
       const cloud = (authValue as OAuth2PropertyValue).props?.['cloud'] as string | undefined;
@@ -383,7 +383,7 @@ function buildListColumnsProperty({ forUpdate }: { forUpdate: boolean }) {
     props: async ({ auth, siteId, listId }) => {
       if (!auth || !siteId || !listId) return {};
       const fields: DynamicPropsValue = {};
-      const authValue = auth as PiecePropValueSchema<
+      const authValue = auth as ConnectorPropValueSchema<
         typeof microsoftSharePointAuth
       >;
       const cloud = (authValue as OAuth2PropertyValue).props?.['cloud'] as string | undefined;

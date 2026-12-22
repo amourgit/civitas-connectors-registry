@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { scheduledAppointmentEventCreated } from './lib/triggers/scheduled-appointment-event-created';
 import {
   CLICKFUNNELS_APIKEY_AUTH,
@@ -18,15 +18,14 @@ import { removeTagFromContact } from './lib/actions/remove-tag-from-contact';
 import { enrollAContactIntoACourse } from './lib/actions/enroll-a-contact-into-a-course';
 import { updateOrCreateContact } from './lib/actions/update-or-create-contact';
 import { searchContacts } from './lib/actions/search-contacts';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const clickfunnels = createPiece({
+export const clickfunnels = createConnector({
   displayName: 'ClickFunnels',
   auth: clickfunnelsAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/clickfunnels.png',
-  categories: [PieceCategory.COMMUNICATION, PieceCategory.MARKETING],
+  categories: [ConnectorCategory.COMMUNICATION, ConnectorCategory.MARKETING],
   authors: ['gs03dev'],
   actions: [
     createOpportunity,

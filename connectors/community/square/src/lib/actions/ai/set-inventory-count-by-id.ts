@@ -14,7 +14,7 @@ export const setInventoryCountByIdAction = createAction({
   displayName: 'Set Inventory Count (by ID)',
   description: 'Sets the in-stock count of an item variation by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Records a physical count: sets the IN_STOCK quantity of one variation at one location to an absolute number (0 allowed). Use Adjust Inventory (by ID) for relative changes. Needs INVENTORY_WRITE (reconnect older connections). Setting the same count again is safe to retry.',
     idempotent: true,

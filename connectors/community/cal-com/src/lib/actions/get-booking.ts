@@ -12,7 +12,7 @@ export const calcomGetBooking = createAction({
   description: 'Get the full details of a single Cal.com booking by its uid, including its attendees.',
   audience: 'ai',
   outputSchema: bookingActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves full details for one booking by uid, including its attendees. Get the uid from List Bookings or from a booking trigger payload.',
     idempotent: true,

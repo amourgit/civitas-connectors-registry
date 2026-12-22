@@ -16,7 +16,7 @@ export const stripeListPrices = createAction({
   displayName: 'List Prices (Agent)',
   description: 'List Stripe prices.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pages through prices, newest first, optionally filtered by product, active state, type (one_time/recurring), or currency. Use to enumerate prices or resolve a price ID; for query matching use Search Prices, or Get Price when you have the price_ ID. Read-only and idempotent.',
     idempotent: true,

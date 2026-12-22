@@ -14,7 +14,7 @@ export const zohoDeskCreateDraftReplyAction = createAction({
 	description: 'Saves an email reply on a ticket as a draft.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Saves an email reply on one ticket as a draft for an agent to review and send; nothing is emailed. Not idempotent: each call creates another draft.',
 		idempotent: false,

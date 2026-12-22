@@ -10,7 +10,7 @@ export const stripeCreateCustomerAi = createAction({
   displayName: 'Create Customer (Agent)',
   description: 'Create a customer in Stripe.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Stripe customer from an email and name, with optional phone and address. Use when onboarding a new payer before charging, invoicing, or subscribing them; to avoid duplicates, look the customer up first with Search Customers. Not idempotent: each call creates a distinct customer even with identical input.',
     idempotent: false,

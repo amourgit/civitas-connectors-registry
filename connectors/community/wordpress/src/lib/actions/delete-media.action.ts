@@ -11,7 +11,7 @@ export const deleteMediaAction = createAction({
   displayName: 'Delete Media',
   description: 'Permanently deletes a media file and its generated sizes. This cannot be undone.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a WordPress media item and removes its files from the server; media has no trash by default, so there is no recoverable alternative. Posts that used it as a featured image or embedded it will show a missing image. A repeat call fails because the item no longer exists.',
     idempotent: false,

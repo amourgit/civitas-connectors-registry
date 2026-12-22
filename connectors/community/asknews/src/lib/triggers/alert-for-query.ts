@@ -12,7 +12,7 @@ export const alertForQuery = createTrigger({
   classification: 'READ',
   displayName: 'New News Alert',
   description: 'Fires when AskNews finds news that matches your alert query.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an AskNews alert matches a monitored natural-language news query on its cron schedule (or on every scheduled check if "Always Trigger" is enabled), delivering the matching alert payload. Represents a newly detected news development matching the query of interest.',
   },

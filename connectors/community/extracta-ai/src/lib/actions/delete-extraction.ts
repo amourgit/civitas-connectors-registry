@@ -10,7 +10,7 @@ export const deleteExtraction = createAction({
   description: 'Permanently deletes an extraction, one of its batches, or one file. Choose in What to Delete whether to remove the whole extraction, one batch, or one file.',
   audience: 'both',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes Extracta.ai data; cannot be undone. Set scope explicitly: "extraction" deletes the whole extraction with all its batches, files and results (only extractionId is sent); "batch" deletes one batch and its files (needs batchId); "file" deletes one file (needs batchId and fileId). A missing ID for the chosen scope fails before anything is deleted. Confirm scope with the user before calling. Idempotent: repeating a delete returns status "deleted" again without an error.',
     idempotent: true,
   },

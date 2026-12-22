@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { senderAuth } from './lib/auth';
 import { senderClient } from './lib/common/client';
 import { senderAiActions } from './lib/actions/ai';
@@ -18,13 +18,12 @@ import { newUnsubscriberTrigger } from './lib/triggers/new-unsubscriber';
 import { newUnsubscriberFromGroupTrigger } from './lib/triggers/new-unsubscriber-from-group';
 import { updateSubscriberAction } from './lib/actions/update-subscriber';
 
-export const sender = createPiece({
+export const sender = createConnector({
   displayName: 'Sender',
   auth: senderAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/sender.png',
   authors: ['Ani-4x', 'sanket-a11y', 'Talaljaber'],
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   actions: [
     addUpdateSubscriberAction,
     createCampaignAction,

@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createContactAction } from './lib/actions/create-contact';
 import { createListAction } from './lib/actions/create-list';
 import { sendfoxAiActions } from './lib/actions/ai';
@@ -7,14 +7,13 @@ import { unsubscribeContactAction } from './lib/actions/unsubscribe-contact';
 import { sendfoxAuth } from './lib/auth';
 import { sendfoxClient } from './lib/common/client';
 
-export const sendfox = createPiece({
+export const sendfox = createConnector({
   displayName: 'SendFox',
   description: 'Email marketing made simple',
 
   auth: sendfoxAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/sendfox.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ['Salem-Alaa', 'kishanprmr', 'MoShizzle', 'abuaboud'],
   actions: [
     createListAction,

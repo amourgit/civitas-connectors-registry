@@ -12,7 +12,7 @@ export const getCustomerAction = createAction({
   displayName: 'Get Customer',
   description: 'Gets a customer profile.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Reads one Square customer picked from a list. Agents use Get Customer (by ID). Read-only and safe to retry.',
     idempotent: true,
   },

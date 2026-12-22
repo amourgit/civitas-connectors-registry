@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const afforaiAuth = PieceAuth.SecretText({
+export const afforaiAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: `To get your API key:

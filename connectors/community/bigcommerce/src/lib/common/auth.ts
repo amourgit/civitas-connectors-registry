@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { bigCommerceApiService } from './requests';
 
-export const bigcommerceAuth = PieceAuth.CustomAuth({
+export const bigcommerceAuth = ConnectorAuth.CustomAuth({
   description:
     'Enter your BigCommerce API credentials. ',
 

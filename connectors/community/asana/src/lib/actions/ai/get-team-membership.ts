@@ -11,7 +11,7 @@ export const asanaGetTeamMembershipAction = createAction({
   displayName: 'Get Team Membership',
   description: 'Get one Asana team membership.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one team membership: the user, the team and the is_admin, is_guest and is_limited_access flags. Use List Team Memberships to find membership gids. Read-only and safe to retry.',
     idempotent: true,

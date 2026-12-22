@@ -10,7 +10,7 @@ export const dropboxSaveUrl = createAction({
   displayName: 'Save URL to Dropbox',
   description: 'Download a URL into Dropbox',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Tells Dropbox to fetch a public URL server-side and save it as a file. Small downloads finish immediately and return the file metadata; larger ones return an async job id that Get Save URL Status polls. Not idempotent: each call starts another download and writes another file.',
     idempotent: false,

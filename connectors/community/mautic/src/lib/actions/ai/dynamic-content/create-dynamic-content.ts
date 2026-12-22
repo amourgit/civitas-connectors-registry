@@ -13,7 +13,7 @@ export const mauticCreateDynamicContentAction = createAction({
 	description: 'Creates a Mautic dynamic content.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a dynamic content item. Name is required.',
 		idempotent: false,
 	},

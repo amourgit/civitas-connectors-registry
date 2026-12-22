@@ -12,7 +12,7 @@ export const createNoteAction = createAction({
 	displayName: 'Create Note',
 	description: 'Adds a note to a record.',
 	audience: 'human',
-	aiMetadata: { description: 'Creates a note attached to a specific record, with a title and body content interpreted as either plaintext or markdown. Requires the parent object type, the parent record ID, and the note text. Not idempotent — each call appends another note to the record.', idempotent: false },
+	usageHints: { description: 'Creates a note attached to a specific record, with a title and body content interpreted as either plaintext or markdown. Requires the parent object type, the parent record ID, and the note text. Not idempotent — each call appends another note to the record.', idempotent: false },
 	auth: attioAuth,
 	propertyGroups: [
 		{ key: 'attach', display: 'section', label: 'Attach To', icon: 'paperclip', props: ['parentObject', 'parentRecordId'] },

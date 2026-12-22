@@ -13,7 +13,7 @@ export const newEventTrigger = createTrigger({
   displayName: 'New Event',
   description: 'Fires when a new event is created in the community.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once when an event is created in the community and returns the event (name, description, start/end time, recurring flag, invited users and groups), re-read from Heartbeat.',
   },
   props: {},

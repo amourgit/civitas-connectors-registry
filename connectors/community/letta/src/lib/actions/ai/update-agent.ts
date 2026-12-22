@@ -13,7 +13,7 @@ export const lettaUpdateAgent = createAction({
   classification: 'WRITE',
   audience: 'ai',
   outputSchema: lettaSchemas.agent,
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a Letta agent with PATCH semantics: only the fields you fill are sent, empty fields are left unchanged. Tags, when given, replace the whole tag list; set Clear Tags to yes (without Tags) to remove all tags. Use Attach/Detach Tool and the block tools to change tools and memory instead. Idempotent: repeating the same update leaves the same state.',
     idempotent: true,

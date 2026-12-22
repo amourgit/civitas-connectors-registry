@@ -12,7 +12,7 @@ export const getCurrentUser = createAction({
   displayName: 'Get Current User',
   description: 'Get the Matrix user ID and device of this connection.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the user ID (@name:server), device ID and guest flag of the account behind this connection, plus the homeserver URL. Use it to learn who "me" is before acting on rooms. Read-only.',
     idempotent: true,
   },

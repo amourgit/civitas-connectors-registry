@@ -1,17 +1,16 @@
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
 
 import { rssAiActions } from './lib/actions/ai';
 import { rssNewItemListTrigger } from './lib/triggers/new-item-list-triggers';
 import { rssNewItemTrigger } from './lib/triggers/new-item-trigger';
 
-export const rssFeed = createPiece({
+export const rssFeed = createConnector({
 	displayName: 'RSS Feed',
 	description: 'Stay updated with RSS feeds',
 	authors: ['Abdallah-Alwarawreh', 'kishanprmr', 'khaledmashaly', 'abuaboud', 'Kevinyu-alan', 'OdaiAhmed99'],
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/rss.png',
 	categories: [],
-	auth: PieceAuth.None(),
+	auth: ConnectorAuth.None(),
 	actions: [...rssAiActions],
 	triggers: [rssNewItemTrigger, rssNewItemListTrigger],
 });

@@ -14,7 +14,7 @@ export const biginUpdateDealAi = createAction({
   description: 'Update an existing deal in Bigin.',
   audience: 'ai',
   outputSchema: biginOutputSchemas.aiUpdateResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing Bigin deal by id; set Stage to move it through the pipeline. Only the fields you provide are changed. Idempotent: repeating the same update leaves the deal in the same state. Returns the saved record.',
     idempotent: true,

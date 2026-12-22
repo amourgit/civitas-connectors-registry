@@ -10,7 +10,7 @@ export const updateShieldMode = createAction({
   description: 'Turn Shield Mode on or off in a channel.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Turn Shield Mode (Twitch\'s anti-harassment lockdown) on or off in a channel (default: the connected account). Requires moderator:manage:shield_mode; the connected account acts as the moderator and must have moderator rights. active is "yes" (on) or "no" (off). Returns is_active, moderator_id, moderator_login, moderator_name and last_activated_at. Repeating with the same value changes nothing.',
     idempotent: true,

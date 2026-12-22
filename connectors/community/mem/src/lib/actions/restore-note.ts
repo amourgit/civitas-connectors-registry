@@ -11,7 +11,7 @@ export const restoreNoteAction = createAction({
   displayName: 'Restore Note',
   description: 'Bring a note back from the trash.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Restores a Mem note from the trash by ID; Get Note then shows trashed_at as null and the note can be updated again. Use after Trash Note to undo the removal. Does not work for notes removed with Delete Note, which are permanent. Idempotent: restoring a note that is not in the trash succeeds and leaves it restored.',
     idempotent: true,
   },

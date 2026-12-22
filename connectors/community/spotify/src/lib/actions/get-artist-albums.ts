@@ -25,7 +25,7 @@ export default createAction({
   displayName: 'Get Artist Albums',
   description: "Lists an artist's albums, singles, compilations and appearances",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Lists the releases of one artist (ID, spotify:artist: URI or open.spotify.com link), optionally only some album types (album, single, appears_on, compilation). By default returns one page (limit up to 10, Spotify's maximum for this endpoint, plus offset); enable All to page through up to 1,000 releases. Read-only and repeatable.",
     idempotent: true,
   },

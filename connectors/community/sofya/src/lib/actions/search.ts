@@ -8,7 +8,7 @@ export const searchAction = createAction({
   displayName: 'Search the Web',
   description: 'Search the web and get full page content, not just snippets.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Run a web search through Sofya for a natural-language query and return extracted page content (not just snippets), optionally with an AI-synthesized answer. Narrow scope with a general vs. news topic, a recency window, result count, and domain include/exclude lists. Use to look up current or external information from the web. Read-only and idempotent: the same query returns equivalent results, though live web data may shift over time.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const getInvoiceDocumentAction = createAction({
   description: 'Downloads a document attached to an invoice in Zoho Books.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads one document attached to an invoice by document_id and returns it as a file. The document_id comes from the documents of Get Invoice.',
     idempotent: true,

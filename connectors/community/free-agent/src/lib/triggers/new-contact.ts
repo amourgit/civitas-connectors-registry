@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   Property,
   TriggerStrategy,
@@ -41,7 +41,7 @@ type PropsValue = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof freeAgentAuth>,
+  CredentialValueForAuthProperty<typeof freeAgentAuth>,
   PropsValue
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -84,7 +84,7 @@ export const freeAgentNewContactTrigger = createTrigger({
   name: 'new_contact',
   displayName: 'New Contact',
   description: 'Triggers when a new contact is created',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new contact appears in FreeAgent, detected by polling. Can be filtered to a contact view (active, clients, suppliers, hidden, project-based, etc.) or left to watch all contacts.',
   },
   type: TriggerStrategy.POLLING,

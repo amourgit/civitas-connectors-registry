@@ -10,7 +10,7 @@ export const aiAddLeadsToCampaignAction = createAction({
   displayName: 'Add Leads to Campaign',
   description: 'Add up to 400 leads to a SmartLead campaign.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds 1-400 leads to a SmartLead campaign by numeric campaign_id. Each lead is an object with a required email and optional first_name, last_name, company_name, phone_number, website, location, linkedin_profile, company_url and custom_fields (object of string values). SmartLead skips leads already in the campaign and reports counts (upload_count, duplicate_count, invalid_email_count, block_count). The ignore_* flags bypass block, unsubscribe, cross-campaign duplicate and community bounce checks; leave them off unless asked. Not idempotent.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const createDirectChannelAction = createAction({
   description: 'Opens a direct message channel between the connected user and another user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Opens the one-to-one direct message channel (type "D") between the connected user and another user, or returns it if it already exists; post into it with Create Post. For 3 to 8 people use Create Group Message.',
     idempotent: true,

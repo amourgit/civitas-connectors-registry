@@ -12,7 +12,7 @@ export const clickupCreateTimeEntry = createAction({
   displayName: 'Create Time Entry',
   description: 'Create a completed time entry in a ClickUp workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Log a completed (historical) block of tracked time in a ClickUp workspace, given a start time and a duration in milliseconds. Pick this to record time already spent; use Start Time Entry / Stop Time Entry instead to run a live timer. Each call creates a new entry, so retries duplicate (not idempotent). Optionally attach it to a task via its task ID.',
     idempotent: false,

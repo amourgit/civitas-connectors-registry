@@ -13,7 +13,7 @@ export const commentOnDiscussion = createAction({
   displayName: 'Comment on Discussion',
   description: 'Post a comment on a discussion or pull request of a Hub repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Posts a new comment on an existing discussion or pull request of a model, dataset or Space repository, publicly under the connected user's name. Get the discussion number from List Discussions & PRs. Each call adds another comment, so retries duplicate. Requires a write-role token.",
     idempotent: false,

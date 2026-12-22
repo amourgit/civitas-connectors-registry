@@ -13,7 +13,7 @@ export const mauticDeleteFileAction = createAction({
 	description: 'Deletes a file from the Mautic media folders.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a file from the images or media folder; emails and pages linking to it break. File names come from List Files.',
 		idempotent: false,

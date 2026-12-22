@@ -6,7 +6,7 @@ import {
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import dayjs from 'dayjs';
 import { getPages, NotionAuthValue } from '../common';
@@ -20,7 +20,7 @@ export const updatedPage = createTrigger({
   classification: 'READ',
   displayName: 'Updated Page',
   description: 'Triggers when any page shared with the integration is edited.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires whenever any page shared with the integration in the Notion workspace is modified, emitting the updated page. Use to track content changes workspace-wide rather than within a single database or page.',
   },
@@ -152,7 +152,7 @@ export const updatedPage = createTrigger({
 });
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof notionAuth>,
+  CredentialValueForAuthProperty<typeof notionAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.LAST_ITEM,

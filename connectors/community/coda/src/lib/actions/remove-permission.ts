@@ -12,7 +12,7 @@ export const removePermissionAction = createAction({
 	displayName: 'Remove Doc Sharing',
 	description: 'Stops sharing a doc with a person or domain, by permission ID.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Removes one sharing entry from a Coda doc by permission ID, so that person or domain loses access. Get the ID from List Doc Sharing. Removing an entry that is already gone succeeds without error, so it is idempotent.',
 		idempotent: true,
 	},

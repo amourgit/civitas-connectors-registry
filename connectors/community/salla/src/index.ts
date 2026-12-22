@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { sallaAuth } from './lib/auth';
 import { BASE_URL } from './lib/common/client';
@@ -72,13 +72,12 @@ import { abandonedCartTrigger } from './lib/triggers/abandoned-cart';
 import { newReviewTrigger } from './lib/triggers/new-review';
 import { anyStoreEventTrigger } from './lib/triggers/any-store-event';
 
-export const salla = createPiece({
+export const salla = createConnector({
   displayName: 'Salla',
   description: 'Saudi e-commerce platform for online stores: manage orders, products, stock, customers and coupons, and react to store events.',
   auth: sallaAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/salla.png',
-  categories: [PieceCategory.COMMERCE],
+  categories: [ConnectorCategory.COMMERCE],
   authors: ['ibrahim-abuznaid'],
   actions: [
     getOrderAction,

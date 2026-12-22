@@ -15,7 +15,7 @@ export const setIssueTimeEstimateAction = createAction({
   description: 'Sets the time estimate of an issue.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the time estimate of a GitLab issue to a duration such as 3h30m, replacing any previous estimate. Use Reset Time Estimate to remove it.',
     idempotent: true,

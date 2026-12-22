@@ -10,7 +10,7 @@ export const getEventStats = createAction({
   description: 'Get conversion numbers for one custom event over a date range.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get conversion numbers for one custom event on a Fathom Analytics site between two dates (YYYY-MM-DD, in the site\'s timezone, both inclusive; a timestamp with a zone such as Z is converted to the site\'s timezone). Metrics: conversions, unique_conversions and value (total in cents). Optionally one row per hour/day/month/year. The event is identified by its exact name; get names from List Events and the site ID from List Sites. Returns an array of rows; numbers are strings. Read-only and safe to repeat.',
     idempotent: true,

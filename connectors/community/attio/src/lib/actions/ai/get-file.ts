@@ -12,7 +12,7 @@ export const attioGetFileAction = createAction({
 	description: 'Gets a file or folder entry by its ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets metadata of one file or folder. Use Download File for the content.',
 		idempotent: true,
 	},

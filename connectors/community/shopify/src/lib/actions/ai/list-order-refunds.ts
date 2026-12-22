@@ -15,7 +15,7 @@ export const shopifyAiListOrderRefunds = createAction({
   displayName: 'List Order Refunds',
   description: 'List every refund made on an order.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the refunds of one order (up to 50) with the refunded amount, note and dates. Returns the list in one call (no paging); truncated=true means the order may have more than 50 refunds; use get_refund for the refunded line items and transactions of one refund. Read-only.',
     idempotent: true,

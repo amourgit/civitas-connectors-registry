@@ -10,7 +10,7 @@ export const parseResume = createAction({
   displayName: 'Parse Resume',
   description: 'Extract contact details, experience, education and skills from a resume file.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Parses a publicly accessible resume file (PDF/DOC/DOCX, max 10 MB) at an http(s) URL into structured fields: basic contact info, summary, work experiences, education, certifications, languages and skills. Use to turn an unstructured resume into machine-readable data. Each new parse costs about 150 MagicalAPI credits. Either supply the resume URL to start a job, or pass the Request ID from a prior timed-out run to fetch that result at no new job cost; the call polls up to 60 seconds. Idempotent: re-running with the same URL yields the same data (but spends credits again).',
     idempotent: true,

@@ -12,7 +12,7 @@ export const searchFieldValuesAction = createAction({
   description: 'Search the values of a field.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns values of a field that match a search text, e.g. to find a customer name for a filter. Optionally search a different field (such as a name column) linked to it.',
     idempotent: true,

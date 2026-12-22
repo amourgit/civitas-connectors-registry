@@ -11,7 +11,7 @@ export const getTableSchemaAction = createAction({
 	displayName: 'Get Table Schema',
 	description: 'Returns the columns and metadata of the given table.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns a table\'s columns (name, id, type, and select options) and metadata. Use before creating or updating a record to see which fields exist and what values they accept, or to resolve a column ID for the view-column actions. Idempotent read-only lookup.',
 		idempotent: true,

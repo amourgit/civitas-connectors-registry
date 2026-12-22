@@ -12,7 +12,7 @@ export const sendTestEmailAiAction = createAction({
   displayName: 'Send Test Email',
   description: 'Sends a test copy of a campaign to up to 5 addresses.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a test copy of a Constant Contact campaign activity (the primary_email activity from Get Email Campaign) to 1-5 email addresses. Real emails are delivered to those addresses and may count against send limits; it never sends to lists. Each call sends again. Needs the campaign_data permission.',
     idempotent: false,

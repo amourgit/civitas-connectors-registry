@@ -15,7 +15,7 @@ export const newMilestoneTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Milestone',
   description: 'Triggers when a milestone is created.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new milestone is created in the chosen repository (milestone event with action created; other milestone changes are ignored). Represents a newly opened milestone.',
   },

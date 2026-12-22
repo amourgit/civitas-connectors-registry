@@ -10,7 +10,7 @@ export const newSavedMessageTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Saved Message',
 	description: 'Triggers when a message is saved.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when the connected Slack user saves (stars) a message. Only star_added events whose saved item is a message fire; saving other item types does not trigger. The event payload is the saved item, including its channel and message reference.',
 	},

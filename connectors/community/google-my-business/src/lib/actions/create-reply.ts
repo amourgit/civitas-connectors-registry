@@ -12,7 +12,7 @@ export const createReply = createAction({
   displayName: 'Create or Update Reply',
   description: 'Reply to a review, or replace the reply already posted.',
   audience: 'human',
-  aiMetadata: { description: 'Posts the business owner\'s reply to a specific Google Business Profile review, or overwrites the existing reply if one is already present. Use to respond to customer reviews; safe to repeat since it upserts on the review name. Requires the full review resource name in the form accounts/{account}/locations/{location}/reviews/{review}.', idempotent: true },
+  usageHints: { description: 'Posts the business owner\'s reply to a specific Google Business Profile review, or overwrites the existing reply if one is already present. Use to respond to customer reviews; safe to repeat since it upserts on the review name. Requires the full review resource name in the form accounts/{account}/locations/{location}/reviews/{review}.', idempotent: true },
   propertyGroups: [
     {
       key: 'review',

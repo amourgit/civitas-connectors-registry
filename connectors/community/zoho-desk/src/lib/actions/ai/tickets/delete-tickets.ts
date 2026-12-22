@@ -14,7 +14,7 @@ export const zohoDeskDeleteTicketsAction = createAction({
 	description: 'Moves tickets to the recycle bin.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Moves one or more tickets to the recycle bin, where an admin can still restore them. Repeating the call on already-deleted tickets changes nothing.',
 		idempotent: true,

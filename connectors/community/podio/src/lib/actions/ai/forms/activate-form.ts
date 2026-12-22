@@ -11,7 +11,7 @@ export const activateFormAction = createAction({
   description: 'Turns a disabled web form back on.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Enables a disabled Podio web form so people can create items in its app through it again. Only disabled forms can be activated; Deactivate Form is the reverse. The form id comes from List Forms or Create Form.',
     idempotent: true,

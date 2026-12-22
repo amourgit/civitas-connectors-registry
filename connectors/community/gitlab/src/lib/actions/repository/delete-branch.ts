@@ -11,7 +11,7 @@ export const deleteBranchAction = createAction({
   description: 'Deletes a branch from the repository.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one branch from a GitLab repository; commits only on that branch become unreachable. Protected and default branches cannot be deleted. A second call fails with not found.',
     idempotent: false,

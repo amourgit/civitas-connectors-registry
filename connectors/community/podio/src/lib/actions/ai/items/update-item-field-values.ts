@@ -14,7 +14,7 @@ export const updateItemFieldValuesAction = createAction({
   description: 'Sets the values of one field on an item.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces the values of one field on an item; [] clears the field. Use Update Item Values or Update Item to change several fields at once. The item id comes from Filter Items or Get Item; the field id or external id and option ids from Get App.',
     idempotent: true,

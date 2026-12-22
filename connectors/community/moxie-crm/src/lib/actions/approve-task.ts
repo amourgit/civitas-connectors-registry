@@ -13,7 +13,7 @@ export const moxieApproveTaskAction = createAction({
   displayName: 'Approve Task',
   description: 'Approve a task that is waiting for client approval.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Approves a task (deliverable) waiting for client approval, identified by exact client, project and task names, as if the client signed it off in the portal. Use when the approval arrives outside Moxie, for example by email. Not marked idempotent: a repeat call on an approved task may be rejected.',
     idempotent: false,

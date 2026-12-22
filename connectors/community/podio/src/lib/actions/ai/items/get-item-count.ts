@@ -14,7 +14,7 @@ export const getItemCountAction = createAction({
   description: 'Counts the items of an app that match a saved view or filters.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Counts an app\'s items matching a saved view and/or filters without returning them. Filter values are strings: "1;2" for lists, "20-100" or "2026-01-01-2026-06-30" for ranges, "user:1" for created_by. The app id comes from List Apps in Space, view ids from List Views and field ids from Get App.',
     idempotent: true,

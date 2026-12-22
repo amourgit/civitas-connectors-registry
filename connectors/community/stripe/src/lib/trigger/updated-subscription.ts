@@ -24,7 +24,7 @@ export const stripeUpdatedSubscription = createTrigger({
   classification: 'READ',
   displayName: 'Updated Subscription',
   description: 'Fires when a subscription changes, e.g. status or plan.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an existing subscription is updated in Stripe (the customer.subscription.updated event), emitting the changed subscription. Optional filters narrow firing to a target new status or a specific customer ID. Use to react to plan changes, status transitions, or quantity updates.',
   },

@@ -10,7 +10,7 @@ export const wooAiListPaymentGateways = createAction({
   displayName: 'List Payment Gateways',
   description: 'List the payment methods installed in the store and whether they are enabled.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the payment gateways installed in the store with their ids, titles, whether they are enabled, and what they support (for example refunds). Use it to pick a payment method for create_order, or to check whether a gateway supports refunds before create_order_refund with Refund Via Gateway. Gateway settings and credentials are never returned.',
     idempotent: true,

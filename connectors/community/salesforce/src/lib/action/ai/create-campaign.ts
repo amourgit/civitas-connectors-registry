@@ -10,7 +10,7 @@ export const createCampaign = createAction({
 	displayName: 'Create Campaign',
 	description: 'Create a new marketing campaign.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a Salesforce Campaign with a required Name and optional type, status, start/end dates (YYYY-MM-DD), active flag, budget, expected revenue and parent campaign; custom fields go in Additional Fields. Use Update Campaign to change one, and Add Lead to Campaign / Add Contact to Campaign to enroll members. The user needs the Marketing User permission. Not idempotent: each call creates a new Campaign.',
 		idempotent: false,

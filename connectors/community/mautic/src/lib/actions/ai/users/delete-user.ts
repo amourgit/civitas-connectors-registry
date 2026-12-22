@@ -13,7 +13,7 @@ export const mauticDeleteUserAction = createAction({
 	description: 'Permanently deletes a Mautic user.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a user. Needs an administrator account. Cannot be undone.',
 		idempotent: false,
 	},

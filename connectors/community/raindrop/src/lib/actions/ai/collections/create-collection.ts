@@ -15,7 +15,7 @@ export const raindropCreateCollectionAction = createAction({
   description: 'Creates a new collection.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new collection, at the root or nested under a parent collection, with an optional cover. Raindrop ignores visibility and view on create; set them afterwards with Update Collection. Not idempotent: each call adds another collection, even with the same title (use List Collections first to avoid duplicates).',
     idempotent: false,

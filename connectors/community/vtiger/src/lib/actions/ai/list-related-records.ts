@@ -13,7 +13,7 @@ export const listRelatedRecordsAction = createAction({
   description: 'Lists the records in one related list of a Vtiger record.',
   classification: 'SEARCH',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the records in one related list of a record, e.g. the Contacts of an Account. Take the relation label and related module from List Relation Types for the record's module. Use Query Related Records when you need paging.",
     idempotent: true,

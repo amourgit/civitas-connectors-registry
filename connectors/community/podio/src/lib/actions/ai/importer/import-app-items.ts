@@ -14,7 +14,7 @@ export const importAppItemsAction = createAction({
   description: 'Starts importing the rows of a file as items of an app.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts importing every row of an uploaded CSV or Excel file as items of one Podio app and returns the batch_id; poll Get Batch with it until the status is "completed" or "failed". Repeating it imports the rows again. Check the mappings first with Preview Import Row. The file id comes from Upload File, column ids from Get Import File Info.',
     idempotent: false,

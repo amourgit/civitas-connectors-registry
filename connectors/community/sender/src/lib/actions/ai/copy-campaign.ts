@@ -13,7 +13,7 @@ export const senderCopyCampaignAction = createAction({
 	description: 'Copies an email campaign.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new draft that copies an existing campaign, and returns the copy with its new ID. Each call makes another copy.',
 		idempotent: false,

@@ -11,7 +11,7 @@ export const getTrendingTags = createAction({
   displayName: 'Get Trending Hashtags',
   description: 'Get hashtags that are trending on the server.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns hashtags currently trending on the connected server, with usage history. Servers can disable trends, in which case the list is empty. Use offset to page. Read-only and safe to retry.',
     idempotent: true,

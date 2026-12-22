@@ -16,7 +16,7 @@ export const stripeSearchProducts = createAction({
   displayName: 'Search Products (Agent)',
   description: 'Search products with a Stripe search query.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Searches products using the Stripe Search Query Language (e.g. \"active:'true' AND name~'shirt'\"). Use for name/metadata matching; use List Products for simple paging or Get Product when you have the prod_ ID. Read-only and idempotent.",
     idempotent: true,

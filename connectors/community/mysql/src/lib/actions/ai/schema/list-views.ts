@@ -11,7 +11,7 @@ export const listViews = createAction({
   description: 'Lists the views in a database.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the views in a database with whether each is updatable and its security type, optionally filtered by a LIKE pattern on the name. Views can be read with Find Rows like tables; use Get View Definition for the SQL behind one. Read-only.',
     idempotent: true,
   },

@@ -11,7 +11,7 @@ export const conversationAssigned = createTrigger({
   classification: 'READ',
   displayName: 'Conversation Assigned',
   description: 'Triggers when a conversation is assigned to a user.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fires when a conversation in the selected Help Scout mailbox is assigned to a user (convo.assigned webhook event), representing a routing/ownership change. Can optionally be narrowed to a specific assigned user.",
   },

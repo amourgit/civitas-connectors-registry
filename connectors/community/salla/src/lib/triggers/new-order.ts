@@ -10,7 +10,7 @@ export const newOrderTrigger = createTrigger({
   displayName: 'New Order',
   description: 'Triggers when a customer or the merchant places a new order in the Salla store.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once for each new order created in the connected Salla store (Salla event order.created). One payload is the full order: ID, reference number, status, amounts, payment method and customer.',
   },
   type: TriggerStrategy.WEBHOOK,

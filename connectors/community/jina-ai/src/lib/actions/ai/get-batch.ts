@@ -12,7 +12,7 @@ export const getBatchAction = createAction({
   description: 'Get the status of a batch embedding job.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read the current status, stats and output file URLs of a batch embedding job by id. Poll this after Create Batch Embeddings until the status is terminal; it never waits.',
     idempotent: true,

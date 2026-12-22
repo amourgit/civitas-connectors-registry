@@ -13,7 +13,7 @@ export const updateProjectAction = createAction({
 	description: 'Updates the name, color, order, view mode or kind of a TickTick project.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you supply on a project by projectId from ticktick_list_projects; omitted fields keep their value. Sets state, so repeating it is safe.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const lettaListRunMessages = createAction({
   classification: 'SEARCH',
   audience: 'ai',
   outputSchema: lettaSchemas.messageList,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the messages a Letta run produced (oldest first by default, so the final assistant reply comes last). Use after Get Run reports completed. Returns one page plus next_cursor. Read-only.',
     idempotent: true,

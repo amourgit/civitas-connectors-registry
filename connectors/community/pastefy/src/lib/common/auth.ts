@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { pastefyClient } from './client';
 
-export const pastefyAuth = PieceAuth.CustomAuth({
+export const pastefyAuth = ConnectorAuth.CustomAuth({
   displayName: 'Pastefy Connection',
   description: `
 To connect Pastefy:
@@ -18,7 +18,7 @@ To connect Pastefy:
       required: false,
       defaultValue: 'https://pastefy.app',
     }),
-    token: PieceAuth.SecretText({
+    token: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Optional. Without a key you can only create and read pastes anonymously; folders, your own pastes, editing and deleting need a key.',
       required: false,

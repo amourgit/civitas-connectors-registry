@@ -14,7 +14,7 @@ export const getGlobalStreamAction = createAction({
   description: 'Gets the activity stream across everything the user can see.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the Podio activity stream across every workspace the user can see, newest first, paged with limit and offset. Each entry is an object (such as an item or status) with its latest activity grouped; its type and id feed Get Stream Object and Get Object Event Groups. Use Get Organization Stream, Get Space Stream or Get App Stream to narrow it.',
     idempotent: true,

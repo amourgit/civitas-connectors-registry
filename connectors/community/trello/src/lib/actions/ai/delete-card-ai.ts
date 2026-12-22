@@ -14,7 +14,7 @@ export const deleteCardAi = createAction({
   displayName: 'Delete Card (Agent)',
   description: 'Permanently delete a Trello card by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Trello card by its card_id. This is irreversible; prefer Archive Card (recoverable) unless the card must be erased entirely. Obtain card_id from Search Cards. Deleting the same id again returns an error once it no longer exists, so it is not idempotent.',
     idempotent: false,

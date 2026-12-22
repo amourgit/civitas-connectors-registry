@@ -13,7 +13,7 @@ export const senderGetSegmentAction = createAction({
 	description: 'Gets a segment by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one segment by ID, with its conditions and subscriber counts.',
 		idempotent: true,
 	},

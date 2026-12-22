@@ -21,7 +21,7 @@ export const getTableSchema = createAction({
 	displayName: 'Get Table Schema',
 	description: 'Gets a table and its fields (slug, label, type and choices).',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Builder version with solution and table pickers; agents should use Get Table Schema (by ID). Returns every field of the table with slug, label, type, required/system flags and choices. Read-only and idempotent.',
 		idempotent: true,
 	},
@@ -42,7 +42,7 @@ export const getTableSchemaById = createAction({
 	displayName: 'Get Table Schema (by ID)',
 	description: 'Gets a table and its fields (slug, label, type and choices), by table ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns a SmartSuite table (Table ID from List Tables (by ID)) with every field: slug (the key to use in record JSON), label, type, whether it is required or system-managed, the choice values of select/status fields and the linked table of linked-record fields. Call this before List Records, Create Record (by Table ID), Update Record Fields or the bulk actions. Read-only and idempotent.',
 		idempotent: true,
 	},

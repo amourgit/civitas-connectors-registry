@@ -11,7 +11,7 @@ export const deleteRecordAction = createAction({
   displayName: 'Delete Record',
   description: 'Deletes a record from a Teable table by its ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently removes one record from a Teable table by its record ID. Deleting the same ID again still succeeds and the record stays gone, so a retry is safe.',
     idempotent: true,

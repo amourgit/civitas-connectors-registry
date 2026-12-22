@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -19,7 +19,7 @@ type TestimonialItem = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof trustAuth>,
+  CredentialValueForAuthProperty<typeof trustAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -45,7 +45,7 @@ export const newTestimonialTrigger = createTrigger({
   displayName: 'New Testimonial Created',
   description:
     'Triggers when a new testimonial is created in your Trust workspace.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new testimonial is created in the connected Trust workspace, detected by polling for testimonials with a creation timestamp newer than the last poll. Each event represents one customer testimonial, including the author details (name, email, title, company), testimonial text, star rating, and publication/consent status.',
   },

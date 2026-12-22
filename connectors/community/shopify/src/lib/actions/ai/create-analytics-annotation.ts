@@ -16,7 +16,7 @@ export const shopifyAiCreateAnalyticsAnnotation = createAction({
   displayName: 'Create Analytics Annotation',
   description: 'Mark a notable event (launch, campaign, redesign…) on the store\'s analytics charts.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds an annotation to the store\'s analytics timeline, so Shopify Analytics charts show a marker that explains a change in the numbers, for example a campaign, a product launch, a price test or a store redesign. type is one of the annotation types apps may create (for example campaign, product_launch, store_redesign, seasonal_promotion, ad_spend_change, other). title is required (at most 75 characters), description optional (at most 150). started_at and ended_at are ISO 8601 date-times with a time zone, for example 2026-11-28T00:00:00Z: leave ended_at empty for a point-in-time marker, or set open_ended for an event that is still running. The annotation is attributed to this app. There is NO action to list annotations, so keep the returned id: update_analytics_annotation and delete_analytics_annotation need it, and they only work on annotations this app created. Shopify caps how many annotations one app may keep per shop; past the cap it answers LIMIT_REACHED, and then an annotation must be deleted (by its saved id) or Shopify Support asked for a higher limit. Not idempotent: every call adds another annotation, so do not retry after a success. Needs the write_analytics_annotations access scope.',
     idempotent: false,

@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { vercelAuth } from './lib/common/auth';
 import {
   createDeployment,
@@ -10,13 +10,12 @@ import {
   upsertEnvironmentVariable,
 } from './lib/actions';
 
-export const vercel = createPiece({
+export const vercel = createConnector({
   displayName: 'Vercel',
   auth: vercelAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/vercel.png',
   description: 'Deploy projects and manage environment variables on Vercel.',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   authors: ['atlas-hunter'],
   actions: [
     listProjects,

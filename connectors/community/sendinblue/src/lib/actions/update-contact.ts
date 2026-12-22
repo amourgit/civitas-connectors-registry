@@ -13,7 +13,7 @@ export const updateContact = createAction({
 	displayName: 'Update Contact',
 	description: 'Update an existing Brevo contact by email, phone, contact id, external id, WhatsApp id, or landline number.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates an existing Brevo contact identified by email, phone number, contact id, external id, WhatsApp id or landline number, setting attributes, list membership, blacklist flags, or a new external id. This complements create_or_update_contact: use create_or_update_contact when you only have an email and want create-or-update semantics; use update_contact when you need to update by an identifier other than email, or want a hard 404 failure instead of silently creating a new contact. Idempotent — re-applying the same values converges on the same contact state.',
 		idempotent: true,

@@ -14,7 +14,7 @@ export const getFilesOnSpaceAction = createAction({
   description: 'Lists the files on a workspace.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Podio files on a workspace, filtered by attachment type, creator, date, file type or host, paged with limit and offset. The space id comes from List Org Spaces or Get Space.',
     idempotent: true,

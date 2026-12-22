@@ -12,7 +12,7 @@ export const githubListStarredRepositoriesAction = createAction({
   displayName: 'List Starred Repositories (Agent)',
   description: 'Lists the repositories the connected user has starred.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the repositories the connected user has starred (GET /user/starred). User-context — under GitHub App auth there is no user, so it is empty/unavailable. Returns all pages. Read-only and idempotent.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const removeSubscriberFromGroupAction = createAction({
 	displayName: 'Remove Subscriber from Group',
 	description: 'Remove a subscriber from a group.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Unassign a MailerLite subscriber from a group, given the subscriber ID and group ID. Use this to remove a contact from a specific list/group without deleting the subscriber. Idempotent: removing a subscriber who is no longer in the group succeeds and leaves membership unchanged.',
 		idempotent: true,

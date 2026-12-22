@@ -13,7 +13,7 @@ export const listCustomerPaymentsAction = createAction({
 	description: 'Lists payments received from customers, one page at a time.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists customer payments with payment_id, customer, amount, mode, date and the invoices paid, one page at a time. Filter by payment mode or date, or search by reference, customer name or description.',
 		idempotent: true,

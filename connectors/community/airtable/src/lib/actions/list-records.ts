@@ -18,7 +18,7 @@ export const airtableListRecordsAction = createAction({
   description: 'List or query records in an Airtable table.',
   audience: 'ai',
   outputSchema: listRecordsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists records from a table with optional Airtable filterByFormula, view, sort, field selection and limits — the power-user query path. Use this when you need a formula filter or sorting; for a simple "field equals/contains value" lookup prefer Search Records (Agent). Read-only and idempotent.',
     idempotent: true,

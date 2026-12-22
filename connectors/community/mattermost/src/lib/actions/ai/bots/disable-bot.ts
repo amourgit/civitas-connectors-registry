@@ -12,7 +12,7 @@ export const disableBotAction = createAction({
   description: 'Disables a bot account.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Disables a bot account so it can no longer post or authenticate; Enable Bot reverses it. Takes the bot\'s user ID from Create Bot or List Bots. Needs the manage_bots permission. A bot that owns itself (made by Convert User To Bot) must first get another owner with Assign Bot, or this call never returns.',
     idempotent: true,

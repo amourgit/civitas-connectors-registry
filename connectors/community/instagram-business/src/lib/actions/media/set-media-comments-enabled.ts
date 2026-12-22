@@ -12,7 +12,7 @@ export const setMediaCommentsEnabled = createAction({
   displayName: 'Enable or Disable Comments',
   description: 'Turn commenting on or off for one post.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Turns commenting on or off for one Instagram post belonging to the connected account. Disabling hides the existing comments from public view and blocks new ones, and re-enabling restores them. Idempotent, since setting the same state twice leaves the post unchanged.',
     idempotent: true,

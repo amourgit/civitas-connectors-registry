@@ -16,7 +16,7 @@ export const listChats = createAction({
   description: "Lists the signed-in user's chats, one page at a time.",
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the signed-in user's one-on-one, group and meeting chats with each chat ID, topic and type, one page at a time; pass @odata.nextLink back as Next Page Link for the next page. Use List Chat Members to see who is in a chat.",
     idempotent: true,

@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, PiecePropValueSchema, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, ConnectorPropValueSchema, Property } from '@civitas/connector-sdk';
 import { kimaiAuth } from '../..';
 import { KimaiClient } from './client';
 
@@ -80,7 +80,7 @@ export const kimaiCommon = {
 };
 
 export async function makeClient(
-  auth: AppConnectionValueForAuthProperty<typeof kimaiAuth>
+  auth: CredentialValueForAuthProperty<typeof kimaiAuth>
 ): Promise<KimaiClient> {
   const client = new KimaiClient(auth.props.base_url, auth.props.api_token);
   return client;

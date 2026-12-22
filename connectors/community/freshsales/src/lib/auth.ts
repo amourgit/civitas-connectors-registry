@@ -1,5 +1,5 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { freshsalesClient } from './common/client';
 
 const markdownDescription = `
@@ -12,7 +12,7 @@ Connect your Freshsales (Freshworks CRM) account:
 5. Paste the alias (e.g. \`acme\`, or the full URL) and the API key below.
 `;
 
-export const freshsalesAuth = PieceAuth.BasicAuth({
+export const freshsalesAuth = ConnectorAuth.BasicAuth({
   displayName: 'Freshsales Connection',
   description: markdownDescription,
   username: Property.ShortText({

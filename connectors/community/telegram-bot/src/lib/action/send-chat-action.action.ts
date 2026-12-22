@@ -11,7 +11,7 @@ export const telegramSendChatActionAction = createAction({
   displayName: 'Send Chat Action',
   description: 'Show a status like "typing…" in a chat for up to 5 seconds.',
   audience: 'human',
-  aiMetadata: { description: 'Broadcasts a transient activity status (such as typing or uploading photo) in a chat, shown for up to 5 seconds. Use just before a slower action to signal the bot is working; it sends no message and produces no persistent content. Not idempotent: each call re-broadcasts the status.', idempotent: false },
+  usageHints: { description: 'Broadcasts a transient activity status (such as typing or uploading photo) in a chat, shown for up to 5 seconds. Use just before a slower action to signal the bot is working; it sends no message and produces no persistent content. Not idempotent: each call re-broadcasts the status.', idempotent: false },
   props: {
     instructions: telegramCommons.form.chatIdInstructions(),
     chat_id: telegramCommons.form.chatIdProp(),

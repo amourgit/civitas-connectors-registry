@@ -14,7 +14,7 @@ export const zohoDeskCreateTicketPinAction = createAction({
 	description: 'Pins a comment or thread on a ticket.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Pins one comment (from List Ticket Comments) or thread (from List Ticket Threads) to the top of a ticket.',
 		idempotent: false,

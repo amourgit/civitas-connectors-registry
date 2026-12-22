@@ -15,7 +15,7 @@ export const listCustomDownloadsAction = createAction({
   description: 'Lists a mailbox\'s custom CSV/Excel downloads.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the custom downloads of one Parseur mailbox: saved CSV and Excel exports of its parsed data, each with its columns and its csv_download and xls_download links. Use it to get a download link or a custom download ID for Update or Delete Custom Download.',
     idempotent: true,

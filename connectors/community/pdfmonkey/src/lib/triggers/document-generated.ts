@@ -1,7 +1,7 @@
 import {
 	createTrigger,
 	TriggerStrategy,
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import dayjs from 'dayjs';
@@ -9,7 +9,7 @@ import { pdfmonkeyAuth } from '../common/auth';
 import { pdfmonkeyOperations } from '../common/operations';
 import { pdfmonkeySchemas } from '../common/output-schemas';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof pdfmonkeyAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof pdfmonkeyAuth>, Record<string, never>> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	items: async ({ auth, lastFetchEpochMS }) => {
 		const isTest = lastFetchEpochMS === 0;
@@ -44,7 +44,7 @@ export const documentGeneratedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Document Generated',
 	description: 'Triggers when a document generation completes successfully.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a PDFMonkey document finishes generating with a success status. Each event represents one completed document, carrying its download URL, filename, template, and metadata. Polls for documents updated since the last check.',
 	},
 	outputSchema: pdfmonkeySchemas.document,

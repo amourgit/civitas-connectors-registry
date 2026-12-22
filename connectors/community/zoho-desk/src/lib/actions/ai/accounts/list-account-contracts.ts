@@ -14,7 +14,7 @@ export const zohoDeskListAccountContractsAction = createAction({
 	description: 'Lists the support contracts of an account.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the support contracts of one account, optionally only active, expired or future ones.',
 		idempotent: true,

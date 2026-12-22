@@ -10,7 +10,7 @@ export const getAllApps = createAction({
   description:
     'Retrieves all the applications created by the authenticated user.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Flipando AI applications owned by the authenticated account (capped at 20 results). Use it to discover available app IDs before running an app or to enumerate what the account can execute. Read-only and idempotent.',
     idempotent: true,

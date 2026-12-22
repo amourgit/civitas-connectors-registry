@@ -13,7 +13,7 @@ export const zohoDeskDownloadEventAttachmentAction = createAction({
 	description: 'Downloads a file attached to a event.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Downloads one file attached to a event and returns it as a file.',
 		idempotent: true,
 	},

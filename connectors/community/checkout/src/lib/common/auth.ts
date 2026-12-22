@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod, AuthenticationType } from '@civitas/connector-common';
 
 
@@ -14,7 +14,7 @@ export function getEnvironmentFromApiKey(apiKey: string): { environment: 'sandbo
   return { environment: 'production', baseUrl: 'https://api.checkout.com' };
 }
 
-export const checkoutComAuth = PieceAuth.SecretText({
+export const checkoutComAuth = ConnectorAuth.SecretText({
   displayName: 'Secret Key',
   description: 'Your Checkout.com secret key. Use sandbox key (sk_sbox_...) for testing or production key (sk_...) for live transactions. You can find it in the Checkout.com dashboard under Developers > API keys.',
   required: true,

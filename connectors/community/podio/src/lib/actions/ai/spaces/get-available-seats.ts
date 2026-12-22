@@ -13,7 +13,7 @@ export const getAvailableSeatsAction = createAction({
   description: 'Gets the free employee and external seats of a workspace.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads how many employee and external seats are still free in a workspace; null means unlimited. The space id comes from List Organization Spaces, List Organizations or Get Top Spaces.',
     idempotent: true,

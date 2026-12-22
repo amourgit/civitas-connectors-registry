@@ -13,7 +13,7 @@ export const deleteCreditNoteRefundAction = createAction({
 	description: 'Deletes a refund of a credit note.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Deletes a credit note refund, returning its amount to the credit note's balance. Use List Credit Notes for the credit note ID and List Credit Note Refunds for the refund ID. Cannot be undone.",
 		idempotent: false,

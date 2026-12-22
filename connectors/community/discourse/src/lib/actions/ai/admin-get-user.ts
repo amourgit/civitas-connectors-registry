@@ -14,7 +14,7 @@ export const adminGetUserAction = createAction({
   displayName: 'Admin Get User',
   description: 'Returns the admin view of a Discourse user, including email.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get the admin view of a Discourse user by numeric user ID, including email, approval state, last IP and SSO external ID. Needs an admin key. The output contains personal data, so only use it when the task requires it. Read-only.',
     idempotent: true,

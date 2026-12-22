@@ -15,7 +15,7 @@ export const shopifyAiGetPage = createAction({
   displayName: 'Get Online Store Page',
   description: 'Get one online store content page with its full body.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one online store content page: title, handle, full body HTML, body summary, publish state and date, and template suffix. Needs the read_content access scope. Read-only.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const getRecordCounts = createAction({
 	displayName: 'Get Record Counts',
 	description: 'Get approximate record counts per object.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the approximate number of records stored for each listed object (or every object when none are listed), as used for org storage. Use it for a quick size overview; counts are refreshed periodically and can lag, so for an exact filtered count use Run SOQL Query with SELECT COUNT(). Read-only; safe to retry.',
 		idempotent: true,

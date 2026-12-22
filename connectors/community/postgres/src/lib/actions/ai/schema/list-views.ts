@@ -11,7 +11,7 @@ export const listViews = createAction({
   description: 'Lists the views and materialized views in the database.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists views and materialized views with their schema, optionally in one schema or matching a LIKE name pattern. Views are read like tables with Find Rows or Run Select Query; Get View Definition shows the SQL behind one. Schema names come from List Schemas. Read-only.',
     idempotent: true,
   },

@@ -11,7 +11,7 @@ export const createCandidateAi = createAction({
   displayName: 'Create Candidate (by IDs)',
   description: 'Adds a candidate to a job given by its shortcode, or to the talent pool.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a Workable candidate. Give a job shortcode (from List Jobs) to add them to that job, optionally with a stage slug (from Get Stages); leave the shortcode empty to add them to the talent pool. First name, last name and email are required. Sourced is on by default so Workable sends no email. If the email already exists on that job Workable refuses it; then find the candidate with List Candidates instead of retrying.',
     idempotent: false,

@@ -9,7 +9,7 @@ export const clickupUpdateComment = createAction({
   classification: 'WRITE',
   description: 'Update an existing comment in ClickUp',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edit a ClickUp comment identified by its comment ID: change its text, reassign it, or mark it resolved/unresolved. Obtain the comment ID from Get Task Comments or Get Threaded Comments. This sets the comment to the supplied end state, so repeating the same update is idempotent.',
     idempotent: true,

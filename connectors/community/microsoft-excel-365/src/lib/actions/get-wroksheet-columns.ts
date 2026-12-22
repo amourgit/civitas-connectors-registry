@@ -9,7 +9,7 @@ export const getWorksheetColumnsAction = createAction({
     classification: 'READ',
     description: 'Returns the header names in row 1.',
     audience: 'both',
-    aiMetadata: { description: 'List the header/column values from the first row of a worksheet (read from the used range across A1:ZZ1). Pick this to inspect loose-cell sheet headers before appending or mapping rows. Use Get Table Columns instead when the data is a formal Excel table. Read-only and idempotent.', idempotent: true },
+    usageHints: { description: 'List the header/column values from the first row of a worksheet (read from the used range across A1:ZZ1). Pick this to inspect loose-cell sheet headers before appending or mapping rows. Use Get Table Columns instead when the data is a formal Excel table. Read-only and idempotent.', idempotent: true },
     auth: excelAuth,
     propertyGroups: [
         {

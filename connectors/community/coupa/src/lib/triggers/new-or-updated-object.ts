@@ -5,7 +5,7 @@ import {
   pollingHelper,
 } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   Property,
   TriggerStrategy,
   createTrigger,
@@ -26,7 +26,7 @@ const STANDARD_FIELDS =
   '["id","po-number","number","status","total","supplier","contract","name","updated-at"]';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof coupaAuth>,
+  CredentialValueForAuthProperty<typeof coupaAuth>,
   {
     module: string | undefined;
     customResource: string | undefined;
@@ -94,7 +94,7 @@ export const newOrUpdatedObject = createTrigger({
   displayName: 'New or Updated Object',
   description:
     'Triggers when a Purchase Order, Supplier, or Contract is created or updated in Coupa.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an object in the selected Coupa module (Purchase Order, Supplier, Contract, or a custom resource) is created or updated, polling on the updated-at timestamp. Each event carries the changed record with standard fields like id, number, status, total, supplier, and updated-at; optional JSON query filters can narrow which records are emitted.',
   },

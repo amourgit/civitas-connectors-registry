@@ -1,6 +1,6 @@
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import {
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	TriggerStrategy,
 	createTrigger,
 	Property,
@@ -12,7 +12,7 @@ import { microsoftOutlookAuth } from '../common/auth';
 import { outlookCommon } from '../common/client';
 import { newEmailTriggerOutputSchema } from '../output-schemas';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof microsoftOutlookAuth>, {
+const polling: Polling<CredentialValueForAuthProperty<typeof microsoftOutlookAuth>, {
 	sender?: string;
 	recipient?: string;
 }> = {
@@ -88,7 +88,7 @@ export const newEmailTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Email',
 	description: 'Triggers when a new email arrives in your Inbox.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new message arrives in the mailbox Inbox, optionally narrowed to a specific sender and/or recipient address. Each fire represents one newly received email.',
 	},
 	outputSchema: newEmailTriggerOutputSchema,

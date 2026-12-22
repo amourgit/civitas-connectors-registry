@@ -19,11 +19,11 @@ import {
   httpClient,
 } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { drupalAuth } from '../auth';
 
-export type DrupalAuthType = AppConnectionValueForAuthProperty<typeof drupalAuth>;
+export type DrupalAuthType = CredentialValueForAuthProperty<typeof drupalAuth>;
 
 export interface JsonApiResource {
   type: string;

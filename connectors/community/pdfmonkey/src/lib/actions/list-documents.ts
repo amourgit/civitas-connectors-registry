@@ -10,7 +10,7 @@ export const listDocumentsAction = createAction({
   displayName: 'List Documents',
   description: 'List documents, newest first, filtered by template, status, file name or update date.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists PDFMonkey documents one page (up to 24) at a time, optionally filtered by template ID, status (draft, pending, generating, success, failure), a file name search or an updated-since date. Returns has_more; ask for the next page to continue. Read-only.',
     idempotent: true,

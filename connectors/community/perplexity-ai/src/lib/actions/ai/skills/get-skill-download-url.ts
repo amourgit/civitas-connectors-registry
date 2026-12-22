@@ -13,7 +13,7 @@ export const getSkillDownloadUrlAction = createAction({
   description: 'Get a short-lived URL to download a skill bundle.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns a short-lived URL to download a skill's zip bundle, at the active revision or a given one. It does not fetch the bundle.",
     idempotent: true,

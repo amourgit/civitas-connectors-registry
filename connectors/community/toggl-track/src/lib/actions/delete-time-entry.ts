@@ -11,7 +11,7 @@ export const deleteTimeEntry = createAction({
   displayName: 'Delete Time Entry',
   description: 'Permanently delete a time entry.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a time entry by ID. Returns { success, id }; a second call fails because it is already gone. Cannot be undone from Activepieces.',
     idempotent: false,

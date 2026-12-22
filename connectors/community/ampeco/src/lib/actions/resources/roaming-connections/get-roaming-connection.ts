@@ -16,7 +16,7 @@ export const getRoamingConnectionAction = createAction({
   displayName: 'Resources - Roaming Connections - Get Roaming Connection',
   description: 'Get a Roaming Connections.',
   audience: 'both',
-  aiMetadata: { description: 'Fetch a single roaming connection by its numeric ID. Read-only and safe to repeat. To enumerate all roaming connections use list-roaming-connections instead.', idempotent: true },
+  usageHints: { description: 'Fetch a single roaming connection by its numeric ID. Read-only and safe to repeat. To enumerate all roaming connections use list-roaming-connections instead.', idempotent: true },
   props: {
         
   roamingConnection: Property.Number({

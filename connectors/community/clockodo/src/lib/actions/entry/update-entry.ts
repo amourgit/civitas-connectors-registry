@@ -12,7 +12,7 @@ export default createAction({
   description: 'Updates an entry in Clockodo',
   audience: 'human',
   outputSchema: clockodoOutputSchemas.entry,
-  aiMetadata: {
+  usageHints: {
     description:
       'Modifies an existing Clockodo time-record entry identified by entry_id, changing any of its customer, project, service, user, time window, or description. Use to correct or amend an already-logged entry rather than creating a new one (use Create Entry for new records). Idempotent: applying the same field values to the same entry_id converges to the same state.',
     idempotent: true,

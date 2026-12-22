@@ -12,7 +12,7 @@ export const cancelAgentResponseAction = createAction({
   description: 'Request cancellation of a running Agent API response.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Asks Perplexity to stop a queued or running Agent API response, typically a background one from Create Agent Response. Returns status "cancelling" at once; the run stops shortly after, so poll Get Agent Response for the final status. Work already done is still billed.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const sendInteractiveCtaUrl = createAction({
 	displayName: 'Send Interactive CTA URL',
 	description: 'Sends a message with a single button that opens a web link.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a WhatsApp message with one call-to-action button that opens a URL, without needing an approved template. Choose this over Send Message when the recipient should tap through to a page rather than read a raw link. Free-form, so it only delivers inside the 24-hour customer service window. Not idempotent — each call sends a new message.',
 		idempotent: false,

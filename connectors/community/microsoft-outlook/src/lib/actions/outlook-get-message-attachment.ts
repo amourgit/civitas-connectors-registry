@@ -11,7 +11,7 @@ export const outlookGetMessageAttachmentAction = createAction({
 	displayName: 'Get Message Attachment',
 	description: 'Reads the metadata of one attachment.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the metadata of a single attachment (name, content type, size, inline flag and attachment kind) without transferring the file bytes. Use Download Message Attachment when the file content itself is needed, and List Message Attachments to discover attachment IDs. Read-only and safe to retry.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const listPreferencesByCategoryAction = createAction({
   description: 'Lists a user\'s preferences in one category.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a user\'s saved preferences in one category, e.g. "display_settings"; pass "me" for the connected account. Category names come from List Preferences; for one preference use Get Preference.',
     idempotent: true,

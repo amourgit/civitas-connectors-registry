@@ -14,7 +14,7 @@ const listAdDuplicates = createAction({
   displayName: 'List Ad Duplicates',
   description: 'Find ads that reuse the same image or video as a given ad.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns every ad in the Foreplay index that uses the same image or video as the given ad (the same creative reused across placements or brands). Pass the public ad library ID: the adId field of any ad list item (not the id field; an internal id returns an empty list). The result includes the given ad itself. Costs 1 credit per ad returned and has no limit parameter, so use it only when creative reuse matters.',
     idempotent: true,
   },

@@ -13,7 +13,7 @@ export const createKbFileDocument = createAction({
   description: 'Add an uploaded file to the knowledge base',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Uploads a file (pdf, txt, docx, html or epub) as a knowledge base document and returns its id. Not idempotent: each call adds another document.',
     idempotent: false,
   },

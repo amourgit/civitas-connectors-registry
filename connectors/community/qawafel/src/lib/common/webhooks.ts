@@ -9,14 +9,14 @@ export function createQawafelEventTrigger({
   name,
   displayName,
   description,
-  aiMetadata,
+  usageHints,
   event,
   sampleData,
 }: {
   name: string;
   displayName: string;
   description: string;
-  aiMetadata: { description: string };
+  usageHints: { description: string };
   event: QawafelEventType;
   sampleData: Record<string, unknown>;
 }) {
@@ -26,7 +26,7 @@ export function createQawafelEventTrigger({
     name,
     displayName,
     description,
-    aiMetadata,
+    usageHints,
     type: TriggerStrategy.WEBHOOK,
     props: {},
     sampleData: {

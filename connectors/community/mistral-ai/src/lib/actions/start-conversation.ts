@@ -12,7 +12,7 @@ export const startConversation = createAction({
 	displayName: 'Start Conversation',
 	description: 'Start a stored conversation with a Mistral agent or model (Beta).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Starts a new server-side conversation (Beta) with either a Mistral agent (agent id) or a plain model, sends the first message and returns the reply text, all output entries (including tool calls) and the conversation id. This is how you run a Mistral agent; continue with Append to Conversation. Use Generate Chat Completion instead for one-off stateless replies. Not idempotent: each call creates a new conversation and bills a new reply.',
 		idempotent: false,

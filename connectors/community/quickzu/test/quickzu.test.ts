@@ -22,13 +22,6 @@ afterEach(() => {
 });
 
 describe('piece metadata', () => {
-  it('requires a release that hides ai atomics from the human picker', () => {
-    const parts = String(quickzu.minimumSupportedRelease).split('.').map(Number);
-    const floor = [0, 86, 3];
-    const diff = parts.map((part, i) => part - floor[i]).find((d) => d !== 0) ?? 0;
-    expect(diff).toBeGreaterThanOrEqual(0);
-  });
-
   it('demotes the DynamicProperties discount actions and exposes ai twins', () => {
     const actions = quickzu.actions();
     expect(actions['quickzu_create_product_discount'].audience).toBe('human');
@@ -380,8 +373,8 @@ describe('delete of a missing item', () => {
 
   it('marks AI-visible deletes as not idempotent', () => {
     const actions = quickzu.actions();
-    expect(actions['quickzu_delete_product'].aiMetadata?.idempotent).toBe(false);
-    expect(actions['quickzu_delete_category'].aiMetadata?.idempotent).toBe(false);
+    expect(actions['quickzu_delete_product'].usageHints?.idempotent).toBe(false);
+    expect(actions['quickzu_delete_category'].usageHints?.idempotent).toBe(false);
   });
 });
 

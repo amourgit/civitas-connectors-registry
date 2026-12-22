@@ -15,7 +15,7 @@ export const zohoDeskUpdateManyContactsAction = createAction({
 	description: 'Sets one field to the same value on several contacts.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Sets one field (by API name) to the same value on several contacts at once.',
 		idempotent: true,
 	},

@@ -14,7 +14,7 @@ export const discordDeleteChannelAi = createAction({
   displayName: 'Delete Channel',
   description: 'Permanently delete a channel by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a channel by channel ID (DELETE /channels/{channel_id}). This is destructive and removes the channel and its messages. Idempotent: deleting an already-removed channel returns success (alreadyAbsent). Requires the bot to have Manage Channels permission.',
     idempotent: true,

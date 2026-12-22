@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { googleNewsSearch } from './lib/actions/google-news-search';
 import { googleSearch } from './lib/actions/google-search';
 import { googleTrendsSearch } from './lib/actions/google-trends-search';
@@ -22,11 +22,10 @@ import { searchBing } from './lib/actions/search-bing';
 import { searchDuckduckgo } from './lib/actions/search-duckduckgo';
 import { serpApiAuth } from './lib/auth';
 
-export const serpApi = createPiece({
+export const serpApi = createConnector({
   displayName: 'SerpApi',
   description: 'Get search results from Google, Google News, YouTube and Google Trends.',
   auth: serpApiAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/serp-api.png',
   authors: ['AnkitSharmaOnGithub'],
   actions: [

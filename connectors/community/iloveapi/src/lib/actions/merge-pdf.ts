@@ -13,7 +13,7 @@ export const mergePdfAction = createAction({
     'Combine multiple PDF files into a single document, in the order provided.',
   audience: 'both',
   outputSchema: iloveSchemas.toolResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Concatenate two or more PDF files into one document, preserving the order in which they are listed. Requires at least two input files. Each run generates a new merged file, so re-running does not deduplicate against earlier outputs.',
     idempotent: false,

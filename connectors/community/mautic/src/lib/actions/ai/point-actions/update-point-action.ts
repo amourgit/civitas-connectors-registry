@@ -13,7 +13,7 @@ export const mauticUpdatePointActionAction = createAction({
 	description: 'Updates fields of a Mautic point action.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Updates an existing point action. Only the fields given are changed.',
 		idempotent: true,
 	},

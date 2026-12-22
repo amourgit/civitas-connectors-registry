@@ -11,7 +11,7 @@ export const listFilters = createAction({
   displayName: 'List Filters',
   description: 'List all of your content filters.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns all content filters of the connected account with their keywords, contexts and actions. Requires Mastodon 4.0 or later. Read-only and safe to retry.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const kitCreateBroadcast = createAction({
   displayName: 'Create Broadcast',
   description: 'Create a broadcast email, as a draft or scheduled.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a broadcast email. Without Send At it is saved as an unsent draft; setting Send At schedules a real send to the account subscribers at that time, with no segment targeting on this endpoint. Public only publishes it as a web post. Each call creates another broadcast.',
     idempotent: false,

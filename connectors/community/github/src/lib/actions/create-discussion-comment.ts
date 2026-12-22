@@ -11,7 +11,7 @@ export const githubCreateDiscussionCommentAction = createAction({
   displayName: 'Create Discussion Comment',
   description: 'Adds a comment to a repository discussion.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a comment on a GitHub Discussion (via the GraphQL API) identified by its discussion ID. Use to reply to a repository discussion thread. Not idempotent: each call adds a new comment.',
     idempotent: false,

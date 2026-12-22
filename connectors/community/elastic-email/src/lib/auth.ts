@@ -1,9 +1,9 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod, httpClient } from '@civitas/connector-common';
 
 import { ELASTIC_EMAIL_API_BASE } from './common/constants';
 
-export const elasticEmailAuth = PieceAuth.SecretText({
+export const elasticEmailAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `
 To obtain your Elastic Email API key:

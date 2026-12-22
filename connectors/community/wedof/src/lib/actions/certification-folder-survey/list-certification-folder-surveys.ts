@@ -13,7 +13,7 @@ import { HttpMethod, QueryParams, httpClient } from '@civitas/connector-common';
     displayName: 'Lister les enquêtes',
     description: "Récupère les enquêtes de votre organisme, avec filtres et tri.",
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
       description:
         "Lists the certification surveys belonging to the connected user's organization, filterable by certification (certifInfo) and survey state, with paging and sort order. Read-only and safe to repeat. Use to find surveys by criteria; to fetch the survey of one known certification folder use the get-survey action instead.",
       idempotent: true,

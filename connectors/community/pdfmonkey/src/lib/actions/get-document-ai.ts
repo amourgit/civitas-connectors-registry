@@ -11,7 +11,7 @@ export const getDocumentAiAction = createAction({
   displayName: 'Get Document (AI)',
   description: 'Get a document\'s status, file name and download link by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one PDFMonkey document by document ID: status (draft, pending, generating, success, failure), failure cause, file name, template, meta and a download URL valid for 1 hour once status is "success". Use it to check whether generation finished. Read-only.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const createBatchCallAction = createAction({
   displayName: 'Create Batch Call',
   description: 'Schedules outbound calls to a list of numbers.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Schedules one outbound call per listed number from a Retell number, now or at a set time (mass dialing, billed per minute per call). Use Create Phone Call for a single call. Each run creates a new batch and dials everyone again; only use with numbers that agreed to be called.',
     idempotent: false,

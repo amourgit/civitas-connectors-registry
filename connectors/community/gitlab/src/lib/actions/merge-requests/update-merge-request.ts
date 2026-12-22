@@ -20,7 +20,7 @@ export const updateMergeRequestAction = createAction({
     'Updates the fields of a merge request. Fields left empty are not changed.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes an open GitLab merge request: title, description, target branch, close or reopen, add or remove labels, assignees, reviewers, milestone, squash and delete-source-branch settings. Only the fields you set are sent; use the Clear options to blank a field. Use Merge Merge Request to merge it.',
     idempotent: true,

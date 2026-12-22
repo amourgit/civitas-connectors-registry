@@ -78,7 +78,7 @@ export const searchHfDocs = createAction({
   displayName: 'Search Hugging Face Docs',
   description: 'Search the official Hugging Face documentation.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Searches the official Hugging Face documentation (Hub, Transformers, Datasets, Inference Providers, Inference Endpoints, the huggingface_hub client and many more) and returns the best-matching passages, each with its page title, section headings, URL and text. Optionally restrict to one product. Use it to look up how a Hub feature, API parameter or library works. Returns at most 25 passages and no pagination. Read-only and safe to retry.",
     idempotent: true,

@@ -13,7 +13,7 @@ export const zendeskPreviewMacroOnTicket = createAction({
   description: 'Show how a ticket would look after applying a macro.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Computes the changes a macro would make to one ticket, including the rendered comment text, without saving anything. To apply it, pass the returned ticket fields and comment to Update Ticket and Add Ticket Comment.',
     idempotent: true,

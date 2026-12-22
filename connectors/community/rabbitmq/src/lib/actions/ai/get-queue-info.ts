@@ -16,7 +16,7 @@ export const getQueueInfo = createAction({
       { key: 'consumerCount', label: 'Consumers', format: 'number' },
     ],
   },
-  aiMetadata: {
+  usageHints: {
     description:
       'Checks that a RabbitMQ queue exists and returns how many messages are ready and how many consumers are attached. Works without the Management API. Fails if the queue does not exist. Does not read or remove messages.',
     idempotent: true,

@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const wrikeAuth = PieceAuth.OAuth2({
+export const wrikeAuth = ConnectorAuth.OAuth2({
     description: `
     To obtain your OAuth2 credentials:
 

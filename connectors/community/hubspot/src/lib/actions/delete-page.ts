@@ -10,7 +10,7 @@ export const deletePageAction = createAction({
 	displayName: 'Delete Page',
 	description: 'Deletes a landing page or site page.',
 	audience: 'both',
-	aiMetadata: { description: 'Archive (delete) a HubSpot CMS landing page or site page by its ID; select the matching Page Type. Deleting an already-deleted page is harmless, so the operation is effectively idempotent on the end state. This is destructive and cannot be undone here.', idempotent: true },
+	usageHints: { description: 'Archive (delete) a HubSpot CMS landing page or site page by its ID; select the matching Page Type. Deleting an already-deleted page is harmless, so the operation is effectively idempotent on the end state. This is destructive and cannot be undone here.', idempotent: true },
 	propertyGroups: [
 		{
 			key: 'page',

@@ -77,11 +77,11 @@ describe('metadata', () => {
     expect(chargekeep.triggers()['new_lead'].outputSchema?.fields.length).toBeGreaterThan(0);
     expect(chargekeep.triggers()['new_subscription'].outputSchema?.fields.length).toBeGreaterThan(0);
   });
-  it('every action except custom API call has an outputSchema and aiMetadata', () => {
+  it('every action except custom API call has an outputSchema and usageHints', () => {
     for (const a of Object.values(chargekeep.actions())) {
       if (a.name === 'custom_api_call') continue;
       expect(a.outputSchema?.fields?.length, a.name).toBeGreaterThan(0);
-      expect(a.aiMetadata?.description, a.name).toBeTruthy();
+      expect(a.usageHints?.description, a.name).toBeTruthy();
     }
   });
   it('ai actions take no dynamic dropdowns (static string dropdowns are fine)', () => {

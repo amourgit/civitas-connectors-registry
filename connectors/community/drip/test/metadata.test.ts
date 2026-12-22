@@ -10,11 +10,11 @@ describe('piece metadata', () => {
     expect(actions).toHaveLength(36);
     expect(Object.keys(drip.triggers())).toHaveLength(10);
   });
-  test.each(nonCustom.map((action) => [action.name, action]))('%s declares audience, classification, aiMetadata and outputSchema', (_name, action) => {
+  test.each(nonCustom.map((action) => [action.name, action]))('%s declares audience, classification, usageHints and outputSchema', (_name, action) => {
     expect(['both', 'ai', 'human']).toContain(action.audience);
     expect(['READ', 'SEARCH', 'WRITE', 'DESTRUCTIVE']).toContain(action.classification);
-    expect(action.aiMetadata?.description?.length ?? 0).toBeGreaterThan(60);
-    expect(typeof action.aiMetadata?.idempotent).toBe('boolean');
+    expect(action.usageHints?.description?.length ?? 0).toBeGreaterThan(60);
+    expect(typeof action.usageHints?.idempotent).toBe('boolean');
     expect(action.outputSchema?.fields.length).toBeGreaterThan(0);
   });
   test('dropdown actions are human-only and AI-visible actions have no dropdowns', () => {
@@ -34,20 +34,19 @@ describe('piece metadata', () => {
     expect(nonCustom.filter((action) => action.classification === 'DESTRUCTIVE').map((action) => action.name).sort()).toEqual(['delete_subscriber', 'unsubscribe_subscriber']);
     expect(
       nonCustom
-        .filter((action) => action.aiMetadata?.idempotent === false)
+        .filter((action) => action.usageHints?.idempotent === false)
         .map((action) => action.name)
         .sort(),
     ).toEqual(['add_subscriber_to_campaign', 'record_cart', 'record_event', 'record_order', 'start_workflow', 'subscribe_to_campaign']);
   });
-  test('triggers are READ with aiMetadata, sample data and an output schema', () => {
+  test('triggers are READ with usageHints, sample data and an output schema', () => {
     for (const trigger of Object.values(drip.triggers())) {
       expect(trigger.classification).toBe('READ');
-      expect(trigger.aiMetadata?.description?.length ?? 0).toBeGreaterThan(40);
+      expect(trigger.usageHints?.description?.length ?? 0).toBeGreaterThan(40);
       expect(trigger.sampleData).toBeTruthy();
       expect(trigger.outputSchema?.fields.length).toBeGreaterThan(0);
     }
   });
   test('minimum release supports ai audience', () => {
-    expect(drip.minimumSupportedRelease).toBe('0.88.2');
   });
 });

@@ -9,7 +9,7 @@ export const sheetsDeleteRow = createAction({
 	displayName: 'Delete Row',
 	description: 'Delete a single row by its row number.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes one row by its row number and shifts all rows below it up. Use to delete a single known row; for several rows use sheets_delete_multiple_rows. Not idempotent — because rows renumber after deletion, repeating the same row number deletes a different row, so re-resolve the row before any retry.',
 		idempotent: false,

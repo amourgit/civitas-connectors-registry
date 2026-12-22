@@ -11,7 +11,7 @@ export const deleteWorkspaceAction = createAction({
   displayName: 'Delete Workspace',
   description: 'Deletes a workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete a monday.com workspace. Destructive: the workspace and the boards, docs and folders inside it are removed for everyone, so only use when the user explicitly asks to delete this workspace. To remove a single board prefer Archive Board. A retry after success fails because the workspace is gone.',
     idempotent: false,

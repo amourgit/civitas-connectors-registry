@@ -13,7 +13,7 @@ export const cloudinaryUpdateMetadataField = createAction({
   description: 'Updates a structured metadata field\'s label, mandatory flag or default value.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates the label, mandatory flag, default value or disabled-default flag of a metadata field; omitted settings stay unchanged. The field type cannot change. To change allowed values use Update Metadata Field Datasource.',
     idempotent: true,

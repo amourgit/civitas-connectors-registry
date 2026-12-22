@@ -12,7 +12,7 @@ export const listGroupSubscribersAction = createAction({
 	displayName: 'List Group Subscribers',
 	description: 'List the subscribers belonging to a group.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the subscribers that belong to a specific MailerLite group, given the group ID. By default MailerLite returns active subscribers only; set status to list unsubscribed, unconfirmed, bounced or junk members instead. Cursor-paginated: pass meta.next_cursor back as cursor to get the next page. Read-only and idempotent.',
 		idempotent: true,

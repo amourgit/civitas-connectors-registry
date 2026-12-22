@@ -7,7 +7,7 @@ import {
   HttpMessageBody,
   QueryParams,
 } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty, Store } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, Store } from '@civitas/connector-sdk';
 import { freshserviceAuth } from '../../';
 
 function normalizeDomain(domain: string): string {
@@ -441,6 +441,6 @@ export {
   reachedCreatedBefore,
 };
 
-type FreshserviceAuth = AppConnectionValueForAuthProperty<typeof freshserviceAuth>;
+type FreshserviceAuth = CredentialValueForAuthProperty<typeof freshserviceAuth>;
 
 export type { FreshserviceAuth };

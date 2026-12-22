@@ -11,7 +11,7 @@ export const exportConversation = createAction({
   description:
     'Export a conversation with all messages, authors, feedbacks and metadata',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves a full export of a single conversation within an agent, including all messages, authors, feedback, and metadata. Use when you need the complete transcript of a known conversation; requires the agent project id and the conversation session id. Idempotent: it is a read-only fetch that does not modify the conversation.',
     idempotent: true,

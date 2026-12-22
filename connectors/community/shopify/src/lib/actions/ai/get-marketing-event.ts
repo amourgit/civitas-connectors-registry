@@ -15,7 +15,7 @@ export const shopifyAiGetMarketingEvent = createAction({
   displayName: 'Get Marketing Event',
   description: 'Get one marketing event by id.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one marketing event: its tactic, channel, remote id, UTM values, start/end times, manage and preview URLs and the app it belongs to. Shopify documents marketing events as tied to the marketing app, so a custom-app token may only be able to read events it created itself (confirm on the store); another app\'s event can come back as not found. Find ids with list_marketing_events. Needs the read_marketing_events access scope. Read-only.',
     idempotent: true,

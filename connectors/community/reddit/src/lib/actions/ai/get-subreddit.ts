@@ -13,7 +13,7 @@ export const redditGetSubreddit = createAction({
   description: 'Gets a subreddit\'s details: title, description, subscribers and settings.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one subreddit\'s profile: title, public description, subscriber and active counts, type (public/restricted/private), allowed submission types, NSFW flag, and whether you are subscribed or a moderator. Use Get Subreddit Rules and Get Post Requirements before posting.',
     idempotent: true,

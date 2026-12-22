@@ -12,7 +12,7 @@ export const addSlide = createAction({
   description: 'Generate a new slide and add it to an existing presentation.',
   audience: 'human',
   outputSchema: alaiOutputSchemas.generation,
-  aiMetadata: {
+  usageHints: {
     description:
       'Generates one new AI slide from slideContext and inserts it into an existing Alai presentation. slide_order is a 0-based position; leave it empty or "end" to append. includeAiImages=false and imageStyle are passed as instructions. Uses AI credits. By default returns at once with generation_id; set waitForCompletion to wait (max 480 s) and get the new slide_id. Not idempotent: each call adds another slide.',
     idempotent: false,

@@ -25,7 +25,7 @@ export const newCommitTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Commit',
   description: 'Triggers once for each new commit pushed to any branch.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when commits are pushed to a branch of the chosen repository (push events to refs/heads/*; branch deletions are ignored), emitting one item per distinct new commit. Represents new commits landing on a branch.',
   },

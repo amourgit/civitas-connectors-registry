@@ -19,7 +19,7 @@ export const createImageUploadUrl = createAction({
   displayName: 'Create Image Upload URL',
   description: 'Reserve a LinkedIn image URN and a URL to upload the bytes to',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Registers a new LinkedIn image and reserves a short-lived URL to upload its bytes to. This is step one of two: PUT the raw image bytes to the returned upload URL, then pass the returned image URN as the Image URN of Create Member Post. The URL expires, so reserve it immediately before uploading, and note it is not idempotent because each call reserves a new image.',
     idempotent: false,

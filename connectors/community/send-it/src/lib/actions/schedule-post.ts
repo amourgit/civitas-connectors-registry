@@ -23,7 +23,7 @@ export const schedulePost = createAction({
   displayName: 'Schedule Post',
   description: 'Schedule content to be published at a future time',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Queues a post (text plus optional media URL or carousel) to be published at a future ISO-8601 time (UTC) on one or more connected social platforms. Use Publish Post to send immediately. Rejects past times and missing media for Instagram, Pinterest, TikTok and YouTube before calling SendIt. Returns the scheduleId to pass to the cancel or publish-now actions. Each scheduled post counts against the plan post quota once published. Not idempotent: every call creates a new schedule, even with the same Idempotency-Key (verified live), so check List Scheduled Posts before retrying.',
     idempotent: false,
@@ -47,7 +47,7 @@ export const schedulePost = createAction({
       apiKey: apiKeyOf(context.auth),
       input,
       scheduledTime,
-      key: sendItRequests.idempotencyKey({ override: idempotencyKey, runId: context.run.id, stepName: context.step.name, input: { ...input, scheduledTime }, operation: 'schedule' }),
+      key: sendItRequests.idempotencyKey({ override: idempotencyKey, runId: context.requestId, stepName: 'send-it', input: { ...input, scheduledTime }, operation: 'schedule' }),
     });
   },
 });

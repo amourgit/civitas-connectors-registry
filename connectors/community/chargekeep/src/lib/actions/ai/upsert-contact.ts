@@ -23,7 +23,7 @@ export const upsertContact = createAction({
   displayName: 'Create or Update Contact',
   description: 'Create a contact, or update it when it matches an existing one.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates or updates one contact in ChargeKeep/Sperse CRM (import). contactType is Lead (default), Client or Partner. To update a known contact pass contactId or contactXref; otherwise matchExisting (default true) matches on email and name, and a new contact is created when nothing matches. Needs at least one of firstName, lastName, companyName or email. Empty fields are not sent, so they never clear existing values. Does not create a portal user or send any email. Returns contactId and leadId.',
     idempotent: true,
   },

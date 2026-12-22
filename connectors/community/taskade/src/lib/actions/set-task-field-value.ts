@@ -15,7 +15,7 @@ export const setTaskFieldValueAction = createAction({
 	description: 'Sets or clears the value of a custom field on a task.',
 	classification: 'WRITE',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets the value of one custom field on a Taskade task, or clears it when Clear Value is on. Get the field ID and, for Select fields, the option ID from List Custom Fields; number fields need a number. Setting the same value again changes nothing, so it is idempotent.',
 		idempotent: true,

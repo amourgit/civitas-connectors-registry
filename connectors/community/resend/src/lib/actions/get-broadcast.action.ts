@@ -13,7 +13,7 @@ export const getBroadcast = createAction({
   outputSchema: getBroadcastOutputSchema,
   description: 'Retrieve a single broadcast by its ID',
   audience: 'ai',
-  aiMetadata: { description: 'Retrieves the full details of a single broadcast (subject, body, status, schedule) by its ID, including whether it has been sent. Use this to inspect a specific broadcast before editing or sending it; use List Broadcasts to find the ID. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Retrieves the full details of a single broadcast (subject, body, status, schedule) by its ID, including whether it has been sent. Use this to inspect a specific broadcast before editing or sending it; use List Broadcasts to find the ID. Read-only and idempotent.', idempotent: true },
   props: {
     broadcast_id: resendProps.broadcastId,
   },

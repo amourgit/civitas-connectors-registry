@@ -1,4 +1,4 @@
-import { AppConnectionType, Store } from '@civitas/connector-sdk';
+import { CredentialType, Store } from '@civitas/connector-sdk';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { createMockPollingTriggerContext } from '@civitas/connector-sdk';
 import { klaviyoTransport } from '../src/lib/common/client';
@@ -87,13 +87,13 @@ describe('klaviyo New Profile trigger', () => {
     for (const trigger of [newProfileTrigger, profileAddedToListOrSegmentTrigger]) {
       const store = memoryStore({ initial: { klaviyo_poll_cursor: cursor } });
       const base = { ...createMockPollingTriggerContext({ propsValue: { targetType: 'list', listId: 'L1', segmentId: undefined } }), auth: AUTH, store };
-      await trigger.onEnable({ ...base, isRepublish: true });
+      await trigger.onEnable({ ...base, isResubscribe: true });
       expect(store.data.get('klaviyo_poll_cursor')).toEqual(cursor);
-      await trigger.onEnable({ ...base, isRepublish: false });
+      await trigger.onEnable({ ...base, isResubscribe: false });
       expect(store.data.has('klaviyo_poll_cursor')).toBe(false);
       store.data.set('klaviyo_poll_cursor', cursor);
       await trigger.onDisable(base);
-      await trigger.onEnable({ ...base, isRepublish: true });
+      await trigger.onEnable({ ...base, isResubscribe: true });
       expect(store.data.get('klaviyo_poll_cursor')).toEqual(cursor);
     }
   });
@@ -403,7 +403,7 @@ describe('klaviyo New Event trigger', () => {
   test('republish keeps the existing state', async () => {
     const existing = { since: '2026-11-11T08:00:00.000Z', checkpoint: '2026-11-11T09:00:00.000Z', recentIds: ['E1'] };
     const store = memoryStore({ initial: { klaviyo_new_event_state: existing } });
-    const context = { ...createMockPollingTriggerContext({ propsValue: { metric_id: 'M1', profile_id: undefined } }), auth: AUTH, store, isRepublish: true };
+    const context = { ...createMockPollingTriggerContext({ propsValue: { metric_id: 'M1', profile_id: undefined } }), auth: AUTH, store, isResubscribe: true };
     await newEventTrigger.onEnable(context);
     expect(store.data.get('klaviyo_new_event_state')).toEqual(existing);
   });
@@ -421,6 +421,6 @@ describe('klaviyo New Event trigger', () => {
 
 const SINCE = '2026-11-11T08:00:00.000Z';
 
-const AUTH: { type: AppConnectionType.SECRET_TEXT; secret_text: string } = { type: AppConnectionType.SECRET_TEXT, secret_text: 'pk_test' };
+const AUTH: { type: CredentialType.SECRET_TEXT; secret_text: string } = { type: CredentialType.SECRET_TEXT, secret_text: 'pk_test' };
 
 type Reply = { status: number; body: unknown };

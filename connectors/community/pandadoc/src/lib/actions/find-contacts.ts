@@ -11,7 +11,7 @@ export const findContacts = createAction({
   displayName: 'Find Contacts',
   description: 'Finds contacts by exact email, or lists all contacts.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Find PandaDoc contacts by exact email address, or list all contacts when Email is empty. Use it before Create Contact to avoid duplicates and to get contact IDs. Read-only.',
     idempotent: true,
   },

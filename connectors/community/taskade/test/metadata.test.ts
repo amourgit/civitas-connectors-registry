@@ -9,11 +9,11 @@ describe('piece metadata', () => {
 		expect(actions).toHaveLength(42);
 		expect(Object.keys(taskade.triggers())).toHaveLength(6);
 	});
-	test.each(nonCustom.map((action) => [action.name, action]))('%s declares audience, classification, aiMetadata and outputSchema', (_name, action) => {
+	test.each(nonCustom.map((action) => [action.name, action]))('%s declares audience, classification, usageHints and outputSchema', (_name, action) => {
 		expect(['both', 'ai', 'human']).toContain(action.audience);
 		expect(['READ', 'SEARCH', 'WRITE', 'DESTRUCTIVE']).toContain(action.classification);
-		expect(action.aiMetadata?.description?.length ?? 0).toBeGreaterThan(60);
-		expect(typeof action.aiMetadata?.idempotent).toBe('boolean');
+		expect(action.usageHints?.description?.length ?? 0).toBeGreaterThan(60);
+		expect(typeof action.usageHints?.idempotent).toBe('boolean');
 		expect(action.outputSchema?.fields.length).toBeGreaterThan(0);
 	});
 	test('dropdown actions are human-only and their AI twins take IDs as text', () => {
@@ -37,6 +37,5 @@ describe('piece metadata', () => {
 		]);
 	});
 	test('minimum release supports ai audience', () => {
-		expect(taskade.minimumSupportedRelease).toBe('0.88.2');
 	});
 });

@@ -11,7 +11,7 @@ export const deleteGroup = createAction({
   displayName: 'Delete Group',
   description: 'Delete a group from an organization.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a group by ID; members stay in the organization. Returns { success, id }; a second call fails because it is already gone. Cannot be undone.',
     idempotent: false,

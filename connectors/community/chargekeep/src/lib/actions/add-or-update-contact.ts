@@ -11,7 +11,7 @@ export const addOrUpdateContact = createAction({
   displayName: 'Add or Update Contact',
   description: 'Creates a contact, or updates it when it matches an existing one.',
   audience: 'human',
-  aiMetadata: { description: 'Imports a contact (Lead, Client, or Partner) into the ChargeKeep/Sperse CRM, creating it or updating an existing record. When Match Existing is enabled it upserts by matching on email and full name (or the supplied Contact ID); otherwise it always creates a new record. Use to add or sync a person; requires at least one of First Name, Last Name, Company Name or an email. Repeating with the same identifying input upserts the same contact rather than duplicating.', idempotent: true },
+  usageHints: { description: 'Imports a contact (Lead, Client, or Partner) into the ChargeKeep/Sperse CRM, creating it or updating an existing record. When Match Existing is enabled it upserts by matching on email and full name (or the supplied Contact ID); otherwise it always creates a new record. Use to add or sync a person; requires at least one of First Name, Last Name, Company Name or an email. Repeating with the same identifying input upserts the same contact rather than duplicating.', idempotent: true },
   auth: chargekeepAuth,
   outputSchema: chargekeepOutputSchemas.importedContact,
   propertyGroups: [

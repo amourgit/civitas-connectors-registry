@@ -11,7 +11,7 @@ export const bexioListProjects = createAction({
   displayName: 'List Projects',
   description: 'List projects in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists projects in Bexio; pass order_by=id_desc for newest first. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists projects in Bexio; pass order_by=id_desc for newest first. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.projectListOutputSchema,
   props: {
     ...bexioAi.listProps({ orderByHint: 'Sort field with optional _asc/_desc suffix, e.g. id_desc or updated_at_desc.' }),
@@ -28,7 +28,7 @@ export const bexioSearchProjects = createAction({
   displayName: 'Search Projects',
   description: 'Search projects in Bexio by field criteria.',
   audience: 'ai',
-  aiMetadata: { description: 'Finds projects matching one or two field criteria (operators like, =, >, in, is_null, ...). Use this to resolve an ID by name or number. Read-only.', idempotent: true },
+  usageHints: { description: 'Finds projects matching one or two field criteria (operators like, =, >, in, is_null, ...). Use this to resolve an ID by name or number. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.projectListOutputSchema,
   props: {
     ...bexioAi.searchProps({ fieldsHint: 'name, contact_id, pr_state_id' }),
@@ -46,7 +46,7 @@ export const bexioGetProject = createAction({
   displayName: 'Get Project',
   description: 'Get a single project by ID.',
   audience: 'ai',
-  aiMetadata: { description: 'Fetches one project by its numeric ID with all fields. Read-only.', idempotent: true },
+  usageHints: { description: 'Fetches one project by its numeric ID with all fields. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.projectOutputSchema,
   props: {
     project_id: bexioAi.idProp({ displayName: 'Project ID', description: 'Numeric project ID. Find it with bexio_search_projects or bexio_list_projects.', required: true }),
@@ -63,7 +63,7 @@ export const bexioCreateProject = createAction({
   displayName: 'Create Project',
   description: 'Create a project.',
   audience: 'ai',
-  aiMetadata: { description: 'Creates a project for a customer. Needs a status from bexio_list_project_statuses and a type from bexio_list_project_types. Each call creates a new project.', idempotent: false },
+  usageHints: { description: 'Creates a project for a customer. Needs a status from bexio_list_project_statuses and a type from bexio_list_project_types. Each call creates a new project.', idempotent: false },
   outputSchema: bexioOutputSchemas.projectOutputSchema,
   props: {
     document_nr: Property.ShortText({ displayName: 'Document Number', description: 'Can not be used if “automatic numbering” is activated in frontend-settings. Required if “automatic numbering” deactivated. https://help.bexio.com/s/article/000001721', required: false }),
@@ -93,7 +93,7 @@ export const bexioUpdateProject = createAction({
   displayName: 'Update Project',
   description: 'Update fields on an existing project.',
   audience: 'ai',
-  aiMetadata: { description: 'Changes only the given fields on a project; omitted fields keep their value (required fields are read from the current project). Safe to retry.', idempotent: true },
+  usageHints: { description: 'Changes only the given fields on a project; omitted fields keep their value (required fields are read from the current project). Safe to retry.', idempotent: true },
   outputSchema: bexioOutputSchemas.projectOutputSchema,
   props: {
     project_id: bexioAi.idProp({ displayName: 'Project ID', description: 'Numeric project ID. Find it with bexio_search_projects or bexio_list_projects.', required: true }),
@@ -125,7 +125,7 @@ export const bexioArchiveProject = createAction({
   displayName: 'Archive Project',
   description: 'Archive a project.',
   audience: 'ai',
-  aiMetadata: { description: 'Archives a project, taking it out of active use. bexio_unarchive_project reactivates it.', idempotent: false },
+  usageHints: { description: 'Archives a project, taking it out of active use. bexio_unarchive_project reactivates it.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     project_id: bexioAi.idProp({ displayName: 'Project ID', description: 'Numeric project ID. Find it with bexio_search_projects or bexio_list_projects.', required: true }),
@@ -142,7 +142,7 @@ export const bexioUnarchiveProject = createAction({
   displayName: 'Unarchive Project',
   description: 'Reactivate an archived project.',
   audience: 'ai',
-  aiMetadata: { description: 'Reactivates an archived project.', idempotent: false },
+  usageHints: { description: 'Reactivates an archived project.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     project_id: bexioAi.idProp({ displayName: 'Project ID', description: 'Numeric project ID. Find it with bexio_search_projects or bexio_list_projects.', required: true }),
@@ -159,7 +159,7 @@ export const bexioDeleteProject = createAction({
   displayName: 'Delete Project',
   description: 'Delete a project.',
   audience: 'ai',
-  aiMetadata: { description: 'Permanently deletes a project. Prefer bexio_archive_project to keep history. A second call fails.', idempotent: false },
+  usageHints: { description: 'Permanently deletes a project. Prefer bexio_archive_project to keep history. A second call fails.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     project_id: bexioAi.idProp({ displayName: 'Project ID', description: 'Numeric project ID. Find it with bexio_search_projects or bexio_list_projects.', required: true }),
@@ -176,7 +176,7 @@ export const bexioListProjectStatuses = createAction({
   displayName: 'List Project Statuses',
   description: 'List project statuses in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists all project statuses in one call (no paging). Use the IDs as pr_state_id. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists all project statuses in one call (no paging). Use the IDs as pr_state_id. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.namedAllOutputSchema,
   props: {
   },
@@ -194,7 +194,7 @@ export const bexioListProjectTypes = createAction({
   displayName: 'List Project Types',
   description: 'List project types in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists all project types in one call (no paging). Use the IDs as pr_project_type_id. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists all project types in one call (no paging). Use the IDs as pr_project_type_id. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.namedAllOutputSchema,
   props: {
   },
@@ -212,7 +212,7 @@ export const bexioListMilestones = createAction({
   displayName: 'List Milestones',
   description: 'List milestones of a project in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists milestones of a project in Bexio. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists milestones of a project in Bexio. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.milestoneListOutputSchema,
   props: {
     project_id: bexioAi.idProp({ displayName: 'Project ID', description: 'Numeric project ID. Find it with bexio_search_projects or bexio_list_projects.', required: true }),
@@ -230,7 +230,7 @@ export const bexioCreateMilestone = createAction({
   displayName: 'Create Milestone',
   description: 'Create a project milestone.',
   audience: 'ai',
-  aiMetadata: { description: 'Adds a milestone to a project. Each call creates another milestone.', idempotent: false },
+  usageHints: { description: 'Adds a milestone to a project. Each call creates another milestone.', idempotent: false },
   outputSchema: bexioOutputSchemas.milestoneOutputSchema,
   props: {
     project_id: bexioAi.idProp({ displayName: 'Project ID', description: 'Numeric project ID. Find it with bexio_search_projects or bexio_list_projects.', required: true }),
@@ -251,7 +251,7 @@ export const bexioListWorkPackages = createAction({
   displayName: 'List Work Packages',
   description: 'List work packages of a project in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists work packages of a project in Bexio. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists work packages of a project in Bexio. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.workPackageListOutputSchema,
   props: {
     project_id: bexioAi.idProp({ displayName: 'Project ID', description: 'Numeric project ID. Find it with bexio_search_projects or bexio_list_projects.', required: true }),
@@ -269,7 +269,7 @@ export const bexioCreateWorkPackage = createAction({
   displayName: 'Create Work Package',
   description: 'Create a project work package.',
   audience: 'ai',
-  aiMetadata: { description: 'Adds a work package to a project, optionally under a milestone. Each call creates another work package.', idempotent: false },
+  usageHints: { description: 'Adds a work package to a project, optionally under a milestone. Each call creates another work package.', idempotent: false },
   outputSchema: bexioOutputSchemas.workPackageOutputSchema,
   props: {
     project_id: bexioAi.idProp({ displayName: 'Project ID', description: 'Numeric project ID. Find it with bexio_search_projects or bexio_list_projects.', required: true }),

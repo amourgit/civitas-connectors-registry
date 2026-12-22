@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -18,7 +18,7 @@ export const newQueueItem = createTrigger({
   classification: 'READ',
   displayName: 'New Queue Item',
   description: 'Triggers when a new post is queued in Buffer. Each check usually uses one Buffer API request (one more per 100 matching posts, at most 10 per check; any left over are picked up on the next check), which counts against your plan limit (Free: 600 a day).',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per newly created Buffer post that is not yet published (status draft, needs_approval, scheduled or sending) in the selected organization, optionally limited to specific channels. Represents the queued post.',
   },
@@ -51,7 +51,7 @@ export const newQueueItem = createTrigger({
     tags: [],
   } satisfies BufferPost,
   async onEnable(context) {
-    await bufferFetch.startPolling({ store: context.store, isRepublish: context.isRepublish });
+    await bufferFetch.startPolling({ store: context.store, isResubscribe: context.isResubscribe });
   },
   async onDisable(context) {
     await pollingHelper.onDisable(polling, context);
@@ -71,7 +71,7 @@ export const newQueueItem = createTrigger({
 const QUEUED_STATUSES = ['draft', 'needs_approval', 'scheduled', 'sending'];
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof bufferAuth>,
+  CredentialValueForAuthProperty<typeof bufferAuth>,
   { organizationId: string; channelIds?: string[] }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -86,7 +86,7 @@ function loadQueuedPosts({
   propsValue,
   lastPoll,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof bufferAuth>;
+  auth: CredentialValueForAuthProperty<typeof bufferAuth>;
   propsValue: { organizationId: string; channelIds?: string[] };
   lastPoll: number;
 }): Promise<BufferPost[]> {

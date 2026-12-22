@@ -10,7 +10,7 @@ export const listModels = createAction({
   classification: 'SEARCH',
   displayName: 'List Models',
   description: 'List the models installed on your LocalAI server.',
-  aiMetadata: { description: 'Returns the ids of the models installed on the connected self-hosted LocalAI server, optionally only those whose id contains a case-insensitive text such as llama, embed, or whisper. The list covers every kind of model the server has (chat, embedding, speech, transcription) and LocalAI does not say which is which, so pick by name. Use it to confirm a model id exists before calling ask_localai, create_embedding, text_to_speech, or transcribe_audio. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Returns the ids of the models installed on the connected self-hosted LocalAI server, optionally only those whose id contains a case-insensitive text such as llama, embed, or whisper. The list covers every kind of model the server has (chat, embedding, speech, transcription) and LocalAI does not say which is which, so pick by name. Use it to confirm a model id exists before calling ask_localai, create_embedding, text_to_speech, or transcribe_audio. Read-only and idempotent.', idempotent: true },
   props: {
     contains: Property.ShortText({
       displayName: 'Name Contains',

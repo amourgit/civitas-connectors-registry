@@ -14,7 +14,7 @@ export const updateCollectionAction = createAction({
   description: 'Renames a collection, adds fields, or changes its rules and options.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Changes a collection; only the inputs you set are sent. Add Fields appends new fields and keeps the existing ones. To change or remove existing fields, pass the complete "fields" array in Additional Fields: any field missing from it is deleted with its data, so read the current fields with Get Collection first.',
     idempotent: false,
   },

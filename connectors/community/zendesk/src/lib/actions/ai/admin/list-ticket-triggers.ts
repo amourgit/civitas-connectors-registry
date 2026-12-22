@@ -13,7 +13,7 @@ export const zendeskListTicketTriggers = createAction({
   description: 'List the ticket triggers.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists ticket triggers, the business rules that run when tickets are created or updated, with their conditions and actions. Use it to explain why a ticket changed. Requires an admin.',
     idempotent: true,

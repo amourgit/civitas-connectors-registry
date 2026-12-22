@@ -15,7 +15,7 @@ export const onedriveReplaceFileContent = createAction({
   audience: 'ai',
   outputSchema: onedriveItemOutputSchema,
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Overwrites the content of an existing file, identified by Item ID or Path, and keeps its ID, name and sharing links; files over 4 MiB are sent in chunks. Use Upload File to add a new file by folder and name. The item must already exist and be a file (not a folder); get its ID from Search Files and Folders or List Folder Contents. Re-running with the same content converges on the same state.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const zohoDeskSetAccountSlaAction = createAction({
 	description: 'Links or unlinks an SLA on an account.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Links one SLA policy to an account, or unlinks it when Associate is No. Needs the Desk.accounts.UPDATE scope.',
 		idempotent: true,

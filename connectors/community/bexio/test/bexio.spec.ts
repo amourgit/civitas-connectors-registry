@@ -46,12 +46,11 @@ afterEach(() => {
 
 describe('piece metadata', () => {
   it('requires 0.86.4 and exposes ai atomics with metadata', () => {
-    expect(bexio.minimumSupportedRelease).toBe('0.86.4');
     expect(bexioAiActions.length).toBeGreaterThanOrEqual(95);
     const names = new Set<string>();
     for (const action of bexioAiActions) {
       expect(action.audience).toBe('ai');
-      expect(action.aiMetadata?.idempotent).toBeTypeOf('boolean');
+      expect(action.usageHints?.idempotent).toBeTypeOf('boolean');
       expect(action.classification).toBeDefined();
       expect(names.has(action.name)).toBe(false);
       names.add(action.name);
@@ -298,7 +297,7 @@ describe('review fixes', () => {
 });
 
 describe('new product upgrade', () => {
-  function triggerContext({ data, isRepublish }: { data: Map<string, unknown>; isRepublish: boolean }) {
+  function triggerContext({ data, isResubscribe }: { data: Map<string, unknown>; isResubscribe: boolean }) {
     const store = {
       get: async (key: string) => (data.has(key) ? data.get(key) : null),
       put: async (key: string, value: unknown) => {
@@ -309,7 +308,7 @@ describe('new product upgrade', () => {
         data.delete(key);
       },
     };
-    return { auth: AUTH, propsValue: {}, store, isRepublish, setSchedule: () => undefined };
+    return { auth: AUTH, propsValue: {}, store, isResubscribe, setSchedule: () => undefined };
   }
 
   function hook({ name, context }: { name: 'onEnable' | 'run'; context: ReturnType<typeof triggerContext> }): Promise<unknown> {
@@ -323,20 +322,20 @@ describe('new product upgrade', () => {
     const newest = products({ ids: Array.from({ length: 300 }, (_, index) => 800 - index) });
     mockBodies([newest, newest]);
 
-    await hook({ name: 'onEnable', context: triggerContext({ data, isRepublish: true }) });
+    await hook({ name: 'onEnable', context: triggerContext({ data, isResubscribe: true }) });
     expect(data.get('lastItem')).toBe(800);
     expect(data.get('order_v2')).toBe(true);
-    await expect(hook({ name: 'run', context: triggerContext({ data, isRepublish: false }) })).resolves.toEqual([]);
+    await expect(hook({ name: 'run', context: triggerContext({ data, isResubscribe: false }) })).resolves.toEqual([]);
   });
 
   it('keeps lastItem on later republishes', async () => {
     const data = new Map<string, unknown>([['lastItem', 800], ['order_v2', true]]);
     const spy = mockBodies([products({ ids: [802, 801, 800] })]);
 
-    await hook({ name: 'onEnable', context: triggerContext({ data, isRepublish: true }) });
+    await hook({ name: 'onEnable', context: triggerContext({ data, isResubscribe: true }) });
     expect(spy).not.toHaveBeenCalled();
     expect(data.get('lastItem')).toBe(800);
-    const fired = await hook({ name: 'run', context: triggerContext({ data, isRepublish: false }) });
+    const fired = await hook({ name: 'run', context: triggerContext({ data, isResubscribe: false }) });
     expect(fired).toEqual(products({ ids: [802, 801] }));
   });
 });

@@ -12,7 +12,7 @@ export const updateRecord = createAction({
   displayName: 'Update Record',
   description: 'Change fields of an existing campaign, ad group, ad, keyword or audience list',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Set fields of an existing Google Ads campaign, ad group, ad, keyword or audience list, identified by id or resource name; only the fields sent are changed (for example pause a campaign with {"status":"PAUSED"}). Ads only accept status changes. Use Create record for new ones. Safe to retry: it sets the same values again.',
     idempotent: true,

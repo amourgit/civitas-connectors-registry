@@ -12,7 +12,7 @@ export const calcomRescheduleBooking = createAction({
   description: 'Move a Cal.com booking to a new start time.',
   audience: 'ai',
   outputSchema: bookingActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Reschedules a booking to a new start time; the vendor issues a new booking uid for the moved booking, returned in the response. Use Get Available Slots to find a valid new time. Not idempotent: repeating the same call reschedules again.',
     idempotent: false,

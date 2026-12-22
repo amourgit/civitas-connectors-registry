@@ -14,7 +14,7 @@ export const aiCreateContact = createAction({
   displayName: 'Create Contact',
   description: 'Creates a contact.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new NinjaPipe contact. NinjaPipe allows one contact per email: if the email already exists the step fails and the error names the existing contact_id, so update that contact instead. Use upsert_contact when you want create-or-update in one call. Not idempotent.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const listHistoryItems = createAction({
   description: 'List previously generated audio',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists generated audio (text-to-speech, speech-to-speech) from the account history with the text, voice and model used. Filter by voice, model, source or search text and page with last_history_item_id. Use to find a history_item_id for Get History Item Audio.',
     idempotent: true,
   },

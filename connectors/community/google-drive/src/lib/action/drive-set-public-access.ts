@@ -11,7 +11,7 @@ export const driveSetPublicAccess = createAction({
   displayName: 'Set Public Access',
   description: 'Make a Drive file or folder accessible to anyone with the link.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Makes a file or folder accessible to anyone with the link at the chosen role and returns its shareable view/download URL. Use to publish a resource publicly; to share with a named person instead use drive_share_file. Each call adds a new anyone-with-link permission.',
     idempotent: false,

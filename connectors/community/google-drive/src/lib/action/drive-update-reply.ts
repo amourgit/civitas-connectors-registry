@@ -10,7 +10,7 @@ export const driveUpdateReply = createAction({
   displayName: 'Update Reply',
   description: 'Edit the text of an existing reply on a Drive comment.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edits the text of an existing reply by ID (resolve via drive_list_replies). Use to correct or revise a reply you control; to add a new reply instead use drive_create_reply. Safe to retry — re-applying the same content is a no-op.',
     idempotent: true,

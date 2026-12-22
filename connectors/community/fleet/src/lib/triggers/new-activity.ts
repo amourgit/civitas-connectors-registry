@@ -10,7 +10,7 @@ export const newActivityTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Activity',
   description: 'Checks Fleet every few minutes. No setup, and any number of flows can use it. Can filter by type, actor, host or details.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per new Fleet audit activity (for example ran_script, locked_host, created_policy), polled from the activity feed and optionally filtered by activity type, actor, host and detail values; non-matching activities start no run. Each payload is one activity with its ID, type, actor and type-specific details.',
   },
@@ -26,7 +26,7 @@ export const newActivityTrigger = createTrigger({
   sampleData: activitySampleData,
   async onEnable(context) {
     fleetActivity.buildFieldFilter({ actor: context.propsValue.actor, host: context.propsValue.host, details: context.propsValue.detail_matches });
-    await enableCursor({ auth: context.auth.props, store: context.store, isRepublish: context.isRepublish });
+    await enableCursor({ auth: context.auth.props, store: context.store, isResubscribe: context.isResubscribe });
   },
   async onDisable() {
     return;
@@ -67,8 +67,8 @@ async function pollActivities({ auth, store, filter, fieldFilter = null }: { aut
   return result.activities.filter((activity) => fleetActivity.matchesTypes({ activity, filter }) && fleetActivity.matchesFields({ activity, filter: fieldFilter }));
 }
 
-async function enableCursor({ auth, store, isRepublish }: { auth: FleetCredentials; store: Store; isRepublish: boolean | undefined }): Promise<void> {
-  if (isRepublish === true && (await readCursor(store)) !== null) {
+async function enableCursor({ auth, store, isResubscribe }: { auth: FleetCredentials; store: Store; isResubscribe: boolean | undefined }): Promise<void> {
+  if (isResubscribe === true && (await readCursor(store)) !== null) {
     return;
   }
   await initialiseCursor({ auth, store });

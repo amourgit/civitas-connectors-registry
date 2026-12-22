@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const youtubeAuth = PieceAuth.OAuth2({
+export const youtubeAuth = ConnectorAuth.OAuth2({
   description: `
     1. Sign in to [Google Cloud Console](https://console.cloud.google.com/).
     2. Create a new project or you can use existing one.

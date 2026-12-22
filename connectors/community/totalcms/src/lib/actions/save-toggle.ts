@@ -12,7 +12,7 @@ export const saveToggleAction = createAction({
   displayName: 'Save Toggle',
   description: 'Turns a toggle object on or off.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets a Total CMS toggle object on or off, creating the object if the ID is new. Use to switch site features such as a banner. Setting the same state again changes nothing, so it is safe to retry.',
     idempotent: true,

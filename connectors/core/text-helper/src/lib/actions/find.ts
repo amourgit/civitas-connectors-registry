@@ -3,7 +3,7 @@ import { Property, createAction } from '@civitas/connector-sdk';
 export const find = createAction({
   audience: 'both',
   description: 'Find the first match of a word or pattern in a text.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Matches a regex or plain-text pattern against a text and returns the first match along with its capture groups, with an optional case-insensitive mode. Pick it to test whether a pattern occurs or to pull one value out via a capture group; use Find All for every occurrence, or Replace to change the matched text. The pattern is compiled as a regular expression and an invalid one throws; deterministic and idempotent.',
     idempotent: true,

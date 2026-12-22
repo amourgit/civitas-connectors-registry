@@ -12,7 +12,7 @@ export const zohoDeskAssignUserLabelsAction = createAction({
 	description: 'Assigns labels to a help-center user.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Assigns labels to one help-center user; Primary Label ID, when set, must be one of Label IDs and becomes the label shown next to their name.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const moxieInvoiceCreateAction = createAction({
   displayName: 'Create Invoice',
   description: 'Creates a draft invoice in Moxie, and optionally sends it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates an invoice with line items for a client matched by exact name. It stays a DRAFT unless Send Invoice is on, in which case Moxie emails it to the listed contacts. Use to bill a client; template names come from List Invoice Templates. Not idempotent: each call creates a new invoice, and with Send Invoice on each call emails the client.',
     idempotent: false,

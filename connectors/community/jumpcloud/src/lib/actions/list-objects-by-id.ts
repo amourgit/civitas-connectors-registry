@@ -13,7 +13,7 @@ export const listObjectsByIdAction = createAction({
     displayName: 'List Objects by ID (Batch)',
     description: 'Get many users, devices, groups or applications at once from a list of IDs.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Fetches JumpCloud objects of one type for a list of IDs and returns them in the order given, plus missing_ids for IDs that were not found. Pages over the ID list with Max Results / Skip. Use Get Object by ID for a single object. Safe to retry.',
         idempotent: true,

@@ -10,7 +10,7 @@ export const retrievePostAction = createAction({
   displayName: 'Retrieve Post',
   description: 'Retrieves the details of an existing post by its ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up a single Canny post by its unique post ID and returns its full details. Use when you already have a post ID and need its current data (status, score, author, board). Read-only and idempotent.',
     idempotent: true,

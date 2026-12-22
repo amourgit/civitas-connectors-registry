@@ -283,8 +283,8 @@ async function saveScannedThrough({ store, untilMs }: { store: Store; untilMs: n
 	await store.put<number>(SCANNED_THROUGH_KEY, untilMs);
 }
 
-async function resetScanCursor({ store, isRepublish }: { store: Store; isRepublish: boolean | undefined }): Promise<void> {
-	if (!isRepublish) {
+async function resetScanCursor({ store, isResubscribe }: { store: Store; isResubscribe: boolean | undefined }): Promise<void> {
+	if (!isResubscribe) {
 		await store.delete(SCANNED_THROUGH_KEY);
 		await store.delete(CURSORS_KEY);
 	}

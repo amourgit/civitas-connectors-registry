@@ -11,7 +11,7 @@ export const getDatabaseFieldsByIdAction = createAction({
   displayName: 'Get Database Fields',
   description: 'Lists the fields (columns) of a database.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the fields (columns) of a Bika.ai database, given its space and database IDs: exact name, type, whether it is writable, the value format to write, and option names for select fields. Call it before creating, updating or filtering records so field names and values match. Read-only.',
     idempotent: true,

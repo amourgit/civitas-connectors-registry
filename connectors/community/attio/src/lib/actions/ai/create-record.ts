@@ -14,7 +14,7 @@ export const attioCreateRecordAction = createAction({
 	description: 'Creates a record in any Attio object.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a new record (person, company, deal or custom object) with the given attribute values. Use Upsert Record instead when the record may already exist. Not idempotent: each call creates a separate record.',
 		idempotent: false,
 	},

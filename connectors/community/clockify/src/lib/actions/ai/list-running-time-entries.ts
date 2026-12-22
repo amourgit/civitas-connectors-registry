@@ -14,7 +14,7 @@ export const listRunningTimeEntriesAction = createAction({
 	description: 'Lists every running timer in a workspace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every running timer in a workspace, for all members. Needs workspace admin; for only your own running timer use List Time Entries with Running Only. Returns one page.',
 		idempotent: true,

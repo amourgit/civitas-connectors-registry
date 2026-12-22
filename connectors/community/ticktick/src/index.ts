@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { completeTaskAction } from './lib/actions/complete-task';
 import { createTaskAction } from './lib/actions/create-task';
 import { deleteTaskAction } from './lib/actions/delete-task';
@@ -57,10 +57,9 @@ import { newTaskCreatedTrigger } from './lib/triggers/new-task-created';
 import { ticktickAuth } from './lib/auth';
 import { TICKTICK_API_BASE_URL } from './lib/common/constants';
 
-export const ticktick = createPiece({
+export const ticktick = createConnector({
 	displayName: 'TickTick',
 	logoUrl: 'https://cdn.activepieces.com/pieces/ticktick.png',
-	minimumSupportedRelease: '0.88.2',
 	auth: ticktickAuth,
 	authors: ['onyedikachi-david', 'kishanprmr', 'Talaljaber'],
 	actions: [

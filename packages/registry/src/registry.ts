@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import type { Action, Piece, Trigger } from '@civitas/connector-sdk'
+import type { Action, Connector, Trigger } from '@civitas/connector-sdk'
 import { inferCapabilities } from './capabilities'
 import { RegistryError } from './errors'
 
@@ -17,7 +17,7 @@ export type CatalogEntry = {
 
 export type ConnectorModule = Record<string, unknown>
 
-type Loader = () => Piece<any> | Promise<Piece<any>> // eslint-disable-line @typescript-eslint/no-explicit-any
+type Loader = () => Connector<any> | Promise<Connector<any>> // eslint-disable-line @typescript-eslint/no-explicit-any
 
 export type RegistryOptions = {
   /** Remplace le préfixe des logos (ex: servir les images depuis votre propre CDN). */
@@ -30,8 +30,8 @@ export type RegistryOptions = {
 
 const ORIGINAL_ASSETS = 'https://cdn.activepieces.com/pieces/'
 
-export function isPiece(value: unknown): value is Piece<any> { // eslint-disable-line @typescript-eslint/no-explicit-any
-  return !!value && typeof value === 'object' && typeof (value as Piece).metadata === 'function' && typeof (value as Piece).actions === 'function'
+export function isConnector(value: unknown): value is Connector<any> { // eslint-disable-line @typescript-eslint/no-explicit-any
+  return !!value && typeof value === 'object' && typeof (value as Connector).metadata === 'function' && typeof (value as Connector).actions === 'function'
 }
 
 export function jsonSafe(value: unknown): unknown {
@@ -51,7 +51,7 @@ function serializeProps(props: Record<string, any> | undefined) { // eslint-disa
 export class ConnectorRegistry {
   private readonly entries = new Map<string, CatalogEntry>()
   private readonly loaders = new Map<string, Loader>()
-  private readonly cache = new Map<string, Piece<any>>() // eslint-disable-line @typescript-eslint/no-explicit-any
+  private readonly cache = new Map<string, Connector<any>>() // eslint-disable-line @typescript-eslint/no-explicit-any
   private catalogDir?: string
   constructor(private readonly options: RegistryOptions = {}) {
     this.catalogDir = options.catalogDir
@@ -94,9 +94,9 @@ export class ConnectorRegistry {
   }
 
   /** Enregistre un connecteur déjà instancié (tests, connecteurs maison). */
-  register(name: string, piece: Piece<any> | Loader, info: Partial<CatalogEntry> = {}): void { // eslint-disable-line @typescript-eslint/no-explicit-any
+  register(name: string, connector: Connector<any> | Loader, info: Partial<CatalogEntry> = {}): void { // eslint-disable-line @typescript-eslint/no-explicit-any
     this.entries.set(name, { name, packageName: info.packageName ?? name, version: info.version ?? '0.0.0', group: info.group ?? 'external', directory: info.directory ?? '', main: info.main ?? '' })
-    this.loaders.set(name, typeof piece === 'function' ? piece : () => piece)
+    this.loaders.set(name, typeof connector === 'function' ? connector : () => connector)
     this.cache.delete(name)
   }
 
@@ -112,39 +112,39 @@ export class ConnectorRegistry {
     return this.entries.size
   }
 
-  async load(name: string): Promise<Piece<any>> { // eslint-disable-line @typescript-eslint/no-explicit-any
+  async load(name: string): Promise<Connector<any>> { // eslint-disable-line @typescript-eslint/no-explicit-any
     const cached = this.cache.get(name)
     if (cached) return cached
     const entry = this.entries.get(name)
     if (!entry) throw new RegistryError('CONNECTOR_NOT_FOUND', `Connecteur inconnu : ${name}`)
     const loader = this.loaders.get(name)
-    let piece: unknown
+    let connector: unknown
     if (loader) {
-      piece = await loader()
+      connector = await loader()
     } else {
       if (!existsSync(entry.main)) {
         throw new RegistryError('CONNECTOR_NOT_FOUND', `Connecteur "${name}" non compilé (${entry.main} introuvable). Lancez "bun run build".`)
       }
       const mod = require(entry.main) as ConnectorModule // eslint-disable-line @typescript-eslint/no-var-requires
-      piece = Object.values(mod).find(isPiece)
+      connector = Object.values(mod).find(isConnector)
     }
-    if (!isPiece(piece)) throw new RegistryError('CONNECTOR_NOT_FOUND', `Le module "${name}" n'exporte aucun connecteur`)
-    this.cache.set(name, piece)
-    return piece
+    if (!isConnector(connector)) throw new RegistryError('CONNECTOR_NOT_FOUND', `Le module "${name}" n'exporte aucun connecteur`)
+    this.cache.set(name, connector)
+    return connector
   }
 
-  async getAction(name: string, action: string): Promise<{ piece: Piece<any>; action: Action }> { // eslint-disable-line @typescript-eslint/no-explicit-any
-    const piece = await this.load(name)
-    const found = piece.getAction(action)
+  async getAction(name: string, action: string): Promise<{ connector: Connector<any>; action: Action }> { // eslint-disable-line @typescript-eslint/no-explicit-any
+    const connector = await this.load(name)
+    const found = connector.getAction(action)
     if (!found) throw new RegistryError('ACTION_NOT_FOUND', `Action inconnue : ${name}/${action}`)
-    return { piece, action: found }
+    return { connector, action: found }
   }
 
-  async getTrigger(name: string, trigger: string): Promise<{ piece: Piece<any>; trigger: Trigger }> { // eslint-disable-line @typescript-eslint/no-explicit-any
-    const piece = await this.load(name)
-    const found = piece.getTrigger(trigger)
+  async getTrigger(name: string, trigger: string): Promise<{ connector: Connector<any>; trigger: Trigger }> { // eslint-disable-line @typescript-eslint/no-explicit-any
+    const connector = await this.load(name)
+    const found = connector.getTrigger(trigger)
     if (!found) throw new RegistryError('TRIGGER_NOT_FOUND', `Trigger inconnu : ${name}/${trigger}`)
-    return { piece, trigger: found }
+    return { connector, trigger: found }
   }
 
   private logo(url: string): string {
@@ -169,8 +169,8 @@ export class ConnectorRegistry {
   async describeLive(name: string) {
     const entry = this.entries.get(name)
     if (!entry) throw new RegistryError('CONNECTOR_NOT_FOUND', `Connecteur inconnu : ${name}`)
-    const piece = await this.load(name)
-    const meta = piece.metadata()
+    const connector = await this.load(name)
+    const meta = connector.metadata()
     const actions = Object.values(meta.actions).map((a: any) => ({ // eslint-disable-line @typescript-eslint/no-explicit-any
       name: a.name, displayName: a.displayName, description: a.description, requireAuth: a.requireAuth,
       classification: a.classification, props: serializeProps(a.props),

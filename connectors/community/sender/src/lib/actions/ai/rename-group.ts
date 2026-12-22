@@ -13,7 +13,7 @@ export const senderRenameGroupAction = createAction({
 	description: 'Renames a group.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Changes the title of an existing subscriber group. Membership is not affected.',
 		idempotent: true,
 	},

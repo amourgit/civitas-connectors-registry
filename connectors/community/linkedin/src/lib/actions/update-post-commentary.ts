@@ -21,7 +21,7 @@ export const updatePostCommentary = createAction({
   description:
     'Edit the commentary, call-to-action label or landing page of an existing LinkedIn post',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edits an already published LinkedIn post in place, changing only the fields you supply. Use this to correct a post rather than Delete Post followed by a fresh Create Member Post, which would throw away the existing engagement. At least one field is required, fields left empty keep their current value, and applying the same values again is safe to retry.',
     idempotent: true,

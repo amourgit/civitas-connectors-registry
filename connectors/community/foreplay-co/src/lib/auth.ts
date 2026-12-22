@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { ForeplayApiError, foreplayClient } from './common/client';
 
-const foreplayCoAuth = PieceAuth.SecretText({
+const foreplayCoAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Your Foreplay API key. In Foreplay open the Data API dashboard (https://app.foreplay.co/api-overview) and generate a key.',
   required: true,

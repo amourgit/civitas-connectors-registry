@@ -13,7 +13,7 @@ export const assignBotAction = createAction({
   description: 'Makes a user the owner of a bot.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Transfers ownership of a bot to a user; pass "me" for the connected account. Takes the bot\'s user ID from Create Bot or List Bots. Needs the manage_bots permission.',
     idempotent: true,

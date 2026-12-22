@@ -17,7 +17,7 @@ export const xeroFindPurchaseOrder = createAction({
   displayName: 'Find Purchase Order',
   description: 'Finds purchase orders by number, reference or ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Look up Xero purchase orders by exact number, exact reference, or GUID ID, with optional filters for contact, status, date range, and paging. Read-only and idempotent; use it to resolve a purchase-order ID or inspect orders before updating one. Searching by ID fetches that single record directly; the other modes run a filtered list query.',
     idempotent: true,

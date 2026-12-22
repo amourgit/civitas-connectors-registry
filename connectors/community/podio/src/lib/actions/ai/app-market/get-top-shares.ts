@@ -14,7 +14,7 @@ export const getTopSharesAction = createAction({
   description: 'Lists the top apps or packs in the app market.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the top Podio app market shares in the user\'s language, one page at a time with the total, with the share ids Get Share and Install Share take.',
     idempotent: true,

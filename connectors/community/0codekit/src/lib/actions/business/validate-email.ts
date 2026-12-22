@@ -10,7 +10,7 @@ export const validateEmailAction = createAction({
     displayName: 'Validates an email and correct it',
     description: 'Check whether an email address is valid and get a corrected version of it.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Check whether an email address is valid and return a corrected address when a typo can be fixed (for example gmial.com to gmail.com). Does not send any email. Read-only and safe to retry.',
         idempotent: true,

@@ -13,7 +13,7 @@ export const mauticDeleteAssetAction = createAction({
 	description: 'Permanently deletes a Mautic asset.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes an asset and its download stats. Cannot be undone.',
 		idempotent: false,
 	},

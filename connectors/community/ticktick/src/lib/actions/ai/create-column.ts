@@ -12,7 +12,7 @@ export const createColumnAction = createAction({
 	description: 'Creates a kanban column in a TickTick project.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a column to a kanban project and returns it with its id. Kanban projects only. Not idempotent, and the API has no delete-column endpoint, so check ticktick_list_columns first.',
 		idempotent: false,

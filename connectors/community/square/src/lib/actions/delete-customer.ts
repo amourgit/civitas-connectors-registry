@@ -12,7 +12,7 @@ export const deleteCustomerAction = createAction({
   displayName: 'Delete Customer',
   description: 'Permanently deletes a customer profile.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a Square customer picked from a list; agents use Delete Customer (by ID). Cannot be undone; a second run fails with not found.',
     idempotent: false,
   },

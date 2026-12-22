@@ -1,17 +1,16 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { BASE_URL, cometApiAuth } from './lib/common/auth';
 import { askCometApiAction } from './lib/actions/ask-cometapi';
 
-export const cometapi = createPiece({
+export const cometapi = createConnector({
   displayName: 'CometAPI',
   description:
     'Access multiple AI models through CometAPI - unified interface for GPT, Claude, Gemini, and more.',
   auth: cometApiAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/cometapi.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['TensorNull'],
   actions: [
     askCometApiAction,

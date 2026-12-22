@@ -11,7 +11,7 @@ export const listFormSubmissions = createAction({
   displayName: 'List Form Submissions',
   description: 'List the submissions of a form, newest first.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the verified submissions of one Netlify form, newest first, one page at a time (Per Page up to 100; ask for the next page when a full page comes back). Each submission has its number, email, name, submitted field values and time. Read-only.',
     idempotent: true,
@@ -35,7 +35,7 @@ export const listFormSubmissionsById = createAction({
   displayName: 'List Form Submissions by Form ID',
   description: 'List the submissions of a form given its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the verified submissions of one Netlify form, newest first, one page at a time (Per Page up to 100; ask for the next page when a full page comes back). Each submission has its number, email, name, submitted field values and time. Read-only. Get the form ID from List Forms.',
     idempotent: true,

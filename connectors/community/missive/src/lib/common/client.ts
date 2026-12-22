@@ -1,5 +1,5 @@
 import { httpClient, HttpMethod, AuthenticationType } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { missiveAuth } from './auth';
 
 const MISSIVE_API_BASE_URL = 'https://public.missiveapp.com/v1';
@@ -14,7 +14,7 @@ export const missiveCommon = {
         body = undefined,
         queryParams = undefined,
     }: {
-        auth: AppConnectionValueForAuthProperty<typeof missiveAuth>;
+        auth: CredentialValueForAuthProperty<typeof missiveAuth>;
         method: HttpMethod;
         resourceUri: string;
         body?: any;

@@ -10,7 +10,7 @@ export const newContact = createTrigger({
     classification: 'READ',
     displayName: 'New Contact',
     description: 'Fires when a new contact is created',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a new contact is created in the Systeme.io account, delivering the new contact record (email, fields, tags). Use to react to newly captured leads or subscribers.',
     },
     props: {},

@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { aiAnswerConfig } from './common/models';
 
-export const aiAnswerAuth = PieceAuth.SecretText({
+export const aiAnswerAuth = ConnectorAuth.SecretText({
   displayName: 'AiAnswer API Access Token',
   required: true,
   description: `

@@ -12,7 +12,7 @@ export const attioDeleteCallRecordingAction = createAction({
 	description: 'Permanently deletes a call recording.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a call recording and its transcript. Cannot be undone.',
 		idempotent: false,
 	},

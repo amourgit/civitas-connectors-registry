@@ -20,7 +20,7 @@ export const shopifyAiListAnalyticsTargets = createAction({
   displayName: 'List Analytics Targets',
   description: 'List and search the store\'s analytics targets (goals for a metric over a date range).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the store\'s analytics targets: merchant goals such as "total_sales of 50000 between 2026-01-01 and 2026-03-31". Use it to find a target id for update_analytics_target or delete_analytics_targets, or to check whether a target already exists before create_analytics_target. Each item has id (gid://shopify/AnalyticsTarget/…), name, metric, start_date, end_date, expected_value (exact decimal string), currency_code, filters (ShopifyQL filter expression or empty), shopifyql_query (a ShopifyQL query that returns the current value of the metric for the target, to compare progress) and timestamps. Filter with Shopify search syntax in query: "metric:total_sales", "name:Q1*", "start_date:>=2026-01-01", "end_date:<=2026-03-31", "filters:\\"shipping_country = \'US\'\\"". Paged: pass end_cursor back as the cursor while has_next_page is true. Needs the read_reports access scope. Read-only.',
     idempotent: true,

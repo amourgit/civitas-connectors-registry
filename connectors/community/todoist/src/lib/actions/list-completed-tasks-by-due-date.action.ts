@@ -11,7 +11,7 @@ export const todoistListCompletedTasksByDueDateAction = createAction({
   displayName: 'List Completed Tasks (by Due Date)',
   description: 'List completed tasks whose due date falls in a window.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists completed tasks whose original DUE date falls between since and until. Use this for "what was scheduled for this period and got done" reports; use List Completed Tasks (by Completion Date) instead to key on when each task was actually finished. The window is bounded (roughly 6 weeks max). Read-only and idempotent.',
     idempotent: true,

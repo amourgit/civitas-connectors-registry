@@ -12,7 +12,7 @@ export const ghostRemoveMemberLabel = createAction({
   displayName: 'Remove Member Label',
   description: 'Remove one label from a member, keeping their other labels.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one label from a member without touching their other labels, and returns the updated member. The label itself is kept; use Delete Label to remove it everywhere. Removing a label the member does not have is a no-op.',
     idempotent: true,

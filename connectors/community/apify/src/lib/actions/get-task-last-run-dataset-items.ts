@@ -11,7 +11,7 @@ export const apifyGetTaskLastRunDatasetItems = createAction({
   description: 'Retrieves the dataset items of a task\'s most recent run by task ID.',
   audience: 'ai',
   outputSchema: getTaskLastRunDatasetItemsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Read the result rows of a saved task\'s most recent run directly by task ID, with optional offset/limit paging. Use this one-shot shortcut to get "the latest results of this task" without chaining run/dataset IDs (the task analogue of Get Actor Last Run Dataset Items). Optionally restrict to a status. Resolve the task ID with List Tasks. Read-only and idempotent.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const styleTransfer = createAction({
   displayName: 'Style Transfer',
   description: 'Restyle an image with the look of a second image while keeping its content (8 credits).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Applies the visual style of a Style Image to an Init Image while keeping the content and layout of the Init Image; an optional English prompt adds guidance. Costs 8 credits. To create a brand-new image in a given style use Style Guide. Each call is charged.',
     idempotent: false,

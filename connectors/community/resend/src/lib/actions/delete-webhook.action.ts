@@ -13,7 +13,7 @@ export const deleteWebhook = createAction({
   outputSchema: deleteWebhookOutputSchema,
   description: 'Permanently remove a webhook subscription',
   audience: 'ai',
-  aiMetadata: { description: 'Permanently deletes a webhook, identified by ID, stopping all further event deliveries to its endpoint. Effectively idempotent — once deleted, repeating the call has no further effect.', idempotent: true },
+  usageHints: { description: 'Permanently deletes a webhook, identified by ID, stopping all further event deliveries to its endpoint. Effectively idempotent — once deleted, repeating the call has no further effect.', idempotent: true },
   props: {
     webhook_id: resendProps.webhookId,
   },

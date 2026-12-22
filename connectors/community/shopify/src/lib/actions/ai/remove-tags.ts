@@ -10,7 +10,7 @@ export const shopifyAiRemoveTags = createAction({
   displayName: 'Remove Tags',
   description: 'Remove tags from an order, draft order, customer, product or blog article.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one or more tags from an order, draft order, customer, product or blog article and keeps the others; prefer this over sending a full tag list to an update action. Removing a tag that is not present changes nothing, so repeating is safe. Returns the resulting tag list. Blog articles need the write_content access scope.',
     idempotent: true,

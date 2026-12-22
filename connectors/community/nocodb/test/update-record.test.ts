@@ -1,4 +1,4 @@
-import { AppConnectionType, createMockActionContext, InputPropertyMap } from '@civitas/connector-sdk';
+import { CredentialType, createMockActionContext, InputPropertyMap } from '@civitas/connector-sdk';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { updateRecordAction } from '../src/lib/actions/update-record';
 import { NocoDBClient } from '../src/lib/common/client';
@@ -72,7 +72,7 @@ async function runWithVersion({ version }: { version: number | undefined }) {
   await updateRecordAction.run({
     ...base,
     auth: {
-      type: AppConnectionType.CUSTOM_AUTH,
+      type: CredentialType.CUSTOM_AUTH,
       props: { baseUrl: 'https://nocodb.test', apiToken: 'token', version },
     },
     propsValue: {

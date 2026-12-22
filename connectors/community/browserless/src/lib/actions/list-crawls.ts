@@ -14,7 +14,7 @@ export const listCrawls = createAction({
     displayName: 'List Crawls',
     description: 'List your recent crawls with their status and progress.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Lists crawl jobs on this Browserless account, newest first, with ID, start URL, status and page counts; filter by status and page with the cursor. Use to find a crawl ID when you no longer have it; use Get Crawl Results for the pages of one crawl. Read-only and safe to retry.',
         idempotent: true,

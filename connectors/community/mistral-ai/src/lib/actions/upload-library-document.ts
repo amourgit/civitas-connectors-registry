@@ -13,7 +13,7 @@ export const uploadLibraryDocument = createAction({
 	displayName: 'Upload Library Document',
 	description: 'Add a document to a library (Beta).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Uploads a file into a Mistral document library (Beta) and returns the new document’s UUID and processing status. Processing is asynchronous: poll Get Document Status until it is done before relying on it in an agent or reading Get Document Text Content. Not idempotent: each call adds another document.',
 		idempotent: false,

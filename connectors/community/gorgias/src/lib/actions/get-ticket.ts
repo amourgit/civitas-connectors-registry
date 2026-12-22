@@ -9,7 +9,7 @@ export const getTicketAction = createAction({
   displayName: 'Get Ticket',
   description: 'Retrieve a Gorgias ticket by ID.',
   audience: 'both',
-  aiMetadata: { description: 'Fetch a single Gorgias support ticket by its numeric ID. Use when you already have the ticket ID and need its current details; to discover tickets without an ID, use List Tickets first. Idempotent read-only lookup.', idempotent: true },
+  usageHints: { description: 'Fetch a single Gorgias support ticket by its numeric ID. Use when you already have the ticket ID and need its current details; to discover tickets without an ID, use List Tickets first. Idempotent read-only lookup.', idempotent: true },
   props: {
     ticketId: Property.Number({
       displayName: 'Ticket ID',

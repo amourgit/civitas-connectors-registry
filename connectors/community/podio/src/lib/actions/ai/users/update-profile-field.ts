@@ -11,7 +11,7 @@ export const updateProfileFieldAction = createAction({
   description: 'Sets one field of the connected user\'s profile.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces the value of one field of the connected user\'s own profile with a single value or a list of values; set exactly one of Value and Values. Field keys are those returned by Get Profile; for several fields use Update Profile.',
     idempotent: true,

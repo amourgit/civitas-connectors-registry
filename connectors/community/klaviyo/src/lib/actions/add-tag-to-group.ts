@@ -12,7 +12,7 @@ export const addTagToGroup = createAction({
   displayName: 'Add Tag to List or Segment',
   description: 'Tag lists or segments so you can organise them in Klaviyo. Needs a Private API Key connection.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Adds an existing tag to one or more Klaviyo lists or segments. Use to organise groups by tag; find the tag ID with Find Tag by Name and list or segment IDs with List Lists, Find List by Name or List Segments. Idempotent: tagging a group that already has the tag changes nothing. Needs a Private API Key connection; on an OAuth connection it fails without calling Klaviyo.',
     idempotent: true,
   },

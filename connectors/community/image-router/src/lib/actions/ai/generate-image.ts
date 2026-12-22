@@ -13,7 +13,7 @@ export const generateImageAction = createAction({
 	description: 'Generates images from a text prompt and returns their URLs.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Generates new images from a text prompt with the chosen ImageRouter model and returns hosted image URLs (kept 30 days), plus the credits charged. Use Edit Image instead when you have source images to transform. Pick a model whose output_modalities include image from List Models; free models such as "test/test" cost nothing. Not idempotent: each call runs and bills a new generation.',
 		idempotent: false,

@@ -12,7 +12,7 @@ export const xeroCreatePaymentAi = createAction({
   displayName: 'Record Payment',
   description: 'Records a payment against an approved invoice or bill from a bank account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Records a payment of an amount against an AUTHORISED invoice or bill by InvoiceID, paid into or out of a bank account given by AccountID or account code; the amount must not exceed the amount due. Use List Accounts (Only Accounts That Accept Payments) to find the account. Not idempotent: a re-run pays twice; Delete Payment reverses it.',
     idempotent: false,

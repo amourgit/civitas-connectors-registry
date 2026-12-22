@@ -11,7 +11,7 @@ export const findUser = createAction({
   displayName: 'Find User',
   description: 'Finds a user by email.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up a Help Scout user (a teammate/agent, not a customer) by email and returns the first match with a found flag. Use to resolve a user ID for assignment or reply attribution; use List Users to browse instead. Read-only and idempotent.',
     idempotent: true,

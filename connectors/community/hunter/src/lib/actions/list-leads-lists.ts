@@ -11,7 +11,7 @@ export const listLeadsListsAction = createAction({
   displayName: 'List Leads Lists',
   description: 'List the leads lists in your Hunter account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists leads lists (id, name, leads_count, created_at) with limit (1-100, default 20) and offset paging; total is the number of lists in the account. Use the id with Get Leads List or in leads_list_ids of Create Lead. Uses no credits. Read-only and idempotent.',
     idempotent: true,

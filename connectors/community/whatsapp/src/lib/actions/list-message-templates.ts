@@ -12,7 +12,7 @@ export const listMessageTemplates = createAction({
 	displayName: 'List Message Templates',
 	description: 'Lists the message templates on the business account, optionally filtered by status.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the message templates registered on the WhatsApp Business Account with their id, name, language, category, status and components. Use it to find a template id or check approval state before Send Template Message. Filter by status (APPROVED, PENDING, REJECTED, PAUSED, DISABLED) to narrow the result. Idempotent — a pure read.',
 		idempotent: true,

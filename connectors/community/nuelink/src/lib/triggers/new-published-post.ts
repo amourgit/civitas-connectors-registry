@@ -11,7 +11,7 @@ export const newPublishedPost = createTrigger({
   classification: 'READ',
   displayName: 'New Published Post',
   description: 'Fires when Nuelink publishes a post to a channel (or fails to, if you choose Failed). Runs once per channel.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per channel delivery when Nuelink publishes a post (or fails to, if the Failed status is chosen); the payload is one channel result with its platform URL and the engagement counts at that moment. Checked by polling, so it can lag a few minutes.',
   },
@@ -49,13 +49,13 @@ export const newPublishedPost = createTrigger({
   type: TriggerStrategy.POLLING,
   async onEnable(context) {
     const query = pollQuery({ auth: context.auth, propsValue: context.propsValue });
-    if (context.isRepublish && isPollState(await context.store.get<unknown>(STORE_KEY))) {
+    if (context.isResubscribe && isPollState(await context.store.get<unknown>(STORE_KEY))) {
       return;
     }
     await seed({ query, store: context.store });
   },
   async onDisable(context) {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       return;
     }
     await context.store.delete(STORE_KEY);

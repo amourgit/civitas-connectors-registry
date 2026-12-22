@@ -13,7 +13,7 @@ export const createHabitAction = createAction({
 	description: 'Creates a new habit.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a habit and returns it with its id. Check ticktick_list_habits first to avoid duplicates. Not idempotent, and the API has no delete-habit endpoint.',
 		idempotent: false,

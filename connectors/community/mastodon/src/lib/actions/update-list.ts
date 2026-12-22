@@ -22,7 +22,7 @@ export const updateList = createAction({
   displayName: 'Update List',
   description: 'Rename a list or change its settings.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the title, replies policy or exclusive setting of one of the connected account\'s lists; only the fields you set change. Use Add Accounts to List or Remove Accounts from List to change members. Setting the same values again converges, so it is safe to retry.',
     idempotent: true,

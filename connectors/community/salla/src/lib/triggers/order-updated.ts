@@ -10,7 +10,7 @@ export const orderUpdatedTrigger = createTrigger({
   displayName: 'Order Updated',
   description: 'Triggers when an existing order changes in the Salla store, for example its items, address, payment or status.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires each time an existing order in the connected Salla store is changed (Salla event order.updated); one order can fire it many times. One payload is the order as it is after the change.',
   },
   type: TriggerStrategy.WEBHOOK,

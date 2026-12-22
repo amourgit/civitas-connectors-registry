@@ -9,7 +9,7 @@ export const createReferral = createAction({
   displayName: 'Create Referral',
   description: 'Create a new referral in PromoteKit.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Create a new referral attributing a referred person (by email) to an affiliate. Both the email and the affiliate ID are required. Not idempotent: each call records another referral, so check for an existing one before repeating.',
     idempotent: false,
   },

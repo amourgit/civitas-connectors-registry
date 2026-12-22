@@ -13,7 +13,7 @@ export const cloudinaryDeleteRelatedAssets = createAction({
   description: 'Removes relations between a source asset and up to 10 assets, by public ID.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the relations between a source asset (by public ID) and up to 10 related assets, given as "resource_type/type/public_id" paths. The assets themselves are not deleted. Returns success and failed lists.',
     idempotent: false,

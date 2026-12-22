@@ -12,7 +12,7 @@ export const linearTeamCreateAtomic = createAction({
   displayName: 'Create Team (AI)',
   description: 'Create a new team with a name and, optionally, its key, description, icon, color, timezone, cycles and triage.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Linear team, which gets its own issue key, workflow statuses and settings. Only create a team when asked: check List Teams first, since a team with the same name or key may already exist. The key (1 to 7 letters or digits) prefixes every issue identifier of the team; Linear derives one from the name when it is left empty. May need an admin key, and the Free plan allows only 2 teams. Not idempotent: each call adds a team.',
     idempotent: false,

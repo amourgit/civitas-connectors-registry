@@ -1,16 +1,15 @@
 import { createCustomApiCallAction } from '@civitas/connector-common'
-import { createPiece } from '@civitas/connector-sdk'
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk'
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { triggers } from './lib/triggers'
 import { SURVEYTALE_BASE_URL, surveyTaleAuth } from './lib/auth'
 
-export const surveytale = createPiece({
+export const surveytale = createConnector({
     displayName: 'SurveyTale',
     description: 'Experience management platform for surveys and feedback',
     auth: surveyTaleAuth,
-    minimumSupportedRelease: '0.30.0',
     logoUrl: 'https://cdn.activepieces.com/pieces/surveytale.png',
-    categories: [PieceCategory.BUSINESS_INTELLIGENCE,PieceCategory.FORMS_AND_SURVEYS],
+    categories: [ConnectorCategory.BUSINESS_INTELLIGENCE,ConnectorCategory.FORMS_AND_SURVEYS],
     authors: ['nag381'],
     actions: [
         createCustomApiCallAction({

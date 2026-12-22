@@ -13,7 +13,7 @@ export const savePreferencesAction = createAction({
   description: 'Creates or updates preferences of a user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates or overwrites up to 100 preferences (user_id, category, name, value) of a user; preferences not listed are left alone. Another user needs permission to edit other users. Existing categories and names come from List Preferences.',
     idempotent: true,

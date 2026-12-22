@@ -1,14 +1,13 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { importInvoice } from './lib/actions/import-invoice';
 import { tidelyAuth } from './lib/common/auth';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { create } from 'domain';
 import { createAPlan } from './lib/actions/create-a-plan';
 
-export const tidely = createPiece({
+export const tidely = createConnector({
   displayName: 'Tidely',
   auth: tidelyAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/tidely.png',
   authors: ['sanket-a11y'],
   actions: [

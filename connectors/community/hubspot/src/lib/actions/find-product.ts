@@ -16,7 +16,7 @@ export const findProductAction = createAction({
 	displayName: 'Find Product',
 	description: 'Finds up to 200 products matching one or two property values.',
 	audience: 'both',
-	aiMetadata: { description: 'Search the HubSpot product library by one or two property/value pairs (matched with equality) and return the matching products. Read-only and repeatable. Use Get Product instead when you already have the product ID.', idempotent: true },
+	usageHints: { description: 'Search the HubSpot product library by one or two property/value pairs (matched with equality) and return the matching products. Read-only and repeatable. Use Get Product instead when you already have the product ID.', idempotent: true },
 	outputSchema: productSearchOutputSchema,
 	propertyGroups: [
 		{

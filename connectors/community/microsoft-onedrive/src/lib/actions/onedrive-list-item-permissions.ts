@@ -12,7 +12,7 @@ export const onedriveListItemPermissions = createAction({
   audience: 'ai',
   outputSchema: onedriveListItemPermissionsOutputSchema,
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the permissions on a file or folder: owner, per-person grants, sharing links and access inherited from parent folders. Use it to find the permission ID that Update Permission Role and Remove Permission need; permissions marked inherited can only be changed on the folder they are inherited from.',
     idempotent: true,

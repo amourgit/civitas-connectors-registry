@@ -11,7 +11,7 @@ export const activateAppUser = createAction({
 	displayName: 'Activate App User',
 	description: 'Reactivates a deactivated user in a Softr app.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lets a deactivated user of a published Softr app log in again. Needs the app domain and the user email. Undoes Deactivate App User. Safe to retry.',
 		idempotent: true,

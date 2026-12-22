@@ -11,7 +11,7 @@ export const newVendorTrigger = createTrigger({
   displayName: 'New Vendor',
   description: 'Triggers when a vendor is created in Sage Intacct.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per vendor created in Sage Intacct after the trigger is enabled, polling on the server-side creation timestamp; vendors that existed before enabling are not replayed. The payload is the vendor: key (record number), id, name, status, default-contact name, email and phone, mailing address, total due and created/modified timestamps.',
   },
@@ -44,7 +44,7 @@ export const newVendorTrigger = createTrigger({
       auth: context.auth,
       store: context.store,
       storeKey: STORE_KEY,
-      isRepublish: context.isRepublish,
+      isResubscribe: context.isResubscribe,
       object: sageIntacctRecords.VENDOR_OBJECT,
     });
   },

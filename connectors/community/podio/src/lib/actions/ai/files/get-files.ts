@@ -14,7 +14,7 @@ export const getFilesAction = createAction({
   description: 'Lists the files the user can see, filtered and sorted.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Podio files across every workspace the user can see, filtered by attachment type, creator, date, file type or host. Use Get Files On App or Get Files On Space to stay inside one app or workspace.',
     idempotent: true,

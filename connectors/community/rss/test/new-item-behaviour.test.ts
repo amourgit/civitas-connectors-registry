@@ -16,8 +16,8 @@ beforeEach(() => {
   server.reset();
 });
 
-function context({ store, isRepublish, path = '/feed' }: { store: MemoryStore; isRepublish?: boolean; path?: string }) {
-  return fakeFeeds.triggerContext({ trigger, propsValue: { rss_feed_url: server.url(path) }, store, isRepublish });
+function context({ store, isResubscribe, path = '/feed' }: { store: MemoryStore; isResubscribe?: boolean; path?: string }) {
+  return fakeFeeds.triggerContext({ trigger, propsValue: { rss_feed_url: server.url(path) }, store, isResubscribe });
 }
 
 const at = (time: string) => `2026-10-20T${time}:00Z`;
@@ -35,8 +35,8 @@ describe('New Item in Feed behaviour', () => {
     expect(await trigger.run(context({ store }))).toEqual([]);
 
     publish({ feed, guid: 'between', at: at('10:30') });
-    await trigger.onDisable(context({ store, isRepublish: true }));
-    await trigger.onEnable(context({ store, isRepublish: true }));
+    await trigger.onDisable(context({ store, isResubscribe: true }));
+    await trigger.onEnable(context({ store, isResubscribe: true }));
     expect(guids(await trigger.run(context({ store })))).toEqual(['between']);
     expect(await trigger.run(context({ store }))).toEqual([]);
 
@@ -183,7 +183,7 @@ describe('New Item in Feed behaviour', () => {
     const store = memoryStore();
     await store.put('lastItem', 'p2');
     await store.put('_lastRssPublishDate', Date.parse(at('09:00')) / 1000);
-    await trigger.onEnable(context({ store, isRepublish: true }));
+    await trigger.onEnable(context({ store, isResubscribe: true }));
     expect(guids(await trigger.run(context({ store })))).toEqual(['p3']);
     expect(await trigger.run(context({ store }))).toEqual([]);
     expect(store.data.has('lastItem')).toBe(false);
@@ -207,7 +207,7 @@ describe('New Item in Feed behaviour', () => {
     ['p1', 'p2', 'p3', 'p4', 'p5'].forEach((guid, index) => publish({ feed, guid, at: at(`0${index + 1}:00`) }));
     const store = memoryStore();
     await store.put('lastItem', 'p1');
-    await trigger.onEnable(context({ store, isRepublish: true }));
+    await trigger.onEnable(context({ store, isResubscribe: true }));
     expect(await trigger.run(context({ store }))).toEqual([]);
     publish({ feed, guid: 'p6', at: at('06:00') });
     expect(guids(await trigger.run(context({ store })))).toEqual(['p6']);

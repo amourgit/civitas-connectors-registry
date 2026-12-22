@@ -15,7 +15,7 @@ export const listInvoiceTemplatesAction = createAction({
   description: 'Lists the invoice PDF templates of Zoho Books.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the invoice PDF templates with their template_id, which Update Invoice Template and the template_id field of Create Invoice take.',
     idempotent: true,

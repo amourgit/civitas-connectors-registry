@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { createCodeSnippet } from './lib/actions/create-code-snippet';
 import { createContact } from './lib/actions/create-contact';
@@ -11,14 +11,13 @@ import { mixmaxAuth } from './lib/auth';
 
 export { mixmaxAuth } from './lib/auth';
 
-export const mixmax = createPiece({
+export const mixmax = createConnector({
   displayName: 'Mixmax',
   description:
     'Email productivity and automation platform for Gmail — sequences, tracking, templates, and integrations',
   auth: mixmaxAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/mixmax.png',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   authors: ['tarai-dl', 'onyedikachi-david'],
   actions: [
     createContact,

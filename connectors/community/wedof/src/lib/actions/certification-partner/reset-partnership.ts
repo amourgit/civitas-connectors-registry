@@ -10,7 +10,7 @@ export const resetPartnership = createAction({
   displayName: "Réinitialiser un partenariat",
   description: "Réinitialise les données d'un partenariat à l'état « Demande en traitement ».",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Reset an existing certification partnership (identified by certification certifInfo and partner SIRET) back to the 'request being processed' state. This mutates the partnership's status, so do not use it merely to read the record (use the get action) or to remove it (use the delete action).",
     idempotent: false,

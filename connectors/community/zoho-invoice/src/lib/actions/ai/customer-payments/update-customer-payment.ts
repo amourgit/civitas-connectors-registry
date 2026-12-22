@@ -14,7 +14,7 @@ export const updateCustomerPaymentAction = createAction({
 	description: 'Changes a customer payment or how it is applied to invoices.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes a customer payment. Fields left empty keep their current value; when Invoices is empty the current invoice allocation is resent and re-applied as-is. Use List Customer Payments to find the ID; use Update Customer Payment Custom Fields to change only custom fields.',
 		idempotent: true,

@@ -1,4 +1,4 @@
-import { PieceAuth, TriggerStrategy, createTrigger } from '@civitas/connector-sdk';
+import { ConnectorAuth, TriggerStrategy, createTrigger } from '@civitas/connector-sdk';
 import { rssFeedUrls } from '../common/props';
 import { rssFeedPoller } from '../common/feed-poller';
 import { sampleData } from '../common/sampleData';
@@ -9,13 +9,13 @@ export const rssNewItemListTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Items in Multiple Feeds',
   description: 'Runs when a new item is published in any of the feeds you list.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new entry is published in any one of several monitored RSS/Atom feeds. Polls every configured feed URL in parallel and tracks each feed separately, emitting each newly detected item once (deduplicated by item id and publish date, including an article that appears in more than one feed). A feed that fails to load is skipped and checked again on the next poll without re-sending its old items; the poll only fails when every feed fails.',
   },
   type: TriggerStrategy.POLLING,
   sampleData: sampleData,
-  auth: PieceAuth.None(),
+  auth: ConnectorAuth.None(),
   props: {
     rss_feed_urls: rssFeedUrls,
   },
@@ -27,7 +27,7 @@ export const rssNewItemListTrigger = createTrigger({
     await rssFeedPoller.enable({
       store: context.store,
       urls: context.propsValue.rss_feed_urls,
-      isRepublish: context.isRepublish === true,
+      isResubscribe: context.isResubscribe === true,
     });
   },
   async onDisable(): Promise<void> {

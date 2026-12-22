@@ -8,7 +8,7 @@ export const fetchAction = createAction({
   displayName: 'Fetch URL Content',
   description: 'Fetch URLs and return clean markdown. Supports web pages, PDFs, and documents.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch one or more URLs and return their content as clean markdown (also supports PDFs and documents). Use when you already have exact URLs (e.g. from a prior search) and need their full text rather than running a new query. Costs 1 credit per URL, up to 10 URLs; failed URLs are not charged. Read-only and idempotent.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const getCustomerTypeAction = createAction({
 	audience: 'ai',
 	outputSchema: quickbooksSandboxGetCustomerTypeOutputSchema,
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Reads one customer type with its name and Active status. Get the id from List Customer Types.',
 		idempotent: true,
 	},

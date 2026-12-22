@@ -17,7 +17,7 @@ export const createConversation = createAction({
   displayName: 'Create conversation',
   description: 'Create a new conversation with a specific Dust assistant',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Start a new Dust conversation with a chosen assistant; pass a query to send the first message and have the assistant respond, or omit it to open an empty conversation for later replies. Optionally attach context by passing an uploaded File ID (takes precedence) or an inline file fragment. Each call creates a distinct conversation, so it is not idempotent.',
     idempotent: false,

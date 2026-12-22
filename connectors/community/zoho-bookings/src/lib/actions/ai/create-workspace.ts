@@ -12,7 +12,7 @@ export const zohoBookingsCreateWorkspaceAction = createAction({
 	description: 'Create a new workspace.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Create a workspace with a name. Returns the new workspace ID. The account plan limits how many workspaces can exist. Not idempotent.',
 		idempotent: false,

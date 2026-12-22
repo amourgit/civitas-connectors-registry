@@ -14,7 +14,7 @@ export const zohoDeskListTicketCommentsAction = createAction({
 	description: 'Lists the internal and public comments on a ticket.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists the comments on one ticket, both private (agent-only) and public.',
 		idempotent: true,
 	},

@@ -15,7 +15,7 @@ export const deleteContactDocumentAction = createAction({
   description: 'Deletes a document attached to a Zoho Books contact.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one document attached to a contact; Restore Contact Documents can bring deleted documents back. Document IDs come from the documents of Get Contact or from Add Contact Attachment.',
     idempotent: false,

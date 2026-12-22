@@ -11,7 +11,7 @@ export const listMetricsAi = createAction({
   displayName: 'List Metrics',
   description: 'List Klaviyo metrics (event types), one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Klaviyo metrics, the event types such as "Placed Order" or "Opened Email", with their IDs and source integration. Use to find the metric ID needed by List Events. Pass next_cursor back as cursor for more. Needs a Private API Key connection; OAuth connections lack metrics:read. Read-only and idempotent.',
     idempotent: true,
   },

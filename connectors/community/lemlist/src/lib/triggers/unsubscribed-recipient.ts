@@ -13,7 +13,7 @@ export const unsubscribedRecipient = createTrigger({
   classification: 'READ',
   displayName: 'Unsubscribed Recipient',
   description: 'Triggers when a recipient unsubscribes.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per lemlist unsubscribe event delivered by webhook: a contact unsubscribed (entityUnsubscribed), one of its emails/phones/LinkedIn was unsubscribed (variableUnsubscribed), or a lead stopped because it is on the unsubscribe list (emailsUnsubscribed, apiUnsubscribed, manualUnsubscribed). Deliveries are checked against a webhook secret and duplicates dropped by activity ID. Payload is the activity record.',
   },

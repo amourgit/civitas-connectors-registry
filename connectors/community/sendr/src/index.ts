@@ -1,6 +1,6 @@
-﻿import { createPiece } from '@civitas/connector-sdk';
+﻿import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { sendrAuth } from './lib/auth';
 import { BASE_URL } from './lib/common';
 
@@ -30,12 +30,11 @@ import { pageRenderUpdated } from './lib/triggers/page-render-updated';
 import { contactPageEngagementCreated } from './lib/triggers/contact-page-engagement-created';
 import { contactPageEngagementUpdated } from './lib/triggers/contact-page-engagement-updated';
 
-export const sendr = createPiece({
+export const sendr = createConnector({
   displayName: 'Sendr',
   description: 'Create personalized landing pages, dynamic audio, video, and manage campaigns with Sendr.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/sendr.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   auth: sendrAuth,
   authors: ['cumonvip1'],
   actions: [

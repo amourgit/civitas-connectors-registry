@@ -11,7 +11,7 @@ export const createParagraphBullets = createAction({
   displayName: 'Create Paragraph Bullets',
   description: 'Apply a bullet list preset to paragraphs in a character range in a Google Docs document',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Applies a bullet list style (e.g. BULLET_DISC_CIRCLE_SQUARE) to all paragraphs within a character range in a Google Docs document. Use this to convert existing paragraphs into a bulleted or numbered list. The startIndex and endIndex must span the paragraphs to bullet — obtain valid indices from Get Document End Index or Read Document (cannot be guessed). Not idempotent (re-running with a different preset changes the glyph style).',
     idempotent: false,

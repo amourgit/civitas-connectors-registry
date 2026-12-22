@@ -1,12 +1,12 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 export const API_BASE_URL_DEFAULT = 'https://api.fountain.com';
 
-export const fountainAuth = PieceAuth.CustomAuth({
+export const fountainAuth = ConnectorAuth.CustomAuth({
   description: 'Enter your Fountain API key and base URL',
   required: true,
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Enter your Fountain API key from Profile > Manage API Keys or Settings > Integrations & API Keys',
       required: true,

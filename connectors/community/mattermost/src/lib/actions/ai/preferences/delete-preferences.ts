@@ -13,7 +13,7 @@ export const deletePreferencesAction = createAction({
   description: 'Deletes preferences of a user.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes the listed preferences (matched by user_id, category and name) of a user, so they fall back to their defaults. Another user needs permission to edit other users. The entries to delete come from List Preferences.',
     idempotent: false,

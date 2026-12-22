@@ -11,7 +11,7 @@ export const sendTransactionalEmail = createAction({
   description: 'Sends a transactional email to a contact using a pre-built template in Loops.',
   audience: 'both',
   outputSchema: loopsSchemas.success,
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends one transactional email to a single recipient using a published Loops transactional template (get its ID from list_transactional_emails), filling the template data variables and optionally adding the recipient to the audience. Not idempotent: each call delivers another email, unless the same idempotencyKey is reused within 24 hours (Loops then rejects it with 409).',
     idempotent: false,

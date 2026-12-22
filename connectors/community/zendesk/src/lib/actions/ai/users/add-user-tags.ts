@@ -13,7 +13,7 @@ export const zendeskAddUserTags = createAction({
   description: 'Add tags to a user, keeping existing tags.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds tags to one user and keeps the tags already on them; re-adding an existing tag changes nothing. Returns the full tag list. Requires user tagging to be enabled in the account.',
     idempotent: true,

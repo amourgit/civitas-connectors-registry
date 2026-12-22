@@ -12,7 +12,7 @@ export const listPinsOnBoardSection = createAction({
   displayName: 'List Pins on Board Section',
   description: 'List the Pins saved in one section of a board.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Pins inside a single section of a board. Use it when Pins are grouped into sections and only one group is wanted; use List Pins on Board for the whole board, including Pins that sit in no section. Requires both the board id and the section id from List Board Sections and pages through an opaque bookmark cursor; read-only and idempotent.',
     idempotent: true,

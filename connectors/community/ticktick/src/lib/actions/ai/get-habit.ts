@@ -12,7 +12,7 @@ export const getHabitAction = createAction({
 	description: 'Retrieves a habit by its ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fetches one habit in full by habitId from ticktick_list_habits. Read-only.',
 		idempotent: true,
 	},

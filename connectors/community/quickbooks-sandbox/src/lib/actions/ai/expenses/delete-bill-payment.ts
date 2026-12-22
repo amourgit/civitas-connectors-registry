@@ -12,7 +12,7 @@ export const deleteBillPaymentAction = createAction({
 	description: 'Permanently deletes a bill payment.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one bill payment; it cannot be restored. Reads the latest SyncToken first. The bills it paid become open again; use Void Bill Payment instead to keep the payment on record at zero. Get the id from List Bill Payments.',
 		idempotent: false,

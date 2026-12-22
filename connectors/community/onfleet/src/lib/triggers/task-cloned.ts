@@ -10,7 +10,7 @@ export const taskCloned = createTrigger({
   name: 'task_cloned',
   displayName: 'Task Cloned',
   description: 'Triggers when a task is cloned',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an Onfleet task is duplicated, creating a new task that copies the details of an existing one (commonly used for recurring or retried deliveries). Represents the creation of a cloned task derived from a source task. The payload includes the full cloned task object.',
   },

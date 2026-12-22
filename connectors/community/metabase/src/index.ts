@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { getQuestion } from './lib/actions/get-question';
 import { getQuestionPngPreview } from './lib/actions/get-png-rendering';
 import { getDashboardQuestions } from './lib/actions/get-dashboard';
@@ -13,12 +13,11 @@ import { metabaseAiActions } from './lib/actions/ai';
 
 export { metabaseAuth };
 
-export const metabase = createPiece({
+export const metabase = createConnector({
   displayName: 'Metabase',
   description: 'The simplest way to ask questions and learn from data',
 
   auth: metabaseAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/metabase.png',
   authors: ['AdamSelene', 'abuaboud', 'valentin-mourtialon', 'Kevinyu-alan'],
   actions: [

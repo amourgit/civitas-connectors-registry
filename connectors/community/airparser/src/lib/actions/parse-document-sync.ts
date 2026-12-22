@@ -20,7 +20,7 @@ export const extractDataWaitAction = createAction({
 	displayName: 'Extract Data (Wait for Result)',
 	description: 'Upload a file and wait up to about 60 seconds for the parsed data. Uses Airparser credits.',
 	audience: 'human',
-	aiMetadata: { idempotent: false },
+	usageHints: { idempotent: false },
 	outputSchema: airparserOutputSchemas.sync,
 	props: {
 		inboxId: inboxIdDropdown,

@@ -14,7 +14,7 @@ export const zohoDeskUpdateTaskCommentAction = createAction({
 	description: 'Edits a comment on a task.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: { description: 'Replaces the text of one comment on a task.', idempotent: true },
+	usageHints: { description: 'Replaces the text of one comment on a task.', idempotent: true },
 	props: {
 		orgId: zohoDeskProps.orgId({
 			required: true,

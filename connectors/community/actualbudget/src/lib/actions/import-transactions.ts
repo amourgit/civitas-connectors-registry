@@ -75,7 +75,7 @@ export const importTransactions = createAction({
   description:
     'Imports many transactions into one account. Amounts are integer cents (-1250 = -12.50). Rows whose imported_id was already imported are skipped.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Bulk-imports a JSON array of transactions into one account (account ID from List Accounts). Each row: date (YYYY-MM-DD, required), amount (INTEGER cents, negative = expense, e.g. -1250 for -12.50), optional payee_name, category (ID), notes, imported_id, cleared. Actual runs rules and skips rows whose imported_id was imported before, so set imported_id to make retries safe. Fails when no row is imported; partial row errors are returned in errors. Use Add Transaction for a single transaction.',
     idempotent: false,

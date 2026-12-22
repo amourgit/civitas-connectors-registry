@@ -12,7 +12,7 @@ export const newMessage = createTrigger({
   classification: 'READ',
   displayName: 'New Message',
   description: 'Triggers when a message is published to a topic. Uncached messages are missed.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per new message published to the chosen ntfy topic(s), including scheduled messages when they are delivered and updates sent with a sequence ID; optionally only for given priorities or tags. Clear and delete events do not fire it. Polls the server cache, so uncached messages are missed. If more than 10 MB of messages arrive on any of the topics between two polls, the server returns only the newest ones and cannot return the rest; every run from that poll carries replay_truncated: true.',
   },
@@ -46,14 +46,14 @@ export const newMessage = createTrigger({
   },
   type: TriggerStrategy.POLLING,
   async onEnable(context) {
-    if (context.isRepublish && (await context.store.get<NtfyCursor>(CURSOR_KEY))) {
+    if (context.isResubscribe && (await context.store.get<NtfyCursor>(CURSOR_KEY))) {
       return;
     }
     const cursor = await initialCursor({ auth: context.auth, propsValue: context.propsValue });
     await context.store.put(CURSOR_KEY, cursor);
   },
   async onDisable(context) {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       return;
     }
     await context.store.delete(CURSOR_KEY);

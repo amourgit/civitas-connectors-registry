@@ -10,7 +10,7 @@ export const createSupplierCreditMemoAction = createAction({
 	displayName: 'Create Supplier Credit Memo',
 	description: 'Creates a new supplier credit memo in Workday.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Submits a supplier invoice adjustment (credit memo) against a supplier (by WID) with an adjustment date and control-total amount, plus an optional memo. Use to record a credit owed by a supplier. Not idempotent: each call submits a separate credit memo.',
 		idempotent: false,

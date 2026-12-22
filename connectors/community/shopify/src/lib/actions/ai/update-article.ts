@@ -17,7 +17,7 @@ export const shopifyAiUpdateArticle = createAction({
   displayName: 'Update Blog Article',
   description: 'Change an article\'s title, body, author, tags, image, publish state or blog.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates one blog article and returns it. Only the fields you supply are sent; at least one is required. Sending tags replaces all of the article\'s tags, so send the complete list, or use add_tags / remove_tags for single tags. is_published Yes makes the article visible on the storefront and No hides it. blog_id moves the article to another blog. Repeating the same update leaves the same state. Needs the write_content access scope. To empty the body or remove every tag, set clear_body or clear_tags instead of sending an empty value.',
     idempotent: true,

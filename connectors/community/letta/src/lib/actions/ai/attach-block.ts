@@ -12,7 +12,7 @@ export const lettaAttachBlock = createAction({
   classification: 'WRITE',
   audience: 'ai',
   outputSchema: lettaSchemas.agentBlockLink,
-  aiMetadata: {
+  usageHints: {
     description:
       'Attaches an existing shared memory block to a Letta agent\'s core memory so the agent can read and edit it. Returns the agent\'s resulting block list. Idempotent in intent: attaching an already attached block leaves the same set.',
     idempotent: true,

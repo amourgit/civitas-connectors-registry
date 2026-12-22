@@ -1,7 +1,7 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { ghostAuth } from './lib/auth';
 import { createMember } from './lib/actions/create-member';
 import { createPost } from './lib/actions/create-post';
@@ -83,14 +83,13 @@ import { postScheduled } from './lib/triggers/post-scheduled';
 
 export { ghostAuth };
 
-export const ghostcms = createPiece({
+export const ghostcms = createConnector({
   displayName: 'GhostCMS',
   description: 'Publishing platform for professional bloggers',
 
   auth: ghostAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/ghostcms.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ["kishanprmr","MoShizzle","abuaboud"],
   actions: [
     createMember,

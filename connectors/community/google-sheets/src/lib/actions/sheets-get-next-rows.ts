@@ -12,7 +12,7 @@ export const sheetsGetNextRows = createAction({
 	displayName: 'Get Next Rows (Paginated)',
 	description: 'Get the next group of rows from a worksheet, advancing a stored cursor.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads the next batch of rows from a worksheet, advancing a cursor stored under a memory key so successive runs walk the sheet without reprocessing rows. Use to iterate a large sheet in chunks across flow runs; for a one-shot full read use sheets_get_all_rows. Not idempotent — each non-test call moves the stored cursor forward.',
 		idempotent: false,

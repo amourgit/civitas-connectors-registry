@@ -12,7 +12,7 @@ export const getAgedReceivablesReportAiAction = createAction({
 	description: 'Runs the A/R Aging Summary report.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs the A/R Aging Summary report: what each customer owes, totalled per aging bucket (current, 1-30, 31-60 days and so on). Pick Get Aged Receivable Detail Report for the individual invoices. Returns QuickBooks\' report body: Header, Columns and nested Rows.',
 		idempotent: true,

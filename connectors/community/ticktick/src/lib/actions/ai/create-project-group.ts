@@ -12,7 +12,7 @@ export const createProjectGroupAction = createAction({
 	description: 'Creates a new project group (folder).',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a project group and returns it with its id. Not idempotent: check ticktick_list_project_groups first to avoid duplicates.',
 		idempotent: false,

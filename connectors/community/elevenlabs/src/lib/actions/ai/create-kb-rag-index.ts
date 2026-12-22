@@ -12,7 +12,7 @@ export const createKbRagIndex = createAction({
   description: 'Build a RAG index for a document',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Starts building a RAG index for a knowledge base document with the chosen embedding model and returns the index. Poll Get KB Document RAG Indexes until its status is succeeded. Re-running for the same model returns the existing index.',
     idempotent: true,
   },

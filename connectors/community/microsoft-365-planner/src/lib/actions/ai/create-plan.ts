@@ -13,7 +13,7 @@ export const createPlanAiAction = createAction({
   description: 'Creates a Planner plan owned by a Microsoft 365 group.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Planner plan owned by a Microsoft 365 group (Group ID from List Groups). The signed-in user must be a member of the group. Each call creates another plan.',
     idempotent: false,

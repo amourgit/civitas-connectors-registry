@@ -16,7 +16,7 @@ export const createCommitCommentAction = createAction({
   description: 'Adds a comment to a commit, optionally on a line of a file.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Posts a comment on a GitLab commit, either on the whole commit or on one line of a changed file (set File Path, Line and Line Type together; the line must be part of that commit's diff, otherwise GitLab posts it as a general comment and lineAnchored is false). Not idempotent: each call posts a new comment.",
     idempotent: false,

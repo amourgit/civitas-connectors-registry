@@ -10,7 +10,7 @@ export const getResultAction = createAction({
   displayName: 'Get Result',
   description: 'Fetches the result of a request that was still running when its step stopped.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch the result of an earlier Datalab request by its request_id, for when a Datalab action returned completed=false or failed with "still processing". Needs the same operation that created the request. Polls once and returns completed=false if Datalab is still working, so call it again later; reading a result does not spend Datalab credits, and results are deleted about a day after they finish.',
     idempotent: true,

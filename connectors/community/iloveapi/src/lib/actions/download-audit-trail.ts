@@ -12,7 +12,7 @@ export const downloadAuditTrailAction = createAction({
     'Download the audit-trail PDF for a completed signature request. Useful for compliance and dispute resolution.',
   audience: 'both',
   outputSchema: iloveSchemas.signatureDownload,
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch the audit-trail PDF (the legal evidence/event log) for a completed signature request, identified by its requester token, for compliance and dispute resolution. Read-only retrieval, safe to repeat; to get the actual signed documents use Download Signed Files instead.',
     idempotent: true,

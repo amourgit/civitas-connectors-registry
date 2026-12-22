@@ -14,7 +14,7 @@ export const generateWeeklyReportAction = createAction({
 	description: 'Tracked time per day of the week, by project or user.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns tracked time per day for a period, as a grid by project or by user, with daily totals. Use it for weekly timesheet overviews.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const sendCreditMemoAction = createAction({
 	description: 'Emails a credit memo to the customer.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Emails one credit memo as a PDF, to Send To or, when empty, to the billing email on the credit memo. Each call sends another email. Get the id from List Credit Memos.',
 		idempotent: false,

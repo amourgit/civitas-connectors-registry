@@ -14,7 +14,7 @@ export const createWorkspaceAction = createAction({
 	description: 'Creates a new workspace.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new Clockify workspace owned by the connected user, in the same organization as the active workspace unless Organization ID is set, and returns it with its new ID. Clockify has no API to delete a workspace, so only call this when a new workspace is really wanted. Not idempotent: each call creates another workspace.',
 		idempotent: false,

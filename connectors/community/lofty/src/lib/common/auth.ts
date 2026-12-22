@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const loftyAuth = PieceAuth.SecretText({
+export const loftyAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'API Key for Lofty',
   required: true,

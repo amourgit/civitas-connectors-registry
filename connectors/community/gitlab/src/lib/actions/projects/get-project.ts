@@ -11,7 +11,7 @@ export const getProjectAction = createAction({
   description: 'Gets one project by ID or full path.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one GitLab project by numeric ID or full path (group/project): name, numeric ID, namespace, default branch, visibility, archived flag, stars, forks and clone URLs. Use it to turn a path into the numeric project ID.',
     idempotent: true,
   },

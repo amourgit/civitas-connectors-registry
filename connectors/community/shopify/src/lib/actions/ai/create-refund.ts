@@ -17,7 +17,7 @@ export const shopifyAiCreateRefund = createAction({
   displayName: 'Create Refund',
   description: 'Refund money and/or line items on an order.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves money back to the customer: creates a refund on an order for the given line items, shipping and refund transactions. Run calculate_refund first and pass its suggested transactions (parent transaction id, gateway, amount) and line items. When calculate_refund shows a presentment_currency_code different from the shop currency_code, pass the presentment amounts (presentment_amount, presentment_shipping_amount) and set currency to that presentment code. The customer is emailed only if notify is on. Generate your own idempotency_key (for example a UUID) on the first call and pass the same key again on every retry after an error or timeout so Shopify does not refund twice; the key used is returned and is included in any error message.',
     idempotent: false,

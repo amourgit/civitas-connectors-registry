@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { quickbooksDesktopConductorAuth } from '../auth';
 import { ConductorAuth } from '../common/client';
@@ -6,7 +6,7 @@ import { fetchAllUpdatedSince } from '../common/polling';
 import { ConductorInvoice, flattenInvoice } from '../common/invoices';
 import { newOrUpdatedInvoiceTriggerOutputSchema } from '../output-schemas';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof quickbooksDesktopConductorAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof quickbooksDesktopConductorAuth>, Record<string, never>> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ auth, lastFetchEpochMS }) => {
     const conductorAuth: ConductorAuth = { secretKey: auth.props.secretKey, endUserId: auth.props.endUserId };
@@ -28,7 +28,7 @@ export const newOrUpdatedInvoiceTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New or Updated Invoice',
   description: 'Fires when an invoice is created or updated (e.g. line items, balance, or payment status changed) in QuickBooks Desktop. One event per invoice change, not create-only.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an invoice is created or changed in QuickBooks Desktop, emitting the current invoice record. Fires on every update to a matching invoice, not just its creation — a flow reacting only to brand-new invoices should check whether created_at and updated_at are close together. Polls every ~5 minutes; if the QuickBooks Desktop machine is off or asleep at poll time, the poll fails visibly (Conductor returns a connection error) rather than silently returning zero results.',
   },
   props: {},

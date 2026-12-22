@@ -14,7 +14,7 @@ export const zohoDeskListContactHelpCentersAction = createAction({
 	description: "Lists a contact's status in each help center.",
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists one contact's membership status in each help center (invited, active, pending approval), with the help center IDs.",
 		idempotent: true,

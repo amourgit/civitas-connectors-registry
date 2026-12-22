@@ -16,7 +16,7 @@ export const emailContactAction = createAction({
   description: 'Sends an email to a Zoho Books contact.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends an email to a contact, optionally with its customer statement PDF attached. Get Contact Email Content returns the default recipients, subject and body to reuse; use Email Contact Statement to pick the statement period. Each call sends an email.',
     idempotent: false,

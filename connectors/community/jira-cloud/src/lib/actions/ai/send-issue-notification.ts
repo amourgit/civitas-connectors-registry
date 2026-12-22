@@ -12,7 +12,7 @@ export const sendIssueNotificationAiAction = createAction({
 	displayName: 'Send Issue Notification',
 	description: 'Sends an email notification about an issue.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Send a custom email notification about an issue to its reporter, assignee, watchers, voters, specific users (by account ID) or groups (by group ID). At least one recipient must be selected. Jira queues the email, so delivery is not confirmed. Not idempotent: every call sends another email.',
 		idempotent: false,

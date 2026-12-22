@@ -13,7 +13,7 @@ export const listChatMessagesAction = createAction({
 	description: 'Lists the chat messages of a chatflow, with optional filters.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the user and bot messages of one chatflow. Filter by chat, session, chat type, date range or feedback type. Returns each message `id` (the `messageId` for Create Feedback) and its `chatId`.',
 		idempotent: true,

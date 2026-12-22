@@ -12,7 +12,7 @@ export const importFileAction = createAction({
   displayName: 'Import File (.pbix)',
   description: 'Uploads a Power BI Desktop (.pbix), Excel (.xlsx), or RDL file into a workspace, creating a new dataset and report.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Imports a .pbix, .xlsx, or .rdl file into a Power BI workspace, publishing it as a new dataset (and report, unless skipped). Use this to deploy a report/dataset built elsewhere. Not idempotent unless Name Conflict is set to Abort or Overwrite: by default a repeated call creates another copy.',
     idempotent: false,
   },

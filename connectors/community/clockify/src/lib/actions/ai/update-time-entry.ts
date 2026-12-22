@@ -14,7 +14,7 @@ export const updateTimeEntryAction = createAction({
 	description: 'Updates a time entry.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates a time entry start, end, description, project, task, tags or billable flag. Only the fields you set change: the action reads the entry and sends the rest back, because Clockify clears any field left out. Locked (approved) entries cannot be changed.',
 		idempotent: true,

@@ -1,17 +1,16 @@
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { convertJsonToXml } from './lib/actions/convert-json-to-xml';
 import { convertXmlToJson } from './lib/actions/convert-xml-to-json';
 import { createXml } from './lib/actions/create-xml';
 
-export const xml = createPiece({
+export const xml = createConnector({
   displayName: 'XML',
   description: 'Extensible Markup Language for storing and transporting data',
 
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/xml.png',
-  categories: [PieceCategory.CORE],
-  auth: PieceAuth.None(),
+  categories: [ConnectorCategory.CORE],
+  auth: ConnectorAuth.None(),
   authors: ["Willianwg","kishanprmr","AbdulTheActivePiecer","khaledmashaly","abuaboud"],
   actions: [convertJsonToXml, convertXmlToJson, createXml],
   triggers: [],

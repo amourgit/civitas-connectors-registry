@@ -14,7 +14,7 @@ export const aiCreateChange = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: freshserviceSchemas.change,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Freshservice change request. Requires a subject, description, numeric requester_id (from Find Requester) and ISO 8601 planned_start_date and planned_end_date (end after start). Status, priority, impact, risk and change type default to 1 when not given. Agent, group and department ids come from List Agents, List Groups and List Departments. Not idempotent — every call creates a new change.',
     idempotent: false,

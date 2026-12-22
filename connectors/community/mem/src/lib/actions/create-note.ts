@@ -10,7 +10,7 @@ export const createNoteAction = createAction({
   displayName: 'Create Note',
   description: 'Create a Markdown note in Mem, optionally adding it to existing collections.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a Markdown note in Mem; the first line of content becomes the title. Optionally links it to existing collections given by ID (UUID) or exact title (case-insensitive); titles that match no collection are ignored and no collection is created. Use List Collections or Search Collections to find collection IDs. Not idempotent: each call creates a new note, and a reused Note ID fails with 409.',
     idempotent: false,
   },

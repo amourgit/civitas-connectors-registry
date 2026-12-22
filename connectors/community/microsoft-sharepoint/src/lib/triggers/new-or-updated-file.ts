@@ -4,7 +4,7 @@ import {
 	TriggerStrategy,
 	Property,
 	DropdownOption,
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { getGraphBaseUrl } from '../common/microsoft-cloud';
@@ -20,7 +20,7 @@ type Props = {
 	folderId: string;
 };
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof microsoftSharePointAuth>, Props> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof microsoftSharePointAuth>, Props> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	items: async ({ auth, propsValue, lastFetchEpochMS }) => {
 		const { siteId, driveId, folderId } = propsValue;
@@ -95,7 +95,7 @@ export const newOrUpdatedFileTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New or Updated File',
 	description: 'Triggers when a file is created or updated in a given folder.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a file is created or modified directly inside one monitored folder of a SharePoint drive, based on its last-modified time (polling). Each event represents a file that is new or whose contents/metadata changed; choose this over New File in Folder when edits to existing files should also trigger.',
 	},
 	props: {

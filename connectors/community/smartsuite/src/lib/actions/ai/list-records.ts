@@ -11,7 +11,7 @@ export const listRecordsAi = createAction({
 	displayName: 'List Records (by Table ID)',
 	description: 'Lists one page of records from a table, with an optional filter and sort.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns one page of records from a SmartSuite table, keyed by field slug, plus total and hasMore. Filter is SmartSuite filter JSON, for example {"operator":"and","fields":[{"field":"status","comparison":"is","value":"complete"}]}; sort is an array like [{"field":"first_created","direction":"desc"}]. Use Get Table Schema (by ID) to learn field slugs. Page with offset. Read-only and idempotent.',
 		idempotent: true,
 	},

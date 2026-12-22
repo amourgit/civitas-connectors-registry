@@ -13,7 +13,7 @@ export const callProcedure = createAction({
   description: 'Calls a stored procedure and returns its result sets and OUT parameters.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Calls a stored procedure. Arguments are the values for its IN and INOUT parameters in order, skipping OUT parameters; returns every result set it selects, the affected-row count and the final OUT and INOUT values by name. Procedure names and parameters come from List Routines. Not idempotent: the effect depends on the procedure.',
     idempotent: false,
   },

@@ -16,7 +16,7 @@ export const followAccount = createAction({
   displayName: 'Follow Account',
   description: 'Follow an account, or send a follow request to a locked account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Follows an account as the connected account (for a locked account this sends a follow request); the target is notified. Calling it again on an account you already follow does not error and just updates the boost, notification and language options. Returns the relationship.',
     idempotent: true,

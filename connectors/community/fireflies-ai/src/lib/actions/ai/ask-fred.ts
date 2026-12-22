@@ -12,7 +12,7 @@ export const askFredAction = createAction({
   displayName: 'Ask Fred',
   description: 'Asks Fireflies AI (AskFred) a question about one meeting or a set of meetings.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Asks Fireflies\' own AI (AskFred) a question about one meeting (Meeting ID) or about meetings matched by date range, organizers, participants, channels or meeting IDs (default: the last 30 days). Spends Fireflies AI credits and saves a new AskFred thread each call. Prefer Get Meeting Summary or Get Meeting Transcript when you can answer from the text yourself.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const githubGetCommitAction = createAction({
   displayName: 'Get Commit (Agent)',
   description: 'Fetches a single commit including its file changes.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single commit (GET /repos/{owner}/{repo}/commits/{ref}) by SHA, branch, or tag, including its files, stats, and parents. Resolve refs via List Commits or List Branches. Read-only and idempotent.',
     idempotent: true,

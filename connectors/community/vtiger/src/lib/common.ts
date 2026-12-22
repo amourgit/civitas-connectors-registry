@@ -1,6 +1,6 @@
 import { HttpMethod } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   DropdownState,
   DynamicPropsValue,
   Property,
@@ -445,7 +445,7 @@ const STATIC_LABELS: Record<string, (record: Record<string, unknown>) => string>
 export const DROPDOWN_RECORD_CAP = 100;
 export const FIELD_PROP_CAP = 30;
 
-export type VTigerAuthValue = AppConnectionValueForAuthProperty<typeof vtigerAuth>;
+export type VTigerAuthValue = CredentialValueForAuthProperty<typeof vtigerAuth>;
 
 export interface Field {
   name: string;

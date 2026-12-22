@@ -13,7 +13,7 @@ export const zendeskListUserFields = createAction({
   description: 'List the custom user fields.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists custom user fields with their keys, types and options, for user_fields on Create User and Update User.',
     idempotent: true,

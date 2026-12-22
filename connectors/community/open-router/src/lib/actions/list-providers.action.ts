@@ -11,7 +11,7 @@ export const listProvidersAction = createAction({
   auth: openRouterAuth,
   displayName: 'List Providers',
   description: 'Lists the upstream AI model providers routed through OpenRouter.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every upstream provider OpenRouter can route requests to (e.g. Azure, CoreWeave, Cerebras), with headquarters and policy links. Use it to see which providers exist before restricting a model to specific providers with provider routing options. Safe to retry: read-only.',
     idempotent: true,

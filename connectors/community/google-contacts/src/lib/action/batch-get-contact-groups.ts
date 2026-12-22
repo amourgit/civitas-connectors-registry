@@ -12,7 +12,7 @@ export const googleContactsBatchGetContactGroupsAction = createAction({
   displayName: 'Batch Get Contact Groups',
   description: 'Read up to 200 contact groups in one call by their resource names.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads up to 200 Google Contacts groups in one call from a list of opaque resourceNames, returning succeeded and failed collections. Use it instead of repeated Get Contact Group calls; a whole-call success can still contain per-group failures, so always read the failed collection. Resolve the resource names with List Contact Groups. Read-only and safe to retry.',
     idempotent: true,

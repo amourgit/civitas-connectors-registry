@@ -12,7 +12,7 @@ export const getFile = createAction({
 	displayName: 'Get File',
 	description: 'Get the details of an uploaded file.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the metadata of one uploaded file by UUID: name, purpose, size, MIME type, source and creation time. It does not return the content; use Download File for that. Get file ids from List Files or Upload File. Read-only; safe to retry.',
 		idempotent: true,

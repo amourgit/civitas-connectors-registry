@@ -13,7 +13,7 @@ export const aiStartClock = createAction({
   description: 'Starts the Clockodo stopwatch for a customer and service',
   audience: 'ai',
   outputSchema: clockodoOutputSchemas.entry,
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts the Clockodo stopwatch for the connection user on a numeric customer id and service id, optionally a project id, description and billable ("yes"/"no"), and returns the running entry (stop it with Stop Clock). Starting stops any clock that is already running (its entry ends at this start time), so check Get Running Clock first. Not idempotent: each call starts a new entry.',
     idempotent: false,

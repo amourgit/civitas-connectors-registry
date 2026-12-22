@@ -57,8 +57,8 @@ function createStore() {
     }
 }
 
-function createContext({ propsValue, isRepublish = false, store }: { propsValue: Record<string, unknown>, isRepublish?: boolean, store: ReturnType<typeof createStore> }) {
-    return { auth: { type: 'SECRET_TEXT', secret_text: 'token' }, propsValue, store, isRepublish, files: { write: async () => 'url' }, setSchedule: () => undefined }
+function createContext({ propsValue, isResubscribe = false, store }: { propsValue: Record<string, unknown>, isResubscribe?: boolean, store: ReturnType<typeof createStore> }) {
+    return { auth: { type: 'SECRET_TEXT', secret_text: 'token' }, propsValue, store, isResubscribe, files: { write: async () => 'url' }, setSchedule: () => undefined }
 }
 
 function ids({ events }: { events: unknown[] }): string[] {
@@ -119,7 +119,7 @@ describe('QA probes: Front event poller', () => {
         expect(ids({ events: await trigger.run(createContext({ propsValue, store })) })).toEqual(['live'])
         addEvent({ id: 'while_off_1' })
         addEvent({ id: 'while_off_2' })
-        await trigger.onEnable({ ...createContext({ propsValue, store }), isRepublish: undefined })
+        await trigger.onEnable({ ...createContext({ propsValue, store }), isResubscribe: undefined })
         addEvent({ id: 'after_on' })
         expect(ids({ events: await trigger.run(createContext({ propsValue, store })) })).toEqual(['after_on'])
     })

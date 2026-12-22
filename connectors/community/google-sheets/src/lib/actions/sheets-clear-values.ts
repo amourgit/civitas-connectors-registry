@@ -11,7 +11,7 @@ export const sheetsClearValues = createAction({
 	displayName: 'Clear Cell Range',
 	description: 'Clear the contents of one or more rows without removing the rows themselves.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Clears the contents of one or more rows over an A1 range without removing the rows themselves (formatting and references stay stable). Use to blank cells while keeping row structure; to remove rows entirely use sheets_delete_multiple_rows, and to drop a whole tab\'s data use the structural delete atomics. Safe to retry — re-clearing an empty range is a no-op.',
 		idempotent: true,

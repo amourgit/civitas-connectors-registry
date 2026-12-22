@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { microsoftCloudProperty } from './common/microsoft-cloud';
 
 const authDesc = `
@@ -15,7 +15,7 @@ If you'd like to use your own custom Azure app instead of the default app, follo
 
 Leave **Tenant ID** as \`common\` for the default multi-tenant flow, or set it to your Directory (tenant) ID (a GUID) / \`<tenant>.onmicrosoft.com\` domain if your app registration is single-tenant.`;
 
-export const microsoftSharePointAuth = PieceAuth.OAuth2({
+export const microsoftSharePointAuth = ConnectorAuth.OAuth2({
   description: authDesc,
   props: {
     cloud: microsoftCloudProperty,

@@ -13,7 +13,7 @@ export const createTopicAction = createAction({
 	description: 'Creates a subscription topic, optionally under a product.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a subscription topic contacts can subscribe to, and returns its topic_id. Needs topic management on the account. Not idempotent, and topics cannot be deleted through the API.',
 		idempotent: false,

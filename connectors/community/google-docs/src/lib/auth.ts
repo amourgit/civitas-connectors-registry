@@ -1,5 +1,5 @@
-import { AppConnectionValueForAuthProperty, PieceAuth, Property } from '@civitas/connector-sdk';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, ConnectorAuth, Property } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { JWT, OAuth2Client } from 'google-auth-library';
 
 export const googleDocsScopes = [
@@ -9,13 +9,13 @@ export const googleDocsScopes = [
 	'email',
 ];
 
-export const googleDocsAuth = [PieceAuth.OAuth2({
+export const googleDocsAuth = [ConnectorAuth.OAuth2({
 	description: '',
 	authUrl: 'https://accounts.google.com/o/oauth2/auth',
 	tokenUrl: 'https://oauth2.googleapis.com/token',
 	required: true,
 	scope: googleDocsScopes,
-}), PieceAuth.CustomAuth({
+}), ConnectorAuth.CustomAuth({
 	displayName: 'Service Account (Advanced)',
 	description: `Connect with a Google Cloud service account.
 
@@ -40,7 +40,7 @@ export const googleDocsAuth = [PieceAuth.OAuth2({
 	validate: async ({ auth }) => {
 		try {
 			await getAccessToken({
-				type: AppConnectionType.CUSTOM_AUTH,
+				type: CredentialType.CUSTOM_AUTH,
 				props: { ...auth },
 			});
 		} catch (e) {
@@ -55,10 +55,10 @@ export const googleDocsAuth = [PieceAuth.OAuth2({
 	},
 })];
 
-export type GoogleDocsAuthValue = AppConnectionValueForAuthProperty<typeof googleDocsAuth>;
+export type GoogleDocsAuthValue = CredentialValueForAuthProperty<typeof googleDocsAuth>;
 
 export async function createGoogleClient(auth: GoogleDocsAuthValue): Promise<OAuth2Client> {
-	if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+	if (auth.type === CredentialType.CUSTOM_AUTH) {
 		let serviceAccount;
 		try {
 			serviceAccount = JSON.parse(auth.props.serviceAccount);
@@ -78,7 +78,7 @@ export async function createGoogleClient(auth: GoogleDocsAuthValue): Promise<OAu
 }
 
 export const getAccessToken = async (auth: GoogleDocsAuthValue): Promise<string> => {
-	if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+	if (auth.type === CredentialType.CUSTOM_AUTH) {
 		const googleClient = await createGoogleClient(auth);
 		const response = await googleClient.getAccessToken();
 		if (response.token) {

@@ -12,7 +12,7 @@ export const listFollowers = createAction({
   displayName: 'List Followers',
   description: 'List the accounts following the connected account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the accounts that follow the connected account, newest first. Pinterest returns only a username and account type per follower, so use Get User Account for richer profile data. Use List Following for the accounts this account follows instead. Pages through an opaque bookmark cursor, so a large audience needs several calls. Read-only and idempotent.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const getTimeEntryAction = createAction({
 	description: 'Gets a time entry by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one Clockify time entry by ID: description, start, end and duration, user, project, task, tags and billable flag.',
 		idempotent: true,

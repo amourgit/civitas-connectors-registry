@@ -14,7 +14,7 @@ export const deleteFeedAction = createAction({
   description: 'Permanently deletes an add-on feed.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes an add-on feed; there is no trash. To stop a feed without losing it, use Update Feed with Active "false". Feed ids come from List Feeds.',
     idempotent: false,

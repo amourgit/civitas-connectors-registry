@@ -11,7 +11,7 @@ export const aiSendReply = createAction({
   displayName: 'Send Reply (by ID)',
   description: 'Sends a reply in a conversation identified by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a customer-facing reply to an existing Help Scout conversation; unless draft is "yes" Help Scout emails it to the customer. Identify the recipient by customerId or customerEmail (use the conversation primaryCustomer from Get Conversation). Use Add Note instead for internal-only text. Not idempotent: each call sends another reply.',
     idempotent: false,

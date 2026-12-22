@@ -1,13 +1,12 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { orimonAuth } from './lib/common/auth';
 import { sendMessage } from './lib/actions/send-message';
 import { newLead } from './lib/triggers/new-lead';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const orimon = createPiece({
+export const orimon = createConnector({
   displayName: 'Orimon',
   auth: orimonAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/orimon.png',
   authors: ['sanket-a11y'],
   actions: [

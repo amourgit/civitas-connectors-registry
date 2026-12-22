@@ -12,7 +12,7 @@ export const linearAttachmentGetAtomic = createAction({
   displayName: 'Get Attachment (AI)',
   description: 'Get one issue attachment (link) by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Linear issue attachment by ID: its URL, title, subtitle, source type and the issue it belongs to. Use to inspect a link attached to an issue; to fetch the bytes of a file uploaded into Linear, use Download Linear Upload with the uploads.linear.app URL instead. Read-only and idempotent.',
     idempotent: true,

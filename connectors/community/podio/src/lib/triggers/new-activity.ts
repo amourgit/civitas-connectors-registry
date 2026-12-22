@@ -9,7 +9,7 @@ export const newActivityTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Status',
   description: 'Fires when a new status is created in a workspace stream',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new status update is posted to the selected Podio workspace (space) stream, via a status.create webhook on that space. Represents a newly shared status update.',
   },
   props: {

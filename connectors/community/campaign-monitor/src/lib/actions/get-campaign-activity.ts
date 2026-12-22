@@ -12,7 +12,7 @@ export const getCampaignActivityAction = createAction({
   displayName: 'Get Campaign Activity',
   description: 'Returns one page of recipients, opens, clicks or bounces.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of per-subscriber activity for a sent Campaign Monitor campaign. Activity Type picks the report: recipients (who it was sent to), opens, clicks (with the clicked URL), bounces (with bounce type and reason) or unsubscribes. Since Date limits opens, clicks, bounces and unsubscribes to events on or after that day and is ignored for recipients. The output includes PageNumber, NumberOfPages and TotalNumberOfRecords; request the next Page to read further. Page size is clamped to 10-1000. Read-only and idempotent.',
     idempotent: true,

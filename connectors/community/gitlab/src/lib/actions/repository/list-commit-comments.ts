@@ -15,7 +15,7 @@ export const listCommitCommentsAction = createAction({
   description: 'Lists the comments on a commit.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists comments on a GitLab commit, including line comments with their file path and line. Returns one page plus nextPage/hasMore.',
     idempotent: true,

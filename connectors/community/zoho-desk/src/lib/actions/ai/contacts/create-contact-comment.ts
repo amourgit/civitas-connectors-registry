@@ -14,7 +14,7 @@ export const zohoDeskCreateContactCommentAction = createAction({
 	description: 'Adds a comment to a contact.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds an internal comment to one contact. Not idempotent: each call adds another comment.',
 		idempotent: false,

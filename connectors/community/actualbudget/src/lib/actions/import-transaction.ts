@@ -23,7 +23,7 @@ export const importTransaction = createAction({
   description:
     'Adds one transaction to an account. Actual runs your rules on it and skips it when the Imported ID was already imported.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Builder version of Add Transaction with account and category dropdowns. Adds one transaction; skipped as a duplicate when the Imported ID was imported before. Not idempotent without an Imported ID.',
     idempotent: false,

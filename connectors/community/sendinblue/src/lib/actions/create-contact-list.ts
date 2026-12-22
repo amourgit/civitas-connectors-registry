@@ -12,7 +12,7 @@ export const createContactList = createAction({
 	displayName: 'Create Contact List',
 	description: 'Create a new contact list in Brevo.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new Brevo contact list inside a folder and returns its numeric id. Use List Contact Lists first to find a folder id if you do not already know one. Not idempotent — calling this again with the same name creates another list, Brevo does not dedupe by name.',
 		idempotent: false,

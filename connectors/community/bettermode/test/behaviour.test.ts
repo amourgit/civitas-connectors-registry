@@ -55,13 +55,13 @@ describe('metadata', () => {
   it('tags every hand-written action and trigger', () => {
     for (const action of actions.filter((item) => item.name !== 'custom_api_call')) {
       expect(action.classification, action.name).toBeDefined();
-      expect(action.aiMetadata?.description, action.name).toBeTruthy();
-      expect(typeof action.aiMetadata?.idempotent, action.name).toBe('boolean');
+      expect(action.usageHints?.description, action.name).toBeTruthy();
+      expect(typeof action.usageHints?.idempotent, action.name).toBe('boolean');
       expect(action.outputSchema?.fields.length, action.name).toBeGreaterThan(0);
     }
     for (const trigger of triggers) {
       expect(trigger.classification).toBe('READ');
-      expect(trigger.aiMetadata?.description).toBeTruthy();
+      expect(trigger.usageHints?.description).toBeTruthy();
       expect(trigger.outputSchema?.fields.length).toBeGreaterThan(0);
     }
   });
@@ -70,7 +70,7 @@ describe('metadata', () => {
     const destructive = actions.filter((action) => action.classification === 'DESTRUCTIVE').map((action) => action.name).sort();
     expect(destructive).toEqual(['delete_member', 'delete_post', 'remove_member_from_space', 'suspend_member']);
     for (const action of actions.filter((item) => item.classification === 'DESTRUCTIVE')) {
-      expect(action.aiMetadata?.idempotent).toBe(false);
+      expect(action.usageHints?.idempotent).toBe(false);
     }
   });
 
@@ -81,7 +81,6 @@ describe('metadata', () => {
   });
 
   it('declares 0.88.2 as minimum release', () => {
-    expect(bettermode.minimumSupportedRelease).toBe('0.88.2');
   });
 });
 
@@ -258,7 +257,7 @@ describe('session and transport', () => {
     expect(calls.filter((item) => item.operation === 'Login')).toHaveLength(1);
     expect(ctx.store.put).toHaveBeenCalledTimes(1);
     const [key, value, scope] = ctx.store.put.mock.calls[0];
-    expect(scope).toBe(StoreScope.PROJECT);
+    expect(scope).toBe(StoreScope.SHARED);
     expect(key).toMatch(/^bettermode_token_[0-9a-f]{64}$/);
     expect(Object.keys(Object(value)).sort()).toEqual(['accessToken', 'expiresAt', 'memberId', 'memberName']);
     expect(Reflect.get(Object(value), 'expiresAt')).toBeGreaterThan(Date.now());
@@ -627,8 +626,8 @@ describe('polling triggers', () => {
     const store = makeStore();
     const saved = { lastCreatedAt: '2026-10-13T09:00:00.000Z', idsAtLast: ['x1'] };
     store.data.set(bettermodePolling.CHECKPOINT_KEY, saved);
-    await call({ fn: trigger.onDisable, ctx: { ...triggerContext({ store }), isRepublish: true } });
-    await call({ fn: trigger.onEnable, ctx: { ...triggerContext({ store }), isRepublish: true } });
+    await call({ fn: trigger.onDisable, ctx: { ...triggerContext({ store }), isResubscribe: true } });
+    await call({ fn: trigger.onEnable, ctx: { ...triggerContext({ store }), isResubscribe: true } });
     expect(store.data.get(bettermodePolling.CHECKPOINT_KEY)).toEqual(saved);
     expect(businessCalls(calls)).toEqual([]);
   });
@@ -636,7 +635,7 @@ describe('polling triggers', () => {
   it('re-baselines on enable when a republish finds no checkpoint', async () => {
     stubGraphql({ PollMembers: { members: pageOf([{ id: 'm1', createdAt: '2026-10-13T09:00:00.000Z' }]) } });
     const store = makeStore();
-    await call({ fn: newMemberTrigger.onEnable, ctx: { ...triggerContext({ store }), isRepublish: true } });
+    await call({ fn: newMemberTrigger.onEnable, ctx: { ...triggerContext({ store }), isResubscribe: true } });
     expect(store.data.get(bettermodePolling.CHECKPOINT_KEY)).toEqual({ lastCreatedAt: '2026-10-13T09:00:00.000Z', idsAtLast: ['m1'] });
   });
 

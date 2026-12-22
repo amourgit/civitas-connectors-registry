@@ -13,7 +13,7 @@ export const getDefaultLayoutAction = createAction({
   description: 'Gets the default badge or relationship layout Podio generates for an app.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the default badge or relationship layout Podio generates for an app, ignoring any customization; Get Layout returns the layout in use. The app id comes from List Apps or Get App.',
     idempotent: true,

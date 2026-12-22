@@ -12,7 +12,7 @@ export const updateSubscriberAction = createAction({
 	displayName: 'Update Subscriber',
 	description: `Updates a subscriber's name, phone, email, gender or opt-ins.`,
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates the system fields of an existing ManyChat subscriber by subscriber ID: first and last name, phone, email, gender and SMS/email opt-in. Only the fields you give are sent. Phone needs SMS Opt-in, email needs Email Opt-in (No stores the address without opting in; an address cannot be removed), and SMS Opt-in yes needs a Consent Phrase. For custom fields use "Set Subscriber Custom Fields"; for tags use "Add Tag to Subscriber". Repeating the same update leaves the same state.',
 		idempotent: true,

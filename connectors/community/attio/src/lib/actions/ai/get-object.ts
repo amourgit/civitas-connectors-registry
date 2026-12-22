@@ -13,7 +13,7 @@ export const attioGetObjectAction = createAction({
 	description: 'Gets an object by its slug or ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one object by slug or ID, with its singular and plural names.',
 		idempotent: true,
 	},

@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { acknowledgeAlertAction } from './lib/actions/acknowledge-alert';
 import { addNoteAction } from './lib/actions/add-note';
 import { addResponderAction } from './lib/actions/add-responder';
@@ -19,13 +19,12 @@ import { updateAlertAction } from './lib/actions/update-alert';
 import { jsmOpsAuth } from './lib/auth';
 import { newAlertTrigger } from './lib/triggers/new-alert';
 
-export const jsmOperations = createPiece({
+export const jsmOperations = createConnector({
     displayName: 'Jira Service Management Operations',
     description:
         'Opsgenie alerts in Jira Service Management: create, acknowledge, close and route on-call alerts, and see who is on call.',
-    minimumSupportedRelease: '0.88.2',
     logoUrl: 'https://cdn.activepieces.com/pieces/jira.png',
-    categories: [PieceCategory.DEVELOPER_TOOLS],
+    categories: [ConnectorCategory.DEVELOPER_TOOLS],
     auth: jsmOpsAuth,
     authors: ['OdaiAhmed99'],
     actions: [

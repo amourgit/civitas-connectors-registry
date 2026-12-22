@@ -13,7 +13,7 @@ export const listRatingsAction = createAction({
   description: 'Gets every enabled rating type on an object with its counts and users.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads all ratings on one Podio object, grouped by each rating type enabled on it, with the count and users per value. For one rating type with its fivestar average use Get Ratings; for just the like count use Get Like Count.',
     idempotent: true,

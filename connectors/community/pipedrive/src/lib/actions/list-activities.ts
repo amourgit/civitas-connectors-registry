@@ -12,7 +12,7 @@ export const listActivitiesAction = createAction({
 	displayName: 'List Activities',
 	description: 'Lists one page of activities, optionally filtered.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one bounded page of activities filtered by deal, lead, person, organization, owner, done state or update time; pass next_cursor back as Cursor for the next page. Use this to see what is scheduled or done for a record; Find Activity instead does an exact match on one chosen field. Read-only and safe to retry.',
 		idempotent: true,

@@ -11,7 +11,7 @@ export const getDatasetItems = createAction({
   description: 'Retrieves items from a dataset.',
   audience: 'human',
   outputSchema: getDatasetItemsActionOutputSchema,
-  aiMetadata: { description: 'Reads the stored result rows from an Apify dataset by dataset ID, with optional offset/limit paging. Use this to fetch the scraped/extracted output of an actor or task run once you know its dataset ID. Read-only and idempotent; it returns existing items without modifying them.', idempotent: true },
+  usageHints: { description: 'Reads the stored result rows from an Apify dataset by dataset ID, with optional offset/limit paging. Use this to fetch the scraped/extracted output of an actor or task run once you know its dataset ID. Read-only and idempotent; it returns existing items without modifying them.', idempotent: true },
   props: {
     datasetId: Property.Dropdown({
       auth: apifyAuth,

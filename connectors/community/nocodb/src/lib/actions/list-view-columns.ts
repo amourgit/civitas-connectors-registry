@@ -11,7 +11,7 @@ export const listViewColumnsAction = createAction({
 	displayName: 'List View Columns',
 	description: 'Returns the columns configured on the given view, with their view-scoped column IDs.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists a view\'s columns along with their visibility, order, and view-scoped column ID. That ID is required by Update View Column and is different from the table column ID returned by Get Table Schema. Idempotent read-only query.',
 		idempotent: true,

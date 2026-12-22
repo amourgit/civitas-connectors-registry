@@ -9,7 +9,7 @@ export const splitCsvAction = createAction({
   classification: 'READ',
   displayName: 'Split CSV',
   description: 'Splits CSV text into smaller CSVs with a set number of rows each.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Splits CSV text into chunks of a fixed number of rows (1 to 10,000), each chunk a complete CSV that repeats the header row by default, so a Loop can send or upload them one batch at a time. Pick this for data that fits in memory (up to 20 MB); for larger files use Stream CSV to Subflows, which streams the file and runs a subflow per batch. The CSV must have a header row; read-only and idempotent.',
     idempotent: true,

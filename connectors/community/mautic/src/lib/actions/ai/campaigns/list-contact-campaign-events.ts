@@ -13,7 +13,7 @@ export const mauticListContactCampaignEventsAction = createAction({
 	description: 'Lists the campaign events of a Mautic contact.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every campaign event a contact has been through or is scheduled for, across all campaigns, with the log of each. Use List Campaign Contact Events for one campaign.',
 		idempotent: true,

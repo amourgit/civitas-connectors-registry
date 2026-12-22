@@ -10,7 +10,7 @@ export const shopifyAiCountEvents = createAction({
   displayName: 'Count Store Events',
   description: 'Count store activity-log events, optionally filtered.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Counts store events (the activity log), optionally filtered with the same search syntax as list_events, for example "action:\'destroy\' AND subject_type:\'PRODUCT\'" or "created_at:>2026-09-01". Shopify stops counting at 10,000; precision is AT_LEAST when it did. No dedicated access scope is documented; the read scope of each subject type is expected to apply (not yet confirmed on a store). Read-only.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const cloudinaryGenerateDownloadUrl = createAction({
   description: 'Creates a signed, expiring URL that downloads an asset, including private and authenticated ones.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Builds a signed URL that downloads the original file of an asset, which works for private and authenticated assets that have no public delivery URL. Identify the asset by Public ID (with resource type, delivery type and file format) or by Asset ID, not both. The URL is signed locally and expires after the given number of seconds (default 1 hour); nothing is changed in Cloudinary. For a transformed public delivery URL use Transform Resource.',
     idempotent: true,

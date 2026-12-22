@@ -12,7 +12,7 @@ export const transcribeAudio = createAction({
 	displayName: 'Transcribe Audio',
 	description: 'Convert speech in an audio file to text with a Voxtral model.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Transcribes speech to text with a Mistral Voxtral model and returns the full text, detected language and optional timestamped segments. Provide exactly one source: an audio file, a public audio URL, or the id of a file already uploaded to Mistral. Setting the language improves accuracy; diarization labels speakers. Read-only, stores nothing; safe to retry.',
 		idempotent: true,

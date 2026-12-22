@@ -12,7 +12,7 @@ export const lettaGetAgentBlock = createAction({
   classification: 'READ',
   audience: 'ai',
   outputSchema: lettaSchemas.block,
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves one core memory block of a Letta agent by its label (for example human or persona). Read-only.',
     idempotent: true,

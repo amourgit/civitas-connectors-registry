@@ -12,7 +12,7 @@ export const deleteWorksheetAction = createAction({
     displayName: 'Delete Worksheet',
     description: 'Permanently delete a specific worksheet.',
     audience: 'human',
-    aiMetadata: {
+    usageHints: {
         description:
             'Permanently removes one worksheet (tab) from a spreadsheet, identified by its stable sheet id. Use when an agent needs to drop an entire tab and its data. Idempotent on the stable sheet id — the tab ends up absent; this is destructive and cannot be undone.',
         idempotent: true,

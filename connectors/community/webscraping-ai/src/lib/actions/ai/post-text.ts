@@ -13,7 +13,7 @@ export const postTextAction = createAction({
 	description: 'Sends a POST request to a web page and returns the response text as Markdown.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Sends Request Body to the target URL as a POST and returns the response page's visible text as Markdown in content, plus title, description and optional links. Use Get Page Text for a plain GET. The body is sent to the target site as a POST, so it can change state there (log in, submit a form); not idempotent.",
 		idempotent: false,

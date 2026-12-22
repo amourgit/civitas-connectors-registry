@@ -11,7 +11,7 @@ export const searchNodesAction = createAction({
   description:
     'Searches the file nodes (datasheets, folders, forms, dashboards, etc.) in a space.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches every file node in an AITable space by type and/or name query, regardless of folder hierarchy; returns id, name, type and parent for each match. Use to find folders, forms, dashboards, or mirrors that List Datasheets does not surface since it only returns datasheets. Idempotent: it only reads data.',
     idempotent: true,

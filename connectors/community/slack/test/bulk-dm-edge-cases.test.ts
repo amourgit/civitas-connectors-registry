@@ -1,4 +1,4 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 type PostArgs = { channel?: unknown };
@@ -82,7 +82,7 @@ function userIdsFor(count: number): string[] {
 
 function run(propsValue: Record<string, unknown>) {
   return slackSendMessageToMultipleUsersAction.run({
-    auth: { type: AppConnectionType.CUSTOM_AUTH, props: { botToken: 'xoxb-test' } },
+    auth: { type: CredentialType.CUSTOM_AUTH, props: { botToken: 'xoxb-test' } },
     propsValue,
   } as never);
 }

@@ -14,7 +14,7 @@ export const createItemAction = createAction({
   description: 'Adds a new item to a Podio app.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates an item in a Podio app from a fields map keyed by field id or field external id. The app id comes from List Apps in Space and the field ids and external ids from Get App; file ids come from Upload File.',
     idempotent: false,

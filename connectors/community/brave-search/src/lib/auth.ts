@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { BraveSearchApiError, braveApi } from './common/client';
 
 const authDescription = `
@@ -8,7 +8,7 @@ const authDescription = `
 
 Brave bills every request (about $5 per 1,000 requests, with $5 of free credit each month). Saving this connection runs one test search, which counts as one request.`;
 
-export const braveSearchAuth = PieceAuth.SecretText({
+export const braveSearchAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: authDescription,

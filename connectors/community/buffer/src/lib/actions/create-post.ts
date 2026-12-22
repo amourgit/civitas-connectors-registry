@@ -14,7 +14,7 @@ export const createPost = createAction({
   description:
     'Queue, schedule or publish a post on one or more Buffer channels. Each run also loads your channel list (one extra Buffer API request, counted against your plan limit; Free: 600 a day).',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one Buffer post per selected channel, with a share mode that controls timing. Each call creates new posts.',
     idempotent: false,

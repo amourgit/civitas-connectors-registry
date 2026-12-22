@@ -10,7 +10,7 @@ export const updateLink = createAction({
   displayName: 'Update Link',
   description: 'Update the name or external URL of a Link in Front.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update the name and/or external URL of an existing Front Link identified by link ID. Use to edit a link already created with "Create Link"; only the fields you supply change. Idempotent: re-applying the same values yields the same result.',
     idempotent: true,

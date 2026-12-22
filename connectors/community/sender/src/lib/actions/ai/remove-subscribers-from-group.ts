@@ -14,7 +14,7 @@ export const senderRemoveSubscribersFromGroupAction = createAction({
 	description: 'Removes subscribers from a group.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes subscribers, by email, from one group. They stay in the account and in their other groups; to unsubscribe them use Update Subscriber. Repeating it leaves membership unchanged.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const mauticCreateUserAction = createAction({
 	description: 'Creates a Mautic user.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a Mautic user. Username, Email, First Name, Last Name, Role Id and Password are required. Needs an administrator account.',
 		idempotent: false,

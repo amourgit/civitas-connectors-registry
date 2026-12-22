@@ -10,7 +10,7 @@ export const personUpdated = createTrigger({
   classification: 'READ',
   displayName: 'Person Updated',
   description: 'Fires when a person is updated in your Folk workspace.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an existing person (contact) is modified in the connected Folk workspace, optionally scoped to a single group. The event payload carries the person ID and a list of field-level changes (including company links and custom field values) describing what was set, added, or removed. Deliveries are signature-checked and retried deliveries are de-duplicated.',
   },
   props: {

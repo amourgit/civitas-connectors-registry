@@ -13,7 +13,7 @@ export const sendLocation = createAction({
 	displayName: 'Send Location',
 	description: 'Sends a map pin for a latitude and longitude.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a WhatsApp location message that renders as a map pin, with an optional place name and address. Choose this over Send Message when the payload is a physical place rather than text. Free-form, so it only delivers inside the 24-hour customer service window. Not idempotent — each call sends a new message.',
 		idempotent: false,

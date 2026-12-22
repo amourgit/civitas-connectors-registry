@@ -12,7 +12,7 @@ export const findCustomersAction = createAction({
   description:
     'Searches the store customers by name, mobile or email; with no filters it returns the latest customers. Salla allows 500 customer requests every 10 minutes, and large result sets use more of that budget.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Salla customers by keyword (name, mobile or email) and by date, and returns the matching customers. Use it to find customer IDs before Get Customer, Update Customer or Add Customers to Group. Read-only and safe to retry; Max Results caps the list (1 to 1000), and Salla allows only 500 customer requests per 10 minutes.',
     idempotent: true,

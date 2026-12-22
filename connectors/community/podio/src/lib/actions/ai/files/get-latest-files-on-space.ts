@@ -14,7 +14,7 @@ export const getLatestFilesOnSpaceAction = createAction({
   description: 'Lists the most recently uploaded files on a workspace.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the files on a Podio workspace, newest upload first, at most 50 per call. Use Get Files On Space to filter or sort differently. The space id comes from List Org Spaces or Get Space.',
     idempotent: true,

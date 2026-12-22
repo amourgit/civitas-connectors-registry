@@ -15,7 +15,7 @@ export const slackRemoveReaction = createAction({
   displayName: 'Remove Reaction',
   description: 'Remove an emoji reaction from a message or file.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes an emoji reaction from a message (by channel and message timestamp) or from a file (by file ID). This is the inverse of Add Reaction. Pass a channel ID, or resolve a #name first with Find Channel; obtain the message timestamp from a posted message, search, or channel history. Provide the emoji name without colons, e.g. thumbsup. Not idempotent: removing an absent reaction fails with a no_reaction error rather than succeeding as a no-op (the end state is the same, but a retry surfaces an error).',
     idempotent: false,

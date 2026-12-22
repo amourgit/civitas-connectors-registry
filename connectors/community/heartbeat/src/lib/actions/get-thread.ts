@@ -12,7 +12,7 @@ export const getThreadAction = createAction({
   displayName: 'Get Thread',
   description: 'Gets one thread with its comments and replies.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one thread by ID with its HTML content, author ID, channel, link and all comments with their replies (two levels). Use to read a discussion before replying. Read-only and idempotent.',
     idempotent: true,
   },

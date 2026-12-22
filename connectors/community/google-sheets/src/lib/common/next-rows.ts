@@ -77,14 +77,14 @@ async function walkNextRows({
 
 	if (rows.length > 0) {
 		const lastReturnedRow = rows.reduce((highest, row) => Math.max(highest, row.row), startingRow - 1);
-		await store.put(memKey, Math.min(endRow, lastReturnedRow + 1), StoreScope.FLOW);
+		await store.put(memKey, Math.min(endRow, lastReturnedRow + 1), StoreScope.SUBSCRIPTION);
 		return finalRows;
 	}
 
 	const lastRowWithData = await readLastRowWithData({ auth, spreadsheetId, sheetId });
 	const nextCursor =
 		startingRow <= lastRowWithData ? endRow : Math.max(lastRowWithData + 1, configuredStart);
-	await store.put(memKey, nextCursor, StoreScope.FLOW);
+	await store.put(memKey, nextCursor, StoreScope.SUBSCRIPTION);
 	return finalRows;
 }
 
@@ -97,7 +97,7 @@ async function readCursor({
 	memKey: string;
 	configuredStart: number;
 }): Promise<number> {
-	const memVal = await store.get<unknown>(memKey, StoreScope.FLOW);
+	const memVal = await store.get<unknown>(memKey, StoreScope.SUBSCRIPTION);
 	if (isNil(memVal) || memVal === '') {
 		return validCursor({ cursor: configuredStart, memVal });
 	}

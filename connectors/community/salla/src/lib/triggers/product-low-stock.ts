@@ -10,7 +10,7 @@ export const productLowStockTrigger = createTrigger({
   displayName: 'Product Low Stock',
   description: "Triggers when a product's stock drops to its low-stock alert level in the Salla store.",
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fires once each time a product in the connected Salla store reaches its low-stock level (Salla event product.quantity.low). The level is the product's low-stock alert quantity set in Salla. One payload is the full product, including the quantity left (quantity) and the alert level (notify_quantity).",
   },

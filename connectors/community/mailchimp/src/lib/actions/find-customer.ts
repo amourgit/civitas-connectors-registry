@@ -14,7 +14,7 @@ export const findCustomer = createAction({
   displayName: 'Find Customer',
   description: 'Find a customer by email address in a store',
   audience: 'both',
-  aiMetadata: { description: 'Looks up e-commerce customers in a specified connected store by email address, with optional pagination and field filtering. Use to retrieve a store customer record before referencing or syncing it. Requires a store and email; read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Looks up e-commerce customers in a specified connected store by email address, with optional pagination and field filtering. Use to retrieve a store customer record before referencing or syncing it. Requires a store and email; read-only and idempotent.', idempotent: true },
   outputSchema: mailchimpOutputSchemas['findCustomer'],
   propertyGroups: [
     {

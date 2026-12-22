@@ -13,7 +13,7 @@ export const transitionIssueStatusAiAction = createAction({
 	displayName: 'Transition Issue Status',
 	description: 'Moves an issue through a workflow transition.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Move an issue to a new status by performing a workflow transition, optionally setting a resolution, other screen fields and a comment. Needs the numeric transition ID from Get Issue Transitions, which also shows the fields a transition requires. Not idempotent: once moved, the same transition is usually no longer available.',
 		idempotent: false,

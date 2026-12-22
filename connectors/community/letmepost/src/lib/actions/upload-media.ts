@@ -21,7 +21,7 @@ export const uploadMedia = createAction({
   displayName: 'Upload Media',
   description: 'Upload an image or video to letmepost to reuse in posts',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads one image or video file (up to 200 MB) to letmepost and returns its media id (med_…) and CDN URL. Use the id as Media ID in Publish or Schedule a Post or Reply to a Post; to reuse an earlier upload, find it with List Media instead. Each call stores a new media asset.',
     idempotent: false,

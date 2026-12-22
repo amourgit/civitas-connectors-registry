@@ -13,7 +13,7 @@ export const createClassAction = createAction({
 	description: 'Creates a class for tracking transactions.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a class, a tag for grouping transactions (e.g. by business segment) set via ClassRef on lines. Needs QuickBooks Online Plus or Advanced with class tracking on; for a sub-class pass the parent id from List Classes. Not idempotent: each call creates a new class, and a duplicate name is rejected.',
 		idempotent: false,

@@ -13,7 +13,7 @@ export const listTemplatesAction = createAction({
 	description: 'Lists page templates, globally or in a space.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists Confluence page templates with their IDs and names; set a space key for that space templates, or leave it empty for global ones. Use the ID with Get Template or Create Page from Template. Page with Start and Limit.',
 		idempotent: true,

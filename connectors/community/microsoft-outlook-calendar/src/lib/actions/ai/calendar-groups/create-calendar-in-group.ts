@@ -15,7 +15,7 @@ export const outlookCalendarCreateCalendarInGroupAction = createAction({
   description: 'Creates a calendar in a calendar group.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new calendar inside the given calendar group, whose ID comes from List Calendar Groups, and returns it with its ID. Use Create Calendar for the default group. Calling it twice creates two calendars, so check List Calendars in Group first.',
     idempotent: false,

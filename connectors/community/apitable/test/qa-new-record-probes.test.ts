@@ -1,7 +1,7 @@
 import http from 'node:http'
 import { AddressInfo } from 'node:net'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
-import { AppConnectionType, AppConnectionValueForAuthProperty, TriggerStrategy } from '@civitas/connector-sdk'
+import { CredentialType, CredentialValueForAuthProperty, TriggerStrategy } from '@civitas/connector-sdk'
 import { createMockActionContext, createMockPollingTriggerContext } from '@civitas/connector-sdk'
 import { APITableAuth } from '../src/lib/auth'
 import { newRecordTrigger } from '../src/lib/triggers/new-record'
@@ -103,8 +103,8 @@ function pollingTrigger() {
 }
 
 function ctx({ store, apiTableUrl = baseUrl }: { store: ReturnType<typeof memoryStore>, apiTableUrl?: string }) {
-    const auth: AppConnectionValueForAuthProperty<typeof APITableAuth> = {
-        type: AppConnectionType.CUSTOM_AUTH,
+    const auth: CredentialValueForAuthProperty<typeof APITableAuth> = {
+        type: CredentialType.CUSTOM_AUTH,
         props: { token: 'tok', apiTableUrl },
     }
     return {

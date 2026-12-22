@@ -1,20 +1,19 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { flipandoAuth } from './lib/common/auth';
 import { runApp } from './lib/actions/run-app';
 import { getTask } from './lib/actions/get-task';
 import { runAppGenerator } from './lib/actions/run-app-generator';
 import { getAllApps } from './lib/actions/get-all-apps';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const flipando = createPiece({
+export const flipando = createConnector({
   displayName: 'Flipando AI',
   auth: flipandoAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/flipando.png',
   description:
     'Autonomous AI Agents Revolutionizing Compliance with Smart, Adaptive Workflows.',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['sanket-a11y'],
   actions: [
     getAllApps,

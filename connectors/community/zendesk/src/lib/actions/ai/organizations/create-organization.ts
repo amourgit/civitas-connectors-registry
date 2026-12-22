@@ -13,7 +13,7 @@ export const zendeskCreateOrganization = createAction({
   description: 'Create an organization.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one organization. Fails with 422 when the name is already taken, so use Create or Update Organization to avoid duplicates, or Search Organizations first. Not idempotent. Requires an admin or an agent allowed to manage organizations.',
     idempotent: false,

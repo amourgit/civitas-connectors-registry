@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { togglTrackAuth } from './lib/auth';
 import { togglApi } from './lib/common/client';
@@ -45,14 +45,13 @@ import { newTimeEntry } from './lib/triggers/new-time-entry';
 import { newTimeEntryStarted } from './lib/triggers/new-time-entry-started';
 import { newTag } from './lib/triggers/new-tag';
 
-export const togglTrack = createPiece({
+export const togglTrack = createConnector({
   displayName: 'Toggl Track',
   description:
     'Toggl Track is a time tracking application that allows users to track their daily activities across different platforms. Works with classic Toggl Track and Toggl 2.0 accounts.',
   auth: togglTrackAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/toggl-track.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ["Pranith124", "onyedikachi-david", "Talaljaber"],
   actions: [
     createClient,

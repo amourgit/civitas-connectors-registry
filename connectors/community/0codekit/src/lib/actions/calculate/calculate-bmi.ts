@@ -10,7 +10,7 @@ export const calculateBmiAction = createAction({
     displayName: 'Calculate BMI',
     description: 'Calculate body mass index, desirable weight and daily nutrient needs from height and weight.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Calculate BMI and its classification from weight in kilograms and height in centimetres, plus desirable body weight, daily calories and daily carbohydrate, protein and fat in grams. Convert pounds or inches first. Read-only and safe to retry.',
         idempotent: true,

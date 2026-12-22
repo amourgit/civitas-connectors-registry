@@ -14,7 +14,7 @@ export const createSpaceAction = createAction({
   description: 'Creates a workspace in an organization.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new workspace in an organization, closed by default. The organization id comes from List Organizations.',
     idempotent: false,

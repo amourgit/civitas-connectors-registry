@@ -11,7 +11,7 @@ export const insertInlineImage = createAction({
 	displayName: 'Insert Inline Image',
 	description: 'Insert an inline image into a Google Docs document at a position or at the end.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Inserts an inline image from a publicly fetchable URI into a Google Docs document. If "index" is omitted the image is placed at the end of the document body; if "index" is provided it is inserted at that character index — obtain a valid index from Get Document End Index first (indices cannot be guessed). The URI must be publicly accessible by Google at call time. Not idempotent: each call inserts another copy of the image.',
 		idempotent: false,

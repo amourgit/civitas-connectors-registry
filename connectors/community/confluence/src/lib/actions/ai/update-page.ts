@@ -13,7 +13,7 @@ export const updatePageAction = createAction({
 	description: 'Updates the title, body, status or parent of a page.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates a Confluence page by ID, changing only the title, body, status or parent you set; everything else is kept. It reads the current version and saves the next one, so a concurrent edit between the read and the save is overwritten. Use Update Page Title to rename only, and Move Page to reposition among siblings.',
 		idempotent: true,

@@ -14,7 +14,7 @@ export const mailjetListContactPropertiesAction = createAction({
 	description: 'Lists the contact property definitions of the account.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists contact property definitions (name, data type, namespace) with their IDs. Use it to find property names for Update Contact Data.',
 		idempotent: true,

@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 const authDescription = `
 To generate your API credentials, follow the steps below:
@@ -11,7 +11,7 @@ To generate your API credentials, follow the steps below:
 Note that the base URL of your WooCommerce instance needs to be on a secure (HTTPS) connection, or the piece will not work even on local instances on the same device.
 `;
 
-export const wooAuth = PieceAuth.CustomAuth({
+export const wooAuth = ConnectorAuth.CustomAuth({
   description: authDescription,
   required: true,
   props: {
@@ -28,7 +28,7 @@ export const wooAuth = PieceAuth.CustomAuth({
       placeholder: 'ck_...',
       required: true,
     }),
-    consumerSecret: PieceAuth.SecretText({
+    consumerSecret: ConnectorAuth.SecretText({
       displayName: 'Consumer Secret',
       description: 'Starts with cs_. WooCommerce shows it only once.',
       required: true,

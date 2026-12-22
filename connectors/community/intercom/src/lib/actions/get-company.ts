@@ -12,7 +12,7 @@ export const getCompanyAction = createAction({
 	displayName: 'Get Company',
 	description: 'Gets one company by its Intercom ID or by your own Company ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one company by its Intercom ID or by your own Company ID, and fails with a clear error when none matches. Use Find Company to look up by name without failing. Read-only and safe to retry.',
 		idempotent: true,

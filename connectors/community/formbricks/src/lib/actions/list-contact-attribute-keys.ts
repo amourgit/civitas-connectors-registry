@@ -11,7 +11,7 @@ export const listContactAttributeKeysAction = createAction({
   displayName: 'List Contact Attribute Keys',
   description: 'Lists the contact attributes (email, user ID and custom ones) defined in Formbricks.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List Formbricks contact attribute keys (key, name, type default/custom, workspaceId). Use it to see which attribute keys exist before upserting contacts. Optional workspaceId filter. Read-only, safe to retry.',
     idempotent: true,

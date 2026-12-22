@@ -2,7 +2,7 @@ import {
   createCustomApiCallAction,
   HttpMethod,
 } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { sendpulseAuth } from './lib/common/auth';
 import { sendpulseApiCall } from './lib/common/client';
 import { newSubscriberTrigger } from './lib/triggers/new-subscriber';
@@ -14,10 +14,9 @@ import { deleteContactAction } from './lib/actions/delete-contact';
 import { unsubscribeUserAction } from './lib/actions/unsubscribe-user';
 import { updateSubscriberAction } from './lib/actions/update-subscriber';
 
-export const sendpulse = createPiece({
+export const sendpulse = createConnector({
   displayName: 'SendPulse',
   auth: sendpulseAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/sendpulse.png',
   authors: ['aryel780', 'onyedikachi-david'],
   actions: [

@@ -12,7 +12,7 @@ export const stopCallAction = createAction({
   displayName: 'Stop Call',
   description: 'Hangs up an ongoing call.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Hangs up one ongoing Retell call immediately; the conversation cannot be resumed. If the call is unknown or already over, returns stopped=false with the reason instead of failing.',
     idempotent: false,

@@ -15,7 +15,7 @@ export const updateOrderStatus = createAction({
   description:
     'Move an order forward in the Qawafel fulfilment workflow. Qawafel enforces a strict state machine — for example, an order must be **Out for Delivery** before it can be marked **Delivered**. To cancel an order, use the **Cancel Order** action instead.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Advances an order (by its `ord_` id) to the next fulfilment status via a chosen transition (e.g. confirm, ready for pickup, out for delivery, delivered, fulfilled). Qawafel enforces a strict state machine and rejects transitions invalid from the current state; the Not Delivered transition requires a reason. Use to progress an order; for cancellation use the Cancel Order action. Not idempotent: each call mutates the order state.',
     idempotent: false,

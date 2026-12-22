@@ -13,7 +13,7 @@ export const editIssueAiAction = createAction({
 	displayName: 'Edit Issue',
 	description: 'Updates only the given fields of an issue.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Update selected fields of an existing issue: summary, description, assignee, priority, labels, parent, due date, issue type or any field by ID. Only the fields you supply change; everything else is left alone. Labels replace the current list; leaving Labels out or passing an empty list keeps the current labels, set Clear Labels to remove them all. To empty other fields, list their field IDs in Fields to Clear. Status is not a field, use Transition Issue Status for that. Idempotent: applying the same values again changes nothing.',
 		idempotent: true,

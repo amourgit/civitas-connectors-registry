@@ -13,7 +13,7 @@ export const zendeskGetTicketConversationLog = createAction({
   description: 'Get the messaging conversation of a ticket.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the conversation events of a messaging ticket (web widget, mobile SDK, social messaging), including end-user and bot messages that List Ticket Comments does not show. Email and API tickets return few or no events.',
     idempotent: true,

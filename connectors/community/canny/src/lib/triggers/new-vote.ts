@@ -4,7 +4,7 @@ export const newVoteTrigger = createCannyTrigger({
   name: 'new_vote',
   displayName: 'New Vote',
   description: 'Triggers when a user votes on a post.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a user casts a vote on a Canny post, delivering the vote with its voter and the parent post. Use to react to changes in demand or support for feedback.',
   },

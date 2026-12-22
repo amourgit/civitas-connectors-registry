@@ -11,7 +11,7 @@ export const getDeploy = createAction({
   displayName: 'Get Deploy',
   description: 'Get a deploy by its ID, including its state, branch, commit and URLs.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one Netlify deploy by deploy ID with its state (enqueued, building, ready, error, cancelled…), error message, branch, commit, context and preview URL. Use it to check whether a build started by Start Deploy has finished. Read-only.',
     idempotent: true,

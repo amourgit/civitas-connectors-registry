@@ -12,7 +12,7 @@ export const listConversations = createAction({
 	displayName: 'List Conversations',
 	description: 'List stored conversations (Beta).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists stored Mistral conversations (Beta) with their ids, names, agent or model, and timestamps, one page at a time. Use it to find a conversation id for Append, Restart, History, Messages or Delete. Read-only; safe to retry.',
 		idempotent: true,

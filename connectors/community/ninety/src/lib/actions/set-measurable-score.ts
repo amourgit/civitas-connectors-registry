@@ -11,7 +11,7 @@ export const setMeasurableScore = createAction({
   displayName: 'Set Measurable Score',
   description: 'Record the number for one scorecard period',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Writes the score for one Ninety measurable in one period. The period start date identifies the cell, so calling it again with the same date overwrites that score rather than adding another. Use Find Measurables to get the measurable id. Safe to retry.',
     idempotent: true,

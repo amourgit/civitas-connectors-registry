@@ -13,7 +13,7 @@ export const createProjectAction = createAction({
   displayName: 'Create Project',
   description: 'Creates a new project.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Flowlu project with a manager, customer, dates and template picked from lists. For agents use flowlu_project_create. Not idempotent: each call creates a new project.',
     idempotent: false,

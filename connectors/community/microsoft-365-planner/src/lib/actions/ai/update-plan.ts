@@ -13,7 +13,7 @@ export const updatePlanAiAction = createAction({
   description: 'Renames a Planner plan.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames a Planner plan (Plan ID from List Plans) and returns the updated plan. Category labels are changed with Update Plan Details.',
     idempotent: true,

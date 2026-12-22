@@ -19,7 +19,7 @@ export default createAction({
   displayName: 'Get Recently Played Tracks',
   description: 'Lists the tracks you played most recently',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Lists up to 50 tracks the user played most recently (podcast episodes are not included), each with played_at and the playing context. Optionally only plays after, or only plays before, a given date and time (not both). Read-only and repeatable.",
     idempotent: true,
   },

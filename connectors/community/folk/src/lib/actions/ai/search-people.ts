@@ -13,7 +13,7 @@ export const searchPeople = createAction({
   audience: 'ai',
   classification: 'SEARCH',
   outputSchema: folkOutputSchemas.people,
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Folk people and returns one page (up to 100) with hasMore and nextCursor; pass nextCursor back as Cursor to read further pages. Text filters are contains-matches. Company ID and Group ID match people linked to that company or in that group. Extra Filters accept any Folk filter, e.g. a group custom field: {"field": "customFieldValues.grp_....Status", "operator": "in", "value": "Lead"}. With no filters it lists everyone. count is the number of items on this page, not a total. Read-only.',
     idempotent: true,

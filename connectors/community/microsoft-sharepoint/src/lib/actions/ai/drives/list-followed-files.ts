@@ -14,7 +14,7 @@ export const listFollowedFilesAction = createAction({
   description: 'Lists the files and folders the signed-in user follows.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the files and folders the signed-in user follows, one page at a time; each item's remoteItem holds its real drive and item IDs. Needs the user's OneDrive to be provisioned; Follow Drive Item adds to this list.",
     idempotent: true,

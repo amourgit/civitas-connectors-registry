@@ -12,7 +12,7 @@ export const getFormQuestion = createAction({
   displayName: 'Get Form Question',
   description: "Get a single form question's detail.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns a single question's detail: type, text, field name, order and required flag. Use List Form Questions to find the question ID.",
     idempotent: true,

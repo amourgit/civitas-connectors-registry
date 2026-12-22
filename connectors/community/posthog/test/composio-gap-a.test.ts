@@ -26,7 +26,7 @@ describe('metadata', () => {
   it.each([captureEventsBatch, deletePersonProperty, getCurrentUser, listProjects])('$name is ai with schema', (a) => {
     expect(a.audience).toBe('ai');
     expect(a.outputSchema).toBeDefined();
-    expect(a.aiMetadata?.description).toBeTruthy();
+    expect(a.usageHints?.description).toBeTruthy();
   });
 });
 

@@ -11,7 +11,7 @@ export const deleteContact = createAction({
   description: 'Delete a contact by its ID',
   audience: 'both',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Freshsales contact by numeric ID. A second call for the same ID fails with a not-found error. Confirm the ID with Get Contact first.',
     idempotent: true,

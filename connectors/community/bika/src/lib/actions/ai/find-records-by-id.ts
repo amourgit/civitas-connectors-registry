@@ -11,7 +11,7 @@ export const findRecordsByIdAction = createAction({
   displayName: 'Find Records (by ID)',
   description: 'Searches the records of a database.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches records of a Bika.ai database, given its space and database IDs, with an optional filter in the Bika filter query language (field==value, field names with spaces in {}, ; for AND or , for OR but never both, dates compared by day), optional sort and field list. Returns up to Limit records (default 20, max 100) with has_more and next_offset for paging; sorted results cannot be paged, so with a sort raise Limit or narrow the filter instead. Read-only.',
     idempotent: true,

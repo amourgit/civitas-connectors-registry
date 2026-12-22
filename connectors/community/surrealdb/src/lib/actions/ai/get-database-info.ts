@@ -11,7 +11,7 @@ export const getDatabaseInfoAction = createAction({
   description: 'Gets everything defined in the connected database.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the definitions in the connection\'s database: tables, functions (with arguments and body), params, accesses, analyzers, users, sequences, APIs and configs. Use List Tables when only the tables are needed, and Describe Table for one table\'s fields. Read-only.',
     idempotent: true,
   },

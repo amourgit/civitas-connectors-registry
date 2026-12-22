@@ -12,7 +12,7 @@ export const isWeekendWithFormatAction = createAction({
     displayName: 'Is Given Date is Weekend, with Format',
     description: 'Check whether a date written in a custom format falls on a weekend, and get its weekday.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Check whether a date is on a weekend and return its weekday name and number, parsing the date with the given Date Format (for example DD.MM.YYYY). Use "Is Given Date is Weekend" for standard ISO dates. Read-only and safe to retry.',
         idempotent: true,

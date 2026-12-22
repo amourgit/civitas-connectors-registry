@@ -12,7 +12,7 @@ export const githubGetReferenceAction = createAction({
   displayName: 'Get Reference (Agent)',
   description: 'Resolves a git ref to its commit SHA.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Resolves a git reference (GET /repos/{owner}/{repo}/git/ref/{ref}) such as "heads/main" or "tags/v1.0.0" to its object SHA. Use to obtain a commit sha for creating a branch. The ref must NOT include the leading "refs/". Read-only and idempotent.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const unacknowledgeAlertAction = createAction({
     displayName: 'Unacknowledge Alert',
     description: 'Put an acknowledged alert back to open.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Reverts an acknowledged JSM Operations alert to unacknowledged so notifications resume. Use Acknowledge Alert for the opposite. Needs an Atlassian account connection. Safe to retry.',
         idempotent: true,

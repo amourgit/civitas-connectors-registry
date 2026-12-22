@@ -11,7 +11,7 @@ export const listApplications = createAction({
   displayName: 'List Applications',
   description: 'List the applications of the connected Gotify user.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every Gotify application of the connected user (id, name, description, defaultPriority, lastUsed). App tokens are not returned. Needs the Client Token. Read-only.',
     idempotent: true,

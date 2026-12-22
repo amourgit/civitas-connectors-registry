@@ -11,7 +11,7 @@ export const linearUpdatedProject = createTrigger({
   classification: 'READ',
   displayName: 'Project Status Updated',
   description: 'Triggers when a project in a public team changes status.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a Linear project status changes, optionally filtered to specific teams or a target status. Represents the project after the status change. Only public teams are covered: events in private teams do not fire it.',
   },
   props: {

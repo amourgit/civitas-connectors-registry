@@ -13,7 +13,7 @@ export const queryPointsAction = createAction({
 	description: 'Finds the points most similar to a vector or point.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Find the points most similar to a vector or to an existing point, on the unnamed or a named vector, optionally filtered by payload. Also runs hybrid search by fusing Prefetch sub-queries. Use Scroll Points to list by filter only.',
 		idempotent: true,

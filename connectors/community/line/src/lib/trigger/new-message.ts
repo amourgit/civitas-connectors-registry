@@ -1,6 +1,6 @@
 import {
   createTrigger,
-  PieceAuth,
+  ConnectorAuth,
   Property,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -26,9 +26,9 @@ export const newMessage = createTrigger({
   name: 'new-message',
   classification: 'READ',
   displayName: 'New Message',
-  auth: PieceAuth.None(),
+  auth: ConnectorAuth.None(),
   description: 'Starts the flow when your LINE bot receives a message.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when the LINE bot receives an inbound message event from a user via the Messaging API webhook. Each emitted item represents one active message event, carrying the sender details and message content needed to react or reply.',
   },
   outputSchema: newMessageTriggerOutputSchema,

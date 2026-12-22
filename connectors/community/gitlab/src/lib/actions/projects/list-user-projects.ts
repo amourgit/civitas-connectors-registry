@@ -13,7 +13,7 @@ export const listUserProjectsAction = createAction({
   description: 'Lists the projects owned by a user that you can see.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists GitLab projects in a given user personal namespace that the connected user can see, with optional search, archived and visibility filters. Takes a numeric user ID (find it with List Users). Returns one page plus nextPage/hasMore.',
     idempotent: true,
   },

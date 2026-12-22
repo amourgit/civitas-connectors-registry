@@ -13,7 +13,7 @@ export const pinChatMessage = createAction({
   description: 'Pins a message in a chat.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pins a message (message ID from List Chat Messages) in a chat (chat ID from List Chats) and returns the pinned message ID that Unpin Chat Message takes.',
     idempotent: false,

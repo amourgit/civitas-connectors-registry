@@ -10,7 +10,7 @@ export const searchConversations = createAction({
   displayName: 'Search Conversations',
   description: 'Lists conversations matching filters.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Help Scout conversations matching optional filters (mailbox, status, tag, assigned user, modified since, or Help Scout search query syntax such as email:"a@b.com" or subject:"refund"), newest activity first. Status defaults to all. Returns up to limit items and truncated=true when more exist. Read-only and idempotent.',
     idempotent: true,

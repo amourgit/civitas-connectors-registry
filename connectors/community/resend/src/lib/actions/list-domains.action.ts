@@ -21,7 +21,7 @@ export const listDomains = createAction({
   outputSchema: listDomainsOutputSchema,
   description: 'Retrieve all domains added to your Resend account',
   audience: 'both',
-  aiMetadata: { description: 'Retrieves all sending domains configured on the connected Resend account, including each domain\'s ID, name, verification status, and region. Use this to find a domain ID (e.g. for Verify Domain or Delete Domain) or to check which domains are verified before sending. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Retrieves all sending domains configured on the connected Resend account, including each domain\'s ID, name, verification status, and region. Use this to find a domain ID (e.g. for Verify Domain or Delete Domain) or to check which domains are verified before sending. Read-only and idempotent.', idempotent: true },
   props: {},
   async run({ auth }) {
     const response = await resendClient.sendRequest<{ data: DomainRecord[] }>({ auth: auth.secret_text, method: HttpMethod.GET, path: '/domains' });

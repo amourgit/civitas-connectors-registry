@@ -14,7 +14,7 @@ export const getOwnSharesAction = createAction({
   description: 'Lists the apps and packs the user has shared in the app market.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the app market shares the user has published, one page at a time with the total, including their review status and the share ids Update Share and Unshare App take.',
     idempotent: true,

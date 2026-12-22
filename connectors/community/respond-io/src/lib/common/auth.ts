@@ -1,16 +1,16 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { respondIoApiCall } from './client';
 import { HttpMethod } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 // For typing purposes in the client
-export const RespondIoAuth = PieceAuth.SecretText({
+export const RespondIoAuth = ConnectorAuth.SecretText({
   displayName: 'API Token',
   description: 'Your Respond.io API v2 Token.',
   required: true,
 });
 
-export const respondIoAuth = PieceAuth.CustomAuth({
+export const respondIoAuth = ConnectorAuth.CustomAuth({
   description: `
   Please follow these steps to get your Respond.io API token:
   
@@ -29,7 +29,7 @@ export const respondIoAuth = PieceAuth.CustomAuth({
         method: HttpMethod.GET,
         url: '/space/user',
         auth: {
-          type: AppConnectionType.CUSTOM_AUTH,
+          type: CredentialType.CUSTOM_AUTH,
           props: auth,
         },
       });

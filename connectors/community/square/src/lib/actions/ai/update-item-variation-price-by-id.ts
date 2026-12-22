@@ -13,7 +13,7 @@ export const updateItemVariationPriceByIdAction = createAction({
   displayName: 'Update Item Price (by ID)',
   description: 'Changes the price, SKU or name of an item variation by variation ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the price (decimal string like "12.50"), SKU and/or name of one Square item variation by variation ID (from Search Catalog Items > variations, not the item ID). Reads the current version first. Setting the same values again is safe to retry.',
     idempotent: true,

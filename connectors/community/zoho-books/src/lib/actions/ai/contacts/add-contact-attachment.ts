@@ -15,7 +15,7 @@ export const addContactAttachmentAction = createAction({
   description: 'Attaches a file to a Zoho Books contact.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a file and attaches it to a contact as a document. Each call adds a new document; Get Contact Document, Update Contact Document and Delete Contact Document take its document_id.',
     idempotent: false,

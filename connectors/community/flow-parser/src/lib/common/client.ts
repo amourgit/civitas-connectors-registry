@@ -1,5 +1,5 @@
 import { HttpMethod, httpClient, HttpMessageBody, QueryParams } from '@civitas/connector-common';
-import { PiecePropValueSchema } from '@civitas/connector-sdk';
+import { ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { flowParserAuth } from './auth';
 
 const BASE_URL = 'https://api.flowparser.one/v1';
@@ -9,7 +9,7 @@ export type FlowParserApiCallParams = {
   path: string;
   queryParams?: Record<string, string | number | string[] | undefined>;
   body?: any;
-  auth: PiecePropValueSchema<typeof flowParserAuth>;
+  auth: ConnectorPropValueSchema<typeof flowParserAuth>;
 };
 
 export async function flowParserApiCall<T extends HttpMessageBody>({

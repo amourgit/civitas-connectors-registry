@@ -11,7 +11,7 @@ export const deleteAccount = createAction({
   description: 'Delete an account by its ID',
   audience: 'both',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Freshsales account (sales account) by numeric ID. With Delete Linked Contacts and Deals on, its contacts and deals are deleted too. A second call for the same ID fails with a not-found error. Confirm the ID with Get Account first.',
     idempotent: true,

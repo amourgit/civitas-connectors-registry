@@ -10,7 +10,7 @@ export const updateUser = createAction({
   description:
     'Update user information. Omitted parameters will not be updated.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Updates an existing SkyPrep user's profile fields (name, role, title, contact details, notification preferences, access and password-expiration dates), keyed on the required user email; omitted fields are left unchanged. Use to modify a known user's attributes. Idempotent: repeating with the same input yields the same end state.",
     idempotent: true,

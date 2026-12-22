@@ -12,7 +12,7 @@ export const createConversationWithSingleAgent = createAction({
   displayName: 'Create Conversation',
   description: 'Start a new conversation with an agent.',
   audience: 'both',
-  aiMetadata: { description: 'Opens a new conversation thread with a specific AgentX agent (identified by agent ID), choosing the conversation type (chat, search, or ecommerce). Use this to begin an interaction before sending messages; it does not send any message itself. Each call starts a fresh conversation, so calling it repeatedly creates multiple separate conversations (not idempotent).', idempotent: false },
+  usageHints: { description: 'Opens a new conversation thread with a specific AgentX agent (identified by agent ID), choosing the conversation type (chat, search, or ecommerce). Use this to begin an interaction before sending messages; it does not send any message itself. Each call starts a fresh conversation, so calling it repeatedly creates multiple separate conversations (not idempotent).', idempotent: false },
   propertyGroups: [
     { key: 'conversation', display: 'section', label: 'New conversation', icon: 'reply', props: ['agentId', 'type'] },
   ],

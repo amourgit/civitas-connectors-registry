@@ -9,7 +9,7 @@ export const listFoldersAction = createAction({
     displayName: 'List Folders',
     description: 'List or search the knowledge-base folders in the Cody workspace.',
     audience: 'ai',
-    aiMetadata: {
+    usageHints: {
         description:
             'Lists the knowledge-base folders in the Cody workspace, optionally filtered by a name keyword. This is the key resolver for the folder ID required by every document-create action (Create Text Document, Upload File to Knowledge Base, Create Document From Webpage). Read-only and safe to retry.',
         idempotent: true,

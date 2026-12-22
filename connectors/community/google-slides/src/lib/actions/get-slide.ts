@@ -13,7 +13,7 @@ export const getSlide = createAction({
   displayName: 'Get Slide',
   description: 'Get one slide with all of its elements.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch the raw Page resource of one slide (its page elements with sizes, transforms, text and styles, plus slide properties), chosen by slide number or slide object ID. Use it to inspect one slide in detail without loading the whole deck; for text only use Get Presentation Outline, and for positions and sizes in points use List Slide Elements. Read-only and idempotent.',
     idempotent: true,

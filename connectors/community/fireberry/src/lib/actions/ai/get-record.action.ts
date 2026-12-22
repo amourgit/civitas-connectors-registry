@@ -11,7 +11,7 @@ export const aiGetRecordAction = createAction({
   audience: 'ai',
   classification: 'READ',
   outputSchema: fireberryOutputSchemas['getRecord'],
-  aiMetadata: {
+  usageHints: {
     description: 'Fetches a single Fireberry record with all its fields by object type and record ID (a GUID). Use it when you already know the id, e.g. from Search Records or Create Record. Fails with the Fireberry error text if the id does not exist.',
     idempotent: true,
   },

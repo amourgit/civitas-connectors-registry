@@ -11,7 +11,7 @@ export const createAndPopulateTable = createAction({
   displayName: 'Create and Populate Table',
   description: 'Insert a table into a Google Docs document and fill its cells with text',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Inserts a new table at the end of a Google Docs document, sized to the supplied 2D array of strings, and writes each value into its cell in one operation — so an agent can drop a fully-populated table without computing cell indices. The column count is the width of the widest row; shorter rows leave their trailing cells empty. Not idempotent: each call adds another table.',
     idempotent: false,

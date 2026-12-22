@@ -12,7 +12,7 @@ export const zoomCreateMeetingRegistrant = createAction({
   displayName: 'Create Zoom Meeting Registrant',
   description: "Create and submit a user's registration to a meeting.",
   audience: 'both',
-  aiMetadata: { description: 'Registers an attendee for an existing Zoom meeting identified by its meeting ID, capturing their name, email, and optional profile/custom-question fields. Use to add a participant to a meeting that has registration enabled. Each call submits a new registration, so it is not idempotent.', idempotent: false },
+  usageHints: { description: 'Registers an attendee for an existing Zoom meeting identified by its meeting ID, capturing their name, email, and optional profile/custom-question fields. Use to add a participant to a meeting that has registration enabled. Each call submits a new registration, so it is not idempotent.', idempotent: false },
   outputSchema: createRegistrantOutputSchema,
   props: {
     registration_info: Property.MarkDown({

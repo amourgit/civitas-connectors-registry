@@ -13,7 +13,7 @@ export const deleteDriveItemAction = createAction({
   description: 'Moves a file or folder to the site recycle bin.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a file or folder by moving it to the site recycle bin, where it can still be restored; deleting a folder also deletes everything inside it. Use Permanently Delete Drive Item to skip the recycle bin. List Folder Children, Find File and Search return item IDs.',
     idempotent: false,

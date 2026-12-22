@@ -13,7 +13,7 @@ export const createRecordAiAction = createAction({
   description: 'Creates a Knack record from a JSON object of field values.',
   audience: 'ai',
   outputSchema: splitRecordOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a new record in a Knack object. Pass field values as a JSON object keyed by field key (e.g. {"field_1": "Jane", "field_3": 42}); get keys and allowed options from Get Object Fields (Agent). Multiple-choice takes the option text, yes/no takes true/false, connection fields take an array of record IDs, name fields take {"first","last"}, email fields take {"email"}. Knack accepts any value for a choice field without validating it, so use values from the options returned by Get Object Fields (Agent). Returns the new record ID and stored values. Not idempotent: each call inserts another record.',
     idempotent: false,
   },

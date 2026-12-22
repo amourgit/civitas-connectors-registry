@@ -623,9 +623,9 @@ describe('UI dropdowns and layout', () => {
     expect(listVulnerableSoftwareAction.props['fleet_id']).toMatchObject({ type: 'DROPDOWN', advanced: true, displayName: 'Fleet' });
     expect(listVulnerableSoftwareAction.description).not.toMatch(/still/);
     expect(listSoftwareAction.props).not.toHaveProperty('vulnerable');
-    expect(listSoftwareAction.aiMetadata?.description).toMatch(/List Vulnerable Software/);
+    expect(listSoftwareAction.usageHints?.description).toMatch(/List Vulnerable Software/);
     expect(listHostsAction.props['query']).toMatchObject({ placeholder: 'Hostname, serial, UUID, IP or email' });
-    expect(listHostsAction.aiMetadata?.description).toMatch(/id:<n>/);
+    expect(listHostsAction.usageHints?.description).toMatch(/id:<n>/);
     expect(getHostAction.props['host']).toMatchObject({ type: 'DROPDOWN', required: true, refreshOnSearch: true });
     expect(getHostAction.props['exclude_software']).toMatchObject({ advanced: true });
     expect(lockHostAction.props['lock_warning']).toMatchObject({ type: 'MARKDOWN', variant: 'WARNING' });

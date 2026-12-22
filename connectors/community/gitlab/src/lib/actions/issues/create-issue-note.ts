@@ -16,7 +16,7 @@ export const createIssueNoteAction = createAction({
   description: 'Adds a comment (note) to an issue.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a Markdown comment on a GitLab issue. Quick actions such as /label or /close in the body are executed by GitLab. Not idempotent: each call posts a new comment.',
     idempotent: false,

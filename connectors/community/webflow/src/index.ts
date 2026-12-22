@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCollectionItemAction } from './lib/actions/create-collection-item';
 import { deleteCollectionItemAction } from './lib/actions/delete-collection-item';
 import { findCollectionItemAction } from './lib/actions/find-collection-item';
@@ -17,12 +17,11 @@ import { webflowAuth } from './lib/auth';
 import { webflowClient } from './lib/common/client';
 import { formSubmittedTrigger } from './lib/triggers/form-submitted';
 
-export const webflow = createPiece({
+export const webflow = createConnector({
 	displayName: 'Webflow',
 	description: 'Design, build, and launch responsive websites visually',
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/webflow.png',
-	categories: [PieceCategory.MARKETING],
+	categories: [ConnectorCategory.MARKETING],
 	authors: [
 		'Angelebeats',
 		'Ahmad-AbuOsbeh',

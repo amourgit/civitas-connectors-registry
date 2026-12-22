@@ -12,7 +12,7 @@ export const getFileNodesAction = createAction({
   displayName: 'Get File Nodes',
   description: 'Gets the JSON of specific layers (nodes) in a Figma file.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the JSON of the given nodes of a Figma file (e.g. frames found with Get File Outline), as a list of {nodeId, found, document}. Node IDs look like 1:2; the 1-2 form from a Figma URL is accepted. Set depth to limit the subtree. Tier 1 call (about 20 per month on View/Collab seats). Read-only and idempotent.',
     idempotent: true,

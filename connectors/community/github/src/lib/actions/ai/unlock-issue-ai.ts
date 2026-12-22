@@ -10,7 +10,7 @@ export const githubUnlockIssueAiAction = createAction({
   displayName: 'Unlock Issue (Agent)',
   description: 'Removes the conversation lock from an issue or pull request.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the conversation lock from an issue (DELETE /repos/{owner}/{repo}/issues/{issue_number}/lock) so anyone can comment again. Works on pull request numbers too. Idempotent: unlocking an already-unlocked issue leaves it unlocked.',
     idempotent: true,

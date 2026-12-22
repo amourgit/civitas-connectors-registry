@@ -10,7 +10,7 @@ export const createUpdateAction = createAction({
   displayName: 'Create Update',
   description: 'Posts an update on an item.',
   audience: 'human',
-  aiMetadata: { description: 'Posts an update (a comment/note in the item\'s update feed) to a monday.com item identified by item id. Use to add a message or log to an item. Not idempotent: each call appends a new update.', idempotent: false },
+  usageHints: { description: 'Posts an update (a comment/note in the item\'s update feed) to a monday.com item identified by item id. Use to add a message or log to an item. Not idempotent: each call appends a new update.', idempotent: false },
   outputSchema: createUpdateActionOutputSchema,
   props: {
     item_id: Property.ShortText({

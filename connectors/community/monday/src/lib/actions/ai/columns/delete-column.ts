@@ -11,7 +11,7 @@ export const deleteColumnAction = createAction({
   displayName: 'Delete Column',
   description: 'Deletes a column and all its values from a board.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete a column from a monday.com board, removing that column\'s values from every item. Cannot be undone through the API; to only rename use Update Column. A retry after success fails because the column no longer exists.',
     idempotent: false,

@@ -19,7 +19,7 @@ export const outpaint = createAction({
   displayName: 'Outpaint',
   description: 'Extend an image beyond its borders in any direction (4 credits).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Extends an image outward by the given number of pixels on the left, right, top (Up) or bottom (Down) side and fills the new area to match; at least one side must be above 0, at most 2000 each. An optional English prompt guides the new content. Costs 4 credits; each call is charged.',
     idempotent: false,

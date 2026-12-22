@@ -10,7 +10,7 @@ export const clickupDeleteTaskAi = createAction({
   classification: 'DESTRUCTIVE',
   description: 'Delete a task in a workspace and list',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently delete a ClickUp task identified by its task ID. Pick this to remove a task entirely; to move it to another list instead use Move Task To List. This is destructive and cannot be undone, and deleting an already-deleted task errors, so it is not idempotent.',
     idempotent: false,

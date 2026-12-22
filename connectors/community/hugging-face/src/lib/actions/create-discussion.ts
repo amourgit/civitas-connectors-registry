@@ -13,7 +13,7 @@ export const createDiscussion = createAction({
   displayName: 'Create Discussion',
   description: 'Open a new discussion or draft pull request on a Hub repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Opens a new discussion thread on a model, dataset or Space repository, posted publicly under the connected user's name (visible to everyone who can see the repository). With Open as Pull Request it instead opens an empty draft pull request: add files to it with Commit Files using the returned pull_request_revision (refs/pr/N) as the branch, or use Commit Files with Open as Pull Request to do both in one step. Each call creates a new thread, so retries duplicate. Requires a write-role token.",
     idempotent: false,

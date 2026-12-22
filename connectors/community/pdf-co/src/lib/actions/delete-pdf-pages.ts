@@ -13,7 +13,7 @@ export const deletePdfPages = createAction({
 	description: 'Create a copy of a PDF without the pages you list.',
 	audience: 'both',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new PDF from a source PDF (public URL or file) with the listed pages removed; the source file is not changed. Page numbers start at 1 here (e.g. "1,3-4"). Costs 5 credits per page. Not idempotent: each call runs a new job and creates a new output.',
 		idempotent: false,

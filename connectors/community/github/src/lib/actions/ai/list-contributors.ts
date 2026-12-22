@@ -12,7 +12,7 @@ export const githubListContributorsAction = createAction({
   displayName: 'List Contributors (Agent)',
   description: 'Lists the contributors to a repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the contributors to a repository (GET /repos/{owner}/{repo}/contributors) with each contributor's commit count. Returns all pages. Read-only and idempotent.",
     idempotent: true,

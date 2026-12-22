@@ -11,7 +11,7 @@ export const updateContactJourney = createAction({
   displayName: 'Add/Remove A Contact From A Journey',
   description: 'Adds or removes the contact from a journey.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Enters one Tarvent contact into an automation journey, or removes it, by contact ID and journey ID. Entering can start the journey\'s emails for that contact. Returns the contact ID, journey ID and action. Not idempotent on add: re-entering can re-run journey steps, depending on the journey\'s re-entry setting.',
     idempotent: false,

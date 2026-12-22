@@ -14,7 +14,7 @@ export const pineconeCreateIndexForModelAction = createAction({
 	description: 'Creates an integrated index that embeds text with a Pinecone-hosted model.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a legacy integrated index: Pinecone embeds the text in Text Field with the hosted Model on write and on search. Use Upsert Text Records and Search Text Records with it. Pick a model from List Models. The index starts initializing; check readiness with Get Index.',
 		idempotent: false,

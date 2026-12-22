@@ -11,7 +11,7 @@ export const deleteRecordAction = createAction({
   displayName: 'Delete Record',
   description: 'Deletes a record from a Bika database by its ID.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one Bika.ai record by its record ID from a database picked from dropdowns. A retry after success fails with not found.',
     idempotent: false,

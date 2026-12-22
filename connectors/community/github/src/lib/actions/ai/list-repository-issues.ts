@@ -12,7 +12,7 @@ export const githubListRepositoryIssuesAction = createAction({
   displayName: 'List Repository Issues (Agent)',
   description: 'Lists issues in a repository with optional filters.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists issues in a repository (GET /repos/{owner}/{repo}/issues) with filters for state, labels, assignee, creator, milestone, since, and sort. NOTE: GitHub REST returns pull requests as issues too — items with a non-null pull_request field are PRs; filter them out if you only want issues. Returns all pages. Read-only and idempotent.',
     idempotent: true,

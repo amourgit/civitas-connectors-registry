@@ -14,7 +14,7 @@ export const gmailModifyLabelsAction = createAction({
   description:
     'Add and/or remove labels across one or more email messages in a single call.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds and/or removes label IDs across up to 1000 message IDs at once — the batch way to label, unlabel, mark read/unread (the UNREAD label), or archive (the INBOX label) many messages together. Resolve label IDs with List Labels or Get or Create Label, and message IDs with Search Email. At least one of Add Label IDs or Remove Label IDs must be set. Idempotent: true — re-applying the same add/remove sets converges on the same label state and has no additional effect.',
     idempotent: true,

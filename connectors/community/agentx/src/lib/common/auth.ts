@@ -1,8 +1,8 @@
-import { PieceAuth } from "@civitas/connector-sdk";
+import { ConnectorAuth } from "@civitas/connector-sdk";
 import { makeRequest } from "./client";
 import { HttpMethod } from "@civitas/connector-common";
 
-export const AgentXAuth = PieceAuth.SecretText({
+export const AgentXAuth = ConnectorAuth.SecretText({
   displayName: 'AgentX API Key',
   description: `**Enter your AgentX API Key**
 ---

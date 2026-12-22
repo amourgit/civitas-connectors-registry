@@ -1,7 +1,7 @@
 import {
 	createTrigger,
 	TriggerStrategy,
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { crispAuth } from '../common/auth';
 import { websiteIdProp } from '../common/props';
@@ -15,7 +15,7 @@ import {
 import dayjs from 'dayjs';
 import { crispApiCall } from '../common/client';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof crispAuth>, { websiteId: string }> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof crispAuth>, { websiteId: string }> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, lastFetchEpochMS, propsValue }) {
 		const websiteId = propsValue.websiteId;
@@ -60,7 +60,7 @@ export const newConversationTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Conversation Created',
 	description: 'Triggers when a new conversation is started.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new conversation is started in the selected Crisp website inbox. Polls the conversations list on a schedule and emits each newly created conversation.',
 	},
 	props: {

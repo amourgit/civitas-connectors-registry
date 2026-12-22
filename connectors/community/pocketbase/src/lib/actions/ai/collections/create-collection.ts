@@ -18,7 +18,7 @@ export const createCollectionAction = createAction({
   description: 'Creates a base, auth or view collection.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a collection. A base or auth collection takes its Fields; a view collection takes a View Query instead and derives its fields from it (test the query first with Preview View Query). API rules default to superusers only.',
     idempotent: false,
   },

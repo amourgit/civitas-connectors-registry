@@ -1,8 +1,8 @@
 import {
     createTrigger,
     TriggerStrategy,
-    PiecePropValueSchema,
-    AppConnectionValueForAuthProperty
+    ConnectorPropValueSchema,
+    CredentialValueForAuthProperty
 } from '@civitas/connector-sdk';
 import { HttpMethod, DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { zendeskSellAuth } from '../common/auth';
@@ -22,7 +22,7 @@ interface ZendeskLead {
     updated_at: string;
 }
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof zendeskSellAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof zendeskSellAuth>, Record<string, never>> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, lastFetchEpochMS }) {
 		const response = await callZendeskApi<{ items: ZendeskLeadItem[] }>(
@@ -48,7 +48,7 @@ export const updatedLead = createTrigger({
     name: 'updated_lead',
     displayName: 'Updated Lead',
     description: 'Fires when an existing lead record is updated (polls for updates).',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when an existing lead is modified in Zendesk Sell. Each event represents one lead whose fields (such as status or contact details) changed, discovered by polling sorted by last-updated time.',
     },
     props: {},

@@ -13,7 +13,7 @@ export const updateItemVariationPriceAction = createAction({
   displayName: 'Update Item Price',
   description: 'Changes the price, SKU or name of an item variation.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates the price, SKU or name of a variation picked from lists; agents use Update Item Price (by ID). Setting the same values again is safe.',
     idempotent: true,
   },

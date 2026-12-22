@@ -4,7 +4,7 @@ import {
   pollingHelper,
 } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   StaticPropsValue,
   TriggerStrategy,
@@ -19,7 +19,7 @@ const props = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof addEventAuth>,
+  CredentialValueForAuthProperty<typeof addEventAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -48,7 +48,7 @@ export const addEventNewRsvpAttendeeTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New RSVP Attendee',
   description: 'Triggers when a new attendee RSVPs to your AddEvent event.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new attendee RSVPs to a specific AddEvent event, representing one RSVP response (going, maybe, or not-going) from a person. Scoped to the single event identified by the configured event ID.',
   },

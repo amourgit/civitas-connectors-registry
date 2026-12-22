@@ -14,7 +14,7 @@ export const newOutboundMessage = createTrigger({
     classification: 'READ',
     displayName: 'New Outbound Message',
     description: 'Fires when Salesforce sends an outbound message to this flow.',
-    aiMetadata: {
+    usageHints: {
         description: 'Fires when Salesforce pushes an Outbound Message notification to this webhook, typically configured via a Workflow Rule or Flow action in Salesforce. The incoming SOAP XML payload is parsed and the event is the list of Notification objects in the delivery, each with its Id and the affected sObject fields (keys keep the sf: prefix, for example sf:Id). Requests that carry no notification, such as health checks or empty posts, start no run. The trigger does not send a SOAP acknowledgement and does not drop Salesforce resends. Requires the Salesforce Outbound Message endpoint to point at this trigger\'s webhook URL.',
     },
     outputSchema: newOutboundMessageTriggerOutputSchema,

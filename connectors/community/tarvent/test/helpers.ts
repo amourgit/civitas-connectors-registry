@@ -1,7 +1,7 @@
 import { HttpError } from '@civitas/connector-common';
-import { AppConnectionType, createMockActionContext, InputPropertyMap, Store } from '@civitas/connector-sdk';
+import { CredentialType, createMockActionContext, InputPropertyMap, Store } from '@civitas/connector-sdk';
 
-export const TEST_AUTH = { type: AppConnectionType.CUSTOM_AUTH, props: { accountId: ' acc_1 ', apiKey: ' key_1 ' } } as const;
+export const TEST_AUTH = { type: CredentialType.CUSTOM_AUTH, props: { accountId: ' acc_1 ', apiKey: ' key_1 ' } } as const;
 
 export function runAction({ action, propsValue }: { action: { run: unknown }; propsValue: Record<string, unknown> }): Promise<unknown> {
   const base = createMockActionContext<InputPropertyMap>({ propsValue: {} });

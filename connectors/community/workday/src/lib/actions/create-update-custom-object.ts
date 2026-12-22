@@ -12,7 +12,7 @@ export const createUpdateCustomObjectAction = createAction({
 	displayName: 'Create/Update Custom Object',
 	description: 'Creates or updates a Workday custom object record.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Writes a record of a tenant-defined Workday custom object, chosen by its definition alias, with the field values supplied as a JSON body keyed by field alias. Without a record ID the body must name the record it is attached to, e.g. `{ "worker": { "id": "<worker WID>" }, "note": "..." }`; a single-instance object that already has a record is updated instead of duplicated. With a record ID only the given fields of that record are updated. Call List Custom Object Definitions (Batch) first when the alias is unknown. Not idempotent for multi-instance objects: with no record ID every call creates another record.',
 		idempotent: false,

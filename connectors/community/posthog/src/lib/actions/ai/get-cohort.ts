@@ -43,7 +43,7 @@ const getCohort = createAction({
   displayName: 'Get Cohort',
   description: 'Get one cohort by its numeric ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one PostHog cohort by numeric cohort id (from List Cohorts): name, description, isStatic, count (persons, null until calculated), isCalculating, raw filters and URL. Read-only.',
     idempotent: true,
   },

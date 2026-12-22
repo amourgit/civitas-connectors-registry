@@ -1,5 +1,5 @@
 import {
-  createPiece,
+  createConnector,
   OAuth2PropertyValue,
 } from '@civitas/connector-sdk';
 import { createMessage } from './lib/actions/create-message';
@@ -10,17 +10,16 @@ import { findRoom } from './lib/actions/find-room';
 import { webexAuth } from './lib/common/auth';
 import { newRoom } from './lib/triggers/new-room';
 import { newMeeting } from './lib/triggers/new-meeting';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { BASE_URL } from './lib/common/client';
 
-export const webex = createPiece({
+export const webex = createConnector({
   displayName: 'Cisco Webex Meetings',
   auth: webexAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/webex.png',
   description: '',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   authors: ['sanket-a11y'],
   actions: [
     createMessage,

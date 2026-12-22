@@ -14,7 +14,7 @@ export const microsoftTodoUpdateChecklistItemAction = createAction({
   description: 'Change the text or checked state of a checklist item.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Change the text and/or checked state of one checklist item (step) of a Microsoft To Do task; use it to check off or uncheck a step. Get the checklist item ID from List Checklist Items. Fields left empty keep their values.',
     idempotent: true,

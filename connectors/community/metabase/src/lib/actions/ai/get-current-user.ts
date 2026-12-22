@@ -11,7 +11,7 @@ export const getCurrentUserAction = createAction({
   description: 'Get the user behind the connection.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the Metabase user the API key acts as, including id, email, admin status and group memberships.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const getPostRepliesAction = createAction({
   displayName: 'Get Post Replies',
   description: 'Returns the direct replies to a Discourse post.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get the posts that directly reply to one Discourse post, by numeric post ID. For the whole thread use Get Topic Posts. Read-only.',
     idempotent: true,

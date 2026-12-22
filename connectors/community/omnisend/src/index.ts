@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
 import { omnisendAuth } from './lib/auth';
@@ -10,14 +10,13 @@ import { listContactsAction } from './lib/actions/list-contacts';
 import { sendCustomerEventAction } from './lib/actions/send-customer-event';
 import { listCampaignsAction } from './lib/actions/list-campaigns';
 
-export const omnisend = createPiece({
+export const omnisend = createConnector({
   displayName: 'Omnisend',
   description:
     'All-in-one ecommerce marketing platform for email, SMS, and push notification campaigns with powerful automation and segmentation.',
   auth: omnisendAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/omnisend.png',
-  categories: [PieceCategory.MARKETING, PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.MARKETING, ConnectorCategory.SALES_AND_CRM],
   authors: ['Harmatta'],
   actions: [
     createOrUpdateContactAction,

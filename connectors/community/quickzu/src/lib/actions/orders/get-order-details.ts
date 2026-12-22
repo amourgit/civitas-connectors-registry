@@ -11,7 +11,7 @@ export const getOrderDetailsAction = createAction({
   displayName: 'Get Order Details',
   description: 'Retrieves order details from store.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves the full details of a single Quickzu order by its order ID. Use to inspect one specific order (customer, items, totals, status). Requires a known order ID. Idempotent read-only lookup.',
     idempotent: true,

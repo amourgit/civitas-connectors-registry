@@ -11,7 +11,7 @@ export const deleteViewAction = createAction({
 	displayName: 'Delete View',
 	description: 'Deletes the given view.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a view by its ID. Only removes the view itself, not the underlying table or its records. Not idempotent: deleting an already-deleted view fails.',
 		idempotent: false,

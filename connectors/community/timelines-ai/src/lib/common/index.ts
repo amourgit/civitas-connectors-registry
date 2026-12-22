@@ -1,5 +1,5 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import {
   AuthenticationParams,
   CreateWebhookParams,
@@ -27,7 +27,7 @@ import {
   UploadFileResponse,
 } from './types';
 
-export const timelinesAiAuth = PieceAuth.SecretText({
+export const timelinesAiAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description:
     'To get your API key:\n1. Log in to TimelinesAI.\n2. Go to **Integrations** and open **Public API**.\n3. Copy the API token and paste it here.',

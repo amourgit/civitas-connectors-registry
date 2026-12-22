@@ -14,7 +14,7 @@ export const searchTeamsAction = createAction({
   description: 'Searches teams by name or display name.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds teams whose handle or display name matches the term, one page at a time, with the total match count. Regular users only find open teams; a system admin connection finds all of them.',
     idempotent: true,

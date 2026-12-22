@@ -13,7 +13,7 @@ export const mauticUpdateCategoryAction = createAction({
 	description: 'Updates fields of a Mautic category.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Updates an existing category. Only the fields given are changed.',
 		idempotent: true,
 	},

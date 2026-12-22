@@ -12,7 +12,7 @@ export const listGroupChannelUsersAction = createAction({
   description: 'Lists the members of group message channels.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the members of each given group message channel, keyed by channel ID. Channels the connected user is not a member of are left out. Group message channel IDs come from List User Channels.',
     idempotent: true,

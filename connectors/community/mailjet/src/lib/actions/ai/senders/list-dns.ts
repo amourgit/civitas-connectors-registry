@@ -14,7 +14,7 @@ export const mailjetListDnsAction = createAction({
 	description: 'Lists sending domains with their SPF and DKIM state.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the sending domains of the account with their DNS ID, SPF and DKIM status and the records to publish. Page with Limit and Offset.',
 		idempotent: true,

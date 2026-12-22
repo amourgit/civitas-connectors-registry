@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { browseRecordsAction } from './lib/actions/browse-records';
 import { deleteRecordsAction } from './lib/actions/delete-records';
@@ -14,13 +14,12 @@ import { updateRecordAttributesAction } from './lib/actions/update-record-attrib
 import { algoliaAuth } from './lib/common/auth';
 import { isValidApplicationId, parseApplicationId } from './lib/common/utils';
 
-export const algolia = createPiece({
+export const algolia = createConnector({
   displayName: 'Algolia',
   description:
     'Search and manage your Algolia indices — search, get, add, update, browse, and delete records.',
-  minimumSupportedRelease: '0.86.4',
   logoUrl: 'https://cdn.activepieces.com/pieces/algolia.png',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   authors: ['veri5ied', 'OdaiAhmed99'],
   auth: algoliaAuth,
   actions: [

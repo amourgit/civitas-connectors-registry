@@ -11,7 +11,7 @@ export const listUserAvailabilitySchedulesAction = createAction({
   displayName: 'List User Availability Schedules',
   description: "Lists a user's availability schedules.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "List a Calendly user's availability schedules (working hours), each with URI, name, default flag, timezone and weekday/date rules. Defaults to the connected user. Not paginated. Read-only.",
     idempotent: true,

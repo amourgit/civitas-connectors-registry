@@ -12,7 +12,7 @@ export const unassignTaskAction = createAction({
 	description: 'Removes the assignee from a task.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes the assignee from a task identified by projectId and taskId. Returns the updated task. Repeating it on an unassigned task is harmless.',
 		idempotent: true,

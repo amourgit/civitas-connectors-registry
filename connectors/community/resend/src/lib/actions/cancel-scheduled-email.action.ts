@@ -12,7 +12,7 @@ export const cancelScheduledEmail = createAction({
   outputSchema: cancelScheduledEmailOutputSchema,
   description: 'Cancel a scheduled email before it is sent',
   audience: 'both',
-  aiMetadata: { description: 'Cancels a previously scheduled email so it will not be delivered, identified by its Resend email ID. Use this to stop a future send before its scheduled time. Effectively idempotent — once an email is cancelled, repeating the call has no further effect; only works while the email is still pending.', idempotent: true },
+  usageHints: { description: 'Cancels a previously scheduled email so it will not be delivered, identified by its Resend email ID. Use this to stop a future send before its scheduled time. Effectively idempotent — once an email is cancelled, repeating the call has no further effect; only works while the email is still pending.', idempotent: true },
   props: {
     info: Property.MarkDown({
       value: 'Only emails that have not been sent yet can be cancelled.',

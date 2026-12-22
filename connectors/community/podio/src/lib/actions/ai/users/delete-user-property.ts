@@ -11,7 +11,7 @@ export const deleteUserPropertyAction = createAction({
   description: 'Deletes a stored property of the connected user.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one named property stored on the connected user; properties are key/value data private to this connection\'s OAuth client, set with Set User Property. Read the current value first with Get User Property if it may be needed again.',
     idempotent: false,

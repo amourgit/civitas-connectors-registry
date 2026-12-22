@@ -11,7 +11,7 @@ export const listTimezonesAction = createAction({
 	displayName: 'List Timezones',
 	description: 'List the timezones MailerLite supports.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the timezones MailerLite supports, with their IDs, names and UTC offsets. Read-only.',
 		idempotent: true,

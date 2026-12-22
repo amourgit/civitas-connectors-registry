@@ -13,7 +13,7 @@ export const cloudinaryGenerateArchive = createAction({
   description: 'Creates a ZIP or TGZ archive of assets and stores it as a raw asset.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Bundles assets selected by public IDs, tags and/or public ID prefixes into a ZIP or TGZ file, stored in Cloudinary as a new raw asset; returns its secure_url, resource_count and any missing IDs. Use to hand off many files as one download. Not idempotent: each call creates a new archive asset unless Target Public ID is reused.',
     idempotent: false,

@@ -1,16 +1,15 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { kissflowAuth, KissflowAuth } from './auth';
 import { downloadAttachmentFromFormField } from './lib/actions/download-attachment-from-form-field';
 
-export const kissflow = createPiece({
+export const kissflow = createConnector({
   displayName: 'Kissflow',
   description: 'Low-code no-code platform',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   auth: kissflowAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/kissflow.png',
   authors: ['danielpoonwj'],
   actions: [

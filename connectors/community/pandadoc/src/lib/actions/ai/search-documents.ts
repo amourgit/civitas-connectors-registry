@@ -12,7 +12,7 @@ export const searchDocumentsAi = createAction({
   displayName: 'Search Documents (AI)',
   description: 'Searches PandaDoc documents with filters.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Find PandaDoc documents by name or reference number, status (draft, sent, viewed, completed, voided, declined, paid...), template ID, folder ID, contact ID, tag, created/modified dates or metadata. Newest first. Returns up to 100 per page; use Page for more. Read-only.',
     idempotent: true,

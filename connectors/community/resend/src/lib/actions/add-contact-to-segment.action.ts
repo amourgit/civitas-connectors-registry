@@ -13,7 +13,7 @@ export const addContactToSegment = createAction({
   outputSchema: addContactToSegmentOutputSchema,
   description: 'Add a contact to a segment',
   audience: 'ai',
-  aiMetadata: { description: 'Adds an existing contact (identified by ID or email) to a segment (identified by segment ID), for targeted broadcasts. Use List Segments to find the segment ID. Idempotent — adding a contact already in the segment leaves it unchanged.', idempotent: true },
+  usageHints: { description: 'Adds an existing contact (identified by ID or email) to a segment (identified by segment ID), for targeted broadcasts. Use List Segments to find the segment ID. Idempotent — adding a contact already in the segment leaves it unchanged.', idempotent: true },
   props: {
     contact_identifier: resendProps.contactIdentifier,
     segment_id: resendProps.segmentId,

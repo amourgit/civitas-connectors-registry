@@ -14,7 +14,7 @@ export const undoRepost = createAction({
   description: 'Remove your repost of a post',
   audience: 'both',
   outputSchema: undoRepostOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the connected account\'s repost of a Bluesky post given the original post\'s bsky.app link or AT-URI. Use to undo Repost Post. Idempotent: when the post is not reposted it changes nothing and returns removed=false.',
     idempotent: true,

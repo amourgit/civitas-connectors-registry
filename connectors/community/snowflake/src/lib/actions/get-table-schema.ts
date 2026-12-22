@@ -11,7 +11,7 @@ export const getTableSchemaAction = createAction({
   description:
     'Get every column of a table with its type, default, keys and comment.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the column definitions (name, type, nullability, default, key flags, comment) of a table chosen from dropdowns. For a free-text table name use Describe Table. Read-only and safe to retry.',
     idempotent: true,

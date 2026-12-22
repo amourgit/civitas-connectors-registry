@@ -14,7 +14,7 @@ export const raindropUploadBookmarkCoverAction = createAction({
   description: 'Uploads an image as the cover of a bookmark.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a PNG, GIF or JPEG file and sets it as the cover of one bookmark (ID from List Bookmarks), replacing the current cover. To set a cover from an image URL, use Update Bookmark instead.',
     idempotent: false,

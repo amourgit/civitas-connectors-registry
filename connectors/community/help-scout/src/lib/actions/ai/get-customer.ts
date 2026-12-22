@@ -11,7 +11,7 @@ export const getCustomer = createAction({
   displayName: 'Get Customer',
   description: 'Gets one customer by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Help Scout customer by numeric ID with profile fields plus emails, phones, social profiles and address. Use after Find Customer or a conversation primaryCustomer.id. Read-only and idempotent.',
     idempotent: true,

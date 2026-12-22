@@ -13,7 +13,7 @@ export const deleteRecord = createAction({
   description: 'Delete a Bigin record by module and id.',
   audience: 'both',
   outputSchema: biginOutputSchemas.deleteResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one Bigin record (moves it to the recycle bin) by module and record id. Not idempotent: deleting the same id again fails with an error from Bigin.',
     idempotent: false,

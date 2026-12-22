@@ -12,7 +12,7 @@ export const listDubbings = createAction({
   description: 'List dubbing projects',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists dubbing projects with their ids, names and status. Filter by status and page with next_cursor. Use to find a dubbing_id.',
     idempotent: true,
   },

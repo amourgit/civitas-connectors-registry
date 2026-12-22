@@ -12,7 +12,7 @@ export const createNewBoard = createAction({
   displayName: 'Create New Board',
   description: 'Create a board to organise Pins.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a board and returns its new board id, optionally with a description and a privacy level of public or protected. Use it when no suitable board exists yet; check List Boards or Search Boards first, because Pinterest allows two boards with the same name and each call creates another one, which makes this not idempotent. Secret boards are not offered because this connection does not hold the scope Pinterest requires to write them.',
     idempotent: false,

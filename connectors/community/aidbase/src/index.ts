@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { aidbaseAuth } from './lib/common/auth';
 import { emailReceived } from './lib/triggers/email-received';
 import { emailStatusChanged } from './lib/triggers/email-status-changed';
@@ -16,13 +16,12 @@ import { createChatbotReply } from './lib/actions/create-chatbot-reply';
 import { startTraining } from './lib/actions/start-training';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { API_BASE_URL } from './lib/common/client';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const aidbase = createPiece({
+export const aidbase = createConnector({
   displayName: 'Aidbase',
   auth: aidbaseAuth,
-  minimumSupportedRelease: '0.36.1',
-  categories:[PieceCategory.CUSTOMER_SUPPORT, PieceCategory.COMMUNICATION],
+  categories:[ConnectorCategory.CUSTOMER_SUPPORT, ConnectorCategory.COMMUNICATION],
   logoUrl: 'https://cdn.activepieces.com/pieces/aidbase.png',
   authors: ['Prabhukiran161', 'sanket-a11y'],
   actions: [

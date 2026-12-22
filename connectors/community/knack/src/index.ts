@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { knackAuth } from './lib/common/auth';
 import { createRecordAction } from './lib/actions/create-record';
 import { deleteRecordAction } from './lib/actions/delete-record';
@@ -12,12 +12,11 @@ import { getRecordAction } from './lib/actions/get-record';
 import { createRecordAiAction } from './lib/actions/create-record-ai';
 import { updateRecordAiAction } from './lib/actions/update-record-ai';
 
-export const knack = createPiece({
+export const knack = createConnector({
   displayName: 'Knack',
   auth: knackAuth,
-  minimumSupportedRelease: '0.86.4',
   logoUrl: 'https://cdn.activepieces.com/pieces/knack.png',
-  categories: [PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.CONTENT_AND_FILES],
   authors: ['aryel780', 'OdaiAhmed99'],
   actions: [
     createRecordAction,

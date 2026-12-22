@@ -10,7 +10,7 @@ export const listTemplatesAction = createAction({
   displayName: 'List Templates',
   description: 'List the document templates in your PDFMonkey workspaces.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the PDFMonkey templates of every workspace the API key can access (or of one workspace ID) with its ID, name, output type (pdf or image) and folder. Use it to find the template ID needed by Generate Document or Get Template. Read-only.',
     idempotent: true,

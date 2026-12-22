@@ -22,8 +22,8 @@ import {
 } from './support/fake-airtable'
 import { auth, findRecordContext, propertyContext, updatedRecordContext, updatedRecordTrigger as trigger } from './support/context'
 
-function ctx({ store, sortFields = MOD_FIELD_ID, viewId, isRepublish }: { store: ReturnType<typeof memoryStore>['store'], sortFields?: string, viewId?: string, isRepublish?: boolean }) {
-    return updatedRecordContext({ store, isRepublish, propsValue: { base: BASE_ID, tableId: TABLE_ID, sortFields, viewId } })
+function ctx({ store, sortFields = MOD_FIELD_ID, viewId, isResubscribe }: { store: ReturnType<typeof memoryStore>['store'], sortFields?: string, viewId?: string, isResubscribe?: boolean }) {
+    return updatedRecordContext({ store, isResubscribe, propsValue: { base: BASE_ID, tableId: TABLE_ID, sortFields, viewId } })
 }
 
 async function dropdownValue(label: string): Promise<string> {
@@ -68,8 +68,8 @@ describe('Airtable New or Updated Record behaviour', () => {
         expect(ids(await trigger.run(ctx({ store })))).toEqual(['recA'])
         expect(await trigger.run(ctx({ store }))).toEqual([])
         editRecord({ id: 'recB' })
-        await trigger.onDisable(ctx({ store, isRepublish: true }))
-        await trigger.onEnable(ctx({ store, isRepublish: true }))
+        await trigger.onDisable(ctx({ store, isResubscribe: true }))
+        await trigger.onEnable(ctx({ store, isResubscribe: true }))
         expect(ids(await trigger.run(ctx({ store })))).toEqual(['recB'])
         expect(await trigger.run(ctx({ store }))).toEqual([])
         editRecord({ id: 'recA' })

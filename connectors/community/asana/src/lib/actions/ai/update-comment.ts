@@ -11,7 +11,7 @@ export const asanaUpdateCommentAction = createAction({
   displayName: 'Update Comment',
   description: 'Edit or pin a comment on an Asana task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces the text of a comment (plain text or rich text, one of the two) and/or pins or unpins it; unset fields stay unchanged. Only comment stories can be edited, and usually only by their author. Setting the same values again converges, so it is safe to retry.',
     idempotent: true,

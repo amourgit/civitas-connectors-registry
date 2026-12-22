@@ -14,7 +14,7 @@ export const discordRemoveRoleFromMember = createAction({
   classification: 'WRITE',
   description: 'Take a role away from a member of a server.',
   audience: 'human',
-  aiMetadata: { description: 'Removes a role from a guild member, identified by guild ID, user ID, and role ID. Use to revoke permissions or untag a user. Requires the bot to have Manage Roles and a higher role than the target; idempotent, since removing a role the member does not have leaves them unchanged.', idempotent: true },
+  usageHints: { description: 'Removes a role from a guild member, identified by guild ID, user ID, and role ID. Use to revoke permissions or untag a user. Requires the bot to have Manage Roles and a higher role than the target; idempotent, since removing a role the member does not have leaves them unchanged.', idempotent: true },
   displayName: 'Remove Role from Member',
   outputSchema: discordSuccessActionOutputSchema,
   propertyGroups: [

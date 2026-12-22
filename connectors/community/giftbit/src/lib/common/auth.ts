@@ -3,7 +3,7 @@ import {
 	HttpMethod,
 	AuthenticationType,
 } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { TESTBED_URL, PRODUCTION_URL } from './client';
 
 async function testEndpoint(auth: string, baseUrl: string): Promise<boolean> {
@@ -22,7 +22,7 @@ async function testEndpoint(auth: string, baseUrl: string): Promise<boolean> {
 	}
 }
 
-export const giftbitAuth = PieceAuth.SecretText({
+export const giftbitAuth = ConnectorAuth.SecretText({
 	displayName: 'API Token',
 	description: 'Get your API token from Account → API keys in your Giftbit dashboard.',
 	required: true,

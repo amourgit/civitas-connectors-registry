@@ -11,7 +11,7 @@ export const googleContactsBatchDeleteContactsAction = createAction({
   displayName: 'Batch Delete Contacts',
   description: 'Permanently delete up to 500 contacts in a single call.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes up to 500 Google Contacts people in one call from a list of opaque resourceNames. Irreversible and unrecoverable — the People API has no trash and there is no per-contact confirmation in the response, so verify every resourceName with Batch Get Contacts or List Contacts before calling and prefer Delete Contact when removing a single person. Not idempotent: a repeat call fails on contacts that are already gone.',
     idempotent: false,

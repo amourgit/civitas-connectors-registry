@@ -14,7 +14,7 @@ export const zohoDeskGetTaskTimeEntryAction = createAction({
 	description: 'Gets one time entry on a task.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one time entry on a task with its duration, owner, billing and cost.',
 		idempotent: true,
 	},

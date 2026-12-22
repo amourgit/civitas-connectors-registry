@@ -4,7 +4,7 @@ import {
   httpClient,
 } from '@civitas/connector-common';
 import { coralogixAuth } from './auth';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 type CoralogixApiType = 'management' | 'ingestion';
 
@@ -19,7 +19,7 @@ export const MANAGEMENT_DOMAIN: Record<string, string> = {
 };
 
 export async function makeRequest(
-  auth: AppConnectionValueForAuthProperty<typeof coralogixAuth>,
+  auth: CredentialValueForAuthProperty<typeof coralogixAuth>,
   apiType: CoralogixApiType,
   method: HttpMethod,
   path: string,

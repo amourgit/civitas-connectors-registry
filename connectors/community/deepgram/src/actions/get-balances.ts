@@ -18,7 +18,7 @@ export const getBalancesAction = createAction({
   description:
     'Gets the remaining prepaid credit of a Deepgram project. Needs an admin or owner API key.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the remaining prepaid credit balances of a Deepgram project, each with its amount and units. Use before large batches to avoid out-of-credit (402) errors. Requires an admin or owner key. Read-only and idempotent.',
     idempotent: true,

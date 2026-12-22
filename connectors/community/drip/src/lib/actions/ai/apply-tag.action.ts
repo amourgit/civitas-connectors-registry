@@ -12,7 +12,7 @@ export const applyTagAction = createAction({
   description: 'Applies a tag to a subscriber by email, without picking the account from a list.',
   classification: 'WRITE',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Applies a tag to a Drip subscriber identified by email address. If no subscriber has that email, Drip creates one (active) with the tag. Workflows or rules that start on this tag may run. Applying a tag the subscriber already has changes nothing, so it is idempotent.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const findOrCreateLeadAction = createAction({
 	displayName: 'Find or Create Lead',
 	description: 'Finds a lead by email, ID, or User ID, creating it if none is found.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Resolve a lead (role=lead prospect) to a single record: searches by email, Intercom ID, or external User ID and returns the match, or creates a new lead when none exists. Returns the lead plus a "created" flag. For signed-up users use Get Contact or Create User instead.',
 		idempotent: true,

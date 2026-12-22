@@ -14,7 +14,7 @@ export const updateContactAction = createAction({
 	description: "Updates a contact's email, fields, tags or status.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates an existing contact in an EmailOctopus list, found by contact ID or email address. Only what you pass changes: new email, field values, fields to clear, tags to add or remove, and status (set unsubscribed to opt the contact out, subscribed to opt back in). Not idempotent when the email changes, because the old email no longer finds the contact; pass the contact ID to repeat safely.',
 		idempotent: false,

@@ -13,7 +13,7 @@ export const mauticGetEmailAction = createAction({
 	description: 'Gets one Mautic email by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets a single email by its numeric id, with content, segments and sent/read counts.',
 		idempotent: true,

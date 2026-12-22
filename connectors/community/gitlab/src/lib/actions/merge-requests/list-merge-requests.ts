@@ -19,7 +19,7 @@ export const listMergeRequestsAction = createAction({
     'Lists or searches merge requests in one project, or across projects when no project is given.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists GitLab merge requests in one project, or across every project the user can see when Project is empty. Without a project, Scope decides whose merge requests are returned and GitLab defaults to only those created by the connected user, so set Scope to All to see everyone's. Scope All without a project returns public merge requests from all of gitlab.com and can time out, so give a project for that. Returns one page plus nextPage/hasMore.",
     idempotent: true,

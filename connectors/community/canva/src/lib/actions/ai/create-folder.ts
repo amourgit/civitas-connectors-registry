@@ -11,7 +11,7 @@ export const canvaCreateFolderAi = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: canvaOutputSchemas.folderResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a folder and returns its ID. parentFolderId is "root" for the top level of Projects, "uploads" for the Uploads folder, or another folder ID. Canva allows duplicate names, so each call creates another folder; check canva_list_folder_items first to reuse an existing one.',
     idempotent: false,

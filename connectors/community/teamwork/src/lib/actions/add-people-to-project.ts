@@ -1,4 +1,4 @@
-import { createAction, Property, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { createAction, Property, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { teamworkAuth } from '../common/auth';
 import { teamworkRequest } from '../common/client';
 import { HttpMethod } from '@civitas/connector-common';
@@ -9,7 +9,7 @@ export const addPeopleToProject = createAction({
 	displayName: 'Add People to Project',
 	description: 'Add existing users to a project.',
 	audience: 'both',
-	aiMetadata: { description: 'Adds existing Teamwork users to a project as members. Use to grant people access to a project after both the project and the users exist. Requires the target project and a list of user IDs. Idempotent — re-adding users already on the project leaves the membership unchanged.', idempotent: true },
+	usageHints: { description: 'Adds existing Teamwork users to a project as members. Use to grant people access to a project after both the project and the users exist. Requires the target project and a list of user IDs. Idempotent — re-adding users already on the project leaves the membership unchanged.', idempotent: true },
 	auth: teamworkAuth,
 	props: {
 		projectId: Property.Dropdown({

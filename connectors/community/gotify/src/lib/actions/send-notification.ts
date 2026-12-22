@@ -11,7 +11,7 @@ export const sendNotification = createAction({
   displayName: 'Send Notification',
   description: 'Send a push notification through your Gotify server.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a push notification (title, message, optional 0-10 priority, optional Markdown rendering, click URL and big image URL) to the self-hosted Gotify server in the connection, using its App Token. Returns the created message with its id. Not idempotent: each call posts a new message, so repeating it delivers a duplicate notification.',
     idempotent: false,

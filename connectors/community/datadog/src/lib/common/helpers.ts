@@ -1,9 +1,9 @@
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { client } from '@datadog/datadog-api-client';
 import { datadogAuth } from './auth';
 
 export const getDatadogConfiguration = (
-  auth: AppConnectionValueForAuthProperty<typeof datadogAuth>
+  auth: CredentialValueForAuthProperty<typeof datadogAuth>
 ) => {
   const configuration = client.createConfiguration({
     authMethods: {
@@ -18,7 +18,7 @@ export const getDatadogConfiguration = (
 };
 
 export const constructDatadogBaseUrl = (
-  auth: AppConnectionValueForAuthProperty<typeof datadogAuth>,
+  auth: CredentialValueForAuthProperty<typeof datadogAuth>,
   subdomain = 'api',
   version = 'v2'
 ) => {
@@ -26,7 +26,7 @@ export const constructDatadogBaseUrl = (
 };
 
 export const constructDatadogBaseHeaders = (
-  auth: AppConnectionValueForAuthProperty<typeof datadogAuth>
+  auth: CredentialValueForAuthProperty<typeof datadogAuth>
 ) => {
   return {
     Accept: 'application/json',

@@ -14,7 +14,7 @@ export const searchInSpaceWithStatusesAction = createAction({
   description: 'Searches a workspace, with statuses as a searchable type.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the items, statuses and non-private tasks of one Podio workspace, most recently updated first, up to 20 per call. This is the older search; it exists because it accepts the object type "status", which the v2 search actions do not. Prefer Search In Space otherwise. The space id comes from List Org Spaces or Get Space.',
     idempotent: true,

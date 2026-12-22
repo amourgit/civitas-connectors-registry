@@ -12,7 +12,7 @@ export const updateLibrary = createAction({
 	displayName: 'Update Library',
 	description: 'Rename a document library or change its description (Beta).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates a document library’s name and/or description (Beta) by UUID; a field you leave empty keeps its current value. Idempotent: sending the same values again leaves the same library.',
 		idempotent: true,

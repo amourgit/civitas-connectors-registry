@@ -12,7 +12,7 @@ export const deleteCommentAction = createAction({
   description: 'Permanently deletes a comment.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one Podio comment; it cannot be restored. The comment id comes from List Comments or Create Comment.',
     idempotent: false,

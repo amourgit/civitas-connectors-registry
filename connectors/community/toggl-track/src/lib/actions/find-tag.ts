@@ -13,7 +13,7 @@ export const findTag = createAction({
   displayName: 'Find Tag',
   description: 'Find a tag by name in a workspace.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists tags in a workspace, optionally filtered by name. Returns an array of tags. Read-only.',
     idempotent: true,

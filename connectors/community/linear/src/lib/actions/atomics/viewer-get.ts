@@ -12,7 +12,7 @@ export const linearViewerGetAtomic = createAction({
   displayName: 'Get Current User (AI)',
   description: 'Get the user who owns the API key, and the workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the Linear user who owns the connection\'s API key (ID, name, email, admin flag) and the workspace it belongs to. Use to assign something to "me", to check whether the key is an admin key before webhook or team actions, or to confirm the connection works. Read-only and idempotent.',
     idempotent: true,

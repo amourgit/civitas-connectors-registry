@@ -12,7 +12,7 @@ export const getVendorExpensesReportAction = createAction({
 	description: 'Runs the Expenses by Vendor Summary report.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs the Expenses by Vendor Summary report: total expenses per vendor for a date range or named period. Returns QuickBooks\' report body: Header, Columns and nested Rows.',
 		idempotent: true,

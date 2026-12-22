@@ -12,7 +12,7 @@ export const createCompany = createAction({
 	displayName: 'Create Company',
 	description: 'Create a new company record in Brevo CRM.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new Brevo CRM company with a name and optional custom attributes, and can link it to existing contacts and deals in the same call. Each call creates a new company record, so retries duplicate it — look it up first with List Companies if you are unsure whether it already exists.',
 		idempotent: false,

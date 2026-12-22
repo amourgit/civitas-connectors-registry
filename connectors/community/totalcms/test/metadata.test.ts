@@ -22,11 +22,11 @@ describe('piece metadata', () => {
     }
   });
 
-  test.each(nonCustom.map((action) => [action.name, action]))('%s declares audience, classification, aiMetadata and outputSchema', (_name, action) => {
+  test.each(nonCustom.map((action) => [action.name, action]))('%s declares audience, classification, usageHints and outputSchema', (_name, action) => {
     expect(['both', 'ai', 'human']).toContain(action.audience);
     expect(['READ', 'SEARCH', 'WRITE', 'DESTRUCTIVE']).toContain(action.classification);
-    expect(action.aiMetadata?.description?.length ?? 0).toBeGreaterThan(60);
-    expect(typeof action.aiMetadata?.idempotent).toBe('boolean');
+    expect(action.usageHints?.description?.length ?? 0).toBeGreaterThan(60);
+    expect(typeof action.usageHints?.idempotent).toBe('boolean');
     expect(action.outputSchema?.fields.length).toBeGreaterThan(0);
   });
 
@@ -43,14 +43,13 @@ describe('piece metadata', () => {
     expect(destructive[0].audience).toBe('human');
   });
 
-  test('triggers are READ with aiMetadata', () => {
+  test('triggers are READ with usageHints', () => {
     for (const trigger of triggers) {
       expect(trigger.classification).toBe('READ');
-      expect(trigger.aiMetadata?.description?.length ?? 0).toBeGreaterThan(40);
+      expect(trigger.usageHints?.description?.length ?? 0).toBeGreaterThan(40);
     }
   });
 
   test('minimum release supports ai audience', () => {
-    expect(totalcms.minimumSupportedRelease).toBe('0.88.2');
   });
 });

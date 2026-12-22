@@ -1,5 +1,5 @@
 import { HttpError, HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { findFreeSlots } from '../src/lib/actions/find-free-slots';
 import { findFreeBusy } from '../src/lib/actions/find-busy-free-periods';
@@ -95,14 +95,14 @@ describe('Round 2: event text matching', () => {
 describe('Round 2: New Event Matching Search with a whitespace-only term', () => {
   it('treats it as empty and makes no request', async () => {
     const calls = mockHttp(() => ({ items: [] }));
-    const fired = await newEventMatchingSearch.run(Reflect.apply(() => ({ auth: { type: AppConnectionType.OAUTH2, access_token: 't', data: {} }, propsValue: { calendar_id: 'primary', search_term: '   ' }, store: {} }), undefined, []));
+    const fired = await newEventMatchingSearch.run(Reflect.apply(() => ({ auth: { type: CredentialType.OAUTH2, access_token: 't', data: {} }, propsValue: { calendar_id: 'primary', search_term: '   ' }, store: {} }), undefined, []));
     expect(fired).toEqual([]);
     expect(calls).toHaveLength(0);
   });
 });
 
 describe('Round 2: event dropdown deadline and incomplete placeholder', () => {
-  const auth = Reflect.apply(() => ({ type: AppConnectionType.OAUTH2, access_token: 'token-123', data: {} }), undefined, []);
+  const auth = Reflect.apply(() => ({ type: CredentialType.OAUTH2, access_token: 'token-123', data: {} }), undefined, []);
 
   it('stops paging before the 45 s deadline and flags the list as incomplete', async () => {
     let now = 1_000_000;
@@ -166,5 +166,5 @@ function context(propsValue: Record<string, unknown>) {
 }
 
 function fakeContext(propsValue: Record<string, unknown>) {
-  return { auth: { type: AppConnectionType.OAUTH2, access_token: 'token-123', data: {} }, propsValue, store: {}, files: {} };
+  return { auth: { type: CredentialType.OAUTH2, access_token: 'token-123', data: {} }, propsValue, store: {}, files: {} };
 }

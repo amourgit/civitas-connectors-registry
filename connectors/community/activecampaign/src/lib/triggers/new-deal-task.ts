@@ -12,7 +12,7 @@ export const newDealTaskTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Deal Task',
 	description: 'Triggers when a task is added to a deal.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a task is created on a deal. The payload includes the task (type, title, due date) and the associated deal and contact.',
 	},
 	outputSchema: dealTaskTriggerOutputSchema,

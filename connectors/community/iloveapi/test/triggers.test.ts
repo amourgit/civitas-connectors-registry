@@ -13,7 +13,7 @@ function ctx({ body, secret = SECRET, given = SECRET, tools }: { body: unknown; 
   return { ...fake, context: { ...fake.context, payload: { body, headers: {}, queryParams: given === '' ? {} : { ap_secret: given } } } };
 }
 
-const triggers: Array<[string, { run: (c: never) => Promise<unknown[]>; outputSchema?: unknown; aiMetadata?: unknown }, unknown]> = [
+const triggers: Array<[string, { run: (c: never) => Promise<unknown[]>; outputSchema?: unknown; usageHints?: unknown }, unknown]> = [
   ['task_completed', taskCompletedTrigger, samples.taskCompletedSample],
   ['task_failed', taskFailedTrigger, samples.taskFailedSample],
   ['signature_created', signatureTriggers.signatureCreatedTrigger, samples.signatureCreatedSample],
@@ -28,9 +28,9 @@ const triggers: Array<[string, { run: (c: never) => Promise<unknown[]>; outputSc
 ];
 
 describe.each(triggers)('%s', (_name, trigger, sample) => {
-  it('has outputSchema and aiMetadata', () => {
+  it('has outputSchema and usageHints', () => {
     expect(trigger.outputSchema).toBeDefined();
-    expect(trigger.aiMetadata).toBeDefined();
+    expect(trigger.usageHints).toBeDefined();
   });
   it('fires once with the right secret and dedupes a retry', async () => {
     const { context } = ctx({ body: sample });

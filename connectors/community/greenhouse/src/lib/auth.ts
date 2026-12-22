@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const greenhouseAuth = PieceAuth.OAuth2({
+export const greenhouseAuth = ConnectorAuth.OAuth2({
   displayName: 'Greenhouse',
   description: `To connect Greenhouse, you need OAuth2 credentials from a registered Greenhouse partner application.
 

@@ -1,6 +1,6 @@
 
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { textcortexAuth } from './lib/common/auth';
 import { baseUrl } from './lib/common/common';
@@ -13,13 +13,12 @@ import { createEmail } from './lib/actions/create-email';
 import { createProductDescription } from './lib/actions/create-product-description';
 import { createSummary } from './lib/actions/create-summary';
 
-export const textcortexAi = createPiece({
+export const textcortexAi = createConnector({
   displayName: 'TextCortex AI',
   description: 'AI-powered writing assistant for content creation, code generation, translations, and more using multiple AI models.',
   auth: textcortexAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/textcortex-ai.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['owuzo', 'onyedikachi-david'],
   actions: [
     sendPrompt,

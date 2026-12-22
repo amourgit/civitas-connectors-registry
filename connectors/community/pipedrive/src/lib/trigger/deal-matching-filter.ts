@@ -20,7 +20,7 @@ export const dealMatchingFilterTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Deal Matching Filter',
 	description: 'Trigges when a deal newly matches a Pipedrive filter for the first time.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a deal first becomes a member of a selected Pipedrive filter — that is, the deal newly satisfies the filter conditions. Polls the filter and emits each deal the first time it appears; does not re-fire for deals already in the filter.',
 	},
@@ -59,7 +59,7 @@ export const dealMatchingFilterTrigger = createTrigger({
 		}),
 	},
 	async onEnable(context) {
-		if (context.isRepublish && !isNil(await context.store.get('deals'))) {
+		if (context.isResubscribe && !isNil(await context.store.get('deals'))) {
 			return;
 		}
 		const ids: number[] = [];
@@ -84,7 +84,7 @@ export const dealMatchingFilterTrigger = createTrigger({
 		await context.store.put('deals', JSON.stringify(ids));
 	},
 	async onDisable(context) {
-		if (context.isRepublish) {
+		if (context.isResubscribe) {
 			return;
 		}
 		await context.store.delete('deals');

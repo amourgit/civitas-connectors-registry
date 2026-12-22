@@ -14,7 +14,7 @@ export const ghostUpdateMember = createAction({
   displayName: 'Update Member',
   description: 'Update the details, labels or newsletters of a member.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edits a member by ID; only the inputs you supply change, and Clear Fields blanks the name or note. Labels and Newsletter IDs replace the full list, and an empty list removes all of them; to add or remove one item use Add Member Label, Remove Member Label, Subscribe Member to Newsletters or Unsubscribe Member from Newsletters.',
     idempotent: true,

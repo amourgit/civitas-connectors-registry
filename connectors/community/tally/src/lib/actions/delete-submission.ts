@@ -11,7 +11,7 @@ export const deleteSubmissionAction = createAction({
 	displayName: 'Delete Submission',
 	description: 'Permanently delete a single submission',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one submission by id — irreversible, no trash/undo. Use List Submissions or Get Submission first to confirm you have the right one. A repeat call errors once the submission is gone, so this is not idempotent.',
 		idempotent: false,

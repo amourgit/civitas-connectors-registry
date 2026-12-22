@@ -1,5 +1,5 @@
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { concat } from './lib/actions/concat';
 import { find } from './lib/actions/find';
 import { findAll } from './lib/actions/find-all';
@@ -13,11 +13,10 @@ import { defaultValue } from './lib/actions/default-value';
 import { jsonToAsciiTable } from './lib/actions/json-to-ascii-table';
 import { extractFromHtml } from './lib/actions/extract-from-html';
 
-export const textHelper = createPiece({
+export const textHelper = createConnector({
   displayName: 'Text Helper',
   description: 'Tools for text processing',
-  auth: PieceAuth.None(),
-  minimumSupportedRelease: '0.88.2',
+  auth: ConnectorAuth.None(),
   logoUrl: 'https://cdn.activepieces.com/pieces/new-core/text-helper.svg',
   authors: [
     'joeworkman',
@@ -31,7 +30,7 @@ export const textHelper = createPiece({
     'bertrandong',
     'onyedikachi-david',
   ],
-  categories: [PieceCategory.CORE],
+  categories: [ConnectorCategory.CORE],
   actions: [
     concat,
     replace,

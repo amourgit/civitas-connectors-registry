@@ -1,6 +1,6 @@
 import {
   ApFile,
-  AppConnectionType,
+  CredentialType,
   createMockActionContext,
   MarkdownVariant,
   PropertyType,
@@ -1731,7 +1731,7 @@ async function runMerge(pdfs: Buffer[]): Promise<Buffer> {
   });
   await mergePdfs.run({
     ...context,
-    auth: { type: AppConnectionType.SECRET_TEXT, secret_text: '' },
+    auth: { type: CredentialType.SECRET_TEXT, secret_text: '' },
     files: { ...context.files, write },
   });
   return writtenFiles(write)[0].data;

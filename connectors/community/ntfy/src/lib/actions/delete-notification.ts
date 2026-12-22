@@ -12,7 +12,7 @@ export const deleteNotification = createAction({
   displayName: 'Delete Notification',
   description: 'Remove a notification, or cancel a scheduled one. Needs ntfy v2.16+.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a notification by sequence ID: a scheduled message is removed from the server and never delivered, and a delivered one is removed from subscribed clients. Use Clear Notification to only mark it read. Needs ntfy server v2.16.0+; ntfy accepts any valid sequence ID, so a wrong ID is not reported. Idempotent: repeating it leaves the notification deleted.',
     idempotent: true,

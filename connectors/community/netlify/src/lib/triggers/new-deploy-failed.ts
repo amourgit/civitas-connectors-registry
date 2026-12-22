@@ -10,7 +10,7 @@ export const newDeployFailed = createTrigger({
   classification: 'READ',
   displayName: 'New Deploy Failed',
   description: 'Fires when a deploy fails on your Netlify site.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a deploy on the selected Netlify site fails to build or publish (the deploy_failed event); the payload includes the error message. Use it to alert on or remediate broken deploys.',
   },
   props: {

@@ -14,7 +14,7 @@ export const updateTableField = createAction({
 	displayName: 'Update Table Field',
 	description: 'Renames a field, changes its type, or changes its options.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes a column of a Softr table: name, type and/or JSON options. Empty inputs keep the current value. New options replace all existing options, e.g. the full list of select choices. Changing the type can convert or drop data, so only do it when the user asked. Safe to retry.',
 		idempotent: true,

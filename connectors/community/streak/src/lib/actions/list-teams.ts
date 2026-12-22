@@ -12,7 +12,7 @@ export const listTeamsAction = createAction({
   displayName: 'List Teams',
   description: 'List the teams the connected user belongs to.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the Streak teams the connected user belongs to, returning each team_key and name. Use to get the team_key needed by Create or Find Contact and Create or Find Organization. Read-only and idempotent; takes no input.',
     idempotent: true,

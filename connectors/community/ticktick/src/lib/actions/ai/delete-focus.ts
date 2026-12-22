@@ -12,7 +12,7 @@ export const deleteFocusAction = createAction({
 	description: 'Deletes a focus record.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes a focus record by focusId from ticktick_list_focuses; the type must match the record. Returns the deleted record. Confirm the target before calling.',
 		idempotent: true,

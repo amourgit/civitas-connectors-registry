@@ -10,7 +10,7 @@ export const sheetsCreateSpreadsheet = createAction({
 	displayName: 'Create Spreadsheet',
 	description: 'Create a new, empty Google Sheets spreadsheet.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new, empty Google Sheets spreadsheet with the given title, optionally inside a Drive folder (resolve the folder id via the Drive piece\'s search). Use when an agent needs a fresh spreadsheet to populate. Not idempotent — each call creates a separate spreadsheet even with the same title.',
 		idempotent: false,

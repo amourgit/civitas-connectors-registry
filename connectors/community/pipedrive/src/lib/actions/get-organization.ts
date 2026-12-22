@@ -14,7 +14,7 @@ export const getOrganizationAction = createAction({
 	displayName: 'Get Organization',
 	description: 'Retrieves an organization by its ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one organization by numeric ID, including people/deal/activity counters and custom fields by their names. Use when you already hold the organization ID; to locate one by name use Search Organizations, and for an exact single-field match use Find Organization. Read-only and safe to retry.',
 		idempotent: true,

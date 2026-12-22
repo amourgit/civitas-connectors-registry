@@ -13,7 +13,7 @@ export const mauticGetContactAction = createAction({
 	description: 'Gets one Mautic contact by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets a single contact by its numeric id, with all field values, tags, UTM tags, points, owner and do-not-contact entries. Get the id from List Contacts.',
 		idempotent: true,

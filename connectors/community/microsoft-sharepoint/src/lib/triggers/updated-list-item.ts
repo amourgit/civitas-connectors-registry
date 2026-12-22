@@ -18,7 +18,7 @@ export const updatedListItemTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Updated List Item',
   description: 'Fires when an existing item in a SharePoint list is updated.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an existing item in one specific SharePoint list on a given site is modified. Each event represents the updated list item with its current fields; newly created items are not the focus (use New List Item for creations).',
   },
   props: {

@@ -12,7 +12,7 @@ export const cloudinaryGetMetadataField = createAction({
   description: 'Gets one structured metadata field definition.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one structured metadata field definition by external_id, including its datasource values for enum and set fields.',
     idempotent: true,
   },

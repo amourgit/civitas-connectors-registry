@@ -13,7 +13,7 @@ export const mailerooCreateTemplate = createAction({
   description: 'Creates an email template from HTML, a URL or a zip.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a template: type html needs a complete HTML document (starting with <!DOCTYPE html> and including <html> and <body>; a fragment is rejected), type url needs URL, type zip needs a base64 zip. Returns the new template; use its ID with the send actions. Not idempotent: each call creates another template. Requires an Account Key connection.',
     idempotent: false,
   },

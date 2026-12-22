@@ -11,7 +11,7 @@ export const completeCodeFim = createAction({
 	displayName: 'Complete Code (Fill-in-the-Middle)',
 	description: 'Generate the code that belongs between a prefix and an optional suffix with a Codestral model.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fills in code between a prefix (prompt) and an optional suffix using a Codestral fill-in-the-middle model, returning only the generated middle text. Pick this for code insertion or completion inside an existing file; use Generate Chat Completion for explaining or writing code from an instruction. Only Codestral models support this endpoint. Not idempotent: each call bills a new completion.',
 		idempotent: false,

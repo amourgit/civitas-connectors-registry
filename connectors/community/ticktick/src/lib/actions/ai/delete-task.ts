@@ -12,7 +12,7 @@ export const deleteTaskAiAction = createAction({
 	description: 'Deletes a TickTick task.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes a task by projectId and taskId. Use ticktick_complete_task instead when the task is just finished. Confirm the target before calling.',
 		idempotent: true,

@@ -14,7 +14,7 @@ export const listSubsitesAction = createAction({
   description: 'Lists the subsites of a SharePoint site.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the direct subsites of a SharePoint site with their IDs, names and URLs, one page at a time. Use Find Site to search all sites by name instead.',
     idempotent: true,

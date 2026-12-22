@@ -15,7 +15,7 @@ export const getUsageSummaryAction = createAction({
   description:
     'Gets the usage summary of a Deepgram project for a date range, with optional filters.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the usage summary of a Deepgram project for a date range (YYYY-MM-DD), filterable by API key, tag, model build UUID, endpoint, method and deployment. Valid tag and model values come from deepgram_list_usage_fields; a model name such as nova-3 does not match. Returns per-day totals of audio hours, requests, text-to-speech characters and tokens plus overall totals; use deepgram_get_usage_breakdown to group by endpoint, model, tag or key. Read-only.',
     idempotent: true,

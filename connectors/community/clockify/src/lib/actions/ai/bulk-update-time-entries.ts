@@ -14,7 +14,7 @@ export const bulkUpdateTimeEntriesAction = createAction({
 	description: "Applies the same change to several of a user's time entries.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Applies the same project, task, tags, description or billable change to several time entries of one user in one call. Each entry keeps its own times and every field you leave empty: the action reads the entries and sends them back with only your changes. Defaults to the connected user.',
 		idempotent: true,

@@ -11,7 +11,7 @@ export const setDefaultViewAction = createAction({
   description: 'Makes a saved view the default view of its app.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Makes a saved, active view the default view of its Podio app for all members; the user needs the right to update the app. The view id comes from List Views or Create View.',
     idempotent: true,

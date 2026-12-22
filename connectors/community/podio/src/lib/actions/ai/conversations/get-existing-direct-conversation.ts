@@ -13,7 +13,7 @@ export const getExistingDirectConversationAction = createAction({
   description: 'Gets your existing one-to-one conversation with a user.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the existing one-to-one Podio conversation between the connected user and another user, and fails with Not found when there is none (start one with Create Conversation). The user id comes from List Space Members or Get Organization Members.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const flowluProjectUpdate = createAction({
   displayName: 'Update Project',
   description: 'Updates fields on a Flowlu project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you pass on one Flowlu project, identified by project_id; omitted fields keep their value. Use to rename, reschedule, reassign the manager, change the customer, or archive/unarchive the project (is_archive). Requires at least one field. Idempotent: repeating the same update leaves the project unchanged.',
     idempotent: true,

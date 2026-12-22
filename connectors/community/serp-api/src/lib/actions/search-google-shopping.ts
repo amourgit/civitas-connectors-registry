@@ -11,7 +11,7 @@ export const searchGoogleShopping = createAction({
   displayName: 'Search Google Shopping',
   description: 'Find products on Google Shopping for a query.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Google Shopping for products matching a query, to compare prices, merchants, and ratings across stores. Use for product research or price comparison before buying. Paginate with Start (preferred on this engine).',
     idempotent: true,

@@ -10,7 +10,7 @@ export const calcomListTeams = createAction({
   displayName: 'List Teams',
   description: 'List the teams the connected Cal.com user belongs to.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the authenticated user\'s teams, with their ids. Use to resolve a team id for filtering List Bookings by team.',
     idempotent: true,

@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { retableCreateProjectAction } from './lib/actions/create-project';
 import { retableCreateWorkspaceAction } from './lib/actions/create-workspace';
 import { retableGetAllProjectsAction } from './lib/actions/get-all-projects';
@@ -15,7 +15,7 @@ To get your API key:
 2. Open the **API** section and enable the API key.
 3. Copy the key. It starts with \`RTBLv1-\`.`;
 
-export const retableAuth = PieceAuth.SecretText({
+export const retableAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: markdown,
@@ -31,14 +31,13 @@ export const retableAuth = PieceAuth.SecretText({
     };
   },
 });
-export const retable = createPiece({
+export const retable = createConnector({
   displayName: 'Retable',
   description: 'Turn your spreadsheets into smart database apps',
 
   auth: retableAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/retable.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ["kishanprmr","MoShizzle","abuaboud","Talaljaber"],
   actions: [
     retableCreateRecordAction,

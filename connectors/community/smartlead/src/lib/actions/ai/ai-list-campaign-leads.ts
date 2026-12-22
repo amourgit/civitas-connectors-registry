@@ -10,7 +10,7 @@ export const aiListCampaignLeadsAction = createAction({
   displayName: 'List Campaign Leads',
   description: 'List leads in a SmartLead campaign, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists leads in a SmartLead campaign by numeric campaign_id, with each lead id, email, name, company and its status in the campaign. Paginated: limit 1-100 (default 100), offset starts at 0; increase offset by limit while offset + limit < total_leads. Use the lead id with Get Lead Message History, Update Lead Status in Campaign or Delete Lead from Campaign. Read-only.',
     idempotent: true,

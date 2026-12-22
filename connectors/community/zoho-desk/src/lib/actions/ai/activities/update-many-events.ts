@@ -15,7 +15,7 @@ export const zohoDeskUpdateManyEventsAction = createAction({
 	description: 'Sets one field to the same value on several events.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Sets one field (by API name) to the same value on several events at once.',
 		idempotent: true,
 	},

@@ -11,7 +11,7 @@ export const googleTasksFindTasksAction = createAction({
   displayName: 'Find Tasks',
   description: 'Search and list tasks in a task list with optional date-range and status filters.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List tasks in a task list, filtered by due/completed/updated date ranges and status. The piece is otherwise write-only — call this first to find a task\'s id before completing, updating, or deleting it. Read-only.',
     idempotent: true,

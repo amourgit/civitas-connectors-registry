@@ -13,7 +13,7 @@ export const updateAccountAction = createAction({
   displayName: 'Update Account',
   description: 'Updates an existing account. Only the fields you fill in are changed.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates the filled-in fields of an existing Dynamics 365 account. Fails instead of creating a record when the ID does not exist. Idempotent for the same values.',
     idempotent: true,

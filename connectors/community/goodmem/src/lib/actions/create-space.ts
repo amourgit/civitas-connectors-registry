@@ -1,4 +1,4 @@
-import { createAction, Property, InputPropertyMap, PieceAuth } from '@civitas/connector-sdk';
+import { createAction, Property, InputPropertyMap, ConnectorAuth } from '@civitas/connector-sdk';
 import { goodmemAuth } from '../../index';
 import { embedderDropdown, extractAuthFromContext, goodmemOutputSchemas } from '../common';
 import { goodmemApi, goodmemBuilders, goodmemParsers } from '../common/client';
@@ -22,7 +22,7 @@ export const createSpace = createAction({
       displayName: 'Advanced Chunking Options',
       required: false,
       refreshers: [],
-      auth: PieceAuth.None(),
+      auth: ConnectorAuth.None(),
       props: async (): Promise<InputPropertyMap> => {
         return {
           chunkSize: Property.Number({

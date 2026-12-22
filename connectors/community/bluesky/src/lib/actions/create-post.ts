@@ -15,7 +15,7 @@ export const createPost = createAction({
   description: 'Create a new post on Bluesky',
   audience: 'human',
   outputSchema: createPostOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Publishes a new post to the authenticated Bluesky account, with optional images, video, an external link card, a quoted post, content-warning labels, and chained thread replies. Use to broadcast content on Bluesky, including threads and video; for a single post prefer Create Post (AI). The post text may be at most 300 visible characters after hashtags are appended, and every thread text is checked before anything is posted. Not idempotent: each call creates a brand-new post.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const searchIssuesAction = createAction({
   displayName: 'Search Issues',
   description: 'Searches for issues using YouTrack query syntax. Returns flat rows for spreadsheets.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search issues using YouTrack query syntax (e.g. "#unresolved", "assignee: me", "Priority: Critical"), optionally scoped to one project given by short name (like "APT") or project ID (like "0-5"). Leave both the project and query empty to list all accessible issues. Limit (default 100) caps the rows; use Skip to read further. Use to find issues before acting on them. Read-only and idempotent.',
     idempotent: true,

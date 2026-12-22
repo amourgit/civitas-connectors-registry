@@ -9,7 +9,7 @@ export const createSku = createAction({
   displayName: 'Create New Sku',
   description: 'Create a new SKU to your catalog',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new SKU (product variation) in a VTEX store catalog, associated with an existing product ID. Requires the SKU name and packaging dimensions/weight. Optionally pass a SKU ID to set it explicitly. Not idempotent: each call creates a separate SKU.',
     idempotent: false,

@@ -11,7 +11,7 @@ export const updateRecord = createAction({
     displayName: 'Update Record',
     description: 'Updates fields on a record of any object.',
     audience: 'human',
-    aiMetadata: { description: 'Update an existing record of any object, selected by object type and record ID, with a JSON map of fields to change; only supplied fields are modified and the record must already exist. The standard update action — use a stable record ID, not an external ID (use Batch/Bulk Upsert for external-ID matching).', idempotent: false },
+    usageHints: { description: 'Update an existing record of any object, selected by object type and record ID, with a JSON map of fields to change; only supplied fields are modified and the record must already exist. The standard update action — use a stable record ID, not an external ID (use Batch/Bulk Upsert for external-ID matching).', idempotent: false },
     outputSchema: successOutputSchema,
     propertyGroups: [
         { key: 'record', display: 'section', label: 'Record to Update', icon: 'file', props: ['object', 'record_id'] },

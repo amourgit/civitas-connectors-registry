@@ -10,7 +10,7 @@ export const getCustomer = createAction({
   description: 'Retrieve a customer by ID.',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Lemon Squeezy customer by numeric customer ID, including status, revenue, MRR and customer portal URL. Use Find Customer by Email when you only have an email. Read-only and idempotent.',
     idempotent: true,

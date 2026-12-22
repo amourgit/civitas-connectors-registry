@@ -13,7 +13,7 @@ export const redditGetSubmitText = createAction({
   description: 'Gets the guideline text a subreddit shows on its submit page.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the free-text submission guidelines moderators show on a subreddit\'s submit page (often empty). Complements Get Subreddit Rules and Get Post Requirements, which hold the structured rules.',
     idempotent: true,

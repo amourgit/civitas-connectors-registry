@@ -12,7 +12,7 @@ export const createOrderAction = createAction({
   displayName: 'Create Order',
   description: 'Creates an order for an existing or new customer.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Salla order from product IDs or SKUs for an existing customer (by customer ID) or a new one (name and mobile), with payment, delivery and receiver details. Use Update Order to change an order that already exists. Each call creates a separate order, so do not retry blindly.',
     idempotent: false,

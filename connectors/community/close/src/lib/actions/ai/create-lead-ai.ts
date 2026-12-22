@@ -12,7 +12,7 @@ const createLeadAi = createAction({
   displayName: 'Create Lead',
   description: 'Create a lead (company), optionally with a first contact.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a new Close lead (a company or account) and returns it with its lead_ id. Optionally adds one contact person with email and phone in the same call. Status uses a lead status id from List Lead Statuses; omit it for the default status. Custom fields take cf_ ids from List Custom Fields. Calling it twice creates two leads, so search first with Search Leads.',
     idempotent: false,
   },

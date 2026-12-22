@@ -1,5 +1,5 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { HedyApiClient } from '../common/client';
 
 export interface HedyAuthValue {
@@ -7,12 +7,12 @@ export interface HedyAuthValue {
   region: string;
 }
 
-export const hedyAuth = PieceAuth.CustomAuth({
+export const hedyAuth = ConnectorAuth.CustomAuth({
   description:
     'Connect your Hedy account using an API key from Settings → API.',
   required: true,
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description:
         'Generate an API key from your Hedy dashboard under Settings → API, then paste the key here (it begins with `hedy_live_`).',

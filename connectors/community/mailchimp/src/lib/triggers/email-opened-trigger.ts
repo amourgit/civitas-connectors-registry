@@ -103,7 +103,7 @@ export const mailChimpEmailOpenedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Email Opened',
   description: 'Fires when a subscriber opens a campaign email sent to this audience',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a recipient in the selected audience (list) opens a campaign email. The event carries the subscriber email, campaign id, and client/location metadata.',
   },
   type: TriggerStrategy.WEBHOOK,

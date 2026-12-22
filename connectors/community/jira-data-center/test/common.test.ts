@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { HttpMethod, HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType, InputPropertyMap, StaticPropsValue, createMockActionContext } from '@civitas/connector-sdk';
+import { CredentialType, InputPropertyMap, StaticPropsValue, createMockActionContext } from '@civitas/connector-sdk';
 import { JiraDataCenterAuth } from '../src/auth';
 import { getIssueAction } from '../src/lib/actions/get-issue';
 import { transitionIssueAction } from '../src/lib/actions/transition-issue';
@@ -10,7 +10,7 @@ import { jiraPropsInternals } from '../src/lib/common/props';
 import { jiraTransitions } from '../src/lib/common/transitions';
 
 const auth: JiraDataCenterAuth = {
-	type: AppConnectionType.CUSTOM_AUTH,
+	type: CredentialType.CUSTOM_AUTH,
 	props: { instanceUrl: 'https://jira.acme.test', personalAccessToken: 'pat' },
 };
 

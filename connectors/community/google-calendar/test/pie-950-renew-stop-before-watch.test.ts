@@ -1,12 +1,12 @@
 /// <reference types="vitest/globals" />
 
 import { HttpError, HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType, Store, tryCatch } from '@civitas/connector-sdk';
+import { CredentialType, Store, tryCatch } from '@civitas/connector-sdk';
 import { newEvent } from '../src/lib/triggers/new-event';
 import { memoryStore, triggerContext } from './range-fake-google';
 
 const AUTH = {
-  type: AppConnectionType.OAUTH2 as const,
+  type: CredentialType.OAUTH2 as const,
   access_token: 'token-123',
   data: {},
 };

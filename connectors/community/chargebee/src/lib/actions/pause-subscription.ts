@@ -13,7 +13,7 @@ export const pauseSubscription = createAction({
   displayName: 'Pause Subscription',
   description: 'Pause a Chargebee subscription now, at term end, on a date or for some billing cycles.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pause an active Chargebee subscription so it stops billing: immediately (status becomes paused), at the end of the current term, on a specific date, or for a number of billing cycles. Optionally set a resume date (not with the billing-cycles option, which resumes after the skipped cycles). Changes the subscription status and billing schedule; use Resume Subscription to undo. Not idempotent: Chargebee rejects pausing a subscription that is already paused or has a scheduled pause.',
     idempotent: false,

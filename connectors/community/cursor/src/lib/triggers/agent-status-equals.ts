@@ -1,4 +1,4 @@
-import { createTrigger, isNil, TriggerStrategy, PiecePropValueSchema, Property, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { createTrigger, isNil, TriggerStrategy, ConnectorPropValueSchema, Property, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper, HttpMethod } from '@civitas/connector-common';
 import { cursorAuth } from '../common/auth';
 import { makeCursorRequest } from '../common/client';
@@ -31,7 +31,7 @@ const STATUS_OPTIONS = [
   { label: 'FAILED', value: 'FAILED' },
 ];
 
-const polling: Polling< AppConnectionValueForAuthProperty<typeof cursorAuth>, 
+const polling: Polling< CredentialValueForAuthProperty<typeof cursorAuth>, 
   { agentId: string; status: string }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -75,7 +75,7 @@ export const agentStatusEqualsTrigger = createTrigger({
   name: 'agent_status_equals',
   displayName: 'Agent Status Equals',
   description: 'Triggers when a Cursor agent has the specified status (e.g., "FINISHED", "FAILED")',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a specific Cursor cloud agent transitions into a chosen status (such as FINISHED or FAILED). Watches a single agent by id and emits once each time it newly reaches the configured status.',
   },
   type: TriggerStrategy.POLLING,
@@ -115,7 +115,7 @@ export const agentStatusEqualsTrigger = createTrigger({
     const storeKey = `agent_status_${agentId}`;
 
     await pollingHelper.onEnable(polling, context);
-    if (context.isRepublish && !isNil(await store.get(storeKey))) {
+    if (context.isResubscribe && !isNil(await store.get(storeKey))) {
       return;
     }
 
@@ -131,7 +131,7 @@ export const agentStatusEqualsTrigger = createTrigger({
     }
   },
   async onDisable(context) {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       return;
     }
     const { store, propsValue } = context;

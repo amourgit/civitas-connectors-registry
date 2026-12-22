@@ -13,7 +13,7 @@ export const zohoDeskGetContractAction = createAction({
 	description: 'Gets a support contract by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one support contract by ID with its account, SLA, support plan, dates and status.',
 		idempotent: true,

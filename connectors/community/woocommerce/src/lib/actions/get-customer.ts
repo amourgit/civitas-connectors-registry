@@ -16,7 +16,7 @@ export const wooGetCustomer = createAction({
   displayName: 'Get Customer',
   description: 'Retrieve a single customer by their ID',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves one customer from a WooCommerce store by their numeric customer ID, including billing and shipping addresses. Use when an agent has a customer ID rather than an email address; Find Customer searches by email instead. Read-only and idempotent.',
     idempotent: true,

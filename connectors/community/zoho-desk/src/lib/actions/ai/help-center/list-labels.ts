@@ -14,7 +14,7 @@ export const zohoDeskListLabelsAction = createAction({
 	description: 'Lists the help-center user labels.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the labels that can be put on help-center users, with their IDs and names, optionally filtered by name. Use it to get the label IDs for Assign User Labels and Remove User Labels.',
 		idempotent: true,

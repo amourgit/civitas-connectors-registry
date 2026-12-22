@@ -13,7 +13,7 @@ export const unpublishLiveCollectionItemAction = createAction({
 	description: 'Removes an item from the live site and keeps it in the CMS.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes one published item from the live site; the item stays in the CMS and can be published again with Publish Collection Items. Use Unpublish Live Collection Items for several at once, or Delete Collection Item to remove it for good. A collection created since the last site publish returns 404 here until a site publish finishes (Publish Site returns before the publish is done; retry after a few seconds). Get the collection id from List Collections and the item id from List Live Collection Items.',
 		idempotent: false,

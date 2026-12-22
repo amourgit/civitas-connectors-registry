@@ -12,7 +12,7 @@ export const createOpportunityAction = createAction({
   displayName: 'Create Opportunity',
   description: 'Creates a new opportunity (a potential sale linked to an account or contact).',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Dynamics 365 opportunity from common fields. Each call creates a new opportunity, so retries create duplicates.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const forkProjectAction = createAction({
   description: 'Forks a project into your namespace or a group.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Forks a GitLab project into the connected user namespace or a target group. The copy runs in the background: the result has import_status (scheduled, started, finished); poll Get Project on the new ID until it is finished. A second fork into the same namespace with the same path fails.',
     idempotent: false,
   },

@@ -14,7 +14,7 @@ export const odooListRecordAttachments = createAction({
   displayName: 'List Record Attachments',
   description: 'List the files attached to an Odoo record.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the attachments linked to one Odoo record (name, type, size, id) without downloading them; pass an id to odoo_download_attachment to get the file. Read-only and idempotent.',
     idempotent: true,

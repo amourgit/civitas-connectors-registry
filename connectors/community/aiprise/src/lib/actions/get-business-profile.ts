@@ -11,7 +11,7 @@ export const getBusinessProfileAction = createAction({
   description:
     'Fetches a business profile from AiPrise by its ID — including the stored company details, addresses, tags, linked verification sessions, and metadata.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single business (company) profile by its ID, returning the stored company details, addresses, tags, linked verification sessions, and metadata. Use this to read back a business profile you created or referenced. Requires the business_profile_id. Read-only and idempotent.',
     idempotent: true,

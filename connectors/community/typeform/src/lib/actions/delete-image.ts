@@ -11,7 +11,7 @@ export const deleteImageAction = createAction({
   displayName: 'Delete Image',
   description: 'Deletes an image from the Typeform account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete an image from the Typeform account by ID. Forms and themes that use it may show it missing. Cannot be undone; confirm with the user first.',
     idempotent: false,

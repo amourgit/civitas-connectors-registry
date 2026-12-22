@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -14,7 +14,7 @@ import { twentyApi } from '../common/api';
 import { newPersonOutputSchema } from '../output-schemas';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof twentyAuth>,
+  CredentialValueForAuthProperty<typeof twentyAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -35,7 +35,7 @@ export const newPersonTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Person',
   description: 'Triggers when a new person is created in Twenty CRM.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new person (contact) is created in the connected Twenty CRM workspace. Polls for recently created people, emitting one event per newly added person.',
   },
   props: {},

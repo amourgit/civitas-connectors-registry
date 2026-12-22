@@ -10,7 +10,7 @@ export const searchDatasetRows = createAction({
   displayName: 'Search Dataset Rows',
   description: 'Full-text search over the text columns of a dataset split.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Full-text searches the string columns of one dataset split and returns one page of up to 100 matching rows with their original row_idx, plus num_rows_total (total matches) and next_offset for paging. Only works when Check Dataset Viewer Support reports search:true (call it first when unsure). For exact column conditions such as label=1 use Filter Dataset Rows instead. Read-only and safe to retry.",
     idempotent: true,

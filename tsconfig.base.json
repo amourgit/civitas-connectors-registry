@@ -110,9 +110,6 @@
       "@civitas/connector-agentx": [
         "connectors/community/agentx/src/index.ts"
       ],
-      "@civitas/connector-ai": [
-        "connectors/community/ai/src/index.ts"
-      ],
       "@civitas/connector-aianswer": [
         "connectors/community/aianswer/src/index.ts"
       ],

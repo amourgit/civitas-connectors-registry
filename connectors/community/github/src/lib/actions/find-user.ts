@@ -11,7 +11,7 @@ export const githubFindUserAction = createAction({
   displayName: 'Find User',
   description: 'Looks up a GitHub user by username.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up a GitHub user by their login (username) and reports whether they exist along with their public profile. Use to verify a username or fetch a user profile; an unknown username is reported as not-found rather than raising an error. Read-only and idempotent.',
     idempotent: true,

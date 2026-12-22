@@ -14,7 +14,7 @@ export const searchRecordsAi = createAction({
   displayName: 'Search Records (Agent)',
   description: 'Finds records in a Teable table by text or field values.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds records in a Teable table. Give a search text (matched against all fields), a JSON object of exact field values ({"Status": "Open"}), or both; with neither it lists the first records. Agents: use this instead of List Records. Needs the base ID and the table name or ID. Returns {records, recordCount, hasMore} with field values keyed by field name. Read-only and safe to retry.',
     idempotent: true,

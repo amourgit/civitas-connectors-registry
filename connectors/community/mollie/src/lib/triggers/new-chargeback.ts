@@ -1,9 +1,9 @@
 import {
   createTrigger,
   TriggerStrategy,
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
   Property,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import {
@@ -46,7 +46,7 @@ interface MollieChargebackResponse {
 }
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof mollieAuth>,
+  CredentialValueForAuthProperty<typeof mollieAuth>,
   { paymentId: string }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -133,7 +133,7 @@ export const mollieNewChargeback = createTrigger({
   name: 'new_chargeback',
   displayName: 'New Payment Chargeback',
   description: 'Fires upon a payment chargeback event',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a chargeback is filed against a specific Mollie payment, representing a customer-disputed transaction reversed by their bank or card issuer. Requires selecting the payment to monitor; polls that payment\'s chargebacks and emits each new one.',
   },

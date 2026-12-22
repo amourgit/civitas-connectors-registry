@@ -13,7 +13,7 @@ export const createMessageTemplate = createAction({
 	displayName: 'Create Message Template',
 	description: 'Submits a new message template for Meta review.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a WhatsApp message template on the business account and submits it for Meta approval; it returns the new template id and a PENDING status, and Template Status Updated fires when review completes. Names must be lowercase letters, digits and underscores, unique per language. Not idempotent — a duplicate name for the same language is rejected rather than reused.',
 		idempotent: false,

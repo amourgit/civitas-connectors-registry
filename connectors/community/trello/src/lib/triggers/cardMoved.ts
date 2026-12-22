@@ -13,7 +13,7 @@ export const cardMovedTrigger = createTrigger({
 	displayName: 'Card Moved to List',
 	description: 'Fires when a card is moved into the chosen list.',
 	outputSchema: cardMovedTriggerOutputSchema,
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a card is moved into the specified list on a board (from a different list). Represents a card transitioning to a new stage; emits the moved card with its full details.',
 	},
 	propertyGroups: [

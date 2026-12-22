@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { getAccountInsights } from './lib/actions/account/get-account-insights';
 import { getContentPublishingLimit } from './lib/actions/account/get-content-publishing-limit';
 import { getProfile } from './lib/actions/account/get-profile';
@@ -29,12 +29,11 @@ import { uploadPhoto } from './lib/actions/publishing/upload-photo';
 import { uploadReel } from './lib/actions/publishing/upload-reel';
 import { instagramCommon } from './lib/common';
 
-export const instagramBusiness = createPiece({
+export const instagramBusiness = createConnector({
   displayName: 'Instagram for Business',
   description: 'Grow your business on Instagram',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/instagram.png',
-  categories: [PieceCategory.BUSINESS_INTELLIGENCE],
+  categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   authors: ["kishanprmr","MoShizzle","abuaboud"],
   auth: instagramCommon.authentication,
   actions: [

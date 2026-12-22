@@ -12,7 +12,7 @@ export const mauticListPointTriggerEventTypesAction = createAction({
 	description: 'Lists the Mautic point trigger event types.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists the event type keys and labels that point trigger events take as "type".',
 		idempotent: true,
 	},

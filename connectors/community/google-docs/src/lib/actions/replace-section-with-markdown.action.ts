@@ -11,7 +11,7 @@ export const replaceSectionWithMarkdown = createAction({
   displayName: 'Replace Section with Markdown',
   description: 'Replace a character range of a Google Docs document with Markdown content',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes the content between a start and end character index and replaces it with text rendered from Markdown (headings #/##/###, bullet lists -/*/+, paragraphs converted to native Google Docs formatting). Use when an agent wants to overwrite one section of a document — not the whole body — with freshly generated Markdown. Obtain start and end indices from Read Document first; indices cannot be guessed. If the end index reaches the document end it is clamped to exclude the undeletable terminal newline. Inline styling such as bold/italic is inserted as plain text. Destructive and not idempotent.',
     idempotent: false,

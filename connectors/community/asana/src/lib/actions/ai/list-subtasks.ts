@@ -10,7 +10,7 @@ export const asanaListSubtasksAction = createAction({
   displayName: 'List Subtasks',
   description: 'List the subtasks of an Asana task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the direct subtasks of one task (one level deep; call again on a subtask for deeper levels). Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

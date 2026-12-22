@@ -13,7 +13,7 @@ export const mailjetUpdateCampaignAction = createAction({
 	description: 'Stars or deletes a sent campaign.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets the starred and/or deleted flag of a sent campaign. Only the flags you set change.',
 		idempotent: true,

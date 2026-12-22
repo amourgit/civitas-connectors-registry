@@ -12,7 +12,7 @@ export const findCompany = createAction({
   description: 'Search for companies in your Folk workspace whose name contains the search text.',
   audience: 'human',
   outputSchema: folkOutputSchemas.legacyFindCompany,
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Folk companies whose name contains the query and returns one page of up to 100 matches, with Next Cursor for the following page. Read-only and idempotent.',
     idempotent: true,

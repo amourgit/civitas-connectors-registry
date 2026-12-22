@@ -10,7 +10,7 @@ export const getHighlights = createAction({
   displayName: 'Get Highlights',
   description: 'Get meeting highlights (notes) by meeting ID',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Retrieves the highlights and notes captured for a tl;dv meeting identified by its meeting id. Use to pull the key moments or noted points from a meeting rather than the full transcript. Read-only and idempotent.',
     idempotent: true,
   },

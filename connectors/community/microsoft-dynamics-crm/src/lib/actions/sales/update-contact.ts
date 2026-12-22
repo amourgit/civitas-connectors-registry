@@ -13,7 +13,7 @@ export const updateContactAction = createAction({
   displayName: 'Update Contact',
   description: 'Updates an existing contact. Only the fields you fill in are changed.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates the filled-in fields of an existing Dynamics 365 contact. Fails instead of creating a record when the ID does not exist. Idempotent for the same values.',
     idempotent: true,

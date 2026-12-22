@@ -13,7 +13,7 @@ export const checkVerificationAction = createAction({
   description: 'Check the code the person entered.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Check the passcode for an email address or phone number. Supply the original recipient set and the received code as text, retaining leading zeroes. A successful HTTP request can return success:false for an incorrect code. Checking can consume an attempt or complete a verification.',
     idempotent: false,

@@ -11,7 +11,7 @@ export const getEmailDetailsAction = createAction({
 	displayName: 'Get Email Details',
 	description: 'Retrieves full content and metadata of a specific email.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetches the full parsed body, headers, and attachments of one Zoho Mail message, identified by account ID and message ID. Use when you need the actual content of a known email rather than just listing or searching messages. Read-only and idempotent.',
 		idempotent: true,

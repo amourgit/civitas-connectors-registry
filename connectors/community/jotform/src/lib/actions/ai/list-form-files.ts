@@ -12,7 +12,7 @@ export const listFormFiles = createAction({
   displayName: 'List Form Files',
   description: "List a form's uploaded submission files.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists files uploaded to a form's submissions: URL, file name, size and the owning submission ID.",
     idempotent: true,

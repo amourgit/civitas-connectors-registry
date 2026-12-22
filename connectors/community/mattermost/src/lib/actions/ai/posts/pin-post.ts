@@ -13,7 +13,7 @@ export const pinPostAction = createAction({
   description: 'Pins a post to its channel.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Pins a post to its channel so it shows in the channel's pinned list. Pinning an already pinned post keeps it pinned. Undo with Unpin Post.",
     idempotent: true,

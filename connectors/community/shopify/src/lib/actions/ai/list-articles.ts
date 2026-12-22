@@ -20,7 +20,7 @@ export const shopifyAiListArticles = createAction({
   displayName: 'List Blog Articles',
   description: 'List or search blog articles, optionally within one blog.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists blog articles with title, handle, author, blog, summary, tags, publish state, image and comment count (not the full body; use get_article for that). Set blog_id to stay within one blog, and/or filter with Shopify search syntax such as "tag:news", "author:Jane", "published_status:published" or "updated_at:>2026-01-01". Paged: pass end_cursor back as the cursor while has_next_page is true. Needs the read_content access scope. Read-only.',
     idempotent: true,

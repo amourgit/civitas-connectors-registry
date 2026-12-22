@@ -6,7 +6,7 @@ import {
   pollingHelper,
 } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   OAuth2PropertyValue,
   TriggerStrategy,
@@ -20,7 +20,7 @@ export const newReview = createTrigger({
   classification: 'READ',
   displayName: 'New Review',
   description: 'Triggers when a customer posts a new review on the location.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new customer review is posted for the selected Google Business Profile account and location. Each event represents one newly created review and can be used to react to incoming customer feedback.',
   },
   auth: googleAuth,
@@ -54,7 +54,7 @@ export const newReview = createTrigger({
 });
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof googleAuth>,
+  CredentialValueForAuthProperty<typeof googleAuth>,
   { location: string; account: string }
 > = {
   strategy: DedupeStrategy.TIMEBASED,

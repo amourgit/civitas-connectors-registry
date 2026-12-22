@@ -12,7 +12,7 @@ export const updateSite = createAction({
   description: 'Change a site\'s name, sharing, share password or timezone. Only the fields you fill in are changed.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update a Fathom Analytics site by site ID: rename it, change its sharing (none, private with a password, public) or its timezone. Only the fields given are sent; the rest stay as they are. Repeating the call with the same values leaves the site unchanged.',
     idempotent: true,

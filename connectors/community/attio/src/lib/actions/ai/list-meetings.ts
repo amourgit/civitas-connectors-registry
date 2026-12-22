@@ -13,7 +13,7 @@ export const attioListMeetingsAction = createAction({
 	description: 'Lists meetings, with optional filters.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists meetings, optionally filtered by linked record, participant emails or time range, sorted by start time. Paginate with the returned cursor.',
 		idempotent: true,
 	},

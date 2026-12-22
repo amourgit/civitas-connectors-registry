@@ -39,7 +39,7 @@ export const listContactsAction = createAction({
   description: 'Lists Zoho Books contacts (customers and vendors), with filters.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists customers and vendors with their contact_id, filtered by type, name, email, phone, status or free text. Returns one page; page_context.has_more_page tells whether to fetch the next page.',
     idempotent: true,

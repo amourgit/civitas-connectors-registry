@@ -13,7 +13,7 @@ export const zohoDeskCountContactsAction = createAction({
 	description: 'Counts the contacts in a view.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the number of contacts in one contact view (from List Views, module contacts), optionally only names starting with a letter.',
 		idempotent: true,

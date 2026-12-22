@@ -1,5 +1,5 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common'
-import { PieceAuth } from '@civitas/connector-sdk'
+import { ConnectorAuth } from '@civitas/connector-sdk'
 
 const authDesc = `
   **How to get your API Key:**
@@ -12,7 +12,7 @@ const authDesc = `
   7. Copy the API key and paste it below.
 `
 
-export const surveyTaleAuth = PieceAuth.SecretText({
+export const surveyTaleAuth = ConnectorAuth.SecretText({
     displayName: 'API Key',
     required: true,
     description: authDesc,

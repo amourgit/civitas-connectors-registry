@@ -11,7 +11,7 @@ export const listGroupsAction = createAction({
   displayName: 'List Groups',
   description: 'Lists the groups in the community.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists all groups (ID, name, description, parent group, archived flag), optionally with their members. Use to get group IDs for membership, events, channels and invitations. Archived groups are left out unless Include Archived is on. Read-only and idempotent.',
     idempotent: true,
   },

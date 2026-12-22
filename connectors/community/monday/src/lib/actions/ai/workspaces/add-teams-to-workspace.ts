@@ -12,7 +12,7 @@ export const addTeamsToWorkspaceAction = createAction({
   displayName: 'Add Teams to Workspace',
   description: 'Adds teams to a workspace as subscribers or owners.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Add whole teams to a monday.com workspace as subscribers or owners. Use to share a workspace with a team; for individual people use Add Users to Workspace. Re-adding teams already in the workspace leaves them unchanged, so it is safe to retry.",
     idempotent: true,

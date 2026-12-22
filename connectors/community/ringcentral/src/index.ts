@@ -1,4 +1,4 @@
-import { createPiece, OAuth2PropertyValue, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, OAuth2PropertyValue, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
 import { ringcentralAuth } from './lib/common/auth';
@@ -15,15 +15,14 @@ import { newInboundSms } from './lib/triggers/new-inbound-sms';
 import { newVoicemail } from './lib/triggers/new-voicemail';
 import { newTeamMessage } from './lib/triggers/new-team-message';
 
-export const ringcentral = createPiece({
+export const ringcentral = createConnector({
   displayName: 'RingCentral',
   description:
     'Cloud business communications: send SMS, place calls, manage messages, and post to Team Messaging.',
   auth: ringcentralAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/ringcentral.png',
   authors: ['alexandronic'],
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   actions: [
     sendSms,
     makeCall,

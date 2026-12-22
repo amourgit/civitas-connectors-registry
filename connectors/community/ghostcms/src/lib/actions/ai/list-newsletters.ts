@@ -13,7 +13,7 @@ export const ghostListNewsletters = createAction({
   displayName: 'List Newsletters',
   description: 'List the newsletters of the publication.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists newsletters with their ID, slug, status and settings. The slug is what Publish Post and Schedule Post need to email a post, and the ID is what the member subscribe actions need. Filter status:active to hide archived ones.',
     idempotent: true,

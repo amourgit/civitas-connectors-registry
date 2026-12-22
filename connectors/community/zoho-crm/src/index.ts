@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { newContact } from './lib/triggers/new-contact';
 import { newRecordTrigger } from './lib/triggers/new-record';
 import { updatedRecordTrigger } from './lib/triggers/updated-record';
@@ -17,13 +17,12 @@ import { zohoAiActions } from './lib/actions/ai';
 import { zohoCrmCustomApiCall } from './lib/actions/custom-api-call';
 import { zohoCrmAuth } from './lib/auth';
 
-export const zohoCrm = createPiece({
+export const zohoCrm = createConnector({
   displayName: 'Zoho CRM',
   description: 'Customer relationship management software',
 
   logoUrl: 'https://cdn.activepieces.com/pieces/zoho-crm.png',
-  minimumSupportedRelease: '0.88.2',
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   authors: ["kishanprmr","MoShizzle","khaledmashaly","abuaboud","ikus060"],
   auth: zohoCrmAuth,
   actions: [

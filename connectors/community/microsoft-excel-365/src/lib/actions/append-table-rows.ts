@@ -10,7 +10,7 @@ export const appendTableRowsAction = createAction({
   classification: 'WRITE',
   description: 'Add a row to the end of a table.',
   audience: 'both',
-  aiMetadata: { description: 'Append a row of values to a defined Excel table (by table id), mapped to the table columns. Use for structured tables that auto-expand; for a plain worksheet without a table use Append Multiple Rows. Not idempotent — re-running adds duplicate rows.', idempotent: false },
+  usageHints: { description: 'Append a row of values to a defined Excel table (by table id), mapped to the table columns. Use for structured tables that auto-expand; for a plain worksheet without a table use Append Multiple Rows. Not idempotent — re-running adds duplicate rows.', idempotent: false },
   displayName: 'Append Row to Table',
   propertyGroups: [
     {

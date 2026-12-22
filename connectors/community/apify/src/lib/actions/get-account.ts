@@ -11,7 +11,7 @@ export const apifyGetAccount = createAction({
   description: 'Retrieves the authenticated Apify account profile.',
   audience: 'ai',
   outputSchema: getAccountActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Get the authenticated account profile (username, plan, ids). Use this to confirm which account the connection belongs to or to read the username needed to build a "username~actor-name" actor reference. Use Get Account Limits for plan limits and usage. Read-only and idempotent.',
     idempotent: true,

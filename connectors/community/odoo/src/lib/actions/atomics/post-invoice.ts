@@ -14,7 +14,7 @@ export const odooPostInvoice = createAction({
   displayName: 'Post Invoice',
   description: 'Validate (post) a draft Odoo invoice so it gets its number.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts one draft Odoo invoice, bill or credit note (action_post): it gets its final number and becomes due; fails if Odoo asks for an extra confirmation step. Needs Invoicing. Not idempotent: a second call fails because only drafts can be posted.',
     idempotent: false,

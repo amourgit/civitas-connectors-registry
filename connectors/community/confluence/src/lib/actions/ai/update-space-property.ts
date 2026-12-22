@@ -13,7 +13,7 @@ export const updateSpacePropertyAction = createAction({
 	description: 'Replaces the value of a content property on a space.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Replaces the JSON value of an existing content property on a Confluence space, saving it as the next version; the key cannot be changed. Get the property ID from List Space Properties. Idempotent: setting the same value again leaves it unchanged.',
 		idempotent: true,

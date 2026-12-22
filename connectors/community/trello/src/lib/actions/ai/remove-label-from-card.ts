@@ -15,7 +15,7 @@ export const removeLabelFromCard = createAction({
   displayName: 'Remove Label From Card (Agent)',
   description: 'Detach a label from a Trello card.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Detaches a label from a Trello card. Obtain card_id from Search Cards and label_id from Get Card or List Board Labels. Removing an already-absent label converges to the same state, so it is idempotent.',
     idempotent: true,

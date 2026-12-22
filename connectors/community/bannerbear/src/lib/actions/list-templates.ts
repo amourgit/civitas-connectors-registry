@@ -11,7 +11,7 @@ export const listTemplatesAction = createAction({
   displayName: 'List Templates',
   description: 'List image templates, optionally filtered by name or tag.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List Bannerbear image templates with their IDs, optionally filtered by name or tag. Use it to find a template ID for Create Image from JSON, then Get Template for its layers. Read-only.',
     idempotent: true,

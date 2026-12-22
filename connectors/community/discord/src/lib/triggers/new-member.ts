@@ -5,7 +5,7 @@ import {
   pollingHelper,
 } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   Property,
   TriggerStrategy,
@@ -27,7 +27,7 @@ interface Member {
 
 const MEMBERS_PAGE_SIZE = 1000;
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof discordAuth>, { guildId: string | undefined }> =
+const polling: Polling<CredentialValueForAuthProperty<typeof discordAuth>, { guildId: string | undefined }> =
   {
     strategy: DedupeStrategy.TIMEBASED,
     items: async ({ auth, propsValue: { guildId } }) => {
@@ -50,7 +50,7 @@ export const newMember = createTrigger({
   classification: 'READ',
   displayName: 'New Member',
   description: 'Fires when a member joins a server.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new member joins the specified Discord guild (server), emitting one event per joining member with their user details. Polls the guild member list periodically, so detection is near-real-time rather than instant.',
   },
   type: TriggerStrategy.POLLING,
@@ -84,7 +84,7 @@ async function listAllMembers({
   guildId,
   after,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof discordAuth>;
+  auth: CredentialValueForAuthProperty<typeof discordAuth>;
   guildId: string;
   after?: string;
 }): Promise<Member[]> {

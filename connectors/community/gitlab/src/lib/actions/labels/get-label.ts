@@ -12,7 +12,7 @@ export const getLabelAction = createAction({
   description: 'Gets one project label by ID or name.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one GitLab project label by numeric ID or exact name: color, description, priority and whether it is a project or group label. Group labels are found when Include Group Labels is yes.',
     idempotent: true,
   },

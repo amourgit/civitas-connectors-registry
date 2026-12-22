@@ -13,7 +13,7 @@ export const getItemByExternalIdAction = createAction({
   description: 'Gets a Podio item by the external id it was given.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads a Podio item by the external id set with Create Item or Update Item. If several items in the app share the external id, Podio returns just one of them. The app id comes from List Apps in Space or Get App.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const githubGetIssueInformation = createAction({
   displayName: 'Get Issue Information',
   description: "Gets an issue's details by its number.",
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches the full details of a single issue in a repository by its issue number. Use when you already know the issue number and need its current state, title, body, labels, or assignees. Read-only and idempotent.',
     idempotent: true,

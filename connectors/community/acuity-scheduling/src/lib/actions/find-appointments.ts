@@ -11,7 +11,7 @@ export const findAppointmentAction = createAction({
 	displayName: 'Find Appointments',
 	description: 'Search appointments by client, date and calendar.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Searches Acuity appointments and returns matches with a found flag. Filter by client name/email/phone, date range, calendar, appointment type, and status (scheduled, canceled, or all); providing no filters fetches all appointments up to the result limit rather than a targeted match. Use to look up existing appointments or resolve an appointment ID. Read-only and idempotent.",
 		idempotent: true,

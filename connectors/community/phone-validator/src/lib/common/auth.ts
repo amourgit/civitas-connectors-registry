@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const phoneValidatorAuth = PieceAuth.SecretText({
+export const phoneValidatorAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `
 To get your API Key:

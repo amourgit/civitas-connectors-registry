@@ -12,7 +12,7 @@ export const moxieListProjectTypesAction = createAction({
   displayName: 'List Project Types',
   description: 'List the project types with their task stages and custom fields.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the Moxie project types with their task stages and the custom project and task fields each defines. Use to find the stage ids of a specific project type before moving tasks. Read-only and idempotent.',
     idempotent: true,

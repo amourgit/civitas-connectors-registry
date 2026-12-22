@@ -13,7 +13,7 @@ export const markInvoiceSentAction = createAction({
 	description: 'Marks a draft invoice as sent without emailing it.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes a draft invoice to Sent without emailing the customer; use Email Invoice to actually send it. Use List Invoices to find the ID.',
 		idempotent: true,

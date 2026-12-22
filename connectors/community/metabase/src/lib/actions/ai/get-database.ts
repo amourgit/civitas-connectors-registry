@@ -12,7 +12,7 @@ export const getDatabaseAction = createAction({
   description: 'Get a connected database by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one connected database (engine, settings, sync status), optionally with its tables and their fields.',
     idempotent: true,

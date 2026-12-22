@@ -14,7 +14,7 @@ export const discordGetChannel = createAction({
   displayName: 'Get Channel',
   description: 'Fetch the details of a single channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single channel by channel ID (GET /channels/{channel_id}), returning its name, type, topic, and parent. Read-only and idempotent.',
     idempotent: true,

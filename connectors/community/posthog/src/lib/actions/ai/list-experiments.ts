@@ -59,7 +59,7 @@ export const listExperiments = createAction({
   displayName: 'List Experiments',
   description: 'List A/B test experiments in the project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists PostHog experiments (A/B tests) in the project. Returns numeric id (use with Get Experiment Results), name, status (draft, running, stopped), featureFlagKey, metricCount, archived and dates, plus hasMore/nextOffset for paging (limit 1-100). Read-only.',
     idempotent: true,
   },

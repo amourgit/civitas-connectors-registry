@@ -12,7 +12,7 @@ export const getCampaignContent = createAction({
   displayName: 'Get Campaign Content',
   description: 'Get the HTML and plain-text content of a campaign.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the HTML and plain-text body of one campaign by campaign_id (from List Campaigns or Find Campaign). Read-only.',
     idempotent: true,
   },

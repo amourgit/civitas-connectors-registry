@@ -12,7 +12,7 @@ export const listPurchasesAction = createAction({
 	description: 'Lists purchases, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists purchases (expenses, checks and credit card charges) one page at a time, with an optional QuickBooks query filter (e.g. "PaymentType = \'Check\'" or "TxnDate >= \'2025-01-01\'") and sort. Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const getChannelCategoryAction = createAction({
   description: 'Gets one of a user\'s sidebar categories.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one sidebar category of a user in a team, with its name, type, sorting and ordered channel IDs; pass "me" for the connected account.',
     idempotent: true,

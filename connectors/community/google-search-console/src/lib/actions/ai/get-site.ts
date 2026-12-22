@@ -13,7 +13,7 @@ export const getSite = createAction({
   displayName: 'Get Site',
   description: 'Gets the permission level of one Search Console property.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Search Console property by its exact Site URL and reports the permission level and whether it is verified. Use it to check access before reading data or changing sitemaps (that needs siteOwner or siteFullUser); use List Sites to discover properties. Read-only and safe to retry.',
     idempotent: true,

@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   Property,
   StaticPropsValue,
 } from '@civitas/connector-sdk';
@@ -19,7 +19,7 @@ const props = {
   course_id: courceID,
 };
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof skyprepAuth>,
+  CredentialValueForAuthProperty<typeof skyprepAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -54,7 +54,7 @@ export const courcePassed = createTrigger({
   name: 'courcePassed',
   displayName: 'Course Passed',
   description: 'Trigger when a user passes a course',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a user passes a course in SkyPrep, emitting that passed course-progress record. Scoped to a single course when a course ID is supplied, or watches completions across all courses when left empty.',
   },

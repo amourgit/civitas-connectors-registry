@@ -13,7 +13,7 @@ export const redditListUserContent = createAction({
   description: 'Lists a user\'s posts and comments, or your own saved, upvoted or hidden items.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists a user\'s activity: everything (overview), posts (submitted) or comments, sorted. For your own account (username from Get My Account) it can also list saved, upvoted, downvoted, hidden and gilded items; those fail with 403 for other users. Items are posts (t3) or comments (t1). Pages with the returned `after` cursor.',
     idempotent: true,

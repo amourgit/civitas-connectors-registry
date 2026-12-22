@@ -10,7 +10,7 @@ export const getProduct = createAction({
   description: 'Retrieve a product by ID.',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Lemon Squeezy product by numeric product ID: name, status, price range in cents and buy-now URL. Use List Variants for its variants. Read-only and idempotent.',
     idempotent: true,

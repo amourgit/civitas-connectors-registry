@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth, Property } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { searchAction } from './lib/actions/search';
 import { googleSearchAuth } from './lib/auth';
@@ -15,11 +15,10 @@ Follow these steps to obtain your Google Cloud API Key:
 7. Copy the API key and paste it below.
 `;
 
-export const googleSearch = createPiece({
+export const googleSearch = createConnector({
   displayName: 'Google Search',
   description: 'Search using Vertex AI Search (Discovery Engine)',
   auth: googleSearchAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/google-search.png',
   authors: ['onyedikachi-david'],
   actions: [searchAction],

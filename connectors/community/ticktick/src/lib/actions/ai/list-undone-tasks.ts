@@ -13,7 +13,7 @@ export const listUndoneTasksAction = createAction({
 	description: 'Lists open TickTick tasks within a date range of up to 14 days.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns open tasks within a start/end window of at most 14 days (both required; an invalid range returns nothing). Optionally restrict to projectIds ("inbox" for the Inbox) or taskIds. Read-only.',
 		idempotent: true,

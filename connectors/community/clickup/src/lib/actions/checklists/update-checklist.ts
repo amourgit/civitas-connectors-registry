@@ -10,7 +10,7 @@ export const clickupUpdateChecklist = createAction({
   classification: 'WRITE',
   description: 'Rename or reposition a checklist in ClickUp',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Rename a ClickUp checklist or change its position, identified by its checklist ID (obtained from Create Checklist or the task data). To edit the items inside it use Update Checklist Item instead. This sets the checklist to the supplied end state, so repeating the same update is idempotent.',
     idempotent: true,

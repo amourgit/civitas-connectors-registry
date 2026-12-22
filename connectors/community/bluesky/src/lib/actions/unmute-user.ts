@@ -13,7 +13,7 @@ export const unmuteUser = createAction({
   description: 'Unmute a Bluesky account',
   audience: 'both',
   outputSchema: muteOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Unmutes a Bluesky account given its handle, DID or profile link so its posts show again. Use to undo Mute User. Idempotent: unmuting an account that is not muted changes nothing.',
     idempotent: true,

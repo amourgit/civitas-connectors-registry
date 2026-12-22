@@ -1,7 +1,7 @@
 import {
   DropdownOption,
   DynamicPropsValue,
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
   Property,
 } from '@civitas/connector-sdk';
 import { gristAuth } from '../auth';

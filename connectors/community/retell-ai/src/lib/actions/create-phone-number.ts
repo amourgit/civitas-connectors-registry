@@ -13,7 +13,7 @@ export const createPhoneNumber = createAction({
   displayName: 'Create Phone Number',
   description: 'Buys a new phone number and binds agents.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Buys a new Retell phone number (monthly fee) and binds inbound/outbound agents. Each run buys another number.',
     idempotent: false,

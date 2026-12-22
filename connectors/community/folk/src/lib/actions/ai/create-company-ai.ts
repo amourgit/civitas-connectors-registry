@@ -15,7 +15,7 @@ export const createCompanyAi = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: folkOutputSchemas.company,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a company in Folk with a name and any of: description, industry, employee range, foundation year, funding, emails, phones, URLs, addresses, groups and group custom field values. Folk does not de-duplicate: check with Search Companies first. Pass an Idempotency Key to make a retry return the first result instead of a duplicate. Returns the created company with its ID.',
     idempotent: false,

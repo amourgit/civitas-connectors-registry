@@ -13,7 +13,7 @@ export const mailerooDeleteDomain = createAction({
   description: 'Permanently deletes a domain.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a domain and cannot be undone; sending from it stops. Get the domain_id from maileroo_list_domains. Hard delete: there is no recoverable variant. Requires an Account Key connection.',
     idempotent: true,
   },

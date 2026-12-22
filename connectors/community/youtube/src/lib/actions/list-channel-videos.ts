@@ -13,7 +13,7 @@ export const youtubeListChannelVideosAction = createAction({
   description:
     'List the videos uploaded by a channel, resolved from its uploads playlist.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists a channel uploads by resolving the channel to its uploads playlist and paging through it, accepting either a channel ID starting with UC or an @handle. Prefer it over Search YouTube for "what has this channel posted", which is far cheaper in quota and not capped at 500 results. A channel with no uploads returns an empty item list. Read-only and idempotent.',
     idempotent: true,

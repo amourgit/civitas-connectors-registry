@@ -13,7 +13,7 @@ export const moxieProjectUpdateAction = createAction({
   displayName: 'Update Project',
   description: 'Updates fields on an existing Moxie project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing Moxie project by id (name, description, dates, active state, portal access, colour); only the fields you pass change and Clear Fields blanks the description. Use after finding the project id with Search Projects; the fee schedule is not changed here. Idempotent: repeating the same update leaves the project unchanged.',
     idempotent: true,

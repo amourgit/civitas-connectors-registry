@@ -20,7 +20,7 @@ export const shopifyAiListEvents = createAction({
   displayName: 'List Store Events',
   description: 'List or search the store\'s activity log (who created, changed or deleted what).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists store events, the activity log that records actions such as creating, updating, publishing or deleting products, orders, customers, collections, discounts, pages and blog content, plus staff timeline comments. Each event has its action, message, subject id and type (for basic events), the app that caused it and a timestamp. Filter with Shopify search syntax: "action:\'destroy\' AND subject_type:\'PRODUCT\'" finds deleted products, "created_at:>2026-09-01" limits the time, "comments:false" leaves out staff comments. No dedicated access scope is documented; the read scope of each subject type is expected to apply (for example read_products for product events; not yet confirmed on a store). Paged: pass end_cursor back as the cursor while has_next_page is true. Use count_events for a total. Read-only.',
     idempotent: true,

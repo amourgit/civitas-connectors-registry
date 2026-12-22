@@ -10,7 +10,7 @@ export const listTeams = createAction({
   displayName: 'List Teams',
   description: 'List the Ninety teams this connection can see',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Ninety teams the connected token can see, with their ids. Use it first when another step needs a team id and none is known. The list is limited to the token owner permissions. Read-only and safe to retry.',
     idempotent: true,

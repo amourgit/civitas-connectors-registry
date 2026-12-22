@@ -6,7 +6,7 @@ export const taskDueTrigger = createPipelineWebhookTrigger({
   displayName: 'Task Due',
   description:
     'Triggers when a task becomes due (but has not yet been completed) on a box in the selected pipeline.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a still-incomplete task on a box in the selected pipeline reaches its due date, representing an outstanding action item that has come due on a CRM record.',
   },

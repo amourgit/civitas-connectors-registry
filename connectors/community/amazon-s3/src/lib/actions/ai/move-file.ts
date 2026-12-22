@@ -13,7 +13,7 @@ export const amazonS3MoveFileAi = createAction({
 	description: 'Moves or renames a file within the connected bucket.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Moves or renames a file in the connected S3 bucket by copying it to the destination key and then deleting the source key; a file already at the destination is replaced. Not idempotent: after the first run the source key no longer exists, so a repeat fails. Files over 5 GB cannot be moved in one call.',
 		idempotent: false,

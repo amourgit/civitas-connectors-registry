@@ -11,7 +11,7 @@ export const deleteContact = createAction({
   displayName: 'Delete Contact',
   description: 'Deletes a contact.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently delete a PandaDoc contact by contact ID. Documents already sent to the contact are not affected. Safe to retry: an already deleted contact is reported as such.',
     idempotent: true,
   },

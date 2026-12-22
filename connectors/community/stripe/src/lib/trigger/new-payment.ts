@@ -12,7 +12,7 @@ export const stripeNewPayment = createTrigger({
   classification: 'READ',
   displayName: 'New Payment',
   description: 'Fires when a payment succeeds. Returns the payment.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a payment succeeds in Stripe (the payment_intent.succeeded event), emitting the completed payment. Use to react to a successful payment, such as fulfilling an order or recording revenue.',
   },

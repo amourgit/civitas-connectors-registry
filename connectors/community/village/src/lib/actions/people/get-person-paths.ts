@@ -10,7 +10,7 @@ export const getPersonPaths = createAction({
   description:
     'Find introduction paths to reach a specific person through your professional network. Provide a LinkedIn URL and get back direct connections, mutual contacts, and connection strength scores (0-100).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read-only lookup of warm-introduction paths to one person via your network, identified by their LinkedIn URL (or a generic url to auto-detect; supply exactly one). Use for a single target; for many targets at once use Get Person Paths (Bulk). Pure query, safe to retry.',
     idempotent: true,

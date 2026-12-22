@@ -16,7 +16,7 @@ export const deleteDatasourceAction = createAction({
   description: 'Deletes a datasource and its content from its datastore.',
   classification: 'DESTRUCTIVE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one Chaindesk (Askli) datasource by ID, removing its content from the datastore so agents and searches no longer use it. Returns the deleted datasource. Cannot be undone. Not idempotent: deleting an already deleted ID fails.',
     idempotent: false,

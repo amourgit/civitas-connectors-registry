@@ -21,7 +21,7 @@ export const telegramSendDocumentAction = createAction({
   displayName: 'Send Document',
   description: 'Send any file to a chat as a document.',
   audience: 'human',
-  aiMetadata: { description: 'Uploads and sends a generic file (up to 50 MB) as a document to a Telegram chat, supplied as a file or a previously uploaded Telegram file_id. Use for arbitrary attachments (PDFs, archives, spreadsheets) rather than media shown inline. Not idempotent: each call sends a new document.', idempotent: false },
+  usageHints: { description: 'Uploads and sends a generic file (up to 50 MB) as a document to a Telegram chat, supplied as a file or a previously uploaded Telegram file_id. Use for arbitrary attachments (PDFs, archives, spreadsheets) rather than media shown inline. Not idempotent: each call sends a new document.', idempotent: false },
   propertyGroups: [
     { key: 'send_to', display: 'section', label: 'Send to', icon: 'send', props: ['instructions', 'chat_id'] },
     { key: 'file', display: 'section', label: 'File', icon: 'paperclip', props: ['file_info', 'document', 'document_id'] },

@@ -13,7 +13,7 @@ export const sendNotificationsAction = createAction({
   description: 'Sends an entry\'s form notifications (emails) again.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends the notifications configured on the entry\'s form for one entry, e.g. to resend a confirmation email. Sends every notification for the event unless Notification IDs is set; notification ids are the keys of "notifications" in Get Form. Each call sends the emails again.',
     idempotent: false,

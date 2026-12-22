@@ -11,7 +11,7 @@ export const aiGetContact = createAction({
   displayName: 'Get Contact',
   description: 'Gets one contact by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch one NinjaPipe contact by contact_id, with its custom fields (fields object), owner_id and assigned_to. Read-only.',
     idempotent: true,

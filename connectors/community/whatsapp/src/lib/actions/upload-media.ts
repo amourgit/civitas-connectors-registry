@@ -13,7 +13,7 @@ export const uploadMedia = createAction({
 	displayName: 'Upload Media',
 	description: 'Uploads a file to WhatsApp and returns a media ID you can send.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Uploads a file from a previous step to WhatsApp and returns a media ID that stays valid for 30 days. Use this before Send Media when the file is not reachable at a public URL. Images max 5 MB, audio and video max 16 MB, documents max 100 MB. Not idempotent — each call stores a new copy and returns a new ID.',
 		idempotent: false,

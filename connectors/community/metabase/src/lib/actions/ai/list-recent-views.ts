@@ -11,7 +11,7 @@ export const listRecentViewsAction = createAction({
   description: 'List items the connection user viewed recently.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the items the connection's user viewed recently, newest first.",
     idempotent: true,

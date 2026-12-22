@@ -16,12 +16,12 @@ beforeEach(() => {
   server.reset();
 });
 
-function context({ store, isRepublish }: { store: MemoryStore; isRepublish?: boolean }) {
+function context({ store, isResubscribe }: { store: MemoryStore; isResubscribe?: boolean }) {
   return fakeFeeds.triggerContext({
     trigger,
     propsValue: { rss_feed_urls: [server.url('/blog-a'), server.url('/blog-b')] },
     store,
-    isRepublish,
+    isResubscribe,
   });
 }
 
@@ -174,8 +174,8 @@ describe('PIE-1083: two feeds on one host with bare guids', () => {
     publish({ feed: b, guid: '42', at: at('09:00'), link: 'https://platform.test/blog-b/42' });
     expect(links({ items: await trigger.run(context({ store })) })).toEqual(['https://platform.test/blog-b/42']);
     expect(await trigger.run(context({ store }))).toEqual([]);
-    await trigger.onDisable(context({ store, isRepublish: true }));
-    await trigger.onEnable(context({ store, isRepublish: true }));
+    await trigger.onDisable(context({ store, isResubscribe: true }));
+    await trigger.onEnable(context({ store, isResubscribe: true }));
     expect(await trigger.run(context({ store }))).toEqual([]);
     await trigger.onDisable(context({ store }));
     await trigger.onEnable(context({ store }));

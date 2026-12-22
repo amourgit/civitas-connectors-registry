@@ -1,8 +1,8 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { askClaude } from './lib/actions/send-prompt';
 import { baseUrl } from './lib/common/common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { extractStructuredDataAction } from './lib/actions/extract-structured-data';
 import { listModelsAction } from './lib/actions/list-models';
 import { getModelAction } from './lib/actions/get-model';
@@ -15,12 +15,11 @@ import { getMessageBatchResultsAction } from './lib/actions/get-message-batch-re
 import { countTokensAction } from './lib/actions/count-tokens';
 import { claudeAuth } from './lib/auth';
 
-export const claude = createPiece({
+export const claude = createConnector({
   displayName: 'Anthropic Claude',
   auth: claudeAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/claude.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['dennisrongo', 'kishanprmr', 'OdaiAhmed99'],
   actions: [
     askClaude,

@@ -17,7 +17,7 @@ export const newFormResponseTrigger = createTrigger({
     classification: 'READ',
     displayName: 'New Form Response',
     description: 'Triggers instantly when a new response is submitted to a Deftform form.',
-    aiMetadata: {
+    usageHints: {
         description: 'Fires when a new response is submitted to a watched Deftform form, delivering the submitted answers. Requires a webhook endpoint to be configured manually in the Deftform workspace settings and enabled on the target form.',
     },
     props: {

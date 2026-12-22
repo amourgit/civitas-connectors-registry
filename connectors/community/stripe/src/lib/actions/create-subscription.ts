@@ -19,7 +19,7 @@ export const stripeCreateSubscription = createAction({
   displayName: 'Create Subscription',
   description: 'Subscribe a customer to one or more prices.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts a recurring subscription for an existing customer against one or more price IDs, with optional collection method, trial period, and default payment method. Use to enroll a customer in recurring billing. Requires a customer ID and at least one price; not idempotent, as each call creates a separate subscription.',
     idempotent: false,

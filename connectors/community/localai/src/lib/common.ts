@@ -1,11 +1,11 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   Property,
 } from '@civitas/connector-sdk';
 import OpenAI from 'openai';
 import { localaiAuth } from './auth';
 
-type LocalaiAuthValue = AppConnectionValueForAuthProperty<typeof localaiAuth>;
+type LocalaiAuthValue = CredentialValueForAuthProperty<typeof localaiAuth>;
 
 function baseUrl(auth: LocalaiAuthValue): string {
   return auth.props.base_url.trim().replace(/\/+$/, '');

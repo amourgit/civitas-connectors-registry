@@ -11,7 +11,7 @@ export const asanaGetTimePeriodAction = createAction({
   displayName: 'Get Time Period',
   description: 'Get one Asana goal time period (Advanced Asana plans and up).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one time period: display name, period type, start and end dates and its parent period (for example the fiscal year of a quarter). Goals need an Advanced or higher Asana plan. Read-only and safe to retry.',
     idempotent: true,

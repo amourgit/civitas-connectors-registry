@@ -16,7 +16,7 @@ export const outlookCalendarGetCalendarViewDeltaAction = createAction({
   description: 'Syncs the events in a date range: added, changed and deleted since the last sync.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Incrementally syncs the events in a date range. The first call takes Start and End and returns every event in the range; keep passing @odata.nextLink as Page URL until the response carries @odata.deltaLink instead, then store that deltaLink and later pass it as Page URL to get only events added, changed or deleted (marked "@removed") since then. Start and End are only needed on the first call.',
     idempotent: true,

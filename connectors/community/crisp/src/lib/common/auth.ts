@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 const authMarkdown = `
 
@@ -16,15 +16,15 @@ const authMarkdown = `
 10.Finally, install the plugin on all websites you need to use it for (using the private install link, provided in the Settings section under Danger Zone / Visibility);
 `;
 
-export const crispAuth = PieceAuth.CustomAuth({
+export const crispAuth = ConnectorAuth.CustomAuth({
   description: authMarkdown,
   required: true,
   props: {
-    identifier: PieceAuth.SecretText({
+    identifier: ConnectorAuth.SecretText({
       displayName: 'Identifier',
       required: true,
     }),
-    token: PieceAuth.SecretText({
+    token: ConnectorAuth.SecretText({
       displayName: 'Key',
       required: true,
     }),

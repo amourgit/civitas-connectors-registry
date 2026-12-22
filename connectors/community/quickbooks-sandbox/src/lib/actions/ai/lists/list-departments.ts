@@ -12,7 +12,7 @@ export const listDepartmentsAction = createAction({
 	description: 'Lists departments, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists departments (shown as locations in QuickBooks) one page at a time, with an optional QuickBooks query filter (e.g. "Name LIKE \'North%\'") and sort. Needs QuickBooks Online Plus or Advanced with location tracking on. Inactive departments are left out unless the filter asks for them (e.g. "Active = false"). Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

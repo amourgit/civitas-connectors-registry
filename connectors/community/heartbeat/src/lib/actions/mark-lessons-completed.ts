@@ -13,7 +13,7 @@ export const markLessonsCompletedAction = createAction({
   displayName: 'Mark Lessons Completed',
   description: "Adds lessons to a member's completed lessons; never removes any.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Marks one or more course lessons (by lesson ID, from List Courses) as completed for a member identified by email, at the given time or now. Use to sync progress from another learning tool. Heartbeat silently ignores unknown lesson IDs, so the result lists them in notConfirmed. If the read-back could not finish (more than 500 completions to scan, or a read error), the unchecked lessons are listed in unverified and checkComplete is false. It only adds completions and never removes any; marking an already completed lesson again changes nothing, so it is idempotent.",
     idempotent: true,
   },

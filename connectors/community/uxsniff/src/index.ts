@@ -1,14 +1,14 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import {
   createCustomApiCallAction,
   httpClient,
   HttpMethod,
 } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { newFeedbackTrigger } from './lib/triggers/new-feedback';
 import { newSurveyResponseTrigger } from './lib/triggers/new-survey-response';
 
-export const uxsniffAuth = PieceAuth.SecretText({
+export const uxsniffAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `To get your UXsniff API key:
 1. Log in to your UXsniff account.
@@ -33,14 +33,13 @@ export const uxsniffAuth = PieceAuth.SecretText({
   },
 });
 
-export const uxsniff = createPiece({
+export const uxsniff = createConnector({
   displayName: 'UXsniff',
   description:
     'AI-powered UX analytics: session recordings, heatmaps, feedback widgets, and surveys for your website.',
   auth: uxsniffAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/uxsniff.png',
-  categories: [PieceCategory.BUSINESS_INTELLIGENCE, PieceCategory.MARKETING],
+  categories: [ConnectorCategory.BUSINESS_INTELLIGENCE, ConnectorCategory.MARKETING],
   authors: ['sanket-a11y'],
   actions: [
     createCustomApiCallAction({

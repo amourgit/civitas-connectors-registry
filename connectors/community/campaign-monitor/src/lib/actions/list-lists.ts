@@ -12,7 +12,7 @@ export const listListsAction = createAction({
   displayName: 'List Lists',
   description: 'Returns all subscriber lists of a client.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns every subscriber list (ID and name) that belongs to one Campaign Monitor client. Choose this to discover list IDs before adding, finding or listing subscribers. Read-only and idempotent.',
     idempotent: true,

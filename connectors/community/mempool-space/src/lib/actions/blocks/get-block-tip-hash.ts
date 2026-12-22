@@ -1,14 +1,14 @@
-import { createAction, PieceAuth } from '@civitas/connector-sdk';
+import { createAction, ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { MEMPOOL_API_BASE_URL } from '../../common';
 
 export const getBlockTipHash = createAction({
- auth:PieceAuth.None(),
+ auth:ConnectorAuth.None(),
     name: 'get_block_tip_hash',
     displayName: 'Get Block Tip Hash',
     description: 'Returns the hash of the last block',
     audience: 'both',
-    aiMetadata: { description: 'Get the hash of the current chain-tip (latest) block. Pick this as the starting point for "most recent block" queries, then feed the hash into other block actions. Read-only and takes no input; the result changes as new blocks are mined.', idempotent: true },
+    usageHints: { description: 'Get the hash of the current chain-tip (latest) block. Pick this as the starting point for "most recent block" queries, then feed the hash into other block actions. Read-only and takes no input; the result changes as new blocks are mined.', idempotent: true },
     // category: 'Blocks',
     props: {},
     async run() {

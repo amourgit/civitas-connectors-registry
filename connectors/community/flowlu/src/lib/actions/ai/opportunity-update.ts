@@ -15,7 +15,7 @@ export const flowluOpportunityUpdate = createAction({
   description:
     'Updates fields on a CRM opportunity, including marking it won or lost.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you pass on one Flowlu opportunity, identified by opportunity_id; omitted fields keep their value. Use to move it to another pipeline stage, change the amount or assignee, or close it as won or lost (status), optionally with a loss reason and comment. A Pipeline Stage ID without Pipeline ID is checked against the pipeline the opportunity is in. Requires at least one field. Idempotent: repeating the same update leaves the opportunity unchanged, and repeating Won or Lost keeps the existing close date.',
     idempotent: true,

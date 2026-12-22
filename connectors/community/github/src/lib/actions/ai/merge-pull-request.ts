@@ -11,7 +11,7 @@ export const githubMergePullRequestAction = createAction({
   displayName: 'Merge Pull Request (Agent)',
   description: 'Merges an open pull request into its base branch.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Merges an open pull request into its base branch (PUT /repos/{owner}/{repo}/pulls/{pull_number}/merge) using merge, squash, or rebase. DESTRUCTIVE and irreversible — it writes commits to the base branch. Optionally pin to a head sha so it only merges if the PR has not changed. Not idempotent: re-merging an already-merged PR returns 405.',
     idempotent: false,

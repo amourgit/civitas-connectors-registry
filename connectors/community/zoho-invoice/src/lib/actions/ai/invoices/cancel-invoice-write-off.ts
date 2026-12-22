@@ -13,7 +13,7 @@ export const cancelInvoiceWriteOffAction = createAction({
 	description: 'Cancels the write off of an invoice.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reverses Write Off Invoice so the balance is due again. Use List Invoices to find the ID.',
 		idempotent: true,

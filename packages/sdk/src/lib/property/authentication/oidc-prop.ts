@@ -7,7 +7,7 @@ import { CheckboxProperty } from '../input/checkbox-property';
 import { StaticDropdownProperty, StaticMultiSelectDropdownProperty } from '../input/dropdown/static-dropdown';
 import { StaticPropsValue } from '..';
 import { SecretTextProperty } from './secret-text-property';
-import { BasePieceAuthSchema } from './common';
+import { BaseConnectorAuthSchema } from './common';
 import { MarkDownProperty } from '../input/markdown-property';
 
 const OIDCAuthProps = z.record(z.string(), z.union([
@@ -34,14 +34,14 @@ export type OIDCAuthProps = Record<
 >;
 
 export const OIDCProperty = z.object({
-  ...BasePieceAuthSchema.shape,
+  ...BaseConnectorAuthSchema.shape,
   props: OIDCAuthProps,
   ...TPropertyValue(z.unknown(), PropertyType.OIDC).shape,
 })
 
 export type OIDCProperty<
   T extends OIDCAuthProps
-> = BasePieceAuthSchema<StaticPropsValue<T>> & {
+> = BaseConnectorAuthSchema<StaticPropsValue<T>> & {
   props: T;
 } &
   TPropertyValue<

@@ -13,7 +13,7 @@ export const updateInventoryAdjustmentAction = createAction({
 	description: 'Changes fields of an existing inventory adjustment.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes the fields you set on one inventory adjustment and keeps the rest: it reads the current adjustment, merges your changes and sends the whole record back. Setting Lines replaces all existing lines, so pass the full list (from Get Inventory Adjustment) with your changes. Needs QuickBooks Plus or Advanced (US) with inventory tracking on; get the id from Create Inventory Adjustment or Run Query.',
 		idempotent: true,

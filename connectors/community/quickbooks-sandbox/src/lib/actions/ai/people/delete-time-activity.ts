@@ -12,7 +12,7 @@ export const deleteTimeActivityAction = createAction({
 	description: 'Permanently deletes a time activity.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one time activity; it cannot be restored. Reads the latest SyncToken first. Get the id from List Time Activities.',
 		idempotent: false,

@@ -12,7 +12,7 @@ export const postCommentAction = createAction({
   displayName: 'Post File Comment',
   description: 'Posts a comment on a Figma file, as a reply to a comment or pinned to a layer.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a comment on a Figma file (file URL or key). Optional Reply To Comment ID makes it a reply (must be a top-level comment, not a reply); optional Pin to Node ID attaches it to a layer like 1:2 (not allowed for replies). Returns the created comment under response_body. Not idempotent: each call adds another comment.',
     idempotent: false,

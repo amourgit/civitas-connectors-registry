@@ -1,10 +1,10 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import {
   OAuth2PropertyValue,
-  PieceAuth,
-  createPiece,
+  ConnectorAuth,
+  createConnector,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createPost } from './lib/actions/create-post';
 import { createReply } from './lib/actions/create-reply';
 import { deletePost } from './lib/actions/delete-post';
@@ -25,22 +25,21 @@ import { updateLocation } from './lib/actions/update-location';
 import { newReview } from './lib/triggers/new-review';
 import { gmbApi } from './lib/common/client';
 
-export const googleAuth = PieceAuth.OAuth2({
+export const googleAuth = ConnectorAuth.OAuth2({
   authUrl: 'https://accounts.google.com/o/oauth2/auth',
   tokenUrl: 'https://oauth2.googleapis.com/token',
   required: true,
   scope: ['https://www.googleapis.com/auth/business.manage', 'email'],
 });
 
-export const googleBusiness = createPiece({
+export const googleBusiness = createConnector({
   auth: googleAuth,
   displayName: 'Google My Business',
   description: 'Publish posts and reply to reviews on Google Business Profile.',
 
   logoUrl: 'https://cdn.activepieces.com/pieces/google-business.png',
   authors: ["kishanprmr","MoShizzle","abuaboud"],
-  categories: [PieceCategory.MARKETING],
-  minimumSupportedRelease: '0.88.2',
+  categories: [ConnectorCategory.MARKETING],
   actions: [
     createPost,
     listPosts,

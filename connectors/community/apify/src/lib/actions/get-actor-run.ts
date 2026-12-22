@@ -11,7 +11,7 @@ export const apifyGetActorRun = createAction({
   description: 'Retrieves the status and details of an Actor run by run ID.',
   audience: 'ai',
   outputSchema: getActorRunActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Read the current status and details of one Actor run by its run ID (status, defaultDatasetId, defaultKeyValueStoreId, exit fields). This is the poll primitive: call it repeatedly to check whether an async run from Run Actor has finished, then read results with Get Run Dataset Items. Optionally set waitForFinish (seconds, max 60) to block server-side. Obtain the run ID from Run Actor or Get Last Actor Run. Read-only and idempotent; this performs a single status read, not an unbounded wait.',
     idempotent: true,

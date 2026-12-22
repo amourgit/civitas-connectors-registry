@@ -12,7 +12,7 @@ export const createRecord = createAction({
 	displayName: 'Create a Record',
 	description: 'Creates a new record in the specified table.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Adds a new record (row) to a SmartSuite table using form fields built from the table schema; the output is keyed by field label. Agents should use Create Record (by Table ID) instead. Not idempotent: each call creates a separate record.',
 		idempotent: false,
 	},

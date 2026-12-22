@@ -10,7 +10,7 @@ export const getJobResult = createAction({
   displayName: 'Get Job Result',
   description: 'Check a MagicalAPI job once by its Request ID and return its result if it is ready.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Checks a MagicalAPI job once (no waiting) by its Request ID and returns status "ready" with the result in data, or status "processing". Use it after Parse Resume, Review Resume, Score Resume, Get Profile Data or Get Company Data timed out and reported a Request ID; pick the same service that created the job, since a Request ID only works with its own service (a mismatch returns 404). A finished result can be fetched only once: after it is returned (here or by the action that started the job) the Request ID returns 404. Checking costs no credits and does not start a new job. Not idempotent: once a result is returned, the same Request ID gives 404.',
     idempotent: false,

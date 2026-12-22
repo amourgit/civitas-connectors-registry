@@ -10,7 +10,7 @@ export const findClientAction = createAction({
 	displayName: 'Find Client',
 	description: 'Find clients by name or phone number.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches the Acuity client list by a required search term matched against first name, last name, or phone number, returning matches with a found flag. Use to look up an existing client before booking or updating. Read-only and idempotent.',
 		idempotent: true,

@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -31,7 +31,7 @@ interface RegistrationResponse {
   results: Registration[];
 }
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof timeOpsAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof timeOpsAuth>, Record<string, never>> = {
   strategy: DedupeStrategy.LAST_ITEM,
   items: async ({ auth }) => {
     const response = await httpClient.sendRequest<RegistrationResponse>({
@@ -62,7 +62,7 @@ export const newRegistration = createTrigger({
   name: 'new_registration',
   displayName: 'New Registration',
   description: 'Triggers when new registrations are added.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new time-entry registration is added in TimeOps. Polls the registrations list and emits each newly seen registration, including its user, project, times, and billable flag. Use to react to logged time, such as updating reports or invoicing.',
   },
   type: TriggerStrategy.POLLING,

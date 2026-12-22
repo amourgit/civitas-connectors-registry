@@ -12,7 +12,7 @@ export const aiGetStoreInfoAction = createAction({
   displayName: 'Get Store Info',
   description: 'Gets the connected store profile.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the profile of the connected Salla store: id, name, plan, status, currency, store URL, contact email, logo and description. Use it to learn the store currency or to confirm which store the connection points at; it takes no input.',
     idempotent: true,

@@ -1,6 +1,6 @@
 
-import { PieceAuth, createPiece, Property } from "@civitas/connector-sdk";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector, Property } from "@civitas/connector-sdk";
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { ContextualAI } from 'contextual-client';
 import { queryAgentAction } from './lib/actions/query-agent';
 import { generateAction } from './lib/actions/generate';
@@ -33,13 +33,12 @@ const markdown = `
 - Only change if you have a custom deployment
 `;
 
-export const contextualAi = createPiece({
+export const contextualAi = createConnector({
   displayName: "Contextual AI",
   description: "Integrate with Contextual AI to automate document processing and AI workflows",
   auth: contextualAiAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/contextual-ai.png",
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ["onyedikachi-david"],
   actions: [queryAgentAction, generateAction, ingestDocumentAction, parseFileAction, createAgentAction, inviteUsersAction, createDatastoreAction],
   triggers: [newAgentTrigger],

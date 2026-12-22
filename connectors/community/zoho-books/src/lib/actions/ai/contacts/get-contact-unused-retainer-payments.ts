@@ -15,7 +15,7 @@ export const getContactUnusedRetainerPaymentsAction = createAction({
   description: 'Gets the retainer payments of a Zoho Books contact not yet applied to invoices.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the retainer payments a customer has made that are not yet applied to invoices, optionally for one currency. Needs retainer invoices enabled in Zoho Books. Use Get Contact Unused Credits for other credits.',
     idempotent: true,

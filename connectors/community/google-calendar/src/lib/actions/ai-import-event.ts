@@ -12,7 +12,7 @@ export const aiImportEvent = createAction({
   description:
     'Import an event (by iCalUID) into a Google Calendar with the fields you provide, using events.import.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Import an event into a calendar by its iCalUID (the events.import primitive, distinct from creating a brand-new event or moving one). Only the fields you pass are written: title, start/end (timed: ISO 8601 with an offset such as "2026-06-01T09:00:00-04:00", or wall-clock "2026-06-01T09:00" plus timeZone, which is then required; all-day: "YYYY-MM-DD" with End exclusive), location, description, attendees, recurrence rules, time zone, reminders, show-as and visibility. It does NOT read or copy the source event, so anything you leave out (conference/Meet link, attachments, colors, extra properties) is not carried over; fetch the source with google_calendar_get_event first and pass its values. Re-importing the same iCalUID updates the existing copy rather than duplicating it. Resolve calendarId via google_calendar_list_calendars (default "primary"). Only default (non-special) events can be imported. Not idempotent: each import can create or mutate the destination copy.',
     idempotent: false,

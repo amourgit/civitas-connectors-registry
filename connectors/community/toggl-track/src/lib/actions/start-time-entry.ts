@@ -12,7 +12,7 @@ export const startTimeEntry = createAction({
   displayName: 'Start Time Entry',
   description: 'Start a running timer for a new time entry.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts a running timer now, optionally linked to a project, task, and tags. Returns the running entry; end it with Stop Time Entry. A retry starts another timer (on Toggl 2.0 it also stops the previous one).',
     idempotent: false,

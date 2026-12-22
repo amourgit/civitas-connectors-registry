@@ -1,5 +1,5 @@
 import { HttpMethod, httpClient } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { BUTTONDOWN_BASE_URL } from './client';
 
 interface ButtondownPingResponse {
@@ -12,7 +12,7 @@ interface ButtondownError {
   message?: string;
 }
 
-export const buttondownAuth = PieceAuth.SecretText({
+export const buttondownAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description:
     'Create an API key from https://buttondown.com/keys and paste it here.',

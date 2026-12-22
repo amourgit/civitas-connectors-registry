@@ -13,7 +13,7 @@ export const gristListTablesAction = createAction({
   description: 'Lists the tables in a document.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the table IDs of a Grist document (optionally with their columns). Use it to get the table ID that record, column and SQL actions need.',
     idempotent: true,

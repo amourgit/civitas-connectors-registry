@@ -12,7 +12,7 @@ export const addLabelResources = createAction({
   displayName: 'Add Label Resources',
   description: 'Attach resources (forms, workflows, sheets, portals) to a label.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Attaches resources to a label from a JSON array of {"id":"...","type":"FORM"} entries. Idempotent — re-attaching an already-attached resource is a no-op.',
     idempotent: true,

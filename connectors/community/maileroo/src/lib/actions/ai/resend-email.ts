@@ -13,7 +13,7 @@ export const mailerooResendEmail = createAction({
   description: 'Requeues a previously sent email for another delivery attempt.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Re-sends a stored message as-is under a new reference ID, which is returned. Delivers real mail to the original recipients again, so confirm intent first. Get the message ID from maileroo_search_email_logs. Not idempotent: each call queues another delivery. Requires an Account Key connection.',
     idempotent: false,
   },

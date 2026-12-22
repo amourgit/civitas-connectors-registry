@@ -1,16 +1,15 @@
-import { createPiece, PieceAuth } from "@civitas/connector-sdk";
+import { createConnector, ConnectorAuth } from "@civitas/connector-sdk";
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const callRoundedAuth = PieceAuth.SecretText({
+export const callRoundedAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: 'Please enter the API Key obtained from Call Rounded.',
 });
 
-export const callRounded = createPiece({
+export const callRounded = createConnector({
   displayName: "Call-rounded",
   auth: callRoundedAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/call-rounded.png",
   authors: ["perrine-pullicino-alan"],
   actions: [

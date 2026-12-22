@@ -14,7 +14,7 @@ export const newTimerStartedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Timer Started',
 	description: 'Triggers when a timer starts.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a timer is started and begins running on the specified workspace, emitting the newly started time entry. Use to react to live timers as they begin.',
 	},

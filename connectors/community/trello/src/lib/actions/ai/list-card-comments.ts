@@ -18,7 +18,7 @@ export const listCardComments = createAction({
   description: "Read a card's comment history.",
   audience: 'ai',
   outputSchema: listCardCommentsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the comments on a Trello card identified by card_id, returning each comment's id (idAction), text, author, and date. Use the returned comment id with Update Comment / Delete Comment. Obtain card_id from Search Cards. Read-only and idempotent.",
     idempotent: true,

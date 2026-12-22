@@ -10,7 +10,7 @@ export const addOpportunityProduct = createAction({
 	displayName: 'Add Opportunity Product',
 	description: 'Add a product line item to an opportunity.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Adds a product line item (OpportunityLineItem) to an Opportunity from a price book entry, with a quantity and exactly one of unit price or total price. Get the entry id from List Price Books with entries included; the entry must belong to the opportunity's price book (set it with Update Opportunity first if empty). Not idempotent: each call adds another line.",
 		idempotent: false,

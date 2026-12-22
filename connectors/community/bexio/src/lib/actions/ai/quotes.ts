@@ -11,7 +11,7 @@ export const bexioListQuotes = createAction({
   displayName: 'List Quotes',
   description: 'List quotes (offers) in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists quotes (offers) in Bexio; pass order_by=id_desc for newest first. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists quotes (offers) in Bexio; pass order_by=id_desc for newest first. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.quoteListOutputSchema,
   props: {
     ...bexioAi.listProps({ orderByHint: 'Sort field with optional _asc/_desc suffix, e.g. id_desc or updated_at_desc.' }),
@@ -28,7 +28,7 @@ export const bexioSearchQuotes = createAction({
   displayName: 'Search Quotes',
   description: 'Search quotes (offers) in Bexio by field criteria.',
   audience: 'ai',
-  aiMetadata: { description: 'Finds quotes (offers) matching one or two field criteria (operators like, =, >, in, is_null, ...). Use this to resolve an ID by name or number. Read-only.', idempotent: true },
+  usageHints: { description: 'Finds quotes (offers) matching one or two field criteria (operators like, =, >, in, is_null, ...). Use this to resolve an ID by name or number. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.quoteListOutputSchema,
   props: {
     ...bexioAi.searchProps({ fieldsHint: 'id, kb_item_status_id, document_nr, title, contact_id, contact_sub_id, user_id, currency_id, total_gross, total_net, total, is_valid_from, is_valid_to, is_valid_until, updated_at' }),
@@ -46,7 +46,7 @@ export const bexioGetQuote = createAction({
   displayName: 'Get Quote',
   description: 'Get a single quote by ID.',
   audience: 'ai',
-  aiMetadata: { description: 'Fetches one quote by its numeric ID with all fields. Includes positions and totals. Read-only.', idempotent: true },
+  usageHints: { description: 'Fetches one quote by its numeric ID with all fields. Includes positions and totals. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.quoteOutputSchema,
   props: {
     quote_id: bexioAi.idProp({ displayName: 'Quote ID', description: 'Numeric quote ID. Find it with bexio_search_quotes or bexio_list_quotes.', required: true }),
@@ -63,7 +63,7 @@ export const bexioCreateQuote = createAction({
   displayName: 'Create Quote',
   description: 'Create a draft quote.',
   audience: 'ai',
-  aiMetadata: { description: 'Creates a draft quote (offer) for a customer, with optional positions given as a JSON array. Issue it with bexio_issue_quote and email it with bexio_send_quote. Each call creates a new quote.', idempotent: false },
+  usageHints: { description: 'Creates a draft quote (offer) for a customer, with optional positions given as a JSON array. Issue it with bexio_issue_quote and email it with bexio_send_quote. Each call creates a new quote.', idempotent: false },
   outputSchema: bexioOutputSchemas.quoteOutputSchema,
   props: {
     document_nr: Property.ShortText({ displayName: 'Document Number', description: 'Can not be used if “automatic numbering” is activated in frontend-settings. Required if “automatic numbering” deactivated. https://help.bexio.com/s/article/000001784', required: false }),
@@ -106,7 +106,7 @@ export const bexioIssueQuote = createAction({
   displayName: 'Issue Quote',
   description: 'Issue a draft quote.',
   audience: 'ai',
-  aiMetadata: { description: 'Issues a draft quote so it can be sent and accepted. Fails if the quote is not a draft.', idempotent: false },
+  usageHints: { description: 'Issues a draft quote so it can be sent and accepted. Fails if the quote is not a draft.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     quote_id: bexioAi.idProp({ displayName: 'Quote ID', description: 'Numeric quote ID. Find it with bexio_search_quotes or bexio_list_quotes.', required: true }),
@@ -123,7 +123,7 @@ export const bexioRevertQuoteIssue = createAction({
   displayName: 'Revert Quote to Draft',
   description: 'Revert an issued quote to draft.',
   audience: 'ai',
-  aiMetadata: { description: 'Reverts an issued quote back to draft so it can be edited.', idempotent: false },
+  usageHints: { description: 'Reverts an issued quote back to draft so it can be edited.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     quote_id: bexioAi.idProp({ displayName: 'Quote ID', description: 'Numeric quote ID. Find it with bexio_search_quotes or bexio_list_quotes.', required: true }),
@@ -140,7 +140,7 @@ export const bexioAcceptQuote = createAction({
   displayName: 'Accept Quote',
   description: 'Mark a quote as accepted.',
   audience: 'ai',
-  aiMetadata: { description: 'Marks an issued quote as accepted by the customer. Then use bexio_create_order_from_quote or bexio_create_invoice_from_quote.', idempotent: false },
+  usageHints: { description: 'Marks an issued quote as accepted by the customer. Then use bexio_create_order_from_quote or bexio_create_invoice_from_quote.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     quote_id: bexioAi.idProp({ displayName: 'Quote ID', description: 'Numeric quote ID. Find it with bexio_search_quotes or bexio_list_quotes.', required: true }),
@@ -157,7 +157,7 @@ export const bexioDeclineQuote = createAction({
   displayName: 'Decline Quote',
   description: 'Mark a quote as declined.',
   audience: 'ai',
-  aiMetadata: { description: 'Marks an issued quote as declined by the customer. This is a status marker; the quote is kept.', idempotent: false },
+  usageHints: { description: 'Marks an issued quote as declined by the customer. This is a status marker; the quote is kept.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     quote_id: bexioAi.idProp({ displayName: 'Quote ID', description: 'Numeric quote ID. Find it with bexio_search_quotes or bexio_list_quotes.', required: true }),
@@ -174,7 +174,7 @@ export const bexioMarkQuoteSent = createAction({
   displayName: 'Mark Quote as Sent',
   description: 'Mark a quote as sent.',
   audience: 'ai',
-  aiMetadata: { description: 'Marks an issued quote as sent without emailing it.', idempotent: false },
+  usageHints: { description: 'Marks an issued quote as sent without emailing it.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     quote_id: bexioAi.idProp({ displayName: 'Quote ID', description: 'Numeric quote ID. Find it with bexio_search_quotes or bexio_list_quotes.', required: true }),
@@ -191,7 +191,7 @@ export const bexioSendQuote = createAction({
   displayName: 'Send Quote',
   description: 'Email the quote.',
   audience: 'ai',
-  aiMetadata: { description: 'Emails the quote to a recipient through Bexio. The message must contain the placeholder [Network Link]. Each call sends another email, so do not retry blindly.', idempotent: false },
+  usageHints: { description: 'Emails the quote to a recipient through Bexio. The message must contain the placeholder [Network Link]. Each call sends another email, so do not retry blindly.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     quote_id: bexioAi.idProp({ displayName: 'Quote ID', description: 'Numeric quote ID. Find it with bexio_search_quotes or bexio_list_quotes.', required: true }),
@@ -214,7 +214,7 @@ export const bexioCopyQuote = createAction({
   displayName: 'Copy Quote',
   description: 'Copy a quote.',
   audience: 'ai',
-  aiMetadata: { description: 'Creates a new draft quote copied from an existing one, for the given customer. Each call creates another copy.', idempotent: false },
+  usageHints: { description: 'Creates a new draft quote copied from an existing one, for the given customer. Each call creates another copy.', idempotent: false },
   outputSchema: bexioOutputSchemas.quoteOutputSchema,
   props: {
     quote_id: bexioAi.idProp({ displayName: 'Quote ID', description: 'Numeric quote ID. Find it with bexio_search_quotes or bexio_list_quotes.', required: true }),
@@ -236,7 +236,7 @@ export const bexioGetQuotePdf = createAction({
   displayName: 'Get Quote PDF',
   description: 'Download a quote as a PDF file.',
   audience: 'ai',
-  aiMetadata: { description: 'Renders the quote as a PDF and returns it as a file. Read-only.', idempotent: true },
+  usageHints: { description: 'Renders the quote as a PDF and returns it as a file. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.pdfOutputSchema,
   props: {
     quote_id: bexioAi.idProp({ displayName: 'Quote ID', description: 'Numeric quote ID. Find it with bexio_search_quotes or bexio_list_quotes.', required: true }),
@@ -254,7 +254,7 @@ export const bexioCreateOrderFromQuote = createAction({
   displayName: 'Create Order from Quote',
   description: 'Create a order from the quote. The quote must be accepted first.',
   audience: 'ai',
-  aiMetadata: { description: 'Creates a new order from the quote. The quote must be accepted first (bexio_accept_quote); Bexio rejects other quotes with 422. Without positions, every position of the quote is carried over; pass positions to take only some. Each call creates another order.', idempotent: false },
+  usageHints: { description: 'Creates a new order from the quote. The quote must be accepted first (bexio_accept_quote); Bexio rejects other quotes with 422. Without positions, every position of the quote is carried over; pass positions to take only some. Each call creates another order.', idempotent: false },
   outputSchema: bexioOutputSchemas.orderOutputSchema,
   props: {
     quote_id: bexioAi.idProp({ displayName: 'Quote ID', description: 'Numeric quote ID. Find it with bexio_search_quotes or bexio_list_quotes.', required: true }),
@@ -274,7 +274,7 @@ export const bexioCreateInvoiceFromQuote = createAction({
   displayName: 'Create Invoice from Quote',
   description: 'Create a invoice from the quote. The quote must be accepted first.',
   audience: 'ai',
-  aiMetadata: { description: 'Creates a new invoice from the quote. The quote must be accepted first (bexio_accept_quote); Bexio rejects other quotes with 422. Without positions, every position of the quote is carried over; pass positions to take only some. Each call creates another invoice.', idempotent: false },
+  usageHints: { description: 'Creates a new invoice from the quote. The quote must be accepted first (bexio_accept_quote); Bexio rejects other quotes with 422. Without positions, every position of the quote is carried over; pass positions to take only some. Each call creates another invoice.', idempotent: false },
   outputSchema: bexioOutputSchemas.invoiceOutputSchema,
   props: {
     quote_id: bexioAi.idProp({ displayName: 'Quote ID', description: 'Numeric quote ID. Find it with bexio_search_quotes or bexio_list_quotes.', required: true }),
@@ -294,7 +294,7 @@ export const bexioDeleteQuote = createAction({
   displayName: 'Delete Quote',
   description: 'Delete a quote.',
   audience: 'ai',
-  aiMetadata: { description: 'Permanently deletes a quote. A second call fails.', idempotent: false },
+  usageHints: { description: 'Permanently deletes a quote. A second call fails.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     quote_id: bexioAi.idProp({ displayName: 'Quote ID', description: 'Numeric quote ID. Find it with bexio_search_quotes or bexio_list_quotes.', required: true }),

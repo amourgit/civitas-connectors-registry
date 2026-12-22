@@ -48,7 +48,7 @@ export const listMedia = createAction({
   displayName: 'List Media',
   description: 'List previously uploaded media assets, newest first',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists uploaded media assets, returning each id, URL, content type, size and checksum, following pages until Limit items (at most 500) are collected. Use to find an existing media id to reuse in Publish or Schedule a Post instead of uploading again with Upload Media. Idempotent, a read-only lookup.',
     idempotent: true,

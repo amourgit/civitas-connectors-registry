@@ -10,7 +10,7 @@ export const findServiceAction = createAction({
   displayName: 'Find Service',
   description: 'Searches for services in Sage Accounting by description or item code.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Sage Accounting services by description or item code (partial match). Returns zero or more matches. Read-only, safe to retry.',
     idempotent: true,

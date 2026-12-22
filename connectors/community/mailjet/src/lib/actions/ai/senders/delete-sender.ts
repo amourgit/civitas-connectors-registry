@@ -13,7 +13,7 @@ export const mailjetDeleteSenderAction = createAction({
 	description: 'Deletes a sender.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Deletes a sender; it can no longer send. Cannot be undone.',
 		idempotent: false,
 	},

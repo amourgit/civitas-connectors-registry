@@ -12,7 +12,7 @@ export const findPerson = createAction({
   description: 'Retrieve a page of people in your Folk workspace, optionally filtered by name or email.',
   audience: 'human',
   outputSchema: folkOutputSchemas.legacyListPeople,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists one cursor-paginated page of Folk people, optionally filtered by name and email (contains-match) combined with AND or OR. Pass Next Cursor to get the following page. Read-only and idempotent.',
     idempotent: true,

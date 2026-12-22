@@ -11,7 +11,7 @@ export const appendMarkdownToDocAction = createAction({
   displayName: 'Append Markdown to Doc',
   description: 'Adds markdown content to an existing monday doc.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Convert markdown (headings, lists, bold, code, quotes, tables) into blocks and add them to an existing monday.com doc, at the end or after a given block ID. Prefer this over Create Doc Block for anything beyond a single block. Not idempotent: each call inserts another copy of the content.',
     idempotent: false,

@@ -1,8 +1,8 @@
-import { PieceAuth } from "@civitas/connector-sdk";
+import { ConnectorAuth } from "@civitas/connector-sdk";
 import { HttpMethod } from "@civitas/connector-common";
 import { netlifyClient } from "./client";
 
-export const netlifyAuth = PieceAuth.OAuth2({
+export const netlifyAuth = ConnectorAuth.OAuth2({
   description: `
 To authenticate with Netlify:
 

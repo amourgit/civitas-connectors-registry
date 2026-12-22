@@ -11,7 +11,7 @@ export const wooAiListOrderRefunds = createAction({
   displayName: 'List Order Refunds',
   description: 'List the refunds recorded on an order.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the refunds already recorded on one order, with amount, reason and whether money was sent back through the gateway. Check it before create_order_refund to avoid refunding twice. Paged: if a page returns exactly per_page items, request the next page.',
     idempotent: true,

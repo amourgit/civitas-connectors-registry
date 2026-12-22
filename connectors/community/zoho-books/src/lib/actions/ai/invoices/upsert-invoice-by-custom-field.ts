@@ -17,7 +17,7 @@ export const upsertInvoiceByCustomFieldAction = createAction({
     'Updates the invoice matching a unique custom field value in Zoho Books, or creates one.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds the invoice whose unique custom field (one set to reject duplicate values) has the given value and updates it with the fields given. With Create If Missing set to Yes, creates the invoice when none matches, which then needs Customer ID and Line Items.',
     idempotent: true,

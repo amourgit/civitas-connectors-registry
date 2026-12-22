@@ -11,7 +11,7 @@ export const aggregateBoardDataAction = createAction({
   displayName: 'Aggregate Board Data',
   description: 'Counts or summarizes a board\'s items, optionally grouped by a column.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Compute a count, sum, average, median, min or max over a monday.com board\'s items server-side, optionally grouped by one column (e.g. items per status, story points per owner) and filtered with an items_page-style query. Prefer this over listing items and counting yourself: it is far cheaper and exact. Group values are raw: status returns hex colors, people "person-<id>", dates epoch ms. Read-only and safe to retry.',
     idempotent: true,

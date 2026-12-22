@@ -11,7 +11,7 @@ export const createGroup = createAction({
   displayName: 'Create Group',
   description: 'Create a group of users in an organization.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a group (team) in the organization with optional members. Returns { group_id, name, workspace_ids, user_ids }. A retry creates a duplicate.',
     idempotent: false,

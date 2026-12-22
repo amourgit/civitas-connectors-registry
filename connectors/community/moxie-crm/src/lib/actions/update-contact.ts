@@ -14,7 +14,7 @@ export const moxieUpdateContactAction = createAction({
   displayName: 'Update Contact',
   description: 'Update details of an existing contact. Empty fields keep their current value.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates fields on a Moxie contact picked from a list; only filled fields change. For agents use moxie_contact_update. Idempotent.',
     idempotent: true,

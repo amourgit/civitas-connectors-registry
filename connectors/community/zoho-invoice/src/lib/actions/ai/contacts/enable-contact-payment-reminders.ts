@@ -13,7 +13,7 @@ export const enableContactPaymentRemindersAction = createAction({
 	description: 'Turns on automated payment reminders for a customer contact.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Turns on automated payment reminder emails for one contact, using the reminders configured in the organization. Use List Contacts to find the ID.',
 		idempotent: true,

@@ -17,7 +17,7 @@ export const listRolesAction = createAction({
   displayName: 'List Roles',
   description: 'List the roles visible to the current role.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists roles (SHOW ROLES) with whether each is current or default and how many grants it has; filter with a LIKE name pattern. Read-only: it does not grant or revoke. Safe to retry.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const mauticDeleteDeviceAction = createAction({
 	description: 'Permanently deletes a Mautic device.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a device record. Cannot be undone.',
 		idempotent: false,
 	},

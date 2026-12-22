@@ -11,7 +11,7 @@ export const deleteTask = createAction({
   displayName: 'Delete Task',
   description: 'Permanently deletes a task from a project.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently delete one task by project ID and task ID. Cannot be undone. A second call fails with 404 because the task is gone.',
     idempotent: false,
   },

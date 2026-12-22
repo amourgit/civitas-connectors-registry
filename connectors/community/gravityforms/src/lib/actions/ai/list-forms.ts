@@ -11,7 +11,7 @@ export const listFormsAction = createAction({
   description: 'Lists every form on the site with its id, title and entry count.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all Gravity Forms forms with their id, title and entry count. Use it to find the form id that other actions take; use Get Form for a form\'s fields.',
     idempotent: true,

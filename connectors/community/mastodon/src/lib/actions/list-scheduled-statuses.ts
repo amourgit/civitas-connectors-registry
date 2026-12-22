@@ -11,7 +11,7 @@ export const listScheduledStatuses = createAction({
   displayName: 'List Scheduled Statuses',
   description: 'List your statuses scheduled for future publication.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of the connected account\'s scheduled (not yet published) statuses with cursors for further pages. Use Get Scheduled Status for one item. Read-only and safe to retry.',
     idempotent: true,

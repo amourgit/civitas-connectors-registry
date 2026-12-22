@@ -1,6 +1,6 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
-export const zohoInvoiceAuth = PieceAuth.OAuth2({
+export const zohoInvoiceAuth = ConnectorAuth.OAuth2({
 	required: true,
 	authUrl: 'https://accounts.zoho.{region}/oauth/v2/auth',
 	tokenUrl: 'https://accounts.zoho.{region}/oauth/v2/token',

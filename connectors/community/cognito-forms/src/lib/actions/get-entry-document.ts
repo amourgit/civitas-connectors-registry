@@ -13,7 +13,7 @@ export const getEntryDocumentAction = createAction({
   displayName: 'Get Entry Document',
   description: 'Generates a document (PDF or Word) for an entry from one of the form\'s document templates.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Generates the document for one Cognito Forms entry using a template number (1 is the form\'s first document template) and returns it as a file. Needs a plan with document templates. Read-only and idempotent.',
     idempotent: true,
   },

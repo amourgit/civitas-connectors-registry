@@ -34,7 +34,7 @@ export const createInsight = createAction({
   displayName: 'Create Trends Insight',
   description: 'Save a trends chart of one event, optionally on a dashboard.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates and saves a PostHog trends insight that counts one event over time, e.g. event "$pageview" with math dau for daily unique users. math: total (default, event count), dau, weekly_active, monthly_active. dateFrom is a relative range like -7d (default), -30d, -12m or a date YYYY-MM-DD. interval: hour, day (default), week, month. display: ActionsLineGraph (default), ActionsBar, BoldNumber, ActionsTable, ActionsPie. dashboardId (numeric, from List Dashboards or Create Dashboard) also adds it to that dashboard. Each call creates another insight. Returns id, shortId and a link; use Get Insight for the numbers.',
     idempotent: false,
   },

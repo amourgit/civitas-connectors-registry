@@ -11,7 +11,7 @@ export const deleteWidgetAction = createAction({
   description: 'Permanently deletes a widget.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a Podio widget; it cannot be restored. The widget id comes from List Widgets.',
     idempotent: false,
   },

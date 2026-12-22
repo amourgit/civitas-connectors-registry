@@ -67,11 +67,11 @@ describe('piece metadata', () => {
         expect(Object.keys(zeroCodeKit.actions())).toHaveLength(75);
     });
 
-    it.each(actions.map((action) => [action.name, action]))('%s carries audience, aiMetadata and classification', (_, action) => {
+    it.each(actions.map((action) => [action.name, action]))('%s carries audience, usageHints and classification', (_, action) => {
         expect(action.audience).toBe('both');
         expect(action.classification).toBeDefined();
-        expect(action.aiMetadata?.description?.length).toBeGreaterThan(20);
-        expect(typeof action.aiMetadata?.idempotent).toBe('boolean');
+        expect(action.usageHints?.description?.length).toBeGreaterThan(20);
+        expect(typeof action.usageHints?.idempotent).toBe('boolean');
     });
 
     it('registers Custom API Call', async () => {

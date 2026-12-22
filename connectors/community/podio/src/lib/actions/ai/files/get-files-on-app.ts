@@ -14,7 +14,7 @@ export const getFilesOnAppAction = createAction({
   description: 'Lists the files on the items of an app, including files on their comments.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Podio files on the items of an app, including files on their comments, filtered by attachment type, creator, date, file type or host, paged with limit and offset. The app id comes from List Apps In Space.',
     idempotent: true,

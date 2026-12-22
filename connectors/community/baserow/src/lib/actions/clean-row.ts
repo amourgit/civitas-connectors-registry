@@ -14,7 +14,7 @@ export const cleanRowAction = createAction({
   displayName: 'Clean Row',
   description: 'Clears the fields of a row that you leave empty.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Clears the supplied fields on one existing Baserow row (identified by row ID) to empty/null, including blank values that Update Row would skip. Use specifically to wipe field contents rather than set new values; to change only some fields to new values use Update Row. Idempotent: re-clearing the same row leaves it in the same empty state.',
     idempotent: true,

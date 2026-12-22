@@ -12,7 +12,7 @@ export const addAgentKnowledgeProjectAction = createAction({
 	description: 'Lets an AI agent use a project as knowledge.',
 	classification: 'WRITE',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a Taskade project to an AI agent\'s knowledge so the agent can read it when answering. Adding a project that is already linked leaves it linked, so it is idempotent.',
 		idempotent: true,

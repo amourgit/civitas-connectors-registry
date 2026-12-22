@@ -15,7 +15,7 @@ export const stripeGetCreditNote = createAction({
   displayName: 'Get Credit Note (Agent)',
   description: 'Retrieve a credit note by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single credit note by its ID (e.g., cn_...), including its line items. Use List Credit Notes to discover IDs. Read-only and idempotent.',
     idempotent: true,

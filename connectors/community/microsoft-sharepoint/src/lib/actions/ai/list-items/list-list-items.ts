@@ -15,7 +15,7 @@ export const listListItemsAction = createAction({
   description: 'Lists the items of a SharePoint list.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the items of a SharePoint list with their IDs, optionally with column values and narrowed by an OData filter, one page at a time. List Lists returns the list IDs; use Get List Item to read one item again.',
     idempotent: true,

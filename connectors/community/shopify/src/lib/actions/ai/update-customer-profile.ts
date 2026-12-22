@@ -17,7 +17,7 @@ export const shopifyAiUpdateCustomerProfile = createAction({
   displayName: 'Update Customer',
   description: 'Change the name, email, phone, note, tags, locale or tax exemption of a customer.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes one customer; fields left empty are not sent and keep their values, and marketing consent is never touched. Sending tags replaces all tags, so use add_tags or remove_tags for single tags. Addresses are changed with the customer address actions. Re-running with the same values is safe. To blank the note or remove every tag, set clear_note or clear_tags instead of sending an empty value.',
     idempotent: true,

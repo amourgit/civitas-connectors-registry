@@ -11,7 +11,7 @@ export const updateWebhookAction = createAction({
 	displayName: 'Update Webhook',
 	description: 'Update a webhook, changing only the values you supply.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Update a MailerLite webhook by ID, sending only the values you supply (name, URL, events, enabled, batchable); the rest are kept. A supplied events list replaces the current one. The signing secret is never returned. Get the ID from list_webhooks. Webhooks created by Activepieces MailerLite triggers are listed too; changing one can break that flow. At least one value is required. Idempotent.',
 		idempotent: true,

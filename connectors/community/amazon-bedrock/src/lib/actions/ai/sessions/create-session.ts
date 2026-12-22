@@ -12,7 +12,7 @@ export const amazonBedrockCreateSession = createAction({
   description: 'Starts a Bedrock session that stores conversation state.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates an Amazon Bedrock session, a server-side store for one conversation\'s state that later steps add invocations and steps to (Create Session Invocation, Put Session Invocation Step). Returns the sessionId the other session actions take; the session stays ACTIVE until End Session. Not idempotent: each call creates a new session.',
     idempotent: false,

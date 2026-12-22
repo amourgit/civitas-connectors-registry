@@ -1,4 +1,4 @@
-import type { AppConnectionType } from '@civitas/connector-sdk';
+import type { CredentialType } from '@civitas/connector-sdk';
 
 export type GoogleWorkspaceServiceAccount = {
   clientEmail: string;
@@ -7,8 +7,8 @@ export type GoogleWorkspaceServiceAccount = {
 };
 
 export type GoogleWorkspaceAuthValue =
-  | { type: AppConnectionType.OAUTH2; access_token: string }
-  | { type: AppConnectionType.CUSTOM_AUTH; props: GoogleWorkspaceServiceAccount };
+  | { type: CredentialType.OAUTH2; access_token: string }
+  | { type: CredentialType.CUSTOM_AUTH; props: GoogleWorkspaceServiceAccount };
 
 export type GoogleWorkspaceResolvedAuth = { access_token: string };
 

@@ -13,7 +13,7 @@ export const pushMessage = createAction({
   displayName: 'Send Message',
   description: 'Send a text message to a LINE user or group chat.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Sends a text message from the LINE bot directly to a single recipient identified by their LINE user ID. Use this to proactively message a user (not as a reply within a webhook session); the user ID is typically captured from an incoming message webhook payload. Not idempotent — each call delivers a new message.',
     idempotent: false,
   },

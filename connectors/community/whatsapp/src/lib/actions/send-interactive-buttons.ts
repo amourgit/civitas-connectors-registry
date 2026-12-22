@@ -14,7 +14,7 @@ export const sendInteractiveButtons = createAction({
 	displayName: 'Send Interactive Buttons',
 	description: 'Sends a message with up to three quick-reply buttons.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a WhatsApp message with up to three tappable reply buttons; the recipient tap arrives as an incoming interactive message carrying the button id. Choose this over Send Message when you need a structured yes/no or menu-style answer, and over Send Interactive List when there are three options or fewer. Free-form, so it only delivers inside the 24-hour customer service window. Not idempotent — each call sends a new message.',
 		idempotent: false,

@@ -1,6 +1,6 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { appfollowAuth } from './lib/common/auth';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { newReview } from './lib/triggers/new-review';
 import { newTag } from './lib/triggers/new-tag';
@@ -10,13 +10,12 @@ import { BASE_URL } from './lib/common/client';
 import { replyToReview } from './lib/actions/reply-to-review';
 import { addUser } from './lib/actions/add-user';
 
-export const appfollow = createPiece({
+export const appfollow = createConnector({
   displayName: 'AppFollow',
   auth: appfollowAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/appfollow.png',
   description: 'Appfollow helps to manage and improve app reviews and ratings.',
-  categories: [PieceCategory.BUSINESS_INTELLIGENCE],
+  categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   authors: ['sanket-a11y'],
   actions: [
     addUser,

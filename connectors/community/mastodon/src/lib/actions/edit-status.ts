@@ -19,7 +19,7 @@ export const editStatus = createAction({
   displayName: 'Edit Status',
   description: 'Edit the text, content warning, media, language or poll of your status.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edits a status posted by the connected account; only the fields you set change, everything else (text, content warning, sensitivity, media, poll) is carried over from the current post. An existing poll keeps its votes when you leave the poll fields empty, but its hidden-totals setting is reset to visible, and the edit is refused if the poll has ended or closes in under 5 minutes. Setting Poll Options or Allow Multiple Choices to different values resets all votes. Media IDs replace the attached media set. It cannot remove an existing content warning or detach all media; to do that, delete the status and create it again.',
     idempotent: true,

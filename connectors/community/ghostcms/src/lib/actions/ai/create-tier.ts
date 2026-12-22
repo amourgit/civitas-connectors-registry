@@ -13,7 +13,7 @@ export const ghostCreateTier = createAction({
   displayName: 'Create Tier',
   description: 'Create a paid membership tier.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a paid membership tier with prices in the smallest currency unit; a public tier appears on the site pricing page right away, so confirm pricing before calling. Selling it needs Stripe connected in Ghost. Each call creates a new tier.',
     idempotent: false,

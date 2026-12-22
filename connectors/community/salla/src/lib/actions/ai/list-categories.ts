@@ -10,7 +10,7 @@ export const aiListCategoriesAction = createAction({
   displayName: 'List Categories',
   description: 'Lists the store product categories.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Salla store\'s product categories as one flat list, sub-categories included, each with id, name, full path (for example Clothes > Shirts), parent_id and depth. Call it to get the category IDs that Create Product and Update Product take in category_ids and that List Products filters by. Returns up to 500 categories and truncated=true when more exist.',
     idempotent: true,

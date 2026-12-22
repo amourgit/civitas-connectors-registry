@@ -12,7 +12,7 @@ export const getUserAction = createAction({
   description: 'Get a user by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one user with email, name, admin status and group memberships. Reading another user needs an admin key.',
     idempotent: true,

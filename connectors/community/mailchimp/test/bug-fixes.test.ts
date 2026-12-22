@@ -9,9 +9,6 @@ import { removeMemberFromSegment } from '../src/lib/actions/remove-member-from-s
 const HASH = createHash('md5').update('ada@ap.test').digest('hex');
 
 describe('piece metadata', () => {
-  test('minimumSupportedRelease is 0.88.2', () => {
-    expect(mailchimp.minimumSupportedRelease).toBe('0.88.2');
-  });
 
   test('find_subscriber list_id is optional under the same prop name', () => {
     expect(findSubscriber.props['list_id'].required).toBe(false);

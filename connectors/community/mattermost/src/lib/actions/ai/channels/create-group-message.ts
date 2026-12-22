@@ -12,7 +12,7 @@ export const createGroupMessageAction = createAction({
   description: 'Opens a group message channel with 3 to 8 people.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Opens a group message channel (type "G"), a direct conversation of 3 to 8 people including the connected user, or returns the existing one for the same people; post into it with Create Post. This is not a user group. For one other person use Create Direct Channel.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const todoistUpdateTaskAiAction = createAction({
   displayName: 'Update Task',
   description: 'Update fields on an existing Todoist task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates content, description, labels, priority, or due date on an existing Todoist task identified by task_id. Use to edit a task you already have the ID for (resolve a name via Find Task first); only the fields you pass are changed; an empty labels list keeps the current labels, set clear_labels to true to remove them all. This endpoint cannot change a task\'s project or section — use Move Task for that. Idempotent: re-sending the same values yields the same end state.',
     idempotent: true,

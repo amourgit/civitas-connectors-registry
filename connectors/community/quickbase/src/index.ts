@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth, Property } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction, httpClient, HttpMethod } from '@civitas/connector-common';
 import { createRecord } from './lib/actions/create-record';
 import { updateRecord } from './lib/actions/update-record';
@@ -11,12 +11,11 @@ import { newRecord } from './lib/triggers/new-record';
 import { newOrUpdatedRecord } from './lib/triggers/new-or-updated-record';
 import { quickbaseAuth } from './lib/auth';
 
-export const quickbase = createPiece({
+export const quickbase = createConnector({
   displayName: 'Quickbase',
   auth: quickbaseAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/quickbase.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ['sparkybug','sanket-a11y'],
   actions: [
     createRecord,

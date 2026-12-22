@@ -11,7 +11,7 @@ export const createTransaction = createAction({
   displayName: 'Send A Transactional Email',
   description: 'Sends a transactional email. NOTE: This uses your Tarvent email API credits (a paid add-on).',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends one transactional email through Tarvent, optionally ignoring the account suppression filters. Human-only; agents use the AI variant, which always respects suppression filters. Not idempotent: every call sends another email.',
     idempotent: false,
@@ -134,7 +134,7 @@ export const createTransactionAi = createAction({
   displayName: 'Send A Transactional Email (AI)',
   description: 'Sends a transactional email that always respects your suppression filters. Uses Tarvent email API credits (a paid add-on).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Sends one transactional email through Tarvent to one TO recipient (with optional CC/BCC), using either an existing template ID or inline HTML/plain-text content with merge variables. Use for individual triggered messages such as receipts or confirmations, never for bulk marketing. Requires the paid Transactional Email API add-on and uses credits. Always respects the account suppression filters. Fails if Tarvent rejects the TO recipient; CC/BCC rejections are reported per recipient in the output. Not idempotent: every call sends another email.',
     idempotent: false,
   },

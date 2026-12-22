@@ -14,7 +14,7 @@ export const listLatestPostsAction = createAction({
   displayName: 'List Latest Posts',
   description: 'Lists the newest posts across all public topics.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the newest Discourse posts across all topics the API user can see, newest first. To page back, pass next_before from the previous result as Before Post ID. Read-only.',
     idempotent: true,

@@ -17,7 +17,7 @@ export const newCandidate = createTrigger({
   classification: 'READ',
   displayName: 'New Candidate',
   description: 'Triggers when a new candidate is added. Can be filtered by job and pipeline stage.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each new Workable candidate (candidate_created event), for applications and sourced candidates alike. Can be limited to one job shortcode and/or one stage slug. Deliveries are checked against the X-Workable-Signature HMAC.',
   },

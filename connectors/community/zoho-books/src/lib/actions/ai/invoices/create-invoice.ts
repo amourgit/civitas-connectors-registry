@@ -16,7 +16,7 @@ export const createInvoiceAction = createAction({
   description: 'Creates an invoice for a customer in Zoho Books.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a draft invoice for a customer and returns it with its invoice_id. Each call creates a new invoice; use List Invoices first to avoid duplicates, or Upsert Invoice by Custom Field. Set Send to email it right away.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const updateAlertAction = createAction({
     displayName: 'Update Alert',
     description: 'Change the message, description or priority of an alert.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Updates the message, description and/or priority of an existing JSM Operations alert; only the fields you fill in are changed. Needs an Atlassian account connection. Setting the same values again gives the same result, so it is safe to retry.',
         idempotent: true,

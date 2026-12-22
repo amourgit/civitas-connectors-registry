@@ -14,7 +14,7 @@ export const mailjetListMessageInformationAction = createAction({
 	description: 'Lists delivery details of sent messages.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists delivery details (size, spam score, queued time, ...) of sent messages. Filter by campaign, list or period. Page with Limit and Offset.',
 		idempotent: true,

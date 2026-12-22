@@ -14,7 +14,7 @@ export const listFlaggedPostsAction = createAction({
   description: 'Lists the posts a user has saved (flagged).',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the posts a user has saved (flagged), optionally limited to one team or channel; pass "me" for the connected account. Only posts in channels the user belongs to are returned.',
     idempotent: true,

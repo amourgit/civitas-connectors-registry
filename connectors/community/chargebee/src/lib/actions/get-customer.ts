@@ -12,7 +12,7 @@ export const getCustomer = createAction({
   displayName: 'Get Customer',
   description: 'Retrieve a customer from Chargebee by ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch a single Chargebee customer record by its customer ID. Use when an agent needs to read a known customer\'s details before acting on them. Requires the exact customer ID; does not search by email or other fields. Read-only and idempotent.',
     idempotent: true,

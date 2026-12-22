@@ -24,7 +24,7 @@ export const ghostUploadImage = createAction({
   displayName: 'Upload Image',
   description: 'Upload an image to Ghost and get its URL.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a PNG, JPG, GIF, WebP, SVG or ICO image to the Ghost media library and returns its public URL, to use as a post Feature Image URL or inside post HTML. Each call stores a new file.',
     idempotent: false,

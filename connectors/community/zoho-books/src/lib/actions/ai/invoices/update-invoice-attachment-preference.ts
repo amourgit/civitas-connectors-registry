@@ -15,7 +15,7 @@ export const updateInvoiceAttachmentPreferenceAction = createAction({
   description: 'Sets whether the invoice attachment is sent with invoice emails in Zoho Books.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets whether the file attached to an invoice (see Add Invoice Attachment) is included when the invoice is emailed.',
     idempotent: true,

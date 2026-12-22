@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const mixpanelAuth = PieceAuth.SecretText({
+export const mixpanelAuth = ConnectorAuth.SecretText({
   displayName: 'Mixpanel token',
   required: true,
   description: `

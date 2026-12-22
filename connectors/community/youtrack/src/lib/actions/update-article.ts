@@ -13,7 +13,7 @@ export const updateArticleAction = createAction({
   displayName: 'Update Article',
   description: 'Updates the title or content of a Knowledge Base article.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Change the title and/or replace the Markdown content of a Knowledge Base article (ID from Search Articles); fields left empty are kept. Fails when nothing is given to change. Idempotent: sending the same values again leaves the article unchanged.',
     idempotent: true,

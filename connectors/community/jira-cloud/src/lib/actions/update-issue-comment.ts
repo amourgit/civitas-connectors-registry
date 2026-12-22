@@ -13,7 +13,7 @@ export const updateIssueCommentAction = createAction({
 	displayName: 'Update Issue Comment',
 	description: 'Updates a comment on an issue.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Replace the body of an existing comment (by comment ID) on a Jira issue, in plain text or raw ADF JSON when the ADF flag is set. Use to correct or extend an earlier comment instead of posting a new one with Add Issue Comment. Idempotent: re-running with the same body leaves the comment unchanged.',
 		idempotent: true,

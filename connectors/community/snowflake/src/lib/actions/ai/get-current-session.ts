@@ -10,7 +10,7 @@ export const getCurrentSessionAction = createAction({
   description:
     'Show the user, role, warehouse, database and schema this connection uses.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the current user, role, warehouse, database, schema, account, region and Snowflake version of the connection. Use first to learn the defaults that unqualified table names resolve against, or to verify the connection works. Safe to retry.',
     idempotent: true,

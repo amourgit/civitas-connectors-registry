@@ -18,7 +18,7 @@ export const deletePersonProperty = createAction({
   displayName: 'Delete Person Property',
   description: 'Remove one property from a person.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Removes one property (by exact key, e.g. "plan") from a PostHog person, identified by person UUID (the id from Get Person, not a distinct ID). Applied asynchronously (seconds). Removing a property the person does not have succeeds and changes nothing, so repeating the call is safe. To remove several properties by distinct ID use Update Person Properties with unset instead.',
     idempotent: true,
   },

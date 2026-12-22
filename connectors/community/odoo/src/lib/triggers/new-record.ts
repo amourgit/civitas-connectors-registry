@@ -22,7 +22,7 @@ export const newRecordTrigger = createTrigger({
   displayName: 'New Record',
   description: 'Triggers when a record is created in the chosen Odoo model.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per record created in the chosen Odoo model, optionally limited by an Odoo domain filter. Polls create_date, oldest first; records already saved when the trigger was turned on are not replayed. Archived records are included unless the filter mentions active. Each poll looks back 5 minutes, so records saved up to 5 minutes late are still caught. Delivery is exactly once while the 5-minute window holds up to 5,000 separate ID ranges; beyond that, a record whose save commits late, with a timestamp at or before the newest entry it had to forget, can be missed.',
   },
@@ -57,11 +57,11 @@ export const newRecordTrigger = createTrigger({
       client: OdooClient.fromAuth({ auth: context.auth.props }),
       source: sourceOf(context.propsValue),
       store: context.store,
-      isRepublish: context.isRepublish,
+      isResubscribe: context.isResubscribe,
     });
   },
   async onDisable(context) {
-    await odooPolling.onDisable({ store: context.store, isRepublish: context.isRepublish });
+    await odooPolling.onDisable({ store: context.store, isResubscribe: context.isResubscribe });
   },
   async run(context) {
     return odooPolling.run({

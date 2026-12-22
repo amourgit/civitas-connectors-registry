@@ -12,7 +12,7 @@ export const xeroGetTrialBalance = createAction({
   displayName: 'Get Trial Balance',
   description: 'Runs the Trial Balance report as at a date.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs the Trial Balance report as at a date (defaults to today): one row per account with debit, credit and year-to-date columns. Needs a connection created with Xero piece 0.8.0 or later (trial balance permission). Read-only and idempotent.',
     idempotent: true,

@@ -15,7 +15,7 @@ export const listSpaceMembersByRoleAction = createAction({
   description: 'Lists the members of a space that have one role.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the active members of a space with the given role (light, regular or admin), unpaged; for all members use List Space Memberships. The space id comes from List Org Spaces or Get Space.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const getCurrentUser = createAction({
   displayName: 'Get Current User & Token',
   description: 'Get the Hugging Face account behind the connection and the role of its access token.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the account behind the connected token (username, full name, email, PRO status, organizations with the user's role in each) and the token's name, role ('read', 'write' or 'fineGrained') and fine-grained permissions. Call it first to learn the username or organization namespaces, or to diagnose 401/403 errors: a 'read' token cannot perform Hub writes. Never returns the token value. Read-only and safe to retry.",
     idempotent: true,

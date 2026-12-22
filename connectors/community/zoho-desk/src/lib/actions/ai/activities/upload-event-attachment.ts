@@ -13,7 +13,7 @@ export const zohoDeskUploadEventAttachmentAction = createAction({
 	description: 'Attaches a file to a event.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Uploads a file and attaches it to one event. Not idempotent: each call adds another copy.',
 		idempotent: false,

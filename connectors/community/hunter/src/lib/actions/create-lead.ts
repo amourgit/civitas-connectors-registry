@@ -13,7 +13,7 @@ export const createLeadAction = createAction({
   displayName: 'Create Lead',
   description: 'Create and store a lead record.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a lead in Hunter with contact and company details, optional leads lists (numeric IDs in leads_list_ids, from List Leads Lists) and custom attributes. If a lead with the same email already exists, Hunter returns that lead instead of creating a duplicate. Use Upsert Lead to also update an existing one. Uses no credits.',
     idempotent: false,

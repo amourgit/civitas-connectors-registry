@@ -11,7 +11,7 @@ export const createOrUpdateLeadAction = createAction({
 	displayName: 'Create or Update Lead',
 	description: 'Creates a lead, or updates one when a Lead ID is given.',
 	audience: 'both',
-	aiMetadata: { description: 'Update a lead (prospect contact) when a Lead ID is given (errors if none is found), otherwise create a new lead. With a Lead ID a retry writes the same values; without one each call creates another lead, so it is not marked idempotent. For signed-up users use Create/Update User instead.', idempotent: false },
+	usageHints: { description: 'Update a lead (prospect contact) when a Lead ID is given (errors if none is found), otherwise create a new lead. With a Lead ID a retry writes the same values; without one each call creates another lead, so it is not marked idempotent. For signed-up users use Create/Update User instead.', idempotent: false },
 	props: {
 		info: Property.MarkDown({
 			value: 'Empty fields keep their current value.',

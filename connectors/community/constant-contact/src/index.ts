@@ -1,4 +1,4 @@
-import { PieceCategory, createPiece } from '@civitas/connector-sdk';
+import { ConnectorCategory, createConnector } from '@civitas/connector-sdk';
 import { addContactToList } from './lib/actions/add-contact-to-list';
 import { addTagToContact } from './lib/actions/add-tag-to-contact';
 import { constantContactAiActions } from './lib/actions/ai';
@@ -13,12 +13,11 @@ import { contactUnsubscribedTrigger } from './lib/triggers/contact-unsubscribed'
 import { newContactTrigger } from './lib/triggers/new-contact';
 import { updatedContactTrigger } from './lib/triggers/updated-contact';
 
-export const constantContact = createPiece({
+export const constantContact = createConnector({
   displayName: 'Constant Contact',
   description: 'Email marketing for small businesses',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/constant-contact.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ['kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'OdaiAhmed99', 'Talaljaber'],
   auth: constantContactAuth,
   actions: [

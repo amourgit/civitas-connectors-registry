@@ -12,7 +12,7 @@ export const getEmailAttachment = createAction({
   outputSchema: getEmailAttachmentOutputSchema,
   description: 'Retrieve a single attachment from a sent email',
   audience: 'ai',
-  aiMetadata: { description: 'Retrieves metadata and a download URL for a single attachment on a previously sent email, identified by email ID and attachment ID. Use List Email Attachments to find the attachment ID. Read-only and idempotent; the download URL expires after a limited time.', idempotent: true },
+  usageHints: { description: 'Retrieves metadata and a download URL for a single attachment on a previously sent email, identified by email ID and attachment ID. Use List Email Attachments to find the attachment ID. Read-only and idempotent; the download URL expires after a limited time.', idempotent: true },
   props: {
     email_id: Property.ShortText({
       displayName: 'Email ID',

@@ -1,5 +1,5 @@
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { csvToJsonAction } from './lib/actions/convert-csv-to-json';
 import { jsonToCsvAction } from './lib/actions/convert-json-to-csv';
 import { excelToCsvAction } from './lib/actions/convert-excel-to-csv';
@@ -13,13 +13,12 @@ import { selectCsvColumnsAction } from './lib/actions/select-csv-columns';
 import { mergeCsvAction } from './lib/actions/merge-csv';
 import { splitCsvAction } from './lib/actions/split-csv';
 
-export const csv = createPiece({
+export const csv = createConnector({
   displayName: 'CSV',
   description: 'Manipulate CSV text',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/new-core/csv.svg',
-  auth: PieceAuth.None(),
-  categories: [PieceCategory.CORE],
+  auth: ConnectorAuth.None(),
+  categories: [ConnectorCategory.CORE],
   actions: [
     csvToJsonAction,
     jsonToCsvAction,

@@ -13,7 +13,7 @@ export const listAssetsAction = createAction({
 	description: 'Lists the assets of a site.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists the images and files uploaded to a site, with each asset's id, file name, hosted URL, size and folder. Pages with limit and offset. Get the site id from List Sites.",
 		idempotent: true,

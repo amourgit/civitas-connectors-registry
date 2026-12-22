@@ -13,7 +13,7 @@ export const listOrgSpacesAction = createAction({
   description: 'Lists the workspaces of an organization.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the workspaces of an organization with their full details; use List All Organization Spaces as an organization admin to include workspaces the user is not in. The organization id comes from List Organizations.',
     idempotent: true,

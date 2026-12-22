@@ -11,7 +11,7 @@ export const googleContactsDeleteContactPhotoAction = createAction({
   displayName: 'Delete Contact Photo',
   description: 'Remove the photo of an existing contact.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the photo from one Google Contacts person, leaving the rest of the contact untouched. Supply the opaque resourceName from List Contacts or Search Contacts; use Update Contact Photo to set a new image instead. The removed image is not recoverable through this API.',
     idempotent: false,

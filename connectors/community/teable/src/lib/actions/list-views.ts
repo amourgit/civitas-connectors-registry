@@ -11,7 +11,7 @@ export const listViewsAction = createAction({
   displayName: 'List Views',
   description: 'Lists all views of a table.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns every view of a Teable table, with its ID, name, and type (grid, kanban, calendar, form, gallery). Use a view ID to scope List Records. Read-only.',
     idempotent: true,

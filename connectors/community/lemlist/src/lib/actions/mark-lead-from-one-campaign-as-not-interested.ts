@@ -11,7 +11,7 @@ export const markLeadFromOneCampaignAsNotInterested = createAction({
   displayName: 'Mark Lead From One Campaign as Not Interested',
   description: 'Mark a lead in a campaign as not interested.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the "not interested" status on a lead in one Lemlist campaign, identified by campaign and lead email. Idempotent.',
     idempotent: true,

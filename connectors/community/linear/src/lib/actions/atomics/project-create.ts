@@ -12,7 +12,7 @@ export const linearProjectCreateAtomic = createAction({
   displayName: 'Create Project (AI)',
   description: 'Create a project for one or more teams.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Linear project shared by one or more teams, with optional description, lead, priority, status, start and target dates (YYYY-MM-DD), icon and color. Use to set up a new body of work; check List Projects first to avoid a duplicate, and use Create Project Milestone and Post Project Status Update afterwards. Not idempotent: each call creates a new project. teams_complete is false when Linear did not return every team page; team_ids and team_names then hold only the teams read.',
     idempotent: false,

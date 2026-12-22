@@ -1,4 +1,4 @@
-import { AppConnectionType, createAction, MarkdownVariant, Property } from '@civitas/connector-sdk';
+import { CredentialType, createAction, MarkdownVariant, Property } from '@civitas/connector-sdk';
 import { fathomAuth } from '../common/auth';
 import { FathomApiError } from '../common/client';
 import { fathomInputs } from '../common/props';
@@ -11,7 +11,7 @@ export const listMeetings = createAction({
   displayName: 'List Meetings',
   description: 'List meetings, with optional filters. Follows every page unless capped.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Fathom meetings with filters (invitee domains, internal/external, recorder, team, created window) and optional embedded transcript, summary, action items and CRM matches, following pages to the end unless a page limit is set. Agents should prefer List Meetings (AI), which returns one page at a time. Transcript and summary flags need an API-key connection. Read-only and idempotent.',
     idempotent: true,
@@ -127,7 +127,7 @@ export const listMeetings = createAction({
   async run({ auth, propsValue }) {
     const maxPages = parseMaxPages({ value: propsValue.max_pages });
     const wantsHeavyContent = propsValue.include_summary === true || propsValue.include_transcript === true;
-    if (wantsHeavyContent && auth.type !== AppConnectionType.SECRET_TEXT) {
+    if (wantsHeavyContent && auth.type !== CredentialType.SECRET_TEXT) {
       throw new Error(
         'Fathom does not return summaries or transcripts in List Meetings for OAuth connections. Turn off Include Summary and Include Transcript and use Get Recording Summary or Get Recording Transcript, or connect with an API key.'
       );

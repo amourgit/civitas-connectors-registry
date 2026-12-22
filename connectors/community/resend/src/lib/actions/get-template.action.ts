@@ -13,7 +13,7 @@ export const getTemplate = createAction({
   outputSchema: getTemplateOutputSchema,
   description: 'Retrieve a single template by ID or alias',
   audience: 'ai',
-  aiMetadata: { description: "Retrieves the full content and metadata of a single email template, by ID or alias, including its HTML/text body and whether it has unpublished changes. Use List Templates to find the ID. Read-only and idempotent.", idempotent: true },
+  usageHints: { description: "Retrieves the full content and metadata of a single email template, by ID or alias, including its HTML/text body and whether it has unpublished changes. Use List Templates to find the ID. Read-only and idempotent.", idempotent: true },
   props: {
     template_id: resendProps.templateId,
   },

@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod, httpClient } from '@civitas/connector-common';
 
-export const parserExpertAuth = PieceAuth.SecretText({
+export const parserExpertAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Your Parser Expert API key. You can find this in your dashboard under Integration -> New API Key.',
   required: true,

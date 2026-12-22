@@ -29,7 +29,7 @@ const newAdInBoard = createTrigger({
   name: 'newAdInBoard',
   displayName: 'New Ad in Board',
   description: 'Triggers when a new ad shows up in the selected board.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an ad that was not there before appears among the newest ads of the selected Foreplay board, optionally narrowed by platform, format, niche, market, language and live status. Each event is one ad. Costs 1 Foreplay credit per ad checked on every poll.',
   },
   classification: 'READ',
@@ -62,8 +62,8 @@ const newAdInBoard = createTrigger({
     polling_interval: foreplayPolling.legacyPollingIntervalProp(),
     ...foreplayProps.humanAdFilterProps({ withDates: false }),
   },
-  async onEnable({ auth, propsValue, store, isRepublish }) {
-    await foreplayPolling.seed({ store, fetchAds: fetcher({ auth, propsValue }), isRepublish });
+  async onEnable({ auth, propsValue, store, isResubscribe }) {
+    await foreplayPolling.seed({ store, fetchAds: fetcher({ auth, propsValue }), isResubscribe });
   },
   async onDisable() {
     return;

@@ -12,7 +12,7 @@ export const findContactAction = createAction({
 	displayName: 'Find Contact',
 	description: 'Finds an existing contact by email.',
 	audience: 'human',
-	aiMetadata: { description: 'Searches a Zoho Desk organization for contacts matching an exact email address, returning whether any were found along with the matches. Use to resolve a contact (e.g. before creating or routing a ticket) when you have the email rather than an ID; requires the organization ID and email. Read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'Searches a Zoho Desk organization for contacts matching an exact email address, returning whether any were found along with the matches. Use to resolve a contact (e.g. before creating or routing a ticket) when you have the email rather than an ID; requires the organization ID and email. Read-only and idempotent.', idempotent: true },
 	propertyGroups: [
 		{ key: 'search', display: 'section', label: 'Find by email', icon: 'user', props: ['orgId', 'email'] },
 	],

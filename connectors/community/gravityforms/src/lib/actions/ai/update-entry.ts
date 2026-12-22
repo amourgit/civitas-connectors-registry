@@ -15,7 +15,7 @@ export const updateEntryAction = createAction({
   description: 'Changes some of an entry\'s field values or properties.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an entry by id. Reads the current entry, applies only the field values and properties you set, and saves the whole entry, so other values are kept. Entry ids come from List Entries, field ids from Get Form.',
     idempotent: true,

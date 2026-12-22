@@ -10,7 +10,7 @@ export const readFile = createAction({
   displayName: 'Download File',
   description: 'Download a file. Google Docs, Sheets and Slides become Office files.',
   audience: 'human',
-  aiMetadata: { description: 'Downloads the content of a Drive file by its file ID and returns it as a usable file reference. Use to retrieve a file an agent already knows the ID of (e.g. from a trigger or search). Read-only and idempotent. Requires the exact file ID, not a name.', idempotent: true },
+  usageHints: { description: 'Downloads the content of a Drive file by its file ID and returns it as a usable file reference. Use to retrieve a file an agent already knows the ID of (e.g. from a trigger or search). Read-only and idempotent. Requires the exact file ID, not a name.', idempotent: true },
   props: {
     fileId: Property.ShortText({
       displayName: 'File ID',

@@ -11,7 +11,7 @@ export const updateFileAction = createAction({
   description: 'Changes the description of a file.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the description of a Podio file; the description is the only thing this can change. The file id comes from Upload File, Get Files, Get Files On App or Get Files On Space.',
     idempotent: true,

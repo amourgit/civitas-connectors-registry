@@ -12,7 +12,7 @@ export const createRowAiAction = createAction({
   displayName: 'Create Row',
   description: 'Creates a new row in a table from a JSON map of field values.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one new row in a Baserow table from a JSON object of field name to value. Call Get Table Fields first to learn field names and types; for many rows use Batch Create Rows, and to avoid duplicates by a key field use Upsert Row. Not idempotent — each call inserts another row.',
     idempotent: false,

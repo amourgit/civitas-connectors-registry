@@ -23,7 +23,7 @@ export const newOutboundMessage = createTrigger({
   name: 'newOutboundMessage',
   displayName: 'New Outbound Message',
   description: 'Fires when a message is sent or replied to in Front.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an outbound message is sent from Front, such as a reply or a new message to a contact, optionally scoped to a specific inbox. Represents a message leaving the team toward an external recipient and emits the outbound event with its message body, recipients, and parent conversation.',
   },
@@ -166,10 +166,10 @@ export const newOutboundMessage = createTrigger({
     return await frontEventPoller.test({ auth: context.auth, filter: buildFilter(context.propsValue) });
   },
   async onEnable(context) {
-    await frontEventPoller.onEnable({ auth: context.auth, store: context.store, filter: buildFilter(context.propsValue), isRepublish: context.isRepublish });
+    await frontEventPoller.onEnable({ auth: context.auth, store: context.store, filter: buildFilter(context.propsValue), isResubscribe: context.isResubscribe });
   },
   async onDisable(context) {
-    await frontEventPoller.onDisable({ store: context.store, isRepublish: context.isRepublish });
+    await frontEventPoller.onDisable({ store: context.store, isResubscribe: context.isResubscribe });
   },
   async run(context) {
     return await frontEventPoller.poll({ auth: context.auth, store: context.store, filter: buildFilter(context.propsValue) });

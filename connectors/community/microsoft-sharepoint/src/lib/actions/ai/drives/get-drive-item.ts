@@ -14,7 +14,7 @@ export const getDriveItemAction = createAction({
   description: 'Gets the metadata of a file or folder in a document library.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the metadata of one file or folder in a document library: name, size, URL, parent folder, timestamps and file or folder details. Use Download File to get the content; List Folder Children, Find File and Search return item IDs.',
     idempotent: true,

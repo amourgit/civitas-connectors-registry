@@ -11,7 +11,7 @@ export const wooAiUpdateProduct = createAction({
   displayName: 'Update Product',
   description: 'Change selected fields of a product. Fields left empty are not changed.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the supplied fields of one product by id; everything else is left as it is. Category IDs and Tag IDs replace the whole list, so include the existing ids you want to keep (read them with get_product). For several products at once use batch_update_products; for a variation use update_product_variation.',
     idempotent: true,

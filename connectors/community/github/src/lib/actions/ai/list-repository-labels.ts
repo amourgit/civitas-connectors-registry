@@ -12,7 +12,7 @@ export const githubListRepositoryLabelsAction = createAction({
   displayName: 'List Repository Labels (Agent)',
   description: "Lists a repository's label vocabulary.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all labels defined in a repository (GET /repos/{owner}/{repo}/labels). Use to resolve valid label names for Add Labels to Issue, Set Issue Labels, and Remove Label from Issue. Returns all pages. Read-only and idempotent.',
     idempotent: true,

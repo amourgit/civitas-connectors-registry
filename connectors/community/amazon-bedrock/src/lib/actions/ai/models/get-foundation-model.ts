@@ -12,7 +12,7 @@ export const amazonBedrockGetFoundationModel = createAction({
   description: 'Gets the details of one foundation model.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one Amazon Bedrock foundation model by its modelId or ARN from List Foundation Models: provider, input and output modalities, supported inference and customization types, streaming support and lifecycle status. Use Get Foundation Model Availability to check whether the account can actually invoke it.',
     idempotent: true,

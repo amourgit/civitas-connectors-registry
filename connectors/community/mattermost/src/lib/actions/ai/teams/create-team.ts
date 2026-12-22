@@ -12,7 +12,7 @@ export const createTeamAction = createAction({
   description: 'Creates a team.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a team; the connected user becomes its admin. Type "O" lets anyone on the server join, "I" is invite-only. Not idempotent: a taken name fails.',
     idempotent: false,

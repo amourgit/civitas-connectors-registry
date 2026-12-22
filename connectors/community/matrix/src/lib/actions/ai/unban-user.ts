@@ -12,7 +12,7 @@ export const unbanUser = createAction({
   displayName: 'Unban User',
   description: 'Lift a ban so the user can rejoin.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lifts the ban of a user (@user:server) in a room (roomId !...). It does not re-invite or rejoin them. Needs ban power level. Errors (M_BAD_STATE) if the user is not banned, e.g. on a repeat call.',
     idempotent: false,
   },

@@ -11,7 +11,7 @@ export const asanaGetSectionAction = createAction({
   displayName: 'Get Section',
   description: 'Get the details of an Asana section.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one section by gid with its name, creation time and project. Use List Section Tasks for its tasks. Read-only and safe to retry.',
     idempotent: true,

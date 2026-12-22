@@ -9,7 +9,7 @@ export const orderRefundedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Order Refunded',
   description: 'Triggers when a full or partial refund is made on an order',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an order in Lemon Squeezy is refunded, either fully or partially. Represents the updated order with its refunded amount and refunded status.',
   },
   type: TriggerStrategy.WEBHOOK,

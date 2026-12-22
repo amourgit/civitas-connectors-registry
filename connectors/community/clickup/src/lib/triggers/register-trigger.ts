@@ -20,14 +20,14 @@ export const clickupRegisterTrigger = ({
   displayName,
   eventType,
   description,
-  aiMetadata,
+  usageHints,
   sampleData,
 }: {
   name: string;
   displayName: string;
   eventType: ClickupEventType;
   description: string;
-  aiMetadata?: { description: string };
+  usageHints?: { description: string };
   sampleData: unknown;
 }) =>
   createTrigger({
@@ -36,7 +36,7 @@ export const clickupRegisterTrigger = ({
     classification: 'READ',
     displayName,
     description,
-    aiMetadata,
+    usageHints,
     props: {
       workspace_id: clickupCommon.workspace_id(true),
       scope_info: Property.MarkDown({

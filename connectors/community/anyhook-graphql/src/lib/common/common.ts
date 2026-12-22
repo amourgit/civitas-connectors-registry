@@ -1,8 +1,8 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 export const graphqlCommon = {
   connectionType: "graphql",
-  auth: PieceAuth.CustomAuth({
+  auth: ConnectorAuth.CustomAuth({
     required: true,
     props: {
       proxyBaseUrl: Property.ShortText({

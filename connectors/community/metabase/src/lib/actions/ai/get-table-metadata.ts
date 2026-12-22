@@ -12,7 +12,7 @@ export const getTableMetadataAction = createAction({
   description: 'Get a table with its fields.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a table with its fields (ids, names, types, semantic types, foreign keys). Use it to find field ids and column names before querying.',
     idempotent: true,

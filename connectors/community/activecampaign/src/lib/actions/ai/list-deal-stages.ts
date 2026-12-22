@@ -11,7 +11,7 @@ export const listDealStagesAction = createAction({
 	displayName: 'List Deal Stages',
 	description: 'Lists the deal stages, optionally of one pipeline.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists deal stages with their ID, title, pipeline and order, optionally only for one pipeline from List Deal Pipelines. Use it to find the stage ID for Create Deal, Update Deal and List Deals. Read-only and safe to repeat.',
 		idempotent: true,

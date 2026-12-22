@@ -15,7 +15,7 @@ export const shopifyAiGetTheme = createAction({
   displayName: 'Get Theme',
   description: 'Get one theme with its role and processing state.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one theme: name, role (MAIN is the live theme), whether it is still processing or failed to process, its Theme Store id and dates. Check the role before changing a theme or its files. Needs the read_themes access scope. Read-only.',
     idempotent: true,

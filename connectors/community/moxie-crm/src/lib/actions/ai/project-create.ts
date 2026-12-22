@@ -13,7 +13,7 @@ export const moxieProjectCreateAction = createAction({
   displayName: 'Create Project',
   description: 'Creates a project for an existing Moxie client.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a project under an existing client matched by exact name, with optional dates, portal access, template and fee schedule (the fee schedule is sent only when Fee Type is set). Use when starting a new engagement for a known client. Not idempotent: each call creates a separate project.',
     idempotent: false,

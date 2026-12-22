@@ -14,7 +14,7 @@ export const listFeedsAction = createAction({
   description: 'Lists add-on feeds, optionally for one form or one add-on.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists add-on feeds (e.g. Mailchimp, HubSpot, Webhooks), each with its form_id, addon_slug, is_active and meta settings. Filter by Form ID and/or Add-on Slug. Feed ids from here are used by Get Feed, Update Feed and Delete Feed.',
     idempotent: true,

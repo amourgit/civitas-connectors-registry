@@ -11,7 +11,7 @@ export const getCurrentUserAction = createAction({
   displayName: 'Get Current User',
   description: 'Gets the WordPress user this connection signs in as, with roles and capabilities.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the WordPress user the connection authenticates as: ID, name, email, roles and capabilities. Use it to check that the connection works and whether the role allows a write (for example edit_pages, moderate_comments, manage_categories) before attempting it. Read-only and safe to retry.',
     idempotent: true,

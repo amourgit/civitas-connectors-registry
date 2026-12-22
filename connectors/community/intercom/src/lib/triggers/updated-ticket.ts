@@ -10,7 +10,7 @@ export const updatedTicketTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Updated Ticket',
 	description: 'Triggers when a ticket is updated (state or attributes change).',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when an existing Intercom ticket changes, covering both ticket state transitions and ticket attribute updates. Outputs the updated ticket object.',
 	},

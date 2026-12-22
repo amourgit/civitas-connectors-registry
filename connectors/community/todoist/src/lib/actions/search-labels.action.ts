@@ -11,7 +11,7 @@ export const todoistSearchLabelsAction = createAction({
   displayName: 'Search Labels',
   description: 'Searches personal labels by name in Todoist.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Finds the user's personal Todoist labels whose name contains the given query (case-insensitive substring match), evaluated client-side over all labels. Use to resolve a partial or fuzzy name to label records when you do not know the exact name; use List Labels to fetch every label, or Get Label when you already have an ID. Read-only and idempotent.",
     idempotent: true,

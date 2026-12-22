@@ -11,7 +11,7 @@ export const updateCollectionAction = createAction({
   displayName: 'Update Collection',
   description: 'Rename a collection or change its description.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates the title and/or description of a Mem collection; omitted fields stay unchanged. Idempotent: repeating with the same values leaves the same state.',
     idempotent: true,
   },

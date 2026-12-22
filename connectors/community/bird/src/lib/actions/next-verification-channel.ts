@@ -13,7 +13,7 @@ export const nextVerificationChannelAction = createAction({
   description: 'Resend the code using the next channel in your Verify settings, for example SMS after email.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Try the next configured delivery channel for a verification. Supply the same original recipient set to send the existing verification through its next configured channel. This sends a message and changes verification state; it does not create a new recipient set.',
     idempotent: false,

@@ -11,7 +11,7 @@ export const findSalesInvoiceAction = createAction({
   displayName: 'Find Sales Invoice',
   description: 'Searches for sales invoices in Sage Accounting by customer, invoice number, status, or date range.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Sage Accounting sales invoices by customer, invoice number (partial match), status, or invoice date range. Returns zero or more matches. Read-only, safe to retry.',
     idempotent: true,

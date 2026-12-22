@@ -50,7 +50,7 @@ export const getAction = createAction({
   displayName: 'Get Action',
   description: 'Get an action definition and its match rules.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Gets one PostHog action (a saved definition grouping events) by numeric action id from List Actions. Returns name, description, tags, a link and steps: the match rules, any one of which makes an event count, each with event name, url and urlMatching (contains, exact, regex), CSS selector, element text, href and property filters. Read-only.',
     idempotent: true,
   },

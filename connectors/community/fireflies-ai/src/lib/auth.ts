@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { firefliesClient } from './common/client';
 import { firefliesQueries } from './common/queries';
 
@@ -9,7 +9,7 @@ To use Fireflies.ai, you need an API key:
 3. Copy your API key and paste it here.
 `;
 
-export const firefliesAiAuth = PieceAuth.SecretText({
+export const firefliesAiAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: markdownDescription,
   required: true,

@@ -238,10 +238,10 @@ describe('custom api call', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('is human-only with aiMetadata', () => {
+  it('is human-only with usageHints', () => {
     const action = ninjapipe.getAction('custom_api_call');
     expect(action?.audience).toBe('human');
-    expect(action?.aiMetadata?.description).toBeTruthy();
+    expect(action?.usageHints?.description).toBeTruthy();
   });
 });
 
@@ -265,7 +265,7 @@ describe('metadata', () => {
   it('toggle client portal stays DESTRUCTIVE and not idempotent', () => {
     const action = ninjapipe.getAction('toggle_client_portal');
     expect(action?.classification).toBe('DESTRUCTIVE');
-    expect(action?.aiMetadata?.idempotent).toBe(false);
+    expect(action?.usageHints?.idempotent).toBe(false);
   });
 
   it('ai actions take IDs as text, not dropdowns', () => {

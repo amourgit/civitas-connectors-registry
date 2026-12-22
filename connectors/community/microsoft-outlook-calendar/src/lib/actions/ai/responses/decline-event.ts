@@ -14,7 +14,7 @@ export const outlookCalendarDeclineEventAction = createAction({
   description: "Declines a meeting invitation in the signed-in user's calendar.",
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Declines a meeting the signed-in user was invited to, optionally with a comment and a proposed new time, and by default notifies the organizer (Send Response must stay on when a Comment is given); the event then moves to Deleted Items. Takes the event ID from List Events or Get Calendar View. Proposed New Start and End go together, only work when the organizer allows new time proposals, and need Send Response left on; a repeat may fail once the event is removed.',
     idempotent: false,

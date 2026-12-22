@@ -52,7 +52,7 @@ export const uploadFileToVolumeAction = createAction({
   description:
     'Uploads a file to a Unity Catalog volume and, optionally, loads it into a table with COPY INTO.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Upload a file to a Databricks Unity Catalog volume and, when a table is chosen, load its CSV or JSON rows into that table with COPY INTO. Use this for bulk file loads; for a few rows built in the flow use Insert Multiple Rows. Each call stores the file under a new name and loads it again, so retries duplicate rows.',
     idempotent: false,

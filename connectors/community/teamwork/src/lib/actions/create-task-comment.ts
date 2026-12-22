@@ -1,4 +1,4 @@
-import { createAction, Property, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { createAction, Property, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { teamworkAuth } from '../common/auth';
 import { teamworkRequest } from '../common/client';
 import { HttpMethod, httpClient } from '@civitas/connector-common';
@@ -9,7 +9,7 @@ export const createTaskComment = createAction({
 	displayName: 'Create Task Comment',
 	description: 'Leave a comment in a task.',
 	audience: 'both',
-	aiMetadata: { description: 'Posts a comment on an existing Teamwork task, optionally private and with notification (nobody, followers, or all project users) and an optional file attachment uploaded via presigned URL. Use to add a note or reply on a task. Requires the task ID and comment body. Not idempotent — each call adds another comment.', idempotent: false },
+	usageHints: { description: 'Posts a comment on an existing Teamwork task, optionally private and with notification (nobody, followers, or all project users) and an optional file attachment uploaded via presigned URL. Use to add a note or reply on a task. Requires the task ID and comment body. Not idempotent — each call adds another comment.', idempotent: false },
 	auth: teamworkAuth,
 	props: {
 		taskId: Property.Dropdown({

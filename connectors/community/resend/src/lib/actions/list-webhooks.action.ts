@@ -12,7 +12,7 @@ export const listWebhooks = createAction({
   outputSchema: listWebhooksOutputSchema,
   description: 'Retrieve all webhooks configured on your Resend account',
   audience: 'ai',
-  aiMetadata: { description: "Retrieves every webhook configured on the account, including each one's endpoint URL, status, and subscribed events. Use this to discover a webhook ID or audit existing subscriptions. Read-only and idempotent.", idempotent: true },
+  usageHints: { description: "Retrieves every webhook configured on the account, including each one's endpoint URL, status, and subscribed events. Use this to discover a webhook ID or audit existing subscriptions. Read-only and idempotent.", idempotent: true },
   props: {},
   async run({ auth }) {
     const response = await resendClient.sendRequest<{

@@ -12,7 +12,7 @@ export const createTag = createAction({
   displayName: 'Create Tag',
   description: 'Create a new tag in the workspace.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a tag in a workspace. Needs the workspace and a name. Returns the new tag. A retry creates a duplicate.',
     idempotent: false,

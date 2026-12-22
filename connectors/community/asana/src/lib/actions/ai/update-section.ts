@@ -11,7 +11,7 @@ export const asanaUpdateSectionAction = createAction({
   displayName: 'Rename Section',
   description: 'Rename an Asana section.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames a section; the name is the only section field Asana lets you change. Use Move Section to reorder it. Setting the same name again converges, so it is safe to retry.',
     idempotent: true,

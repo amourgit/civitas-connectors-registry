@@ -18,7 +18,7 @@ export const aiCreatePromoCodeAction = createAction({
   displayName: 'Create Promo Code',
   description: 'Creates a promo/coupon code shoppers enter at checkout.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a promo/coupon code in a Quickzu store that shoppers enter at checkout to get a subtotal discount between Valid From and Valid To (YYYY-MM-DD), with a minimum cart value and a maximum number of uses. Set Applies To to PRODUCTS with Product IDs, CATEGORIES with Category IDs, or ALL_PRODUCTS with no IDs; get IDs from List Products or List Categories. Value Type PERCENTAGE takes a percent, FLAT an amount off. For an automatic discount with no code use Create Product Discount instead. Not idempotent: each call creates a separate promo even with the same code.',
     idempotent: false,

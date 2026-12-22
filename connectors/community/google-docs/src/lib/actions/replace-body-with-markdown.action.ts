@@ -11,7 +11,7 @@ export const replaceBodyWithMarkdown = createAction({
   displayName: 'Replace Body with Markdown',
   description: 'Replace the entire body of a Google Docs document with Markdown content',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Clears the entire body of an existing Google Docs document and repopulates it from Markdown text, converting headings (#, ##, ###), bullet lists (-, *, +), and paragraphs into native Google Docs formatting. Use when an agent wants to overwrite a document wholesale with freshly generated Markdown (the format LLMs produce natively) in one call. Inline styling such as bold/italic is inserted as plain text. Not supported when the body contains a table or table of contents — the action errors clearly instead of partially failing. Destructive and not idempotent: the previous body content is deleted.',
     idempotent: false,

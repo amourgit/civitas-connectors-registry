@@ -13,7 +13,7 @@ export const updateCustomerAction = createAction({
 	description: 'Changes fields of an existing customer.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you set on one customer (a sparse update); the latest SyncToken is read first. Customers cannot be deleted in QuickBooks: set Active to No to deactivate one. Get the id from List Customers.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const mauticAddContactToStageAction = createAction({
 	description: 'Adds a contact to a Mautic stage.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Moves a contact into a stage, replacing its current stage. Repeating it leaves the contact in the stage.',
 		idempotent: true,

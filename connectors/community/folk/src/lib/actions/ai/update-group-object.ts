@@ -15,7 +15,7 @@ export const updateGroupObject = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: folkOutputSchemas.object,
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a Folk group object (for example a deal) by ID. Only fields you give change; Person IDs and Company IDs replace the current links (an empty list keeps them; to unlink everyone, name people or companies in Clear Fields); Custom Field Values change only the named fields. Returns the updated object.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const aiListPublishedPosts = createAction({
   displayName: 'List Published Posts',
   description: 'Lists what Nuelink sent to each channel, with delivery status, post URL and engagement counts.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists per-channel delivery results: status, platform URL, error message and engagement (likes, comments, shares, views, saves, clicks, impressions, reach). status defaults to PUBLISHED, so checking a postId with the defaults only shows the channels where it succeeded; query FAILED, RETRYING or SKIPPED to see failures. Filter by collectionId, channelId (nuelink_list_channels), postId (nuelink_list_brand_posts), postType, text search or publish time (UTC). One page per call with hasMore. Read-only.',
     idempotent: true,

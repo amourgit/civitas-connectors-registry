@@ -1,7 +1,7 @@
-import { AppConnectionValueForAuthProperty, PieceAuth } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, ConnectorAuth } from '@civitas/connector-sdk';
 import { OAuth2Client } from 'google-auth-library';
 
-export const googleContactsAuth = PieceAuth.OAuth2({
+export const googleContactsAuth = ConnectorAuth.OAuth2({
   description: '',
 
   authUrl: 'https://accounts.google.com/o/oauth2/auth',
@@ -16,4 +16,4 @@ export function createGoogleClient(auth: GoogleContactsAuthValue): OAuth2Client 
   return authClient;
 }
 
-export type GoogleContactsAuthValue = AppConnectionValueForAuthProperty<typeof googleContactsAuth>;
+export type GoogleContactsAuthValue = CredentialValueForAuthProperty<typeof googleContactsAuth>;

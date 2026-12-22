@@ -15,7 +15,7 @@ export const getRecord = createAction({
   description:
     'Return the full record of a user, group, group member, org unit, device or role assignment',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Google Workspace directory record (user, group, group member, organizational unit, mobile or Chrome OS device, role assignment) by its identifier. Use when the key is known; to find records by criteria use Search Records. Read-only and safe to retry.',
     idempotent: true,

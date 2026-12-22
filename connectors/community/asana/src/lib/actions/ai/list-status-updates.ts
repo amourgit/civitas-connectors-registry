@@ -10,7 +10,7 @@ export const asanaListStatusUpdatesAction = createAction({
   displayName: 'List Status Updates',
   description: 'List the status updates of an Asana project, portfolio or goal.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the status updates posted on a project (or portfolio or goal), optionally only those created after a moment. Use it to review project health over time. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const contactStatusUpdatedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Contact Status Changed',
   description: 'Triggers when a contact\'s status changes.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a contact\'s subscription status changes, with a selectable status filter (any change, or specifically subscribe vs. unsubscribe). Retried deliveries with the same event ID are ignored. Represents a consent or lifecycle state transition.',
   },
   type: TriggerStrategy.WEBHOOK,

@@ -11,7 +11,7 @@ export const getUserAvailabilityScheduleAction = createAction({
   displayName: 'Get User Availability Schedule',
   description: 'Gets one user availability schedule.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get one Calendly user availability schedule by URI or UUID (from List User Availability Schedules): name, default flag, timezone and rules. Read-only.',
     idempotent: true,

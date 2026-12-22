@@ -15,7 +15,7 @@ export const dropboxCreateNewTextFile = createAction({
   classification: 'WRITE',
   description: 'Create a text file from the text you enter',
   audience: 'both',
-  aiMetadata: { description: 'Writes the provided text content to a new file at the given Dropbox path (upload in add mode). Use when an agent needs to persist generated or supplied text directly as a file without first producing a file object. Not idempotent: each call uploads, so repeating it can create autorenamed duplicates rather than overwriting.', idempotent: false },
+  usageHints: { description: 'Writes the provided text content to a new file at the given Dropbox path (upload in add mode). Use when an agent needs to persist generated or supplied text directly as a file without first producing a file object. Not idempotent: each call uploads, so repeating it can create autorenamed duplicates rather than overwriting.', idempotent: false },
   displayName: 'Create New Text File',
   outputSchema: uploadedFileOutputSchema,
   propertyGroups: [

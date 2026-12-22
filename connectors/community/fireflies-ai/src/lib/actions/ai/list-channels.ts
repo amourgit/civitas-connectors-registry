@@ -11,7 +11,7 @@ export const listChannelsAction = createAction({
   displayName: 'List Channels',
   description: 'Lists the Fireflies channels the user can see.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Fireflies channels visible to the API key owner (team channels plus private channels they belong to), with channel ID, title and members. Use the ID with Find Meetings or Move Meetings to Channel. Read-only and safe to retry.',
     idempotent: true,

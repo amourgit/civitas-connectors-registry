@@ -10,7 +10,7 @@ export const getGames = createAction({
   description: 'Get Twitch categories (games) by ID, exact name or IGDB ID.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Look up Twitch categories (games) by category ID, exact name or IGDB ID (up to 100 values combined). Names must match exactly; use Search Categories for fuzzy matching. Returns games[] with id, name, box_art_url (a {width}x{height} template) and igdb_id. Unknown values are silently omitted.',
     idempotent: true,

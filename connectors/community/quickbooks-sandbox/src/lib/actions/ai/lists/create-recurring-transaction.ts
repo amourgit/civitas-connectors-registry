@@ -13,7 +13,7 @@ export const createRecurringTransactionAction = createAction({
 	description: 'Creates a recurring transaction template on a schedule.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a recurring template for one transaction type (e.g. a monthly Bill or Invoice): the transaction body is what each occurrence copies, and the schedule inputs fill its RecurringInfo. Automated templates post on schedule, Reminded ones remind you, UnScheduled ones need no schedule. Needs QuickBooks Online Essentials or higher; refs in the body come from the matching List actions (e.g. List Customers, List Accounts). Not idempotent: each call creates a new template.',
 		idempotent: false,

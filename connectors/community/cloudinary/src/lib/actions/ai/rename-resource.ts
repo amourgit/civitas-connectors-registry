@@ -13,7 +13,7 @@ export const cloudinaryRenameResource = createAction({
   description: 'Changes an asset\'s public ID, optionally moving it to another delivery type.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames an asset by changing its public ID (which also changes its delivery URL), and can move it between upload, private and authenticated delivery types. Fails if the target public ID exists unless Overwrite is set. The asset_id stays the same. Not idempotent: a second call fails because the source ID no longer exists.',
     idempotent: false,

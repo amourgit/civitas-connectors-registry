@@ -13,7 +13,7 @@ export const listTagsAction = createAction({
 	description: 'Lists the tags on a list.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the tags defined on an EmailOctopus list, one page at a time. Returns `paging.next.starting_after` for the next page.',
 		idempotent: true,

@@ -16,7 +16,7 @@ export const rowsCreatedTrigger = createTrigger({
   auth: baserowAuth,
   displayName: 'New Rows (Batch)',
   description: 'Triggers once with all the rows created together, as one list.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when one or more new rows are created in the selected Baserow table, delivering all rows from a single create event together as one batch. Use to process bulk inserts at once; for one event per row use New Row.',
   },

@@ -25,7 +25,7 @@ export const protectBranchAction = createAction({
   description: 'Protects a branch or wildcard pattern.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Protects a GitLab branch name or wildcard (e.g. release/*) and sets who may push and merge. Requires Maintainer role. GitLab answers 409 if it is already protected, so a second call fails; undo with Unprotect Branch.',
     idempotent: false,

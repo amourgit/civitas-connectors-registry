@@ -15,7 +15,7 @@ export const markContactInactiveAction = createAction({
   description: 'Marks a Zoho Books contact as inactive.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks a customer or vendor as inactive so it is hidden from new transactions while its history is kept. Use Mark Contact Active to reverse it; prefer this over Delete Contact.',
     idempotent: true,

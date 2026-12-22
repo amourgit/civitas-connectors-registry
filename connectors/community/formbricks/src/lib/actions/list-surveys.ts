@@ -12,7 +12,7 @@ export const listSurveysAction = createAction({
   displayName: 'List Surveys',
   description: 'Lists the surveys in a workspace, optionally only those with a given status. Scans up to 1,000 surveys; "More Available" is true when the list may be incomplete.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'List Formbricks surveys in a workspace, optionally filtered by status. Read-only, safe to retry.',
     idempotent: true,
   },

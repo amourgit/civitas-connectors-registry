@@ -12,7 +12,7 @@ export const youtubeListTrendingVideosAction = createAction({
   displayName: 'List Trending Videos',
   description: 'List the most popular videos in a region, optionally by category.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the currently most popular YouTube videos for a region via videos.list with the mostPopular chart, returning full video details including statistics. Use it for trending discovery; use Search YouTube when a free-text query is needed, which costs far more quota. Region Code is an ISO 3166-1 alpha-2 country code and defaults to US. Read-only and idempotent.',
     idempotent: true,

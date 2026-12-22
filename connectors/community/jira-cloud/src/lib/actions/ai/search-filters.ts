@@ -13,7 +13,7 @@ export const searchFiltersAiAction = createAction({
 	displayName: 'Search Filters',
 	description: 'Searches the saved filters visible to the user.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Search the saved filters visible to the connected user by name or owner, returning each filter ID, name, owner, JQL and view URL. Use the returned JQL with Search Issues by JQL, or the filter ID with Create Board; for only the user\'s starred filters use Get Favorite Filters. Read-only.',
 		idempotent: true,

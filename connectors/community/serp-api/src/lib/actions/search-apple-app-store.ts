@@ -11,7 +11,7 @@ export const searchAppleAppStore = createAction({
   displayName: 'Search Apple App Store',
   description: 'Search the iOS Apple App Store for apps matching a term.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search the Apple App Store for iOS apps matching a name or keyword. Use to discover iOS apps, look up a specific app, or check an app\'s developer, rating, and price. For Android apps use Search Google Play instead.',
     idempotent: true,

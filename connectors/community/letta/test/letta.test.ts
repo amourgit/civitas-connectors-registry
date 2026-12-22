@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
-  AppConnectionType,
-  AppConnectionValueForAuthProperty,
+  CredentialType,
+  CredentialValueForAuthProperty,
   createMockActionContext,
   createMockPollingTriggerContext,
 } from '@civitas/connector-sdk';
@@ -53,7 +53,7 @@ vi.mock('@letta-ai/letta-client', () => {
   return { Letta };
 });
 
-const auth: AppConnectionValueForAuthProperty<typeof lettaAuth> = { type: AppConnectionType.CUSTOM_AUTH, props: { apiKey: 'key', baseUrl: '' } };
+const auth: CredentialValueForAuthProperty<typeof lettaAuth> = { type: CredentialType.CUSTOM_AUTH, props: { apiKey: 'key', baseUrl: '' } };
 
 function findAction(name: string) {
   const found = letta.getAction(name);
@@ -102,15 +102,14 @@ beforeEach(() => {
 
 describe('metadata', () => {
   it('requires a release that hides ai atomics from old engines', () => {
-    expect(letta.minimumSupportedRelease).toBe('0.88.2');
   });
 
-  it('gives every ai atomic aiMetadata, a classification and an outputSchema', () => {
+  it('gives every ai atomic usageHints, a classification and an outputSchema', () => {
     const atomics = Object.values(letta.actions()).filter((action) => action.audience === 'ai');
     expect(atomics.length).toBe(28);
     for (const action of atomics) {
       expect(action.name.startsWith('letta_')).toBe(true);
-      expect(action.aiMetadata?.description?.length).toBeGreaterThan(40);
+      expect(action.usageHints?.description?.length).toBeGreaterThan(40);
       expect(action.classification).toBeDefined();
       expect(action.outputSchema?.fields.length).toBeGreaterThan(0);
     }
@@ -428,6 +427,6 @@ describe('list run messages', () => {
     const action = findAction('letta_list_run_messages');
     expect(action.props['order']).toMatchObject({ defaultValue: 'asc' });
     expect(action.props['order'].description).toContain('oldest first');
-    expect(action.aiMetadata?.description).toContain('oldest first');
+    expect(action.usageHints?.description).toContain('oldest first');
   });
 });

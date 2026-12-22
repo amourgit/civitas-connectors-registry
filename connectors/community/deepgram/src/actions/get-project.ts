@@ -11,7 +11,7 @@ export const getProjectAction = createAction({
   displayName: 'Get Project',
   description: 'Gets the name and settings of a Deepgram project.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Deepgram project by ID with its name and model-improvement opt-out setting. Leave the project empty when the key has a single project. Read-only and idempotent.',
     idempotent: true,

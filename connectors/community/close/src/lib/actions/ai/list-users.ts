@@ -11,7 +11,7 @@ export const listUsers = createAction({
   displayName: 'List Users',
   description: 'List the users in your Close organization.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the users (sales reps) in the Close organization with id (user_...), email, name and organization IDs. Use the ids to assign tasks or opportunities. Paged with limit (1-100) and skip (use nextSkip). Read-only.',
     idempotent: true,
   },

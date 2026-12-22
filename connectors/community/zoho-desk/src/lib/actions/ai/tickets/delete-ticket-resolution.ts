@@ -14,7 +14,7 @@ export const zohoDeskDeleteTicketResolutionAction = createAction({
 	description: 'Removes the resolution note from a ticket.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently removes the resolution note from one ticket.',
 		idempotent: false,
 	},

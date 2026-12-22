@@ -12,7 +12,7 @@ export const listGroupsAction = createAction({
   displayName: 'List Groups',
   description: 'Lists the user groups in YouTrack.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List YouTrack user groups with ID, name and member count. Use the group ID for Visible to Group in Add Comment. Returns items plus hasMore; use Skip for the next page. Read-only and idempotent.',
     idempotent: true,

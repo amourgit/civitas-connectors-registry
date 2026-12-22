@@ -135,7 +135,7 @@ export const newPinOnBoard = createTrigger({
   outputSchema: newPinOnBoardTriggerOutputSchema,
   displayName: 'New Pin on Board',
   description: 'Fires when a new Pin is added to a specific board.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new Pin is added to a specific board (selected by board_id), emitting the Pin record. Polls that board for Pins created since the last check, optionally filtered by creative type (regular, video, shopping, carousel, idea).',
   },
@@ -215,7 +215,7 @@ export const newPinOnBoard = createTrigger({
       .slice(0, 5);
   },
   async onEnable(context) {
-    if (context.isRepublish && !isNil(await context.store.get(LAST_POLL_KEY))) {
+    if (context.isResubscribe && !isNil(await context.store.get(LAST_POLL_KEY))) {
       return;
     }
     await context.store.put(LAST_POLL_KEY, Date.now());
@@ -223,7 +223,7 @@ export const newPinOnBoard = createTrigger({
     await context.store.delete(PENDING_MAX_EPOCH_KEY);
   },
   async onDisable(context) {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       return;
     }
     await context.store.delete(PENDING_BOOKMARK_KEY);

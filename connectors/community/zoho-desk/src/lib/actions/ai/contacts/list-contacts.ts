@@ -14,7 +14,7 @@ export const zohoDeskListContactsAction = createAction({
 	description: 'Lists contacts.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists contacts in an organization, optionally from a view. Use Search Contacts to find contacts by name, email or phone. Page with From and Limit.',
 		idempotent: true,

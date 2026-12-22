@@ -13,7 +13,7 @@ export const redditListSubredditComments = createAction({
   description: 'Lists the newest comments across all posts in a subreddit.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the most recent comments posted anywhere in a subreddit, newest first, each with its post (`link_id`, `link_title`). Use to monitor activity; use List Post Comments for one post\'s thread. Pages with the returned `after` cursor.',
     idempotent: true,

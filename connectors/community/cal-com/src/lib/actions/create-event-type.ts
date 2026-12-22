@@ -12,7 +12,7 @@ export const calcomCreateEventType = createAction({
   description: 'Create a new Cal.com event type.',
   audience: 'ai',
   outputSchema: eventTypeActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new bookable event type with a title, slug and length. Use Additional Fields for any of the many advanced Cal.com event-type settings not exposed directly here (e.g. booking limits, recurrence, locations) — it is merged into the same request. Not idempotent: each call creates a new event type, so retries duplicate.',
     idempotent: false,

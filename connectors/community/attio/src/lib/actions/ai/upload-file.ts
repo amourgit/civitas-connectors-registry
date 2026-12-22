@@ -14,7 +14,7 @@ export const attioUploadFileAction = createAction({
 	description: 'Uploads a file to a record.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Uploads a file to the native files of a record, optionally into a folder. Not idempotent.',
 		idempotent: false,
 	},

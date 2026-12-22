@@ -11,7 +11,7 @@ export const moveIssuesToSprintAiAction = createAction({
 	displayName: 'Move Issues to Sprint',
 	description: 'Moves up to 50 issues into a sprint.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Move up to 50 issues into an open (future or active) sprint, taking them out of the backlog or any other sprint. Closed sprints are rejected. Sprint IDs come from List Sprints. Idempotent: moving issues already in the sprint leaves them there.',
 		idempotent: true,

@@ -15,7 +15,7 @@ export const outlookCalendarGetCalendarAction = createAction({
   description: 'Gets one calendar, or the default calendar.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Gets one calendar's name, color, owner, edit and share rights and whether it is the default. Leave Calendar ID empty to get the signed-in user's default calendar; calendar IDs come from List Calendars or List Calendars in Group.",
     idempotent: true,

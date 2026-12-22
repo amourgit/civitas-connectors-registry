@@ -15,7 +15,7 @@ export const setSlideBackground = createAction({
   displayName: 'Set Slide Background',
   description: 'Set a solid colour or an image as the background of one slide or all slides.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Set the background of one slide (by number or object ID) or of every slide (All Slides) to a solid hex colour or to a public image URL stretched to fill the slide. Use it for slide backgrounds; to add a picture on top of the slide use Insert Image. Set exactly one of Color or Image URL. Idempotent: the same values give the same result.',
     idempotent: true,

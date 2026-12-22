@@ -13,7 +13,7 @@ export const getItemPreviewForFieldReferenceAction = createAction({
   description: 'Gets a short preview of an item as it shows when referenced from an app field.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the basic preview of an item (title, app, link, key values) as it appears when referenced from the given app-reference field. The item id comes from Find Referenceable Items or Get Item; the field id from Get App.',
     idempotent: true,

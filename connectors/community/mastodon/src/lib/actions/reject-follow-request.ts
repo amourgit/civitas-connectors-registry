@@ -11,7 +11,7 @@ export const rejectFollowRequest = createAction({
   displayName: 'Reject Follow Request',
   description: 'Reject a pending follow request.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Rejects a pending follow request to the connected (locked) account. Get the account ID from List Follow Requests. Repeating the call fails with not found once the request is handled. Returns the updated relationship.',
     idempotent: false,

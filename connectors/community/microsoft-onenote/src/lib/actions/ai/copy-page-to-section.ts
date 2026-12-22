@@ -15,7 +15,7 @@ export const copyPageToSectionAction = createAction({
   description: 'Starts copying a OneNote page to a section.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts copying a page (ID from List Pages) into a section (ID from List Sections). Returns the copy operation; poll Get Operation with its id until it succeeds to get the new page.',
     idempotent: false,

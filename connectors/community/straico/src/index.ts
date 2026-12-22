@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import {
   AuthenticationType,
   HttpMethod,
@@ -22,7 +22,7 @@ import { agentDelete } from './lib/actions/agent-delete';
 import { agentUpdate } from './lib/actions/agent-update';
 import { agentGet } from './lib/actions/agent-get';
 import { agentPromptCompletion } from './lib/actions/agent-prompt-completion';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { straicoAuth } from './lib/auth';
 
 const markdownDescription = `
@@ -32,13 +32,12 @@ Follow these instructions to get your Straico API Key:
 2. Once on the website, locate "Connect with Straico API" and click on the copy API Key.
 `;
 
-export const straico = createPiece({
+export const straico = createConnector({
   displayName: 'Straico',
   auth: straicoAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/straico.png',
   deprecated: true,
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   description: 'All-in-one generative AI platform',
   authors: ['dennisrongo'],
   actions: [

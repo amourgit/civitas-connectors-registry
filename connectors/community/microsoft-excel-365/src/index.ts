@@ -1,9 +1,9 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import {
-  createPiece,
+  createConnector,
   OAuth2PropertyValue,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { addWorksheetAction } from './lib/actions/add-worksheet';
 import { appendRowAction } from './lib/actions/append-row';
@@ -48,14 +48,13 @@ import { getWorksheetColumnsAction } from './lib/actions/get-wroksheet-columns';
 import { excelCommon } from './lib/common/common';
 import { excelAuth } from './lib/auth';
 
-export const microsoftExcel = createPiece({
+export const microsoftExcel = createConnector({
 	displayName: 'Microsoft Excel 365',
 	description: 'Spreadsheet software by Microsoft',
 
 	auth: excelAuth,
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-excel-365.png',
-	categories: [PieceCategory.PRODUCTIVITY],
+	categories: [ConnectorCategory.PRODUCTIVITY],
 	authors: [
 		'BastienMe',
 		'kishanprmr',

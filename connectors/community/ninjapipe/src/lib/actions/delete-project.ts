@@ -11,7 +11,7 @@ export const deleteProject = createAction({
   displayName: 'Delete Project',
   description: 'Permanently deletes a project. Its tasks are removed with it.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently delete one NinjaPipe project by ID (projectId; get it from a list or search step). Cannot be undone. A second call fails with 404 because the project is gone.',
     idempotent: false,
   },

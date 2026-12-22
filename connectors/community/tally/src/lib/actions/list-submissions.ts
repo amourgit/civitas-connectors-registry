@@ -13,7 +13,7 @@ export const listSubmissionsAction = createAction({
 	description: 'List a form\'s submissions, with filters for status and date range',
 	audience: 'ai',
 	outputSchema: listSubmissionsActionOutputSchema,
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists a form\'s submissions with pagination and optional completion/date filters, including each response keyed by questionId. Use List Form Questions to resolve questionId to a label. For a single known submission use Get Submission instead. Read-only, safe to retry.',
 		idempotent: true,

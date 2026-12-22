@@ -11,7 +11,7 @@ export const aiListPicklistValuesAction = createAction({
   audience: 'ai',
   classification: 'READ',
   outputSchema: fireberryOutputSchemas['listPicklistValues'],
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the allowed options of one picklist field: name (what users see) and value (what you must send when creating, updating or querying). Use it whenever List Object Fields reports type picklist.',
     idempotent: true,
   },

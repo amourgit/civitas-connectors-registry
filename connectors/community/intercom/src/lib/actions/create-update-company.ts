@@ -11,7 +11,7 @@ export const createOrUpdateCompanyAction = createAction({
 	displayName: 'Create or Update Company',
 	description: 'Creates a company, or updates the one with this Company ID.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Create or update a company. With a Company ID, Intercom updates the company that has it or creates one with it, so a retry converges; without a Company ID every call creates a new company. Company ID cannot be changed after creation.',
 		idempotent: false,

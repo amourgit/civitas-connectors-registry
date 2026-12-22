@@ -13,7 +13,7 @@ export const listRecordsAction = createAction({
 	description: 'Lists or searches records of any object, with filter, sort and cursor paging.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists records of one object (people, companies, opportunities, tasks, notes or a custom object), optionally narrowed by a Twenty filter expression and sorted. Use it to find a record by email, name or domain and get its id, or to page through records. Returns one page; pass `pageInfo.endCursor` back as Starting After with the same filter for the next page.',
 		idempotent: true,

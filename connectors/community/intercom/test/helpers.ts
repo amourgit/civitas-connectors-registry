@@ -1,17 +1,17 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { vi } from 'vitest';
 import { IntercomAuthValue, intercomHttpInternals } from '../src/lib/common/client';
 
 export function customAuth(region = 'intercom'): IntercomAuthValue {
 	return {
-		type: AppConnectionType.CUSTOM_AUTH,
+		type: CredentialType.CUSTOM_AUTH,
 		props: { accessToken: 'TOKEN-123', region },
 	};
 }
 
 export function oauthAuth(region?: string): IntercomAuthValue {
 	return {
-		type: AppConnectionType.OAUTH2,
+		type: CredentialType.OAUTH2,
 		access_token: 'OAUTH-TOKEN',
 		client_id: 'client',
 		client_secret: 'secret',

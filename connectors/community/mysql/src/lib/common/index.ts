@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   MarkdownVariant,
   Property,
   tryCatch,
@@ -14,7 +14,7 @@ export const warningMarkdown = Property.MarkDown({
 });
 
 export async function mysqlConnect(
-  auth: AppConnectionValueForAuthProperty<typeof mysqlAuth>,
+  auth: CredentialValueForAuthProperty<typeof mysqlAuth>,
   propsValue: MysqlConnectOptions
 ): Promise<Connection> {
   const conn = await createConnection({
@@ -105,7 +105,7 @@ export function sanitizeColumnName(name: string | undefined): string {
   return sqlstring.escapeId(name);
 }
 
-async function listTableNames({ auth }: { auth: AppConnectionValueForAuthProperty<typeof mysqlAuth> }): Promise<string[]> {
+async function listTableNames({ auth }: { auth: CredentialValueForAuthProperty<typeof mysqlAuth> }): Promise<string[]> {
   const conn = await mysqlConnect(auth, {});
   try {
     return await mysqlGetTableNames(conn);

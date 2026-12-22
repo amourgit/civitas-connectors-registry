@@ -14,7 +14,7 @@ export const deleteCampaignAction = createAction({
 	description: 'Permanently deletes a campaign.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a campaign (key from List Campaigns), including a scheduled one, which cancels its send. This is a hard delete and cannot be undone.',
 		idempotent: false,

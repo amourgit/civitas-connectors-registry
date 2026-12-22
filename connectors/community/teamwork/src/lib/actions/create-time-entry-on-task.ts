@@ -1,4 +1,4 @@
-import { createAction, Property, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { createAction, Property, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { teamworkAuth } from '../common/auth';
 import { teamworkRequest } from '../common/client';
 import { HttpMethod } from '@civitas/connector-common';
@@ -9,7 +9,7 @@ export const createTimeEntryOnTask = createAction({
 	displayName: 'Create Time Entry on Task',
 	description: 'Log time spent on a task with duration, description.',
 	audience: 'both',
-	aiMetadata: { description: 'Logs a time entry against an existing Teamwork task, recording hours and minutes for a given date (optionally a start time, description, and billable flag). Use to track work time on a task. Requires the task ID, date, hours, and minutes. Not idempotent — each call appends a new time log.', idempotent: false },
+	usageHints: { description: 'Logs a time entry against an existing Teamwork task, recording hours and minutes for a given date (optionally a start time, description, and billable flag). Use to track work time on a task. Requires the task ID, date, hours, and minutes. Not idempotent — each call appends a new time log.', idempotent: false },
 	auth: teamworkAuth,
 	props: {
 		taskId: Property.Dropdown({

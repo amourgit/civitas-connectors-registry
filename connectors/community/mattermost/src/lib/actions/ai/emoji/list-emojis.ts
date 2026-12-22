@@ -14,7 +14,7 @@ export const listEmojisAction = createAction({
   description: 'Lists the server\'s custom emoji.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a page of the server\'s custom emoji (ID, name, creator); built-in emoji are not included. Use Search Custom Emojis to find one by name fragment.',
     idempotent: true,

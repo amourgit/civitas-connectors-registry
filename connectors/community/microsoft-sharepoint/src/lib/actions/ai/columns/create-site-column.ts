@@ -15,7 +15,7 @@ export const createSiteColumnAction = createAction({
   description: 'Creates a column in a SharePoint site.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a column of the given type in a SharePoint site, reusable by its lists and content types. Not idempotent: the name must be unique, so a repeat fails.',
     idempotent: false,

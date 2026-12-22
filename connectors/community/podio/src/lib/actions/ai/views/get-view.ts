@@ -13,7 +13,7 @@ export const getViewAction = createAction({
   description: 'Gets the definition of a view: its filters, sorting, field settings and grouping.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the definition of one view of a Podio app: filters, sorting, field settings and grouping. Takes a view id from List Views or Create View, the name of a standard view, or "last" for the view the user used last. The app id comes from List Apps or Get App.',
     idempotent: true,

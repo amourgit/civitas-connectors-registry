@@ -14,7 +14,7 @@ export const previewImportRowAction = createAction({
   description: 'Shows how one row of a file would be imported into an app, without importing it.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Shows the field values and tags one row of an uploaded file would get when imported into a Podio app with the given mappings, without creating anything; use it to check mappings before Import App Items. The file id comes from Upload File, column ids and the row count from Get Import File Info.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const zohoDeskListContactAttachmentsAction = createAction({
 	description: 'Lists the files attached to a contact.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the files attached to one contact, with name, size and download link (`href`).',
 		idempotent: true,

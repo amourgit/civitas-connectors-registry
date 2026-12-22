@@ -11,7 +11,7 @@ export const createMultiPhotoPostAction = createAction({
   displayName: 'Create Multi-Photo Post',
   description: 'Publishes one Facebook Page post containing several photos.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Publish one feed post on a Facebook Page that contains 2 to 20 photos from public image URLs, with an optional message. Uploads each photo unpublished, then creates the post with them attached; if an upload fails no post is created, though earlier unpublished uploads can remain. Use Create Page Photo Post for a single photo. Not idempotent.',
     idempotent: false,

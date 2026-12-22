@@ -11,7 +11,7 @@ export const resetIssueTimeEstimateAction = createAction({
   description: 'Removes the time estimate of an issue.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the time estimate of a GitLab issue (sets it to zero). Logged time spent is not affected.',
     idempotent: true,

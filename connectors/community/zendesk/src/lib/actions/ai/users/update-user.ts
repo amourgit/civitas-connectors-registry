@@ -14,7 +14,7 @@ export const zendeskUpdateUser = createAction({
   description: 'Change fields on an existing user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates one user by ID; omitted fields keep their values. Email here adds a new primary identity rather than editing the old one; manage emails and phones with the user identity actions. Tags replaces the whole set, so prefer Add User Tags or Remove User Tags. Suspended Yes blocks the user from signing in and suspends their new tickets.',
     idempotent: true,

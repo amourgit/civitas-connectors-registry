@@ -13,7 +13,7 @@ export const addTeamMemberAction = createAction({
   description: 'Adds a user to a team.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one user to a team, or joins an open team as the connected user. Adding someone who is already a member keeps the existing membership. For several users at once use Add Team Members.',
     idempotent: true,

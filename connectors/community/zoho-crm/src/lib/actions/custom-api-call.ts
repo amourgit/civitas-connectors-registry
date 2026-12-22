@@ -34,7 +34,7 @@ const zohoCrmCustomApiCall = createAction({
   audience: 'human',
   classification: 'WRITE',
   outputSchema: customApiCallOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends any request to the Zoho CRM API of the connected data centre with the connection access token, for endpoints the other actions do not cover. Returns the status, headers and body. Can change data depending on the method.',
     idempotent: false,

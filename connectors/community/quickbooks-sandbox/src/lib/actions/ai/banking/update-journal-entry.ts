@@ -13,7 +13,7 @@ export const updateJournalEntryAction = createAction({
 	description: 'Changes fields of an existing journal entry.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you set on one journal entry (a sparse update); the latest SyncToken is read first. Setting Lines replaces all existing lines, so pass the full balanced list (from Get Journal Entry) with your changes. Get the id from List Journal Entries.',
 		idempotent: true,

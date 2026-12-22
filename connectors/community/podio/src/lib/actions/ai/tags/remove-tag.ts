@@ -12,7 +12,7 @@ export const removeTagAction = createAction({
   description: 'Removes one tag from an object.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a single tag from a Podio object such as an item or status; the other tags stay. Use Update Tags to replace the whole set. Item ids come from Filter Items.',
     idempotent: false,

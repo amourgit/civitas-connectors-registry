@@ -13,7 +13,7 @@ export const updateFieldAction = createAction({
 	description: "Changes a custom field's label, tag or fallback.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Changes the label, tag or fallback of a text, number or date custom field on an EmailOctopus list. Only what you pass changes; the rest is kept. The API can't change a field's type or update choice fields. Renaming the tag breaks repeats, since the old tag no longer exists.",
 		idempotent: false,

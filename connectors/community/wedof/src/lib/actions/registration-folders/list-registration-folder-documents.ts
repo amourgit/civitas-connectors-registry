@@ -10,7 +10,7 @@ export const getRegistrationFolderDocuments = createAction({
   displayName: "Lister les documents d'un dossier de formation",
   description: "Récupère la liste des documents d'un dossier de formation.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists all documents/files attached to a single Wedof training registration folder, identified by its folder ID. Read-only and safe to repeat. Use to enumerate the documents on one specific folder; this is not a folder search and does not return document contents.",
     idempotent: true,

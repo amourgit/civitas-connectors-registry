@@ -52,7 +52,7 @@ export const newApplicationActivityEvent = googleWorkspaceActivityTrigger.create
   displayName: 'New Application Activity Event',
   description:
     'Fires on an audit event of a Google Workspace application (Drive, Login, Calendar, Groups, Mobile, ...), in real time through a push notification',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when the selected Google Workspace application (Drive, Login, Calendar, Groups, Mobile and others) records an audit event, optionally limited to one event name and parameter filters. Emits one item per audit event.',
   },

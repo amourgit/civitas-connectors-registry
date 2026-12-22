@@ -15,7 +15,7 @@ export const exportSheetAction = createAction({
   displayName: 'Export Worksheet',
   description: 'Download a worksheet as a CSV or TSV file.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Exports a worksheet as a CSV or TSV file, returned either as a file reference or as raw text. Use when an agent needs the sheet contents in a flat delimited format for downstream processing or attachment. Read-only and idempotent.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const getTableAction = createAction({
 	displayName: 'Get Table',
 	description: 'Gets a table\'s name, type, row count, display column and layout.',
 	audience: 'human',
-	aiMetadata: { description: 'Retrieve the metadata of a single Coda table: name, type, row count, display column and layout. It does not return the columns; use List Columns for those. Read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'Retrieve the metadata of a single Coda table: name, type, row count, display column and layout. It does not return the columns; use List Columns for those. Read-only and idempotent.', idempotent: true },
 	props: {
 		docId: docIdDropdown,
 		tableId: tableIdDropdown,

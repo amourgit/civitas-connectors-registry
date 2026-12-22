@@ -12,7 +12,7 @@ export const redditGetMyKarma = createAction({
   description: 'Breaks down the connected account\'s karma by subreddit.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the connected account\'s post and comment karma per subreddit, useful for checking eligibility in subreddits with karma thresholds. Needs the `mysubreddits` scope: older connections must reconnect.',
     idempotent: true,

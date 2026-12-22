@@ -12,7 +12,7 @@ export const listContactAttributes = createAction({
 	displayName: 'List Contact Attributes',
 	description: 'List all contact attributes configured in the Brevo account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every contact attribute configured in the Brevo account, with its category and type. Use this before calling create_or_update_contact or update_contact to discover valid attribute names, since Brevo rejects attributes that do not already exist. Read-only and idempotent.',
 		idempotent: true,

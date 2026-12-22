@@ -15,7 +15,7 @@ export const discordListMessages = createAction({
   displayName: 'List Messages',
   description: 'Read recent messages from a channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads messages from a channel by channel ID (GET /channels/{channel_id}/messages?limit=&before=&after=&around=). The before, after, and around cursors are MUTUALLY EXCLUSIVE — supply at most one. Read-only and idempotent. Requires Read Message History access to the channel.',
     idempotent: true,

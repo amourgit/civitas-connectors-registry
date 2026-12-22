@@ -9,7 +9,7 @@ export const listAffiliates = createAction({
   displayName: 'List Affiliates',
   description: 'List all affiliates in your PromoteKit account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Retrieve a paginated list of affiliates in the PromoteKit account. Use to enumerate or browse affiliates rather than look one up by a known ID. Supports page and per-page limit (max 100); read-only and safe to repeat.',
     idempotent: true,
   },

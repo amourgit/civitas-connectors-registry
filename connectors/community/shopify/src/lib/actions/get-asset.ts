@@ -9,7 +9,7 @@ export const getAssetAction = createAction({
   displayName: 'Get Theme File',
   description: 'Get a file from a theme, like a template.',
   audience: 'both',
-  aiMetadata: { description: "Fetch a single asset (e.g. a template, snippet, or stylesheet) from a Shopify theme by asset key and theme ID. Use to read theme file contents; both the asset key and theme ID are required. Read-only and idempotent.", idempotent: true },
+  usageHints: { description: "Fetch a single asset (e.g. a template, snippet, or stylesheet) from a Shopify theme by asset key and theme ID. Use to read theme file contents; both the asset key and theme ID are required. Read-only and idempotent.", idempotent: true },
   propertyGroups: [
     {
       key: 'file',

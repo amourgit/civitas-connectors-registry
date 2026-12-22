@@ -11,7 +11,7 @@ export const listTagsAiAction = createAction({
   displayName: 'List Tags',
   description: 'Lists the contact tags in the account, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Constant Contact tags (tag_id, name), one page at a time. Use it to find tag IDs for tagging actions and contact searches. Pass next_cursor to get the next page.',
     idempotent: true,

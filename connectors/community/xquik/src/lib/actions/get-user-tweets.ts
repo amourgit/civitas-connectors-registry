@@ -9,7 +9,7 @@ export const getUserTweets = createAction({
   displayName: 'Get User Tweets',
   description: 'List recent posts from a public X/Twitter user',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists a public X/Twitter user's recent timeline posts, identified by username (with or without the @) or numeric user ID. Use to read an account's activity; replies and parent-post context can optionally be included. Read-only and idempotent.",
     idempotent: true,

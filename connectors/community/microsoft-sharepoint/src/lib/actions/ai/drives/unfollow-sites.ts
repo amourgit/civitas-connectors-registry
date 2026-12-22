@@ -13,7 +13,7 @@ export const unfollowSitesAction = createAction({
   description: 'Stops following one or more SharePoint sites for the signed-in user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one or more SharePoint sites from the sites the signed-in user follows. If some sites fail, the error names the ones that failed and the rest are unfollowed. List Followed Sites returns the site IDs.',
     idempotent: true,

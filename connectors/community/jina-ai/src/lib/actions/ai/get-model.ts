@@ -12,7 +12,7 @@ export const getModelAction = createAction({
   description: 'Get details of a Jina model.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read the details of one Jina model by id, including context length, modalities and pricing. Get the id from List Models.',
     idempotent: true,

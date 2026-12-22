@@ -14,7 +14,7 @@ export const updateHorizontalSectionAction = createAction({
   description: 'Updates the layout or emphasis of a horizontal section on a SharePoint site page.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the given layout and emphasis of one horizontal section on a SharePoint site page. List Horizontal Sections returns the section IDs; changes stay in draft until Publish Page.',
     idempotent: true,

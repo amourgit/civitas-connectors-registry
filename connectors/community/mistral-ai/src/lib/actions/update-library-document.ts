@@ -12,7 +12,7 @@ export const updateLibraryDocument = createAction({
 	displayName: 'Update Library Document',
 	description: 'Rename a library document, set its attributes or an expiry date (Beta).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates a library document’s name, custom attributes and/or automatic-deletion date (Beta); a field you leave empty keeps its current value, but passing attributes replaces the whole attribute set. It does not change the file content. Idempotent: sending the same values again leaves the same document.',
 		idempotent: true,

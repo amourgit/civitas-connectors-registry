@@ -11,7 +11,7 @@ export const getFilePreviewAction = createAction({
   description: 'Downloads a preview of an image file.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads the larger JPEG preview Mattermost made for an image file. Only image files have one; others fail. Needs read access to the file\'s channel.',
     idempotent: true,

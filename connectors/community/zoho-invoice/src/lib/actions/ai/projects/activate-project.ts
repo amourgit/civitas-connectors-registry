@@ -13,7 +13,7 @@ export const activateProjectAction = createAction({
 	description: 'Marks a project as active.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Marks a project as active so time can be logged against it again. Use List Projects to find the ID. Repeating it leaves the project active.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const createCollectionItemAiAction = createAction({
 	description: 'Creates a staged item in a CMS collection.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates one staged item in a CMS collection. Field Data is keyed by field slug (from Get Collection) and must include name and slug; Option fields take the option id, Reference fields the referenced item id, Image and File fields {"url": "..."}. New items are drafts unless isDraft is "false". The item reaches the live site with Publish Collection Items or a site publish; use Create Live Collection Item to publish at once. Get the collection id from List Collections.',
 		idempotent: false,

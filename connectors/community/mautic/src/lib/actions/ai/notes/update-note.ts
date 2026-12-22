@@ -13,7 +13,7 @@ export const mauticUpdateNoteAction = createAction({
 	description: 'Updates fields of a Mautic note.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Updates an existing note. Only the fields given are changed.',
 		idempotent: true,
 	},

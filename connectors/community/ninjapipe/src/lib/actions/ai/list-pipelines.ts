@@ -11,7 +11,7 @@ export const aiListPipelines = createAction({
   displayName: 'List Pipelines',
   description: 'Lists pipelines with their stages.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List NinjaPipe pipelines (boards) with their stages; each stage has the id that pipeline items use as stage_id. Each item has pipeline_type (deals, contacts, general). Returns one page with items, total, hasMore and nextPage. Read-only.',
     idempotent: true,

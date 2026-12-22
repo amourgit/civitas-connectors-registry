@@ -14,7 +14,7 @@ describeRecordTriggerBehaviour({
     isNewTrigger: true,
     extraFields: { AccountId: '001000000000001AAA', Field: 'Industry', OldValue: 'A', NewValue: 'B' },
     hooks: {
-        onEnable: ({ store, isRepublish }) => trigger.onEnable(hookContext<Props>({ store, propsValue, isRepublish })),
+        onEnable: ({ store, isResubscribe }) => trigger.onEnable(hookContext<Props>({ store, propsValue, isResubscribe })),
         run: ({ store }) => trigger.run(hookContext<Props>({ store, propsValue })),
         test: ({ store }) => trigger.test(hookContext<Props>({ store, propsValue })),
     },

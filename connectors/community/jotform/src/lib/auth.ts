@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 const markdownDescription = `
 To obtain api key, follow the steps below:
@@ -8,11 +8,11 @@ To obtain api key, follow the steps below:
 4. Copy the API Key and paste it in the API Key field
 `;
 
-export const jotformAuth = PieceAuth.CustomAuth({
+export const jotformAuth = ConnectorAuth.CustomAuth({
   required: true,
   description: markdownDescription,
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       required: true,
     }),

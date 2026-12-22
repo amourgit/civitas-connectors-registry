@@ -1,6 +1,6 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { elevenlabsAuth } from './lib/auth';
 import { textToSpeech } from './lib/actions/text-to-speech-action';
 import { addPronunciationRules } from './lib/actions/ai/add-pronunciation-rules';
@@ -97,13 +97,12 @@ Check [ElevenLabs API reference](https://elevenlabs.io/docs/api-reference/introd
 for the list of available endpoints.
 `
 
-export const elevenlabs = createPiece({
+export const elevenlabs = createConnector({
   displayName: 'ElevenLabs',
   auth: elevenlabsAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/elevenlabs.png',
   authors: ['pfernandez98'],
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   description: 'AI Voice Generator & Text to Speech',
   actions: [
     textToSpeech,

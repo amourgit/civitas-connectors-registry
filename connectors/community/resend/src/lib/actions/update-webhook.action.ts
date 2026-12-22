@@ -13,7 +13,7 @@ export const updateWebhook = createAction({
   outputSchema: updateWebhookOutputSchema,
   description: "Update a webhook's endpoint, events, or status",
   audience: 'ai',
-  aiMetadata: { description: 'Updates the endpoint URL, subscribed event types, or enabled/disabled status of an existing webhook, identified by ID. Only supplied fields change. Use this to pause a webhook (set status to disabled) without deleting it. Idempotent — re-applying the same values leaves the webhook unchanged.', idempotent: true },
+  usageHints: { description: 'Updates the endpoint URL, subscribed event types, or enabled/disabled status of an existing webhook, identified by ID. Only supplied fields change. Use this to pause a webhook (set status to disabled) without deleting it. Idempotent — re-applying the same values leaves the webhook unchanged.', idempotent: true },
   props: {
     webhook_id: resendProps.webhookId,
     endpoint: Property.ShortText({ displayName: 'Endpoint URL', required: false }),

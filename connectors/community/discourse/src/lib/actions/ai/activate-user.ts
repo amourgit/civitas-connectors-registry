@@ -11,7 +11,7 @@ export const activateUserAction = createAction({
   displayName: 'Activate User',
   description: 'Activates a Discourse user account without email confirmation.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Activate a Discourse user account by numeric user ID, as if they had confirmed their email. Needs an admin key and should follow an explicit request. Safe to retry.',
     idempotent: true,

@@ -28,7 +28,7 @@ export const newContactTrigger = createTrigger({
   displayName: 'New Contact',
   description: 'Triggers when a new contact (person or company) is created in Odoo.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per new Odoo contact (res.partner), optionally only people or only companies. Each poll looks back 5 minutes, so contacts saved up to 5 minutes late are still caught. Oldest first; contacts already saved when the trigger was turned on are not replayed. Delivery is exactly once while the 5-minute window holds up to 5,000 separate ID ranges; beyond that, a record whose save commits late, with a timestamp at or before the newest entry it had to forget, can be missed.',
   },
@@ -82,11 +82,11 @@ export const newContactTrigger = createTrigger({
       client: OdooClient.fromAuth({ auth: context.auth.props }),
       source: sourceOf(context.propsValue),
       store: context.store,
-      isRepublish: context.isRepublish,
+      isResubscribe: context.isResubscribe,
     });
   },
   async onDisable(context) {
-    await odooPolling.onDisable({ store: context.store, isRepublish: context.isRepublish });
+    await odooPolling.onDisable({ store: context.store, isResubscribe: context.isResubscribe });
   },
   async run(context) {
     return odooPolling.run({

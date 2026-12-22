@@ -12,7 +12,7 @@ export const xeroGetContact = createAction({
   displayName: 'Get Contact',
   description: 'Gets one contact by ID, with addresses and phone numbers.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single Xero contact by ContactID with its email, addresses, phones, status and whether it is a customer or supplier. Use Find Contact to look a contact up by name or email first. Read-only and idempotent.',
     idempotent: true,

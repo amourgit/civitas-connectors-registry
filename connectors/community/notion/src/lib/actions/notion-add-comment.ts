@@ -11,7 +11,7 @@ export const notionAddComment = createAction({
   displayName: 'Add Comment',
   description: 'Posts a new comment thread on a Notion page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a new comment thread on a Notion page. Use to leave feedback or a note on a page for collaborators; resolve page_id via notion_search. The integration token must have the "Insert comments" capability and the page must be shared with it. Each call posts a separate comment.',
     idempotent: false,

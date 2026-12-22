@@ -12,7 +12,7 @@ export const moveItemToBoardAction = createAction({
   displayName: 'Move Item to Board',
   description: 'Moves an item to a group on a different board.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Move a monday.com item (with its subitems) to a group on another board, optionally mapping source column IDs to target column IDs so values carry over; unmapped columns may lose their values. Use Move Item to Group for a move within the same board. Safe to retry: moving to where it already is is a no-op.',
     idempotent: true,

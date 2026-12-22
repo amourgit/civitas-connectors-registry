@@ -8,7 +8,7 @@ export const pdfPageCount = createAction({
   classification: 'READ',
   displayName: 'PDF Page Count',
   description: 'Count the pages in a PDF file or URL.',
-  aiMetadata: { description: 'Returns the number of pages in a PDF given as an uploaded file or a URL. Use it as a cheap pre-check before any paging, splitting or looping logic — Extract PDF Pages performs the actual splitting and Extract Text pulls the content. Requires a loadable, non-encrypted PDF; read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Returns the number of pages in a PDF given as an uploaded file or a URL. Use it as a cheap pre-check before any paging, splitting or looping logic — Extract PDF Pages performs the actual splitting and Extract Text pulls the content. Requires a loadable, non-encrypted PDF; read-only and idempotent.', idempotent: true },
   outputSchema: pdfPageCountActionOutputSchema,
   props: {
     file: Property.File({

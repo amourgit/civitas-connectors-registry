@@ -11,7 +11,7 @@ export const listDatasetSplits = createAction({
   displayName: 'List Dataset Subsets & Splits',
   description: 'List the subsets (configs) and splits of a dataset in the dataset viewer.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists every subset (config) and split of a dataset, the resolver for the config and split inputs of every other dataset viewer action; pending lists subsets still being processed and failed lists subsets the viewer could not process. If unsure whether the dataset is served at all, call Check Dataset Viewer Support first. Read-only and safe to retry.",
     idempotent: true,

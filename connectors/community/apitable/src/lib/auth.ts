@@ -1,12 +1,12 @@
-import { PieceAuth, PiecePropValueSchema, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, ConnectorPropValueSchema, Property } from '@civitas/connector-sdk';
 import { makeClient } from './common';
 
-export const APITableAuth = PieceAuth.CustomAuth({
+export const APITableAuth = ConnectorAuth.CustomAuth({
   required: true,
   description:
     'To get your API token:\n1. Sign in to AITable.\n2. Click your avatar at the bottom left, then **My Settings**.\n3. Open **Developer** and click **Generate new token**.\n4. Copy the token and paste it below.',
   props: {
-    token: PieceAuth.SecretText({
+    token: ConnectorAuth.SecretText({
       displayName: 'API Token',
       description: 'Generate it in AITable under My Settings → Developer.',
       required: true,
@@ -21,7 +21,7 @@ export const APITableAuth = PieceAuth.CustomAuth({
   validate: async ({ auth }) => {
     try {
       const client = makeClient(
-        auth as PiecePropValueSchema<typeof APITableAuth>
+        auth as ConnectorPropValueSchema<typeof APITableAuth>
       );
       await client.listSpaces();
       return {

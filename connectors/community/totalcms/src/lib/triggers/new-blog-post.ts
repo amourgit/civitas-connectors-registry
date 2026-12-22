@@ -11,7 +11,7 @@ export const newBlogPost = createTrigger({
   classification: 'READ',
   displayName: 'New Blog Post',
   description: 'Triggers when a new post is added to a blog.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each new post added to a Total CMS blog collection, with the full post (content included). Drafts are skipped unless Include Drafts is on; a post created as a draft and published later is not reported again.',
   },
@@ -37,11 +37,11 @@ export const newBlogPost = createTrigger({
       store: context.store,
       collection: context.propsValue.collection,
       field: 'created',
-      isRepublish: context.isRepublish,
+      isResubscribe: context.isResubscribe,
     });
   },
   async onDisable(context) {
-    await totalcmsPolling.disable({ store: context.store, isRepublish: context.isRepublish });
+    await totalcmsPolling.disable({ store: context.store, isResubscribe: context.isResubscribe });
   },
   async run(context) {
     const posts = await totalcmsPolling.poll({

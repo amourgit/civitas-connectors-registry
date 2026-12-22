@@ -11,7 +11,7 @@ export const adjustNumberByIdAction = createAction({
   displayName: 'Increase or Decrease Number (by ID)',
   description: 'Adds to or subtracts from a number field, such as a counter or stock level.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds to or subtracts from a number field of a Total CMS object, given the collection ID, object ID and field name, for counters such as views, votes or stock. Use Update Object (by ID) to set an exact value. Every call changes the number again, so retries double count.',
     idempotent: false,

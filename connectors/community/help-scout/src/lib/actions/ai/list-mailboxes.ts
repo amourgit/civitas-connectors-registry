@@ -10,7 +10,7 @@ export const listMailboxes = createAction({
   displayName: 'List Mailboxes',
   description: 'Lists the mailboxes (inboxes) the connected user can access.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Help Scout mailboxes (inboxes) the connected user can access, with id, name and email. Use to get the mailboxId needed by Create Conversation, Search Conversations or Update Conversation. Read-only and idempotent.',
     idempotent: true,

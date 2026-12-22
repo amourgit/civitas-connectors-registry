@@ -14,7 +14,7 @@ export const senderUpdateFieldAction = createAction({
 	description: 'Renames a custom field or shows or hides it.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Renames a custom subscriber field and/or sets whether it shows as a filter in the subscribers dashboard. Only the values you set change; the field type cannot be changed. Renaming also changes the key used to write values ("Company size" becomes "{$company_size}"), so read it again with List Fields before writing values.',
 		idempotent: true,

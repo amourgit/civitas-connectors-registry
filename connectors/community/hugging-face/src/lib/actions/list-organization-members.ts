@@ -13,7 +13,7 @@ export const listOrganizationMembers = createAction({
   displayName: 'List Organization Members',
   description: 'List the members of a Hugging Face organization.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the members of a Hugging Face organization, one page per call with a next_cursor; each member has a username, full name, avatar and, where visible, their org role. Optionally narrow by a name search. The Email filter and member emails are only available to organization admins; other tokens should leave Email empty. Read-only and safe to retry.",
     idempotent: true,

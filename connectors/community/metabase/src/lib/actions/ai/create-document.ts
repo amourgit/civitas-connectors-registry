@@ -12,7 +12,7 @@ export const createDocumentAction = createAction({
   description: 'Create a document.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a document (rich-text report) in a collection from plain text or ProseMirror JSON. Each call creates a new document.',
     idempotent: false,

@@ -9,7 +9,7 @@ export const getFollowedChannels = createAction({
   description: 'List the channels your account follows.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the Twitch channels the connected account follows, newest first. Requires user:read:follows. Optionally pass broadcaster_id to check whether the account follows that one channel. Returns channels[] (broadcaster_id, broadcaster_login, broadcaster_name, followed_at), total, count and next_cursor.',
     idempotent: true,

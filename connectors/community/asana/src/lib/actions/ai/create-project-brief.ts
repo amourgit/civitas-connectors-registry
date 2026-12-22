@@ -11,7 +11,7 @@ export const asanaCreateProjectBriefAction = createAction({
   displayName: 'Create Project Brief',
   description: 'Create the brief (overview document) of an Asana project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates the project brief, the overview document shown on a project\'s Overview tab, with a title and a body in rich text (preferred) or plain text, not both; plain text is escaped and wrapped in <body> for Asana. A project has at most one brief; use Get Project to find an existing one (project_brief) and Update Project Brief to change it. Available on the free plan. Not idempotent.',
     idempotent: false,

@@ -26,7 +26,7 @@ export const inviteToFileAction = createAction({
   description: 'Shares a file or folder with people by email address.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Grants people read or write access to a file or folder by email address, optionally emailing them an invitation. Use Create Sharing Link for a link anyone in scope can open instead.',
     idempotent: false,

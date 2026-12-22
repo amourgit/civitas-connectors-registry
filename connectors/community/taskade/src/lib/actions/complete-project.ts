@@ -14,7 +14,7 @@ export const completeProjectAction = createAction({
 	description: 'Marks a project as completed, which archives it.',
 	classification: 'WRITE',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Marks a whole Taskade project as completed, which archives it; Restore Project undoes it. Repeating it leaves the project completed, so it is idempotent.',
 		idempotent: true,

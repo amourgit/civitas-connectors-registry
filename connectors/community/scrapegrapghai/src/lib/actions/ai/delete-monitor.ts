@@ -13,7 +13,7 @@ export const deleteMonitorAction = createAction({
 	description: 'Permanently deletes a monitor and its run history.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a monitor and all its run history; this cannot be undone. Use Pause Monitor to only stop it.',
 		idempotent: false,

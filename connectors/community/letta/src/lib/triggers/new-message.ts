@@ -6,7 +6,7 @@ import {
 import {
   TriggerStrategy,
   createTrigger,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { lettaAuth } from '../common/auth';
 import { lettaApi } from '../common/client';
@@ -19,7 +19,7 @@ import type {
 } from '../common/types';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof lettaAuth>,
+  CredentialValueForAuthProperty<typeof lettaAuth>,
   { agentId: string }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -76,7 +76,7 @@ export const newMessage = createTrigger({
   classification: 'READ',
   displayName: 'New Message',
   description: 'Triggers when an agent replies (assistant message, or send_message on legacy agents)',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a specific Letta agent (by agent ID) replies to the user: an assistant_message from current agents, or a send_message tool call from legacy memgpt agents. Polls messages newest first, paging back to the last poll (up to 1000 messages), and emits replies newer than the last poll.',
   },
   type: TriggerStrategy.POLLING,

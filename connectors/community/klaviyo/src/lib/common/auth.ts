@@ -1,7 +1,7 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   OAuth2AuthorizationMethod,
-  PieceAuth,
+  ConnectorAuth,
 } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import {
@@ -14,7 +14,7 @@ import {
 } from './client';
 
 export const klaviyoAuth = [
-  PieceAuth.SecretText({
+  ConnectorAuth.SecretText({
     displayName: 'Private API Key',
     description: `Authenticate using your Klaviyo Private API Key.\n\n**Steps:**\n1. Log in to Klaviyo → go to **Settings → API Keys**\n2. Click **Create Private API Key**\n3. Choose **Custom Key** and give it these scopes (scopes can't be changed later):\n   - Accounts: Read\n   - Profiles: Read/Write\n   - Lists: Read/Write\n   - Segments: Read/Write\n   - Subscriptions: Read/Write\n   - Events: Read/Write\n   - Metrics: Read\n   - Tags: Read/Write\n4. Copy the key (starts with \`pk_\`) and paste it below`,
     required: true,
@@ -22,7 +22,7 @@ export const klaviyoAuth = [
     getConnectionIdentifier: async ({ auth }) =>
       fetchAccountLabel({ authorization: `Klaviyo-API-Key ${auth.trim()}` }),
   }),
-  PieceAuth.OAuth2({
+  ConnectorAuth.OAuth2({
     description: `
 To connect via OAuth2, follow the [Klaviyo OAuth setup guide](https://developers.klaviyo.com/en/docs/set_up_oauth) to register your app, then set the **Redirect URI** to {{redirectUrl}} and enable the following **scopes** in your app settings:
   - profiles:read
@@ -100,6 +100,6 @@ async function fetchAccountLabel({ authorization }: { authorization: string }): 
   }
 }
 
-export type KlaviyoAuthValue = AppConnectionValueForAuthProperty<
+export type KlaviyoAuthValue = CredentialValueForAuthProperty<
   typeof klaviyoAuth
 >;

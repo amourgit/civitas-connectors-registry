@@ -13,7 +13,7 @@ export const getPageContentAction = createAction({
 	description: 'Gets the content nodes of a page.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Gets a static page's content as nodes (text, images, component instances, form elements) with their ids. Pages with limit and offset. Use Get Page for title, slug and SEO. Get the page id from List Pages.",
 		idempotent: true,

@@ -14,7 +14,7 @@ export const zohoDeskListAccountFollowersAction = createAction({
 	description: 'Lists the agents following a account.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: { description: 'Lists the agents following one account.', idempotent: true },
+	usageHints: { description: 'Lists the agents following one account.', idempotent: true },
 	props: {
 		orgId: zohoDeskProps.orgId({
 			required: true,

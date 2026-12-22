@@ -13,7 +13,7 @@ export const updateWidgetAction = createAction({
   description: 'Sets the title and configuration of a widget.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the title and config of a Podio widget; both are sent, so read the current ones with Get Widget to change only one. The widget id comes from List Widgets.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const sendPaymentAction = createAction({
 	description: 'Emails a payment to the customer.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Emails one payment receipt as a PDF to Send To. Each call sends another email. Get the id from List Payments.',
 		idempotent: false,

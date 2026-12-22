@@ -11,7 +11,7 @@ export const createAutomationAction = createAction({
 	displayName: 'Create Automation Draft',
 	description: 'Create an empty, disabled automation draft.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Create an empty MailerLite automation draft with only a name. It is disabled and has no trigger or steps; those are configured in the MailerLite dashboard. Nothing is sent. Not idempotent: each call creates another draft.',
 		idempotent: false,

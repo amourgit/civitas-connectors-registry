@@ -11,7 +11,7 @@ export const deleteItemReferenceAction = createAction({
   description: 'Removes the reference an item was created with, if any.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the item\'s own reference (the "ref" set with Create Item\'s Reference Item ID), leaving the item and its field values in place. It does not touch app-reference field values; change those with Update Item. The item id comes from Filter Items or Get Item.',
     idempotent: false,

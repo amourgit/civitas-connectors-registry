@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { addUpdateSubscriberAction } from './lib/actions/add-subscriber';
 import { createSubscriberListAction } from './lib/actions/create-subscriber-list';
 import { unsubscribeAction } from './lib/actions/unsubscribe-subscriber';
@@ -8,11 +8,10 @@ import { searchSubscriberAction } from './lib/actions/search-subscriber';
 import { removeSubscribeAction } from './lib/actions/delete-subscriber';
 import { acumbamailAuth } from './lib/auth';
 
-export const acumbamail = createPiece({
+export const acumbamail = createConnector({
   displayName: 'Acumbamail',
   description: 'Easily send email and SMS campaigns and boost your business',
   auth: acumbamailAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/acumbamail.png',
   authors: ["kishanprmr","abuaboud"],
   actions: [

@@ -12,7 +12,7 @@ export const mergePdfs = createAction({
   displayName: 'Merge PDFs',
   description: 'Merges multiple PDFs into a single PDF file.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Joins an ordered list of PDF URLs (normal http/https URLs or base64 data: URIs) into a single PDF, in the order given. Use after generating individual PDFs to combine them into one document. Requires at least one URL. Not idempotent: each call generates and stores a new merged PDF.',
     idempotent: false,

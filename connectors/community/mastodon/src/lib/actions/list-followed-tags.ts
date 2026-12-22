@@ -11,7 +11,7 @@ export const listFollowedTags = createAction({
   displayName: 'List Followed Hashtags',
   description: 'List the hashtags you follow.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of hashtags followed by the connected account. Cursors come from Link headers, which servers before 4.1 do not send (then everything is returned in one page with null cursors). Requires Mastodon 4.0 or later. Read-only and safe to retry.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const biginGetRecordAi = createAction({
   description: 'Get one Bigin record by module and id.',
   audience: 'ai',
   outputSchema: biginOutputSchemas.aiGetRecord,
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns every field of one Bigin record (contact, company, deal, product, task, event or call) by its id. Use when you already know the id; to find an id use Search Records (Agent) or List Records (Agent). Fails with a not-found error when no record has that id. Read-only and idempotent.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const getRowByIdAction = createAction({
 	displayName: 'Get Row (by ID)',
 	description: 'Gets one row by doc ID, table ID and row ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns one Coda row with its values keyed by column name, given the doc, table and row ID. Use when you already have the row ID (from List Rows or a write); use List Rows to search by value. Read-only and idempotent.',
 		idempotent: true,
 	},

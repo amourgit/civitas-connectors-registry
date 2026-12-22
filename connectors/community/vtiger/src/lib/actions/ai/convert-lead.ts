@@ -60,7 +60,7 @@ export const convertLeadAction = createAction({
   description: 'Converts a Lead into a Contact, and optionally an Organization and a Deal.',
   classification: 'WRITE',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Converts one Lead into a new Contact, optionally also creating an Organization and a Deal. Cannot be undone: the Lead is marked converted and leaves lead lists, and a second call fails or creates duplicates. A Deal needs potentialname, closingdate and sales_stage.',
     idempotent: false,

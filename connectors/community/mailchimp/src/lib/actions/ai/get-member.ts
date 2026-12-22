@@ -11,7 +11,7 @@ export const getMemberAi = createAction({
   displayName: 'Get Member',
   description: 'Look up one audience member by exact email.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Looks up one member by exact email in one audience (list_id). Returns found:false (not an error) when the email is not in that audience, otherwise status, names, tags, merge fields, rating and dates. For partial or cross-audience search use Search Members. Read-only.',
     idempotent: true,
   },

@@ -12,7 +12,7 @@ export const xeroSearchBankTransactions = createAction({
   displayName: 'Search Bank Transactions',
   description: 'Searches spend and receive money transactions, one page at a time.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches bank transactions (spend money, receive money, overpayments, prepayments, transfers) filtered by type, status, bank account ID, contact ID, reconciled flag or date range, newest first; returns one page with a hasMore flag. Read-only and idempotent.',
     idempotent: true,

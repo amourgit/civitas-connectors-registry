@@ -10,7 +10,7 @@ export const findContactByUserId = createAction({
   description: 'Looks up a Loops contact by your internal user ID.',
   audience: 'ai',
   outputSchema: loopsSchemas.singleContact,
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up one Loops contact by the internal user ID your system stored on it (not the Loops contact ID). Returns found=false and contact=null when no contact has that user ID. Returns the contact ID, email, names, subscription status, user group, source, mailing-list memberships and custom properties. Read-only.',
     idempotent: true,

@@ -9,7 +9,7 @@ export const imageToPdfAction = createAction({
   description: 'Turn an image (PNG, JPG, GIF, TIFF, WebP and more) into a PDF.',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Converts one image file into a PDF with Pdfcrowd. Optional page size (A3, A4, A5, Letter; Pdfcrowd default when empty), orientation, one margin for all sides (e.g. 10mm), and fit mode: "fit" scales the image to the page keeping proportions, "stretch" fills the page ignoring proportions, "default" keeps the original size. Returns the PDF as a file reference. Each call consumes Pdfcrowd credits.',
     idempotent: false,

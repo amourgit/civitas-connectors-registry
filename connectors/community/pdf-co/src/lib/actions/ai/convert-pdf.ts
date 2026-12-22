@@ -23,7 +23,7 @@ export const pdfCoConvertPdf = createAction({
 	description: 'Convert a PDF to text, CSV, JSON, XML or HTML and return the content directly.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Converts a PDF at a public URL into plain text, OCR text (for scans), CSV, JSON, XML or HTML and returns the converted content directly, cut to max_chars with a truncated flag. Use when the agent needs to read a PDF\'s content; pages are 0-based. Credits per page: text 4, text_ocr 21, csv/json 28, xml 35, html 21. Read-only and idempotent.',
 		idempotent: true,

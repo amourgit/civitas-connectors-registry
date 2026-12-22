@@ -10,7 +10,7 @@ export const driveDeleteSharedDrive = createAction({
   displayName: 'Delete Shared Drive',
   description: 'Permanently delete a shared drive by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a shared drive by ID (it must already be empty). Irreversible. Use only to remove a no-longer-needed shared drive. A repeat call fails because the drive no longer exists.',
     idempotent: false,

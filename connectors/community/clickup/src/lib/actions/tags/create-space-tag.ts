@@ -9,7 +9,7 @@ export const clickupCreateSpaceTag = createAction({
   classification: 'WRITE',
   description: 'Create a new tag in a ClickUp space',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new tag in a ClickUp space with a name and optional foreground/background colors. Use this before Add Tag To Task when the tag does not yet exist; to rename or recolor an existing tag use Update Space Tag instead. Creating a tag whose name already exists may fail, so it is not idempotent.',
     idempotent: false,

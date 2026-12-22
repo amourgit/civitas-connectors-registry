@@ -14,7 +14,7 @@ export const zohoDeskUpdateTicketApprovalAction = createAction({
 	description: 'Approves or rejects an approval request on a ticket.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Approves or rejects one pending approval request on a ticket. Only an agent named as its approver can do this.',
 		idempotent: true,

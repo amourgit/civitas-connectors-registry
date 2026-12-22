@@ -13,7 +13,7 @@ export const mauticCreatePageAction = createAction({
 	description: 'Creates a Mautic landing page.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a landing page. Title is required.',
 		idempotent: false,
 	},

@@ -13,7 +13,7 @@ export const mauticGetFocusItemAction = createAction({
 	description: 'Gets one Mautic focus item by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a single focus item by its numeric id. Needs the Focus plugin.',
 		idempotent: true,
 	},

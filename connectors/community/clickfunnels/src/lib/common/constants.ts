@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from "@civitas/connector-sdk";
+import { ConnectorAuth, Property } from "@civitas/connector-sdk";
 import { clickfunnelsApiService } from "./requests";
 
 export const CLICKFUNNELS_BASE_URL = (subdomain: string) => `https://${subdomain}.myclickfunnels.com/api/v2`;
@@ -18,7 +18,7 @@ export type CLICKFUNNELS_APIKEY_AUTH = {
   apiKey: string;
 };
 
-export const clickfunnelsAuth = PieceAuth.CustomAuth({
+export const clickfunnelsAuth = ConnectorAuth.CustomAuth({
   description: 'Enter your ClickFunnels subdomain and API key.',
   required: true,
   props: {
@@ -28,7 +28,7 @@ export const clickfunnelsAuth = PieceAuth.CustomAuth({
         'Your ClickFunnels subdomain (e.g., if your URL is https://mycompany.myclickfunnels.com, enter "mycompany").',
       required: true,
     }),
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description:
         'Your ClickFunnels API key. You can find this in your ClickFunnels account settings.',

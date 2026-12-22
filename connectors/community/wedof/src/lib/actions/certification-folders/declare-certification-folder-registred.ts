@@ -11,7 +11,7 @@ export const declareCertificationFolderRegistred = createAction({
   displayName: 'Passer à « Enregistré » le dossier de certification',
   description: "Enregistre l'inscription du candidat et les informations de l'examen.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Transition a Wedof certification folder into the 'registered' state, optionally recording enrollment/exam dates, exam type and place, and a comment. Pick this to confirm the candidate is enrolled for the certification, typically before 'toTake'; it follows the certification-folder state machine and is not idempotent. Requires the folder's externalId.",
     idempotent: false,

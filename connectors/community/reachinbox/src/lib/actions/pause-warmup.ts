@@ -10,7 +10,7 @@ export const pauseWarmup = createAction({
   displayName: 'Pause Warmup',
   description: 'Turns off warmup for a connected email account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Turns off inbox warmup for a connected ReachInbox email account, identified by its account id. Use to stop reputation-building activity for a mailbox. Idempotent: re-running for an account already paused leaves it disabled.',
     idempotent: true,

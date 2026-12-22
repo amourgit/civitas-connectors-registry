@@ -13,7 +13,7 @@ export const setParticipationAction = createAction({
   description: 'Sets the connected user\'s RSVP on a meeting item.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the connected user\'s participation status on a meeting item to invited, accepted, declined or tentative. The item id comes from Filter Items or Get Item.',
     idempotent: true,

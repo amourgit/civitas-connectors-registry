@@ -15,7 +15,7 @@ export const findAndUpdateDocumentsAction = createAction({
   description: 'Update matching documents and return them',
   audience: 'human',
   outputSchema: findAndUpdateDocumentsOutputSchema,
-  aiMetadata: { description: 'Applies MongoDB update operators to all documents matching a filter via updateMany, then optionally re-reads and returns the matched documents in their post-update state. Choose this over plain Update Documents when the agent needs to see the resulting documents, not just counts. Filter and update are required; supports upsert. Not idempotent: it mutates state and operators like $inc compound on each call.', idempotent: false },
+  usageHints: { description: 'Applies MongoDB update operators to all documents matching a filter via updateMany, then optionally re-reads and returns the matched documents in their post-update state. Choose this over plain Update Documents when the agent needs to see the resulting documents, not just counts. Filter and update are required; supports upsert. Not idempotent: it mutates state and operators like $inc compound on each call.', idempotent: false },
   propertyGroups: [
     { key: 'where', display: 'section', label: 'Where', icon: 'location', props: ['database', 'collection'] },
     { key: 'match', display: 'section', label: 'Which Documents', icon: 'filter', props: ['filter_warning', 'filter'] },

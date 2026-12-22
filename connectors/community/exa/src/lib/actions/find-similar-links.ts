@@ -10,7 +10,7 @@ export const findSimilarLinksAction = createAction({
   displayName: 'Find Similar Links',
   description: 'Find pages similar to a given URL.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Finds web pages semantically similar to a single reference URL via Exa. Use when an agent has one example page and wants more of the same kind rather than searching by a text query; results can be narrowed by domain include/exclude lists, crawl/publish date ranges, and required/forbidden text. Requires a reference URL. Read-only and idempotent.',
     idempotent: true,
   },

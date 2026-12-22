@@ -11,7 +11,7 @@ export const cloneReportAction = createAction({
   displayName: 'Clone Report',
   description: 'Creates a copy of a Power BI report, optionally into a different workspace or bound to a different dataset.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Clones an existing Power BI report under a new name, optionally into a different workspace and/or bound to a different dataset. Use this to duplicate a report template for a new audience instead of rebuilding it. Not idempotent: each call creates another report copy.',
     idempotent: false,
   },

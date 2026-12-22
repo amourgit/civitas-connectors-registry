@@ -13,7 +13,7 @@ export const recordBillPaymentAction = createAction({
 	displayName: 'Record Bill Payment (AP)',
 	description: 'Pays one or more vendor bills in QuickBooks, in full or in part, by check or credit card.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Record a payment made to a vendor to settle one or more outstanding bills, by check or credit card. Each bill line takes the amount applied so partial payments and paying several bills in a single payment are both supported. Not idempotent: each call creates a new bill payment, so guard against duplicates.',
 		idempotent: false,
 	},

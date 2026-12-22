@@ -13,7 +13,7 @@ export const scrapeSingleUrl = createAction({
   description: 'Gets one page\'s content as Markdown and HTML using Apify.',
   audience: 'human',
   outputSchema: scrapeUrlActionOutputSchema,
-  aiMetadata: { description: 'Scrapes the content of one web page via the Apify Website Content Crawler Actor and returns its text as markdown and HTML. Use this for a quick single-page extraction without configuring a full Actor run; the URL must be a valid http/https address and crawler type (Cheerio or Playwright) selects the rendering engine. Not idempotent — each call launches a new crawler run.', idempotent: false },
+  usageHints: { description: 'Scrapes the content of one web page via the Apify Website Content Crawler Actor and returns its text as markdown and HTML. Use this for a quick single-page extraction without configuring a full Actor run; the URL must be a valid http/https address and crawler type (Cheerio or Playwright) selects the rendering engine. Not idempotent — each call launches a new crawler run.', idempotent: false },
   props: {
     url: Property.ShortText({
       displayName: 'URL',

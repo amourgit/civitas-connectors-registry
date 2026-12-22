@@ -16,7 +16,7 @@ export const shopifyAiCancelBulkOperation = createAction({
   displayName: 'Cancel Bulk Operation',
   description: 'Stop a running bulk query or bulk mutation.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts cancelling a running bulk operation and returns it, usually with status CANCELING; it becomes CANCELED shortly after (check with get_bulk_operation). A cancelled bulk query produces no complete result file (partial_data_url may hold what was read), and a cancelled bulk mutation keeps every line it already applied; nothing is rolled back. It cannot be resumed; start a new operation instead. Cancelling an operation that already finished fails with "A bulk operation cannot be canceled when it is completed". Frees a slot when the per-shop limit of running bulk operations is reached.',
     idempotent: false,

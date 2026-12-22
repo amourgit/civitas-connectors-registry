@@ -14,7 +14,7 @@ export const updateFlowAction = createAction({
   description: 'Updates the name, trigger fields and effects of a flow.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a Podio flow: its name, the fields that start an "item.update" flow, and its effects; the flow type cannot change. Pass every effect the flow should keep, existing ones with their effect_id from Get Flow. The flow id comes from List Flows.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const createIssueAction = createAction({
   classification: 'WRITE',
   description: 'Creates an issue in a GitLab project.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new issue in a GitLab project chosen from a dropdown, with a title and optional description. Not idempotent: each call creates a separate issue even with identical inputs.',
     idempotent: false,

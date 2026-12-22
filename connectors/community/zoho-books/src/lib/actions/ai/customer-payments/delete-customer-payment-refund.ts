@@ -15,7 +15,7 @@ export const deleteCustomerPaymentRefundAction = createAction({
   description: 'Deletes a refund of a customer payment in Zoho Books.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a refund of a customer payment; the refunded amount becomes unused on the payment again. It cannot be undone.',
     idempotent: false,

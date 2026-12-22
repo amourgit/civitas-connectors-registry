@@ -11,7 +11,7 @@ export const todoistUpdateSectionAction = createAction({
   displayName: 'Update Section',
   description: 'Rename an existing Todoist section.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames an existing Todoist section identified by section_id (rename is the only field the section update endpoint supports). Use once you have the section ID (resolve via List Sections or Search Sections); to move a section to a different project this endpoint cannot help. Idempotent: re-sending the same name leaves the section at the same end state.',
     idempotent: true,

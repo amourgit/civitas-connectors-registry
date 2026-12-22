@@ -13,7 +13,7 @@ export const listWhiteboardPropertiesAction = createAction({
 	description: 'Lists the content properties stored on a whiteboard.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the content properties (key/value JSON metadata) stored on a Confluence whiteboard, optionally filtered by key. Each result has the property ID and version that Update Whiteboard Property needs. Pass nextCursor back as Cursor for the next page.',
 		idempotent: true,

@@ -11,7 +11,7 @@ export const createDataEventAction = createAction({
 	displayName: 'Create Data Event',
 	description: 'Submits a data event for a contact.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Submit a data (tracking) event against a contact, identified by their Intercom ID, external User ID, or email. Records something the contact did (an event name) with an optional metadata payload of string values. Each call logs a new event, so it is not idempotent.',
 		idempotent: false,

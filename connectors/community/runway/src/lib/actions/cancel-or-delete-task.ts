@@ -11,7 +11,7 @@ export const cancelOrDeleteTask = createAction({
 	displayName: 'Cancel or Delete Task',
 	description: 'Cancel a running task, or delete a finished one.',
 	audience: 'both',
-	aiMetadata: { description: 'Aborts or removes a Runway task by ID: a running, pending, or throttled task is cancelled, while an already-completed task is deleted. Use when an agent needs to stop a generation in progress or clean up a finished task. Mutating and not idempotent (a repeat call on an already-removed task reports it as already deleted); requires a valid task UUID.', idempotent: false },
+	usageHints: { description: 'Aborts or removes a Runway task by ID: a running, pending, or throttled task is cancelled, while an already-completed task is deleted. Use when an agent needs to stop a generation in progress or clean up a finished task. Mutating and not idempotent (a repeat call on an already-removed task reports it as already deleted); requires a valid task UUID.', idempotent: false },
 	props: {
 		taskId: runwayTaskIdProperty,
 	},

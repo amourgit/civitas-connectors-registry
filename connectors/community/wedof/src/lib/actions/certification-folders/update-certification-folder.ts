@@ -17,7 +17,7 @@ export const updateCertificationFolder = createAction({
   description:
     "Modifie les champs choisis d'un dossier de certification, sans changer son état.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Update editable fields on an existing Wedof certification folder (e.g. enrollment/exam dates, exam type and place, funding type, access modality, tags, pricing, certificate details) without changing its state — use the dedicated declare/transition actions to move state. You choose which fields to write; only those are sent. Targets the folder by externalId and is an idempotent field write.",
     idempotent: true,

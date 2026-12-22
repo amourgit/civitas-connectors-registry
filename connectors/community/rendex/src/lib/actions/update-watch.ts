@@ -64,7 +64,7 @@ export const updateWatch = createAction({
   displayName: 'Update Watch',
   description: 'Change, pause or resume a website change watch. Fields you leave empty stay as they are.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you fill on one Rendex watch; empty fields stay unchanged. Pause or Resume it with Paused, and remove the name, alert email, webhook, element selector, hidden elements or ignored text with the matching Clear option set to yes. A new Page URL resets the baseline. Render settings are merged into the existing ones. At least one change is required. Applying the same change again leaves the watch the same.',
     idempotent: true,

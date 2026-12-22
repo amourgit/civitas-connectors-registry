@@ -12,7 +12,7 @@ export const getReport = createAction({
   displayName: 'Get Report',
   description: 'Get a report by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a single report\'s metadata: title, list type, owning form and URL.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const deleteCustomFontsBatchAction = createAction({
 	description: 'Permanently deletes up to 100 custom fonts from a site.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes 1-100 custom fonts from a site in one request. Webflow reports each font in deleted or failed (a missing font fails with NotFound) instead of failing the whole call, so check failed and resend only those ids. Get the site id from List Sites and the font ids from List Custom Fonts.',
 		idempotent: false,

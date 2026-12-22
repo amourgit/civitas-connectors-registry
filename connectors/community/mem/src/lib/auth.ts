@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { MemApiError, memClient } from './common';
 
-export const memAuth = PieceAuth.SecretText({
+export const memAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: 'Create an API key in Mem under **Settings → API** and paste it here.',

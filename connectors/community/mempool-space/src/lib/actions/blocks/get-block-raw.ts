@@ -1,14 +1,14 @@
-import { createAction, PieceAuth, Property } from '@civitas/connector-sdk';
+import { createAction, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { MEMPOOL_API_BASE_URL } from '../../common';
 
 export const getBlockRaw = createAction({
- auth:PieceAuth.None(),
+ auth:ConnectorAuth.None(),
     name: 'get_block_raw',
     displayName: 'Get Block Raw',
     description: 'Returns the raw block representation in binary',
     audience: 'both',
-    aiMetadata: { description: 'Fetches the full raw serialized block (binary representation) for a given block hash. Read-only and idempotent. Choose this only when you need the complete on-the-wire block bytes; for human-readable fields use Get Block, and for just the 80-byte header use Get Block Header.', idempotent: true },
+    usageHints: { description: 'Fetches the full raw serialized block (binary representation) for a given block hash. Read-only and idempotent. Choose this only when you need the complete on-the-wire block bytes; for human-readable fields use Get Block, and for just the 80-byte header use Get Block Header.', idempotent: true },
     // category: 'Blocks',
     props: {
         hash: Property.ShortText({

@@ -13,7 +13,7 @@ export const getRowByKey = createAction({
   description: 'Gets one row by its primary key or another unique column.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the single row whose key column equals the given value, and fails if no row or more than one row matches. Key Column defaults to the table\'s single-column primary key; name a unique column to look up by it instead. Key values come from Insert Rows, Upsert Row or Find Rows. Read-only.',
     idempotent: true,
   },

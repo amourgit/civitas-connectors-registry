@@ -13,7 +13,7 @@ export const createPipelineItem = createAction({
   displayName: 'Create Pipeline Item',
   description: 'Adds an item (card) to a stage of a pipeline.',
   audience: 'human',
-  aiMetadata: { description: 'Create an item (card) in a NinjaPipe pipeline stage. Not idempotent: each call adds another card.', idempotent: false },
+  usageHints: { description: 'Create an item (card) in a NinjaPipe pipeline stage. Not idempotent: each call adds another card.', idempotent: false },
   outputSchema: ninjapipeSchemas.pipelineItem,
   props: {
     pipelineId: ninjapipeProps.pipelineRequired(),

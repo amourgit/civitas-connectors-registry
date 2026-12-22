@@ -11,7 +11,7 @@ export const listIssueCommentsAction = createAction({
 	displayName: 'List Issue Comments',
 	description: "Lists an issue's comments, newest or oldest first.",
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the comments on a Jira Data Center/Server issue, ordered by creation date (ascending or descending) and capped by a limit. Use to read the discussion history of an issue. Read-only and idempotent.',
 		idempotent: true,

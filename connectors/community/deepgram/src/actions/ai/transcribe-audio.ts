@@ -19,7 +19,7 @@ export const transcribeAudioAiAction = createAction({
   description:
     'Transcribes an audio or video file or URL and returns the transcript, with optional speakers, paragraphs, summary, topics and more.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Transcribes speech from a public audio/video URL or a file from an earlier step with Deepgram and returns the full transcript and its request_id, optionally with speaker labels, paragraphs, detected language, entities and an English-only summary, topics, intents and sentiment. Suits recordings that finish processing within about 8 minutes. Each call is billed per audio minute, so retries are billed again.',
     idempotent: false,

@@ -134,7 +134,7 @@ export function createSessionsUsWebhookTrigger(
     classification: 'READ',
     displayName: data.displayName,
     description: data.description,
-    aiMetadata: data.aiMetadata,
+    usageHints: data.usageHints,
     type: TriggerStrategy.WEBHOOK,
     sampleData: data.sampleData ?? {},
     props: {
@@ -171,7 +171,7 @@ export interface CreateWebhookTriggerDto {
   name: string;
   displayName: string;
   description: string;
-  aiMetadata?: AiMetadata;
+  usageHints?: AiMetadata;
   sampleData?: unknown;
   trigger: SessionsUsWebhookTrigger;
   storeKey: string;

@@ -13,7 +13,7 @@ export const mauticUpdateAssetAction = createAction({
 	description: 'Updates fields of a Mautic asset.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates an existing asset; a new Remote URL replaces the file. Only the fields given are changed.',
 		idempotent: true,

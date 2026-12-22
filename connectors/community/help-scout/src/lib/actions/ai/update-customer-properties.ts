@@ -11,7 +11,7 @@ export const aiUpdateCustomerProperties = createAction({
   displayName: 'Update Customer Properties (by ID)',
   description: 'Sets custom property values on a customer.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets values of custom customer properties (account-defined fields, not name or email) on one Help Scout customer. Keys are property slugs from List Customer Properties; dropdown properties take the option label, dates use YYYY-MM-DD. Only the given slugs change. Idempotent: repeating with the same values leaves the same state.',
     idempotent: true,

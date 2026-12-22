@@ -1,10 +1,10 @@
 import { activeCampaignAuth } from '../auth';
-import { DropdownOption, InputPropertyMap, MarkdownVariant, PiecePropValueSchema, Property } from '@civitas/connector-sdk';
+import { DropdownOption, InputPropertyMap, MarkdownVariant, ConnectorPropValueSchema, Property } from '@civitas/connector-sdk';
 import { ActiveCampaignClient } from './client';
 import { CUSTOM_FIELD_TYPE } from './constants';
 import { UnknownRecord, acData } from './types';
 
-export function makeClient(auth: PiecePropValueSchema<typeof activeCampaignAuth>): ActiveCampaignClient {
+export function makeClient(auth: ConnectorPropValueSchema<typeof activeCampaignAuth>): ActiveCampaignClient {
 	return new ActiveCampaignClient({ apiUrl: auth.apiUrl, apiKey: auth.apiKey });
 }
 

@@ -13,7 +13,7 @@ export const newRoomTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Room',
   description: 'Triggers when a new room is created',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new chat room (conversation) is created in AskHandle, including its label, name, and rating. Use to react when a fresh conversation thread begins.',
   },
   type: TriggerStrategy.WEBHOOK,

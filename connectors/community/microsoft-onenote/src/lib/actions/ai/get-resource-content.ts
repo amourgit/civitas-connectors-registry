@@ -14,7 +14,7 @@ export const getResourceContentAction = createAction({
   description: 'Downloads an image or file from a OneNote page.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Downloads an image or attached file from a OneNote page and returns it as a file. The resource ID is the part after /resources/ in a src or data attribute of Get Page Content's HTML.",
     idempotent: true,

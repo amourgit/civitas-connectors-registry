@@ -12,7 +12,7 @@ export const sendRefundReceiptAction = createAction({
 	description: 'Emails a refund receipt to the customer.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Emails one refund receipt as a PDF, to Send To or, when empty, to the billing email on the refund receipt. Each call sends another email. Get the id from List Refund Receipts.',
 		idempotent: false,

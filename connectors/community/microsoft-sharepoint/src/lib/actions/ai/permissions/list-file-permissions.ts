@@ -14,7 +14,7 @@ export const listFilePermissionsAction = createAction({
   description: 'Lists who has access to a file or folder in a document library.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the sharing permissions on a file or folder, both direct and inherited, with their IDs, roles, grantees and sharing links, one page at a time. Use the permission IDs with Get, Update or Delete File Permission.',
     idempotent: true,

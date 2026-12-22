@@ -13,7 +13,7 @@ export const mailerooGetDomainAnalytics = createAction({
   description: 'Gets totals, a daily timeline and top providers for a domain.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns aggregate delivered, bounced, opens, clicks and suppressions for one domain, a daily timeline and the top receiving providers. Get the domain_id from maileroo_list_domains. Requires an Account Key connection.',
     idempotent: true,
   },

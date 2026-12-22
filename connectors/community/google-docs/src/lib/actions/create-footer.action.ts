@@ -11,7 +11,7 @@ export const createFooter = createAction({
   displayName: 'Create Footer',
   description: 'Create a footer section in a Google Docs document',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a footer section in a Google Docs document and returns the new footerId. Use this when you need to add a footer to a document before inserting footer text — the footerId returned here is required by any subsequent Insert Text call targeting the footer segment. Each call creates a new footer; not idempotent.',
     idempotent: false,

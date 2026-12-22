@@ -24,7 +24,7 @@ export const listWhatsappGroupsAction = createAction({
   displayName: 'List WhatsApp Groups',
   description: 'List the WhatsApp groups a session belongs to.',
   audience: 'both',
-  aiMetadata: { description: 'Lists the WhatsApp groups the session is a member of, including each group\'s chat ID, name, member count, and admin count. Use to discover a group ID before sending a message or managing group membership; use List Group Participants for the full member list of one group. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Lists the WhatsApp groups the session is a member of, including each group\'s chat ID, name, member count, and admin count. Use to discover a group ID before sending a message or managing group membership; use List Group Participants for the full member list of one group. Read-only and idempotent.', idempotent: true },
   outputSchema: listWhatsappGroupsOutputSchema,
   props: {
     session: whatsscaleProps.session,

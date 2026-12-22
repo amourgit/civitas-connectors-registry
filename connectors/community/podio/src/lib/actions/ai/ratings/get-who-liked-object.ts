@@ -14,7 +14,7 @@ export const getWhoLikedObjectAction = createAction({
   description: 'Lists the profiles of users who liked an object.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the profiles of the users who liked one Podio object, up to Limit. For only the number of likes use Get Like Count.',
     idempotent: true,

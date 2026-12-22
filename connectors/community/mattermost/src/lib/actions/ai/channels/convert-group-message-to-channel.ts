@@ -13,7 +13,7 @@ export const convertGroupMessageToChannelAction = createAction({
   description: 'Converts a group message into a private channel in a team.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Turns a group message (type "G") into a private channel in a team, keeping its members and history. It cannot be converted back. The team must be one all members share, from List Group Message Common Teams.',
     idempotent: false,

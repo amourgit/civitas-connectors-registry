@@ -12,7 +12,7 @@ export const listHabitsAction = createAction({
 	description: 'Lists the habits of the connected account.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists all habits with their ids, names, goals and repeat rules. Use to get the habitId for other habit actions. Read-only.',
 		idempotent: true,

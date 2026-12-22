@@ -12,7 +12,7 @@ export const getFilePublicLinkAction = createAction({
   description: 'Gets a link that opens a file without signing in.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a public link anyone can open without a Mattermost account. Needs public file links enabled on the server, and the file must already be attached to a post. Needs read access to the file\'s channel.',
     idempotent: true,

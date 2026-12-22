@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
-export const serpstatAuth = PieceAuth.SecretText({
+export const serpstatAuth = ConnectorAuth.SecretText({
   displayName: 'API Token',
   description: `You can obtain your API token from your Serpstat account. Go to your Serpstat dashboard and navigate to API settings to get your token.`,
   required: true,

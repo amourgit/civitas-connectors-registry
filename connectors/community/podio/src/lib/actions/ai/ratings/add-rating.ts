@@ -13,7 +13,7 @@ export const addRatingAction = createAction({
   description: 'Rates an object as the connected user, such as liking an item.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the connected user\'s rating of one type on a Podio object, such as a like on an item or a fivestar score; posting again replaces the earlier rating of that type. Podio marks this endpoint deprecated. Remove Rating undoes it.',
     idempotent: true,

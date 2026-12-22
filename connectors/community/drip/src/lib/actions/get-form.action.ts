@@ -12,7 +12,7 @@ export const getFormAction = createAction({
   description: 'Gets one opt-in form by ID.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Drip opt-in form by Form ID with its headline, description, button text and display settings. Read-only and idempotent.',
     idempotent: true,

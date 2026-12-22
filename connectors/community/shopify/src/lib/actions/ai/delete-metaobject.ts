@@ -10,7 +10,7 @@ export const shopifyAiDeleteMetaobject = createAction({
   displayName: 'Delete Metaobject Entry',
   description: 'Permanently delete one metaobject entry.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one metaobject entry. Metafields and other entries that reference it lose that reference. To hide an entry of a publishable type instead, use upsert_metaobject with status DRAFT. Cannot be undone; a repeat call fails because the entry is gone. Needs the write_metaobjects access scope.',
     idempotent: false,

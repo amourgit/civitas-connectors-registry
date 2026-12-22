@@ -14,7 +14,7 @@ export const microsoftTodoListLinkedResourcesAction = createAction({
   description: 'List the linked resources (source links) of a task.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the linked resources of one Microsoft To Do task: links back to the item the task came from, such as an email, ticket or web page, with app name, title, URL and external ID. Identify the task by list ID and task ID from List Tasks. Read-only.',
     idempotent: true,

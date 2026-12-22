@@ -14,7 +14,7 @@ export const microsoftTodoUpdateTaskListAction = createAction({
   description: 'Rename a task list.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Rename a Microsoft To Do task list, identified by its ID from List Task Lists. The built-in "Tasks" and "Flagged email" lists cannot be renamed. Setting the same name again changes nothing.',
     idempotent: true,

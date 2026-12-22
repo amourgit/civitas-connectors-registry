@@ -13,7 +13,7 @@ export const redditSearchUsers = createAction({
   description: 'Searches Reddit users by name.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds Reddit accounts whose username or profile matches a query, returning each `name` (the Username for Get User and List User Content) with karma. Pages with the returned `after` cursor.',
     idempotent: true,

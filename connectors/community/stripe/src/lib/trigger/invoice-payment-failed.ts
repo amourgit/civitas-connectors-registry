@@ -24,7 +24,7 @@ export const stripeInvoicePaymentFailed = createTrigger({
   classification: 'READ',
   displayName: 'Invoice Payment Failed',
   description: 'Fires when paying an invoice fails, e.g. a renewal.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a payment against an invoice fails in Stripe (the invoice.payment_failed event), emitting the affected invoice including the finalization error. An optional customer ID filter narrows firing to one customer. Use to react to failed invoice payments, such as starting a dunning or retry flow.',
   },

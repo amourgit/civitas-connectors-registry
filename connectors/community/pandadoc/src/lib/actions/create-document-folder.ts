@@ -11,7 +11,7 @@ export const createDocumentFolder = createAction({
   displayName: 'Create Document Folder',
   description: 'Creates a folder for documents.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Create a PandaDoc documents folder, at the top level or inside a parent folder ID. Check List Document Folders first: PandaDoc allows duplicate names, so this is not idempotent.',
     idempotent: false,
   },

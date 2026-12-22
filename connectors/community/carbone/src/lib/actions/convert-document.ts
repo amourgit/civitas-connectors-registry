@@ -11,7 +11,7 @@ export const convertDocumentAction = createAction({
   displayName: 'Convert Document',
   description: 'Convert a document to another format (for example DOCX to PDF) with Carbone.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Converts a document file (DOCX, XLSX, PPTX, ODT, HTML and other Carbone formats) to another format such as PDF and returns the converted file. The file is sent without data, so Carbone only converts it and leaves any `{d.}` tags as they are; nothing is stored in Carbone. Each call spends Carbone render credits. Not idempotent: every call generates and stores a new file.',
     idempotent: false,
   },

@@ -14,7 +14,7 @@ export const listContactSkillsAction = createAction({
   description: 'Lists the skills of related contacts, most used first.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the skills set on the profiles of the connected user\'s contacts, most frequently used first, optionally matching a search text.',
     idempotent: true,

@@ -1,7 +1,7 @@
-import { isNil, PieceAuth, tryCatch } from '@civitas/connector-sdk';
+import { isNil, ConnectorAuth, tryCatch } from '@civitas/connector-sdk';
 import { ninetyCommon } from './common/client';
 
-export const ninetyAuth = PieceAuth.SecretText({
+export const ninetyAuth = ConnectorAuth.SecretText({
   displayName: 'Personal Access Token',
   description: `Generate a token in Ninety under **Settings > Developer Settings**.
 

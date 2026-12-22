@@ -12,7 +12,7 @@ export const createDraftCampaignAction = createAction({
   displayName: 'Create Draft Campaign',
   description: 'Creates a draft campaign from hosted HTML content.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a draft email campaign for a Campaign Monitor client, importing its HTML (and optional text) content from public URLs, addressed to the given lists and/or segments, and returns the new campaign ID. The draft is not sent: use Send Campaign afterwards. At least one list or segment is required. Not idempotent: every call creates another draft.',
     idempotent: false,

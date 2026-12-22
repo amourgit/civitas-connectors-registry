@@ -14,7 +14,7 @@ export const getNotificationsAction = createAction({
   description: 'Lists your notifications, grouped by the object they are about.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the connected user\'s Podio notifications, grouped by their context (the item, task, status or conversation they are about), filtered by type, date, viewed or starred state. Limit is capped at 100. Use it to find notification ids and object refs for the other notification actions.',
     idempotent: true,

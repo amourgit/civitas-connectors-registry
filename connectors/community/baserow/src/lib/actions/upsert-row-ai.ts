@@ -14,7 +14,7 @@ export const upsertRowAiAction = createAction({
   displayName: 'Upsert Row',
   description: 'Updates the row matching a key field value, or creates it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up the first row whose match field equals the match value; updates it with the given fields if found, otherwise creates a new row with those fields plus the match value (the match value always wins over the same field in Fields). Use to sync records by a unique key (email, external ID) without duplicates. Idempotent only when the match value is unique in the table — the lookup and write are separate calls, so concurrent calls can still create two rows.',
     idempotent: true,

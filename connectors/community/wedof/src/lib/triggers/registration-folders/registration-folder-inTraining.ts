@@ -8,7 +8,7 @@ export const registrationFolderInTraining = createTrigger({
   classification: 'READ',
   displayName: 'Dossier de formation en formation',
   description: 'Se déclenche quand un dossier de formation passe en formation.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fires when a Wedof training registration folder (dossier de formation) transitions to the 'in training' (en formation) state, meaning the learner has started the training. Emits the full folder record.",
   },
@@ -201,16 +201,7 @@ export const registrationFolderInTraining = createTrigger({
   type: TriggerStrategy.WEBHOOK,
 
   async onEnable(context) {
-    const flows = await context.flows.list();
-    const flow = flows.data.find(
-      (flow) => flow.id === context.flows.current.id
-    );
-    const name = `<a href="${context.webhookUrl
-      .split('/')
-      .slice(0, 3)
-      .join('/')}/projects/${context.project.id}/flows/${
-      context.flows.current.id
-    }">${flow?.version.displayName}</a>`;
+    const name = `Subscription ${context.subscriptionId}`;
 
     await wedofCommon.handleWebhookSubscription(
       ['registrationFolder.inTraining'],

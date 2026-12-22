@@ -17,7 +17,7 @@ export const updateCard = createAction({
   description: 'Updates an existing card.',
   audience: 'human',
   outputSchema: updateCardActionOutputSchema,
-  aiMetadata: { description: 'Updates fields on an existing Trello card identified by card_id, including name, description, due date, labels, position, and archived (closed) state, and can move it to a different list. Use to edit, archive, or relocate a card. Requires card_id; only provided fields change. Repeating with the same inputs converges to the same card state.', idempotent: true },
+  usageHints: { description: 'Updates fields on an existing Trello card identified by card_id, including name, description, due date, labels, position, and archived (closed) state, and can move it to a different list. Use to edit, archive, or relocate a card. Requires card_id; only provided fields change. Repeating with the same inputs converges to the same card state.', idempotent: true },
   propertyGroups: [
     { key: 'card', display: 'section', label: 'Card to Update', icon: 'tag', props: ['card_id', 'board_id'] },
     { key: 'changes', display: 'section', label: 'Changes', icon: 'sliders', props: ['changes_info', 'name', 'description', 'due', 'closed', 'position', 'labels', 'list_id'] },

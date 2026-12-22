@@ -11,7 +11,7 @@ export const updateAccountAction = createAction({
 	displayName: 'Update Account',
 	description: "Updates an account's details and custom fields.",
 	audience: 'human',
-	aiMetadata: { description: 'Updates an existing ActiveCampaign account identified by account ID, changing its name, URL, and/or custom field values. Use when you already have the target account ID and want to modify its details. Idempotent: re-running with the same input leaves the account in the same state.', idempotent: true },
+	usageHints: { description: 'Updates an existing ActiveCampaign account identified by account ID, changing its name, URL, and/or custom field values. Use when you already have the target account ID and want to modify its details. Idempotent: re-running with the same input leaves the account in the same state.', idempotent: true },
 	outputSchema: accountOutputSchema,
 	propertyGroups: [
 		{ key: 'account', display: 'section', label: 'Account to Update', icon: 'users', props: ['accountId', 'emptyFieldsNote'] },

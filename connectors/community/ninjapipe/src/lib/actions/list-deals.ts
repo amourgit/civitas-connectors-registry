@@ -11,7 +11,7 @@ export const listDeals = createAction({
   displayName: 'List Deals',
   description: 'Lists deals one page at a time, or all pages with Return All.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'List NinjaPipe deals, filtered by search text, status or owner. Returns one page (limit 1-100, use nextPage to continue) or every page with Return All (capped at 5,000; hasMore tells when the cap cut it short). Read-only.',
     idempotent: true,
   },

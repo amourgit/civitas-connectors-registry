@@ -12,7 +12,7 @@ export const updateAssetsOnItemAction = createAction({
   displayName: 'Update Files on Item',
   description: 'Sets the files of a file column from existing assets, docs or links.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Set the contents of a file column on a monday.com item from files that already exist: uploaded assets (by asset ID), monday docs (by doc object ID), or links (Google Drive, Dropbox, OneDrive, Box or a plain URL). Use Upload File to upload new file bytes. Safe to retry with the same list.',
     idempotent: true,

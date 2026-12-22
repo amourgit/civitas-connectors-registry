@@ -12,7 +12,7 @@ export const listScheduledPosts = createAction({
   displayName: 'List Scheduled Posts',
   description: 'Get a list of pending scheduled posts',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists pending scheduled posts, optionally filtered to one platform; leave the filter empty for all platforms. Each post has its schedule id, platforms, content and scheduledTime. Use it to find the schedule ID to cancel or publish early. count is the number returned in this response. Read-only and idempotent.',
     idempotent: true,

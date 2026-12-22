@@ -12,7 +12,7 @@ export const listToolsAction = createAction({
 	description: 'Lists the custom tools in the workspace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the custom tools in the workspace with their ids, names, input schema and JavaScript function.',
 		idempotent: true,

@@ -11,7 +11,7 @@ export const getLinkedAccountCalendarExportAction = createAction({
   description: 'Gets how the global calendar is exported to a linked external calendar account.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the export of the global Podio calendar of the connected user to one linked external calendar account: the target calendar, minimum priority and whether tasks are exported. Needs a calendar account linked to the connected Podio user; its id comes from Get Linked Accounts. Use Get Calendar Exports to list every global export.',
     idempotent: true,

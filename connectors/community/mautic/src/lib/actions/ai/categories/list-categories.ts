@@ -13,7 +13,7 @@ export const mauticListCategoriesAction = createAction({
 	description: 'Lists Mautic categories.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists categories with the bundle each one applies to. Category ids are used by emails, segments, campaigns, assets and more. Page with Start and Limit; the response has the total count.',
 		idempotent: true,

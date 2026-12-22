@@ -13,7 +13,7 @@ export const createChannelAction = createAction({
   description: 'Creates a public or private channel in a team.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a public ("O") or private ("P") channel in a team; the connected user becomes its first member. For direct or group messages use Create Direct Channel or Create Group Message. Not idempotent: a taken name in the team fails.',
     idempotent: false,

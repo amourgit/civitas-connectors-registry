@@ -10,7 +10,7 @@ export const findUserAction = createAction({
 	displayName: 'Find User',
 	description: 'Finds users by username, name or email address.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches Jira Data Center/Server users by a keyword (matched against username) and returns the matching accounts. Use to resolve a person to a Jira user before assigning an issue or adding a watcher. Read-only and idempotent.',
 		idempotent: true,

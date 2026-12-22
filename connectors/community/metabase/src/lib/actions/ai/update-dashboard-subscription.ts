@@ -12,7 +12,7 @@ export const updateDashboardSubscriptionAction = createAction({
   description: 'Rename, change or archive a dashboard subscription.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you set on a dashboard subscription. Channels replaces the whole delivery configuration (schedule and recipients), so start from Get Dashboard Subscription. Archive with Archived = Yes.',
     idempotent: true,

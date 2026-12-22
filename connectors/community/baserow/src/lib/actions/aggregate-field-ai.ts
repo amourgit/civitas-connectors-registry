@@ -12,7 +12,7 @@ export const aggregateFieldAiAction = createAction({
   displayName: 'Aggregate Field',
   description: 'Computes an aggregate over one field in a grid view.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Computes one aggregate (sum, average, min, max, median, std dev, variance, decile, distribution, or empty/non-empty/unique counts) over a field across all rows visible in a Baserow grid view. Use for totals and metrics instead of paging through rows. Numeric aggregations need a number field. Requires an Email & Password connection. Read-only and idempotent.',
     idempotent: true,

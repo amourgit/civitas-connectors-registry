@@ -10,7 +10,7 @@ export const scrapeWebPageAction = createAction({
   description: 'Extracts the content of a web page as Markdown.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Fetches a web page and returns its content as Markdown with title, description and the links found on it. Use for reading one page; use supadata_start_web_crawl for a whole site. Read-only.',
     idempotent: true,
   },

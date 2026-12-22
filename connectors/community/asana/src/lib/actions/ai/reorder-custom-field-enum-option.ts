@@ -10,7 +10,7 @@ export const asanaReorderCustomFieldEnumOptionAction = createAction({
   displayName: 'Reorder Custom Field Enum Option',
   description: 'Move an option of an Asana select custom field before or after another option (paid Asana plans only).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves an existing option of a single-select or multi-select custom field so it sits directly before or directly after another option of the same field, and returns the moved option (gid, name, color, enabled). Set exactly one of Before Option GID or After Option GID; read the option gids and current order with Get Custom Field. It only changes the order, never the option itself; use Update Custom Field Enum Option to rename, recolor or disable. Locked fields can only be reordered by the user who locked them. Needs a paid Asana plan. Moving to the same position again converges, so it is safe to retry.',
     idempotent: true,

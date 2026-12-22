@@ -15,7 +15,7 @@ export const shopifyAiCountGiftCards = createAction({
   displayName: 'Count Gift Cards',
   description: 'Count gift cards, optionally filtered.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Counts the store\'s gift cards (enabled, disabled and fully redeemed alike), optionally filtered with search syntax such as "status:enabled". Shopify stops counting at 10,000 by default; precision is AT_LEAST when it did. Use search_gift_cards to see them. Needs the read_gift_cards access scope. Read-only.',
     idempotent: true,

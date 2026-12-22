@@ -12,7 +12,7 @@ export const xeroArchiveContact = createAction({
   displayName: 'Archive Contact',
   description: 'Archives a contact so it no longer appears in contact lists.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Archives a Xero contact by ContactID, hiding it from contact lists and new transactions; Xero does not allow deleting contacts. Xero refuses to archive a contact with outstanding balances or linked repeating invoices (even deleted ones). Idempotent: archiving an already archived contact leaves it archived.',
     idempotent: true,

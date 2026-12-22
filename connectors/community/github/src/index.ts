@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { githubAuthHelpers, GithubAuthValue } from './lib/common/auth-helpers';
 import { githubCreateIssueAction } from './lib/actions/create-issue';
 import { githubUnlockIssueAction } from './lib/actions/unlock-issue';
@@ -101,14 +101,13 @@ import { githubTriggerWorkflowDispatchAction } from './lib/actions/trigger-workf
 
 import { githubAuth } from './lib/auth';
 
-export const github = createPiece({
+export const github = createConnector({
   displayName: 'GitHub',
   description:
     'Developer platform that allows developers to create, store, manage and share their code',
 
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/github.png',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   auth: githubAuth,
   actions: [
     githubCreateIssueAction,

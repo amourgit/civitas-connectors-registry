@@ -29,7 +29,7 @@ export const createMeetingEventAction = createAction({
   displayName: 'Create Meeting Event',
   description: 'Schedule a Zoom, Teams or Meet meeting for Leexi to record.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Leexi meeting event for a Zoom, Teams or Google Meet URL, owned by a Leexi user (user UUID from List Users), with start/end time, organizer email, optional attendees, title, description and direction. Set to_record=yes to have the Leexi assistant join and record it. Requires the write_meeting_events scope and a user with a transcription license. Not idempotent: Leexi rejects a second event with the same meeting URL and start time (409).',
     idempotent: false,

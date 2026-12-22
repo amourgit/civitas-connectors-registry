@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createInbox } from './lib/actions/create-inbox';
 import { getInbox } from './lib/actions/get-inbox';
 import { deleteInbox } from './lib/actions/delete-inbox';
@@ -17,7 +17,7 @@ import { emailBouncedTrigger } from './lib/triggers/email-bounced';
 import { emailSentTrigger } from './lib/triggers/email-sent';
 import { lobstermailCommon } from './lib/common';
 
-export const lobstermailAuth = PieceAuth.SecretText({
+export const lobstermailAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: `To get your LobsterMail API key:
@@ -29,14 +29,13 @@ export const lobstermailAuth = PieceAuth.SecretText({
 Need help? See https://lobstermail.ai/docs`,
 });
 
-export const lobstermail = createPiece({
+export const lobstermail = createConnector({
   displayName: 'LobsterMail',
   description:
     'Email infrastructure for AI agents — create inboxes, send and receive email, search, threads, and webhooks.',
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/lobstermail.png',
   authors: ['ibussieres'],
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   auth: lobstermailAuth,
   actions: [
     createInbox,

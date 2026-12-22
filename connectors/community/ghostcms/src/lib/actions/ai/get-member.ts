@@ -13,7 +13,7 @@ export const ghostGetMember = createAction({
   displayName: 'Get Member',
   description: 'Get a member by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one member by ID with labels, newsletter subscriptions, tiers and paid status. Use Get Member by Email when only the email is known.',
     idempotent: true,

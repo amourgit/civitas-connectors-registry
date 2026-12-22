@@ -10,7 +10,7 @@ export const addContactToAutomationAction = createAction({
 	displayName: 'Add Contact to Automation',
 	description: 'Starts an automation for a contact. Each run starts it again.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Enrolls a contact in an automation. Not safe to repeat: each call starts another run of the automation for the contact.',
 		idempotent: false,
 	},

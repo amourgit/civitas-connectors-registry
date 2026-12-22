@@ -10,7 +10,7 @@ export const searchContacts = createAction({
 	displayName: 'Search Contacts',
 	description: 'Find contacts by name, email, account or title.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Finds Salesforce Contacts matching all the filters you give (name contains, exact email, account id, title contains), newest-modified first; with no filters it lists recent contacts. Use it to get a contact id before Update Contact, Add Contact to Campaign or Create Task; for leads use Search Leads. Returns at most 200 rows (default 50). Read-only; safe to retry.',
 		idempotent: true,

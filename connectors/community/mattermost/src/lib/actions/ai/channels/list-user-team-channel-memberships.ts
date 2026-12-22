@@ -13,7 +13,7 @@ export const listUserTeamChannelMembershipsAction = createAction({
   description: 'Lists a user\'s channel memberships and roles in a team.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns every channel membership of a user in one team, with channel roles, unread counts and notification settings; pass "me" for the connected account. For the channels themselves use List User Team Channels.',
     idempotent: true,

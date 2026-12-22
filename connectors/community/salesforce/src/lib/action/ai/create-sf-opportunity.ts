@@ -10,7 +10,7 @@ export const createSfOpportunity = createAction({
 	displayName: 'Create Opportunity',
 	description: 'Create a new opportunity.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a Salesforce Opportunity with a required Name, Stage and Close Date (YYYY-MM-DD) plus optional account, amount, probability, type, source, next step, owner and price book; custom fields go in Additional Fields. Use Update Opportunity to change one and Add Opportunity Product to add line items (set Price Book ID here or it must be set before adding products). Not idempotent: each call creates a new Opportunity.',
 		idempotent: false,

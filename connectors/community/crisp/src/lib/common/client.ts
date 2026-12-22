@@ -7,14 +7,14 @@ import {
 	HttpRequest,
 	QueryParams,
 } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { crispAuth } from './auth';
 
 
 export const BASE_URL = 'https://api.crisp.chat/v1'
 
 export type CrispApiCallParams = {
-	auth: AppConnectionValueForAuthProperty<typeof crispAuth>;
+	auth: CredentialValueForAuthProperty<typeof crispAuth>;
 	method: HttpMethod;
 	resourceUri: string;
 	query?: Record<string, string | number | string[] | undefined>;

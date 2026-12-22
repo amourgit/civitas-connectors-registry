@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from "@civitas/connector-common";
-import { createPiece, PieceCategory } from "@civitas/connector-sdk";
+import { createConnector, ConnectorCategory } from "@civitas/connector-sdk";
 
 import { imageRouterAiActions } from "./lib/actions/ai";
 import { createImageAction } from "./lib/actions/create-image";
@@ -7,11 +7,10 @@ import { imageToImageAction } from "./lib/actions/image-to-image";
 import { imageRouterAuth } from "./lib/auth";
 import { imageRouterClient } from "./lib/common/client";
 
-export const imageRouter = createPiece({
+export const imageRouter = createConnector({
   displayName: "ImageRouter",
   auth: imageRouterAuth,
-  minimumSupportedRelease: '0.88.2',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   description: "Generate images with any model available on ImageRouter.",
   logoUrl: "https://cdn.activepieces.com/pieces/image-router.png",
   authors: ["onyedikachi-david"],

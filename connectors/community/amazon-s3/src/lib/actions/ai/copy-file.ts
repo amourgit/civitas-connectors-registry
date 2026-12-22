@@ -13,7 +13,7 @@ export const amazonS3CopyFile = createAction({
 	description: 'Copies a file to another key in the connected bucket.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Copies a file to a new key in the connected S3 bucket, keeping its content type and metadata; a file already at the destination key is replaced. To restore an old version, pass its version id from List File Versions and the same key as destination. Files over 5 GB cannot be copied in one call and fail with the S3 error.',
 		idempotent: true,

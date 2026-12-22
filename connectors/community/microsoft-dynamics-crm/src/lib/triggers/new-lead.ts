@@ -10,7 +10,7 @@ export const newLeadTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Lead',
   description: 'Triggers when a new lead is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once per new Dynamics 365 lead, with its main fields.',
   },
   props: {},
@@ -34,7 +34,7 @@ export const newLeadTrigger = createTrigger({
       client: makeClient(context.auth),
       store: context.store,
       config: CONFIG,
-      isRepublish: context.isRepublish,
+      isResubscribe: context.isResubscribe,
     });
   },
   async onDisable(context) {

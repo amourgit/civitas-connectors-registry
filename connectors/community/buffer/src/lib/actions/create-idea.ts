@@ -17,7 +17,7 @@ export const createIdea = createAction({
   displayName: 'Create Idea',
   description: "Save a new idea to your Buffer Idea Bank.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Saves a new idea (title, text and/or image URLs) to a Buffer organization\'s Ideas board for later; it does not schedule or publish anything (use Create a Post for that). Organization ID comes from List Organizations; Idea Group is an optional board column ID from List Idea Groups. At least a title, text or one image is required. Ideas cannot be edited or deleted through the API, and each call creates a new idea.',
     idempotent: false,

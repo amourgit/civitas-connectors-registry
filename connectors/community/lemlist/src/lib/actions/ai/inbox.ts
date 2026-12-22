@@ -14,7 +14,7 @@ export const getContactMessagesAction = createAction({
   displayName: 'Get Contact Messages',
   description: 'Returns the inbox conversation with a contact.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the messages exchanged with one contact (contact ID ctc_...) in the lemlist inbox: emails, LinkedIn and other messages with type, date, subject and body. Limit 1-100 (default 50) and Skip for paging; has_more=true means call again with Skip + Limit. Does not mark the conversation as read. Read-only.',
     idempotent: true,
@@ -53,7 +53,7 @@ export const sendInboxEmailAction = createAction({
   displayName: 'Send Inbox Email',
   description: 'Sends a real email to a contact from a lemlist mailbox.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a real email right away from a connected lemlist mailbox to a contact or lead, or replies in an existing thread with Reply To Activity ID (reuses its subject and CC). The email cannot be recalled. Only send when the user approved the recipient and the text. Sender user ID, sender email and mailbox ID come from Get Campaign (senders) or Get Team. Not idempotent: each run sends another email.',
     idempotent: false,
@@ -113,7 +113,7 @@ export const listLabelsAction = createAction({
   displayName: 'List Inbox Labels',
   description: 'Lists the inbox labels of the team.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every lemlist inbox label of the team (ID, name, color). Returns all labels in one call. Read-only.',
     idempotent: true,
   },
@@ -137,7 +137,7 @@ export const createLabelAction = createAction({
   displayName: 'Create Inbox Label',
   description: 'Creates an inbox label.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new inbox label for the team. Fails with a conflict when a label with this name exists (check List Inbox Labels first). Not idempotent.',
     idempotent: false,

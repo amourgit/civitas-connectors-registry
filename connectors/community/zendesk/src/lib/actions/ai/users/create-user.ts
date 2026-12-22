@@ -13,7 +13,7 @@ export const zendeskCreateUser = createAction({
   description: 'Create an end user, agent or admin.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one user; role defaults to end user. Fails with 422 when the email or external ID already belongs to a user, so use Create or Update User to avoid duplicates, or Search Users first. Not idempotent.',
     idempotent: false,

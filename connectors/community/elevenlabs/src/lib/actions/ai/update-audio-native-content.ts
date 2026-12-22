@@ -13,7 +13,7 @@ export const updateAudioNativeContent = createAction({
   description: 'Replace the article of an Audio Native project',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Replaces the article content of an Audio Native project with an uploaded file, optionally regenerating and publishing the audio. Re-applying the same file gives the same result.',
     idempotent: true,
   },

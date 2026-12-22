@@ -11,7 +11,7 @@ export const createCustomerAction = createAction({
   description: 'Create a customer in Sage Intacct.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a customer record in Sage Intacct. name is required. customer_id is the customer ID; leave it empty only when the company auto-numbers customers. status is "active" or "inactive". The optional contact fields fill the customer default contact (print_as defaults to name). Returns the saved customer with its key (record number) and id. Not idempotent: a repeat call with the same customer_id fails as a duplicate, and without an ID it creates another customer.',
     idempotent: false,

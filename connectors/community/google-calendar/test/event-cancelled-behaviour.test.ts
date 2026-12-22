@@ -1,5 +1,5 @@
 import { HttpError, HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType, Store } from '@civitas/connector-sdk';
+import { CredentialType, Store } from '@civitas/connector-sdk';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { eventCancelled as trigger } from '../src/lib/triggers/event-cancelled';
 
@@ -171,8 +171,8 @@ describe('Event Cancelled behaviour: whole calendar', () => {
     const { store } = memoryStore();
     await trigger.onEnable(hookContext({ store }));
     deleteEvent({ id: 'a' });
-    await trigger.onDisable(hookContext({ store, isRepublish: true }));
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onDisable(hookContext({ store, isResubscribe: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
     expect(await poll({ store })).toEqual(['a']);
 
     deleteEvent({ id: 'b' });
@@ -189,7 +189,7 @@ describe('Event Cancelled behaviour: whole calendar', () => {
     data.set('lastPoll', JSON.stringify(Date.parse(eventById({ id: 'fired-before' }).updated ?? '')));
     deleteEvent({ id: 'missed' });
 
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
 
     expect(await poll({ store })).toEqual(['missed']);
     expect(await poll({ store })).toEqual([]);
@@ -205,7 +205,7 @@ describe('Event Cancelled behaviour: whole calendar', () => {
     deleteEvent({ id: 'cancelled-today' });
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
 
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('were skipped and will not fire'));
 
     expect(await poll({ store })).toEqual(['cancelled-today']);
@@ -325,7 +325,7 @@ describe('Event Cancelled behaviour: one specific event', () => {
     const { store, data } = memoryStore();
     data.set('lastPoll', JSON.stringify(clock));
     deleteEvent({ id: 'pinned' });
-    await trigger.onEnable(hookContext({ store, pinned: 'pinned', isRepublish: true }));
+    await trigger.onEnable(hookContext({ store, pinned: 'pinned', isResubscribe: true }));
     expect(await poll({ store, pinned: 'pinned' })).toEqual(['pinned']);
     expect(await poll({ store, pinned: 'pinned' })).toEqual([]);
   });
@@ -516,15 +516,15 @@ function memoryStore(): { store: Store; data: Map<string, string> } {
   return { store, data };
 }
 
-function hookContext({ store, isRepublish, reasons, pinned }: { store: Store; isRepublish?: boolean; reasons?: string[]; pinned?: string }): Parameters<typeof trigger.run>[0] {
-  return Reflect.apply(fakeContext, undefined, [{ store, isRepublish, reasons, pinned }]);
+function hookContext({ store, isResubscribe, reasons, pinned }: { store: Store; isResubscribe?: boolean; reasons?: string[]; pinned?: string }): Parameters<typeof trigger.run>[0] {
+  return Reflect.apply(fakeContext, undefined, [{ store, isResubscribe, reasons, pinned }]);
 }
 
-function fakeContext({ store, isRepublish, reasons, pinned }: { store: Store; isRepublish?: boolean; reasons?: string[]; pinned?: string }) {
+function fakeContext({ store, isResubscribe, reasons, pinned }: { store: Store; isResubscribe?: boolean; reasons?: string[]; pinned?: string }) {
   return {
     store,
-    isRepublish,
-    auth: { type: AppConnectionType.OAUTH2, access_token: 'token-123', data: {} },
+    isResubscribe,
+    auth: { type: CredentialType.OAUTH2, access_token: 'token-123', data: {} },
     propsValue: {
       calendar_id: 'primary',
       specific_event: pinned !== undefined,

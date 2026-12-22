@@ -18,7 +18,7 @@ export const searchWeb = createAction({
         { key: 'read', display: 'section', label: 'Read result pages', icon: 'file', props: ['readInfo', 'scrapeFormats', 'onlyMainContent', 'proxy', 'maxCharacters'] },
     ],
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Runs a web search and returns ranked results (title, URL, snippet) from web, news and/or image sources, optionally scraping each result page into markdown (each page cut to Maximum Characters, default 100000). Use to find pages about a topic before reading them; to read one known URL use Smart Scrape. The result count per source is capped by the Browserless plan (Free 3, Starter 10, Scale 20). Read-only and safe to retry.',
         idempotent: true,

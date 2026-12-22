@@ -14,7 +14,7 @@ export const zohoDeskUpdateEventAction = createAction({
 	description: 'Updates fields on an event.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates only the fields you set on one event; the rest keep their current values.',
 		idempotent: true,

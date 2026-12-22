@@ -13,7 +13,7 @@ export const redditListPostFlairs = createAction({
   description: 'Lists the post flair templates available in a subreddit.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists a subreddit\'s post flair templates. Each `id` is the Flair ID for Create Post, Crosspost and Set Post Flair; `text_editable` tells whether custom text is allowed and `mod_only` whether only moderators can use it. Fails with 403 when the subreddit does not let users pick flair.',
     idempotent: true,

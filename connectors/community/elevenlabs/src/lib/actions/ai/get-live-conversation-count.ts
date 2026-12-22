@@ -12,7 +12,7 @@ export const getLiveConversationCount = createAction({
   description: 'Count the conversations happening now',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns how many conversations are live right now, optionally for one agent.',
     idempotent: true,
   },

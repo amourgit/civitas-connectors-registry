@@ -11,7 +11,7 @@ export default createAction({
   displayName: 'Create Folder (by Parent ID)',
   description: 'Creates a folder, with the parent given by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a folder and returns it with its ID. Give parent_folder_id (from List Folders) to nest it; the step fails if that parent does not exist. Creates a new folder on every call, even with the same name, so it is not idempotent: call List Folders first to reuse an existing one. Needs an API key in the Pastefy connection.',
     idempotent: false,
   },

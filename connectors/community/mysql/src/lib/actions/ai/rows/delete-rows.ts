@@ -12,7 +12,7 @@ export const deleteRowsAi = createAction({
   description: 'Permanently deletes every row that matches the filters, up to a safety limit.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes all rows matching every filter (at least one filter required); this cannot be undone. Runs in a transaction and deletes nothing if more than Max Rows match; check with Count Rows first. Not idempotent: a repeat may delete rows added since.',
     idempotent: false,
   },

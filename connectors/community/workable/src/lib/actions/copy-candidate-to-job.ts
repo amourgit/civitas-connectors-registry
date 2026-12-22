@@ -14,7 +14,7 @@ export const copyCandidateToJob = createAction({
   displayName: 'Copy Candidate to Job',
   description: 'Copies a candidate to another job. The original stays where it is.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Copy a Workable candidate into another job (target job shortcode from List Jobs), optionally into a stage slug, on behalf of a hiring-team member. The original candidate is unchanged. Workable refuses a second copy into the same job.',
     idempotent: false,

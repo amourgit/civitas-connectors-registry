@@ -13,7 +13,7 @@ export const getSession = createAction({
   displayName: 'Get Session',
   description: 'Retrieve a specific session by ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Fetch a single Hedy meeting session by its ID (must be prefixed with "sess_"). Use when you already have a session ID and need its details. Read-only and idempotent.',
     idempotent: true,
   },

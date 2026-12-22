@@ -12,7 +12,7 @@ export const cloudinaryListResourceTypes = createAction({
   description: 'Lists the resource types (image, video, raw) that exist in the product environment.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns which resource types (image, video, raw) currently hold assets in this Cloudinary product environment. Use before listing or searching to know which resource_type values are worth querying.',
     idempotent: true,

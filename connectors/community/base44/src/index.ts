@@ -1,6 +1,6 @@
-import { createPiece } from "@civitas/connector-sdk";
+import { createConnector } from "@civitas/connector-sdk";
 import { base44Auth } from "./lib/common/client";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createEntity } from "./lib/actions/create-entity";
 import { findOrCreateEntity } from "./lib/actions/find-or-create-entity";
 import { findEntity } from "./lib/actions/find-entity";
@@ -10,13 +10,12 @@ import { updateEntityRecord } from "./lib/actions/update-entity-record";
 import { deleteEntityRecord } from "./lib/actions/delete-entity-record";
 import { listEntityRecords } from "./lib/actions/list-entity-records";
 
-export const base44 = createPiece({
+export const base44 = createConnector({
   displayName: "Base44",
   description: "Build and manage custom apps with databases and entities",
   auth: base44Auth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/base44.png",
-  categories: [PieceCategory.DEVELOPER_TOOLS, PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS, ConnectorCategory.PRODUCTIVITY],
   authors: ["onyedikachi-david", "OdaiAhmed99"],
   actions: [
     createEntity,

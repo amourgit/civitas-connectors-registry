@@ -59,11 +59,11 @@ describe('wave 2: metadata', () => {
   const names = new Set(wave2Cases.map((c) => c.action.name));
   const actions = Object.values(gitlab.actions()).filter((a) => names.has(a.name));
 
-  it('every wave-2 action is ai with aiMetadata and an outputSchema', () => {
+  it('every wave-2 action is ai with usageHints and an outputSchema', () => {
     for (const action of actions) {
       expect(action.audience, action.name).toBe('ai');
-      expect(action.aiMetadata?.description, action.name).toBeTruthy();
-      expect(typeof action.aiMetadata?.idempotent, action.name).toBe('boolean');
+      expect(action.usageHints?.description, action.name).toBeTruthy();
+      expect(typeof action.usageHints?.idempotent, action.name).toBe('boolean');
       expect(action.outputSchema, action.name).toBeDefined();
     }
   });
@@ -80,12 +80,12 @@ describe('wave 2: metadata', () => {
     expect(byName['get_project'].classification).toBe('READ');
   });
 
-  it('aiMetadata only names actions that agents can see', () => {
+  it('usageHints only names actions that agents can see', () => {
     const all = Object.values(gitlab.actions());
     const hidden = all.filter((a) => a.audience === 'human').map((a) => a.displayName);
     for (const action of actions) {
       for (const name of hidden) {
-        expect(action.aiMetadata?.description?.includes(name), `${action.name} names ${name}`).toBe(false);
+        expect(action.usageHints?.description?.includes(name), `${action.name} names ${name}`).toBe(false);
       }
     }
   });

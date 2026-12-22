@@ -9,7 +9,7 @@ export const findCompany = createAction({
   description:
     'Finds a company by website domain or by name and returns its LinkedIn company URL. Fill exactly one of the two. Costs 2 credits. Fails with an error when no company matches.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up one company by exactly one of domain (bare domain such as "activepieces.com") or company_name, and returns li_company_url and li_company_id. Costs 2 credits per call. When no company matches, the step fails with a Captain Data error (424 STATUS_404) rather than returning an empty result. Pass li_company_id to Find Company Employees as company_id, or li_company_url to Enrich Company.',
     idempotent: true,

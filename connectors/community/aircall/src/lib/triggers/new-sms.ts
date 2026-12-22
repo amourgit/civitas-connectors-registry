@@ -11,7 +11,7 @@ export const newSms = createTrigger({
   classification: 'READ',
   displayName: 'New SMS',
   description: 'Triggers when a new SMS message is received.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an inbound SMS message is received in Aircall (the message.received webhook event), emitting the message body, direction, sender/recipient numbers, the Aircall number, and the matched contact.',
   },
   props: {},

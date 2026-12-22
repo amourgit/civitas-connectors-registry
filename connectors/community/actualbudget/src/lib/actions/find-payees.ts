@@ -11,7 +11,7 @@ export const findPayees = createAction({
   description:
     'Finds payees whose name contains the search text (all payees when empty).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds payees by case-insensitive name substring; empty search returns all payees. Each payee has id, name, category (default category ID or null) and transfer_acct (set when the payee is a transfer to that account). Use it to get a payee ID for Find Transactions or Update Transaction. Read-only and idempotent.',
     idempotent: true,

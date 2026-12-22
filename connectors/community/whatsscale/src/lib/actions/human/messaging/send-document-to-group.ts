@@ -15,7 +15,7 @@ export const sendDocumentToGroupAction = createAction({
   displayName: 'Send a Document to a Group',
   description: 'Send a document to a WhatsApp group selected from the dropdown.',
   audience: 'human',
-  aiMetadata: { description: 'Sends a document/file to a WhatsApp group whose chat ID is chosen from the session group list, with an optional display filename and caption. Pick this when the recipient is a known group; use the manual-entry, contact, CRM-contact, or channel variants for other recipient types. Takes either a directly downloadable document URL or a file from a previous step. Not idempotent: each call delivers another document.', idempotent: false },
+  usageHints: { description: 'Sends a document/file to a WhatsApp group whose chat ID is chosen from the session group list, with an optional display filename and caption. Pick this when the recipient is a known group; use the manual-entry, contact, CRM-contact, or channel variants for other recipient types. Takes either a directly downloadable document URL or a file from a previous step. Not idempotent: each call delivers another document.', idempotent: false },
   outputSchema: sendMessageResultOutputSchema,
   props: {
     session: whatsscaleProps.session,

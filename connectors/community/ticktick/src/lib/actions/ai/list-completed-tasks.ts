@@ -13,7 +13,7 @@ export const listCompletedTasksAction = createAction({
 	description: 'Lists completed TickTick tasks within a completion time range.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns at most 200 completed tasks, filtered by projectIds and by completion time (startDate/endDate). Use to review what was finished; use ticktick_list_tasks for open tasks. Read-only.',
 		idempotent: true,

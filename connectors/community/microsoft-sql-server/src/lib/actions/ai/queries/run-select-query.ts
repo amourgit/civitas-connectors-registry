@@ -12,7 +12,7 @@ export const runSelectQuery = createAction({
   description: 'Runs a read-only SELECT query and returns up to a limit of rows.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Runs one SELECT query (optionally starting with WITH) inside a transaction that is always rolled back, and returns up to Limit rows of its first result set, with has_more when it produced more. Statements that write, execute procedures or change settings are rejected. Pass dynamic values as @name placeholders in Parameters. Use for joins and aggregates Find Rows cannot express; use Run Query to change data. Read-only.',
     idempotent: true,
   },

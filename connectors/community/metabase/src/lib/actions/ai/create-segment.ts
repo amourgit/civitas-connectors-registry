@@ -11,7 +11,7 @@ export const createSegmentAction = createAction({
   description: 'Create a segment (named filter) on a table.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a segment: a named filter on a table that users can reuse. Needs an admin key. Each call creates a new segment.',
     idempotent: false,

@@ -8,7 +8,7 @@ export default createAction({
   displayName: 'Get Saved Tracks',
   description: 'Retrieves the list of saved tracks for the current user',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Lists the tracks in the current user's Liked Songs, newest first. For saved albums, shows or episodes use Get Saved Items instead. By default returns one page (limit/offset); enable All to page through every saved track (up to 5,000) in one call. Read-only and repeatable.",
     idempotent: true,
   },

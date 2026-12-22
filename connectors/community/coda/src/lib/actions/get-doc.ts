@@ -12,7 +12,7 @@ export const getDocAction = createAction({
 	displayName: 'Get Doc',
 	description: 'Gets the details of a doc: name, owner, links, folder, workspace and size.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns one Coda doc\'s metadata (name, owner, browser link, folder, workspace, page/table/row counts) by doc ID or link. Use to check a doc exists or to get its link; it does not return page text (use Get Page Content). Read-only and idempotent.',
 		idempotent: true,
 	},

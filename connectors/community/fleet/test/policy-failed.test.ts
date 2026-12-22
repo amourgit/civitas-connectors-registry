@@ -66,7 +66,7 @@ describe('policy failing on host trigger', () => {
     vi.spyOn(httpClient, 'sendRequest').mockImplementation(fakeFleet({ failing }));
     const store = memoryStore();
 
-    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isRepublish: undefined });
+    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isResubscribe: undefined });
     expect(await store.get(policyFailingPolling.STATE_KEY)).toEqual({ policyId: POLICY_ID, cursor: 0, ids: '1,1' });
 
     expect(await poll({ store })).toEqual([]);
@@ -83,11 +83,11 @@ describe('policy failing on host trigger', () => {
     failing.add(2);
     expect(await firedIds({ store })).toEqual([2]);
 
-    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isRepublish: true });
+    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isResubscribe: true });
     expect(await poll({ store })).toEqual([]);
 
     failing.add(4);
-    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isRepublish: true });
+    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isResubscribe: true });
     expect(await firedIds({ store })).toEqual([4]);
   });
 
@@ -95,7 +95,7 @@ describe('policy failing on host trigger', () => {
     const failing = new Set<number>();
     vi.spyOn(httpClient, 'sendRequest').mockImplementation(fakeFleet({ failing }));
     const store = memoryStore();
-    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isRepublish: undefined });
+    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isResubscribe: undefined });
     range({ from: 1, to: 2500 }).forEach((id) => failing.add(id));
     const seen: number[] = [];
     for (let i = 0; i < 4; i++) {
@@ -108,7 +108,7 @@ describe('policy failing on host trigger', () => {
     const failing = new Set<number>(range({ from: 1, to: 2300 }));
     vi.spyOn(httpClient, 'sendRequest').mockImplementation(fakeFleet({ failing }));
     const store = memoryStore();
-    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isRepublish: undefined });
+    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isResubscribe: undefined });
     expect(await storedIds({ store })).toEqual(range({ from: 1, to: 2300 }));
     expect(await storedCursor({ store })).toBe(0);
     expect(await poll({ store })).toEqual([]);
@@ -127,7 +127,7 @@ describe('policy failing on host trigger', () => {
     vi.spyOn(httpClient, 'sendRequest').mockImplementation(fakeFleet({ failing }));
     const store = memoryStore();
     await store.put(policyFailingPolling.STATE_KEY, { policyId: 99, cursor: 1234, ids: policyFailingPolling.encodeIds([1, 2]) });
-    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isRepublish: false });
+    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isResubscribe: false });
     const late = range({ from: 2052, to: 2061 });
     late.forEach((id) => failing.add(id));
     const seen: number[] = [];
@@ -141,7 +141,7 @@ describe('policy failing on host trigger', () => {
     const failing = new Set<number>(range({ from: 1, to: 9000 }));
     const spy = vi.spyOn(httpClient, 'sendRequest').mockImplementation(fakeFleet({ failing }));
     const store = memoryStore();
-    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isRepublish: undefined });
+    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isResubscribe: undefined });
     expect(spy).toHaveBeenCalledTimes(19);
     expect(spy.mock.calls[1][0].queryParams).toMatchObject({ after: '500', per_page: '500', order_direction: 'asc' });
     spy.mockClear();
@@ -153,7 +153,7 @@ describe('policy failing on host trigger', () => {
     const failing = new Set<number>(range({ from: 1, to: 2600 }));
     vi.spyOn(httpClient, 'sendRequest').mockImplementation(fakeFleet({ failing }));
     const store = memoryStore();
-    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isRepublish: undefined });
+    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isResubscribe: undefined });
     expect(await poll({ store })).toEqual([]);
     expect(await storedCursor({ store })).toBe(2000);
     failing.delete(1500);
@@ -176,7 +176,7 @@ describe('policy failing on host trigger', () => {
     const failing = new Set<number>(range({ from: 1, to: 50010 }));
     vi.spyOn(httpClient, 'sendRequest').mockImplementation(fakeFleet({ failing }));
     const store = memoryStore();
-    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isRepublish: undefined });
+    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isResubscribe: undefined });
     expect((await storedIds({ store })).length).toBe(50000);
     expect(JSON.stringify(await store.get(policyFailingPolling.STATE_KEY)).length).toBeLessThan(512 * 1024);
     const seen: number[] = [];
@@ -204,19 +204,19 @@ describe('policy failing on host trigger', () => {
     const failing = new Set<number>([1, 2, 3]);
     vi.spyOn(httpClient, 'sendRequest').mockImplementation(fakeFleet({ failing }));
     const store = memoryStore();
-    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isRepublish: undefined });
+    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isResubscribe: undefined });
     failing.delete(2);
     expect(await poll({ store })).toEqual([]);
     expect(await storedIds({ store })).toEqual([1, 3]);
   });
 
-  it('a changed-input publish (isRepublish false) re-baselines without firing', async () => {
+  it('a changed-input publish (isResubscribe false) re-baselines without firing', async () => {
     const failing = new Set<number>([1]);
     vi.spyOn(httpClient, 'sendRequest').mockImplementation(fakeFleet({ failing }));
     const store = memoryStore();
-    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isRepublish: undefined });
+    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isResubscribe: undefined });
     failing.add(5);
-    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isRepublish: false });
+    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isResubscribe: false });
     expect(await poll({ store })).toEqual([]);
   });
 
@@ -233,7 +233,7 @@ describe('policy failing on host trigger', () => {
     const failing = new Set<number>();
     vi.spyOn(httpClient, 'sendRequest').mockImplementation(fakeFleet({ failing, policyName: null }));
     const store = memoryStore();
-    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isRepublish: undefined });
+    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isResubscribe: undefined });
     [9, 3, 6].forEach((id) => failing.add(id));
     const fired = await poll({ store });
     expect(fired.map((event) => event.host.id)).toEqual([3, 6, 9]);
@@ -252,7 +252,7 @@ describe('policy failing on host trigger', () => {
     const failing = new Set<number>(range({ from: 1, to: 2300 }));
     const spy = vi.spyOn(httpClient, 'sendRequest').mockImplementation(fakeFleet({ failing }));
     const store = memoryStore();
-    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isRepublish: undefined });
+    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isResubscribe: undefined });
     const before = await store.get(policyFailingPolling.STATE_KEY);
     spy.mockRejectedValue(new HttpError({}, { status, responseBody: { message: 'busy' } }));
     await expect(poll({ store })).rejects.toThrow();
@@ -262,7 +262,7 @@ describe('policy failing on host trigger', () => {
   it('a server that ignores the after cursor fails loudly instead of looping', async () => {
     vi.spyOn(httpClient, 'sendRequest').mockImplementation(fakeFleet({ failing: new Set(range({ from: 1, to: 1200 })), ignoreAfter: true }));
     const store = memoryStore();
-    await expect(policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isRepublish: undefined })).rejects.toThrow('ignored the "after" host cursor');
+    await expect(policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isResubscribe: undefined })).rejects.toThrow('ignored the "after" host cursor');
   });
 
   it('test() returns the newest failing hosts first', async () => {
@@ -277,7 +277,7 @@ describe('policy failing on host trigger', () => {
     const healthy = fakeFleet({ failing });
     const spy = vi.spyOn(httpClient, 'sendRequest').mockImplementation(healthy);
     const store = memoryStore();
-    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isRepublish: undefined });
+    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isResubscribe: undefined });
     const before = await store.get(policyFailingPolling.STATE_KEY);
     failing.add(5);
     spy.mockImplementation(async (req) => {
@@ -297,7 +297,7 @@ describe('policy failing on host trigger', () => {
   it('a poll with nothing new does not look up the policy name', async () => {
     const spy = vi.spyOn(httpClient, 'sendRequest').mockImplementation(fakeFleet({ failing: new Set([1, 2]) }));
     const store = memoryStore();
-    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isRepublish: undefined });
+    await policyFailingPolling.enableState({ auth, store, policyId: POLICY_ID, isResubscribe: undefined });
     expect(await poll({ store })).toEqual([]);
     expect(spy.mock.calls.some((call) => call[0].url.endsWith(`/policies/${POLICY_ID}`))).toBe(false);
   });

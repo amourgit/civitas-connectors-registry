@@ -28,7 +28,7 @@ export const listUsersAction = createAction({
 	description: 'Lists or searches the members of a workspace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the members of a Clockify workspace, optionally filtered by email, name, status, project, user groups or roles. Use it to find a user ID by email or name. Returns one page; ask for the next page while count equals the page size.',
 		idempotent: true,

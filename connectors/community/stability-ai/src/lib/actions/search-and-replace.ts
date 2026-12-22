@@ -11,7 +11,7 @@ export const searchAndReplace = createAction({
   displayName: 'Search and Replace',
   description: 'Replace an object in an image by describing it, no mask needed (5 credits).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds the object named in Search Prompt and replaces it with what the English Prompt describes, without a mask; costs 5 credits. To change only its color use Search and Recolor; to work with a hand-drawn mask use Inpaint. Each call is charged.',
     idempotent: false,

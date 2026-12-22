@@ -14,7 +14,7 @@ export const zohoDeskFindDuplicateProductsAction = createAction({
 	description: 'Finds products with the same name.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Finds existing products whose name matches Product Name; use it before Create Product to avoid duplicates.',
 		idempotent: true,

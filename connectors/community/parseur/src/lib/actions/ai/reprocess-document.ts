@@ -12,7 +12,7 @@ export const reprocessDocumentAction = createAction({
   description: 'Runs parsing again on a document.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Parses an existing Parseur document again, e.g. after its mailbox\'s fields or templates changed. Uses credits and re-sends the result to the mailbox\'s webhooks and exports. Asynchronous: read the new result later with Get Document.',
     idempotent: false,

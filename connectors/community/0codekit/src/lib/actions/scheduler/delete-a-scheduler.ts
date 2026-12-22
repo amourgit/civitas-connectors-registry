@@ -11,7 +11,7 @@ export const deleteASchedulerAction = createAction({
     displayName: 'Delete a Scheduler',
     description: 'Stop a 0CodeKit scheduler so it no longer calls its webhook.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Delete a scheduler task, identified by its task_id from Create a Scheduler or List Schedulers, so its webhook is no longer called. Cannot be undone. Fails if the task no longer exists.',
         idempotent: false,

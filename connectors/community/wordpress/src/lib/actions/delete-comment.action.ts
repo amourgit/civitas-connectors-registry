@@ -11,7 +11,7 @@ export const deleteCommentAction = createAction({
   displayName: 'Delete Comment Permanently',
   description: 'Permanently deletes a comment, skipping the trash. This cannot be undone.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a WordPress comment, bypassing the trash; it cannot be restored. Use moderate_comment with "trash" or "spam" when the comment may need to come back. A repeat call fails because the comment no longer exists.',
     idempotent: false,

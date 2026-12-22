@@ -2,7 +2,7 @@ import dayjs from 'dayjs';
 
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import {
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	Property,
 	StaticPropsValue,
 	TriggerStrategy,
@@ -29,7 +29,7 @@ const props = {
 };
 
 const polling: Polling<
-	AppConnectionValueForAuthProperty<typeof workdayAuth>,
+	CredentialValueForAuthProperty<typeof workdayAuth>,
 	StaticPropsValue<typeof props>
 > = {
 	strategy: DedupeStrategy.TIMEBASED,
@@ -52,7 +52,7 @@ export const runWqlQueryTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Run WQL Query',
 	description: 'Triggers when new records are returned by a Workday Query Language (WQL) query.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a custom Workday Query Language (WQL) query returns rows newer than the last poll, judged by a caller-named date/timestamp field. General-purpose change detector for any Workday dataset; use when no dedicated trigger fits. The query must select a date column and you must name it in the Date Field input.',
 	},

@@ -12,7 +12,7 @@ export const newDealNoteTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Deal Note',
 	description: 'Triggers when a note is added to a deal.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a note is added to a deal. The payload includes the note text and the associated deal.',
 	},
 	outputSchema: dealNoteTriggerOutputSchema,

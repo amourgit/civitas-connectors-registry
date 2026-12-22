@@ -13,7 +13,7 @@ export const cloudinaryDeleteTransformation = createAction({
   description: 'Deletes a named transformation.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Deletes a named transformation; URLs using t_<name> stop generating new derived assets. Optionally invalidates already-derived copies on the CDN.',
     idempotent: false,
   },

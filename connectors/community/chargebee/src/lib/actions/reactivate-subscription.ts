@@ -12,7 +12,7 @@ export const reactivateSubscription = createAction({
   displayName: 'Reactivate Subscription',
   description: 'Reactivate a cancelled Chargebee subscription.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reactivate a cancelled Chargebee subscription by ID so billing resumes; Chargebee may raise an invoice and charge the customer immediately. Use only for subscriptions in cancelled status (check with Get Subscription first). Not idempotent: Chargebee rejects a second call because the subscription is no longer cancelled.',
     idempotent: false,

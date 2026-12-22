@@ -11,7 +11,7 @@ export const findAccountsAction = createAction({
   displayName: 'Find CRM Accounts',
   description: 'Searches CRM contacts and organizations.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Flowlu CRM accounts by text (matches names and other text fields) and optional filters for account type, owner and active state, returning one page of matching contacts/organizations with has_more for paging. Use to find an account ID before getting, updating, linking or deleting it, or to check for duplicates before creating one. Read-only and idempotent.',
     idempotent: true,

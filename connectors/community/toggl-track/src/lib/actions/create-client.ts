@@ -12,7 +12,7 @@ export const createClient = createAction({
   displayName: 'Create Client',
   description: 'Create a new client in a workspace.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a client in a workspace. Needs the workspace and a name; notes and external reference are saved on Classic only. Returns the new client. A retry creates a duplicate.',
     idempotent: false,

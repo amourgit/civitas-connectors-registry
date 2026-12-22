@@ -12,7 +12,7 @@ export const getMembers = createAction({
   displayName: 'Get Members',
   description: 'Lists members of the hiring team, one page at a time.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List Workable account members (hiring team users) with ID, name, email and role. Filter by role, job shortcode, email or exact name. Returns one page; when hasMore is true pass nextCursor as Cursor. Use to find the acting member ID that moving, rating, commenting and disqualifying need. Read-only.',
     idempotent: true,

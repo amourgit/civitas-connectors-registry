@@ -12,7 +12,7 @@ export const deleteMilestoneAction = createAction({
   description: 'Permanently deletes a project milestone.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a GitLab project milestone by its global id and unsets it on every issue and merge request; it cannot be restored. Requires the Planner, Reporter or higher role. A second call fails with not found. Use Update Milestone to close it instead.',
     idempotent: false,
   },

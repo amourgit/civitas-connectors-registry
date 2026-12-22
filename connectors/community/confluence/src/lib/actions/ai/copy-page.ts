@@ -13,7 +13,7 @@ export const copyPageAction = createAction({
 	description: 'Copies a page to a space, under a parent page, or over an existing page.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Copies a single Confluence page (not its children) to the root of a space (by space key), under a parent page, or over an existing page (replacing its content). Optionally copies attachments, labels, permissions and properties. Not idempotent: each call creates another copy.',
 		idempotent: false,

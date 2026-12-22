@@ -12,7 +12,7 @@ export const githubGetRepositoryAction = createAction({
   displayName: 'Get Repository (Agent)',
   description: 'Fetches metadata for a single repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single repository (GET /repos/{owner}/{repo}) including its default_branch, visibility, and your permissions. Use to discover the default branch before file or branch operations. Read-only and idempotent.',
     idempotent: true,

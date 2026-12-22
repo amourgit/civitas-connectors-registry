@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const luxuryPresenceAuth = PieceAuth.SecretText({
+export const luxuryPresenceAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `Generating and Managing API Keys
 

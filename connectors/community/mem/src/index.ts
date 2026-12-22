@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { addNoteToCollectionAction } from './lib/actions/add-note-to-collection';
 import { createCollectionAction } from './lib/actions/create-collection';
 import { createMemAction } from './lib/actions/create-mem';
@@ -24,13 +24,13 @@ import { memAuth } from './lib/auth';
 import { newNoteTrigger } from './lib/triggers/new-note';
 import { updatedNoteTrigger } from './lib/triggers/updated-note';
 
-export const mem = createPiece({
+export const mem = createConnector({
   displayName: 'Mem',
   description: 'Capture and organize your thoughts using Mem.ai',
   auth: memAuth,
   logoUrl: 'https://cdn.activepieces.com/pieces/mem.png',
   authors: ['krushnarout', 'kishanprmr', 'OdaiAhmed99'],
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   actions: [
     createMemAction,
     createNoteAction,

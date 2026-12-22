@@ -8,7 +8,7 @@ export const emailReceived = createTrigger({
   classification: 'READ',
   displayName: 'Email Received',
   description: 'Fires when a new email is received in an Aidbase inbox.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a customer email arrives in an Aidbase email inbox, representing a new inbound support message. Can be scoped to a specific inbox or left open to fire for any inbox.',
   },

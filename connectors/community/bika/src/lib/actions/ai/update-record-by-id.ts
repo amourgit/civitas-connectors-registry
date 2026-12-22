@@ -11,7 +11,7 @@ export const updateRecordByIdAction = createAction({
   displayName: 'Update Record (by ID)',
   description: 'Updates fields of a record from a JSON object of field values.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates one Bika.ai record, given its space, database and record IDs, from a JSON object keyed by exact field names; only the listed fields change and null clears a field. Value formats are the same as Create Record (by ID). Repeating the call with the same values leaves the record in the same state.',
     idempotent: true,

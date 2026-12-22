@@ -13,7 +13,7 @@ export const searchModels = createAction({
   displayName: 'Search Models',
   description: 'Search and filter models on the Hugging Face Hub.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Searches the Hugging Face Hub model catalogue by free text, author, tag filters, pipeline task and Inference Provider availability, returning one page of model summaries plus a next_cursor. Use it to find a model ID before calling Get Model, Generate Chat Completion (pipeline_tag 'text-generation', inference_provider 'all') or Generate Text Embeddings (pipeline_tag 'feature-extraction'); use Search Datasets or Search Spaces for other repo types. Read-only and safe to retry.",
     idempotent: true,

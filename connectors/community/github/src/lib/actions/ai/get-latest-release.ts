@@ -12,7 +12,7 @@ export const githubGetLatestReleaseAction = createAction({
   displayName: 'Get Latest Release (Agent)',
   description: 'Fetches the latest published release.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches the latest published release (GET /repos/{owner}/{repo}/releases/latest) — the most recent non-draft, non-prerelease release by date. Returns 404 if the repo has no published release. Read-only and idempotent.',
     idempotent: true,

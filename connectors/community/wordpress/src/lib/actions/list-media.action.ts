@@ -12,7 +12,7 @@ export const listMediaAction = createAction({
   displayName: 'List Media',
   description: 'Lists files in the media library, optionally filtered by keyword, type or attached post.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists files in the WordPress media library with their IDs, URLs, MIME types and sizes, filtered by keyword, media type, MIME type or the post they are attached to. Use it to find a media ID for featured_media in create_blog_post, or for get_media and update_media_details. Read-only and safe to retry.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const createCreditNoteAction = createAction({
 	description: 'Creates a credit note for a customer.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a credit note for a customer with one or more line items, optionally raised against an invoice. Use List Contacts for the customer ID and List Invoices for the invoice ID. Not idempotent: each call creates a new credit note.',
 		idempotent: false,

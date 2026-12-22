@@ -15,7 +15,7 @@ export const stripeConfirmPaymentIntent = createAction({
   displayName: 'Confirm Payment Intent (Agent)',
   description: 'Confirm a PaymentIntent to attempt the charge.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Confirms a previously-created PaymentIntent to attempt collecting the payment, optionally supplying a payment method and return URL. Use when a PaymentIntent was created unconfirmed and you now want to charge it; Create Payment Intent can also confirm inline. Money-moving and not idempotent.',
     idempotent: false,

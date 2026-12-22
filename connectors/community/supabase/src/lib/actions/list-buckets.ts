@@ -9,7 +9,7 @@ export const listBuckets = createAction({
     displayName: 'List Storage Buckets',
     description: 'Lists all Storage buckets in the project.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description: 'Lists every Storage bucket in the connected Supabase project, with each bucket\'s visibility (public/private) and file size limit. Use to discover which buckets exist before uploading, listing, or downloading files. Read-only and idempotent.',
         idempotent: true,
     },

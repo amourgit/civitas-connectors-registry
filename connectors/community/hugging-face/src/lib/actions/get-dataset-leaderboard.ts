@@ -14,7 +14,7 @@ export const getDatasetLeaderboard = createAction({
   displayName: 'Get Dataset Leaderboard',
   description: 'Get the models ranked by their evaluation score on a benchmark dataset.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the Hub leaderboard of a benchmark dataset (for example openai/gsm8k or TIGER-Lab/MMLU-Pro): models ranked by their reported evaluation score, each with rank, model_id, score value, whether lower is better, parameter count, verification status and the source of the result. Most non-benchmark datasets return an empty list. Filter by task, maximum model size, or base models versus fine-tunes; use Get Model for details of a ranked model. Read-only and safe to retry.",
     idempotent: true,

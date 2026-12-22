@@ -12,7 +12,7 @@ export const createContact = createAction({
     'Creates a new contact in Loops. Returns an error if a contact with the given email already exists.',
   audience: 'both',
   outputSchema: loopsSchemas.successWithId,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new contact in Loops keyed on email, optionally setting name, internal user ID, marketing subscription status, user group, source, mailing-list memberships, and custom properties. Errors if a contact with that email already exists; use update_contact to change or upsert an existing contact. Returns the new contact ID. Not idempotent: a second call with the same email fails.',
     idempotent: false,

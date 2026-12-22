@@ -12,7 +12,7 @@ export const getTimeActivityAction = createAction({
 	description: 'Gets one time activity by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Reads one time activity with its worker, customer, hours, billable status and SyncToken. Get the id from List Time Activities or Create Time Activity.',
 		idempotent: true,
 	},

@@ -12,7 +12,7 @@ export const getTaxAgencyAction = createAction({
 	description: 'Gets one tax agency by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Reads one tax agency (the authority sales tax is paid to) with its SyncToken. Get the id from List Tax Agencies or Create Tax Agency.',
 		idempotent: true,
 	},

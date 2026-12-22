@@ -10,7 +10,7 @@ export const listUsers = createAction({
   displayName: 'List Users',
   description: 'Lists teammates (users) in the account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Help Scout users (teammates/agents, not customers) with id, name, email and role, optionally only those with access to one mailbox. Use to find the user ID for assigning or attributing replies. Read-only and idempotent.',
     idempotent: true,

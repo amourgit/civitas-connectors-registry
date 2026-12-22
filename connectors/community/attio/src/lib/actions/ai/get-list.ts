@@ -13,7 +13,7 @@ export const attioGetListAction = createAction({
 	description: 'Gets a list by its slug or ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one list by slug or ID, including its parent object and access settings.',
 		idempotent: true,
 	},

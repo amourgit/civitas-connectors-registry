@@ -17,7 +17,7 @@ export const updatePageContentAction = createAction({
   description: 'Changes the content of a OneNote page.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Applies one or more changes to a OneNote page (ID from List Pages): append, prepend, insert or replace HTML at a target. Target "body" or "title", or an element ID from Get Page Content with Include Element IDs set to true. Not idempotent: repeating an append adds the content again.',
     idempotent: false,

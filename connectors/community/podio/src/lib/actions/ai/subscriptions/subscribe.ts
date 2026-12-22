@@ -13,7 +13,7 @@ export const subscribeAction = createAction({
   description: 'Follows an object such as an item, task, app or workspace to get its notifications.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Subscribes the connected user to one Podio object, such as an item, task, status, app or workspace, so they get notifications when it changes. Returns the subscription id; Unsubscribe By Reference or Unsubscribe By ID reverses it.',
     idempotent: false,

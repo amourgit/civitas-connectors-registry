@@ -54,7 +54,7 @@ export const newUserEvent = googleWorkspaceActivityTrigger.create({
   displayName: 'New User Event',
   description:
     'Fires when a user is created, deleted, suspended, undeleted, promoted/demoted as admin or otherwise changed, in real time through a push notification',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires on Google Workspace user lifecycle events from the Admin console audit log: created, deleted, undeleted, suspended, unsuspended, admin status changed, or any other user change, optionally limited to one domain. Emits one item per matching event.',
   },

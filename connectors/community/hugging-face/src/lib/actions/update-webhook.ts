@@ -11,7 +11,7 @@ export const updateWebhook = createAction({
   displayName: 'Update Webhook',
   description: 'Change the target URL, watched items, domains or secret of a Hugging Face webhook.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Updates a webhook by its 24-character ID. It reads the current webhook first and changes only the fields you provide: Watched Items and Domains, when given, replace the whole existing list, so include every item to keep. The signing secret is sent only when you provide a new one; whether the Hub keeps an existing secret when it is omitted is not yet verified, so the result reports secret_status ('kept', 'replaced', 'set', 'cleared' or 'none') and a warning if it was cleared, in which case call again with the secret. Webhooks that run a Hub Job are refused. To pause deliveries use Enable or Disable Webhook. Needs a 'write' role token or a fine-grained token with webhook permission. Safe to retry with the same values.",
     idempotent: true,

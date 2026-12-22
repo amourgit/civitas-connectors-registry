@@ -10,7 +10,7 @@ export const banUser = createAction({
   description: 'Permanently ban a user from a channel\'s chat.',
   classification: 'DESTRUCTIVE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently ban a user from a Twitch channel\'s chat (default channel: the connected account). Requires moderator:manage:banned_users; the connected account acts as the moderator and must have moderator rights. For a temporary ban use Timeout User. Fails with 400 if the user is already banned. Returns broadcaster_id, moderator_id, user_id, created_at and end_time (null for a ban). Undo with Unban User. This takes away the user\'s access or role; confirm with the user before calling it.',
     idempotent: false,

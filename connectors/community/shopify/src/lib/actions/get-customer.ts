@@ -9,7 +9,7 @@ export const getCustomerAction = createAction({
   displayName: 'Get Customer',
   description: 'Get a customer by ID.',
   audience: 'both',
-  aiMetadata: { description: 'Fetch a single Shopify customer record by customer ID. Use when you already have the ID and need the full customer details; to search by name or email use a product/customer listing action instead. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Fetch a single Shopify customer record by customer ID. Use when you already have the ID and need the full customer details; to search by name or email use a product/customer listing action instead. Read-only and idempotent.', idempotent: true },
   props: {
     customerId: Property.ShortText({
       displayName: 'Customer ID',

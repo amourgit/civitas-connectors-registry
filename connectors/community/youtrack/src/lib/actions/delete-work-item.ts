@@ -13,7 +13,7 @@ export const deleteWorkItemAction = createAction({
   displayName: 'Delete Work Item',
   description: 'Deletes a time tracking work item from an issue.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently delete one work item (logged time) from an issue, given the issue ID and the work item ID from Find Work Items. Not idempotent: a second call fails because the work item no longer exists.',
     idempotent: false,

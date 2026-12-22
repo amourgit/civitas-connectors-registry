@@ -1,12 +1,11 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { gmailSendEmailAction } from './lib/actions/send-email-action';
 import { gmailReplyToEmailAction } from './lib/actions/reply-to-email-action';
 import { gmailCreateDraftReplyAction } from './lib/actions/create-draft-reply-action';
 import { gmailNewEmailTrigger } from './lib/triggers/new-email';
 import { gmailNewLabeledEmailTrigger } from './lib/triggers/new-labeled-email';
-import { requestApprovalInEmail } from './lib/actions/request-approval-in-email';
 import { gmailNewAttachmentTrigger } from './lib/triggers/new-attachment';
 import { gmailNewLabelTrigger } from './lib/triggers/new-label';
 import { gmailSearchMailAction } from './lib/actions/search-email-action';
@@ -50,16 +49,14 @@ export {
   createGoogleClient,
 } from './lib/auth';
 
-export const gmail = createPiece({
-  minimumSupportedRelease: '0.88.2',
+export const gmail = createConnector({
   logoUrl: 'https://cdn.activepieces.com/pieces/gmail.png',
   categories: [
-    PieceCategory.COMMUNICATION,
-    PieceCategory.BUSINESS_INTELLIGENCE,
+    ConnectorCategory.COMMUNICATION,
+    ConnectorCategory.BUSINESS_INTELLIGENCE,
   ],
   actions: [
     gmailSendEmailAction,
-    requestApprovalInEmail,
     gmailReplyToEmailAction,
     gmailCreateDraftReplyAction,
     gmailGetEmailAction,

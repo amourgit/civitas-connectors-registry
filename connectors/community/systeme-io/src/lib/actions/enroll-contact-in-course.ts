@@ -13,7 +13,7 @@ export const enrollContactInCourse = createAction({
   displayName: 'Enroll Contact in Course',
   description: 'Give a contact full, partial or drip-fed access to a course',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Enrolls a Systeme.io contact in a course, giving full access, access to selected modules only, or drip-fed access. Use after a purchase or signup to grant course access; partial_access and partial_dripping_access require module ids from the course. Not idempotent: behaviour on a repeat enrollment is undocumented, so check the contact's enrollments first if unsure.",
     idempotent: false,

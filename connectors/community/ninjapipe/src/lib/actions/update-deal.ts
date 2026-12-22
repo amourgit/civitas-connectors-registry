@@ -13,7 +13,7 @@ export const updateDeal = createAction({
   displayName: 'Update Deal',
   description: 'Updates a deal. Fields left blank keep their value; use Clear Fields to empty them.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Update a NinjaPipe deal by ID. Only filled fields change and Clear Fields empties fields; custom fields are merged with the existing ones. Re-running with the same input gives the same result.',
     idempotent: true,
   },

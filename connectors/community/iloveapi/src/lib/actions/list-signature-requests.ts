@@ -11,7 +11,7 @@ export const listSignatureRequestsAction = createAction({
   description: 'List the signature requests of this project, one page at a time.',
   audience: 'both',
   outputSchema: iloveSchemas.signatureList,
-  aiMetadata: {
+  usageHints: {
     description:
       'List the project\'s signature requests one page at a time (newest first), returning each request\'s requester token, status and signers. Use the returned requester token with Get Signature Status, reminders, void or downloads. When "has_more" is true, call again with "next_page". Read-only.',
     idempotent: true,

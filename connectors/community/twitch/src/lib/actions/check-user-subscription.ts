@@ -10,7 +10,7 @@ export const checkUserSubscription = createAction({
   description: 'Check whether your account subscribes to a channel.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Check whether the connected account is subscribed to a Twitch channel (broadcaster_id, numeric). Requires user:read:subscriptions. Returns subscribed (false when not subscribed, instead of an error) plus, when subscribed, tier (1000/2000/3000), is_gift and gifter_id/login/name, and the broadcaster_id/login/name.',
     idempotent: true,

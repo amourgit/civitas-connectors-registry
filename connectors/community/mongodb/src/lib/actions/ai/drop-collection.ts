@@ -13,7 +13,7 @@ export const dropCollectionAction = createAction({
   description: 'Permanently delete a collection with all its documents and indexes.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a collection with every document and index in it; there is no undo. Use Delete Documents instead to remove only some documents. The collection comes from List Collections.',
     idempotent: false,
   },

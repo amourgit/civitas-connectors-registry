@@ -14,7 +14,7 @@ export const updateDocumentsAction = createAction({
   description: 'Update every document that matches a filter',
   audience: 'human',
   outputSchema: updateDocumentsOutputSchema,
-  aiMetadata: { description: 'Applies MongoDB update operators (e.g. $set, $inc) to every document matching a filter via updateMany; optionally upserts a new document when nothing matches. Use to modify existing records in bulk. Both filter and update are required. Not idempotent in general: operators like $inc change state on each call and upsert can insert, though a pure $set repeated on the same matches yields the same end state.', idempotent: false },
+  usageHints: { description: 'Applies MongoDB update operators (e.g. $set, $inc) to every document matching a filter via updateMany; optionally upserts a new document when nothing matches. Use to modify existing records in bulk. Both filter and update are required. Not idempotent in general: operators like $inc change state on each call and upsert can insert, though a pure $set repeated on the same matches yields the same end state.', idempotent: false },
   propertyGroups: [
     { key: 'where', display: 'section', label: 'Where', icon: 'location', props: ['database', 'collection'] },
     { key: 'match', display: 'section', label: 'Which Documents', icon: 'filter', props: ['filter_warning', 'filter'] },

@@ -12,7 +12,7 @@ export const updateFolderAction = createAction({
   displayName: 'Update Folder',
   description: "Updates a folder's name, color, parent folder or workspace.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Rename, recolor, or move a monday.com folder to another parent folder or workspace. Only the fields you provide are changed; omitted fields keep their current value. Setting the same values again leaves the folder unchanged, so it is safe to retry.",
     idempotent: true,

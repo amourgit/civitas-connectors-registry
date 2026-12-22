@@ -11,7 +11,7 @@ export const createContactAction = createAction({
 	displayName: 'Create Contact',
 	description: 'Creates a contact. Fails if the email is already in use.',
 	audience: 'human',
-	aiMetadata: { description: 'Creates a new ActiveCampaign contact from an email (required) plus optional first name, last name, phone, and custom field values. Use when adding a new person to the CRM. Not idempotent: it never updates, and a repeat with an email that already exists fails with ActiveCampaign\'s 422 duplicate error.', idempotent: false },
+	usageHints: { description: 'Creates a new ActiveCampaign contact from an email (required) plus optional first name, last name, phone, and custom field values. Use when adding a new person to the CRM. Not idempotent: it never updates, and a repeat with an email that already exists fails with ActiveCampaign\'s 422 duplicate error.', idempotent: false },
 	outputSchema: createContactOutputSchema,
 	props: {
 		email: Property.ShortText({

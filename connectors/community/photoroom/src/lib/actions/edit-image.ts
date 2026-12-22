@@ -11,7 +11,7 @@ export const editImage = createAction({
   description:
     'Edit an image with Photoroom AI: background removal or generation, shadows, relighting, text removal, upscaling, expand and more in one call',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edits an input image with the Photoroom Image Editing API in a single call: optional background removal, an AI-generated or solid-color or custom-image background, AI shadows, relighting, text removal, upscaling, expand/uncrop, beautify, positioning and export options. Pick this for any photo edit beyond a plain cutout; for a bare background removal prefer removeBackground, and to create an image from only a text prompt use generate_image. Not idempotent: each call produces a new file and consumes Photoroom account credits (an edit call costs more credits than a remove-background call).',
     idempotent: false,

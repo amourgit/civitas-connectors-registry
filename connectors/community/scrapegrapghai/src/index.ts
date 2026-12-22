@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { scrapegraphaiAuth } from './lib/auth';
 import { scrapegraphaiClient } from './lib/common/client';
 import { smartScraperAction } from './lib/actions/smart-scraper';
@@ -7,12 +7,11 @@ import { localScraperAction } from './lib/actions/local-scraper';
 import { markdownifyAction } from './lib/actions/convert-to-markdown';
 import { scrapegraphaiAiActions } from './lib/actions/ai';
 
-export const scrapegraphai = createPiece({
+export const scrapegraphai = createConnector({
   displayName: 'ScrapeGraphAI',
   description: 'AI-powered web scraping and content extraction.',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/scrapegraphai.jpg',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ["OsamaHaikal"],
   auth: scrapegraphaiAuth,
   actions: [

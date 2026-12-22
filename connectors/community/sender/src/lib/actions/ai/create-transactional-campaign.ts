@@ -12,7 +12,7 @@ export const senderCreateTransactionalCampaignAction = createAction({
 	description: 'Creates a transactional email template.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a transactional campaign: a reusable email template with subject, sender and HTML or plain-text content. Reply To must be on a verified sending domain. Each call creates a separate template.',
 		idempotent: false,

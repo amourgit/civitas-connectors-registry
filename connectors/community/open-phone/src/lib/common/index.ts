@@ -3,7 +3,7 @@ import {
   HttpMethod,
   AuthenticationType,
 } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { openPhoneAuth } from '../auth';
 
 export interface OpenPhoneMessage {
@@ -47,7 +47,7 @@ export const openPhoneCommon = {
   async makeRequest<T>(
     method: HttpMethod,
     endpoint: string,
-    auth: AppConnectionValueForAuthProperty<typeof openPhoneAuth>,
+    auth: CredentialValueForAuthProperty<typeof openPhoneAuth>,
     body?: any
   ): Promise<T> {
     const response = await httpClient.sendRequest<T>({

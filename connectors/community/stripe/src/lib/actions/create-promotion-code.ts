@@ -15,7 +15,7 @@ export const stripeCreatePromotionCode = createAction({
   displayName: 'Create Promotion Code (Agent)',
   description: 'Create a customer-facing promotion code for a coupon.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a customer-facing promotion code that maps to an existing coupon, with optional custom code string, customer restriction, max redemptions, and expiry. Create the coupon first with Create Coupon. Not idempotent: each call creates a new promotion code.',
     idempotent: false,

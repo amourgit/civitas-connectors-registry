@@ -32,7 +32,7 @@ export const listGatedAccessRequests = createAction({
   displayName: 'List Gated Access Requests',
   description: 'List the access requests of a gated model or dataset by status.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the users who requested access to a gated model or dataset, filtered by status (pending, accepted, rejected or reset) and optionally by requester text or request date, with each requester's username, contact email and the answers to the gate form. Use it to find the username for Accept or Reject Access Request. Page with Requested Before / After using the returned oldest/newest request times. Read-only and safe to retry, but only repository owners or admins can call it (write-role token).",
     idempotent: true,

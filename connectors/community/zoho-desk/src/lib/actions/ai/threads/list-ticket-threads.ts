@@ -14,7 +14,7 @@ export const zohoDeskListTicketThreadsAction = createAction({
 	description: 'Lists the email and channel threads on a ticket.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists the threads (emails and channel messages) on one ticket, with a summary of each. Use Get Ticket Thread for a thread's full content and attachments.",
 		idempotent: true,

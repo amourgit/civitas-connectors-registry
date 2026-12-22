@@ -12,7 +12,7 @@ export const listWatchRuns = createAction({
   displayName: 'List Watch Runs',
   description: 'List the checks of a website change watch, newest first, with what changed.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the checks of one Rendex watch, newest first: status, whether the page changed, diff score, before/after/overlay image links, text changes and errors. Returns nextCursor and hasMore: pass nextCursor back as Cursor for older runs. Use it after Run Watch Check Now to read the result. Read-only and safe to retry.',
     idempotent: true,

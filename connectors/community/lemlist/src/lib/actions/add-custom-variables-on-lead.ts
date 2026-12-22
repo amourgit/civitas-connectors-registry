@@ -11,7 +11,7 @@ export const addCustomVariablesOnLead = createAction({
   displayName: 'Add Custom Variables on Lead',
   description: 'Add new custom variables to a lead.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates new custom variables on one lead (Lemlist lead ID lea_...) and sets their values. Names must be new: the call fails with a conflict if a name matches a default field (email, firstName, lastName, picture, phone, linkedinUrl, companyName, companyDomain, icebreaker) or an existing custom variable; use Update Lead Variables to change existing values. company-prefixed names write to the shared company record. Not idempotent: a second run with the same names fails.',
     idempotent: false,

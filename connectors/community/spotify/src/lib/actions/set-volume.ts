@@ -9,7 +9,7 @@ export default createAction({
   auth: spotifyCommon.authentication,
   description: 'Sets the volume of the player',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Sets the playback volume on the active (or a specified) Spotify device to an absolute level from 0 to 100. Use it to adjust loudness; needs Spotify Premium and a device that supports volume control. Idempotent: setting the same level repeatedly yields the same volume.',
     idempotent: true,
   },

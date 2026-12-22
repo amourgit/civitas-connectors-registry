@@ -13,7 +13,7 @@ export const listNotifications = createAction({
   displayName: 'List Notifications',
   description: 'List the Hugging Face notifications of the connected account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the connected account's Hub notifications (discussion and pull-request activity on repositories, paper discussions, posts and community blogs), one page per call with a next_page, optionally only unread ones or only those for one repository or where the user is mentioned. Each entry carries a 24-character discussion_id, which is what Delete Notifications needs (not the per-repository discussion number). Read-only and safe to retry.",
     idempotent: true,

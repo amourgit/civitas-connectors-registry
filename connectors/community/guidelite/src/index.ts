@@ -1,20 +1,19 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { sendAPrompt } from './lib/actions/send-a-prompt';
 import { newLeadSubmission } from './lib/triggers/new-lead-submission';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { guideliteAuth } from './lib/common/auth';
 import { BASE_URL } from './lib/common/client';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const guidelite = createPiece({
+export const guidelite = createConnector({
   displayName: 'GuideLite',
   auth: guideliteAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/guidelite.png',
   authors: ['sanket-a11y'],
   description:
     'GuideLite is a platform that helps organizations build and utilize AI assistants',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   actions: [
     sendAPrompt,
     createCustomApiCallAction({

@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { ninjapipeClient } from './common/client';
 
-export const ninjapipeAuth = PieceAuth.CustomAuth({
+export const ninjapipeAuth = ConnectorAuth.CustomAuth({
   displayName: 'NinjaPipe API Connection',
   required: true,
   description: `Connect to your NinjaPipe workspace.
@@ -17,7 +17,7 @@ export const ninjapipeAuth = PieceAuth.CustomAuth({
       required: true,
       defaultValue: 'https://www.ninjapipe.app/api',
     }),
-    api_key: PieceAuth.SecretText({
+    api_key: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Your workspace API key from NinjaPipe Settings > API.',
       required: true,

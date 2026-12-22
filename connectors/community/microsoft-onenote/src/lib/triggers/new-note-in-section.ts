@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { Client, ResponseType } from '@microsoft/microsoft-graph-client';
@@ -20,7 +20,7 @@ async function fetchPageContent({ client, pageId }: { client: Client; pageId: st
 	}
 }
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof microsoftOneNoteAuth>, { notebook_id: string; section_id: string }> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof microsoftOneNoteAuth>, { notebook_id: string; section_id: string }> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	items: async ({ auth, propsValue, lastFetchEpochMS }) => {
 		const sectionId = propsValue.section_id;
@@ -76,7 +76,7 @@ export const newNoteInSectionTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Note in Section',
 	description: 'Fires when a new page is created in a section.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new page (note) is created in a specific OneNote notebook section, detected by polling for pages newer than the last check ordered by creation time. Each event represents one newly created page.',
 	},
 	auth: microsoftOneNoteAuth,

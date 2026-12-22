@@ -11,7 +11,7 @@ export const logOutUserAction = createAction({
   displayName: 'Log Out User',
   description: 'Signs a Discourse user out of all sessions.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sign a Discourse user out of every browser and device session by numeric user ID, for example after a suspected account compromise. Needs an admin key and an explicit request. They can log in again normally. Safe to retry.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const updateUserOnSystemAction = createAction({
     displayName: 'Update User on System',
     description: "Set a user's administrator (sudo) rights on a device, binding the user to the device first if you choose.",
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             "Sets the binding between a JumpCloud user and a system (device): whether the user has administrator/sudo rights and whether sudo asks for a password. With Bind If Needed it also creates the binding; otherwise the user must already be bound. Use Create Association for a plain binding. Safe to retry with the same values.",
         idempotent: true,

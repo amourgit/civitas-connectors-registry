@@ -1,5 +1,5 @@
 import { HttpError, HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType, DEDUPE_KEY_PROPERTY, Store } from '@civitas/connector-sdk';
+import { CredentialType, DEDUPE_KEY_PROPERTY, Store } from '@civitas/connector-sdk';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { newEvent as trigger } from '../src/lib/triggers/new-event';
 
@@ -431,7 +431,7 @@ function hookContext({ store, headers, props }: { store: Store; headers?: Record
 function fakeContext({ store, headers, props }: { store: Store; headers?: Record<string, string>; props?: Partial<TriggerProps> }) {
   return {
     store,
-    auth: { type: AppConnectionType.OAUTH2, access_token: 'token-123', data: {} },
+    auth: { type: CredentialType.OAUTH2, access_token: 'token-123', data: {} },
     propsValue: { calendar_id: 'primary', event_types: undefined, search_filter: undefined, exclude_all_day: false, ...props },
     webhookUrl: 'https://cloud.example.com/api/v1/webhooks/flow-1',
     payload: { headers: headers ?? {}, body: {}, queryParams: {} },

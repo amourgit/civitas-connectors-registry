@@ -35,7 +35,7 @@ export const createPipelineAction = createAction({
   description: 'Starts a new CI/CD pipeline for a branch or tag.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Starts a new GitLab CI/CD pipeline on a branch or tag, optionally with pipeline variables. Every call starts another pipeline. Returns the pipeline ID; follow it with Get Pipeline or List Pipeline Jobs. The project needs a .gitlab-ci.yml on that ref. Variables are refused (400 Insufficient permissions) unless the project CI/CD setting allows the connected user role to set pipeline variables; new gitlab.com projects allow no one by default.',
     idempotent: false,
   },

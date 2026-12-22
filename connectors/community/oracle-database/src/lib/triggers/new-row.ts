@@ -2,7 +2,7 @@ import {
   createTrigger,
   TriggerStrategy,
   Property,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -18,7 +18,7 @@ import { oracleDbProps } from '../common/props';
 type OrderDirection = 'ASC' | 'DESC';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof oracleDbAuth>,
+  CredentialValueForAuthProperty<typeof oracleDbAuth>,
   {
     tableName: string;
     orderBy: string;
@@ -69,7 +69,7 @@ export const newRowTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Row',
   description: 'Triggers when a new row is created',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new row appears in the configured Oracle Database table. Polls the table ordered by the chosen order column (defaulting to newest first) and emits each newly seen row; represents a freshly inserted record detected by the ordering key.',
   },
   props: {

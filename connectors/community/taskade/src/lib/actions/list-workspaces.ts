@@ -12,7 +12,7 @@ export const listWorkspacesAction = createAction({
 	description: 'Lists the Taskade workspaces you belong to.',
 	classification: 'SEARCH',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every Taskade workspace the connected user belongs to, with ID and name. Use first to get a workspace ID for List Folders, List Projects, Create Project or List AI Agents (a workspace ID also works as its home folder ID). Read-only and idempotent.',
 		idempotent: true,

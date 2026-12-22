@@ -13,7 +13,7 @@ export const zendeskListViewTickets = createAction({
   description: 'List the tickets in a view.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tickets currently matching one view, in the view sort order. View IDs come from List Views; the built-in views incoming, my and my_groups also work. Use Search for ad-hoc filters. Pass next_cursor back as Cursor while has_more is true.',
     idempotent: true,

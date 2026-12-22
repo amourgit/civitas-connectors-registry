@@ -16,7 +16,7 @@ export const shopifyAiCreateCustomerProfile = createAction({
   displayName: 'Create Customer',
   description: 'Create a customer with contact details, tags and optional email marketing consent.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a customer with name, email, phone, note, tags and locale, optionally recording email marketing consent. Search first with search_customers, because Shopify rejects a duplicate email or phone. Add addresses afterwards with create_customer_address. Each call creates a new customer, so retries fail or duplicate.',
     idempotent: false,

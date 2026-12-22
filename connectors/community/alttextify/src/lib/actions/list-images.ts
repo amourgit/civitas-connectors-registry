@@ -48,7 +48,7 @@ export const listImagesAction = createAction({
   displayName: 'List Images',
   description: 'Lists your AltTextify images with their alt text, newest first. Deleted images can still be listed.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists stored AltTextify image records with asset_id, alt_text, image_source, tag, created_at and status, up to max_results (default 25, max 500). Deleted records can still appear; check status when AltTextify sends it. Read-only; does not use credits. Use it to find an asset_id for Get Alt Text or Delete Image.',
     idempotent: true,

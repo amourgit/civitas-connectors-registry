@@ -12,7 +12,7 @@ export const listDocumentAttachmentsAi = createAction({
   displayName: 'List Document Attachments (AI)',
   description: 'Lists the attachments of a document.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'List every attachment on one PandaDoc document with its ID, name, type, creator and creation date. Read-only.',
     idempotent: true,
   },

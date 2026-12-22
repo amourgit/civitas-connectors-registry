@@ -11,7 +11,7 @@ export const muteAccount = createAction({
   displayName: 'Mute Account',
   description: 'Hide an account\'s posts, and optionally its notifications.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Mutes an account so its posts are hidden from the connected account (the muted account is not told). Unset Mute Notifications also hides their notifications; unset Duration mutes indefinitely. Calling it on an already-muted account overwrites the existing mute\'s duration and notification setting, so pass both to keep them. Use Block Account to also stop them seeing you. Returns the relationship.',
     idempotent: true,

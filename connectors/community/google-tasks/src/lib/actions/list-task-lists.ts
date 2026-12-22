@@ -17,7 +17,7 @@ export const googleTasksListTaskListsAction = createAction({
   displayName: 'List Task Lists',
   description: "List the authenticated user's task lists (id and title).",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "List the authenticated user's task lists, returning each list's id and title. Use to resolve a list name to its id before operating on tasks, or to discover available lists. Read-only.",
     idempotent: true,

@@ -11,7 +11,7 @@ export const newTopicTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Topic',
   description: 'Triggers when a new topic is created.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each new topic created on the Discourse forum (private messages only when enabled), with the topic details. Needs a global admin API key.',
   },

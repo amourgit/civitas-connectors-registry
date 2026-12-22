@@ -9,7 +9,7 @@ export const listGlAccountsAction = createAction({
   description: 'List general ledger accounts in Sage Intacct.',
   classification: 'READ',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Sage Intacct general ledger accounts, up to 1000, ordered by account number, with key, id (the account number used on invoice and bill lines), name, account_type, normal_balance and status. Read-only.',
     idempotent: true,

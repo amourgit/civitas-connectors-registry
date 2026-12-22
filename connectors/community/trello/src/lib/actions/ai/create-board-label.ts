@@ -18,7 +18,7 @@ export const createBoardLabel = createAction({
   description: 'Define a reusable label on a Trello board.',
   audience: 'ai',
   outputSchema: createBoardLabelActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a reusable label (name + color) on a Trello board. Returns the new label id, which you can then attach to cards with Add Label To Card. Obtain board_id from List Boards. Each call creates a distinct label, so it is not idempotent.',
     idempotent: false,

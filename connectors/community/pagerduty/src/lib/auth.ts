@@ -1,8 +1,8 @@
 import { HttpMethod, httpClient } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { PAGERDUTY_API_BASE_URL, pagerDutyHeaders } from './common/client';
 
-export const pagerDutyAuth = PieceAuth.SecretText({
+export const pagerDutyAuth = ConnectorAuth.SecretText({
   displayName: 'PagerDuty API Key',
   description:
     'PagerDuty REST API token from Integrations > API Access Keys. Activepieces sends it as Authorization: Token token=<API_KEY>.',

@@ -13,7 +13,7 @@ export const pineconeListNamespaceAliasesAction = createAction({
 	description: 'Lists the namespace aliases of an index.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the namespace aliases of an index and the namespace each points to, one page at a time, optionally filtered by name prefix or target namespace. Pass the returned pagination token with the same filters for the next page.',
 		idempotent: true,

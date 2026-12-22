@@ -115,18 +115,18 @@ export async function startTrigger({
   auth,
   module,
   store,
-  isRepublish,
+  isResubscribe,
   chosen,
 }: {
   auth: ZohoAuth;
   module: string;
   store: Store;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
   chosen: unknown;
 }): Promise<void> {
   pickedFields(chosen);
   await store.delete(FIELDS_KEY);
-  await initCursor({ store, isRepublish, now: () => zohoNow({ auth, module }) });
+  await initCursor({ store, isResubscribe, now: () => zohoNow({ auth, module }) });
 }
 
 function pickedFields(chosen: unknown): string[] {

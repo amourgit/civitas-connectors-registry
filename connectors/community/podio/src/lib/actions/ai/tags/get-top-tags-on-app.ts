@@ -14,7 +14,7 @@ export const getTopTagsOnAppAction = createAction({
   description: 'Lists the most used tags on an app.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the most used tags on the items of a Podio app. Use Get Tags On App for usage counts. The app id comes from List Apps In Space.',
     idempotent: true,

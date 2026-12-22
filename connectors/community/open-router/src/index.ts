@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { askOpenRouterAction } from './lib/actions/ask-open-router';
 import { getCreditsAction } from './lib/actions/get-credits.action';
 import { getCurrentKeyAction } from './lib/actions/get-current-key.action';
@@ -11,15 +11,14 @@ import { listProvidersAction } from './lib/actions/list-providers.action';
 import { listUserModelsAction } from './lib/actions/list-user-models.action';
 import { openRouterAuth } from './lib/auth';
 
-export const openRouter = createPiece({
+export const openRouter = createConnector({
   displayName: 'OpenRouter',
   description: 'Use any AI model to generate code, text, or images via OpenRouter.ai.',
   auth: openRouterAuth,
 
-  minimumSupportedRelease: '0.88.2',
 
   logoUrl: 'https://cdn.activepieces.com/pieces/open-router.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ["Salem-Alaa","kishanprmr","MoShizzle","abuaboud"],
   actions: [
     askOpenRouterAction,

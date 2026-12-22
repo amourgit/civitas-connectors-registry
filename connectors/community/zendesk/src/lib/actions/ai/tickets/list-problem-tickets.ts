@@ -13,7 +13,7 @@ export const zendeskListProblemTickets = createAction({
   description: 'List tickets of type problem.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tickets of type problem, which incidents can be linked to through Problem ID on Create Ticket or Update Ticket. Use List Ticket Incidents to see the incidents of one problem.',
     idempotent: true,

@@ -1,17 +1,16 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { calcomAuth } from './lib/auth';
 import { actions } from './lib/actions';
 import { triggers } from './lib/triggers';
 
 export { calcomAuth };
 
-export const calcom = createPiece({
+export const calcom = createConnector({
   displayName: 'Cal.com',
   description: 'Open-source alternative to Calendly',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/cal.com.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ["kishanprmr","AbdulTheActivePiecer","khaledmashaly","abuaboud"],
   auth: calcomAuth,
   actions,

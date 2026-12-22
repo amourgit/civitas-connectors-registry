@@ -11,7 +11,7 @@ export const deleteRowAction = createAction({
   displayName: 'Delete Row',
   description: 'Delete the rows that match a WHERE condition.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs a DELETE with a hand-written, required WHERE condition on a table picked from dropdowns. Human-only; agents use Delete Row by Key or Delete Rows by Filter. Deleted rows cannot be restored by a retry.',
     idempotent: false,

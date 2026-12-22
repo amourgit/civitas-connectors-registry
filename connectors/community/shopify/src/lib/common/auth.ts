@@ -4,10 +4,10 @@ import {
   httpClient,
 } from '@civitas/connector-common';
 import {
-  AppConnectionType,
-  AppConnectionValueForAuthProperty,
+  CredentialType,
+  CredentialValueForAuthProperty,
   OAuth2GrantType,
-  PieceAuth,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 
@@ -58,7 +58,7 @@ export function getBaseUrl(shopName: string) {
   return `https://${shopName}.myshopify.com/admin/api/${SHOPIFY_API_VERSION}`;
 }
 
-export const shopifyAdminTokenAuth = PieceAuth.CustomAuth({
+export const shopifyAdminTokenAuth = ConnectorAuth.CustomAuth({
   displayName: 'Admin Token (legacy custom app)',
   description: adminTokenMarkdown,
   required: true,
@@ -67,7 +67,7 @@ export const shopifyAdminTokenAuth = PieceAuth.CustomAuth({
       displayName: 'Shop Name',
       required: true,
     }),
-    adminToken: PieceAuth.SecretText({
+    adminToken: ConnectorAuth.SecretText({
       displayName: 'Admin Token',
       required: true,
     }),
@@ -96,7 +96,7 @@ export const shopifyAdminTokenAuth = PieceAuth.CustomAuth({
   },
 });
 
-export const shopifyDevDashboardAuth = PieceAuth.OAuth2({
+export const shopifyDevDashboardAuth = ConnectorAuth.OAuth2({
   displayName: 'Dev Dashboard app',
   description: devDashboardMarkdown,
   required: true,
@@ -180,7 +180,7 @@ function isValidShopName(value: unknown): value is string {
 
 function getShopName(auth: ShopifyAuth): string {
   const shopName =
-    auth.type === AppConnectionType.CUSTOM_AUTH
+    auth.type === CredentialType.CUSTOM_AUTH
       ? auth.props.shopName
       : auth.props?.['shopName'];
   if (!isValidShopName(shopName)) {
@@ -190,10 +190,10 @@ function getShopName(auth: ShopifyAuth): string {
 }
 
 function getAccessToken(auth: ShopifyAuth): string {
-  if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+  if (auth.type === CredentialType.CUSTOM_AUTH) {
     return auth.props.adminToken;
   }
   return auth.access_token;
 }
 
-export type ShopifyAuth = AppConnectionValueForAuthProperty<typeof shopifyAuth>;
+export type ShopifyAuth = CredentialValueForAuthProperty<typeof shopifyAuth>;

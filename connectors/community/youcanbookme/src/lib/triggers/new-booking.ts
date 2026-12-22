@@ -10,7 +10,7 @@ export const newBooking = createTrigger({
   classification: 'READ',
   displayName: 'New Booking',
   description: 'Trigger when a new booking is made',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a YouCanBookMe webhook notification is received for a booking event. Configured against a booking page notification (e.g. after a new booking is made), it represents an incoming booking with details such as start/end times, time zone, and the booker\'s name and email.',
   },

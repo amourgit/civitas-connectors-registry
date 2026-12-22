@@ -28,7 +28,7 @@ export const listSessionHighlights = createAction({
   displayName: 'List Session Highlights',
   description: 'Retrieve highlights for a specific session.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'List the highlights captured during one specific Hedy session, identified by a session ID (must be prefixed with "sess_"). Use when you have a session and want only its highlights, rather than browsing all highlights. Read-only and idempotent.',
     idempotent: true,
   },

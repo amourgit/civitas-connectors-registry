@@ -18,7 +18,7 @@ export const addChecklistToCard = createAction({
   description: 'Create a checklist on a Trello card.',
   audience: 'ai',
   outputSchema: addChecklistToCardActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a checklist on a Trello card and returns its idChecklist, which you then pass to Add Checklist Item and Set Checklist Item State. Obtain card_id from Search Cards. Each call creates a distinct checklist, so it is not idempotent.',
     idempotent: false,

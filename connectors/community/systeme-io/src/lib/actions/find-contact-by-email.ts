@@ -10,7 +10,7 @@ export const findContactByEmail = createAction({
   displayName: 'Find Contact by Email',
   description: 'Locate an existing contact by email address',
   audience: 'both',
-  aiMetadata: { description: 'Looks up a single Systeme.io contact by exact email address (case-insensitive) using the API email filter. Use to resolve an email to a contact record (e.g. to get its id before tagging or updating). Read-only and idempotent; returns a not-found result if no contact matches.', idempotent: true },
+  usageHints: { description: 'Looks up a single Systeme.io contact by exact email address (case-insensitive) using the API email filter. Use to resolve an email to a contact record (e.g. to get its id before tagging or updating). Read-only and idempotent; returns a not-found result if no contact matches.', idempotent: true },
   props: {
     email: Property.ShortText({
       displayName: 'Email',

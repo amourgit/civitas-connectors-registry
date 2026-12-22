@@ -12,7 +12,7 @@ export const sendSmartEmailAction = createAction({
   displayName: 'Send Smart Transactional Email',
   description: 'Sends a smart transactional email to one or more recipients.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends an existing Campaign Monitor smart transactional email template to the given recipients, filling its variables from Data, and returns one message ID per recipient. Choose this for one-off transactional sends such as receipts or password resets. Not idempotent: each call sends the email again.',
     idempotent: false,

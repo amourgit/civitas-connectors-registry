@@ -34,7 +34,7 @@ export const searchRecords = createAction({
   displayName: 'Search Records',
   description: 'Find records whose fields match the values you enter.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches a Vtiger module (element type) by field-value criteria; text fields match case-insensitive substrings and other fields match exactly. Leaving the criteria empty returns all records up to the limit. Read-only and idempotent.',
     idempotent: true,

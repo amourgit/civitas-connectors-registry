@@ -11,7 +11,7 @@ export const createTask = createAction({
   displayName: "Créer une tâche",
   description: "Crée une tâche sur un dossier de formation, de certification ou une proposition.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Create a task (activity) attached to a Wedof folder — a certification folder, registration folder, or commercial proposal — with title, optional due date, type, Qualiopi indicators, description, owner email, and link. Pick this to add a to-do/reminder against a specific record; each call creates a new task, so it is not idempotent. Requires the folder type (entityClass), the record's externalId, and the owner's email.",
     idempotent: false,

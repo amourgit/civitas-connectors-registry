@@ -11,7 +11,7 @@ export const newArInvoiceTrigger = createTrigger({
   displayName: 'New Invoice',
   description: 'Triggers when an AR invoice is created in Sage Intacct.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per AR invoice created in Sage Intacct after the trigger is enabled, polling on the server-side creation timestamp; invoices that existed before enabling are not replayed. The payload is the invoice: key (record number), invoice number, state, invoice and due dates, description, customer id and name, total and due amounts, currency and created/modified timestamps.',
   },
@@ -40,7 +40,7 @@ export const newArInvoiceTrigger = createTrigger({
       auth: context.auth,
       store: context.store,
       storeKey: STORE_KEY,
-      isRepublish: context.isRepublish,
+      isResubscribe: context.isResubscribe,
       object: sageIntacctRecords.INVOICE_OBJECT,
     });
   },

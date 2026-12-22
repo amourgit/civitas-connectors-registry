@@ -10,7 +10,7 @@ export const createClickupTaskComment = createAction({
   classification: 'WRITE',
   description: 'Add a comment to a ClickUp task.',
   audience: 'human',
-  aiMetadata: { description: 'Post a new comment on a ClickUp task and notify the workspace. Each call adds a distinct comment, so repeated calls create duplicates (not idempotent). If no assignee is given, the comment is attributed to the authenticated user.', idempotent: false },
+  usageHints: { description: 'Post a new comment on a ClickUp task and notify the workspace. Each call adds a distinct comment, so repeated calls create duplicates (not idempotent). If no assignee is given, the comment is attributed to the authenticated user.', idempotent: false },
   displayName: 'Create Task Comment',
   propertyGroups: [
     {

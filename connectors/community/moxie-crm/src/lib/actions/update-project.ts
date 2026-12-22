@@ -14,7 +14,7 @@ export const moxieUpdateProjectAction = createAction({
   displayName: 'Update Project',
   description: 'Update details of an existing project. Empty fields keep their current value.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates fields on a Moxie project picked by client and project; only filled fields change. For agents use moxie_project_update. Idempotent.',
     idempotent: true,

@@ -51,22 +51,21 @@ afterEach(() => {
 });
 
 describe('piece metadata', () => {
-  it('has no both-audience actions, ai actions carry aiMetadata, all carry outputSchema', () => {
+  it('has no both-audience actions, ai actions carry usageHints, all carry outputSchema', () => {
     const actions = Object.values(pushbullet.actions());
     for (const action of actions) {
       expect(action.audience, action.name).not.toBe('both');
       if (action.name === 'custom_api_call') continue;
       expect(action.outputSchema, action.name).toBeDefined();
       if (action.audience === 'ai') {
-        expect(action.aiMetadata, action.name).toBeDefined();
+        expect(action.usageHints, action.name).toBeDefined();
       }
     }
     expect(pushbullet.actions()['sendANote'].audience).toBe('human');
     expect(pushbullet.actions()['sendALink'].audience).toBe('human');
-    expect(pushbullet.actions()['ai_delete_push'].aiMetadata?.idempotent).toBe(false);
-    expect(pushbullet.actions()['ai_dismiss_push'].aiMetadata?.idempotent).toBe(true);
-    expect(pushbullet.actions()['ai_send_note'].aiMetadata?.idempotent).toBe(false);
-    expect(pushbullet.minimumSupportedRelease).toBe('0.88.2');
+    expect(pushbullet.actions()['ai_delete_push'].usageHints?.idempotent).toBe(false);
+    expect(pushbullet.actions()['ai_dismiss_push'].usageHints?.idempotent).toBe(true);
+    expect(pushbullet.actions()['ai_send_note'].usageHints?.idempotent).toBe(false);
   });
 });
 

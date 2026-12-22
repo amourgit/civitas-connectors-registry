@@ -13,7 +13,7 @@ export const replaceRecordAction = createAction({
   description: 'Replaces all fields of an existing record.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Replaces the whole content of an existing record with the given data; fields not in the data are removed (the id is kept). Fails when the record does not exist. Use Merge Record to change only some fields, or Upsert Record to create it when missing.',
     idempotent: true,
   },

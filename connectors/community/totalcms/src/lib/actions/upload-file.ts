@@ -11,7 +11,7 @@ export const uploadFileAction = createAction({
   displayName: 'Upload File to Field',
   description: 'Uploads a file or image to an image, gallery, file or depot field of an object.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a file (file or public URL) into an image, gallery, file or depot field of an existing Total CMS object. Image and file fields are replaced; gallery and depot fields get one more entry per call, so retries can add duplicates.',
     idempotent: false,

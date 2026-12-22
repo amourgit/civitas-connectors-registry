@@ -11,7 +11,7 @@ export const updateOrganizationAppStoreProfileAction = createAction({
   description: 'Updates the app store profile of an organization.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets fields on the app market profile of an organization; use Create Organization App Store Profile when it has none yet. The organization id comes from List Organizations.',
     idempotent: true,

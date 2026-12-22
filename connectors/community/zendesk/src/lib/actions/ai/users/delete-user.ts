@@ -13,7 +13,7 @@ export const zendeskDeleteUser = createAction({
   description: 'Delete a user.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Soft-deletes one user: they can no longer sign in and their tickets stay. Zendesk permanently removes deleted users later, so this cannot be undone from the API. Agents must be downgraded to end users first. Requires an admin, or an agent allowed to manage end users.',
     idempotent: true,

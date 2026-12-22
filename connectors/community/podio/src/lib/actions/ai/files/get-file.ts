@@ -13,7 +13,7 @@ export const getFileAction = createAction({
   description: 'Gets one file with its name, size, type and download link.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Podio file: its name, description, mimetype, size, download link and the file it replaces. The file id comes from Upload File, Get Files, Get Files On App or Get Files On Space.',
     idempotent: true,

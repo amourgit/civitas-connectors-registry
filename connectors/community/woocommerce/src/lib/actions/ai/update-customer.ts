@@ -9,7 +9,7 @@ export const wooAiUpdateCustomer = createAction({
   displayName: 'Update Customer',
   description: 'Change the name, email or billing details of a customer.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the email, first or last name, or billing phone, city, postcode and country of one customer by id; fields left empty are kept. Find the id with list_customers.',
     idempotent: true,

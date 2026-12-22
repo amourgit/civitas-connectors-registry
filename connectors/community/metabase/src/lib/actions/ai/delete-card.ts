@@ -13,7 +13,7 @@ export const deleteCardAction = createAction({
   description: 'Permanently delete a saved question, model or metric.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a question (card); this cannot be undone. To move it to the trash instead (recoverable), use Update Card with Archived = Yes.',
     idempotent: false,

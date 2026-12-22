@@ -12,7 +12,7 @@ export const deleteSiteBySiteUrl = createAction({
   displayName: 'Delete Site (by Site URL)',
   description: "Removes a property from the user's Search Console sites.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Removes a property from the connected account's Search Console list. Only this account loses it; other owners and the collected data are not affected, but a verified property must be verified again to come back. Confirm with the user first. A second call for the same property fails.",
     idempotent: false,

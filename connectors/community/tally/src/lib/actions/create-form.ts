@@ -13,7 +13,7 @@ export const createFormAction = createAction({
 	description: 'Create a new form from a blocks definition',
 	audience: 'ai',
 	outputSchema: createFormActionOutputSchema,
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new form from a raw Tally blocks array (the same structure the Tally editor produces/exports) and an initial status. Use Get Form on an existing form to see the exact block shape before authoring new blocks. Each call creates a new form, so it is not idempotent (retries duplicate).',
 		idempotent: false,

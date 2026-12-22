@@ -21,7 +21,7 @@ export const odooCreatePartner = createAction({
   displayName: 'Create Contact',
   description: 'Create a contact person or company in Odoo.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one Odoo contact (res.partner): a person or a company, optionally linked to a parent company, with email, phone, job, address (country by ISO code) and tax ID. Always creates; call odoo_find_partners first to avoid duplicates. Not idempotent. If read_back_error is set, the record was created but could not be read back: do not create it again; read it with odoo_get_records using the returned id.',
     idempotent: false,

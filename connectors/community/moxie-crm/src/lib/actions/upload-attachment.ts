@@ -14,7 +14,7 @@ export const moxieUploadAttachmentAction = createAction({
   displayName: 'Upload Attachment',
   description: 'Upload a file and attach it to a client, project, task, opportunity, expense or ticket.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a file from the flow and attaches it to a Moxie record by id. For agents use moxie_attach_file_from_url. Not idempotent: each run adds another copy.',
     idempotent: false,

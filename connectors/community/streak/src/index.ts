@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { streakAuth } from './lib/common/auth';
 import { createBoxAction } from './lib/actions/create-box';
 import { createCommentAction } from './lib/actions/create-comment';
@@ -32,14 +32,13 @@ import { taskDueTrigger } from './lib/triggers/task-due';
 import { updatedBoxTrigger } from './lib/triggers/updated-box';
 import { updatedContactTrigger } from './lib/triggers/updated-contact';
 
-export const streak = createPiece({
+export const streak = createConnector({
   displayName: 'Streak',
   description:
     'CRM built into Gmail. Manage pipelines, boxes, tasks, comments, contacts and organizations from your flows.',
   auth: streakAuth,
-  minimumSupportedRelease: '0.86.4',
   logoUrl: 'https://cdn.activepieces.com/pieces/streak.png',
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   authors: ['sanket-a11y', 'OdaiAhmed99'],
   actions: [
     createBoxAction,

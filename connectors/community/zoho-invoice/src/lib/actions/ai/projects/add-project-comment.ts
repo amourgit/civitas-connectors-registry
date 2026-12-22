@@ -13,7 +13,7 @@ export const addProjectCommentAction = createAction({
 	description: 'Adds a comment to a project.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a comment to a project. Use List Projects to find the project ID. Not idempotent: each call adds another comment.',
 		idempotent: false,

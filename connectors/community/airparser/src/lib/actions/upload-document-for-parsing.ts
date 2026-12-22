@@ -20,7 +20,7 @@ export const uploadDocumentAction = createAction({
 	displayName: 'Upload Document',
 	description: 'Send a file to an inbox for parsing; returns the document ID right away while parsing runs in the background.',
 	audience: 'human',
-	aiMetadata: { idempotent: false },
+	usageHints: { idempotent: false },
 	outputSchema: airparserOutputSchemas.upload,
 	props: {
 		inboxId: inboxIdDropdown,

@@ -1,7 +1,7 @@
-import type { AppConnectionType } from '@civitas/connector-sdk';
+import type { CredentialType } from '@civitas/connector-sdk';
 
 export type ZohoBookingsAuthValue = {
-	type: AppConnectionType.OAUTH2;
+	type: CredentialType.OAUTH2;
 	access_token: string;
 	props?: { location?: string };
 };

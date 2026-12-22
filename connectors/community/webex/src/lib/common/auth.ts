@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { BASE_URL } from './client';
 
-export const webexAuth = PieceAuth.OAuth2({
+export const webexAuth = ConnectorAuth.OAuth2({
   description: 'Connect your Webex account',
   authUrl: 'https://webexapis.com/v1/authorize',
   tokenUrl: 'https://webexapis.com/v1/access_token',

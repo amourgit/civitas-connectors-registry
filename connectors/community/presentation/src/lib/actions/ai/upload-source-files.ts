@@ -13,7 +13,7 @@ export const uploadSourceFiles = createAction({
   description: 'Upload documents to use as source material for a presentation.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads one or more files and returns their ids as file_ids. Pass them as files to presentation_generate_presentation or presentation_generate_outline. Each call stores new copies, so it is not idempotent.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const listLiveCollectionItemsAction = createAction({
 	description: 'Lists the published items of a CMS collection as they appear on the live site.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists the live (published) items of a CMS collection with each item's id and published field data (keyed by field slug); drafts and unpublished changes are left out. Filter by exact name or slug, sort, and page with limit and offset. For the staged items, including drafts, use List Collection Items. A collection created since the last site publish returns 404 here until a site publish finishes (Publish Site returns before the publish is done; retry after a few seconds). Get the collection id from List Collections.",
 		idempotent: true,

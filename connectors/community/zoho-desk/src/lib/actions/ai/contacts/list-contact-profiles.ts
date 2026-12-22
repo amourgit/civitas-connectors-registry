@@ -14,7 +14,7 @@ export const zohoDeskListContactProfilesAction = createAction({
 	description: 'Lists the social and channel profiles of a contact.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists the channel profiles (email, social, chat) linked to one contact.',
 		idempotent: true,
 	},

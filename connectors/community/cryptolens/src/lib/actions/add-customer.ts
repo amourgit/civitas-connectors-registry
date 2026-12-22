@@ -10,7 +10,7 @@ export const addCustomer = createAction({
   displayName: 'Add Customer',
   description: 'Add a new customer to your Cryptolens account',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a new customer record in a Cryptolens account, optionally enabling a customer portal so the customer can self-manage their licenses and device activations. Use to onboard a license holder before associating keys with them. Requires name, email, and company name; not idempotent — each call creates a separate customer.',
     idempotent: false,
   },

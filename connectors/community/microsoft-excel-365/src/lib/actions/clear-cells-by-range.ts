@@ -10,7 +10,7 @@ export const clearRangeAction = createAction({
   displayName: 'Clear Cells by Range',
   description: 'Clear the contents or formatting of a range.',
   audience: 'both',
-  aiMetadata: { description: 'Clear a block of cells in A1 notation, choosing to remove contents only, formatting only, or both. Pick this to wipe cell values or styles in place without deleting the worksheet or shifting cells. Idempotent: clearing the same range repeatedly yields the same emptied state.', idempotent: true },
+  usageHints: { description: 'Clear a block of cells in A1 notation, choosing to remove contents only, formatting only, or both. Pick this to wipe cell values or styles in place without deleting the worksheet or shifting cells. Idempotent: clearing the same range repeatedly yields the same emptied state.', idempotent: true },
   propertyGroups: [
     {
       key: 'workbook',

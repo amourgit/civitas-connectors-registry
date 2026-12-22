@@ -13,7 +13,7 @@ export const outlookCalendarDeleteEventAction = createAction({
   description: 'Deletes a calendar event, moving it to Deleted Items.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes an event by its ID (from List Events, Get Calendar View or Create Event), moving it to the Deleted Items folder where it can still be recovered. If the signed-in user organizes a meeting with attendees, they receive a cancellation. Use Permanently Delete Event to remove it beyond recovery.',
     idempotent: false,

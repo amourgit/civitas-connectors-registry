@@ -13,7 +13,7 @@ export const opnformUpdateWorkspaceUserRoleAction = createAction({
 	description: "Changes a workspace member's role.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Sets a workspace member's role to admin, user or readonly. Requires workspace admin.",
 		idempotent: true,

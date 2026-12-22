@@ -12,7 +12,7 @@ export const githubUpdateMilestoneAction = createAction({
   displayName: 'Update Milestone (Agent)',
   description: 'Updates a milestone, including closing or reopening it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a milestone (PATCH /repos/{owner}/{repo}/milestones/{milestone_number}), setting only the fields you provide — title, state (open/closed), description, or due_on. Resolve the number via List Milestones. Idempotent: applying the same values again leaves the milestone in the same state.',
     idempotent: true,

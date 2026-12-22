@@ -11,7 +11,7 @@ export const searchRowsAction = createAction({
   description:
     'Find rows with an optional condition, sort order and row limit.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns rows matching a hand-written WHERE and ORDER BY on a table picked from dropdowns. Human-only; agents use Find Rows with structured filters. Read-only.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const updateContactAction = createAction({
   displayName: 'Update Contact',
   description: 'Updates a contact in one of your email lists.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates an existing VBOUT contact (found by email) with a new status, IP address, and custom field values for a given list. Use to modify an already-subscribed contact rather than add a new one. Requires the contact email and list ID; idempotent, since re-applying the same values yields the same record state.',
     idempotent: true,
   },

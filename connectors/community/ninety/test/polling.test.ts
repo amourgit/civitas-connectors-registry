@@ -66,7 +66,7 @@ describe('enabling a trigger', () => {
       auth,
       propsValue: {},
       store,
-      isRepublish: true,
+      isResubscribe: true,
     });
     expect(data.get('lastPoll')).toBe(AN_HOUR_AGO);
   });
@@ -77,7 +77,7 @@ describe('enabling a trigger', () => {
       auth,
       propsValue: {},
       store,
-      isRepublish: true,
+      isResubscribe: true,
     });
     expect(typeof data.get('lastPoll')).toBe('number');
   });

@@ -12,7 +12,7 @@ export const getCreditsAction = createAction({
 	description: 'Gets the account credit balance and usage.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets the ImageRouter account balance in USD: remaining credits, total usage and total deposits, and optionally a per-API-key breakdown (usage, request count, spend limit and current-period spend). Use it before paid generations to check there are enough credits. Read-only and idempotent.',
 		idempotent: true,

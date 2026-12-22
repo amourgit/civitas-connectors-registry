@@ -11,7 +11,7 @@ export const translateTextAction = createAction({
     displayName: 'Translate Text',
     description: 'Translate a text into another language.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Translate a text into the chosen target language, given as a two-letter ISO 639-1 code (for example `es` for Spanish, `de` for German). The source language is detected automatically. Returns only the translated text. Nothing is stored; safe to retry, though wording can vary slightly between calls.',
         idempotent: true,

@@ -11,7 +11,7 @@ export const getAccountInformationAction = createAction({
   displayName: 'Get Account Info',
   description: 'Gets your remaining API credits and concurrent requests.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up the WebScraping AI account status, including remaining API credits and concurrent-request limits. Choose this to check quota or capacity before running a batch of scraping calls, or to surface usage to the caller. Takes no inputs beyond the connection. Read-only and idempotent (a GET-style lookup).',
     idempotent: true,

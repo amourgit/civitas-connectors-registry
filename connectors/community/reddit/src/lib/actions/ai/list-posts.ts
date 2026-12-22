@@ -13,7 +13,7 @@ export const redditListPosts = createAction({
   description: 'Lists posts from a subreddit or the front page, sorted by hot, new, top, rising, controversial or best.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists posts from one subreddit, or from the front page when no subreddit is given, in a chosen sort order. Use "top" or "controversial" with a time range for the best or most divisive posts of a period; "best" works only on the front page. Pages with the returned `after` cursor. Use Search Posts instead to find posts by keyword.',
     idempotent: true,

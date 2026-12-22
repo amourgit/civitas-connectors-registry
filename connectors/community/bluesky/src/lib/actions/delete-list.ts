@@ -19,7 +19,7 @@ export const deleteList = createAction({
   description: 'Permanently delete one of your lists and its memberships',
   audience: 'both',
   outputSchema: deleteListOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
         'Permanently deletes a list owned by the connected Bluesky account, given its bsky.app link or AT-URI: it first removes every membership record of the list from the account repository, and deletes the list only after all of them are gone; it refuses lists of other accounts. Cannot be undone. Idempotent: running it again finishes any cleanup a failed run left behind, and deleting an already-deleted list succeeds and reports existed=false.',
     idempotent: true,

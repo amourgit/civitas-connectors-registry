@@ -12,7 +12,7 @@ export const zoomListRecordings = createAction({
   description: 'List the cloud recordings of the connected user between two dates (paid Zoom plan with cloud recording).',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Lists the connected user's Zoom cloud recordings for meetings between two dates at most one month apart, one page at a time with a next_page_token. When passing next_page_token, also pass the from and to values returned with it. Use to find recordings of recent meetings; needs a paid plan with cloud recording. Read-only and idempotent.",
     idempotent: true,
   },

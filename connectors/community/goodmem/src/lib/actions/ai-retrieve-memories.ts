@@ -10,7 +10,7 @@ export const aiRetrieveMemories = createAction({
   displayName: 'Retrieve Memories',
   description: 'Semantic search over one or more spaces.',
   audience: 'ai',
-  aiMetadata: { description: 'Runs a semantic (vector-similarity) search over one or more GoodMem spaces with a natural-language query and returns matching chunks ranked by relevance, with the memory IDs they came from. Needs space IDs (from List Spaces). Optionally pass a reranker ID or LLM ID (from List Models); with an LLM the result also carries a generated answer. Returns immediately by default; set Wait for Indexing to yes to retry for up to 60 seconds when memories were just stored. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Runs a semantic (vector-similarity) search over one or more GoodMem spaces with a natural-language query and returns matching chunks ranked by relevance, with the memory IDs they came from. Needs space IDs (from List Spaces). Optionally pass a reranker ID or LLM ID (from List Models); with an LLM the result also carries a generated answer. Returns immediately by default; set Wait for Indexing to yes to retry for up to 60 seconds when memories were just stored. Read-only and idempotent.', idempotent: true },
   outputSchema: goodmemOutputSchemas.retrieve,
   props: {
     query: Property.LongText({

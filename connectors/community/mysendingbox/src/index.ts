@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import {
   createCustomApiCallAction,
   httpClient,
@@ -9,11 +9,11 @@ const markdown = `
 MySendingBox API keyis available under the developer portal.
 (https://app.mysendingbox.fr/account/keys)`;
 
-export const mySendingBoxPieceAuth = PieceAuth.CustomAuth({
+export const mySendingBoxPieceAuth = ConnectorAuth.CustomAuth({
   description: markdown,
   required: true,
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       required: true,
     }),
@@ -38,10 +38,9 @@ export const mySendingBoxPieceAuth = PieceAuth.CustomAuth({
   },
 });
 
-export const mysendingbox = createPiece({
+export const mysendingbox = createConnector({
   displayName: 'Mysendingbox',
   auth: mySendingBoxPieceAuth,
-  minimumSupportedRelease: '0.78.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/mysendingbox.png',
   authors: ['Blightwidow'],
   actions: [

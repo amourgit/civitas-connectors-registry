@@ -11,7 +11,7 @@ import {
 import { MarkdownVariant } from '@civitas/connector-sdk';
 import { customObjectDropdown, customObjectPropertiesDropdown } from '../common/props';
 import { crmObjectOutputSchema } from '../output-schemas';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { propertyList } from '../common/property-list';
 
 type Props = {
@@ -37,7 +37,7 @@ const polling = {
 			properties: propertiesToRetrieve,
 		});
 	},
-} satisfies Polling<AppConnectionValueForAuthProperty<typeof hubspotAuth>, Props>;
+} satisfies Polling<CredentialValueForAuthProperty<typeof hubspotAuth>, Props>;
 
 export const newCustomObjectTrigger = createTrigger({
 	auth: hubspotAuth,
@@ -45,7 +45,7 @@ export const newCustomObjectTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Custom Object',
 	description: 'Triggers when a new custom object record is created.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new record of the selected HubSpot custom object type is created. Each event represents one custom-object record with the properties chosen to retrieve plus standard fields like object ID and create date. Polls by creation date; does not fire on updates to existing records.',
 	},

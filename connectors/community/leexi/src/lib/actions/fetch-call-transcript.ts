@@ -12,7 +12,7 @@ export const fetchCallTranscriptAction = createAction({
   displayName: 'Fetch Call Transcript',
   description: 'Get the timestamped, speaker-labelled transcript of a Leexi call.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the timestamped transcript of one Leexi call as text, one paragraph per speaker turn ("Name (mm:ss - mm:ss)" then the text), plus the list of speakers. Use it when you need what was actually said; for the AI summary and tasks use Fetch Call Details instead. Get the call UUID from Query Calls. Read-only.',
     idempotent: true,

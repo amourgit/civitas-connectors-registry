@@ -12,7 +12,7 @@ export const systemeListEnrollments = createAction({
   displayName: 'List Course Enrollments',
   description: 'List course enrollments, filtered by course and/or contact',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Systeme.io course enrollments (enrollment id, access type, course and contact), optionally filtered by course_id and/or contact_id. Use to check whether a contact already has access to a course before enrolling or removing them. Read-only and idempotent.',
     idempotent: true,

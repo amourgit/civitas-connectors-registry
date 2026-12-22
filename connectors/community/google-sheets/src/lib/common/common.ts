@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, OAuth2PropertyValue, OAuth2Props, PieceAuth, PiecePropValueSchema, Property, ShortTextProperty, StaticPropsValue } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, OAuth2PropertyValue, OAuth2Props, ConnectorAuth, ConnectorPropValueSchema, Property, ShortTextProperty, StaticPropsValue } from '@civitas/connector-sdk';
 import {
 	httpClient,
 	HttpMethod,
@@ -6,12 +6,12 @@ import {
 	HttpRequest,
 } from '@civitas/connector-common';
 import { isNil } from '@civitas/connector-sdk';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { isString } from '@civitas/connector-sdk';
 import { JWT, OAuth2Client } from 'google-auth-library';
 import { mapRowsToColumnLabels } from '../triggers/helpers';
 
-export type GoogleSheetsAuthValue = AppConnectionValueForAuthProperty<typeof googleSheetsAuth>
+export type GoogleSheetsAuthValue = CredentialValueForAuthProperty<typeof googleSheetsAuth>
 export const googleSheetsCommon = {
 	baseUrl: 'https://sheets.googleapis.com/v4/spreadsheets',
 	getGoogleSheetRows,
@@ -321,7 +321,7 @@ export enum Dimension {
 }
 
 export async function createGoogleClient(auth: GoogleSheetsAuthValue): Promise<OAuth2Client> {
-	if(auth.type === AppConnectionType.CUSTOM_AUTH)
+	if(auth.type === CredentialType.CUSTOM_AUTH)
 	{
 		const serviceAccount = JSON.parse(auth.props.serviceAccount);
 		return new JWT({
@@ -337,7 +337,7 @@ export async function createGoogleClient(auth: GoogleSheetsAuthValue): Promise<O
 }
 
 export const getAccessToken = async (auth: GoogleSheetsAuthValue): Promise<string> => {
-	if(auth.type === AppConnectionType.CUSTOM_AUTH)
+	if(auth.type === CredentialType.CUSTOM_AUTH)
 	{
 		const googleClient = await createGoogleClient(auth);
 	    const response = await googleClient.getAccessToken();
@@ -364,13 +364,13 @@ export const googleSheetsScopes = [
 	'email',
   ]
 
-export const googleSheetsAuth =[PieceAuth.OAuth2({
+export const googleSheetsAuth =[ConnectorAuth.OAuth2({
 	description: '',
 	authUrl: 'https://accounts.google.com/o/oauth2/auth',
 	tokenUrl: 'https://oauth2.googleapis.com/token',
 	required: true,
 	scope:googleSheetsScopes ,
-  }), PieceAuth.CustomAuth({
+  }), ConnectorAuth.CustomAuth({
 	displayName: 'Service Account (Advanced)',
 	description: 'Authenticate via service account from https://console.cloud.google.com/ > IAM & Admin > Service Accounts > Create Service Account > Keys > Add key.  <br> <br> You can optionally use domain-wide delegation (https://support.google.com/a/answer/162106?hl=en#zippy=%2Cset-up-domain-wide-delegation-for-a-client) to access spreadsheets without adding the service account to each one. <br> <br> **Note:** Without a user email, the service account only has access to files/folders you explicitly share with it.',
 	required: true,
@@ -388,7 +388,7 @@ export const googleSheetsAuth =[PieceAuth.OAuth2({
 	  validate: async ({auth})=>{
 		try{
 			await getAccessToken({
-				type: AppConnectionType.CUSTOM_AUTH,
+				type: CredentialType.CUSTOM_AUTH,
 				props: {...auth}
 			});
 		}catch(e){

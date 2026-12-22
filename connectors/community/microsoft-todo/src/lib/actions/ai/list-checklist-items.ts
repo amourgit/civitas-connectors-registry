@@ -14,7 +14,7 @@ export const microsoftTodoListChecklistItemsAction = createAction({
   description: 'List the checklist items (steps) of a task.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'List every checklist item (the "steps" or subtasks) of one Microsoft To Do task, with their IDs and checked state. Identify the task by list ID and task ID from List Tasks. Read-only.',
     idempotent: true,

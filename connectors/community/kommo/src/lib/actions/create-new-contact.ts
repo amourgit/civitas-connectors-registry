@@ -17,7 +17,7 @@ export const createContactAction = createAction({
   displayName: 'Create New Contact',
   description: 'Creates a new contact.',
   audience: 'both',
-  aiMetadata: { description: 'Creates a new contact in a Kommo CRM account with name, optional email/phone (stored as custom fields), responsible user, and tags. Use when adding a person not already in the CRM; consider finding the contact first to avoid duplicates. Not idempotent — each call creates a separate contact even with identical input.', idempotent: false },
+  usageHints: { description: 'Creates a new contact in a Kommo CRM account with name, optional email/phone (stored as custom fields), responsible user, and tags. Use when adding a person not already in the CRM; consider finding the contact first to avoid duplicates. Not idempotent — each call creates a separate contact even with identical input.', idempotent: false },
   propertyGroups: [
     {
       key: 'name',

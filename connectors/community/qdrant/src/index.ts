@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 
 import { addPointsToCollection } from './lib/actions/add-points';
 import { qdrantAiActions } from './lib/actions/ai';
@@ -12,14 +12,13 @@ import { searchPoints } from './lib/actions/search-points';
 import { qdrantAuth } from './lib/auth';
 import { qdrantClient } from './lib/common/client';
 
-export const qdrant = createPiece({
+export const qdrant = createConnector({
   displayName: 'Qdrant',
   description: 'Make any action on your qdrant vector database',
   auth: qdrantAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/qdrant.png',
   authors: ["ArmanGiau3","kishanprmr","abuaboud"],
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   actions: [
     addPointsToCollection,
     collectionList,

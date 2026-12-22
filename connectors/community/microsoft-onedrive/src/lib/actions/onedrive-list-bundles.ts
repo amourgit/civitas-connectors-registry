@@ -12,7 +12,7 @@ export const onedriveListBundles = createAction({
   audience: 'ai',
   outputSchema: onedriveListBundlesOutputSchema,
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the bundles in the user\'s drive, meaning photo albums and multi-file share sets, with each bundle\'s ID and item count, one page per call. Use it to find a bundle ID for Add Item to Bundle or Remove Item from Bundle. Works only on personal OneDrive (Microsoft account); OneDrive for Business has no bundles. Read-only and safe to retry.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const listPagesAction = createAction({
 	description: 'Lists pages, optionally filtered by space, title or status.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists Confluence pages one page of results at a time, filtered by space ID, exact title and status. Use it to find a page ID by title or to browse a space; use Search Content for full-text or CQL queries. Pass nextCursor back as Cursor, with the same filters, to get the next page.',
 		idempotent: true,

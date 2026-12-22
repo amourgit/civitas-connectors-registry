@@ -1,6 +1,6 @@
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import {
-    AppConnectionValueForAuthProperty,
+    CredentialValueForAuthProperty,
     OAuth2PropertyValue,
     TriggerStrategy,
     createTrigger,
@@ -17,7 +17,7 @@ export const newCaseCreatedTrigger = createTrigger({
     classification: 'READ',
     displayName: 'New Case in Queue',
     description: 'Fires when a case is assigned to the chosen queue.',
-    aiMetadata: {
+    usageHints: {
         description: 'Fires when a Case becomes owned by the selected Salesforce queue, whether assigned at creation by an Assignment Rule or moved into the queue later via an owner change. Each event emits all fields of the Case. Detected by polling CaseHistory owner changes into the queue and newly created Cases whose first owner was the queue (from their earliest owner change, or their current owner when they have none) since the last poll, including Cases an Assignment Rule put in the queue that an agent took before the next poll. A Case that enters the queue more than once between two polls runs once. The queue id may be given in its 15- or 18-character form.',
     },
     outputSchema: newCaseTriggerOutputSchema,
@@ -59,7 +59,7 @@ export const newCaseCreatedTrigger = createTrigger({
         return pollingHelper.test(polling, ctx);
     },
     async onEnable(ctx) {
-        await salesforcePolling.resetScanCursor({ store: ctx.store, isRepublish: ctx.isRepublish });
+        await salesforcePolling.resetScanCursor({ store: ctx.store, isResubscribe: ctx.isResubscribe });
         return pollingHelper.onEnable(polling, ctx);
     },
     async onDisable(ctx) {
@@ -71,7 +71,7 @@ export const newCaseCreatedTrigger = createTrigger({
 });
 
 const polling: Polling<
-    AppConnectionValueForAuthProperty<typeof salesforceAuth>,
+    CredentialValueForAuthProperty<typeof salesforceAuth>,
     { caseQueueId: string }
 > = {
     strategy: DedupeStrategy.TIMEBASED,

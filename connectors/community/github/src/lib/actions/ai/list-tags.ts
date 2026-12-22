@@ -12,7 +12,7 @@ export const githubListTagsAction = createAction({
   displayName: 'List Tags (Agent)',
   description: 'Lists the git tags in a repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the git tags in a repository (GET /repos/{owner}/{repo}/tags), each with the commit it points at. Returns all pages. Read-only and idempotent.',
     idempotent: true,

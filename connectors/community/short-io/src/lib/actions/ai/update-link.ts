@@ -15,7 +15,7 @@ export const updateLinkAiAction = createAction({
   description: 'Change the settings of a short link by link ID; only the fields you give are changed.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing short link by link ID: destination URL, slug, title, tags (replaces the list), folder, UTM fields, expiry or scheduled deletion. Only fields you provide change. Idempotent: sending the same values again leaves the link the same.',
     idempotent: true,

@@ -21,7 +21,7 @@ export const updateOrderAction = createAction({
   displayName: 'Update Order',
   description: 'Changes the customer, receiver, delivery or payment details of an order.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates one Salla order, by its internal order ID (2116149737), and changes only the fields you fill: the customer the order belongs to, receiver, delivery method and address, payment, coupon or assigned employees. Use Update Order Status to change the status, Add Order Note to add a note, and Update Customer to change a customer\'s name, mobile or email. Sending the same values again gives the same result, so it is safe to retry.',
     idempotent: true,

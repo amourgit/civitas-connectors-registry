@@ -10,7 +10,7 @@ export const wooAiGetProductVariation = createAction({
   displayName: 'Get Product Variation',
   description: 'Get one variation of a variable product.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one variation of a variable product by product id and variation id, including its attributes, price and stock. Variation ids come from list_product_variations or from the variations list of get_product. Read-only and safe to retry.',
     idempotent: true,

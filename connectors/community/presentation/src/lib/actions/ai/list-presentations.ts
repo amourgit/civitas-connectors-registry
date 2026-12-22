@@ -14,7 +14,7 @@ export const listPresentations = createAction({
   description: 'List presentations in the Presenton account.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists presentations with their ids, titles and creation times, one page at a time. Use to find the presentation id needed by presentation_export_presentation and presentation_create_integration_token. Filter by type to see only standard or smart-design decks.',
     idempotent: true,

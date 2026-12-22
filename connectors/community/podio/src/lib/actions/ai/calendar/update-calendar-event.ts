@@ -14,7 +14,7 @@ export const updateCalendarEventAction = createAction({
   description: 'Sets a new start and end for a Podio calendar event.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reschedules one Podio calendar event (a dated item or a task) to a new start and, optionally, end. Dates and times are in the timezone of the connected user; leave the times empty for an all-day event. The event uid comes from Get Global Calendar.',
     idempotent: true,

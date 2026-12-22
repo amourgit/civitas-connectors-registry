@@ -11,7 +11,7 @@ export const deleteDocumentAction = createAction({
   displayName: 'Delete Document',
   description: 'Deletes a document.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a PDFMonkey document picked in a dropdown, together with its file. Irreversible; a second call for the same ID fails with not found.',
     idempotent: false,

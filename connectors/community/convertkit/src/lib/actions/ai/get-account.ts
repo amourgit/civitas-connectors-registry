@@ -12,7 +12,7 @@ export const kitGetAccount = createAction({
   displayName: 'Get Account',
   description: 'Get the name and primary email address of the connected Kit account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the connected Kit account name and primary email address. Use it to confirm which account the connection points at before making changes. Returns no account ID or timezone.',
     idempotent: true,

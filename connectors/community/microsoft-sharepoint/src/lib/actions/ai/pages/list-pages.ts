@@ -13,7 +13,7 @@ export const listPagesAction = createAction({
   description: 'Lists the pages of a SharePoint site.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the pages in the Site Pages library of a SharePoint site with their IDs, names, titles and publishing state, one page at a time. Use Get Page for one page with its sections and web parts.',
     idempotent: true,

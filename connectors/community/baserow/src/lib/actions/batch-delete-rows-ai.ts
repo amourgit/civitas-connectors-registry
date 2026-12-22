@@ -12,7 +12,7 @@ export const batchDeleteRowsAiAction = createAction({
   displayName: 'Batch Delete Rows',
   description: 'Deletes up to 200 rows in one request.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes up to 200 rows from a Baserow table by row ID in one request; the rows move to the Baserow trash and can be restored there. Use instead of repeated Delete Row calls. Does not fire row-deleted webhooks. Not idempotent — a repeat call fails for IDs that are already gone.',
     idempotent: false,

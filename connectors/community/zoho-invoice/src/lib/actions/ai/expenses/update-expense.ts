@@ -14,7 +14,7 @@ export const updateExpenseAction = createAction({
 	description: 'Changes the details of an expense.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Changes an expense's category, amount, reference, date, description, customer, project or billable flag, and can remove its receipt. Fields left empty keep their current value. Use List Expenses for the expense ID and List Expense Categories for the category ID.",
 		idempotent: true,

@@ -12,7 +12,7 @@ export const renameAliasAction = createAction({
 	description: 'Renames an alias.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Rename an existing alias. The collection it points to does not change.',
 		idempotent: false,
 	},

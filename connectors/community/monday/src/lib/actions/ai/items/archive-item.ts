@@ -12,7 +12,7 @@ export const archiveItemAction = createAction({
   displayName: 'Archive Item',
   description: 'Archives an item.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Archive a monday.com item, removing it from board views while keeping it restorable from the archive. Prefer this over Delete Item unless permanent removal is explicitly wanted. Safe to retry: archiving an archived item is a no-op.',
     idempotent: true,

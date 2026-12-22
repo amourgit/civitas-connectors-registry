@@ -11,7 +11,7 @@ export const bookmarkStatus = createAction({
   displayName: 'Bookmark Status',
   description: 'Privately bookmark a status.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Bookmarks a status privately for the connected account (the author is not notified); read bookmarks back with List Bookmarks. Use Favourite Status for a public like. Safe to retry. Returns the updated status.',
     idempotent: true,

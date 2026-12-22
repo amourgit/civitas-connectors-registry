@@ -4,7 +4,7 @@ import {
   pollingHelper,
 } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   StaticPropsValue,
   TriggerStrategy,
@@ -19,7 +19,7 @@ const props = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof addEventAuth>,
+  CredentialValueForAuthProperty<typeof addEventAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -48,7 +48,7 @@ export const addEventNewCalendarSubscriberTrigger = createTrigger({
   displayName: 'New Calendar Subscriber',
   description:
     'Triggers when a new subscriber is added to your AddEvent calendar. Leave the calendar blank to watch all of them.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new subscriber is added to an AddEvent calendar, representing a person who has subscribed to receive the calendar. Watches a single calendar when one is specified, or every calendar when left blank.',
   },

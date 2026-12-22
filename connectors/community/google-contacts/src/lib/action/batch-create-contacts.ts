@@ -20,7 +20,7 @@ export const googleContactsBatchCreateContactsAction = createAction({
   displayName: 'Batch Create Contacts',
   description: 'Create up to 200 contacts in a single call.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates up to 200 new Google Contacts people in one call and returns the created contacts split into succeeded and failed collections. Use it instead of repeated Create Contact calls when importing a list; a whole-call success can still contain per-contact failures, so always read the failed collection. Not idempotent — every call creates new people, so a retry after a partial failure duplicates the ones that already succeeded.',
     idempotent: false,

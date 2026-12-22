@@ -13,7 +13,7 @@ export const mauticAddContactToCompanyAction = createAction({
 	description: 'Adds a contact to a Mautic company.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Links a contact to a company. Repeating it leaves the link as is.',
 		idempotent: true,
 	},

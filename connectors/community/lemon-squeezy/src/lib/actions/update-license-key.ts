@@ -10,7 +10,7 @@ export const updateLicenseKey = createAction({
   description: "Change a license key's activation limit, expiry or disabled state.",
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a Lemon Squeezy license key by numeric ID: activation limit (or unlimited), expiry date (ISO 8601, or never), and enable/disable. Only the fields you set change; at least one is required. Disabling blocks activation and validation of the key. Idempotent.',
     idempotent: true,

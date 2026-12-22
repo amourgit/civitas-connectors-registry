@@ -13,7 +13,7 @@ export const getOrganizationAppStoreProfileAction = createAction({
   description: 'Gets the app store profile of an organization.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the app market profile of an organization, if it has one. The organization id comes from List Organizations.',
     idempotent: true,

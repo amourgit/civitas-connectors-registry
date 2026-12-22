@@ -12,7 +12,7 @@ export const createLibrary = createAction({
 	displayName: 'Create Library',
 	description: 'Create a document library for agents to search (Beta).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an empty Mistral document library (Beta) and returns its UUID; add files with Upload Library Document and attach the library to an agent through Create Agent or Update Agent. Owner type User makes it private, Workspace shares it with the workspace. Not idempotent: each call creates another library, even with the same name.',
 		idempotent: false,

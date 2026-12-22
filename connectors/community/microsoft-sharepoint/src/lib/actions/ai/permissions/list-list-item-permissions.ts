@@ -14,7 +14,7 @@ export const listListItemPermissionsAction = createAction({
   description: 'Lists who has access to an item in a SharePoint list.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the permissions on one SharePoint list item with their IDs, roles and grantees, one page at a time. Requires the signed-in user to be able to manage permissions on the site; use List List Permissions for the whole list.',
     idempotent: true,

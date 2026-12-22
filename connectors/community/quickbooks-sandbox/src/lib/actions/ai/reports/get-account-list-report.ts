@@ -12,7 +12,7 @@ export const getAccountListReportAction = createAction({
 	description: 'Runs the Account List report.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs the Account List report: every account in the chart of accounts with its type, detail type, description and balance, filterable by account type, status and creation or modification date. Pick it for a chart-of-accounts snapshot; use List Accounts for full account records. Returns QuickBooks\' report body: Header, Columns and nested Rows.',
 		idempotent: true,

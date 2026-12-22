@@ -12,7 +12,7 @@ export const createAccountAction = createAction({
   displayName: 'Create Account',
   description: 'Creates a new account (a company or organization).',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Dynamics 365 account from common fields. Each call creates a new account, so retries create duplicates.',
     idempotent: false,

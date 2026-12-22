@@ -20,7 +20,7 @@ export const shopifyAiListUrlRedirects = createAction({
   displayName: 'List URL Redirects',
   description: 'List or search the online store\'s URL redirects.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the online store\'s URL redirects, each with its old path and target. Filter with Shopify search syntax such as "path:/old-page" or "target:/collections/sale". Paged: pass end_cursor back as the cursor while has_next_page is true. Needs the read_online_store_navigation access scope. Read-only.',
     idempotent: true,

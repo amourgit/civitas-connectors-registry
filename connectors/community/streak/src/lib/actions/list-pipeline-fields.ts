@@ -12,7 +12,7 @@ export const listPipelineFieldsAction = createAction({
   displayName: 'List Pipeline Fields',
   description: 'List the custom fields defined on a pipeline.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the custom fields defined on one Streak pipeline, returning each field_key, name, type (TEXT_INPUT, NUMBER, DATE, DROPDOWN, CHECKBOX, ...) and, for DROPDOWN fields, the option keys and names. Use to find the field_key and valid values before calling Update Box with field_updates; requires a pipeline_key from List Pipelines. Read-only and idempotent.',
     idempotent: true,

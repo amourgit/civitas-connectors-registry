@@ -62,8 +62,8 @@ function memoryStore() {
 }
 
 type Store = ReturnType<typeof memoryStore>
-const ctx = ({ store, propsValue = { formId: 'F1', allowMultipleFiles: false }, isRepublish }: { store: Store, propsValue?: Record<string, unknown>, isRepublish?: boolean }) =>
-    hubspotTestKit.pollingContext({ store, propsValue, isRepublish })
+const ctx = ({ store, propsValue = { formId: 'F1', allowMultipleFiles: false }, isResubscribe }: { store: Store, propsValue?: Record<string, unknown>, isResubscribe?: boolean }) =>
+    hubspotTestKit.pollingContext({ store, propsValue, isResubscribe })
 const conversions = (events: unknown[]) => events.map((event) => hubspotTestKit.textField({ value: event, key: 'conversionId' }))
 
 beforeEach(() => {
@@ -106,8 +106,8 @@ describe.each([
         expect(hubspotTestKit.field({ value: event, key: 'values' })).toEqual({ Email: 'new-1@example.com' })
         expect(await newFormSubmissionTrigger.run(ctx({ store }))).toEqual([])
         submit({ id: 'between' })
-        await newFormSubmissionTrigger.onDisable(ctx({ store, isRepublish: true }))
-        await newFormSubmissionTrigger.onEnable(ctx({ store, isRepublish: true }))
+        await newFormSubmissionTrigger.onDisable(ctx({ store, isResubscribe: true }))
+        await newFormSubmissionTrigger.onEnable(ctx({ store, isResubscribe: true }))
         expect(conversions(await newFormSubmissionTrigger.run(ctx({ store })))).toEqual(['between'])
     })
 

@@ -10,7 +10,7 @@ export const asanaListAssignedTasksAction = createAction({
   displayName: 'List Assigned Tasks',
   description: 'List the tasks assigned to a user in a workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists tasks assigned to one user (use "me" for the connected user\'s My Tasks) in a workspace, optionally only incomplete ones or ones changed since a moment. Use List Project Tasks for a project\'s tasks instead. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

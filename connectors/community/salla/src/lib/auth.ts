@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
-export const sallaAuth = PieceAuth.OAuth2({
+export const sallaAuth = ConnectorAuth.OAuth2({
   description: `Salla connects through your own private app. It is free and takes about 5 minutes to set up.
 
 **Step 1 · Create the app**

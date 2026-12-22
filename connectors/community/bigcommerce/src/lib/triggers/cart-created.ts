@@ -12,7 +12,7 @@ export const cartCreated = createTrigger({
   classification: 'READ',
   displayName: 'Cart Created',
   description: 'Triggers when a new cart is created',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new shopping cart is created in the BigCommerce store (a shopper adds the first item to a fresh cart). The event identifies the new cart.',
   },

@@ -13,7 +13,7 @@ export const microsoftTodoDeleteLinkedResourceAction = createAction({
   description: 'Remove a linked resource from a task.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently remove one linked resource from a Microsoft To Do task; the source item itself is not touched. Get the ID from List Linked Resources. A retry after success fails with not found.',
     idempotent: false,

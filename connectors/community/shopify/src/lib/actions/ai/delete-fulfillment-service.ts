@@ -10,7 +10,7 @@ export const shopifyAiDeleteFulfillmentService = createAction({
   displayName: 'Delete Fulfillment Service',
   description: 'Delete a fulfillment service and decide what happens to its location\'s inventory.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one fulfillment service. Only services created by this app can be deleted. inventory_action is required and always sent (Shopify\'s silent default would be TRANSFER): TRANSFER moves the service location\'s inventory and commitments to destination_location_id (required, an active merchant-managed location); KEEP keeps the location and its inventory; DELETE removes the location together with its inventory records (the saved docs give no per-value detail for KEEP and DELETE, so prefer TRANSFER when stock must survive). Cannot be undone; a repeat call fails because the service is gone. Needs the write_fulfillments access scope.',
     idempotent: false,

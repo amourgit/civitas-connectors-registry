@@ -12,7 +12,7 @@ export const listRecurringTransactionsAction = createAction({
 	description: 'Lists recurring transactions, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists recurring transaction templates one page at a time, each wrapped in its transaction type (e.g. {"Invoice": {..., "RecurringInfo": {...}}}), with an optional QuickBooks query filter and sort. Needs QuickBooks Online Essentials or higher. Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

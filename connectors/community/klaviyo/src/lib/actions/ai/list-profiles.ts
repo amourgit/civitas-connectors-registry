@@ -12,7 +12,7 @@ export const listProfilesAi = createAction({
   displayName: 'List Profiles',
   description: 'List Klaviyo profiles with optional filters, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Klaviyo profiles one page at a time, optionally filtered by exact email, phone number or external ID, or by created/updated after a date-time. Use to browse or find profiles; for a single exact email or phone lookup Find Profile by Email/Phone is simpler. With a created_after or updated_after filter, sort must be empty or that same field ascending, and with both filters sort must be empty. Pass next_cursor back as cursor for the next page. Read-only and idempotent.',
     idempotent: true,
   },

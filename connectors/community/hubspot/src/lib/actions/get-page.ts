@@ -11,7 +11,7 @@ export const getPageAction = createAction({
 	displayName: 'Get Page',
 	description: 'Gets a landing page or site page by its ID.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetch the details of a single HubSpot CMS page by its ID. Use when you already have a page ID and need its current data; the page type input selects whether to read a site page or a landing page. Read-only and repeatable.',
 		idempotent: true,

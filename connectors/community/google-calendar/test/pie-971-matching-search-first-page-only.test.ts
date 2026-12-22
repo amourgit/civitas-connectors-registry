@@ -1,5 +1,5 @@
 import { HttpMethod, HttpRequest, httpClient } from '@civitas/connector-common'
-import { AppConnectionType } from '@civitas/connector-sdk'
+import { CredentialType } from '@civitas/connector-sdk'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { newEventMatchingSearch } from '../src/lib/triggers/new-event-matching-search'
 
@@ -68,7 +68,7 @@ function installFake(fake: FakeCalendar): void {
     vi.spyOn(httpClient, 'sendRequest').mockImplementation((req) => Reflect.apply(respond, undefined, [req]))
 }
 
-const AUTH = { type: AppConnectionType.OAUTH2, access_token: 'token-123', data: {} }
+const AUTH = { type: CredentialType.OAUTH2, access_token: 'token-123', data: {} }
 
 function ctx(store: unknown) {
     return {

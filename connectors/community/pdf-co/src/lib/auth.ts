@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { pdfCoClient } from './common/client';
 
-export const pdfCoAuth = PieceAuth.SecretText({
+export const pdfCoAuth = ConnectorAuth.SecretText({
 	displayName: 'API Key',
 	description: `To get your PDF.co API key:
 1. Sign in or create an account at [app.pdf.co](https://app.pdf.co/).

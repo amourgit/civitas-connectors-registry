@@ -13,7 +13,7 @@ export const findRecordsAction = createAction({
   displayName: 'List Records',
   description: 'Finds records in a table, with optional filter, search and sort.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists records from a Teable table, optionally narrowed by a filter expression, a view, or a search term. Read-only and safe to retry.',
     idempotent: true,

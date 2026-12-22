@@ -13,7 +13,7 @@ export const moxieUpdateTicketStatusAction = createAction({
   displayName: 'Update Ticket Status',
   description: 'Change the status of a ticket.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the workflow status of a Moxie ticket, identified by its id or its ticket number (give exactly one). The status must be one configured for the ticket type; an unknown status is rejected. Use to close or move a ticket after handling it. Idempotent: setting the same status again leaves the ticket unchanged.',
     idempotent: true,

@@ -103,7 +103,7 @@ export const fetchCallDetailsAction = createAction({
   displayName: 'Fetch Call Details',
   description: 'Get the AI summary, people and tasks of up to 20 Leexi calls.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches details for 1-20 Leexi calls by UUID (at most 5 when Include is set): title, performed_at, duration, direction, leexi_url, owner, participating users, customers, AI summary and follow-up tasks. Include can add AI notes (prompts), chapters and scorecards. Returns one entry per UUID with found=true and the call, or found=false with the error when that call does not exist, is outside the API key scope or has an invalid UUID (400/404/422). Any other failure (authentication, permission, rate limit, server error, network) fails the whole step so it can be retried. Get call UUIDs from Query Calls. Read-only.',
     idempotent: true,

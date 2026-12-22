@@ -14,7 +14,7 @@ export const assignTaskAction = createAction({
   description: 'Assigns users to a Planner task.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds users (IDs from List Group Members or Get Current User) as assignees of a Planner task and returns the updated task. Existing assignees stay; to remove someone use Update Task.',
     idempotent: true,

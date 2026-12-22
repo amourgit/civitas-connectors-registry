@@ -11,7 +11,7 @@ export const stripeCreateInvoice = createAction({
   displayName: 'Create Invoice',
   description: 'Create a draft invoice for a customer.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a draft invoice in Stripe for an existing customer in the given currency. Use to bill a customer for pending invoice items. Requires a valid Stripe customer ID; not idempotent, as each call creates a separate invoice.',
     idempotent: false,

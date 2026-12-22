@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
 const markdownDescription = `
@@ -13,11 +13,11 @@ Follow these steps to obtain your Google Cloud API Key:
 7. Copy the API key and paste it below.
 `;
 
-export const googleSearchAuth = PieceAuth.CustomAuth({
+export const googleSearchAuth = ConnectorAuth.CustomAuth({
   description: markdownDescription,
   required: true,
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Your Google Cloud API key with Vertex AI Search access.',
       required: true,

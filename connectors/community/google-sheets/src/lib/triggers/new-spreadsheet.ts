@@ -1,5 +1,5 @@
 import {
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	createTrigger,
 	isNil,
 	Store,
@@ -24,7 +24,7 @@ const heldWindowSchema = z.object({
 	emittedIds: z.array(z.string()),
 });
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof googleSheetsAuth>, Props> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof googleSheetsAuth>, Props> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, propsValue, lastFetchEpochMS }) {
 		const listing = await listSpreadsheets({
@@ -45,7 +45,7 @@ export const newSpreadsheetTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Spreadsheet',
 	description: 'Triggers when a new spreadsheet is created.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new Google Sheets spreadsheet is created in the connected Drive (optionally including shared drives), emitting one event per new spreadsheet with its Drive file metadata. Polls periodically rather than in real time.',
 	},
@@ -56,7 +56,7 @@ export const newSpreadsheetTrigger = createTrigger({
 	outputSchema: newSpreadsheetTriggerOutputSchema,
 	async onEnable(context) {
 		await pollingHelper.onEnable(polling, context);
-		if (!context.isRepublish) {
+		if (!context.isResubscribe) {
 			await context.store.delete(HELD_WINDOW_KEY);
 		}
 	},

@@ -1,4 +1,4 @@
-import { createAction, Property, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { createAction, Property, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { teamworkAuth } from '../common/auth';
 import { teamworkRequest } from '../common/client';
 import { HttpMethod } from '@civitas/connector-common';
@@ -9,7 +9,7 @@ export const findTask = createAction({
 	displayName: 'Find Task',
 	description: 'Search for tasks.',
 	audience: 'both',
-	aiMetadata: { description: 'Searches Teamwork tasks by keyword, optionally scoped to a single project. Use to locate a task and obtain its ID before updating, commenting on, or completing it. Requires a search term. Idempotent — a read-only search with no side effects.', idempotent: true },
+	usageHints: { description: 'Searches Teamwork tasks by keyword, optionally scoped to a single project. Use to locate a task and obtain its ID before updating, commenting on, or completing it. Requires a search term. Idempotent — a read-only search with no side effects.', idempotent: true },
 	auth: teamworkAuth,
 	props: {
 		searchTerm: Property.ShortText({

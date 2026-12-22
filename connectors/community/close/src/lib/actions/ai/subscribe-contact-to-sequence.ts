@@ -56,7 +56,7 @@ export const subscribeContactToSequence = createAction({
   displayName: 'Subscribe Contact to Sequence',
   description: 'Enroll a contact in a Close sequence (workflow).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Subscribes one Close contact (cont_...) to a sequence (seq_..., from List Sequences) so the sequence starts emailing/calling them. Needs the contact email to send to and a sender: email account id (emailacct_...), sender name and sender email, all available from Get Current User. Optional calls assigned to user ids. Returns the new subscription (sub_...). Calling it twice creates a second enrollment or fails, so it is not idempotent.',
     idempotent: false,
   },

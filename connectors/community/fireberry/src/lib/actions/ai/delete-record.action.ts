@@ -11,7 +11,7 @@ export const aiDeleteRecordAction = createAction({
   audience: 'ai',
   classification: 'DESTRUCTIVE',
   outputSchema: fireberryOutputSchemas['deleteRecord'],
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes one Fireberry record by object type and record id. This cannot be undone; confirm the id (e.g. with Get Record) before calling. Not idempotent: an id that does not exist (or was already deleted) fails the step with the Fireberry error.',
     idempotent: false,
   },

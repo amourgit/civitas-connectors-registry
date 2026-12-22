@@ -14,7 +14,7 @@ export const getProfile = createAction({
   description: 'Get a Bluesky profile with follower and post counts',
   audience: 'both',
   outputSchema: profileOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Bluesky profile (display name, bio, avatar, follower/following/post counts and the connected account\'s relationship to it) given a handle, DID or profile link; leave the account empty for the connected account itself. Use Search Users when you only have a name. Read-only and idempotent.',
     idempotent: true,

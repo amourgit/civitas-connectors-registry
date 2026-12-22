@@ -14,7 +14,7 @@ export const upsertContactAction = createAction({
 	description: 'Creates a contact in a list, or updates it if the email already exists.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a contact in an EmailOctopus list, or updates the existing contact with the same email address. Only the fields, fields to clear, tags and status you pass change. Use Create Contact when a duplicate should fail instead.',
 		idempotent: true,

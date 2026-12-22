@@ -10,7 +10,7 @@ export const newTicketTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Ticket',
 	description: 'Triggers when a new ticket is created.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new ticket is created in Intercom. Tickets track structured work items such as support requests or tasks. Outputs the newly created ticket object, including its type, state, and custom attributes.',
 	},
 	props: {},

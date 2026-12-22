@@ -21,7 +21,7 @@ export const telegramSendMediaGroupAction = createAction({
   description:
     'Send 2 to 10 photos, videos, files or audio tracks as one album.',
   audience: 'human',
-  aiMetadata: { description: 'Sends 2–10 media items (each a public URL or a Telegram file_id) as a single grouped album to a chat. Use to post several photos/videos together; photo and video may be mixed, but audio-only and document-only groups cannot be combined with other types. Not idempotent: each call posts a new album.', idempotent: false },
+  usageHints: { description: 'Sends 2–10 media items (each a public URL or a Telegram file_id) as a single grouped album to a chat. Use to post several photos/videos together; photo and video may be mixed, but audio-only and document-only groups cannot be combined with other types. Not idempotent: each call posts a new album.', idempotent: false },
   propertyGroups: [
     { key: 'send_to', display: 'section', label: 'Send to', icon: 'send', props: ['instructions', 'chat_id'] },
     { key: 'album', display: 'section', label: 'Album', icon: 'file', props: ['media', 'parse_mode', 'instructions_format'] },

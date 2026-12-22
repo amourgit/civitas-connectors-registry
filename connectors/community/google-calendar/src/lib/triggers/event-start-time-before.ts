@@ -22,7 +22,7 @@ export const eventStartTimeBefore = createTrigger({
   displayName: 'Event Start (Time Before)',
   description:
     'Fires at a specified amount of time before an event starts (e.g., a reminder).',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once per event a configurable lead time (in minutes, hours, or days) before it begins in the selected calendar, acting as a pre-event reminder; a lead time of 0 fires when the event starts. Each fired item is the upcoming event. A reminder whose check was late or failed still fires at the next check if the event has not started yet (up to 7 days late), never before it is due; with a lead time above 0, an event that has already started gets no reminder; an event booked after its reminder time fires at the next check if it has not started yet; a rescheduled event fires again for its new start time. All-day events start at midnight in the calendar\'s time zone. Cancelled events never fire. Can watch all events or a single specific event.',
   },
   propertyGroups: [
@@ -110,7 +110,7 @@ export const eventStartTimeBefore = createTrigger({
       store: context.store,
       storeKey: STORE_KEY,
       watchKey: buildWatchKey({ propsValue: context.propsValue }),
-      isRepublish: context.isRepublish === true,
+      isResubscribe: context.isResubscribe === true,
       legacyResume: 'from-upgrade-time',
     });
   },

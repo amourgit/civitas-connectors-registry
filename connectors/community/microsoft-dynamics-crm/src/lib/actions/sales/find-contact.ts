@@ -12,7 +12,7 @@ export const findContactAction = createAction({
   displayName: 'Find Contact',
   description: 'Finds contacts by email address, name or phone. Returns the most recently modified match first.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up Dynamics 365 contacts by email address, name or phone (exact or contains). Read-only and safe to retry.',
     idempotent: true,

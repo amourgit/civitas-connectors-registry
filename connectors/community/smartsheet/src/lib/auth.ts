@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod, HttpRequest } from '@civitas/connector-common';
 
 const markdownDescription = `
@@ -14,7 +14,7 @@ To obtain your Smartsheet access token:
 8. Copy the access token and paste it into the connection field.
 `;
 
-export const smartsheetAuth = PieceAuth.SecretText({
+export const smartsheetAuth = ConnectorAuth.SecretText({
 	displayName: 'Access Token',
 	description: markdownDescription,
 	required: true,

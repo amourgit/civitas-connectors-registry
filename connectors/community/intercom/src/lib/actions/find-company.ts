@@ -10,7 +10,7 @@ export const findCompanyAction = createAction({
     displayName: 'Find Company',
     description: 'Finds an existing company.',
     audience: 'both',
-    aiMetadata: { description: 'Look up a single existing company by its exact name or your own Company ID (choose the search field). Returns found=false when nothing matches; a name lookup only finds companies that already have a contact attached; the company is under "company" ("user" is a legacy copy). Read-only and safe to retry.', idempotent: true },
+    usageHints: { description: 'Look up a single existing company by its exact name or your own Company ID (choose the search field). Returns found=false when nothing matches; a name lookup only finds companies that already have a contact attached; the company is under "company" ("user" is a legacy copy). Read-only and safe to retry.', idempotent: true },
     props: {
         info: Property.MarkDown({
             value: 'Exact match. A name only finds companies that have a contact.',

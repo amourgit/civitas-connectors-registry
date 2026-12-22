@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { helpScoutAuth } from './lib/common/auth';
 import { BASE_URL } from './lib/common/api';
@@ -30,12 +30,11 @@ import { conversationAssigned } from './lib/triggers/conversation-assigned';
 import { newCustomer } from './lib/triggers/new-customer';
 import { tagsUpdated } from './lib/triggers/tags-updated';
 
-export const helpScout = createPiece({
+export const helpScout = createConnector({
   displayName: 'Help Scout',
   auth: helpScoutAuth,
-  minimumSupportedRelease: '0.86.4',
   logoUrl: 'https://cdn.activepieces.com/pieces/help-scout.png',
-  categories: [PieceCategory.CUSTOMER_SUPPORT],
+  categories: [ConnectorCategory.CUSTOMER_SUPPORT],
   authors: ['sparkybug', 'OdaiAhmed99'],
   actions: [
     createConversation,

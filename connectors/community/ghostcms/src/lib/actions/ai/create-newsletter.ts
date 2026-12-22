@@ -13,7 +13,7 @@ export const ghostCreateNewsletter = createAction({
   displayName: 'Create Newsletter',
   description: 'Create a new newsletter.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a newsletter members can subscribe to; it changes the public signup options of the site. Opt In Existing Members subscribes every current member at once. The sender email is not set here because Ghost must verify it by email first. Each call creates a new newsletter.',
     idempotent: false,

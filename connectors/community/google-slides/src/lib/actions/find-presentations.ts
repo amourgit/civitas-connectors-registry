@@ -16,7 +16,7 @@ export const findPresentations = createAction({
   displayName: 'Find Presentations',
   description: 'Search Google Drive for presentations by name and/or folder.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Google Drive for Google Slides presentations whose name contains some text and/or that sit in a given folder, most recently modified first. Use it to turn a deck name into a presentation ID before calling the other Slides actions. Returns at most Limit results; when hasMore is true pass nextPageToken as Page Token to continue. Read-only and idempotent.',
     idempotent: true,

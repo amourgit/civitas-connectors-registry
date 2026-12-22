@@ -13,7 +13,7 @@ export const mauticRemoveContactFromCampaignAction = createAction({
 	description: 'Removes a contact from a Mautic campaign.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes a contact from a campaign manually; it stops receiving the campaign events. Repeating it leaves the contact out.',
 		idempotent: true,

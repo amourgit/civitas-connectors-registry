@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -26,7 +26,7 @@ const props = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof snowflakeAuth>,
+  CredentialValueForAuthProperty<typeof snowflakeAuth>,
   NewColumnProps
 > = {
   strategy: DedupeStrategy.LAST_ITEM,
@@ -79,7 +79,7 @@ export const newColumnTrigger = createTrigger({
   description: 'Fires when a column is added to the selected table.',
   classification: 'READ',
   outputSchema: newColumnOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       "Fires when a new column is added to the selected Snowflake table, detected by polling the table's column list and emitting columns appended since the last check. Each newly added column produces one event with its name, data type, and constraints.",
   },

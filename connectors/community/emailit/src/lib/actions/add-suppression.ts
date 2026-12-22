@@ -12,7 +12,7 @@ export const addSuppressionAction = createAction({
   description: 'Stop Emailit from sending to an address, permanently or until a date.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds an address to the Emailit suppression list so API/SMTP sends to it get status suppressed instead of being delivered (type recipient) and campaigns skip it, permanently or until keep_until. If the address already has a suppression of this type, returns it with alreadySuppressed=true. Needs a Full Access key.',
     idempotent: true,

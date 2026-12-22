@@ -10,7 +10,7 @@ export const aiListProductsAction = createAction({
   displayName: 'List Products',
   description: 'Lists store products that match the given filters.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Salla products matching an optional keyword, status and category, returning each product summary with its id, SKU, price, stock and status. Use it to find the product_id or SKU that Get Product, Update Product, Adjust Stock and Add Product Image need; call Get Product for one product\'s variants (skus), options and images. Returns at most max_results products (cap 200) and truncated=true when more exist.',
     idempotent: true,

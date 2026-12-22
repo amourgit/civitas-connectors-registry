@@ -13,7 +13,7 @@ export const facetPayloadAction = createAction({
 	description: 'Counts the points per distinct value of a payload field.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Count how many points have each distinct value of a payload field, optionally within a filter, e.g. points per category. The field needs a keyword, integer, boolean or UUID payload index (Create Payload Index).',
 		idempotent: true,

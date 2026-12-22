@@ -12,7 +12,7 @@ export const getCurrentUserAction = createAction({
   displayName: 'Get Current User',
   description: 'Get the Streak user associated with the connected API key.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieve the Streak user account tied to the connected API key, including its user key, email, and display name. Use when an agent needs the current user\'s identity or user key (for example to set assignees or attribute actions). Takes no input; read-only and idempotent.',
     idempotent: true,

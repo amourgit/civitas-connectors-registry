@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { YoutrackApiError, youtrackClient } from './common/client';
 
@@ -55,7 +55,7 @@ async function validateConnection({ baseUrlInput, apiTokenInput }: { baseUrlInpu
   }
 }
 
-export const youtrackAuth = PieceAuth.CustomAuth({
+export const youtrackAuth = ConnectorAuth.CustomAuth({
   displayName: 'YouTrack Connection',
   description:
     'Connect your YouTrack instance.\n\n' +
@@ -74,7 +74,7 @@ export const youtrackAuth = PieceAuth.CustomAuth({
       description: 'Your YouTrack URL (e.g. https://example.youtrack.cloud or https://example.com/youtrack). Do NOT include /api.',
       required: true,
     }),
-    apiToken: PieceAuth.SecretText({
+    apiToken: ConnectorAuth.SecretText({
       displayName: 'Permanent Token',
       description: 'From Profile -> Account Security -> Tokens. Starts with "perm:".',
       required: true,

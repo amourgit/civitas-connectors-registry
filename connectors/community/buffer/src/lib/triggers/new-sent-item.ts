@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -18,7 +18,7 @@ export const newSentItem = createTrigger({
   classification: 'READ',
   displayName: 'New Sent Post',
   description: 'Triggers when a Buffer post is successfully published. Each check usually uses one Buffer API request (one more per 100 posts sent in the last 24 hours, at most 10 per check), which counts against your plan limit (Free: 600 a day). If more than 1,000 posts are sent in one day, only the 1,000 with the latest scheduled times are checked.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per Buffer post that was published (status sent) in the selected organization, optionally limited to specific channels. Represents the sent post; posts whose scheduled time is more than a day before they were sent are not picked up, and when more than 1,000 posts were sent in that day only the 1,000 with the latest scheduled times are checked.',
   },
@@ -51,7 +51,7 @@ export const newSentItem = createTrigger({
     tags: [],
   } satisfies BufferPost,
   async onEnable(context) {
-    await bufferFetch.startPolling({ store: context.store, isRepublish: context.isRepublish });
+    await bufferFetch.startPolling({ store: context.store, isResubscribe: context.isResubscribe });
   },
   async onDisable(context) {
     await pollingHelper.onDisable(polling, context);
@@ -71,7 +71,7 @@ export const newSentItem = createTrigger({
 const LOOKBACK_MS = 24 * 60 * 60 * 1000;
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof bufferAuth>,
+  CredentialValueForAuthProperty<typeof bufferAuth>,
   { organizationId: string; channelIds?: string[] }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -86,7 +86,7 @@ function loadSentPosts({
   propsValue,
   lastPoll,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof bufferAuth>;
+  auth: CredentialValueForAuthProperty<typeof bufferAuth>;
   propsValue: { organizationId: string; channelIds?: string[] };
   lastPoll: number;
 }): Promise<BufferPost[]> {

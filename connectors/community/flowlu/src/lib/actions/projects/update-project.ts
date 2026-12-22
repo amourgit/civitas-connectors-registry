@@ -18,7 +18,7 @@ export const updateProjectAction = createAction({
   displayName: 'Update Project',
   description: 'Updates an existing project.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates fields on an existing Flowlu project picked from a list, including archiving it. Only filled fields are sent. For agents use flowlu_project_update. Idempotent: repeating the same update leaves the project unchanged.',
     idempotent: true,

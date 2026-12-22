@@ -13,7 +13,7 @@ export const addTeamMembersAction = createAction({
   description: 'Adds several users to a team at once.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a list of users to a team in one call and stops at the first user that cannot be added. Needs the add_user_to_team permission. For one user use Add Team Member.',
     idempotent: false,

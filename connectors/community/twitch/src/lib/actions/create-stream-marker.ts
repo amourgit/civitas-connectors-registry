@@ -10,7 +10,7 @@ export const createStreamMarker = createAction({
   description: 'Add a marker at the current position of a live stream.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Add a marker (bookmark) at the current point of a live Twitch stream so it can be found later in the VOD. Requires channel:manage:broadcast; the channel (default: the connected account, or one it is editor of) must be live with VODs enabled and not a rerun. description is optional, max 140 characters. Returns id, created_at, description and position_seconds. Not idempotent: each call adds a marker.',
     idempotent: false,

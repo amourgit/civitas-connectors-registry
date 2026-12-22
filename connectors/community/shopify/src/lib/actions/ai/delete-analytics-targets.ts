@@ -12,7 +12,7 @@ export const shopifyAiDeleteAnalyticsTargets = createAction({
   displayName: 'Delete Analytics Targets',
   description: 'Permanently delete one or more analytics targets.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one or more analytics targets (merchant goals shown in Shopify Analytics). There is no undo; recreating one with create_analytics_target gives it a new id. Confirm with the user first and name the targets (name, metric, period) being removed. Get the ids from list_analytics_targets. Shopify deletes every id it finds even when others are not found: deleted_ids lists what was removed, not_deleted_ids and errors list the rest (for example NOT_FOUND because it was already deleted). The step fails only when nothing at all was deleted. A repeat call reports the ids as not found. Needs the write_reports access scope.',
     idempotent: false,

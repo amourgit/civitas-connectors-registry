@@ -12,7 +12,7 @@ export const xeroVoidInvoice = createAction({
   displayName: 'Void or Delete Invoice',
   description: 'Voids an approved invoice or bill, or deletes it while it is still a draft or awaiting approval.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Cancels an invoice or bill by InvoiceID: DRAFT and SUBMITTED invoices are deleted, AUTHORISED invoices are voided. Paid or part-paid invoices are refused; delete their payments first with Delete Payment. Idempotent: an invoice that is already voided or deleted is returned unchanged.',
     idempotent: true,

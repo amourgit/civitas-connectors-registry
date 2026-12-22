@@ -10,7 +10,7 @@ export const getStatusAction = createAction({
   displayName: 'Get API Status',
   description: 'Check that the Carbone API is up and see its version.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the health status and version of the Carbone API. Use to check availability before rendering or to diagnose failures. Idempotent: read-only, no inputs.',
     idempotent: true,
   },

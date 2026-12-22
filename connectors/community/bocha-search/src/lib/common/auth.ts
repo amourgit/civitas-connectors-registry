@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { makeRequest } from './client';
 
@@ -10,7 +10,7 @@ Follow these steps to obtain your Bocha API Key:
 3. Copy your API key.
 `;
 
-export const bochaAuth = PieceAuth.SecretText({
+export const bochaAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: markdownDescription,
   required: true,

@@ -15,7 +15,7 @@ export const insertVideo = createAction({
   displayName: 'Insert Video',
   description: 'Embed a YouTube or Google Drive video on a slide.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Embed a YouTube video or a Google Drive video file on one slide, from its URL (youtube.com/watch?v=…, youtu.be/…, drive.google.com/file/d/…) or its ID, optionally at X/Y with Width/Height in points. A Drive video must be viewable by the connected account. Not idempotent: each call adds another video.',
     idempotent: false,

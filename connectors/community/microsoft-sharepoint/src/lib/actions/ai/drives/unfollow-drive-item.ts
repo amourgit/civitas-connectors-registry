@@ -12,7 +12,7 @@ export const unfollowDriveItemAction = createAction({
   description: 'Stops following a file or folder for the signed-in user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Removes a file or folder from the signed-in user's followed items. Needs the user's OneDrive to be provisioned; List Followed Files returns the IDs to pass.",
     idempotent: true,

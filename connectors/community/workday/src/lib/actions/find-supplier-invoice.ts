@@ -10,7 +10,7 @@ export const findSupplierInvoiceAction = createAction({
 	displayName: 'Find Supplier Invoice',
 	description: 'Finds a supplier invoice by its Workday ID or Supplier Invoice ID.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Looks up a single supplier invoice through the Resource_Management Get_Supplier_Invoices web service, by its Workday ID (32-character WID) or its Supplier Invoice ID (e.g. `SUPPLIER_INVOICE-11-894`). The supplier-facing invoice number (e.g. `SINV-10000885`) is not a lookup key. Returns the invoice data with its reference IDs. Requires ISU credentials on the connection. Read-only and idempotent.',
 		idempotent: true,

@@ -15,7 +15,7 @@ export const deleteDocumentsAiAction = createAction({
   audience: 'ai',
   classification: 'DESTRUCTIVE',
   outputSchema: deleteDocumentsOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes every document matching a filter and returns how many were deleted; there is no undo. An empty filter is rejected; to delete every document on purpose pass {"_id": {"$exists": true}}. Use Count Documents first to check how many match.',
     idempotent: false,
   },

@@ -16,7 +16,7 @@ export const outlookCalendarListEventsAction = createAction({
   description: 'Lists events in the mailbox or in one calendar.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists event records (single events and recurring series masters, not expanded occurrences) across the signed-in user's default calendar, or in one calendar when Calendar ID is set. Narrow with an OData $filter and sort with $orderby; use Get Calendar View instead to get every occurrence inside a date range. Returns @odata.nextLink when more pages exist; pass it as Page URL together with the same Output Time Zone, because the link does not carry it.",
     idempotent: true,

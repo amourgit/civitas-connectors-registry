@@ -15,7 +15,7 @@ export const deleteItemAction = createAction({
   displayName: 'Delete Item',
   description: 'Permanently delete a Teamhood item.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Teamhood item by its item ID. Use to remove a task that should no longer exist. Destructive and irreversible; idempotent in that repeating the call leaves the item gone with no additional effect.',
     idempotent: true,

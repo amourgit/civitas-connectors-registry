@@ -1,6 +1,6 @@
 import {
-  AppConnectionType,
-  AppConnectionValueForAuthProperty,
+  CredentialType,
+  CredentialValueForAuthProperty,
   Store,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -12,8 +12,8 @@ import { weblingAuth } from '../src/lib/auth';
 import { onEventChanged } from '../src/lib/triggers/calendar-event';
 import { onChangedData } from '../src/lib/triggers/on-changed-data';
 
-export const auth: AppConnectionValueForAuthProperty<typeof weblingAuth> = {
-  type: AppConnectionType.CUSTOM_AUTH,
+export const auth: CredentialValueForAuthProperty<typeof weblingAuth> = {
+  type: CredentialType.CUSTOM_AUTH,
   props: { baseUrl: 'club.webling.ch', apikey: 'key' },
 };
 
@@ -43,11 +43,11 @@ export function jsonResponse({ body }: { body: unknown }) {
 
 export function eventContext({
   store,
-  isRepublish,
+  isResubscribe,
   calendarId = '235',
 }: {
   store: Store;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
   calendarId?: string;
 }) {
   return {
@@ -56,17 +56,17 @@ export function eventContext({
     }),
     auth,
     store,
-    isRepublish,
+    isResubscribe,
     files: createMockActionContext({ propsValue: {} }).files,
   };
 }
 
 export function dataContext({
   store,
-  isRepublish,
+  isResubscribe,
 }: {
   store: Store;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
 }) {
   return {
     ...createMockPollingTriggerContext<typeof dataTrigger.props>({
@@ -74,7 +74,7 @@ export function dataContext({
     }),
     auth,
     store,
-    isRepublish,
+    isResubscribe,
     files: createMockActionContext({ propsValue: {} }).files,
   };
 }

@@ -18,7 +18,7 @@ export const kitGetBroadcastStats = createAction({
   displayName: 'Get Broadcast Stats',
   description: 'Get delivery and engagement stats for one broadcast.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the stats of one broadcast by ID: recipients, open rate, click rate, unsubscribes, total clicks, status and send progress. Use Get Broadcast for its content instead. A draft that was never sent reports zero counts.',
     idempotent: true,

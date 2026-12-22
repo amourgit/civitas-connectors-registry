@@ -1,9 +1,9 @@
-import { DynamicPropsValue, PiecePropValueSchema, Property, tryCatch } from '@civitas/connector-sdk';
+import { DynamicPropsValue, ConnectorPropValueSchema, Property, tryCatch } from '@civitas/connector-sdk';
 import { APITableAuth } from '../auth';
 import { AITableClient } from './client';
 import { AITableFieldType, AITableNumericFieldTypes } from './constants';
 
-export function makeClient(auth: PiecePropValueSchema<typeof APITableAuth>) {
+export function makeClient(auth: ConnectorPropValueSchema<typeof APITableAuth>) {
 	const client = new AITableClient(auth.apiTableUrl, auth.token);
 	return client;
 }
@@ -227,7 +227,7 @@ export const APITableCommon = {
 };
 
 export async function createNewFields(
-	auth: PiecePropValueSchema<typeof APITableAuth>,
+	auth: ConnectorPropValueSchema<typeof APITableAuth>,
 	datasheet_id: string,
 	fields: Record<string, unknown>,
 ) {
@@ -236,7 +236,7 @@ export async function createNewFields(
 
 	const newFields: Record<string, unknown> = {};
 
-	const client = makeClient(auth as PiecePropValueSchema<typeof APITableAuth>);
+	const client = makeClient(auth as ConnectorPropValueSchema<typeof APITableAuth>);
 	const res = await client.getDatasheetFields(datasheet_id as string);
 
 	for(const field of res.data.fields) {

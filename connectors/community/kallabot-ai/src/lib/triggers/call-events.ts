@@ -24,7 +24,7 @@ export const callEventsTrigger = createTrigger({
   displayName: 'Call Events Webhook',
   description:
     'Receives webhook data when call events occur from Kallabot AI agents.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a Kallabot AI agent reports a call event via webhook, typically when a call ends, delivering the call details (status, duration, cost, recording, transcription, and transfer info) for that call. Requires the webhook URL to be configured in the Kallabot agent settings.',
   },
   requireAuth: false,

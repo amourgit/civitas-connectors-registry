@@ -12,7 +12,7 @@ export const listTaggedMedia = createAction({
   displayName: 'List Tagged Media',
   description: 'List posts by other accounts that tagged this account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists posts published by other Instagram accounts in which the connected account was tagged. These belong to other people, so they cannot be edited or deleted, and the list is useful for monitoring brand mentions. Read-only and idempotent.',
     idempotent: true,

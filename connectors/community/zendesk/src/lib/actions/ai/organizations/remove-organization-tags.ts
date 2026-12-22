@@ -13,7 +13,7 @@ export const zendeskRemoveOrganizationTags = createAction({
   description: 'Remove tags from an organization.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the given tags from one organization and keeps the rest; tags not on it are ignored. Returns the remaining tag list.',
     idempotent: true,

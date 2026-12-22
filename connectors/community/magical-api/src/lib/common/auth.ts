@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { magicalApiRequest, MagicalApiError } from './client';
 
-export const magicalApiAuth = PieceAuth.SecretText({
+export const magicalApiAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `To get your API key:
 1. Sign in to the [MagicalAPI dashboard](https://panel.magicalapi.com/login).

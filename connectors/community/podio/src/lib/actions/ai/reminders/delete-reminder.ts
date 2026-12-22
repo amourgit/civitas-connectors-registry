@@ -11,7 +11,7 @@ export const deleteReminderAction = createAction({
   description: 'Removes the reminder from a task or item.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently removes the reminder of the connected user from one Podio task or item; the task or item itself is kept. Use Create or Update Reminder to set it again.',
     idempotent: false,

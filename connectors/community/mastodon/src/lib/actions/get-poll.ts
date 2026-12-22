@@ -11,7 +11,7 @@ export const getPoll = createAction({
   displayName: 'Get Poll',
   description: 'Get a poll with its current results.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a poll by ID with its options, vote counts, expiry and whether the connected account has voted. Use Vote in Poll to vote. Read-only and safe to retry.',
     idempotent: true,

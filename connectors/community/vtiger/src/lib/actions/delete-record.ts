@@ -12,7 +12,7 @@ export const deleteRecord = createAction({
   displayName: 'Delete Record',
   description: 'Delete a record from a Vtiger module.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a Vtiger record by its id within a given module (element type). Choose this to remove a known record. Deleting an id that no longer exists fails the step.',
     idempotent: false,

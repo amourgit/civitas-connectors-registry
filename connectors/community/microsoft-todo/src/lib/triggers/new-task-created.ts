@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, OAuth2PropertyValue, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, OAuth2PropertyValue, Property } from '@civitas/connector-sdk';
 import { createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { getTaskListsDropdown, createTodoClient } from '../common';
@@ -8,7 +8,7 @@ import dayjs from 'dayjs';
 import { TodoTask } from '@microsoft/microsoft-graph-types';
 import { newOrUpdatedTaskOutputSchema } from '../output-schemas';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof microsoftToDoAuth>, { task_list_id: string }> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof microsoftToDoAuth>, { task_list_id: string }> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	items: async ({ auth, propsValue, store, lastFetchEpochMS }) => {
 		const taskListId = propsValue.task_list_id;
@@ -56,7 +56,7 @@ export const newTaskCreatedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Task',
 	description: 'Triggers when a new task is created.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new task is created in the selected Microsoft To Do task list. Each event represents one newly added task in that list; polls on the task creation time.',
 	},
 	auth: microsoftToDoAuth,

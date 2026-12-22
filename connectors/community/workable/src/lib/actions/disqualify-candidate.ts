@@ -16,7 +16,7 @@ export const disqualifyCandidate = createAction({
   displayName: 'Disqualify Candidate',
   description: 'Disqualifies a candidate, with an optional reason and note.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Disqualify a Workable candidate on behalf of a hiring-team member. Optional reason ID (from List Disqualification Reasons), a note of up to 256 characters, and whether the candidate withdrew. Undo with Revert Disqualification. Running it again on a disqualified candidate keeps them disqualified.',
     idempotent: true,

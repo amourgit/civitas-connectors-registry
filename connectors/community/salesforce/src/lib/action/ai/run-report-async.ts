@@ -12,7 +12,7 @@ export const runReportAsync = createAction({
 	displayName: 'Run Report Async',
 	description: 'Start a report run in the background.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Starts an asynchronous run of a Salesforce report by id, optionally with filters overriding the saved ones, and returns the instance id right away. Poll Get Report Instance with the report id and instance id until the status is Success to get the rows; use it instead of Run Report Sync for reports over 2,000 detail rows. Results are kept for 24 hours. Not idempotent: every call starts another run.',
 		idempotent: false,

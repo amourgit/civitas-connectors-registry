@@ -15,7 +15,7 @@ export const deleteOrganizationAddressAction = createAction({
   description: 'Deletes an address of a Zoho Books organization.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes an organization address. It cannot be undone. Needs the admin role in Zoho Books.',
     idempotent: false,

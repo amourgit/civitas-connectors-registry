@@ -13,7 +13,7 @@ export const cloudinaryUpdateResourceContext = createAction({
   description: 'Adds contextual metadata to, or clears it from, multiple assets.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds or updates contextual metadata keys (free-form key=value pairs such as alt or caption) on up to 1000 assets, or removes all context from them. Existing keys not mentioned stay. For typed structured metadata fields use Update Resource Metadata.',
     idempotent: true,

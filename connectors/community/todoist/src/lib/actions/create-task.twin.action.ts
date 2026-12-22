@@ -16,7 +16,7 @@ export const todoistCreateTaskAiAction = createAction({
   displayName: 'Create Task',
   description: 'Create a task in Todoist with explicit, structured fields.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Todoist task from explicit structured fields (content, project, section, labels, priority 1-4, due date). Use this when you already have the individual field values; if you only have a free-text sentence like "buy milk tomorrow #Shopping p1", prefer Quick Add Task which parses inline syntax. Without a project it lands in the Inbox. Not idempotent: each call appends a separate task even with identical content.',
     idempotent: false,

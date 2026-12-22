@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { klaviyoAuth } from './lib/common/auth';
 import { klaviyoCustomApiCallAction } from './lib/actions/custom-api-call';
 import { createProfile } from './lib/actions/create-profile';
@@ -21,12 +21,11 @@ import { newProfileTrigger } from './lib/triggers/new-profile';
 import { profileAddedToListOrSegmentTrigger } from './lib/triggers/profile-added-to-list-segment';
 import { newEventTrigger } from './lib/triggers/new-event';
 
-export const klaviyo = createPiece({
+export const klaviyo = createConnector({
   displayName: 'Klaviyo',
   auth: klaviyoAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/klaviyo.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ['Sanket6652', 'Talaljaber'],
   actions: [
     createProfile,

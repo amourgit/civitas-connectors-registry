@@ -13,7 +13,7 @@ export const updateExtractorAction = createAction({
 	description: 'Updates an extractor\'s name, slug or description.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes an extractor\'s name, slug or description; fields left out stay as they are. Changing the slug changes what Run Extractor takes. Get the id from List Extractors.',
 		idempotent: true,

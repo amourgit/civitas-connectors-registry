@@ -11,7 +11,7 @@ export const getFormVisitAnalyticsAction = createAction({
 	displayName: 'Get Form Visit Analytics',
 	description: 'Get visit counts over time for a form',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns a time-bucketed breakdown of visit counts for a form over the given period. For a single summary number use Get Form Metrics instead. Read-only, safe to retry.',
 		idempotent: true,

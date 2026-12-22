@@ -1,5 +1,5 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 const authDes = `
 To obtain your Cohere API Key:
@@ -12,7 +12,7 @@ To obtain your Cohere API Key:
 
 `;
 
-export const cohereAuth = PieceAuth.SecretText({
+export const cohereAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: authDes,

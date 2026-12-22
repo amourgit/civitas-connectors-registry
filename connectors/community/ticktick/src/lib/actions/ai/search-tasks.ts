@@ -13,7 +13,7 @@ export const searchTasksAction = createAction({
 	description: 'Searches TickTick tasks by keyword with optional project, tag, status and due-date filters.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Keyword search across tasks, optionally narrowed by projectIds, tags, status and a due-date window. Use to resolve a task name into its id and projectId. A blank keyword returns nothing, so omit it to search by filters only. Read-only.',
 		idempotent: true,

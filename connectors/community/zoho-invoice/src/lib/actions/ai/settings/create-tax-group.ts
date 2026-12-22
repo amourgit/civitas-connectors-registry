@@ -14,7 +14,7 @@ export const createTaxGroupAction = createAction({
 	description: 'Combines several taxes into a tax group in Zoho Invoice.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a tax group that applies several existing taxes together on a line item. Use List Taxes to find the tax IDs. Needs the Admin role. Not idempotent: each call creates a new group.',
 		idempotent: false,

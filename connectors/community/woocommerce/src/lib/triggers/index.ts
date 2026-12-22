@@ -333,7 +333,7 @@ export const triggers = [
     topic: 'product.created',
     displayName: 'Product Created',
     description: 'Triggers when a new product is created.',
-    aiMetadata: {
+    usageHints: {
       description:
         'Fires when a new product is created in the WooCommerce store, emitting the new product record.',
     },
@@ -346,7 +346,7 @@ export const triggers = [
     topic: 'product.updated',
     displayName: 'Product Updated',
     description: 'Triggers when an existing product is updated.',
-    aiMetadata: {
+    usageHints: {
       description:
         'Fires when an existing product is updated in the WooCommerce store, emitting the changed product record.',
     },
@@ -359,7 +359,7 @@ export const triggers = [
     topic: 'product.deleted',
     displayName: 'Product Deleted',
     description: 'Triggers when an existing product is deleted.',
-    aiMetadata: {
+    usageHints: {
       description:
         'Fires when a product is deleted from the WooCommerce store, emitting the deleted product record.',
     },
@@ -372,7 +372,7 @@ export const triggers = [
     topic: 'order.created',
     displayName: 'Order Created',
     description: 'Triggers when a new order is created.',
-    aiMetadata: {
+    usageHints: {
       description:
         'Fires when a new order is placed in the WooCommerce store, emitting the new order record including line items, totals, and customer details.',
     },
@@ -385,7 +385,7 @@ export const triggers = [
     topic: 'order.updated',
     displayName: 'Order Updated',
     description: 'Triggers when an existing order is updated.',
-    aiMetadata: {
+    usageHints: {
       description:
         'Fires when an existing order is updated in the WooCommerce store, such as a status or detail change, emitting the changed order record.',
     },
@@ -398,7 +398,7 @@ export const triggers = [
     topic: 'order.deleted',
     displayName: 'Order Deleted',
     description: 'Triggers when an existing order is deleted.',
-    aiMetadata: {
+    usageHints: {
       description:
         'Fires when an order is deleted from the WooCommerce store, emitting the deleted order record.',
     },
@@ -411,7 +411,7 @@ export const triggers = [
     topic: 'coupon.created',
     displayName: 'Coupon Created',
     description: 'Triggers when a new coupon is created.',
-    aiMetadata: {
+    usageHints: {
       description:
         'Fires when a new discount coupon is created in the WooCommerce store, emitting the new coupon record.',
     },
@@ -424,7 +424,7 @@ export const triggers = [
     topic: 'coupon.updated',
     displayName: 'Coupon Updated',
     description: 'Triggers when an existing coupon is updated.',
-    aiMetadata: {
+    usageHints: {
       description:
         'Fires when an existing coupon is updated in the WooCommerce store, emitting the changed coupon record.',
     },
@@ -437,7 +437,7 @@ export const triggers = [
     topic: 'coupon.deleted',
     displayName: 'Coupon Deleted',
     description: 'Triggers when an existing coupon is deleted.',
-    aiMetadata: {
+    usageHints: {
       description:
         'Fires when a coupon is deleted from the WooCommerce store, emitting the deleted coupon record.',
     },
@@ -450,7 +450,7 @@ export const triggers = [
     topic: 'customer.created',
     displayName: 'Customer Created',
     description: 'Triggers when a new customer is created.',
-    aiMetadata: {
+    usageHints: {
       description:
         'Fires when a new customer account is created in the WooCommerce store, emitting the new customer record.',
     },
@@ -463,7 +463,7 @@ export const triggers = [
     topic: 'customer.updated',
     displayName: 'Customer Updated',
     description: 'Triggers when an existing customer is updated.',
-    aiMetadata: {
+    usageHints: {
       description:
         'Fires when an existing customer is updated in the WooCommerce store, emitting the changed customer record.',
     },
@@ -476,7 +476,7 @@ export const triggers = [
     topic: 'customer.deleted',
     displayName: 'Customer Deleted',
     description: 'Triggers when an existing customer is deleted.',
-    aiMetadata: {
+    usageHints: {
       description:
         'Fires when a customer account is deleted from the WooCommerce store, emitting the deleted customer record.',
     },

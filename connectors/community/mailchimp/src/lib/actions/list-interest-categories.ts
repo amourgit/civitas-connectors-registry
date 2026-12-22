@@ -11,7 +11,7 @@ export const listInterestCategories = createAction({
   displayName: 'List Groups (Interest Categories)',
   description: 'List the group categories of an audience together with the groups (interests) inside each one.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every interest category (Mailchimp "groups" title) of one audience (list_id), each with its interests (individual groups): interest ID, name and subscriber count. Interest IDs are what member interest settings use. Read-only.',
     idempotent: true,
   },

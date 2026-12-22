@@ -12,7 +12,7 @@ export const getTimelineAction = createAction({
   description: 'Get a timeline, optionally with its events.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one timeline, optionally with its events (each with an id for the event actions).',
     idempotent: true,

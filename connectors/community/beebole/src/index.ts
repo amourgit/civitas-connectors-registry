@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { createPersonAction } from './lib/actions/create-person';
 import { createCompanyAction } from './lib/actions/create-company';
@@ -10,14 +10,13 @@ import { createMultipleTimeEntriesAction } from './lib/actions/create-multiple-t
 import { deleteMultipleTimeEntriesAction } from './lib/actions/delete-multiple-time-entries';
 import { beeboleAuth } from './lib/common/auth';
 
-export const beebole = createPiece({
+export const beebole = createConnector({
   displayName: 'Beebole',
   description:
     'Time tracking and project management. Create companies, projects, people, and log time entries.',
   auth: beeboleAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/beebole.png',
-  categories: [PieceCategory.PRODUCTIVITY, PieceCategory.HUMAN_RESOURCES],
+  categories: [ConnectorCategory.PRODUCTIVITY, ConnectorCategory.HUMAN_RESOURCES],
   authors: ['sanket-a11y'],
   actions: [
     createPersonAction,

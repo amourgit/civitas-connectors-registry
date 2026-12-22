@@ -13,7 +13,7 @@ export const senderUpdateTransactionalCampaignAction = createAction({
 	description: 'Updates a transactional email template.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates the title, subject, sender, reply-to, editor type or preheader of a transactional campaign. Only the values you set change. Reply To must be on a verified sending domain.',
 		idempotent: true,

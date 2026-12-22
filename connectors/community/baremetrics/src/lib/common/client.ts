@@ -4,18 +4,16 @@ import {
   HttpMethod,
   HttpRequest,
 } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 export type BaremetricsAuth =
   | {
       type:
-        | AppConnectionType.OAUTH2
-        | AppConnectionType.CLOUD_OAUTH2
-        | AppConnectionType.PLATFORM_OAUTH2;
+        | CredentialType.OAUTH2;
       access_token: string;
     }
   | {
-      type: AppConnectionType.SECRET_TEXT;
+      type: CredentialType.SECRET_TEXT;
       secret_text: string;
     };
 
@@ -28,14 +26,12 @@ export type BaremetricsApiCallParams = {
 
 function getAuthentication(auth: BaremetricsAuth) {
   switch (auth.type) {
-    case AppConnectionType.OAUTH2:
-    case AppConnectionType.CLOUD_OAUTH2:
-    case AppConnectionType.PLATFORM_OAUTH2:
+    case CredentialType.OAUTH2:
       return {
         type: AuthenticationType.BEARER_TOKEN,
         token: auth.access_token,
       } as const;
-    case AppConnectionType.SECRET_TEXT:
+    case CredentialType.SECRET_TEXT:
       return {
         type: AuthenticationType.BEARER_TOKEN,
         token: auth.secret_text,

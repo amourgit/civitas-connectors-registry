@@ -12,7 +12,7 @@ export const updateTaskPrivacyAction = createAction({
   description: 'Makes a task private or visible to the workspace.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets whether one Podio task is private, visible only to its creator and responsible user, or visible to everyone who can see its workspace. The task id comes from List Tasks, List Object Tasks or Create Task.',
     idempotent: true,

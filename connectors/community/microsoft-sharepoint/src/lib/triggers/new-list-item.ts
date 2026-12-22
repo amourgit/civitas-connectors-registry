@@ -2,8 +2,8 @@ import { microsoftSharePointAuth } from '../auth';
 import {
 	createTrigger,
 	TriggerStrategy,
-	PiecePropValueSchema,
-	AppConnectionValueForAuthProperty,
+	ConnectorPropValueSchema,
+	CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { getGraphBaseUrl } from '../common/microsoft-cloud';
@@ -18,7 +18,7 @@ type Props = {
 	listId: string;
 };
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof microsoftSharePointAuth>, Props> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof microsoftSharePointAuth>, Props> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	items: async ({ auth, propsValue, lastFetchEpochMS }) => {
 		const { siteId, listId } = propsValue;
@@ -85,7 +85,7 @@ export const newListItemTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New List Item',
 	description: 'Triggers when a new item is created in a SharePoint list.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new item (row) is added to one specific SharePoint list on a given site, based on item creation time (polling). Each event represents one newly created list item with its fields; updates to existing items do not trigger it.',
 	},
 	props: {

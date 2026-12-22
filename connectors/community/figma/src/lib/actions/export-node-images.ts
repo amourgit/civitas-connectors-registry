@@ -21,7 +21,7 @@ export const exportNodeImagesAction = createAction({
   displayName: 'Export Node Images',
   description: 'Renders layers of a Figma file as PNG, JPG, SVG or PDF and returns the image links (optionally downloads the files).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renders the given nodes of a Figma file to images and returns [{nodeId, url, error}]. URLs are public links that expire after 30 days. Format png, jpg, svg or pdf; scale 0.01 to 4 (png/jpg only matter). Leave Download Files off unless a later step needs the file itself. Tier 1 call (about 20 per month on View/Collab seats). Read-only and idempotent.',
     idempotent: true,

@@ -16,7 +16,7 @@ export const listCardAttachmentsAi = createAction({
   description: 'List all attachments on a Trello card.',
   audience: 'ai',
   outputSchema: listCardAttachmentsAiActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all attachments on a Trello card identified by card_id, returning each attachment id, name, and url. Use it to find an attachment id before fetching or deleting it. Obtain card_id from Search Cards. Read-only and idempotent.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const getGroupAction = createAction({
   description: 'Gets one group by ID or full path.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one GitLab group by numeric ID or full path: name, numeric ID, full path, visibility, parent group and URL. Use it to turn a group path into the numeric ID other actions need. Use List Group Projects for its projects.',
     idempotent: true,
   },

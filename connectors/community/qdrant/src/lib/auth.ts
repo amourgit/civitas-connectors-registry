@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 const qdrantConnectionDescription = `
 ### Using Qdrant cloud
@@ -11,7 +11,7 @@ const qdrantConnectionDescription = `
 Try to create your own qdrant instance using the [documentation guides](https://qdrant.tech/documentation/guides/)
 `;
 
-export const qdrantAuth = PieceAuth.CustomAuth({
+export const qdrantAuth = ConnectorAuth.CustomAuth({
 	description: qdrantConnectionDescription,
 	props: {
 		serverAddress: Property.ShortText({
@@ -19,7 +19,7 @@ export const qdrantAuth = PieceAuth.CustomAuth({
 			required: true,
 			description: 'The url of the Qdrant instance.',
 		}),
-		key: PieceAuth.SecretText({
+		key: ConnectorAuth.SecretText({
 			displayName: 'API KEY',
 			required: true,
 			description: 'Enter the API Key of your Qdrant account',

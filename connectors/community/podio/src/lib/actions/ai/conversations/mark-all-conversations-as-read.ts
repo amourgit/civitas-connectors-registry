@@ -10,7 +10,7 @@ export const markAllConversationsAsReadAction = createAction({
   description: 'Marks all your conversations as read.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks every Podio conversation of the connected user as read. To mark a single one use Mark Conversation As Read.',
     idempotent: true,

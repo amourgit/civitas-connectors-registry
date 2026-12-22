@@ -14,7 +14,7 @@ export const getOrganizationContactsAction = createAction({
   description: 'Lists or searches the contacts of the current user in one organization.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists or searches the Podio contacts the connected user has in one organization, filtered by field values or type. The org id comes from List Organizations.',
     idempotent: true,

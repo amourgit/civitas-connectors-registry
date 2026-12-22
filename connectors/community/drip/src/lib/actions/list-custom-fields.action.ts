@@ -12,7 +12,7 @@ export const listCustomFieldsAction = createAction({
   description: 'Lists the custom field identifiers used in the Drip account.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the custom field identifiers (keys such as shirt_size) used in a Drip account. Use to find the exact key before setting custom fields on a subscriber. Read-only and idempotent.',
     idempotent: true,

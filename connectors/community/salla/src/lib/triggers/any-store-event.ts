@@ -11,7 +11,7 @@ export const anyStoreEventTrigger = createTrigger({
   description:
     'Triggers on any Salla store event you pick, such as shipments, brands, categories, special offers or branches. Use it for events that have no trigger of their own. Salla has retired product.updated and product.available; use Product Price or Status Changed instead.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once each time the one Salla event picked in Event happens in the connected store, for the long tail of events without a dedicated trigger (shipments, shipping zones, brands, categories, special offers, branches, coupons applied, wallet actions and more). One payload is the raw Salla envelope: event name, store ID, sent time and data, whose fields depend on the event. Prefer the dedicated order, product, customer, cart and review triggers when one fits; product.updated and product.available are retired by Salla and refused.',
   },

@@ -24,7 +24,7 @@ export const readBarcodes = createAction({
 	description: 'Find and decode barcodes and QR codes in a PDF or image.',
 	audience: 'both',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Detects and decodes barcodes and QR codes in a PDF or image (public URL or file), returning each value, type, page (0-based), position and confidence. Choose the barcode types to look for. Costs 35 credits per page. Read-only and idempotent.',
 		idempotent: true,

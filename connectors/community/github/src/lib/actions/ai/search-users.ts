@@ -12,7 +12,7 @@ export const githubSearchUsersAction = createAction({
   displayName: 'Search Users (Agent)',
   description: 'Searches GitHub users and organizations.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches users and organizations (GET /search/users?q=) using qualifiers like "type:user", "type:org", "location:", "language:". Use to resolve a login from a name. Returns a search result (total_count + items) capped at 1000. Read-only and idempotent.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const zohoBookingsCreateDateOverridesAction = createAction({
 	description: 'Block time off or add extra hours for the business, a staff member or a resource.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Create 1-10 date overrides that block time (unavailability) or open extra hours (additional_availability) for the business, a staff member or a resource. Past dates are rejected. Returns each override with its ID. Not idempotent.',
 		idempotent: false,

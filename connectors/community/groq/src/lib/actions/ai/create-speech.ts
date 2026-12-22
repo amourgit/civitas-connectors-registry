@@ -13,7 +13,7 @@ export const createSpeechAction = createAction({
   description: 'Turn text into spoken audio.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Generates spoken audio from text with a Groq text-to-speech model and returns it as a file. English uses "canopylabs/orpheus-v1-english" (voices such as troy, austin, hannah; bracketed directions like [cheerful] change the delivery); Arabic uses "canopylabs/orpheus-arabic-saudi". The model terms must be accepted once in the Groq console.',
     idempotent: false,

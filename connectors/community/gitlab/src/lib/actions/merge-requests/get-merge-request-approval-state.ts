@@ -11,7 +11,7 @@ export const getMergeRequestApprovalStateAction = createAction({
   description: 'Gets the approval rules of a merge request and which are satisfied. Rules need GitLab Premium or Ultimate.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the approval rules that apply to a GitLab merge request (eligible approvers, approvals required per rule, who approved, whether each rule is met). Rules are a GitLab Premium or Ultimate feature; on Free the list is empty or the call fails with 403 or 404, so use Get Merge Request Approvals there.',
     idempotent: true,
   },

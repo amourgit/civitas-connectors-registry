@@ -15,7 +15,7 @@ export const listPostTypesAction = createAction({
   displayName: 'List Post Types',
   description: 'List the post types (Discussion, Question, Article...) of the community.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists post types with their IDs, one page at a time. Use to get the Post Type ID that Create Post needs; set Context to reply to get reply/comment types. Read-only, safe to retry.',
     idempotent: true,
@@ -71,7 +71,7 @@ export const listPostsAction = createAction({
   displayName: 'List Posts',
   description: 'List posts, optionally limited to spaces and post types.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists posts (newest activity order chosen by Order By) one page at a time, optionally only in given spaces or of given post types. Use to browse recent posts; use Search Posts for keyword search. Read-only, safe to retry.',
     idempotent: true,
@@ -145,7 +145,7 @@ export const searchPostsAction = createAction({
   displayName: 'Search Posts',
   description: 'Search posts by keyword.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Full-text search over posts the connected member can see, one page at a time. Use when you know words from the title or content; use List Posts to browse a space. Read-only, safe to retry.',
     idempotent: true,
@@ -185,7 +185,7 @@ export const getPostAction = createAction({
   displayName: 'Get Post',
   description: 'Get a post or reply by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one post or reply by ID with title, HTML content, tags, author and counts. Use to read a post before replying to or updating it. Read-only, safe to retry.',
     idempotent: true,
@@ -211,7 +211,7 @@ export const createPostAction = createAction({
   displayName: 'Create Post',
   description: 'Publish a post of any post type in a space.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Publishes a new post in a space with a title, HTML content and optional tags. Needs the Space ID (List Spaces) and Post Type ID (List Post Types). Each call creates a separate post, so retries duplicate.',
     idempotent: false,
@@ -246,7 +246,7 @@ export const updatePostAction = createAction({
   displayName: 'Update Post',
   description: 'Change the title, content, tags or lock state of a post.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates only the fields you give on an existing post or reply: title, HTML content, tags (replaces the tag list; Clear Tags removes all) and lock state. Use Get Post first if you need the current text. Setting the same values again changes nothing, so retries are safe.',
     idempotent: true,
@@ -331,7 +331,7 @@ export const deletePostAction = createAction({
   displayName: 'Delete Post',
   description: 'Permanently delete a post or reply.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a post or reply and its replies. Only call when the user asked to delete this exact post; use Hide Post to take it out of view reversibly. A second call fails because the post is gone.',
     idempotent: false,
@@ -364,7 +364,7 @@ export const listRepliesAction = createAction({
   displayName: 'List Replies',
   description: 'List the replies of a post.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists replies to one post (or to one reply, for nested threads), one page at a time. Use to read a discussion before answering. Read-only, safe to retry.',
     idempotent: true,
@@ -404,7 +404,7 @@ export const createReplyAction = createAction({
   displayName: 'Create Reply',
   description: 'Reply to a post.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a reply (comment or answer) with HTML content under a post or reply. The reply type defaults to the first reply type the parent allows. Each call adds a new reply, so retries duplicate.',
     idempotent: false,
@@ -451,7 +451,7 @@ export const addReactionAction = createAction({
   displayName: 'Add Reaction',
   description: 'React to a post as the connected member.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a reaction (for example +1, heart, or an upvote key the post type allows) to a post as the connected member. Use Remove Reaction to undo. Not verified as retry-safe.',
     idempotent: false,
@@ -490,7 +490,7 @@ export const removeReactionAction = createAction({
   displayName: 'Remove Reaction',
   description: "Remove the connected member's reaction from a post.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a reaction the connected member added to a post. Use to undo Add Reaction. Not verified as retry-safe: removing a reaction that is not there may error.',
     idempotent: false,
@@ -525,7 +525,7 @@ export const pinPostAction = createAction({
   displayName: 'Pin Post',
   description: 'Pin a post to the top of its space.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pins a post to the top of its space. Use Unpin Post to undo. Needs moderator or admin rights. Not verified as retry-safe.',
     idempotent: false,
@@ -558,7 +558,7 @@ export const unpinPostAction = createAction({
   displayName: 'Unpin Post',
   description: 'Unpin a post from its space.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a pinned post from the top of its space. Needs moderator or admin rights. Not verified as retry-safe.',
     idempotent: false,
@@ -591,7 +591,7 @@ export const hidePostAction = createAction({
   displayName: 'Hide Post',
   description: 'Hide a post from members.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Hides a post from regular members without deleting it; use Unhide Post to restore it. Prefer this over Delete Post when unsure. Needs moderator or admin rights.',
     idempotent: false,
@@ -624,7 +624,7 @@ export const unhidePostAction = createAction({
   displayName: 'Unhide Post',
   description: 'Make a hidden post visible again.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Makes a hidden post visible to members again. Needs moderator or admin rights.',
     idempotent: false,
@@ -657,7 +657,7 @@ export const movePostAction = createAction({
   displayName: 'Move Post',
   description: 'Move a post to another space.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves a post (with its replies) to another space. The target space must accept the post type. Not verified as retry-safe.',
     idempotent: false,
@@ -692,7 +692,7 @@ export const listTagsAction = createAction({
   displayName: 'List Tags',
   description: 'List tags, optionally in one space or matching a name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists post tags one page at a time, optionally only those used in a space or matching a name. Use to reuse existing tag names when creating or updating posts. Read-only, safe to retry.',
     idempotent: true,

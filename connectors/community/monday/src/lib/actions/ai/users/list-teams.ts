@@ -11,7 +11,7 @@ export const listTeamsAction = createAction({
   displayName: 'List Teams',
   description: 'Lists teams in the monday.com account with their members and owners.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List monday.com teams (optionally only given team IDs) with their member and owner user IDs and names. Use to resolve team IDs for board or workspace access, or to see who belongs to a team. Read-only and safe to retry.',
     idempotent: true,

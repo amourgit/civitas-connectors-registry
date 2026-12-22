@@ -18,7 +18,7 @@ export const updateOpportunityAction = createAction({
   displayName: 'Update Opportunity',
   description: 'Updates an existing opportunity.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       "Updates fields on an existing sales opportunity (deal) in Flowlu CRM, identified by its opportunity id. Use to change a deal's title, pipeline stage, linked account, or other details, or to mark it won or lost. Only filled fields are sent; a stage without a pipeline is checked against the deal's current pipeline. Idempotent: repeating the same update leaves the deal unchanged, and repeating Won or Lost keeps the existing close date. For agents use flowlu_opportunity_update.",
     idempotent: true,

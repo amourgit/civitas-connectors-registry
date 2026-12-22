@@ -9,7 +9,7 @@ export const getEmailListAction = createAction({
   displayName: 'Get Email List',
   description: "Gets a list's details and custom fields.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Retrieves details of a specific VBOUT email list, including its configured custom fields. Use to inspect a list or discover its custom field names before adding or updating contacts. Requires the list ID; this is a read-only lookup and is idempotent.',
     idempotent: true,
   },

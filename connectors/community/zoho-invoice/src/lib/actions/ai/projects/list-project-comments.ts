@@ -13,7 +13,7 @@ export const listProjectCommentsAction = createAction({
 	description: 'Lists the comments on a project.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the comments on one project with comment_id, text, author and date. Use List Projects to find the project ID.',
 		idempotent: true,

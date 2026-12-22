@@ -12,7 +12,7 @@ export const pastebinGetAccountDetailsAction = createAction({
   description: "Gets the connected account's details and paste defaults.",
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Gets the connected Pastebin account's username, email, account type (0 free, 1 PRO) and its default paste format, privacy (0 public, 1 unlisted, 2 private) and expiry. Use it to match Create Paste to the user's own defaults. Needs the username and password on the connection.",
     idempotent: true,

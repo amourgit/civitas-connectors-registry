@@ -12,7 +12,7 @@ export const pineconeGetAssistantFileAction = createAction({
 	description: 'Gets one file of an assistant and its processing status.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one assistant file by ID: name, status (Processing, Available, Failed\u2026), percent done, metadata and, optionally, a temporary download URL.',
 		idempotent: true,

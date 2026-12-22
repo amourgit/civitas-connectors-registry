@@ -15,7 +15,7 @@ export const deleteInvoiceAppliedCreditAction = createAction({
   description: 'Removes a credit applied to an invoice in Zoho Books.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one applied credit note from an invoice, raising its balance and returning the credit to the customer. The creditnotes_invoice_id comes from List Invoice Credits Applied.',
     idempotent: false,

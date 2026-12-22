@@ -1,19 +1,18 @@
-import { createPiece } from "@civitas/connector-sdk";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from "@civitas/connector-sdk";
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { gammaAuth } from "./lib/common/auth";
 import { generateGamma } from "./lib/actions/generate-gamma";
 import { getGeneration } from "./lib/actions/get-generation";
 
-export const gamma = createPiece({
+export const gamma = createConnector({
   displayName: "Gamma",
   auth: gammaAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: "https://cdn.activepieces.com/pieces/gamma.png",
   authors: ['Pranith124'],
   description: "An AI-powered design partner that helps users generate presentations, documents, social media posts, cards, etc., via natural language.",
   categories: [
-    PieceCategory.CONTENT_AND_FILES, 
-    PieceCategory.ARTIFICIAL_INTELLIGENCE
+    ConnectorCategory.CONTENT_AND_FILES, 
+    ConnectorCategory.ARTIFICIAL_INTELLIGENCE
   ],
   actions: [
     generateGamma,

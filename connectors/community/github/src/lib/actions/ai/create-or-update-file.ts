@@ -12,7 +12,7 @@ export const githubCreateOrUpdateFileAction = createAction({
   displayName: 'Create or Update File (Agent)',
   description: 'Creates or updates a single file via a commit.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates or updates a file (PUT /repos/{owner}/{repo}/contents/{path}) by committing base64 content with a commit message. To UPDATE an existing file you MUST pass its current blob "sha" (obtain it via Get File Content) — without the sha GitHub returns 422. To create a new file, omit the sha. Optionally target a branch (defaults to the default branch). Idempotent: writing the same content/sha converges to the same file state.',
     idempotent: true,

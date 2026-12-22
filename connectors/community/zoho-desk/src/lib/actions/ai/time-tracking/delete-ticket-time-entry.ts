@@ -14,7 +14,7 @@ export const zohoDeskDeleteTicketTimeEntryAction = createAction({
 	description: 'Deletes a time entry from a ticket.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes one time entry from a ticket.',
 		idempotent: false,
 	},

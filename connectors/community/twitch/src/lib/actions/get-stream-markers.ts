@@ -10,7 +10,7 @@ export const getStreamMarkers = createAction({
   description: 'List the stream markers of a channel or of one video.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List stream markers. Give exactly one of user_id (a channel the connected account owns or edits; markers of its most recent VOD) or video_id (a VOD ID). Requires channel:manage:broadcast. limit caps the number of markers (1-1000). Returns markers[] with one entry per marker (id, created_at, description, position_seconds, url, video_id, user_id, user_login, user_name), plus count (number of markers returned) and next_cursor.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const getObjectsOnOrganizationWithTagAction = createAction({
   description: 'Lists the objects in an organization that carry a tag.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Podio objects, such as items and statuses, in an organization that carry the given tag, most recently tagged first. Tag texts come from Get Tags On Organization. The organization id comes from List Organizations.',
     idempotent: true,

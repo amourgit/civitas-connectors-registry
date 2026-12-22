@@ -11,7 +11,7 @@ export const getResearchTaskAction = createAction({
 	displayName: 'Get Research Task',
 	description: 'Get the status and result of a research task by its request id.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Read the status and, once finished, the content and sources of a research task started with `tavily_start_research_task`. Status is one of pending, in_progress, completed, or failed; only a completed task carries content and sources. Use to poll a previously started research task. Read-only and idempotent.",
 		idempotent: true,

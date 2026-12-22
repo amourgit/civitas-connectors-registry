@@ -13,7 +13,7 @@ export const getFormSchemaAction = createAction({
   displayName: 'Get Form Schema',
   description: 'Gets the fields of a form: names, types and which are required or read-only.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the field list of one Cognito Forms form (name, type, required, read-only, allowed values) plus the raw JSON schema. Call it before creating or updating an entry to know the exact field names and value shapes. Read-only and idempotent.',
     idempotent: true,
   },

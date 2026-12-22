@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy, Property, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, Property, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { teamworkAuth } from '../common/auth';
 import { teamworkRequest } from '../common/client';
 import { HttpMethod } from '@civitas/connector-common';
@@ -8,7 +8,7 @@ export const newComment = createTrigger({
 	classification: 'READ',
 	displayName: 'New Comment',
 	description: 'Fires when a new comment is posted.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a comment is posted in Teamwork (COMMENT.CREATED webhook), optionally filtered to a single project. Each event represents one newly posted comment.',
 	},
 	auth: teamworkAuth,

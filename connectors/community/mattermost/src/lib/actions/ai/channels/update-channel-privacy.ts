@@ -13,7 +13,7 @@ export const updateChannelPrivacyAction = createAction({
   description: 'Converts a channel between public and private.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Makes a channel public ("O") or private ("P"). Converting to private hides it from non-members; converting back makes its history visible to the whole team. Direct and group messages cannot be converted.',
     idempotent: true,

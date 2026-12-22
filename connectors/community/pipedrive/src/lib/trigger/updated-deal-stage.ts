@@ -2,7 +2,7 @@ import { pipedriveAuth } from '../auth';
 import {
 	createTrigger,
 	DropdownOption,
-	PiecePropValueSchema,
+	ConnectorPropValueSchema,
 	Property,
 	TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -98,7 +98,7 @@ export const updatedDealStageTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Updated Deal Stage',
 	description: "Triggers when a deal's stage is updated.",
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Fires when an existing deal moves from one pipeline stage to another (its stage_id changes). Represents progress of a deal through the sales pipeline; can optionally be limited to a specific stage. Use to react when deals advance, regress, or reach a particular stage.",
 	},
@@ -118,7 +118,7 @@ export const updatedDealStageTrigger = createTrigger({
 					};
 				}
 
-				const authValue = auth as PiecePropValueSchema<typeof pipedriveAuth>;
+				const authValue = auth as ConnectorPropValueSchema<typeof pipedriveAuth>;
 				const response = await pipedrivePaginatedV2ApiCall<PipedriveStageV2>({
 					accessToken: authValue.access_token,
 					apiDomain: authValue.data['api_domain'],

@@ -13,7 +13,7 @@ export const listContactAddressesAction = createAction({
 	description: 'Lists the additional addresses of a customer contact.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the additional addresses of a contact with their address_id, needed by Update Contact Address and Delete Contact Address. Use List Contacts to find the contact ID.',
 		idempotent: true,

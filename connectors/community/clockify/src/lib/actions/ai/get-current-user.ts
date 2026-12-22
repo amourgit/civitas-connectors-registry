@@ -12,7 +12,7 @@ export const getCurrentUserAction = createAction({
 	description: 'Gets the user the connection belongs to.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the connected Clockify user: ID, name, email, active and default workspace IDs and settings. Use it to get your own user ID for actions that take one.',
 		idempotent: true,

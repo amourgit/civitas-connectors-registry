@@ -12,7 +12,7 @@ export const youtubeListCaptionTracksAction = createAction({
   description:
     'Returns caption tracks for a specific YouTube video using the captions.list endpoint.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the caption tracks attached to a single YouTube video and supplies the caption ID that Download Caption Track requires. Use it to find which languages a video is captioned in. The video ID is mandatory and this call is unusually expensive in YouTube quota, so avoid repeating it. Read-only and idempotent.',
     idempotent: true,

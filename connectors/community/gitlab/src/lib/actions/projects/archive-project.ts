@@ -11,7 +11,7 @@ export const archiveProjectAction = createAction({
   description: 'Archives a project, making it read-only.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Archives a GitLab project: it becomes read-only (no pushes, issues, merge requests or pipelines) and is hidden from default lists. Requires Maintainer or Owner role. Archiving an archived project changes nothing. Undo with Unarchive Project.',
     idempotent: true,
   },

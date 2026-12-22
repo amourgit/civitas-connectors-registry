@@ -11,7 +11,7 @@ export const findDesign = createAction({
   displayName: 'Find Design',
   description: 'Search your Canva designs by keyword, or list them all. Returns one page; use the continuation token for the next page.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Searches Canva designs. Human step; agents use canva_list_designs. Read-only.',
     idempotent: true,
   },

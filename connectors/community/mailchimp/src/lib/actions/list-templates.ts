@@ -11,7 +11,7 @@ export const listTemplates = createAction({
   displayName: 'List Templates',
   description: 'List email templates in your account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists email templates one page at a time with ID, name, type and dates. Type "user" (default) is your saved templates, "base" and "gallery" are Mailchimp stock templates. Use the numeric ID as template_id in Set Campaign Content. Check has_more for more pages. Read-only.',
     idempotent: true,
   },

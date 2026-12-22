@@ -28,7 +28,7 @@ export const attachFileToRecordAction = createAction({
   displayName: 'Attach File to Record',
   description: 'Upload and attach a file to a record',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a file and attaches it to a record on any table, identified by its sys_id. The file content comes from either a base64 string or a local file path (provide exactly one). Not idempotent — each call adds a new attachment, so re-running creates duplicates. Requires the table, the record sys_id, a file name, the content type, and the file source.',
     idempotent: false,

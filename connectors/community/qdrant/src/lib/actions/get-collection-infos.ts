@@ -13,7 +13,7 @@ export const collectionInfos = createAction({
   displayName: 'Get Collection Infos',
   description: 'Get the all the infos of a specific collection',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieve configuration and status details for a single Qdrant collection by name (vector params, point counts, indexing state, etc.). Use to inspect a collection before reading from or writing to it. Read-only and idempotent.',
     idempotent: true,

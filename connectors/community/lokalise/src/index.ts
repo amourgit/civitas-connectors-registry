@@ -1,6 +1,6 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { lokaliseAuth } from './lib/common/auth';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createComment } from './lib/actions/create-comment';
 import { createProject } from './lib/actions/create-project';
 import { createKey } from './lib/actions/create-key';
@@ -18,13 +18,12 @@ import { keyUpdated } from './lib/triggers/key-updated';
 import { translationUpdated } from './lib/triggers/translation-updated';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const lokalise = createPiece({
+export const lokalise = createConnector({
   displayName: 'Lokalise',
   auth: lokaliseAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/lokalise.png',
   authors: ['sanket-a11y'],
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   description: 'Lokalise is a collaborative translation platform.',
   actions: [
     createComment,

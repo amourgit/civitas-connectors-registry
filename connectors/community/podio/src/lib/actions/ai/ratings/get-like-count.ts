@@ -13,7 +13,7 @@ export const getLikeCountAction = createAction({
   description: 'Gets how many users liked an object.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the number of users who liked one Podio object. To see who liked it, use Get Who Liked Object.',
     idempotent: true,

@@ -15,7 +15,7 @@ export const findBillAction = createAction({
   description: 'Find AP bills by bill number or vendor.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Sage Intacct AP bills. search_by is "bill_number" (exact vendor bill number) or "vendor_id" (exact vendor ID, returning that vendor\'s bills). Returns found, count and up to 100 records with key, bill number, state, dates, vendor, totals and created/modified timestamps. Use the key with Update Bill. Read-only.',
     idempotent: true,

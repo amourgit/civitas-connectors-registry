@@ -13,7 +13,7 @@ export const mauticListContactOwnersAction = createAction({
 	description: 'Lists the Mautic users that can own contacts.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists users that can be set as a contact owner, with their ids. Use an id as Owner Id in Create Contact or Update Contact.',
 		idempotent: true,

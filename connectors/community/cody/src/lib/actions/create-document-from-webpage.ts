@@ -9,7 +9,7 @@ export const createDocumentFromWebpageAction = createAction({
     displayName: 'Create Document From Webpage',
     description: 'Scrape a web page URL into a new Cody knowledge-base document.',
     audience: 'ai',
-    aiMetadata: {
+    usageHints: {
         description:
             'Scrapes a web page at the given URL into a new Cody knowledge-base document, so a bot can answer from it. Use to ingest a page by URL; for inline text use Create Text Document and for a file use Upload File to Knowledge Base. Resolve the folder ID via List Folders first. Ingestion is asynchronous (the document starts in status pending) and consumes the workspace embedding quota, so poll Get Document for status. Requires a URL and a folder ID; creates a new document each call, so it is not idempotent.',
         idempotent: false,

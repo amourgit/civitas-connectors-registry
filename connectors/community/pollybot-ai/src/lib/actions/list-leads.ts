@@ -13,7 +13,7 @@ export const listLeads = createAction({
   displayName: 'List Leads',
   description: 'Retrieves a list of leads with optional filtering.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List leads for the configured PollyBot chatbot. Supports pagination, search, and filtering.',
     idempotent: true,

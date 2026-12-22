@@ -13,7 +13,7 @@ export const mauticListNotesAction = createAction({
 	description: 'Lists Mautic notes.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists notes across all contacts. Use Where with col "lead" to narrow to one contact, or List Contact Notes. Page with Start and Limit; the response has the total count.',
 		idempotent: true,

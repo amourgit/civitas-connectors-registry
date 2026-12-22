@@ -11,7 +11,7 @@ export const aiUpdateCustomerAction = createAction({
   displayName: 'Update Customer',
   description: 'Changes the details of an existing customer.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes an existing Salla customer found by customer_id; only the fields you fill are sent and the rest stay as they are. Salla\'s docs do not say whether group_ids replaces the customer\'s groups or adds to them, so to add customers to a group without touching their other groups use Add Customers to Group. Find the customer_id with List Customers; a new email or mobile must not belong to another customer. Salla may not save a new gender or birthday, and any update can clear a birthday saved earlier.',
     idempotent: true,

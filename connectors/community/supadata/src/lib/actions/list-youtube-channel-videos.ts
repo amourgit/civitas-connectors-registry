@@ -10,7 +10,7 @@ export const listYoutubeChannelVideosAction = createAction({
   description: 'Lists video ids of a YouTube channel.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the ids of videos, shorts and live streams on a YouTube channel, optionally limited to one type. Returns ids only; pass them to supadata_get_youtube_video for details. Read-only.',
     idempotent: true,
   },

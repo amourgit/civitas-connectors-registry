@@ -11,7 +11,7 @@ export const importSubscribersToGroupAction = createAction({
 	displayName: 'Import Subscribers to Group',
 	description: 'Start a bulk import of subscribers into a group.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Start a bulk import of subscribers into a MailerLite group. subscribers is a JSON array of objects, each with an email and an optional fields object. Existing subscribers are updated and added to the group. The import runs in the background and this action does not wait: it returns an import_id to pass to get_import_status to check progress. Limited to 5 imports per minute. Not idempotent: each call starts a new import.',
 		idempotent: false,

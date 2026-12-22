@@ -17,14 +17,14 @@ export const frameRegisterTrigger = ({
   displayName,
   eventType,
   description,
-  aiMetadata,
+  usageHints,
   sampleData,
 }: {
   name: string;
   displayName: string;
   eventType: string;
   description: string;
-  aiMetadata?: { description: string };
+  usageHints?: { description: string };
   sampleData: unknown;
 }) =>
   createTrigger({
@@ -33,7 +33,7 @@ export const frameRegisterTrigger = ({
     classification: 'READ',
     displayName,
     description,
-    aiMetadata: aiMetadata ?? {
+    usageHints: usageHints ?? {
       description: `Fires via a Frame.io webhook whenever the "${eventType}" event occurs on the selected team. Each event delivers the matching Frame.io resource (project, asset, comment, etc.) so an agent can react to changes in a Frame.io account in real time.`,
     },
     props: {

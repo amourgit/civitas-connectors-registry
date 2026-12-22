@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { presentonClient } from './client';
 import { HttpMethod } from '@civitas/connector-common';
 
-export const presentonAuth = PieceAuth.SecretText({
+export const presentonAuth = ConnectorAuth.SecretText({
   displayName: 'Presenton API Key',
   description:
     'Your Presenton API key. Create one from your account at https://presenton.ai.',

@@ -14,7 +14,7 @@ export const odooListProjects = createAction({
   displayName: 'List Projects',
   description: 'List Odoo projects.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Odoo projects (project.project), optionally filtered by name, with customer, manager, dates and task count. Use to get the project ID for creating or finding tasks. Needs the Project app. Read-only and idempotent.',
     idempotent: true,

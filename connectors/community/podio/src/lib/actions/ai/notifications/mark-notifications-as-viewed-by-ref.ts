@@ -11,7 +11,7 @@ export const markNotificationsAsViewedByRefAction = createAction({
   description: 'Marks all notifications about one object as viewed.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks every Podio notification about one object, such as an item, task or status, as viewed, moving them to the viewed archive; Mark Notifications As Unviewed By Ref reverses it. The object type and id come from the context ref of a notification in Get Notifications.',
     idempotent: true,

@@ -16,7 +16,7 @@ export const firmwareVersionReadAction = createAction({
   displayName: 'Resources - Firmware Versions - Read',
   description: 'Get a Firmware Version.',
   audience: 'both',
-  aiMetadata: { description: 'Fetch a single AMPECO firmware version by its numeric ID, optionally including its attached charge-point models. Use when you already know the firmware version ID; to discover IDs use the firmware versions listing action. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Fetch a single AMPECO firmware version by its numeric ID, optionally including its attached charge-point models. Use when you already know the firmware version ID; to discover IDs use the firmware versions listing action. Read-only and idempotent.', idempotent: true },
   props: {
         
   firmwareVersion: Property.Number({

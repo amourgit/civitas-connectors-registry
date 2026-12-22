@@ -1,6 +1,6 @@
 import {
-  createPiece,
-  PieceAuth,
+  createConnector,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { textToImage } from './lib/actions/text-to-image';
@@ -10,11 +10,10 @@ export type StableDiffusionAuthType = {
   baseUrl: string;
 };
 
-export const stableDiffusion = createPiece({
+export const stableDiffusion = createConnector({
   displayName: 'Stable Dffusion web UI',
   description: 'A web interface for Stable Diffusion',
   auth: stableDiffusionAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/stable-diffusion-webui.png',
   authors: ['AdamSelene', 'abuaboud'],
   actions: [textToImage],

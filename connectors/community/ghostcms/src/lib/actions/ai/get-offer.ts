@@ -13,7 +13,7 @@ export const ghostGetOffer = createAction({
   displayName: 'Get Offer',
   description: 'Get an offer by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one offer by ID with its code, discount type and amount, duration, cadence, tier and redemption count.',
     idempotent: true,
   },

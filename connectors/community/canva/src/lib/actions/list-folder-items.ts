@@ -9,7 +9,7 @@ export const listFolderItems = createAction({
   displayName: 'List Folder Items',
   description: 'List the designs, images and subfolders in a folder. Returns one page; use the continuation token for the next page.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists items in a Canva folder. Human step; agents use canva_list_folder_items. Read-only.',
     idempotent: true,
   },

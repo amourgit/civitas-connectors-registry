@@ -10,7 +10,7 @@ export const findPurchaseOrderAction = createAction({
 	displayName: 'Find Purchase Order',
 	description: 'Finds a purchase order by ID in Workday using WQL.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Looks up a single purchase order by its ID via a Workday Query Language (WQL) query against the purchaseOrders dataset. Use to resolve or verify a purchase order when you already have its ID. Read-only and idempotent.',
 		idempotent: true,

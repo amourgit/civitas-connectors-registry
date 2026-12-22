@@ -10,7 +10,7 @@ export const listGlobalVariablesAction = createAction({
     displayName: 'List Global Variables',
     description: 'Get every global variable saved in your 0CodeKit account.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'List all global variables in the connected 0CodeKit account, each with its name and text value, plus the total count. Takes no input. Read-only and safe to retry.',
         idempotent: true,

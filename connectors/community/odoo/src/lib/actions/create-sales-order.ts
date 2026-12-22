@@ -13,7 +13,7 @@ export const createSalesOrderAction = createAction({
   displayName: 'Create Quotation',
   description: 'Create a draft quotation with order lines.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a draft Odoo quotation (sale.order) for a customer with one or more product lines; confirm it afterwards with action_confirm. Needs the Sales app. Not idempotent: each call creates a new quotation. If read_back_error is set, the record was created but could not be read back: do not create it again; open it with Get Record using the returned id.',
     idempotent: false,

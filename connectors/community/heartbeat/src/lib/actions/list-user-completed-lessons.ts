@@ -12,7 +12,7 @@ export const listUserCompletedLessonsAction = createAction({
   displayName: 'List Completed Lessons',
   description: "Lists a member's completed course lessons, newest completion first.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Lists the course lessons a member has completed (lesson ID and completion time), newest first, one page at a time. Use to check course progress; pass nextCursor as Starting After for the next page. hasMore can be true on an exactly full last page. Read-only and idempotent.",
     idempotent: true,
   },

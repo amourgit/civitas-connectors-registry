@@ -12,7 +12,7 @@ export const stopTimeEntry = createAction({
   displayName: 'Stop Time Entry',
   description: 'Stop the time entry that is running now.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Stops the current user\'s running time entry and returns the stopped entry, or { success: false, message } when nothing is running. On Toggl 2.0 only the given workspace is checked. Safe to retry once stopped.',
     idempotent: false,

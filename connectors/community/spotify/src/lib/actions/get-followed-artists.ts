@@ -12,7 +12,7 @@ export default createAction({
   displayName: 'Get Followed Artists',
   description: 'Lists the artists you follow',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Lists the artists the current user follows. Returns one page (limit up to 50) plus next_after, the cursor to pass as After for the next page; enable All to page through every followed artist (up to 5,000). Read-only and repeatable.",
     idempotent: true,
   },

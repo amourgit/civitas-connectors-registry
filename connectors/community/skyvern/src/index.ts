@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { cancelRunAction } from './lib/actions/cancel-run';
 import { findWorkflowAction } from './lib/actions/find-workflow';
 import { getRunAction } from './lib/actions/get-run';
@@ -8,10 +8,9 @@ import { runWorkflowAction } from './lib/actions/run-workflow';
 import { skyvernAuth } from './lib/common/auth';
 import { BASE_URL } from './lib/common/client';
 
-export const skyvern = createPiece({
+export const skyvern = createConnector({
 	displayName: 'Skyvern',
 	auth: skyvernAuth,
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/skyvern.jpg',
 	authors: ['rimjhimyadav','kishanprmr'],
 	actions: [

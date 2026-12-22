@@ -15,7 +15,7 @@ export const getListContentTypeColumnAction = createAction({
   description: 'Gets one column of a list content type.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the definition of one column of a list content type: its name, type and settings. List List Content Type Columns returns the column IDs.',
     idempotent: true,

@@ -1,16 +1,16 @@
-import { AppConnectionValueForAuthProperty, PieceAuth, Property } from '@civitas/connector-sdk';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, ConnectorAuth, Property } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { JWT, OAuth2Client } from 'google-auth-library';
 
 export const googleDriveScopes = ['https://www.googleapis.com/auth/drive', 'email'];
 
-export const googleDriveAuth = [PieceAuth.OAuth2({
+export const googleDriveAuth = [ConnectorAuth.OAuth2({
   description: '',
   authUrl: 'https://accounts.google.com/o/oauth2/auth',
   tokenUrl: 'https://oauth2.googleapis.com/token',
   required: true,
   scope: googleDriveScopes,
-}), PieceAuth.CustomAuth({
+}), ConnectorAuth.CustomAuth({
   displayName: 'Service Account (Advanced)',
   description: 'Authenticate via service account from https://console.cloud.google.com/ > IAM & Admin > Service Accounts > Create Service Account > Keys > Add key.  <br> <br> You can optionally use domain-wide delegation (https://support.google.com/a/answer/162106?hl=en#zippy=%2Cset-up-domain-wide-delegation-for-a-client) to access files without adding the service account to each one. <br> <br> **Note:** Without a user email, the service account only has access to files/folders you explicitly share with it.',
   required: true,
@@ -28,7 +28,7 @@ export const googleDriveAuth = [PieceAuth.OAuth2({
   validate: async ({ auth }) => {
     try {
       await getAccessToken({
-        type: AppConnectionType.CUSTOM_AUTH,
+        type: CredentialType.CUSTOM_AUTH,
         props: { ...auth },
       });
     } catch (e) {
@@ -43,10 +43,10 @@ export const googleDriveAuth = [PieceAuth.OAuth2({
   },
 })];
 
-export type GoogleDriveAuthValue = AppConnectionValueForAuthProperty<typeof googleDriveAuth>;
+export type GoogleDriveAuthValue = CredentialValueForAuthProperty<typeof googleDriveAuth>;
 
 export async function createGoogleClient(auth: GoogleDriveAuthValue): Promise<OAuth2Client> {
-  if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+  if (auth.type === CredentialType.CUSTOM_AUTH) {
     let serviceAccount;
     try {
       serviceAccount = JSON.parse(auth.props.serviceAccount);
@@ -66,7 +66,7 @@ export async function createGoogleClient(auth: GoogleDriveAuthValue): Promise<OA
 }
 
 export const getAccessToken = async (auth: GoogleDriveAuthValue): Promise<string> => {
-  if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+  if (auth.type === CredentialType.CUSTOM_AUTH) {
     const googleClient = await createGoogleClient(auth);
     const response = await googleClient.getAccessToken();
     if (response.token) {

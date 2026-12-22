@@ -14,7 +14,7 @@ export const blueskyRepostPost = createAction({
   description: 'Repost a post, or return the existing repost',
   audience: 'ai',
   outputSchema: aiRepostOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Reposts a Bluesky post to the connected account given its bsky.app link or AT-URI, and returns the existing repost if it was already reposted. Use Undo Repost to undo; use Create Post with a quote to add a comment. Idempotent: a repeat call does not create a second repost.',
     idempotent: true,

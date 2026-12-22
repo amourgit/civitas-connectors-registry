@@ -11,7 +11,7 @@ export const githubRemoveCollaboratorAction = createAction({
   displayName: 'Remove Collaborator (Agent)',
   description: "Revokes a user's collaborator access to a repository.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a collaborator from a repository (DELETE /repos/{owner}/{repo}/collaborators/{username}). REVOKES ACCESS — requires repo-admin. Idempotent: removing a user who is not a collaborator ends in the same state. Resolve current collaborators via List Collaborators.',
     idempotent: true,

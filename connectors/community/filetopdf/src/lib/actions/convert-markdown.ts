@@ -14,7 +14,7 @@ export const convertMarkdownAction = createAction({
   description:
     'Render a raw Markdown string (with optional CSS) to PDF. A sensible default stylesheet is applied when no CSS is provided.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renders a raw Markdown string to PDF, applying a default stylesheet when no CSS is supplied (custom CSS overrides it). Choose this when the agent holds Markdown text it generated or assembled in memory, rather than a file, URL, or HTML. Requires the Markdown content as input. Not idempotent: each call performs a fresh remote render on the FileToPDF service that produces a new file and consumes account credits.',
     idempotent: false,

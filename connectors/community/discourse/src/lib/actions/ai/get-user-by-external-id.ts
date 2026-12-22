@@ -14,7 +14,7 @@ export const getUserByExternalIdAction = createAction({
   displayName: 'Get User by External ID',
   description: 'Returns a Discourse user by their DiscourseConnect (SSO) external ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get a Discourse user by the external ID your system sent through DiscourseConnect (SSO). Only works on forums that use DiscourseConnect. Read-only.',
     idempotent: true,

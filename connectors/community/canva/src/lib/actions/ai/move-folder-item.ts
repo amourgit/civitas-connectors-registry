@@ -11,7 +11,7 @@ export const canvaMoveFolderItemAi = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: canvaOutputSchemas.moveFolderItem,
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves a design, image asset or folder (by itemId) into the folder toFolderId ("root" for the top level of Projects). Videos are not supported. Fails when the item is in several folders; that item must be moved in the Canva app. Repeating the same move leaves the item where it is.',
     idempotent: true,

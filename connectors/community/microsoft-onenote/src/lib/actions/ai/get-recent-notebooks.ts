@@ -15,7 +15,7 @@ export const getRecentNotebooksAction = createAction({
   description: 'Lists the OneNote notebooks you opened recently.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the notebooks you opened recently, including ones other people shared with you, with their names, last access time and web links. Use Get Notebook from Web URL to get a listed notebook's ID.",
     idempotent: true,

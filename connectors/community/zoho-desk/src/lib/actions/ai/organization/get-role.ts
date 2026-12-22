@@ -13,7 +13,7 @@ export const zohoDeskGetRoleAction = createAction({
 	description: 'Gets a role by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one role by ID with its name, parent role and sub-roles.',
 		idempotent: true,
 	},

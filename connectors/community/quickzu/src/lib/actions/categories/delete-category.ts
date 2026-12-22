@@ -11,7 +11,7 @@ export const deleteCategoryAction = createAction({
   displayName: 'Delete Category',
   description: 'Deletes an existing category from store.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently removes a category from a Quickzu store by its category ID. Use to delete a catalog category. Not idempotent: deleting a category that is already gone or does not exist fails with an error.',
     idempotent: false,

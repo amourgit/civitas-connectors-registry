@@ -22,7 +22,7 @@ export const createOrUpdateContact = createAction({
   displayName: 'Create or Update Contact',
   description: 'Creates a new or update an existing contact.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Create a PandaDoc contact, or update the selected one. Not idempotent in create mode: each call without a contact creates another one.',
     idempotent: false,
   },

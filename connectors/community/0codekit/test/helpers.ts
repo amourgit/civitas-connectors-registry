@@ -1,8 +1,8 @@
 import {
     ActionContext,
-    AppConnectionType,
-    AppConnectionValueForAuthProperty,
-    AuthValidationServerContext,
+    CredentialType,
+    CredentialValueForAuthProperty,
+    ServerContext,
     createMockActionContext,
     FilesService,
     InputPropertyMap,
@@ -11,7 +11,7 @@ import {
     StaticPropsValue,
 } from '@civitas/connector-sdk';
 
-export const TEST_AUTH: SecretTextConnection = { type: AppConnectionType.SECRET_TEXT, secret_text: 'zck_test' };
+export const TEST_AUTH: SecretTextConnection = { type: CredentialType.SECRET_TEXT, secret_text: 'zck_test' };
 
 export function runAction({ action, propsValue, write }: RunActionParams): Promise<unknown> {
     const base = createMockActionContext<InputPropertyMap>({ propsValue });
@@ -27,7 +27,7 @@ export function loadDropdownOptions({ dropdown, auth }: LoadDropdownOptionsParam
     return dropdown.options({ auth }, propertyContext());
 }
 
-export function authValidationServerContext(): AuthValidationServerContext {
+export function authValidationServerContext(): ServerContext {
     const { apiUrl, publicUrl } = createMockActionContext<InputPropertyMap>({ propsValue: {} }).server;
     return { apiUrl, publicUrl, mintOidcToken: async () => 'test-oidc-token' };
 }
@@ -37,7 +37,7 @@ function propertyContext(): PropertyContext {
     return { server, project, flows, connections };
 }
 
-type SecretTextConnection = AppConnectionValueForAuthProperty<SecretTextProperty<true>>;
+type SecretTextConnection = CredentialValueForAuthProperty<SecretTextProperty<true>>;
 
 type ZeroCodeKitActionContext = ActionContext<SecretTextProperty<true>, InputPropertyMap>;
 

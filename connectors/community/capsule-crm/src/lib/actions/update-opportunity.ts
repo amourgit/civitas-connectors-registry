@@ -19,7 +19,7 @@ export const updateOpportunityAction = createAction({
   displayName: 'Update Opportunity',
   description: 'Update an existing Opportunity in Capsule CRM.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing Capsule CRM opportunity identified by its opportunity ID, changing fields such as name, milestone, value, probability, duration, owner, team, tags, and custom fields. Tags and custom-field entries each support a delete flag for removal. Use when you already know the target opportunity ID; only provided fields are changed. Repeating the same call leaves the opportunity unchanged.',
     idempotent: true,

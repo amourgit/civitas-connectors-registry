@@ -23,7 +23,7 @@ export const asanaUpdateProjectAction = createAction({
   displayName: 'Update Project',
   description: 'Change fields of an existing Asana project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates only the project fields you set (name, description, color, default view, privacy, owner, dates, archived); everything else is left unchanged. Archiving hides the project but keeps it, and Archived set to No restores it. Members and followers are changed with Add Project Members and Add Project Followers. Setting the same values again converges, so it is safe to retry.',
     idempotent: true,

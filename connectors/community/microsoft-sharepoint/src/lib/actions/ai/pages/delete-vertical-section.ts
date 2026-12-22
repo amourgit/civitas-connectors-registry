@@ -14,7 +14,7 @@ export const deleteVerticalSectionAction = createAction({
   description: 'Deletes the vertical section of a SharePoint site page.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes the vertical section (the side column) of a SharePoint site page together with its web parts.',
     idempotent: false,

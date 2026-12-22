@@ -14,7 +14,7 @@ export const zohoDeskGetDepartmentAction = createAction({
 	description: 'Gets a department by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one department by ID with its name, description, help-center visibility and agent IDs.',
 		idempotent: true,

@@ -10,7 +10,7 @@ export const setContactJourneyAi = createAction({
   displayName: 'Enter or Exit Contact From Journey (AI)',
   description: 'Enters a contact into a journey, or removes it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Enters one Tarvent contact into an automation journey (ENTER), which can start the journey emails for that contact, or removes it (EXIT). Give the contact ID and journey ID (from Find Journey). Not idempotent: entering again can re-run journey steps.',
     idempotent: false,

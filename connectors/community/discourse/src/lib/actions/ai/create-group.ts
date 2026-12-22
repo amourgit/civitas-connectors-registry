@@ -13,7 +13,7 @@ export const createGroupAction = createAction({
   displayName: 'Create Group',
   description: 'Creates a Discourse group.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a Discourse group with a unique name (letters, numbers, dashes, underscores), optional full name, bio and visibility, and optional initial members. Needs an admin key. A retry after success fails with "name already taken" rather than duplicating.',
     idempotent: false,

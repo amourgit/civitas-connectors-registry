@@ -104,10 +104,10 @@ describe('piece registration', () => {
     expect(list.filter((a) => a.audience === 'both')).toHaveLength(19);
   });
 
-  it('gives every action an outputSchema, aiMetadata and classification', () => {
+  it('gives every action an outputSchema, usageHints and classification', () => {
     for (const action of list) {
       expect(action.outputSchema, action.name).toBeDefined();
-      expect(action.aiMetadata, action.name).toBeDefined();
+      expect(action.usageHints, action.name).toBeDefined();
       expect(action.classification, action.name).toBeDefined();
     }
   });

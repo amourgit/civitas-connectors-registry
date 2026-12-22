@@ -10,7 +10,7 @@ export const deleteCompany = createAction({
 	displayName: 'Delete Company',
 	description: 'Permanently delete a Brevo CRM company.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently removes a Brevo CRM company record by id. This cannot be undone, and contacts or deals linked to the company are not themselves deleted. Not idempotent — a retry after the first successful call 404s because the company no longer exists.',
 		idempotent: false,

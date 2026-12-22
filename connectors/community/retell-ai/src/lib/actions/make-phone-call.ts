@@ -13,7 +13,7 @@ export const makePhoneCall = createAction({
   displayName: 'Make Phone Call',
   description: 'Initiate a new outbound phone call using Retell AI agents.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Places an outbound phone call from a Retell number, handled by a Retell voice agent. Billed per minute; each run dials again.',
     idempotent: false,

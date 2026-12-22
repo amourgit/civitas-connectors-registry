@@ -31,7 +31,7 @@ export const gmailNewAttachmentTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Attachment',
   description: 'Triggers for each attachment on a new email.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new email carrying one or more attachments arrives, optionally narrowed by sender, recipient, subject, label, category, or file extension. Each event represents a single attachment (a multi-attachment email emits one event per attachment) along with its source message.',
   },
@@ -52,7 +52,7 @@ export const gmailNewAttachmentTrigger = createTrigger({
   sampleData: {},
   type: TriggerStrategy.POLLING,
   async onEnable(context) {
-    if (context.isRepublish && !isNil(await context.store.get('lastPoll'))) {
+    if (context.isResubscribe && !isNil(await context.store.get('lastPoll'))) {
       return;
     }
     await context.store.put('lastPoll', Date.now());

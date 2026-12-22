@@ -14,7 +14,7 @@ export const updateChatMessage = createAction({
   description: 'Replaces the body of a chat message you sent.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces the whole body of a chat message with new content; only messages the signed-in user sent can be edited. Chat IDs come from List Chats; message IDs from List Chat Messages or Post Chat Message.',
     idempotent: true,

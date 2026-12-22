@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 const googleTranslateScopes = ['https://www.googleapis.com/auth/cloud-translation', 'email'];
 
@@ -12,7 +12,7 @@ Connect with an OAuth client from **your own** Google Cloud project:
 5. Paste the **Client ID** and **Client Secret** here, then sign in with a Google account of that project.
 `.trim();
 
-export const googleTranslateAuth = PieceAuth.OAuth2({
+export const googleTranslateAuth = ConnectorAuth.OAuth2({
 	description: connectionInstructions,
 	authUrl: 'https://accounts.google.com/o/oauth2/auth',
 	tokenUrl: 'https://oauth2.googleapis.com/token',

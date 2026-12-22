@@ -12,7 +12,7 @@ export const runInvocableAction = createAction({
 	displayName: 'Run Invocable Action',
 	description: 'Run a standard or custom invocable action, such as an autolaunched flow or Apex action.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Invokes a standard action (e.g. emailSimple) or a custom action (flow, apex, emailAlert…) with one or more input sets and returns each invocation\'s success, errors and output values. Find names and types with List Invocable Actions; flows must be active and autolaunched, and for Apex the name is the class name. Not idempotent: each call runs the action again.',
 		idempotent: false,

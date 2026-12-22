@@ -14,7 +14,7 @@ export const updateCustomDownloadAction = createAction({
   description: 'Changes a custom download\'s name, type or columns.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the name, type or columns you set on a Parseur custom download and leaves the rest as they are. Columns replaces the whole column list. Get both IDs from List Custom Downloads. Returns the updated download.',
     idempotent: true,

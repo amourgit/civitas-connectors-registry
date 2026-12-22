@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const hystructAuth = PieceAuth.SecretText({
+export const hystructAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `
 To get your API key:

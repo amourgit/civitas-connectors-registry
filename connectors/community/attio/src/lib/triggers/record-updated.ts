@@ -15,7 +15,7 @@ export const recordUpdatedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Record Updated',
 	description: 'Triggers when a record of the chosen type is updated.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when an existing record in the selected Attio object type is updated. Can optionally be narrowed to updates involving a specific attribute, and further to when that attribute equals a given value. Represents a change to a CRM entity.',
 	},
 	auth: attioAuth,

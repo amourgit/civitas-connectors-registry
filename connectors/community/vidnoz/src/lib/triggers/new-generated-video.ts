@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   StaticPropsValue,
   TriggerStrategy,
@@ -64,7 +64,7 @@ const props = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof vidnozAuth>,
+  CredentialValueForAuthProperty<typeof vidnozAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.LAST_ITEM,
@@ -108,7 +108,7 @@ export const newGeneratedVideo = createTrigger({
   name: 'new_generated_video',
   displayName: 'New Generated Video',
   description: 'Triggers when a new generated video appears in your Vidnoz account.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new video appears in the Vidnoz account, polling the video list and emitting each newly seen item. An optional status filter narrows it to a single state (generated, generating, generation-failed, or draft-only), defaulting to generated/completed videos.',
   },
   props,

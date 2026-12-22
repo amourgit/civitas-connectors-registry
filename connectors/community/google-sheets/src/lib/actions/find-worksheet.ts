@@ -12,7 +12,7 @@ export const findWorksheetAction = createAction({
 	displayName: 'Find Worksheet(s)',
 	description: 'Find worksheets in a spreadsheet by title.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches the worksheets (tabs) of a given spreadsheet for ones whose title matches a query (exact or contains). Use to resolve a worksheet/sheet id from its tab name before acting on it. Read-only and idempotent.',
 		idempotent: true,

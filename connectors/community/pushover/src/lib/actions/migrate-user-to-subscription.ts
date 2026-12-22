@@ -10,7 +10,7 @@ export const migrateUserToSubscription = createAction({
   displayName: 'Migrate User to Subscription',
   description: 'Convert an existing user key into a subscribed user key',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Convert a user key that already authorised this application into a subscription-specific user key, returning subscribed_user_key. Only meaningful for an application owner running a Pushover subscription, and it needs the subscription code from the subscription page; there is no programmatic way to subscribe someone who has not gone through the subscription URL. Send future messages to the returned key. Not idempotent: call it once per user and store the result.',
     idempotent: false,

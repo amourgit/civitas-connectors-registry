@@ -13,7 +13,7 @@ export const inviteToTopicAction = createAction({
   displayName: 'Invite to Topic',
   description: 'Invites a user or an email address to a Discourse topic.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Invite an existing Discourse user (by username) or a person (by email) to a topic or private message by numeric topic ID. Many forums only allow invites to private messages; inviting to a regular topic then fails with "You can only invite to personal messages". A username gets a notification and is added to private messages; an email address receives a real invitation email, so only use addresses of people who expect it. Each call can send another notification or email.',
     idempotent: false,

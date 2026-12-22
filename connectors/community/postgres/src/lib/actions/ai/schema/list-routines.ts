@@ -11,7 +11,7 @@ export const listRoutines = createAction({
   description: 'Lists the user-defined functions and procedures in the database.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists user-defined functions and procedures (not built-ins or extension functions) with their schema, kind, argument list (with each default, marking the arguments Call Routine may leave out), return type and language, optionally in one schema or matching a LIKE name pattern. Use before Call Routine to learn the name and the arguments to pass in order. Read-only.',
     idempotent: true,
   },

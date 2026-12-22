@@ -15,7 +15,7 @@ export const findTextInPdf = createAction({
 	description: 'Find every place a word, phrase or pattern appears in a PDF.',
 	audience: 'both',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Finds every occurrence of a text or regular expression in a PDF (public URL or file) and returns each match\'s text, page (0-based) and coordinates. Use to locate where to stamp text or images, or to check a document contains a phrase. Costs 35 credits per page. Read-only and idempotent.',
 		idempotent: true,

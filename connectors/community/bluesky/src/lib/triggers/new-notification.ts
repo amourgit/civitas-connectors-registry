@@ -17,7 +17,7 @@ export const newNotification = createTrigger({
   classification: 'READ',
   displayName: 'New Notification',
   description: 'Triggers when you get a notification of the chosen types',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per new notification of the authenticated Bluesky account whose type is in the chosen list (default: mentions, replies and quotes; likes, reposts, follows and others can be added). It never marks notifications as seen, and it follows the account\'s notification settings, for example "only from people I follow".',
   },
@@ -66,11 +66,11 @@ export const newNotification = createTrigger({
       auth: context.auth.props,
       action: 'read notifications',
       fn: (agent) =>
-        blueskyPolling.onEnable({ store: context.store, storeKey: STORE_KEY, fetchPage: notificationPage({ agent, reasons }), isRepublish: context.isRepublish }),
+        blueskyPolling.onEnable({ store: context.store, storeKey: STORE_KEY, fetchPage: notificationPage({ agent, reasons }), isResubscribe: context.isResubscribe }),
     });
   },
   async onDisable(context) {
-    await blueskyPolling.onDisable({ store: context.store, storeKey: STORE_KEY, isRepublish: context.isRepublish });
+    await blueskyPolling.onDisable({ store: context.store, storeKey: STORE_KEY, isResubscribe: context.isResubscribe });
   },
   async run(context) {
     const reasons = reasonsFrom(context.propsValue.reasons);

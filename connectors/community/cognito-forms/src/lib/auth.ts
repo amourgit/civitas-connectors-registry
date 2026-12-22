@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { CognitoFormsApiError, cognitoRequest } from './common/client';
 
-export const cognitoFormsAuth = PieceAuth.SecretText({
+export const cognitoFormsAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: `

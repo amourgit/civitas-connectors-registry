@@ -10,7 +10,7 @@ export const getGenderByEmail = createAction({
   displayName: 'Get Gender by Email',
   description: 'Predict the gender of a person based on their email address',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Predicts the likely gender of a person from an email address via the Gender API, which extracts the name from the local part (e.g. jane.doe@example.com). Use when you only have an email and no name; optionally pass an ISO 3166-1 alpha-2 country code and/or locale. Costs 1 credit. Read-only lookup that is safe to repeat.',
     idempotent: true,

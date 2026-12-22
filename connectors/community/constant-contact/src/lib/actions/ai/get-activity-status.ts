@@ -12,7 +12,7 @@ export const getActivityStatusAiAction = createAction({
   displayName: 'Get Activity Status',
   description: 'Gets the state of a background contact activity.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the state (processing, completed, failed, ...) and errors of a Constant Contact background activity by activity_id, for list or tag changes still processing.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const asanaGetProjectTaskCountsAction = createAction({
   displayName: 'Get Project Task Counts',
   description: 'Get the number of total, completed and open tasks and milestones in a project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns task and milestone totals for one project (total, completed, incomplete). Use it for progress summaries instead of paging through List Project Tasks. Asana rate-limits this endpoint more strictly, so avoid calling it in tight loops. Read-only and safe to retry.',
     idempotent: true,

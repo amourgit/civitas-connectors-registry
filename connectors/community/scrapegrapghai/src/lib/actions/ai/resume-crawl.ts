@@ -13,7 +13,7 @@ export const resumeCrawlAction = createAction({
 	description: 'Resumes a stopped crawl job.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Resumes a crawl stopped with Stop Crawl from where it left off.',
 		idempotent: true,
 	},

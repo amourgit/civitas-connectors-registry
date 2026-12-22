@@ -3,7 +3,7 @@ import {
   HttpRequest,
   httpClient,
 } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { isNil } from '@civitas/connector-sdk';
 import { ampecoAuth } from './auth';
 
@@ -41,7 +41,7 @@ export interface ApiErrorResponse {
  * @returns API response
  */
 export async function makeAmpecoApiCall(
-  auth: AppConnectionValueForAuthProperty<typeof ampecoAuth>,
+  auth: CredentialValueForAuthProperty<typeof ampecoAuth>,
   path: string,
   method: HttpMethod,
   body?: Record<string, unknown>,
@@ -394,7 +394,7 @@ export async function paginate({
   perPage = 100,
   dataPath = 'data',
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof ampecoAuth>;
+  auth: CredentialValueForAuthProperty<typeof ampecoAuth>;
   method: string;
   path: string;
   queryParams?: Record<string, string>;
@@ -435,7 +435,7 @@ async function paginateWithCursor({
   perPage = 100,
   dataPath = 'data',
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof ampecoAuth>;
+  auth: CredentialValueForAuthProperty<typeof ampecoAuth>;
   method: string;
   path: string;
   queryParams?: Record<string, string>;

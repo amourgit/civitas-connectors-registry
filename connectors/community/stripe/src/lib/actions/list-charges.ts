@@ -16,7 +16,7 @@ export const stripeListCharges = createAction({
   displayName: 'List Charges (Agent)',
   description: 'List Stripe charges.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pages through charges, newest first, optionally filtered by customer, PaymentIntent, or a created timestamp range. Use to enumerate charges or resolve a charge ID; for query-language matching use Search Charges. Read-only and idempotent.',
     idempotent: true,

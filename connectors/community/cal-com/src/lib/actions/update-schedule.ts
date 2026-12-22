@@ -16,7 +16,7 @@ export const calcomUpdateSchedule = createAction({
   description: 'Update an existing availability schedule. Only the fields you set are changed.',
   audience: 'ai',
   outputSchema: scheduleActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Partially updates a schedule by id: an omitted field keeps its current value, except Availability and Date Overrides, which are fully replaced (not merged) when supplied — read the current schedule with Get Schedule first if you need to change one block while keeping the rest. Idempotent: repeating with the same input yields the same final state.',
     idempotent: true,

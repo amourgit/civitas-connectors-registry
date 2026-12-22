@@ -11,7 +11,7 @@ export const listCustomObjectDefinitionsBatchAction = createAction({
 	displayName: 'List Custom Object Definitions (Batch)',
 	description: 'Lists all custom object definitions available in your Workday tenant.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every custom object definition configured in the connected Workday tenant. Use as the discovery step before Get Custom Objects or Create/Update Custom Object, which both need a definition ID. Takes no inputs. Read-only and idempotent.',
 		idempotent: true,

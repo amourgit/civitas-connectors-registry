@@ -12,7 +12,7 @@ export const createTool = createAction({
   description: 'Create an agent tool',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a webhook, client or system tool for agents from a tool_config JSON and returns its id. Not idempotent: each call creates another tool.',
     idempotent: false,
   },

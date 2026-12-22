@@ -1,4 +1,4 @@
-import { AppConnectionType, isNil, PieceAuth, Property, tryCatch } from '@civitas/connector-sdk';
+import { CredentialType, isNil, ConnectorAuth, Property, tryCatch } from '@civitas/connector-sdk';
 
 import { mauticApi } from './common/api';
 
@@ -11,7 +11,7 @@ Follow these steps:
 
 `;
 
-export const mauticAuth = PieceAuth.CustomAuth({
+export const mauticAuth = ConnectorAuth.CustomAuth({
   description: markdownDescription,
   props: {
     base_url: Property.ShortText({
@@ -22,14 +22,14 @@ export const mauticAuth = PieceAuth.CustomAuth({
       displayName: 'Username',
       required: true,
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       required: true,
     }),
   },
   validate: async ({ auth }) => {
     const { data, error } = await tryCatch(() =>
-      mauticApi.getCurrentUser({ auth: { type: AppConnectionType.CUSTOM_AUTH, props: auth } }),
+      mauticApi.getCurrentUser({ auth: { type: CredentialType.CUSTOM_AUTH, props: auth } }),
     );
     if (error || isNil(data?.['username'])) {
       return {

@@ -14,7 +14,7 @@ export const getSiteOperationAction = createAction({
   description: 'Gets the status of a long-running operation on a SharePoint site.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the current status, progress and error of one long-running operation on a SharePoint site. Reads it once and does not wait; List Site Operations returns the operation IDs.',
     idempotent: true,

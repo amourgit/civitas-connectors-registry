@@ -12,7 +12,7 @@ export const retryEmailAction = createAction({
   description: 'Send a bounced, failed, suppressed or held email again as a new email.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Queues a new copy (new ID, same content and recipient) of an Emailit email whose status is bounced, failed, suppressed or held, created in the last 30 days. Costs a credit like a new send. Not idempotent: each call sends another copy. Fix the cause first, e.g. remove the suppression.',
     idempotent: false,

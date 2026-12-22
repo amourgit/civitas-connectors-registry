@@ -12,7 +12,7 @@ export const addCommentToIssueAction = createAction({
 	displayName: 'Add Issue Comment',
 	description: 'Adds a comment to an issue.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Post a new comment on an existing Jira issue. Accepts plain text by default, or raw Atlassian Document Format (ADF) JSON when the ADF flag is set — use the Markdown to Jira Format action to produce ADF from markdown. Not idempotent: each run appends another comment.',
 		idempotent: false,

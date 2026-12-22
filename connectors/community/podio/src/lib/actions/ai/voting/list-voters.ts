@@ -14,7 +14,7 @@ export const listVotersAction = createAction({
   description: 'Lists the users who voted on an item in a voting.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the profiles of users who voted on one Podio item in one voting, optionally only those who gave a given value. For the totals use Get Result of Voting on Item. The item id comes from Filter Items and the voting id from Get App Votings.',
     idempotent: true,

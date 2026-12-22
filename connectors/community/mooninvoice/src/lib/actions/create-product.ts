@@ -10,7 +10,7 @@ export const createProduct = createAction({
   displayName: 'Create Product',
   description: 'Create a new product in MoonInvoice',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new product (catalog item) under a MoonInvoice company that can later be added to invoices, estimates, or credit notes. Use when adding a sellable item with its costs, codes, and stock/serial/batch options. Requires the company and a product name; buy/sales tax IDs are supplied as JSON arrays. Not idempotent — each call creates a new product even with the same name.',
     idempotent: false,

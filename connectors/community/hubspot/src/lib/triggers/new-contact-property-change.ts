@@ -10,7 +10,7 @@ import { OBJECT_TYPE } from '../common/constants';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 
 import { crmObjectOutputSchema } from '../output-schemas';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 type Props = {
 	propertyName?: string | string[];
@@ -33,7 +33,7 @@ const polling = {
 			lastFetchEpochMS,
 		});
 	},
-} satisfies Polling<AppConnectionValueForAuthProperty<typeof hubspotAuth>, Props>;
+} satisfies Polling<CredentialValueForAuthProperty<typeof hubspotAuth>, Props>;
 
 export const newContactPropertyChangeTrigger = createTrigger({
 	auth: hubspotAuth,
@@ -41,7 +41,7 @@ export const newContactPropertyChangeTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Contact Property Change',
 	description: 'Triggers when a specified property is updated on a contact (not when a record is created with it set).',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when the chosen property changes on any HubSpot contact. Each event represents one contact whose selected property was modified since the last poll, returning the contact with its default properties and the watched property. Clearing the watched property also fires. A record created with the property already set does not fire; only later edits do. Use to react to specific field updates (e.g. lifecycle stage, lead status) rather than every contact change.',
 	},

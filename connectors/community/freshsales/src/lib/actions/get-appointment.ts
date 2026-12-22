@@ -12,7 +12,7 @@ export const getAppointment = createAction({
   description: 'Get an appointment by its ID',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Freshsales appointment by numeric ID, including title, start and end times, location and the linked record. Fails with a not-found error if the ID does not exist.',
     idempotent: true,

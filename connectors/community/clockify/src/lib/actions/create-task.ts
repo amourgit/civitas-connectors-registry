@@ -12,7 +12,7 @@ export const createTaskAction = createAction({
 	displayName: 'Create Task',
 	description: 'Creates a new task in a project.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new task inside a specific Clockify project, optionally setting a status and assignees. Requires the workspace and project to target. Not idempotent: each call creates a separate task even with identical inputs.',
 		idempotent: false,

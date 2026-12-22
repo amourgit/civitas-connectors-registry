@@ -12,7 +12,7 @@ export const aiUpdatePost = createAction({
   displayName: 'Update Post',
   description: 'Changes the caption, publish mode, schedule or queue position of a post that is not published yet.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edits an unpublished post from nuelink_create_post or nuelink_list_brand_posts: new caption (replaces the old one), publishMode DRAFT/QUEUE/SCHEDULE, or queuePosition FRONT/BACK. Setting DRAFT is the safe way to stop a post; prefer it over nuelink_delete_post. Moving a draft to QUEUE or SCHEDULE puts it on track to publish, so only do that on explicit user intent. scheduledAt must be ISO-8601 with an offset, at least 10 minutes ahead. Published posts (409) and polls (400) cannot be edited. Re-sending the same values changes nothing.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const enableContactPortalAccessAction = createAction({
 	description: 'Gives contact persons access to the client portal.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Enables client portal access for the given contact persons of a contact and sends each of them a real portal invitation email. Use List Contacts for the contact ID and List Contact Persons for the person IDs; each person needs an email address.',
 		idempotent: true,

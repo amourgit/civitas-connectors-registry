@@ -299,8 +299,8 @@ describe('republish', () => {
     const { store, data } = memoryStore({ [KEY]: 10 });
     fakeFlowlu({ records: [{ id: 10 }, { id: 11 }] });
 
-    await runHook({ trigger: asRecord(newTaskTrigger), hook: 'onDisable', context: { store, isRepublish: true } });
-    await runHook({ trigger: asRecord(newTaskTrigger), hook: 'onEnable', context: { store, isRepublish: true } });
+    await runHook({ trigger: asRecord(newTaskTrigger), hook: 'onDisable', context: { store, isResubscribe: true } });
+    await runHook({ trigger: asRecord(newTaskTrigger), hook: 'onEnable', context: { store, isResubscribe: true } });
     expect(data.get(KEY)).toBe(10);
 
     const emitted = await runHook({ trigger: asRecord(newTaskTrigger), hook: 'run', context: { store } });

@@ -1,31 +1,30 @@
 import {
-  createPiece,
+  createConnector,
   OAuth2PropertyValue,
-  PieceAuth,
+  ConnectorAuth,
 } from '@civitas/connector-sdk';
 
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { common } from './lib/common';
 import { newComment } from './lib/triggers/new-comment';
 import { newFile } from './lib/triggers/new-file';
 import { newFolder } from './lib/triggers/new-folder';
 
-export const boxAuth = PieceAuth.OAuth2({
+export const boxAuth = ConnectorAuth.OAuth2({
   required: true,
   authUrl: 'https://account.box.com/api/oauth2/authorize',
   tokenUrl: 'https://api.box.com/oauth2/token',
   scope: ['manage_webhook', 'root_readonly', 'root_readwrite'],
 });
 
-export const box = createPiece({
+export const box = createConnector({
   displayName: 'Box',
   description: 'Secure content management and collaboration',
 
   auth: boxAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/box.png',
-  categories: [PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.CONTENT_AND_FILES],
   authors: ["kishanprmr","MoShizzle","abuaboud"],
   actions: [
     createCustomApiCallAction({

@@ -1,14 +1,13 @@
-import { createPiece, PieceAuth } from "@civitas/connector-sdk";
+import { createConnector, ConnectorAuth } from "@civitas/connector-sdk";
 import { sendMessageAction } from "./lib/actions/send-message";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { chatflyAuth } from './lib/auth';
 
-export const chatfly = createPiece({
+export const chatfly = createConnector({
   displayName: "Chatfly",
   description: "ChatFly allows you to build AI chatbots trained on your data.",
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   auth: chatflyAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/chatfly.png",
   authors: ["onyedikachi-david"],
   actions: [sendMessageAction],

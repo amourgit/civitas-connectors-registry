@@ -11,7 +11,7 @@ export const deleteCampaignAction = createAction({
 	displayName: 'Delete Campaign',
 	description: 'Delete a campaign.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently delete a MailerLite campaign by ID, including its content and, for sent campaigns, its reports. Cannot be undone. Get the ID from list_campaigns. Not idempotent: a repeat call returns a 404 error.',
 		idempotent: false,

@@ -13,7 +13,7 @@ export const restoreDocumentSetVersionAction = createAction({
   description: 'Restores a document set to one of its captured versions.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Restores a document set and the items it holds to one of its captured versions. List Document Set Versions returns the version IDs; capture the current state first with Create Document Set Version to be able to return to it.',
     idempotent: false,

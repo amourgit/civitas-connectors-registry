@@ -11,7 +11,7 @@ export const stripeCreatePaymentLinkAi = createAction({
   displayName: 'Create Payment Link (Agent)',
   description: 'Create a shareable, Stripe-hosted payment link.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a reusable, Stripe-hosted payment link for the given line items (price IDs and quantities), with optional after-completion redirect, promotion codes, and billing-address collection. Use to generate a shareable checkout URL without building a custom flow; for a richer one-off hosted page use Create Checkout Session. Not idempotent: each call creates a new payment link.',
     idempotent: false,

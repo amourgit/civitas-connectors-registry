@@ -1,6 +1,6 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { captureScreenshot } from './lib/actions/capture-screenshot';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import {
   createCustomApiCallAction,
   httpClient,
@@ -8,12 +8,11 @@ import {
 } from '@civitas/connector-common';
 import { peekshotAuth } from './lib/auth';
 
-export const peekshot = createPiece({
+export const peekshot = createConnector({
   displayName: 'PeekShot',
   auth: peekshotAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/peekshot.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ['balwant1707'],
   actions: [
     captureScreenshot,

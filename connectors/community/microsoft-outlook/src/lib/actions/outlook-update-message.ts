@@ -12,7 +12,7 @@ export const outlookUpdateMessageAction = createAction({
 	displayName: 'Update Message',
 	description: 'Updates the writable properties of a message.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates one message in place: read state, flag state, importance and categories on any message, plus subject and body on a draft. Fields left empty are not sent, and categories are merged with the ones already on the message instead of replacing them. Use Mark Message Read / Unread for the read flag alone, or Batch Update Messages for many messages at once. Idempotent: re-applying the same values converges on the same state.',
 		idempotent: true,

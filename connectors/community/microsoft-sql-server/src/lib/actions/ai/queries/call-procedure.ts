@@ -13,7 +13,7 @@ export const callProcedure = createAction({
   description: 'Runs a stored procedure and returns its result sets, OUTPUT parameters and return value.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Executes a stored procedure with named parameters and returns every result set it selects, the final values of its OUTPUT parameters by name, its return value and the rows it affected. Input parameters left out take their declared default, or fail if they have none; OUTPUT parameters are always passed, starting as NULL unless given a value, so pass one where the procedure relies on the default of an OUTPUT parameter. Procedure and parameter names come from List Routines. Not idempotent: the effect depends on the procedure.',
     idempotent: false,
   },

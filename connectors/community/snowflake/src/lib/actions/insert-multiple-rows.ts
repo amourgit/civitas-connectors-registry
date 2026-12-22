@@ -11,7 +11,7 @@ export const insertMultipleRowsAction = createAction({
   displayName: 'Insert Multiple Rows',
   description: 'Insert several rows into a table in one statement.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Bulk-inserts an array of same-keyed row objects into a table picked from dropdowns, in one INSERT. Human-only; agents use Insert Rows (JSON). Each call appends the rows again.',
     idempotent: false,

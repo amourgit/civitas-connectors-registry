@@ -11,7 +11,7 @@ export const createOrUpdateReminderAction = createAction({
   description: 'Sets the reminder on a task or item to fire a number of minutes before it is due.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the reminder of the connected user on one Podio task or item, replacing any reminder already there, so it fires the given number of minutes before the due date. Use Get Reminder to read the current one and Delete Reminder to remove it.',
     idempotent: true,

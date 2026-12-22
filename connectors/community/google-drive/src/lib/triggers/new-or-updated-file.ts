@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   MarkdownVariant,
   Property,
   TriggerStrategy,
@@ -24,7 +24,7 @@ export const newOrUpdatedFile = createTrigger({
   displayName: 'New or Updated File',
   description:
     'Triggers when a file is created or edited. A rename counts; trashing or moving does not.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a file is created or modified in Google Drive, based on its creation and last-modified times (polling), optionally scoped to a parent folder and to specific file types. Each event represents one file and its metadata, carries a changeType of created or updated, and can include the file content, falling back to a contentError field when a download fails. Choose this over New File when edits to files that already exist should also trigger the flow.',
   },
@@ -88,7 +88,7 @@ export const newOrUpdatedFile = createTrigger({
     );
     await drivePoll.onEnable({
       store: context.store,
-      isRepublish: context.isRepublish,
+      isResubscribe: context.isResubscribe,
     });
   },
   onDisable: async (context) => {
@@ -182,7 +182,7 @@ function buildPolling({
   listingDeadline,
 }: {
   listingDeadline: number;
-}): Polling<AppConnectionValueForAuthProperty<typeof googleDriveAuth>, NewOrUpdatedFileProps> {
+}): Polling<CredentialValueForAuthProperty<typeof googleDriveAuth>, NewOrUpdatedFileProps> {
   return {
     strategy: DedupeStrategy.TIMEBASED,
     items: async ({ auth, propsValue, lastFetchEpochMS }) => {

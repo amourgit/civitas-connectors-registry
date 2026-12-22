@@ -22,7 +22,7 @@ export const aiCreateCouponAction = createAction({
   displayName: 'Create Coupon',
   description: 'Creates a new discount coupon in the store.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Salla discount coupon from a code, a percentage or fixed amount and an expiry date, with optional start date, usage limits, minimum purchase, maximum discount and product, category, brand and customer group rules. Use List Coupons first to check the code is free; the expiry date must be at least tomorrow in store time (Asia/Riyadh) and the connection needs the Marketing scope. Not safe to retry: after a success, a second call fails because the code is already taken.',
     idempotent: false,

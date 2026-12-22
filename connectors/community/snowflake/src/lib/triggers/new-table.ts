@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -31,7 +31,7 @@ function toEpochMs(value: unknown): number {
 }
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof snowflakeAuth>,
+  CredentialValueForAuthProperty<typeof snowflakeAuth>,
   NewTableProps
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -69,7 +69,7 @@ export const newTableTrigger = createTrigger({
   description: 'Fires when a table is created in the selected schema.',
   classification: 'READ',
   outputSchema: newTableOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       "Fires when a new table is created in the selected Snowflake database and schema, detected by polling and comparing each table's creation time against the last-seen watermark. Each newly created table produces one event with its name, kind, owner, and metadata.",
   },

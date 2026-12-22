@@ -11,7 +11,7 @@ export const createRecordAction = createAction({
   displayName: 'Create Record',
   description: 'Creates a new record in a Bika database.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one record in a Bika.ai database picked from dropdowns, with one input per writable field; files given for attachment fields are uploaded first. Read-only fields (formula, lookup, auto number, created/modified time and by) are not offered. Each call adds a new record, so a retry creates a duplicate.',
     idempotent: false,

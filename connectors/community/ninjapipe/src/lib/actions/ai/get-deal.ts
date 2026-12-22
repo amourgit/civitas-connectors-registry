@@ -11,7 +11,7 @@ export const aiGetDeal = createAction({
   displayName: 'Get Deal',
   description: 'Gets one deal by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch one NinjaPipe deal by deal_id: name, value, status, owner, linked contact and company, custom fields. Read-only.',
     idempotent: true,

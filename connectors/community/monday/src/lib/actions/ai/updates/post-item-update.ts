@@ -11,7 +11,7 @@ export const postItemUpdateAction = createAction({
   displayName: 'Post Item Update',
   description: 'Posts an update on an item, or a reply to an existing update.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Post a new update (comment) to a monday.com item, or reply to an existing update by passing its Parent Update ID instead of the item. Body accepts HTML. Use Edit Update to change an existing update. Each call posts a new update, so retries duplicate.',
     idempotent: false,

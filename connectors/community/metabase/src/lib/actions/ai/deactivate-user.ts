@@ -12,7 +12,7 @@ export const deactivateUserAction = createAction({
   description: 'Deactivate a user.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deactivates a user so they can no longer log in; their content stays. Reverse it with Reactivate User. Needs an admin key.',
     idempotent: true,

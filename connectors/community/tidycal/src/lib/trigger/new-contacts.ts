@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   MarkdownVariant,
   Property,
@@ -29,7 +29,7 @@ export const tidycalnewcontact = createTrigger({
   classification: 'READ',
   displayName: 'New Contact',
   description: 'Triggers when a new contact is created',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new contact is added to the TidyCal account. A contact represents a person who has booked or interacted with the scheduling account, including their id, name, email, and creation timestamp. Use this to react to newly captured contacts, such as syncing them to a CRM or mailing list.',
   },
   props,
@@ -56,7 +56,7 @@ export const tidycalnewcontact = createTrigger({
 });
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof tidyCalAuth>,
+  CredentialValueForAuthProperty<typeof tidyCalAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.TIMEBASED,

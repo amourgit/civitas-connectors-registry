@@ -13,7 +13,7 @@ export const youtubeSearch = createAction({
   displayName: 'YouTube Search',
   description: 'Search YouTube and get the matching videos.',
   audience: 'human',
-  aiMetadata: { description: 'Searches YouTube via SerpApi for videos matching a query. Use to find video content on a topic, discover channels, or research what is being published, scoped by language and country. Read-only and idempotent; requires the search query and a SerpApi API key.', idempotent: true },
+  usageHints: { description: 'Searches YouTube via SerpApi for videos matching a query. Use to find video content on a topic, discover channels, or research what is being published, scoped by language and country. Read-only and idempotent; requires the search query and a SerpApi API key.', idempotent: true },
   outputSchema: youtubeSearchOutputSchema,
   propertyGroups: [
     { key: 'search', display: 'section', label: 'Search', icon: 'text', props: ['cost_note', 'query'] },

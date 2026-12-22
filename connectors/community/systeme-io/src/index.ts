@@ -1,4 +1,4 @@
-import { createPiece } from "@civitas/connector-sdk";
+import { createConnector } from "@civitas/connector-sdk";
 import { systemeIoAuth } from "./lib/common/auth"
 
 import { newContact } from "./lib/triggers/new-contact";
@@ -24,13 +24,12 @@ import { addContactToCommunity } from "./lib/actions/add-contact-to-community";
 import { removeContactFromCommunity } from "./lib/actions/remove-contact-from-community";
 import { cancelSubscription } from "./lib/actions/cancel-subscription";
 import { systemeAiActions } from "./lib/actions/ai";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const systemeIo = createPiece({
+export const systemeIo = createConnector({
   displayName: "Systeme.io",
   auth: systemeIoAuth,
-  minimumSupportedRelease: '0.88.2',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   description: "Systeme.io is a CRM platform that allows you to manage your contacts, sales, and marketing campaigns.",
   logoUrl: "https://cdn.activepieces.com/pieces/systeme-io.png",
   authors: ['ezhil56x', 'onyedikachi-david'],

@@ -13,7 +13,7 @@ export const getCampaignAction = createAction({
 	description: 'Gets one campaign with its content and recipients.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one EmailOctopus campaign by ID: status, subject, preview text, sender, target lists, content and send time. For engagement numbers use Get Campaign Summary Report.',
 		idempotent: true,

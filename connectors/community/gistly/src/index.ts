@@ -1,6 +1,6 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { getTranscriptAction } from './lib/actions/get-transcript';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { gistlyConfig } from './lib/config';
 
@@ -8,7 +8,7 @@ const markdownDescription = `
 To obtain your free Gistly API Key, sign up at [Gistly](https://gist.ly/youtube-transcript-api) and then copy the key available in the [dashboard](https://api-portal.gist.ly/).
 `;
 
-export const gistlyAuth = PieceAuth.SecretText({
+export const gistlyAuth = ConnectorAuth.SecretText({
   description: markdownDescription,
   displayName: 'API Key',
   required: true,
@@ -33,13 +33,12 @@ export const gistlyAuth = PieceAuth.SecretText({
   },
 });
 
-export const gistly = createPiece({
+export const gistly = createConnector({
   displayName: 'Gistly',
   auth: gistlyAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/gistly.svg',
   authors: ['rafalzawadzki'],
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE, PieceCategory.DEVELOPER_TOOLS, PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE, ConnectorCategory.DEVELOPER_TOOLS, ConnectorCategory.CONTENT_AND_FILES],
   description: 'The Gistly API now lives at Supadata. Use the Supadata piece instead.',
   deprecated: true,
   actions: [getTranscriptAction],

@@ -1,7 +1,7 @@
-import type { AppConnectionType } from '@civitas/connector-sdk';
+import type { CredentialType } from '@civitas/connector-sdk';
 
 export type PastebinAuthValue = {
-  type: AppConnectionType.CUSTOM_AUTH;
+  type: CredentialType.CUSTOM_AUTH;
   props: { token: string; username?: string; password?: string };
 };
 

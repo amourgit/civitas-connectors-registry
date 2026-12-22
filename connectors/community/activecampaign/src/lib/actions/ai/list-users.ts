@@ -11,7 +11,7 @@ export const listUsersAction = createAction({
 	displayName: 'List Users',
 	description: 'Lists the account users.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists the ActiveCampaign users (team members) with their IDs and emails. Use it to find owner and assignee IDs for deals and tasks. Read-only and safe to repeat.',
 		idempotent: true,
 	},

@@ -14,7 +14,7 @@ export const createTasksAction = createAction({
 	description: 'Adds up to 20 tasks to a project at a chosen position.',
 	classification: 'WRITE',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds 1-20 tasks to a Taskade project in one request, at the top or bottom of the project, or before, after or inside (as first or last subtask of) an existing task given by Relative To Task ID. Each task text is one line of up to 2,000 characters of Markdown or plain text. Returns the created task IDs. Not idempotent: each call adds new tasks.',
 		idempotent: false,

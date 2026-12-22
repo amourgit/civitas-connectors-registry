@@ -12,7 +12,7 @@ export const linearCommentUnresolveAtomic = createAction({
   displayName: 'Unresolve Comment Thread (AI)',
   description: 'Reopen a resolved comment thread.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reopens a resolved Linear comment thread so it shows as open on the issue again; pass the first comment of the thread. Use to undo Resolve Comment Thread when a discussion needs more work. Idempotent: reopening an open thread keeps it open.',
     idempotent: true,

@@ -17,7 +17,7 @@ export const clearQueue = createAction({
     name: 'clear-queue',
     classification: 'DESTRUCTIVE',
     description: 'Delete every item in a queue',
-    aiMetadata: { description: 'Permanently deletes a named project-scoped queue and every item stored in it, keyed by the exact queue name. Use it to reset a queue wholesale; prefer Pull Items from Queue when the buffered items still need to be read and processed. Idempotent: the queue ends up empty however many times it runs, and clearing an already-empty or never-created queue still succeeds.', idempotent: true },
+    usageHints: { description: 'Permanently deletes a named project-scoped queue and every item stored in it, keyed by the exact queue name. Use it to reset a queue wholesale; prefer Pull Items from Queue when the buffered items still need to be read and processed. Idempotent: the queue ends up empty however many times it runs, and clearing an already-empty or never-created queue still succeeds.', idempotent: true },
     displayName: 'Clear Queue',
     outputSchema: clearQueueOutputSchema,
     props: {
@@ -32,14 +32,14 @@ export const clearQueue = createAction({
     },
     async run(context) {
         const queueName = constructQueueName(context.propsValue.queueName, false)
-        await context.store.delete(queueName, StoreScope.PROJECT)
+        await context.store.delete(queueName, StoreScope.SHARED)
         return {
             success: true
         }
     },
     async test(context) {
         const queueName = constructQueueName(context.propsValue.queueName, true)
-        await context.store.delete(queueName, StoreScope.PROJECT)
+        await context.store.delete(queueName, StoreScope.SHARED)
         return {
             success: true
         }

@@ -14,7 +14,7 @@ export const applyTagToContact = createAction({
   displayName: 'Apply Tag to Contact',
   description: 'Apply a tag to a contact if it doesn’t already exist.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Applies a tag to a ClickFunnels contact for segmentation or automation. Use to label or categorize a contact. Requires the workspace, contact, and tag. Effectively idempotent — re-applying a tag the contact already has does not add a duplicate.',
     idempotent: true,

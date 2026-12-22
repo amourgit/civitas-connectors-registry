@@ -17,7 +17,7 @@ export const clicksendNewIncomingSms = createTrigger({
   classification: 'READ',
   displayName: 'New Incoming SMS',
   description: 'Triggers when a new SMS message is received.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when ClickSend receives an inbound SMS to any of the account dedicated numbers, delivering the incoming message and its sender, recipient, and content details. Represents a new reply or inbound text arriving at the account.',
   },

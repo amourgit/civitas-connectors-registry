@@ -12,7 +12,7 @@ export const getAccountAction = createAction({
 	description: 'Returns the account email, remaining credits and concurrency.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the account email, remaining monthly, pay-as-you-go and total credits, when the quota resets, and the free concurrency slots. Use it to check quota before a batch of scraping calls. Takes no inputs.',
 		idempotent: true,

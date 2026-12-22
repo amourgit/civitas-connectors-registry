@@ -23,7 +23,7 @@ export const asanaCreateStatusUpdateAction = createAction({
   displayName: 'Create Status Update',
   description: 'Post a status update on an Asana project, portfolio or goal.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a status update (status type, title, text) on a project, and on paid plans a portfolio or goal; it becomes the current status and notifies followers. Projects accept on_track, at_risk, off_track, on_hold, complete or dropped; goals on_track, at_risk, off_track, achieved, partial, missed or dropped. Each call posts a new update, so retries duplicate.',
     idempotent: false,

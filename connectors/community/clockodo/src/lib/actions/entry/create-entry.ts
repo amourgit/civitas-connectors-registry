@@ -12,7 +12,7 @@ export default createAction({
   description: 'Creates an entry in Clockodo',
   audience: 'human',
   outputSchema: clockodoOutputSchemas.entry,
-  aiMetadata: {
+  usageHints: {
     description:
       'Logs a new time-record entry in Clockodo for a customer and service over a start/end time window, optionally tagged to a project, user, hourly rate, and description. Use to record tracked work after the fact; requires customer_id, service_id, and both start and end times. Not idempotent: each call creates a separate entry, so guard against duplicates.',
     idempotent: false,

@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import {
   AuthenticationType,
   createCustomApiCallAction,
@@ -6,7 +6,7 @@ import {
   HttpMethod,
   httpClient,
 } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { sendEmail } from './lib/actions/send-email';
 import { sendBatchEmails } from './lib/actions/send-batch-emails.action';
 import { createContact } from './lib/actions/create-contact.action';
@@ -67,7 +67,7 @@ import { listReceivedEmails } from './lib/actions/list-received-emails.action';
 import { emailBounced } from './lib/triggers/email-bounced.trigger';
 import { RESEND_BASE_URL } from './lib/common/client';
 
-export const resendAuth = PieceAuth.SecretText({
+export const resendAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `To get your API key:
 1. Log in to your [Resend dashboard](https://resend.com/overview)
@@ -98,13 +98,12 @@ export const resendAuth = PieceAuth.SecretText({
   },
 });
 
-export const resend = createPiece({
+export const resend = createConnector({
   displayName: 'Resend',
   description: 'The email API for developers',
   auth: resendAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/resend.png',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   authors: ['Tosh94'],
   actions: [
     sendEmail,

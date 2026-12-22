@@ -15,7 +15,7 @@ export const stripeGetPaymentMethod = createAction({
   displayName: 'Get Payment Method (Agent)',
   description: 'Retrieve a PaymentMethod by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single PaymentMethod by its ID (e.g., pm_...), including type and (masked) card details. Use List Customer Payment Methods to discover a customer\'s PaymentMethod IDs. Read-only and idempotent.',
     idempotent: true,

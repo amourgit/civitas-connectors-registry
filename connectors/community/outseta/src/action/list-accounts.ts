@@ -9,7 +9,7 @@ export const listAccountsAction = createAction({
   displayName: 'List Accounts',
   description: 'Retrieve a paginated list of accounts from your Outseta CRM.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a paginated list of CRM accounts. Use to browse or scan accounts; to fetch one known account use Retrieve Account. Read-only and idempotent.',
     idempotent: true,

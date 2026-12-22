@@ -12,7 +12,7 @@ export const aiSendNote = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: pushbulletOutputSchemas.push,
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a plain-text note push (title and body) through Pushbullet. With no target it goes to all of the account owner\'s devices; set exactly one of deviceIden (from List Devices), email (any address, e.g. from List Chats) or channelTag (a channel the user owns) to narrow it. Returns the created push, whose iden works with Dismiss Push and Delete Push. Every call creates a new push, so it is not idempotent.',
     idempotent: false,

@@ -10,7 +10,7 @@ export const wooAiUpdateProductReview = createAction({
   displayName: 'Moderate Product Review',
   description: 'Approve, hold, mark as spam or trash a product review.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the moderation status of one product review: approve it, put it on hold, mark or unmark it as spam, or move it to or from the trash. The review text and rating cannot be changed here. Find review ids with list_product_reviews.',
     idempotent: true,

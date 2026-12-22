@@ -12,7 +12,7 @@ export const deleteAssetAction = createAction({
 	description: 'Permanently deletes an asset.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes an asset from the site; it cannot be restored. Get the asset id from List Assets or Upload Asset.',
 		idempotent: false,

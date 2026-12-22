@@ -11,7 +11,7 @@ export const telegramGetBotInfo = createAction({
   displayName: 'Get Bot Info',
   description: "Get the authenticated bot's own identity and capabilities.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the authenticated bot's own identity and capabilities (id, username, name, and which features such as inline mode or group joins are enabled). Use to confirm which bot the connection points at or to read the bot's @username before building an invite or mention. Read-only and takes no input.",
     idempotent: true,

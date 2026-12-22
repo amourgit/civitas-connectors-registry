@@ -16,7 +16,7 @@ import {
 } from '@civitas/connector-sdk';
 import { hubspotPolling, PollDeadline } from '../common/polling';
 import { newBlogArticleTriggerOutputSchema } from '../output-schemas';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 type Props = {
 	articleState: string;
@@ -31,7 +31,7 @@ type ListBlogPostsResponse = {
 	};
 };
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof hubspotAuth>, Props> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof hubspotAuth>, Props> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, propsValue, lastFetchEpochMS }) {
 		const states = propsValue.articleState === 'BOTH' ? ['PUBLISHED', 'DRAFT'] : [propsValue.articleState];
@@ -105,7 +105,7 @@ export const newBlogArticleTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Blog Post',
 	description: 'Triggers when a post is added to your HubSpot blog.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a blog post is added to your HubSpot COS (CMS) blog. The configured article state (Published only, Draft only, or Both) determines which posts qualify; published posts are tracked by publish date and drafts by creation date. Each event represents one blog post with its full CMS metadata.',
 	},

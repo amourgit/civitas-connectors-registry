@@ -92,7 +92,7 @@ export const listManagedOrganizations = createAction({
   description:
     'List the LinkedIn organization pages the connected member administers',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists every LinkedIn company page on which the connected member holds an approved administrator role, with each page's organization id, URN, vanity name, website and the member's role on it. Use it to discover or audit which company pages an account manages; no other action in this piece consumes the organization id yet. Safe to retry; read-only.",
     idempotent: true,

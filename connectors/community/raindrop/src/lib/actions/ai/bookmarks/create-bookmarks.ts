@@ -13,7 +13,7 @@ export const raindropCreateBookmarksAction = createAction({
   description: 'Saves up to 100 bookmarks in one call.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Saves 1 to 100 bookmarks in one call; each item needs a "link" and may set title, excerpt, note, tags, important and collection ({"$id": <ID from List Collections>}). Use Create Bookmark for a single URL. Not idempotent: repeating it saves duplicates (use Check URLs Exist first).',
     idempotent: false,

@@ -1,6 +1,6 @@
 import {
   createAction,
-  PieceAuth,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { propsValidation } from '@civitas/connector-common';
@@ -12,10 +12,10 @@ export const division = createAction({
   name: 'division_math',
   classification: 'READ',
   outputSchema: divisionActionOutputSchema,
-  auth: PieceAuth.None(),
+  auth: ConnectorAuth.None(),
   displayName: 'Division',
   description: 'Divide the first number by the second number.',
-  aiMetadata: { description: 'Compute the quotient of two numbers, returning first_number / second_number as a floating-point value rather than integer division. Pick this for a two-operand division such as an average, ratio, or unit price; use the sibling Modulo action when you need the remainder instead, or the other Math Helper siblings for the remaining operations. Critical constraint: second_number is validated and must not be zero, or the step fails before computing; read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Compute the quotient of two numbers, returning first_number / second_number as a floating-point value rather than integer division. Pick this for a two-operand division such as an average, ratio, or unit price; use the sibling Modulo action when you need the remainder instead, or the other Math Helper siblings for the remaining operations. Critical constraint: second_number is validated and must not be zero, or the step fails before computing; read-only and idempotent.', idempotent: true },
   propertyGroups: [
     {
       key: 'numbers',

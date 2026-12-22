@@ -12,7 +12,7 @@ export const deleteTableAction = createAction({
   displayName: 'Delete Table',
   description: 'Deletes a table and all its rows.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a Baserow table together with all its fields, views and rows; it moves to the Baserow trash and can be restored there until the trash is emptied. Confirm the table with Get Table first. Requires an Email & Password connection. Not idempotent — a repeat call fails because the table is gone.',
     idempotent: false,

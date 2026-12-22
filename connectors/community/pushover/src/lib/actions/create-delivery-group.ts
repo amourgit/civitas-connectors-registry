@@ -15,7 +15,7 @@ export const createDeliveryGroup = createAction({
   displayName: 'Create Delivery Group',
   description: 'Create a Pushover delivery group, or return the existing one with that name',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get or create a delivery group by name and return its group key. Pushover allows only one group per name on an account, so this action lists the existing groups first and returns the case-insensitive match with created=false instead of failing; it only creates when the name is unused, returning created=true. Safe to retry: a second call with the same name returns the same group key. Add members afterwards with Add User to Delivery Group.',
     idempotent: true,

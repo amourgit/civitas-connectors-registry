@@ -14,7 +14,7 @@ export const aiUpdateChangeTask = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: freshserviceSchemas.task,
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a task on a Freshservice change request by numeric change id and task id. Only the fields you pass are changed. Idempotent — sending the same values again leaves the task unchanged.',
     idempotent: true,

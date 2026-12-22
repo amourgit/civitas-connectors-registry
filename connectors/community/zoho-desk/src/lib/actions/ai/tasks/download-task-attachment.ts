@@ -14,7 +14,7 @@ export const zohoDeskDownloadTaskAttachmentAction = createAction({
 	description: 'Downloads a file attached to a task.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Downloads one file attached to a task and returns it as a file.',
 		idempotent: true,
 	},

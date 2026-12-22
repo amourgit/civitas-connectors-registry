@@ -9,7 +9,7 @@ export default createAction({
   displayName: 'Get Album',
   description: 'Gets an album and its first tracks by its ID, URI or link',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Fetches one Spotify album (name, artists, release date, images, first page of tracks) by its ID, spotify:album: URI or open.spotify.com link. For every track of a long album use Get Album Tracks. Read-only and repeatable.",
     idempotent: true,
   },

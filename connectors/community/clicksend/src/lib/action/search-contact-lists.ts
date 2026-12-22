@@ -9,7 +9,7 @@ export const clicksendFindContactListAction = createAction({
   classification: 'READ',
   description: 'Find a contact list by its exact name.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches all ClickSend contact lists for one whose name exactly matches the given search term, paging through every list until a match is found. Choose this to resolve a list name to its list id for use by the contact actions. Matching is exact (not partial); read-only and idempotent.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const findUserByEmailAction = createAction({
   displayName: 'Find Member by Email',
   description: 'Looks up a member by exact email address.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Looks up one member by exact email and returns found=false (not an error) when nobody in the community has it. Use before Create Member to avoid duplicates, or to get a member ID for messaging and groups. Read-only and idempotent.',
     idempotent: true,
   },

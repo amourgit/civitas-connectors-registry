@@ -12,7 +12,7 @@ export const commentOnPaper = createAction({
   displayName: 'Comment on Paper',
   description: 'Post a public comment on a research paper page on Hugging Face.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Posts a new top-level comment on a Hugging Face Papers page, publicly and permanently visible to everyone under the connected user's name. Only post when the user explicitly asks and approves the text. To answer an existing comment use Reply to Paper Comment instead. Each call adds another comment, so retries duplicate. Requires a write-role token.",
     idempotent: false,

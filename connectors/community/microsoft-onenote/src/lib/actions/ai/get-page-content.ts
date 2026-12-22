@@ -16,7 +16,7 @@ export const getPageContentAction = createAction({
   description: 'Gets the HTML content of a OneNote page.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Gets a OneNote page's body as HTML (page ID from List Pages). Set Include Element IDs to true to get the data-id and id attributes Update Page Content needs as targets. Images and files appear as resource URLs; use Get Resource Content to download one.",
     idempotent: true,

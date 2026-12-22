@@ -10,7 +10,7 @@ export const listModelsAction = createAction({
   classification: 'SEARCH',
   displayName: 'List Models',
   description: 'Lists the Claude models available to this API key.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the Claude models available for use, most recently released first, returning each model's ID and display name. Use to discover a valid model ID before calling Ask Claude, Extract Structured Data, or Create Message Batch. Idempotent: it only reads data.",
     idempotent: true,

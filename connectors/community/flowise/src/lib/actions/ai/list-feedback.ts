@@ -13,7 +13,7 @@ export const listFeedbackAction = createAction({
 	description: 'Lists the chat message feedback of a chatflow.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists thumbs-up / thumbs-down feedback left on the messages of one chatflow, optionally for one chat and a date range. Returns each feedback `id` for Update Feedback.',
 		idempotent: true,

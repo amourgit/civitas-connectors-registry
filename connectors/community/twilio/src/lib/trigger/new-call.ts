@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { twilioAuth } from '../..';
 import { AuthenticationType, DedupeStrategy, httpClient, HttpMethod, Polling, pollingHelper } from '@civitas/connector-common';
 
@@ -24,7 +24,7 @@ interface CallsResponse {
 
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof twilioAuth>,
+  CredentialValueForAuthProperty<typeof twilioAuth>,
   Record<string, unknown>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -89,7 +89,7 @@ export const twilioNewCall = createTrigger({
     classification: 'READ',
     displayName: 'New Call',
     description: 'Triggers when a call completes (incoming or outgoing).',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a voice call reaches completed status on the Twilio account, for both inbound and outbound calls. Each event represents one finished call with its direction, participants, duration, and status.',
     },
     props: {},

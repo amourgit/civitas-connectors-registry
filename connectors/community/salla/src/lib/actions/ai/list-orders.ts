@@ -11,7 +11,7 @@ export const aiListOrdersAction = createAction({
   displayName: 'List Orders',
   description: 'Lists store orders that match the given filters.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Salla orders matching optional filters (status IDs, payment methods, date range, customer, reference number, keyword, branches), returning each order summary with its internal id. Use it to turn the reference number a customer quotes into the order id that Get Order, Update Order Status and the other order actions need; use List Order Statuses and List Payment Methods first to get valid filter values. Returns at most max_results orders (cap 200) and truncated=true when more exist.',
     idempotent: true,

@@ -21,7 +21,7 @@ export const deleteFileAction = createAction({
   classification: 'DESTRUCTIVE',
   displayName: 'Delete File',
   description: "Delete a file. This can't be undone.",
-  aiMetadata: { description: 'Permanently deletes a single file at a given remote path on the connected FTP, FTPS or SFTP server. Use this for one file; use Delete Folder to remove a directory, optionally with all of its contents. Requires the exact remote path (e.g. ./myfolder/test.mp3) and there is no recycle bin or undo; idempotent in that it converges on the file being absent, though a repeat call on an already-missing path reports an error.', idempotent: true },
+  usageHints: { description: 'Permanently deletes a single file at a given remote path on the connected FTP, FTPS or SFTP server. Use this for one file; use Delete Folder to remove a directory, optionally with all of its contents. Requires the exact remote path (e.g. ./myfolder/test.mp3) and there is no recycle bin or undo; idempotent in that it converges on the file being absent, though a repeat call on an already-missing path reports an error.', idempotent: true },
   props: {
     filePath: Property.ShortText({
       displayName: 'File Path',

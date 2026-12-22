@@ -1,6 +1,6 @@
 import { createCustomApiCallAction, httpClient, HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createComment } from './lib/actions/create-comment';
 import { createNewFeatureRequest } from './lib/actions/create-feature-request';
 import { createBeamerPost } from './lib/actions/create-posts';
@@ -9,11 +9,11 @@ import { beamerCommon } from './lib/common';
 import { newPost } from './lib/trigger/new-post';
 import { beamerAuth } from './lib/auth';
 
-export const beamer = createPiece({
+export const beamer = createConnector({
   displayName: 'Beamer',
   description: 'Engage users with targeted announcements',
   logoUrl: 'https://cdn.activepieces.com/pieces/beamer.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   auth: beamerAuth,
   authors: ["i-nithin","kishanprmr","MoShizzle","abuaboud"],
   actions: [

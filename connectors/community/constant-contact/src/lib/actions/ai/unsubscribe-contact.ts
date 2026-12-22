@@ -13,7 +13,7 @@ export const unsubscribeContactAiAction = createAction({
   displayName: 'Unsubscribe Contact',
   description: 'Unsubscribes a contact from all email sent by the account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets a Constant Contact contact to unsubscribed (opt-out source Account) so it receives no more email campaigns; the contact and its lists are kept. Re-subscribing needs the consent of the contact: Create or Update Contact re-subscribes them, so do not use it on this contact without that consent; Update Contact keeps the unsubscribed status. Does nothing if already unsubscribed, so repeating is safe.',
     idempotent: true,

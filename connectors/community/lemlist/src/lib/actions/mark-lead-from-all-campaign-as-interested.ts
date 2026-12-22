@@ -10,7 +10,7 @@ export const markLeadFromAllCampaignAsInterested = createAction({
   displayName: 'Mark Lead From All Campaign as Interested',
   description: 'Mark a lead as “interested” across all campaigns.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the "interested" status on a lead, identified by email, in every Lemlist campaign the lead belongs to. Returns the updated lead records (one per campaign). For a single campaign use the per-campaign variant. Idempotent: re-running leaves the lead interested.',
     idempotent: true,

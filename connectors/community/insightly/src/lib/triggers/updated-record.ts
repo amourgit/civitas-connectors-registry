@@ -11,7 +11,7 @@ export const updatedRecord = createTrigger({
     classification: 'READ',
     displayName: 'Updated Record',
     description: 'Fires when an existing record is updated in Insightly (requires webhook setup)',
-    aiMetadata: {
+    usageHints: {
         description: 'Fires when a record is created or edited in the selected Insightly object type (Contact, Lead, Opportunity, Organization, Project, Task, or Event). Each event carries the affected record. Requires a webhook to be configured manually in Insightly Workflow Automation for the chosen object type.',
     },
     type: TriggerStrategy.WEBHOOK,

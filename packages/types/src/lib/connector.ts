@@ -1,20 +1,8 @@
-export enum PackageType {
-    ARCHIVE = 'ARCHIVE',
-    REGISTRY = 'REGISTRY',
-}
-
-export enum PieceType {
-    CUSTOM = 'CUSTOM',
-    OFFICIAL = 'OFFICIAL',
-}
-
-export enum PieceCategory {
+export enum ConnectorCategory {
     ARTIFICIAL_INTELLIGENCE = 'ARTIFICIAL_INTELLIGENCE',
     COMMUNICATION = 'COMMUNICATION',
     COMMERCE = 'COMMERCE',
     CORE = 'CORE',
-    UNIVERSAL_AI = 'UNIVERSAL_AI',
-    FLOW_CONTROL = 'FLOW_CONTROL',
     BUSINESS_INTELLIGENCE = 'BUSINESS_INTELLIGENCE',
     ACCOUNTING = 'ACCOUNTING',
     PRODUCTIVITY = 'PRODUCTIVITY',
@@ -27,5 +15,3 @@ export enum PieceCategory {
     MARKETING = 'MARKETING',
     SALES_AND_CRM = 'SALES_AND_CRM',
 }
-
-export const MAX_KEY_LENGTH_FOR_CORWDIN = 512

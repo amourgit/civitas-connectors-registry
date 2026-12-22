@@ -11,7 +11,7 @@ export const duplicateBoardAction = createAction({
   displayName: 'Duplicate Board',
   description: 'Duplicates a board with its structure and optionally its items and updates.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Copy an existing monday.com board: structure only, structure plus items, or structure plus items and updates. Use to clone a template-like board; to start from scratch use Create Board. Large boards are duplicated asynchronously, so items may appear shortly after the call returns. Each call creates another board.',
     idempotent: false,

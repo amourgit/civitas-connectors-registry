@@ -22,7 +22,7 @@ export const createTaskAction = createAction({
   displayName: 'Create Task',
   description: 'Creates a task for a team member about a contact, company or lead.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a lemlist task (manual, email, phone, linkedin or whatsapp) assigned to a team member (usr_...) about a contact (ctc_), company (cpn_, manual only) or lead (lea_), with a due date. Nothing is sent: the task waits for a person. Not idempotent: each run creates another task.',
     idempotent: false,
@@ -78,7 +78,7 @@ export const listTasksAction = createAction({
   displayName: 'List Pending Tasks',
   description: 'Lists pending tasks of the team.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists pending (not done) lemlist tasks of the team with type, title, due date, assignee and linked lead/contact/campaign. Paged by Page (starts at 0); an empty page means there are no more. Read-only.',
     idempotent: true,
@@ -107,7 +107,7 @@ export const updateTaskAction = createAction({
   displayName: 'Update Task',
   description: 'Updates a task: assignee, due date, title, instructions, priority or done.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates one lemlist task (opp_...): assignee, due date, title, instructions, priority or done status (yes/no; unchanged or empty keeps it). Only fields you pass change; at least one is required. Idempotent.',
     idempotent: true,
@@ -156,7 +156,7 @@ export const ignoreTasksAction = createAction({
   displayName: 'Ignore Tasks',
   description: 'Marks tasks as ignored.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks one or more lemlist tasks (opp_...) as ignored so they leave the pending list without being done. Idempotent: ignoring an ignored task changes nothing.',
     idempotent: true,

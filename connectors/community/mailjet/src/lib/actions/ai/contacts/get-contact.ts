@@ -13,7 +13,7 @@ export const mailjetGetContactAction = createAction({
 	description: 'Gets one Mailjet contact by ID or email.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets a contact by its numeric ID or by its email address. Returns a 404 error when no contact matches.',
 		idempotent: true,

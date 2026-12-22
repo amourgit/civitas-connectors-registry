@@ -12,7 +12,7 @@ export const createAccountAiAction = createAction({
 	displayName: 'Create Account (AI)',
 	description: 'Creates an account (company).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an account (CRM company) with a name, optional URL and custom field values. Check List Accounts first to avoid duplicates; to change an existing account use Update Account (AI). Each call creates an account, so do not repeat it.',
 		idempotent: false,

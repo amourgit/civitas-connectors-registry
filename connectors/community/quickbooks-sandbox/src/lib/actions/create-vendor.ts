@@ -13,7 +13,7 @@ export const createVendorAction = createAction({
 	displayName: 'Create Vendor',
 	description: 'Creates a vendor in QuickBooks.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Create a new QuickBooks vendor with a display name and optional company name, email, phone, billing address, 1099 tracking flag, tax identifier, account number, and payment term. Not idempotent: each call creates a new vendor, so guard against duplicates (e.g. with Find Vendor first).',
 		idempotent: false,
 	},

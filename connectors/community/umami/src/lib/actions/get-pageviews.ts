@@ -10,7 +10,7 @@ export const getPageviews = createAction({
   description:
     'Returns pageview and session counts over time, broken down by hour, day, week, month, or year.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch a time series of pageview and session counts for one Umami-tracked website across a date range, bucketed by a configurable unit (hour, day, week, month, or year). Use for trend or charting questions rather than a single aggregate total. Requires a website ID and a start/end date; the grouping unit and timezone are optional. Read-only and idempotent.',
     idempotent: true,

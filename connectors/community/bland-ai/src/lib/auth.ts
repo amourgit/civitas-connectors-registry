@@ -1,9 +1,9 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod, httpClient } from '@civitas/connector-common';
 
 export const BLAND_AI_BASE_URL = 'https://api.bland.ai/v1';
 
-export const blandAiAuth = PieceAuth.SecretText({
+export const blandAiAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `To get your API key:
 1. Log in to your [Bland AI dashboard](https://app.bland.ai)

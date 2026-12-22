@@ -9,7 +9,7 @@ export const bookingCompleted = createTrigger({
   classification: 'READ',
   displayName: 'Booking Completed',
   description: 'Triggered when booking end time has passed.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a booking has finished, i.e. its scheduled end time has passed in OnceHub. Use to run follow-up actions after a meeting concludes.',
   },

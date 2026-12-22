@@ -11,7 +11,7 @@ export const snoozeReminderAction = createAction({
   description: 'Snoozes the reminder on a task or item for 10 minutes.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Postpones the reminder of the connected user on one Podio task or item by 10 minutes. Each call snoozes again, so it is not idempotent. Use Create or Update Reminder to change how early it fires.',
     idempotent: false,

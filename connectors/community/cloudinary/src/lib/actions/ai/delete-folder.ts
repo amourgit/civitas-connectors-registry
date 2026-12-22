@@ -13,7 +13,7 @@ export const cloudinaryDeleteFolder = createAction({
   description: 'Deletes an empty folder.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a folder and its empty subfolders. Fails if the folder still contains assets (including backed-up ones); delete or move those first. Returns the deleted folder paths.',
     idempotent: false,

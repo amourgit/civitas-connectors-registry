@@ -16,7 +16,7 @@ export const rowCreatedTrigger = createTrigger({
   auth: baserowAuth,
   displayName: 'New Row',
   description: 'Triggers when a new row is created in a Baserow table.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new row is added to the selected Baserow table, emitting one event per created row. Use to react to individual new records; for the batch form use New Rows (Batch).',
   },

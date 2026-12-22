@@ -10,7 +10,7 @@ export const deleteConversation = createAction({
   displayName: 'Delete Conversation',
   description: 'Permanently deletes a conversation.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one Help Scout conversation with all its threads; it cannot be restored. Prefer Update Conversation with status closed or spam unless deletion is explicitly requested. Not idempotent: a repeat call on the same ID fails with 404.',
     idempotent: false,

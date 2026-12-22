@@ -17,7 +17,7 @@ export const newMention = createTrigger({
   classification: 'READ',
   displayName: 'New Mention or Reply',
   description: 'Triggers when someone mentions you, replies to you or quotes your post',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per new post that mentions the authenticated Bluesky account, replies to it, or quotes one of its posts, carrying the full post plus why it notified. If the post was deleted or hidden before the poll, it still fires with the notification\'s copy of the post, postAvailable=false and null counts. It follows the account\'s notification settings, for example "only from people I follow", and never marks notifications as seen; use New Notification for likes, reposts or follows.',
   },
@@ -61,11 +61,11 @@ export const newMention = createTrigger({
     await blueskyClient.withBluesky({
       auth: context.auth.props,
       action: 'read mentions',
-      fn: (agent) => blueskyPolling.onEnable({ store: context.store, storeKey: STORE_KEY, fetchPage: mentionPage({ agent }), isRepublish: context.isRepublish }),
+      fn: (agent) => blueskyPolling.onEnable({ store: context.store, storeKey: STORE_KEY, fetchPage: mentionPage({ agent }), isResubscribe: context.isResubscribe }),
     });
   },
   async onDisable(context) {
-    await blueskyPolling.onDisable({ store: context.store, storeKey: STORE_KEY, isRepublish: context.isRepublish });
+    await blueskyPolling.onDisable({ store: context.store, storeKey: STORE_KEY, isResubscribe: context.isResubscribe });
   },
   async run(context) {
     return blueskyClient.withBluesky({

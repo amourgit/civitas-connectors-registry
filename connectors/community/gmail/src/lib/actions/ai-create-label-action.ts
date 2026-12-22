@@ -11,7 +11,7 @@ export const gmailGetOrCreateLabelAction = createAction({
   description:
     'Get an existing label by name, creating it first if it does not exist.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up a label by exact name and returns it; if no label with that name exists yet, creates it first. Use this instead of List Labels + Create Label when the label may or may not already exist, e.g. before applying it via Modify Labels. Idempotent: true — the wrapper checks first, so calling it repeatedly with the same name returns the same label (created:false on every call after the first) instead of erroring on a duplicate.',
     idempotent: true,

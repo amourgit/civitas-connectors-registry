@@ -2,7 +2,7 @@ import { createAction, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { umamiAuth, UmamiAuthValue } from '../auth';
 import { umamiCommon } from '../common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 export const sendEvent = createAction({
   auth: umamiAuth,
@@ -11,7 +11,7 @@ export const sendEvent = createAction({
   description:
     'Records a custom event or pageview on a website. Leave the event name blank to track a plain pageview.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Send a tracking hit to Umami for one website: with an event name it records a named custom event (optionally with extra event properties), or with the event name left blank it records a plain pageview. Use to push analytics data into Umami, not to read it. Requires a website ID and a page path. Not idempotent — each call appends a new event.',
     idempotent: false,
@@ -49,7 +49,7 @@ export const sendEvent = createAction({
     const { websiteId, url, eventName, eventData, referrer, title } =
       context.propsValue;
     const auth = context.auth as UmamiAuthValue;
-    const sendUrl = auth.type === AppConnectionType.SECRET_TEXT
+    const sendUrl = auth.type === CredentialType.SECRET_TEXT
       ? 'https://cloud.umami.is/api/send'
       : `${auth.props.baseUrl.replace(/\/+$/, '')}/api/send`;
 

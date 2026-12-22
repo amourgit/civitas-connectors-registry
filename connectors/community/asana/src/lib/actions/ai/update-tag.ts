@@ -11,7 +11,7 @@ export const asanaUpdateTagAction = createAction({
   displayName: 'Update Tag',
   description: 'Rename or recolor an Asana tag.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates only the tag fields you set (name, color, description); the change shows on every task carrying the tag. Setting the same values again converges, so it is safe to retry.',
     idempotent: true,

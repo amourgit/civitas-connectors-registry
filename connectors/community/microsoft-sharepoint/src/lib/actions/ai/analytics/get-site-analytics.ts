@@ -15,7 +15,7 @@ export const getSiteAnalyticsAction = createAction({
   description: 'Gets view counts for a SharePoint site.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets how many times a SharePoint site was viewed and by how many people, for all time or the last seven days. Use Get Site Activity Stats for a custom date range; Find Site, Get Root Site or Get Site by Path return the site ID.',
     idempotent: true,

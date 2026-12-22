@@ -17,7 +17,7 @@ export function flowluPollingHooks({
         source,
       });
       if (
-        context.isRepublish &&
+        context.isResubscribe &&
         !isNil(await context.store.get(flowluPolling.storeKey))
       ) {
         return;
@@ -25,7 +25,7 @@ export function flowluPollingHooks({
       await context.store.put(flowluPolling.storeKey, checkpoint);
     },
     async onDisable(context: HookContext): Promise<void> {
-      if (context.isRepublish) {
+      if (context.isResubscribe) {
         return;
       }
       await context.store.delete(flowluPolling.storeKey);
@@ -63,5 +63,5 @@ type HookContext = {
   auth: Parameters<typeof makeClient>[0];
   propsValue: Record<string, unknown>;
   store: Store;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
 };

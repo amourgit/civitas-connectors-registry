@@ -12,7 +12,7 @@ export const redditDeleteComment = createAction({
   description: 'Permanently deletes one of your comments.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a comment you authored; this cannot be undone. Accepts the comment id with or without the t1_ prefix. Reddit reports success even when the comment is not yours or already deleted.',
     idempotent: false,

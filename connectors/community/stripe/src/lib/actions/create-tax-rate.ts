@@ -15,7 +15,7 @@ export const stripeCreateTaxRate = createAction({
   displayName: 'Create Tax Rate (Agent)',
   description: 'Create a manual tax rate.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a manual Stripe tax rate (a fixed percentage with a display name and inclusive/exclusive flag), for applying to invoices or subscriptions. This is the manual tax-rate object, not Stripe Tax automation. Not idempotent: each call creates a new tax rate.',
     idempotent: false,

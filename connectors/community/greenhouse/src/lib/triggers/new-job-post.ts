@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -30,7 +30,7 @@ type GreenhouseJobPost = {
   updated_at: string;
 };
 
-type GreenhouseAuth = AppConnectionValueForAuthProperty<typeof greenhouseAuth>;
+type GreenhouseAuth = CredentialValueForAuthProperty<typeof greenhouseAuth>;
 
 const polling: Polling<GreenhouseAuth, Record<string, never>> = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -82,7 +82,7 @@ export const newJobPostTrigger = createTrigger({
   name: 'new_job_post',
   displayName: 'New Job Post',
   description: 'Triggers when a new job post is created.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new job post is created in Greenhouse — a public or internal posting tied to a job, including its location, board, and live/active state. Polls for newly created job posts.',
   },

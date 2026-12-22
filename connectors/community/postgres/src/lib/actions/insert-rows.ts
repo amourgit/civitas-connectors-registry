@@ -12,7 +12,7 @@ export const insertRows = createAction({
   description: 'Inserts many rows into a table in a single transaction',
   audience: 'human',
   outputSchema: insertRowsOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Inserts an array of rows into a PostgreSQL table, each row a map of column names to values, using multi-row INSERT statements inside one transaction: if any row fails, none are inserted. Columns a row omits get the column default. Returns the inserted count and, when Return Inserted Rows is on, the stored rows including generated ids. Use instead of repeated single inserts for bulk loads. Not idempotent: each call appends new rows, so repeating it adds duplicates or errors on a unique-key collision.',
     idempotent: false,
   },

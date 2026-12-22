@@ -13,7 +13,7 @@ export const redditGetWikiPage = createAction({
   description: 'Gets the content of a subreddit wiki page.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a subreddit wiki page\'s markdown content and its latest revision (author, date, id). Page names come from List Wiki Pages; nested pages use slashes (e.g. "config/sidebar"). Needs the `wikiread` scope: older connections must reconnect.',
     idempotent: true,

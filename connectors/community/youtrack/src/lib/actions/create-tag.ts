@@ -13,7 +13,7 @@ export const createTagAction = createAction({
   displayName: 'Create Tag',
   description: 'Creates a new tag in YouTrack.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new tag in YouTrack with a given name, optionally set to auto-remove when an issue is resolved. Use to define a label before applying it with Add Tag to Issue; check List Tags first to avoid duplicates. Not idempotent: a tag name must be unique, so repeating the call with the same name fails (HTTP 400 "Property Tag.name is invalid").',
     idempotent: false,

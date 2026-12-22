@@ -12,7 +12,7 @@ export const stripeNewCustomer = createTrigger({
   classification: 'READ',
   displayName: 'New Customer',
   description: 'Fires when a customer is created.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new customer is created in Stripe (the customer.created event), emitting the new customer record. Use to react to customer onboarding, such as syncing them to a CRM or sending a welcome flow.',
   },

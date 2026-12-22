@@ -13,7 +13,7 @@ export const pineconeListDocumentsAction = createAction({
 	description: 'Lists document IDs in a namespace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists document IDs in a namespace, optionally only IDs starting with a prefix, one page at a time. Pass the returned pagination token with the same prefix for the next page. Works only on documents indexes (created by Create Index with Full-Text Fields).',
 		idempotent: true,

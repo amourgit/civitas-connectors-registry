@@ -271,12 +271,12 @@ describe('piece metadata', () => {
 		}
 	});
 
-	test('every action has outputSchema, aiMetadata and classification', () => {
+	test('every action has outputSchema, usageHints and classification', () => {
 		const actions = Object.values(smartsuite.actions()).filter((a) => a.name !== 'custom_api_call');
 		expect(actions).toHaveLength(45);
 		for (const action of actions) {
 			expect(action.outputSchema, action.name).toBeDefined();
-			expect(action.aiMetadata?.description, action.name).toBeTruthy();
+			expect(action.usageHints?.description, action.name).toBeTruthy();
 			expect(action.classification, action.name).toBeTruthy();
 		}
 		for (const action of actions.filter((a) => a.audience !== 'human')) {
@@ -297,7 +297,7 @@ describe('piece metadata', () => {
 			}
 		}
 		for (const action of ai) {
-			expect(action.aiMetadata?.description, action.name).toMatch(/\(by (ID|Table ID|Handle)\)|\(Bulk, by ID\)|List Records|List Solutions|List Members|Update Record Fields/);
+			expect(action.usageHints?.description, action.name).toMatch(/\(by (ID|Table ID|Handle)\)|\(Bulk, by ID\)|List Records|List Solutions|List Members|Update Record Fields/);
 		}
 	});
 });

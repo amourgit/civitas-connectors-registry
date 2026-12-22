@@ -12,7 +12,7 @@ export const odooGetModelFields = createAction({
   displayName: 'Get Model Fields',
   description: 'List the fields of an Odoo model with their type, whether they are required, and allowed values.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Describes the fields of one Odoo model on this server (fields_get): name, label, type, required, read-only, related model and allowed selection values. Use before creating or updating records or writing a domain, because field names differ between Odoo versions and installed apps. Read-only and idempotent.',
     idempotent: true,

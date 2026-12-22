@@ -13,7 +13,7 @@ export const opnformExportSubmissionsAction = createAction({
 	description: "Exports a form's submissions as CSV.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Exports a form's submissions as CSV. Small forms return the CSV text right away (`is_async` false); large forms instead start a background export job (`is_async` true) and return its `job_id`, with no CSV.",
 		idempotent: false,

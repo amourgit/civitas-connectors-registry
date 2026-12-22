@@ -10,7 +10,7 @@ export const sendChatMessage = createAction({
   description: 'Send a message to a channel\'s chat as your account. Requires the user:write:chat scope.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Post a chat message (max 500 characters) as the connected Twitch account into a channel\'s chat. broadcaster_id is the numeric ID of the channel (from Get Users); leave empty to post in your own channel. Optionally reply to a message with reply_parent_message_id. Fails if Twitch drops the message (for example AutoMod, banned or followers-only). Returns message_id and is_sent. Not idempotent: each call posts a new message.',
     idempotent: false,

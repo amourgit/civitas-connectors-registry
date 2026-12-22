@@ -12,7 +12,7 @@ export const googleContactsSearchContactsAtomicAction = createAction({
   displayName: 'Search Contacts',
   description: 'Search the connected account contacts by a plain-text query.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the connected Google Contacts account for people whose fields prefix-match a plain-text query and returns each match with its resourceName and etag. Use it to resolve a name, email or phone fragment into a resourceName before an update or delete; use List Contacts to enumerate everything instead. Matching is prefix-only ("foo n" matches "foo name", "oo n" does not) and capped at 30 results. Read-only and safe to retry.',
     idempotent: true,

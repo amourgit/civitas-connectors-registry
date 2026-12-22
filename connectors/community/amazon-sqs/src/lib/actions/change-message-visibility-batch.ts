@@ -12,7 +12,7 @@ export const changeMessageVisibilityBatch = createAction({
   auth: amazonSqsAuth,
   description: 'Changes the visibility timeout of up to 10 received messages.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the visibility timeout of 2 to 10 received Amazon SQS messages (for one message use Change Message Visibility) in one queue, each identified by its receipt handle with its own timeout (0-43200 seconds; 0 releases it immediately). Entry IDs in the result are entry1..entryN in input order. Returns per-entry successful and failed lists; partial failure does not fail the step. Each timeout counts from now, so repeating restarts the timers.',
     idempotent: false,

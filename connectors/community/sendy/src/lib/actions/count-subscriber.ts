@@ -10,7 +10,7 @@ export const countAction = createAction({
   displayName: 'Count Active Subscribers',
   description: 'Count the active subscribers on a list.',
   audience: 'both',
-  aiMetadata: { description: 'Returns the number of currently active (confirmed, non-unsubscribed) subscribers in a single Sendy list. Use to report list size or check growth; requires the target list. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Returns the number of currently active (confirmed, non-unsubscribed) subscribers in a single Sendy list. Use to report list size or check growth; requires the target list. Read-only and idempotent.', idempotent: true },
   props: {
     list: Property.Dropdown({ 
       auth: sendyAuth,

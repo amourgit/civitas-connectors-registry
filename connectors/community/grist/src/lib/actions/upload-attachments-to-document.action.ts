@@ -14,7 +14,7 @@ export const gristUploadAttachmentsToDocumnetAction = createAction({
   displayName: 'Upload Attachment to Document',
   description: 'Uploads a file to a document so records can use it.',
   audience: 'human',
-  aiMetadata: { description: 'Uploads a file as an attachment to a specific Grist document and returns its attachment metadata. Use it to store a file in Grist before referencing it from an attachment-type column; requires the document identifier and a file. Not idempotent — each call uploads a new attachment with a fresh ID.', idempotent: false },
+  usageHints: { description: 'Uploads a file as an attachment to a specific Grist document and returns its attachment metadata. Use it to store a file in Grist before referencing it from an attachment-type column; requires the document identifier and a file. Not idempotent — each call uploads a new attachment with a fresh ID.', idempotent: false },
   propertyGroups: [
     {
       key: 'location',

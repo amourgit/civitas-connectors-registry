@@ -12,7 +12,7 @@ export const getDomainStatisticsAiAction = createAction({
   description: 'Get click and link totals for a whole domain over a period.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns total and human clicks, links created, and top countries, referrers and browsers for a whole Short.io domain over a period. Custom period needs start and end dates (YYYY-MM-DD). Read-only.',
     idempotent: true,

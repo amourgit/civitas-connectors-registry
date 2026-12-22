@@ -13,7 +13,7 @@ export const zendeskCreateUserIdentity = createAction({
   description: 'Add an email, phone or other identity to a user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one identity to a user: an email address, phone number or social handle. Fails with 422 when the value already belongs to any user. Not idempotent. Make it primary with Make User Identity Primary.',
     idempotent: false,

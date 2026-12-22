@@ -14,7 +14,7 @@ export const mailjetListSubscriptionStatisticsAction = createAction({
 	description: 'Lists engagement counts per contact per list.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists, per subscription (contact in a list), the sent, opened, clicked and bounced counts. Filter by list or contact. Page with Limit and Offset.',
 		idempotent: true,

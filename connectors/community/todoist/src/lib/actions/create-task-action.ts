@@ -16,7 +16,7 @@ export const todoistCreateTaskAction = createAction({
   displayName: 'Create Task',
   description: 'Add a task to a Todoist project or your Inbox.',
   audience: 'human',
-  aiMetadata: { description: 'Creates a new task in Todoist with content, optional description, labels, priority (1-4), and a natural-language or ISO due date. Use to add a to-do item; without a project_id it lands in the user\'s Inbox. Not idempotent: each call appends a separate task even if the content is identical.', idempotent: false },
+  usageHints: { description: 'Creates a new task in Todoist with content, optional description, labels, priority (1-4), and a natural-language or ISO due date. Use to add a to-do item; without a project_id it lands in the user\'s Inbox. Not idempotent: each call appends a separate task even if the content is identical.', idempotent: false },
   outputSchema: createTaskActionOutputSchema,
   propertyGroups: [
     {

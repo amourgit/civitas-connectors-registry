@@ -11,7 +11,7 @@ export const createShareAction = createAction({
   displayName: 'Create Customized Share Link',
   description: 'Creates a booking link that overrides some settings of a one-on-one event type.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a customized one-time share of a one-on-one (solo) Calendly event type, overriding its name, duration or booking window without changing the event type itself. Returns scheduling_links with the booking_url to send. Only one-on-one event types can be shared. Not idempotent: each call creates a new share.',
     idempotent: false,

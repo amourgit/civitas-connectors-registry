@@ -13,7 +13,7 @@ export const getCommentAiAction = createAction({
 	displayName: 'Get Comment',
 	description: 'Gets a single comment on an issue.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetch one comment on an issue by its comment ID, including author, timestamps, visibility and the body as Atlassian Document Format plus rendered HTML. Use List Comments to discover comment IDs. Read-only.',
 		idempotent: true,

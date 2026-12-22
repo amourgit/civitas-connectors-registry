@@ -13,7 +13,7 @@ export const zendeskUpsertCustomObjectRecord = createAction({
   description: 'Update the record with this external ID or name, or create one.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Upserts one custom object record: matches by External ID, or by Name when External ID is empty, updates the given field values, and creates the record when nothing matches. created is true when a new record was made. Safe to retry.',
     idempotent: true,

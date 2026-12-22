@@ -11,7 +11,7 @@ export const markConversationAsUnreadAction = createAction({
   description: 'Marks one conversation as unread.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks one Podio conversation as unread for the connected user; Mark Conversation As Read reverses it. The conversation id comes from Get Conversations, Get Flagged Conversations or Search Conversations.',
     idempotent: true,

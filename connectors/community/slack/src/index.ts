@@ -1,15 +1,11 @@
 import { createCustomApiCallAction, httpClient, HttpMethod } from '@civitas/connector-common';
 import {
-  createPiece,
+  createConnector,
   Property,
 } from '@civitas/connector-sdk';
 
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import crypto from 'node:crypto';
-import { requestActionDirectMessageAction } from './lib/actions/request-action-direct-message';
-import { requestActionMessageAction } from './lib/actions/request-action-message';
-import { requestApprovalDirectMessageAction } from './lib/actions/request-approval-direct-message';
-import { requestSendApprovalMessageAction } from './lib/actions/request-approval-message';
 import { slackSendDirectMessageAction } from './lib/actions/send-direct-message-action';
 import { slackSendMessageToMultipleUsersAction } from './lib/actions/send-message-to-multiple-users';
 import { slackSendMessageAction } from './lib/actions/send-message-action';
@@ -99,12 +95,11 @@ import { unarchiveChannelAction } from './lib/actions/unarchive-channel.action';
 
 export { slackAuth, slackOAuth2Auth } from './lib/auth';
 
-export const slack = createPiece({
+export const slack = createConnector({
   displayName: 'Slack',
   description: 'Channel-based messaging platform',
-  minimumSupportedRelease: '0.94.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/slack.png',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   auth: slackAuth,
   events: {
     parseAndReply: ({ payload, server }) => {
@@ -208,10 +203,6 @@ export const slack = createPiece({
     slackSendDirectMessageAction,
     slackSendMessageToMultipleUsersAction,
     slackSendMessageAction,
-    requestApprovalDirectMessageAction,
-    requestSendApprovalMessageAction,
-    requestActionDirectMessageAction,
-    requestActionMessageAction,
     uploadFile,
     getFileAction,
     searchMessages,

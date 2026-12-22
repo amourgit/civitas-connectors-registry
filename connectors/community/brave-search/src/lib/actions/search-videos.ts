@@ -10,7 +10,7 @@ export const searchVideosAction = createAction({
   displayName: 'Search Videos',
   description: 'Find videos with Brave Video Search.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches videos with Brave Video Search to find videos on a topic or from a creator/publisher. Returns results with title, url, description, age, duration, creator, publisher and thumbnail_url. count 1-50 (default 20), offset 0-9 pages; more_results_available says whether another page exists. Filter by freshness (pd, pw, pm, py or YYYY-MM-DDtoYYYY-MM-DD), country, search_lang and safesearch (default moderate). Read-only; one billed Brave request per call.',
     idempotent: true,

@@ -17,7 +17,7 @@ export const newSearchMonitorResultsTrigger = createTrigger({
   displayName: 'New Search Monitor Results',
   description:
     'Runs a search on a schedule and triggers with the new results Exa found since the last run.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per completed Exa search-monitor run: Exa repeats the configured query on the chosen interval, removes results it already returned, and delivers the new results with their citations; summary describes exactly those results and is null when the run also held results delivered before (run_summary, run_result_count and run_citations then describe the whole run). Numbered markers such as [1] in the summaries come from Exa and do not reliably index the citation lists. Check status and fail_reason before using the results. Each run is billed by Exa (about $0.015 per run).',
   },
@@ -116,7 +116,7 @@ export const newSearchMonitorResultsTrigger = createTrigger({
     }
     const apiKey = context.auth.secret_text;
     const search = monitorSearchOf(context.propsValue);
-    const name = exaInput.optionalText(context.propsValue.monitorName) ?? `Activepieces flow ${context.flows.current.id}`;
+    const name = exaInput.optionalText(context.propsValue.monitorName) ?? `Monitor ${context.subscriptionId}`;
 
     const previous = await context.store.get<MonitorState>(STORE_KEY);
 

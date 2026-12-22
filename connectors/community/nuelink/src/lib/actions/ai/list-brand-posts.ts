@@ -14,7 +14,7 @@ export const aiListBrandPosts = createAction({
   displayName: 'List Posts',
   description: 'Lists a brand\'s posts (drafts, queued, scheduled, published), optionally for one collection, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists a brand\'s posts across collections, or one collection with collectionId, filtered by view, status, post type, posting type and creation time (createdFrom/createdTo are UTC). Use it to find a post ID or to check whether a create already happened. An unknown collectionId returns 404; get IDs from nuelink_list_collections. For per-channel delivery results use nuelink_list_published_posts. One page per call with hasMore. Read-only.',
     idempotent: true,

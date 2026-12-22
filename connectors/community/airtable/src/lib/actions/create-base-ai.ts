@@ -12,7 +12,7 @@ export const airtableCreateBaseAiAction = createAction({
   description: 'Create a new base in a workspace.',
   audience: 'ai',
   outputSchema: createBaseAiActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Airtable base in a workspace, seeded with one or more tables defined by a JSON structure (the first field of each table is its primary field). Requires a token with the schema.bases:write scope. There is no list-workspaces endpoint: obtain the workspaceId from an existing base\'s URL/metadata or the Airtable UI. Not idempotent — each call creates a separate base.',
     idempotent: false,

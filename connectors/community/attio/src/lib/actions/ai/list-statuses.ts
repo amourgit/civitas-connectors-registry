@@ -13,7 +13,7 @@ export const attioListStatusesAction = createAction({
 	description: 'Lists the statuses of a status attribute.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists the statuses of a status attribute, e.g. deal stages, with IDs and titles to use when writing values.',
 		idempotent: true,
 	},

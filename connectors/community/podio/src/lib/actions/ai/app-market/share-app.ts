@@ -14,7 +14,7 @@ export const shareAppAction = createAction({
   description: 'Publishes an app or space to the app market.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Publishes a Podio app or space to the app market, publicly or privately to the organization, and returns the new share id; each call creates another share. The app id comes from List Apps, the space id from Get Space, category ids from List App Market Categories, file ids from Upload File.',
     idempotent: false,

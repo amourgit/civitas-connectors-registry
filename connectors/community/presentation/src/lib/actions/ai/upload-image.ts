@@ -13,7 +13,7 @@ export const uploadImage = createAction({
   description: 'Upload an image to the Presenton image library.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads one image and returns its id, path and url. Each call stores a new copy, so it is not idempotent. Remove it later with presentation_delete_image.',
     idempotent: false,

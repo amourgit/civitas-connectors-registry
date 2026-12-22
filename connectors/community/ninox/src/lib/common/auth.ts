@@ -1,8 +1,8 @@
-import { PieceAuth } from "@civitas/connector-sdk";
+import { ConnectorAuth } from "@civitas/connector-sdk";
 import { makeRequest } from "./client";
 import { HttpMethod } from "@civitas/connector-common";
 
-export const NinoxAuth = PieceAuth.SecretText({
+export const NinoxAuth = ConnectorAuth.SecretText({
     displayName: 'Ninox API Key',
     description: `**Enter your Ninox Personal Access Token (API key).**
 

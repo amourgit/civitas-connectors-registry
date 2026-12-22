@@ -13,7 +13,7 @@ export const listRepoRefs = createAction({
   displayName: 'List Branches & Tags',
   description: 'List the branches, tags and converted refs of a Hub repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists every git ref of a Hub repository: branches, tags, converted refs (such as 'refs/convert/parquet') and, optionally, pull-request refs ('refs/pr/N'), each with its target commit. Use it to find a valid revision before reading files, listing commits or comparing revisions. Read-only and safe to retry.",
     idempotent: true,

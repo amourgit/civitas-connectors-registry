@@ -10,7 +10,7 @@ export const updateItemNameAction = createAction({
   displayName: 'Update Item Name',
   description: 'Renames an item.',
   audience: 'human',
-  aiMetadata: { description: 'Renames an existing monday.com item identified by board and item id. Use to change an item\'s title. Idempotent: re-applying the same name leaves the item unchanged.', idempotent: true },
+  usageHints: { description: 'Renames an existing monday.com item identified by board and item id. Use to change an item\'s title. Idempotent: re-applying the same name leaves the item unchanged.', idempotent: true },
   outputSchema: updateItemNameActionOutputSchema,
   props: {
     workspace_id: mondayCommon.workspace_id(true),

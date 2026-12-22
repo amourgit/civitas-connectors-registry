@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { amazonSnsAuth } from './lib/auth';
 import { sendMessageAction } from './lib/actions/send-message';
 import { sendSmsAction } from './lib/actions/send-sms';
@@ -11,11 +11,10 @@ import { subscribeAction } from './lib/actions/subscribe';
 import { setSubscriptionAttributeAction } from './lib/actions/set-subscription-attribute';
 import { unsubscribeAction } from './lib/actions/unsubscribe';
 
-export const amazonSns = createPiece({
+export const amazonSns = createConnector({
   displayName: 'Amazon SNS',
   description: 'Publish messages and SMS, and manage topics and subscriptions in Amazon Simple Notification Service.',
   auth: amazonSnsAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/amazon-sns.png',
   authors: ['coat'],
   actions: [

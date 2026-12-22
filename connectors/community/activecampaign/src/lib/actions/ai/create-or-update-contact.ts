@@ -12,7 +12,7 @@ export const createOrUpdateContactAiAction = createAction({
 	displayName: 'Create or Update Contact (AI)',
 	description: 'Creates a contact, or updates the one with the same email or ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Upserts a contact: updates the contact with this Contact ID (when given) or this email, or creates it when none exists. Only the fields you send change. Use it for both creating and editing contacts. Safe to repeat with the same input.',
 		idempotent: true,

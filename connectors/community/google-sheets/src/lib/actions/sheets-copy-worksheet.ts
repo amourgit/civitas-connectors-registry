@@ -10,7 +10,7 @@ export const sheetsCopyWorksheet = createAction({
 	displayName: 'Copy Worksheet',
 	description: 'Create a new worksheet by copying an existing one.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Copies a worksheet (with its data) into a destination spreadsheet as a new tab. Use to duplicate a tab within or across spreadsheets. Not idempotent — each call creates another copy (named "Copy of …").',
 		idempotent: false,

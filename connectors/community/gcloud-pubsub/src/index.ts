@@ -1,9 +1,9 @@
 import {
-  PieceAuth,
+  ConnectorAuth,
   Property,
-  createPiece,
+  createConnector,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { publishToTopic } from './lib/action/publish-to-topic';
 import { common } from './lib/common';
 import { newMessageInTopic } from './lib/trigger/new-message-in-topic';
@@ -17,7 +17,7 @@ Connect with a Google Cloud service account key.
 4. Paste the whole downloaded file below.
 `;
 
-export const googlePubsubAuth = PieceAuth.CustomAuth({
+export const googlePubsubAuth = ConnectorAuth.CustomAuth({
   description: authDescription,
   required: true,
   props: {
@@ -55,13 +55,12 @@ export const googlePubsubAuth = PieceAuth.CustomAuth({
   },
 });
 
-export const gcloudPubsub = createPiece({
+export const gcloudPubsub = createConnector({
   displayName: 'GCloud Pub/Sub',
   description: "Google Cloud's event streaming service",
 
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/gcloud-pubsub.png',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   auth: googlePubsubAuth,
   authors: ["DGurskij","kishanprmr","khaledmashaly","abuaboud","Talaljaber"],
   actions: [publishToTopic],

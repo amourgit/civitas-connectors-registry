@@ -1,8 +1,8 @@
 import { createAction, Property } from '@civitas/connector-sdk';
-import { buildFlowOriginContextBlock, slackSendMessage, textToSectionBlocks } from '../common/utils';
+import { slackSendMessage, textToSectionBlocks } from '../common/utils';
 import { slackAuth } from '../auth';
 import { assertNotNullOrUndefined } from '@civitas/connector-sdk';
-import { profilePicture, userId, username, blocks, mentionOriginFlow, iconEmoji, unfurlLinks } from '../common/props';
+import { profilePicture, userId, username, blocks, iconEmoji, unfurlLinks } from '../common/props';
 import { Block,KnownBlock } from '@slack/web-api';
 import { getBotToken, SlackAuthValue } from '../common/auth-helpers';
 import { chatPostMessageOutputSchema } from '../output-schemas';
@@ -15,7 +15,7 @@ export const slackSendDirectMessageAction = createAction({
   displayName: 'Send Message To A User',
   description: 'Send message to a user',
   audience: 'human',
-  aiMetadata: { description: 'Send a direct message to a single user by user ID, with optional Block Kit blocks, custom username/icon, and link unfurling. Each call posts a new DM, so it is not idempotent. Use this to message one person privately; use Send Message To A Channel to post in a channel.', idempotent: false },
+  usageHints: { description: 'Send a direct message to a single user by user ID, with optional Block Kit blocks, custom username/icon, and link unfurling. Each call posts a new DM, so it is not idempotent. Use this to message one person privately; use Send Message To A Channel to post in a channel.', idempotent: false },
   outputSchema: chatPostMessageOutputSchema,
   propertyGroups: [
     {
@@ -43,13 +43,12 @@ export const slackSendDirectMessageAction = createAction({
     username,
     profilePicture,
     iconEmoji,
-    mentionOriginFlow,
     blocks,
     unfurlLinks,
   },
   async run(context) {
     const token = getBotToken(context.auth as SlackAuthValue);
-    const { text, userId, blocks, unfurlLinks, mentionOriginFlow } = context.propsValue;
+    const { text, userId, blocks, unfurlLinks } = context.propsValue;
 
     assertNotNullOrUndefined(token, 'token');
     assertNotNullOrUndefined(userId, 'userId');
@@ -66,9 +65,6 @@ export const slackSendDirectMessageAction = createAction({
       blockList.push(...(blocks as unknown as (KnownBlock | Block)[]))
     }
 
-    if(mentionOriginFlow) {
-      blockList.push(buildFlowOriginContextBlock(context));
-    }
 
     return slackSendMessage({
       token,

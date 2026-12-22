@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import * as z from 'zod/mini'
 
 export const CreateChatbotDto = z.object({
@@ -142,7 +142,7 @@ export const UpdateChatbotSettingsDto = z.object({
 });
 
 export type UpdateChatbotSettingsDto = z.infer<typeof UpdateChatbotSettingsDto>;
-export const chatDataAuth =   PieceAuth.SecretText({
+export const chatDataAuth =   ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Enter your Chat Data API key',
   required: true,

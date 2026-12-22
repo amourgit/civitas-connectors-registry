@@ -13,7 +13,7 @@ export const senderListFieldsAction = createAction({
 	description: 'Lists the custom subscriber fields.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the subscriber fields in the account, default and custom, with their ID, title, type and name. To set a value with Create or Update Subscriber or Update Subscriber, key it as {$<name>}: a field named "{{company}}" takes the key "{$company}".',
 		idempotent: true,

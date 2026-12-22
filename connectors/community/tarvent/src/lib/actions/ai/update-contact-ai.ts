@@ -25,7 +25,7 @@ export const updateContactAi = createAction({
   displayName: 'Update Contact (AI)',
   description: 'Updates fields of an existing contact by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes fields of an existing Tarvent contact given its audience ID and contact ID; only the fields you pass change, nothing is cleared. Can change the email address, names, address, language (culture code or Auto) and time zone (IANA name or Auto). Use Add or Remove Contact Tags and Add or Remove Contact From Group for tags and groups, and Create or Update Contact to add a contact by email. Fails if the contact does not exist. Idempotent: the same input sets the same values.',
     idempotent: true,

@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { HttpMethod, HttpRequest, httpClient } from '@civitas/connector-common';
 
 // Actions
@@ -30,14 +30,13 @@ To obtain your Smartsheet access token:
 8. Copy the access token and paste it into the connection field.
 `;
 
-export const smartsheet = createPiece({
+export const smartsheet = createConnector({
 	displayName: 'Smartsheet',
 	description:
 		'Dynamic work execution platform for teams to plan, capture, manage, automate, and report on work at scale.',
 	auth: smartsheetAuth,
-	minimumSupportedRelease: '0.36.1',
 	logoUrl: 'https://cdn.activepieces.com/pieces/smartsheet.png',
-	categories: [PieceCategory.PRODUCTIVITY],
+	categories: [ConnectorCategory.PRODUCTIVITY],
 	authors: ['onyedikachi-david', 'kishanprmr'],
 	actions: [
 		addRowToSheet,

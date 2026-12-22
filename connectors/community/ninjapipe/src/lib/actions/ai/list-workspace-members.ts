@@ -11,7 +11,7 @@ export const aiListWorkspaceMembers = createAction({
   displayName: 'List Workspace Members',
   description: 'Lists the members of the NinjaPipe workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the people in the NinjaPipe workspace with account_id, email, full name and role. Use account_id as owner_id, assigned_to or assignee_id in other steps. Read-only.',
     idempotent: true,

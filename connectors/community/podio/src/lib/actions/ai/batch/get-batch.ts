@@ -13,7 +13,7 @@ export const getBatchAction = createAction({
   description: 'Gets the status and progress of one import or export batch.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Podio batch (a background import or export job): its status ("created", "processing", "failed" or "completed") and the counts of completed, skipped and failed rows. Reads once and does not wait. The batch id comes from Import App Items, Get Batches or Get Running Batches.',
     idempotent: true,

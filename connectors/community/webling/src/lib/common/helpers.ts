@@ -4,7 +4,7 @@ import {
   HttpMethod,
   HttpRequest,
 } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty, Store } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, Store } from '@civitas/connector-sdk';
 import { CalendarObject, EventDrain, WeblingCalendarEvent, WeblingChanges } from './types';
 
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
@@ -17,7 +17,7 @@ const MAX_PENDING_EVENT_IDS = 40_000;
 const MAX_CARRIED_CHANGE_SET_BYTES = 256 * 1024;
 
 export async function callApi<Type>(
-  authProp: AppConnectionValueForAuthProperty<typeof weblingAuth>,
+  authProp: CredentialValueForAuthProperty<typeof weblingAuth>,
   request: string,
   timeout?: number,
 ) {
@@ -38,7 +38,7 @@ export async function getChanges({
   sinceEpochMS,
   timeout,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof weblingAuth>;
+  auth: CredentialValueForAuthProperty<typeof weblingAuth>;
   sinceEpochMS: number;
   timeout?: number;
 }): Promise<WeblingChanges> {
@@ -53,7 +53,7 @@ export async function getChanges({
 }
 
 export async function getCalendars(
-  authProp: AppConnectionValueForAuthProperty<typeof weblingAuth>
+  authProp: CredentialValueForAuthProperty<typeof weblingAuth>
 ): Promise<CalendarObject[]> {
   const response = await callApi<CalendarObject[]>(
     authProp,
@@ -63,7 +63,7 @@ export async function getCalendars(
 }
 
 export async function getAllEvents(
-  authProp: AppConnectionValueForAuthProperty<typeof weblingAuth>,
+  authProp: CredentialValueForAuthProperty<typeof weblingAuth>,
   calendarId: string,
 ): Promise<WeblingCalendarEvent[]> {
   const response = await callApi<WeblingCalendarEvent[]>(
@@ -78,7 +78,7 @@ export async function getNewestEventsInCalendar({
   calendarId,
   limit,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof weblingAuth>;
+  auth: CredentialValueForAuthProperty<typeof weblingAuth>;
   calendarId: string;
   limit: number;
 }): Promise<WeblingCalendarEvent[]> {
@@ -89,7 +89,7 @@ export async function getNewestEventsInCalendar({
 }
 
 export async function getEventsById(
-  authProp: AppConnectionValueForAuthProperty<typeof weblingAuth>,
+  authProp: CredentialValueForAuthProperty<typeof weblingAuth>,
 
   eventIds: string,
 ): Promise<WeblingCalendarEvent[]> {
@@ -107,7 +107,7 @@ export async function getEventsById(
 export async function getCurrentRevision({
   auth,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof weblingAuth>;
+  auth: CredentialValueForAuthProperty<typeof weblingAuth>;
 }): Promise<number> {
   const response = await callApi<{ revision: number }>(auth, 'replicate');
   const revision = parseRevision({ value: response.body.revision });
@@ -124,7 +124,7 @@ export async function getChangesSinceRevision({
   revision,
   timeout,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof weblingAuth>;
+  auth: CredentialValueForAuthProperty<typeof weblingAuth>;
   revision: number;
   timeout?: number;
 }): Promise<WeblingChanges> {
@@ -144,7 +144,7 @@ export async function pollEventChanges({
   pendingKey,
   drainKey,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof weblingAuth>;
+  auth: CredentialValueForAuthProperty<typeof weblingAuth>;
   calendarId: string;
   store: Store;
   storeKey: string;
@@ -222,7 +222,7 @@ async function drainEvents({
   startedAt,
   fromChanges,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof weblingAuth>;
+  auth: CredentialValueForAuthProperty<typeof weblingAuth>;
   calendarId: string;
   store: Store;
   storeKey: string;
@@ -285,7 +285,7 @@ async function fetchEventsInCalendar({
   ids,
   startedAt,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof weblingAuth>;
+  auth: CredentialValueForAuthProperty<typeof weblingAuth>;
   calendarId: string;
   ids: string[];
   startedAt: number;
@@ -315,7 +315,7 @@ async function fetchEventChunk({
   ids,
   startedAt,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof weblingAuth>;
+  auth: CredentialValueForAuthProperty<typeof weblingAuth>;
   ids: string[];
   startedAt: number;
 }): Promise<{ list: WeblingCalendarEvent[]; done: number }> {
@@ -343,7 +343,7 @@ async function fetchEachEvent({
   ids,
   startedAt,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof weblingAuth>;
+  auth: CredentialValueForAuthProperty<typeof weblingAuth>;
   ids: string[];
   startedAt: number;
 }): Promise<{ list: WeblingCalendarEvent[]; done: number }> {
@@ -379,7 +379,7 @@ async function restartFromCurrentRevision({
   drainKey,
   revision,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof weblingAuth>;
+  auth: CredentialValueForAuthProperty<typeof weblingAuth>;
   store: Store;
   storeKey: string;
   pendingKey: string;
@@ -429,7 +429,7 @@ export async function pollByRevision<T>({
   storeKey,
   collect,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof weblingAuth>;
+  auth: CredentialValueForAuthProperty<typeof weblingAuth>;
   store: Store;
   storeKey: string;
   collect: (changes: WeblingChanges) => Promise<T[]>;
@@ -462,18 +462,18 @@ export async function storeCurrentRevision({
   auth,
   store,
   storeKey,
-  isRepublish,
+  isResubscribe,
   pendingKey,
   drainKey,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof weblingAuth>;
+  auth: CredentialValueForAuthProperty<typeof weblingAuth>;
   store: Store;
   storeKey: string;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
   pendingKey?: string;
   drainKey?: string;
 }): Promise<void> {
-  if (isRepublish === true) {
+  if (isResubscribe === true) {
     const stored = await store.get<number>(storeKey);
     if (stored !== null && stored !== undefined) {
       return;
@@ -494,21 +494,21 @@ export async function carryLegacyEventChanges({
   storeKey,
   pendingKey,
   drainKey,
-  isRepublish,
+  isResubscribe,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof weblingAuth>;
+  auth: CredentialValueForAuthProperty<typeof weblingAuth>;
   store: Store;
   storeKey: string;
   pendingKey: string;
   drainKey: string;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
 }): Promise<boolean> {
   const stored = await store.get<number>(storeKey);
   const lastPoll = await store.get<number>(LEGACY_LAST_POLL_KEY);
   if ((stored !== null && stored !== undefined) || typeof lastPoll !== 'number') {
     return false;
   }
-  if (isRepublish !== true) {
+  if (isResubscribe !== true) {
     await store.delete(LEGACY_LAST_POLL_KEY);
     return false;
   }
@@ -539,20 +539,20 @@ export async function carryLegacyChangeSet({
   store,
   storeKey,
   pendingKey,
-  isRepublish,
+  isResubscribe,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof weblingAuth>;
+  auth: CredentialValueForAuthProperty<typeof weblingAuth>;
   store: Store;
   storeKey: string;
   pendingKey: string;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
 }): Promise<boolean> {
   const stored = await store.get<number>(storeKey);
   const lastPoll = await store.get<number>(LEGACY_LAST_POLL_KEY);
   if ((stored !== null && stored !== undefined) || typeof lastPoll !== 'number') {
     return false;
   }
-  if (isRepublish !== true) {
+  if (isResubscribe !== true) {
     await store.delete(LEGACY_LAST_POLL_KEY);
     return false;
   }

@@ -12,7 +12,7 @@ export const newOrUpdatedContact = createTrigger({
   classification: 'READ',
   displayName: 'New or Updated Contact',
   description: 'Triggers when a contact is created or updated.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires whenever a NinjaPipe contact is created or changed, found by polling contacts sorted by updated_at. The payload is the current contact record. One contact can fire many times; the payload does not say whether it was a create or an update.',
   },

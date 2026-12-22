@@ -99,7 +99,7 @@ export const pdfcrowdCustomApiCall = createAction({
   audience: 'human',
   classification: 'WRITE',
   outputSchema: customApiCallOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends any request to the Pdfcrowd API at https://api.pdfcrowd.com/api with the connection username and API key, for endpoints the other actions do not cover. Returns the status, headers and body. Can use conversion credits depending on the endpoint.',
     idempotent: false,

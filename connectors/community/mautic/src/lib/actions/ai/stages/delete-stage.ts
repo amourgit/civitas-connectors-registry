@@ -13,7 +13,7 @@ export const mauticDeleteStageAction = createAction({
 	description: 'Permanently deletes a Mautic stage.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a stage; contacts in it are left without a stage. Cannot be undone.',
 		idempotent: false,

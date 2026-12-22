@@ -12,7 +12,7 @@ export const updateNoteAction = createAction({
 	displayName: 'Update Note',
 	description: 'Updates an existing note.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes an existing note: its content, the deal, lead, person or organization it is attached to, its author, or its pinned flags. Only the fields you set are sent; at least one is required. To add a new note use Create Note. Setting the same values again gives the same result, so it is safe to retry.',
 		idempotent: true,

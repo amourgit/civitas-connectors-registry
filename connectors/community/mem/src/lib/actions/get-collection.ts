@@ -11,7 +11,7 @@ export const getCollectionAction = createAction({
   displayName: 'Get Collection',
   description: 'Get the details of a collection.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Reads one Mem collection by ID and returns its title, description, note count and timestamps (metadata only, not its notes; use List Notes with a collection to get them). Read-only.',
     idempotent: true,
   },

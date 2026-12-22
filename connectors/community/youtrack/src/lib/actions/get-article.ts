@@ -13,7 +13,7 @@ export const getArticleAction = createAction({
   displayName: 'Get Article',
   description: 'Gets a Knowledge Base article with its content.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read one Knowledge Base article by ID (from Search Articles): summary, Markdown content, project, parent, child articles and tags. Read-only and idempotent.',
     idempotent: true,

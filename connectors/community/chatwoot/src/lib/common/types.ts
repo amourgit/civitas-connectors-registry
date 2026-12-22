@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { chatwootAuth } from '../auth';
 
 export interface ChatwootWebhookSender {
@@ -105,7 +105,7 @@ export interface ChatwootAuthProps {
 }
 
 /** Normalize auth from either V0 (props only) or V1 (connection value with type + props) */
-export function getChatwootAuth(auth: AppConnectionValueForAuthProperty<typeof chatwootAuth>): ChatwootAuthProps {
+export function getChatwootAuth(auth: CredentialValueForAuthProperty<typeof chatwootAuth>): ChatwootAuthProps {
   return {
     baseUrl: auth.props.baseUrl ?? '',
     accountId: auth.props.accountId ?? 0,

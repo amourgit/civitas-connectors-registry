@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { twilioSendSms } from './lib/action/send-sms';
 import { twilioNewIncomingSms } from './lib/trigger/new-incoming-sms';
 import { twilioPhoneNumberLookup } from './lib/action/phone-number-lookup';
@@ -12,7 +12,7 @@ import { twilioNewRecording } from './lib/trigger/new-recording';
 import { twilioNewTranscription } from './lib/trigger/new-transcription';
 import { twilioNewCall } from './lib/trigger/new-call';
 
-export const twilioAuth = PieceAuth.BasicAuth({
+export const twilioAuth = ConnectorAuth.BasicAuth({
   description: `To find your credentials:
 1. Sign in to the [Twilio Console](https://console.twilio.com).
 2. On the home page, find **Account Info**.
@@ -29,15 +29,14 @@ export const twilioAuth = PieceAuth.BasicAuth({
   },
 });
 
-export const twilio = createPiece({
+export const twilio = createConnector({
   displayName: 'Twilio',
   description:
     'Cloud communications platform for building SMS, Voice & Messaging applications',
 
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/twilio.png',
   auth: twilioAuth,
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   actions: [
     twilioSendSms,
     twilioPhoneNumberLookup,

@@ -1,6 +1,6 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { trustAuth } from './lib/auth';
 import { createTestimonialAction } from './lib/actions/create-testimonial';
 import { updateTestimonialAction } from './lib/actions/update-testimonial';
@@ -15,12 +15,11 @@ import { uploadVideoAction } from './lib/actions/upload-video';
 import { uploadSmallVideoAction } from './lib/actions/upload-small-video';
 import { newTestimonialTrigger } from './lib/triggers/new-testimonial';
 
-export const trust = createPiece({
+export const trust = createConnector({
   displayName: 'Trust',
   description: 'Collect and manage video and text testimonials from your customers.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/trust.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   auth: trustAuth,
   authors: ['sanket-a11y'],
   actions: [

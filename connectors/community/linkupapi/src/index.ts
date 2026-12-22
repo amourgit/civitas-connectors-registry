@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { LINKUPAPI_BASE_URL, linkupAuth } from './lib/common';
 // actions
 import { listAccounts } from './lib/actions/list-accounts';
@@ -18,14 +18,13 @@ import { newMessageReceived } from './lib/triggers/new-message-received';
 import { invitationAccepted } from './lib/triggers/invitation-accepted';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const linkupapi = createPiece({
+export const linkupapi = createConnector({
   displayName: 'LinkupAPI',
   description:
     'LinkupAPI lets agents send messages, manage conversations, and automate outreach across every channel, for sales and recruitment.',
   auth: linkupAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/linkupapi.png',
-  categories: [PieceCategory.SALES_AND_CRM, PieceCategory.MARKETING],
+  categories: [ConnectorCategory.SALES_AND_CRM, ConnectorCategory.MARKETING],
   authors: ['titouanprx', 'sanket-a11y'],
   actions: [
     listAccounts,

@@ -13,7 +13,7 @@ export const deletePagePropertyAction = createAction({
 	description: 'Deletes a content property from a page.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a content property from a Confluence page. Get the property ID from List Page Properties. Not idempotent: deleting again returns an error.',
 		idempotent: false,

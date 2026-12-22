@@ -10,7 +10,7 @@ export const updateGlance = createAction({
   displayName: 'Update Glance Widget',
   description: 'Update the Pushover glance widget fields on the user devices',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Silently update the Pushover glance widget on the recipient devices without sending a notification. Use it for a continuously refreshed status number or line of text, and use Send Push Message when the person should actually be alerted. At least one of title, text, subtext, count or percent is required. Fields persist between calls: omit a field to leave its current value alone. This action only sets field values and cannot clear a field once it has one. A registered widget is required and the Apple Watch is the only supported widget, so a success response on an account without one proves the call shape only. Safe to retry: the same values converge on the same widget state.',
     idempotent: true,

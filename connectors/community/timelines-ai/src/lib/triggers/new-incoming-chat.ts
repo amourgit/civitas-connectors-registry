@@ -8,7 +8,7 @@ export const newIncomingChat = createTrigger({
   classification: 'READ',
   displayName: 'New Incoming Chat',
   description: 'Fires when a contact starts a new chat with you.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new incoming TimelinesAI WhatsApp chat is created, i.e. a contact starts a conversation with the connected account. Represents the start of an inbound conversation, carrying the chat and WhatsApp account details.',
   },
   props: {},

@@ -17,7 +17,7 @@ export const moveEmails = createAction({
   displayName: 'Move Emails',
   description: 'Moves emails from one folder to another.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves one or more emails by UID from a source folder to an existing target folder. Use trash_emails or archive_emails when the destination is the Trash or Archive folder, and create_folder first if the target does not exist. UIDs that no longer exist are reported, not failed. uid_validity is required and must come from the search_emails call that produced these UIDs; a mismatch fails the call so stale UIDs cannot move the wrong emails. Refuses on servers that support neither MOVE nor UIDPLUS. Not idempotent: moved UIDs are gone from the source.',
     idempotent: false,

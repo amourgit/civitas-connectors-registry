@@ -13,7 +13,7 @@ export const updateTeamPrivacyAction = createAction({
   description: 'Switches a team between open and invite only.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets a team to "O" (open: anyone on the server can join) or "I" (invite only). Needs the manage_team permission.',
     idempotent: true,

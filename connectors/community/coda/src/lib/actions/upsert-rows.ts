@@ -13,7 +13,7 @@ export const upsertRowsAction = createAction({
 	displayName: 'Upsert Rows',
 	description: 'Updates rows whose key columns match, and adds the rest as new rows.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Inserts rows or updates existing ones whose key-column values match; every matching row is updated, so pick key columns that are unique. Each row must include all key columns. Use for create-or-update sync on stable keys. Repeating the same input converges to the same rows, so it is idempotent.',
 		idempotent: true,
 	},

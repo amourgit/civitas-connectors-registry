@@ -11,7 +11,7 @@ export const asanaDeleteTaskAction = createAction({
   displayName: 'Delete Task',
   description: 'Delete an Asana task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a task. It moves to the trash of the connected user and can be restored from the Asana app for 30 days, after which it is removed permanently. To finish a task instead, use Update Task with Completed set to Yes. Not idempotent: repeating the call on the same task may fail.',
     idempotent: false,

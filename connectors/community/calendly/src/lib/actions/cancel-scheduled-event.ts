@@ -11,7 +11,7 @@ export const cancelScheduledEventAction = createAction({
   displayName: 'Cancel Event',
   description: 'Cancels a booked meeting and notifies the invitees.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Cancel one upcoming booked Calendly meeting by URI or UUID; Calendly emails the invitees with the optional Reason. Past meetings, already canceled meetings and meetings the connected user does not host cannot be canceled. Cannot be undone; confirm with the user first.',
     idempotent: false,

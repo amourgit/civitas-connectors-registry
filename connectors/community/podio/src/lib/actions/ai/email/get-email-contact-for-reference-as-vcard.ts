@@ -13,7 +13,7 @@ export const getEmailContactForReferenceAsVcardAction = createAction({
   description: 'Gets the email-in address of a workspace, app, organization or item as a vCard.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the Podio email-in address of a workspace, app, organization or item as vCard text, for import into an address book. Use Get Email Contact for Reference for structured data. The id comes from List Org Spaces, List Apps, List Organizations or Filter Items, depending on the name.',
     idempotent: true,

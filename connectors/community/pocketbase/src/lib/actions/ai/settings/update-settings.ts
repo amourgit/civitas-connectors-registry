@@ -12,7 +12,7 @@ export const updateSettingsAction = createAction({
   description: 'Changes instance settings.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Changes instance settings and returns them. Send only the sections and keys to change; the rest stay as they are, except arrays such as rateLimits.rules, which are replaced whole. Read the current values with Get Settings first.',
     idempotent: true,
   },

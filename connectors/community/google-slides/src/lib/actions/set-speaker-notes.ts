@@ -14,7 +14,7 @@ export const setSpeakerNotes = createAction({
   displayName: 'Set Speaker Notes',
   description: 'Replace the speaker notes of a slide.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Set the speaker notes of one slide (by number or object ID) to the given text, replacing whatever notes it had; to remove the notes turn on Clear Notes instead of passing text. Use it to write talk tracks or presenter instructions; read the current notes with Get Presentation Outline. Idempotent: the notes end up as the given text no matter how often it runs.',
     idempotent: true,

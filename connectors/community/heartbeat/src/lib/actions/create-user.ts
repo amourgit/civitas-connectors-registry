@@ -14,7 +14,7 @@ export const heartBeatCreateUser = createAction({
   displayName: 'Create User',
   description: 'Creates a member in your Heartbeat community.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a member in a Heartbeat community, assigning a role and optionally groups and profile fields (bio, social links, status). Use to onboard a new person; the email must be unique to the community. Not idempotent: a second call with the same email is rejected, and with the introduction-thread option on and a bio set it also posts an introduction thread.',
     idempotent: false,
   },

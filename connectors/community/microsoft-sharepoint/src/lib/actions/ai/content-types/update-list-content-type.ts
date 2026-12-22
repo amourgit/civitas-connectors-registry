@@ -15,7 +15,7 @@ export const updateListContentTypeAction = createAction({
   description: 'Updates the properties of a content type attached to a SharePoint list.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the name, description, group or flags of one content type attached to a list; only the properties set are sent. List List Content Types returns the content type IDs.',
     idempotent: true,

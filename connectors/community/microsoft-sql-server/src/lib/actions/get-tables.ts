@@ -10,7 +10,7 @@ export const getTablesAction = createAction({
   description: 'Returns a list of tables in the database',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every base table in the connected SQL Server database, with its schema and name (from INFORMATION_SCHEMA.TABLES). Use to discover the schema before reading or writing rows. Takes no input; read-only and idempotent.',
     idempotent: true,

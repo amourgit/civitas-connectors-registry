@@ -13,7 +13,7 @@ export const updateTransferAction = createAction({
 	description: 'Changes fields of an existing transfer.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you set on one transfer (a sparse update); the latest SyncToken is read first. Get the id from List Transfers and account ids from List Accounts.',
 		idempotent: true,

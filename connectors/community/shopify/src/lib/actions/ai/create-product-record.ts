@@ -17,7 +17,7 @@ export const shopifyAiCreateProductRecord = createAction({
   displayName: 'Create Product',
   description: 'Create a new product with its title, description, vendor, type, tags and status.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one new product with a single default variant. The status defaults to DRAFT so nothing goes live by accident; pass ACTIVE to sell it. Add options and more variants afterwards with create_product_options and create_product_variants, images with add_product_media, and stock with the inventory actions; set_product builds a whole product with options and variants in one call. Each call creates another product, so retries create duplicates.',
     idempotent: false,

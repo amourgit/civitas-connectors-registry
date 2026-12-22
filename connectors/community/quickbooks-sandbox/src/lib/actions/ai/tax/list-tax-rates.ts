@@ -12,7 +12,7 @@ export const listTaxRatesAction = createAction({
 	description: 'Lists tax rates, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists tax rates (a percentage owed to one tax agency), with an optional QuickBooks query filter (e.g. "Active = true") and sort. Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

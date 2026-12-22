@@ -12,7 +12,7 @@ export const raindropListChildCollectionsAction = createAction({
   description: 'Lists all nested (child) collections.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns every nested collection (one that has a parent), each with its ID, title, bookmark count and parent.$id. Use List Collections for root collections; this action does not include them.',
     idempotent: true,

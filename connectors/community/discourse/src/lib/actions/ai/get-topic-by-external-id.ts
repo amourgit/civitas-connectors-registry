@@ -12,7 +12,7 @@ export const getTopicByExternalIdAction = createAction({
   displayName: 'Get Topic by External ID',
   description: 'Finds a Discourse topic by the external ID it was created with.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Look up a Discourse topic by the External ID set when it was created (for example by Create Topic (AI)). Fails with a not-found error when no topic has that external ID. Read-only.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const getProject = createAction({
   displayName: 'Get Project',
   description: 'Get a project by its ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one project by ID with status, flags, estimate, and tracked time. Fails clearly when it does not exist. Read-only.',
     idempotent: true,

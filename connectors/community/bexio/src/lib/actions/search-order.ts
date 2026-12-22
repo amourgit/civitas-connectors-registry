@@ -11,7 +11,7 @@ export const searchOrderAction = createAction({
   description: 'Search for orders using various criteria',
   audience: 'human',
   outputSchema: bexioOutputSchemas.orderArrayOutputSchema,
-  aiMetadata: { description: 'Searches Bexio sales orders by one or more field criteria (document number, contact, status, totals, dates, etc.) with operators such as contains, equals, or comparison, with ordering and paging. Use to locate orders before referencing or processing them; pick Search Invoice or Search Quote for those document types. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Searches Bexio sales orders by one or more field criteria (document number, contact, status, totals, dates, etc.) with operators such as contains, equals, or comparison, with ordering and paging. Use to locate orders before referencing or processing them; pick Search Invoice or Search Quote for those document types. Read-only and idempotent.', idempotent: true },
   props: {
     search_criteria: Property.Array({
       displayName: 'Search Criteria',

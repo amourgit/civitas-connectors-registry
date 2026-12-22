@@ -11,7 +11,7 @@ export const leadNotInterested = createTrigger({
   classification: 'READ',
   displayName: 'Lead Not Interested',
   description: 'Triggers when a lead is marked as not interested.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a lead is marked as not interested in ReachInbox (LEAD_NOT_INTERESTED), signaling a negative or opt-out response. Use to suppress or follow up differently; payload includes the lead and campaign. Requires the webhook to be configured in ReachInbox.',
   },

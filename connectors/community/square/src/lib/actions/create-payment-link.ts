@@ -13,7 +13,7 @@ export const createPaymentLinkAction = createAction({
   displayName: 'Create Payment Link',
   description: 'Creates a Square checkout link for a fixed amount that you can send to a buyer. Needs a connection created or reconnected with piece version 1.0.0 or later.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a quick-pay checkout link at a location picked from a list; agents use Create Payment Link (by ID). A retried step returns the same link instead of repeating the write, and identical calls within one run (for example a loop with the same input) count as one; set Idempotency Key (for example to the loop item) to keep them separate. A new run writes again.',
     idempotent: false,
   },

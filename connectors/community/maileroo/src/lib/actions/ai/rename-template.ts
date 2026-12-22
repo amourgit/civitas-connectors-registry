@@ -13,7 +13,7 @@ export const mailerooRenameTemplate = createAction({
   description: 'Renames an email template.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Changes only the template name; the content is untouched. Get the template ID from maileroo_list_templates. Requires an Account Key connection.',
     idempotent: true,
   },

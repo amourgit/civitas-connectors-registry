@@ -12,7 +12,7 @@ export const getExpense = createAction({
   displayName: 'Get Expense',
   description: 'Get one expense by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Invoice Ninja expense by ID: amount, date, vendor, client, project and whether it should be invoiced. Read-only.',
     idempotent: true,
   },
@@ -30,7 +30,7 @@ export const listExpenses = createAction({
   displayName: 'List Expenses',
   description: 'List expenses, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Invoice Ninja expenses, optionally for one client or vendor and by free-text search. Returns {items, page, perPage, total, hasMore}. Read-only.',
     idempotent: true,
   },
@@ -67,7 +67,7 @@ export const createExpense = createAction({
   displayName: 'Create Expense',
   description: 'Record an expense, optionally for a client, vendor or project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Records an Invoice Ninja expense of amount on date (YYYY-MM-DD, default today), optionally linked to a vendor, a client and a project, with should_be_invoiced to bill it to the client later. Not idempotent.',
     idempotent: false,
   },
@@ -112,7 +112,7 @@ export const getProject = createAction({
   displayName: 'Get Project',
   description: 'Get one project by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Invoice Ninja project by ID: name, client, task rate, budgeted hours and due date. Read-only.',
     idempotent: true,
   },
@@ -130,7 +130,7 @@ export const listProjects = createAction({
   displayName: 'List Projects',
   description: 'List projects, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Invoice Ninja projects, optionally for one client and by free-text search on the name. Returns {items, page, perPage, total, hasMore}. Read-only.',
     idempotent: true,
   },
@@ -163,7 +163,7 @@ export const createProject = createAction({
   displayName: 'Create Project',
   description: 'Create a project for a client.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates an Invoice Ninja project named name for client_id, with optional hourly task_rate, budgeted_hours and due_date (YYYY-MM-DD). Tasks can then be logged against it. Not idempotent.',
     idempotent: false,
   },
@@ -202,7 +202,7 @@ export const getVendor = createAction({
   displayName: 'Get Vendor',
   description: 'Get one vendor by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Invoice Ninja vendor (supplier) by ID with address and contacts. Read-only.',
     idempotent: true,
   },
@@ -220,7 +220,7 @@ export const listVendors = createAction({
   displayName: 'List Vendors',
   description: 'List or search vendors, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Invoice Ninja vendors (suppliers); search matches name, number and contacts. Returns {items, page, perPage, total, hasMore}. Read-only.',
     idempotent: true,
   },
@@ -248,7 +248,7 @@ export const createVendor = createAction({
   displayName: 'Create Vendor',
   description: 'Create a vendor (supplier) with an optional contact.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates an Invoice Ninja vendor (supplier) named name with optional address, website, VAT number and one contact (contact_first_name, contact_last_name, contact_email, contact_phone). Not idempotent.',
     idempotent: false,
   },

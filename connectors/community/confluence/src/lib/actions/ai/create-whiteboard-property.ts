@@ -13,7 +13,7 @@ export const createWhiteboardPropertyAction = createAction({
 	description: 'Stores a new content property on a whiteboard.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Stores a new content property (a key with a JSON value) on a Confluence whiteboard. Fails if the key already exists there; use Update Whiteboard Property to change it. Not idempotent.',
 		idempotent: false,

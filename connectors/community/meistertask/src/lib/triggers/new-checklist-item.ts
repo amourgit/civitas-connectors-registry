@@ -1,8 +1,8 @@
 import {
   createTrigger,
   TriggerStrategy,
-  PiecePropValueSchema,
-  AppConnectionValueForAuthProperty,
+  ConnectorPropValueSchema,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -18,7 +18,7 @@ const getToken = (auth: any): string => {
 };
 
 const newChecklistItemPolling: Polling<
-  AppConnectionValueForAuthProperty<typeof meistertaskAuth>,
+  CredentialValueForAuthProperty<typeof meistertaskAuth>,
   { task_id: unknown }
 > = {
   strategy: DedupeStrategy.LAST_ITEM,
@@ -56,7 +56,7 @@ export const newChecklistItem = createTrigger({
   classification: 'READ',
   displayName: 'New Checklist Item',
   description: 'Triggers when a new checklist item is added to a task.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new checklist item is added to the selected MeisterTask task. Represents a sub-item appended to that task\'s checklist.',
   },
   props: {

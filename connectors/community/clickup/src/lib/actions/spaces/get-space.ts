@@ -11,7 +11,7 @@ export const getClickupSpace = createAction({
   classification: 'READ',
   description: 'Get one ClickUp space.',
   audience: 'human',
-  aiMetadata: { description: 'Read-only: fetch the details of a single ClickUp space by its space ID. Use when you already know which space you want; to discover space IDs first, use the list-spaces action instead. Safe to call repeatedly.', idempotent: true },
+  usageHints: { description: 'Read-only: fetch the details of a single ClickUp space by its space ID. Use when you already know which space you want; to discover space IDs first, use the list-spaces action instead. Safe to call repeatedly.', idempotent: true },
   displayName: 'Get Space',
   props: {
     workspace_id: clickupCommon.workspace_id(),

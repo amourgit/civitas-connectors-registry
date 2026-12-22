@@ -11,7 +11,7 @@ export const renameDeliveryGroup = createAction({
   displayName: 'Rename Delivery Group',
   description: 'Change the name of a Pushover delivery group',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Rename one delivery group. The group key never changes, so existing flows keep delivering. Only one group per name may exist on an account, so renaming onto a name already in use fails: check with List Delivery Groups first. Safe to retry: renaming to the name it already has converges on the same state.',
     idempotent: true,

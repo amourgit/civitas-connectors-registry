@@ -17,7 +17,7 @@ export const listLeadsAction = createAction({
 	description: 'Lists the leads submitted to a lead form.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists one page of leads submitted to a lead form, newest first, each with its answers keyed by question and its ad/campaign context. Filter by submission time with Created After / Created Before, and pass Next Cursor back as Cursor to get the next page. Facebook only returns leads from the last 90 days, and there is no search by email or phone: list and match the answers instead.',
 		idempotent: true,

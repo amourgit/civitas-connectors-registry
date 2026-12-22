@@ -1,10 +1,10 @@
 import { instabaseAuth } from '../auth';
 import { AuthenticationType, httpClient, HttpMethod } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 
 
-export const createInstabaseHeaders = (auth: AppConnectionValueForAuthProperty<typeof instabaseAuth>): Record<string, string> => {
+export const createInstabaseHeaders = (auth: CredentialValueForAuthProperty<typeof instabaseAuth>): Record<string, string> => {
   const headers: Record<string, string> = {
     'Authorization': `Bearer ${auth.props.apiToken}`,
     'Content-Type': 'application/json',
@@ -18,7 +18,7 @@ export const createInstabaseHeaders = (auth: AppConnectionValueForAuthProperty<t
 };
 
 export const makeInstabaseApiCall = async <T = any>(
-  auth: AppConnectionValueForAuthProperty<typeof instabaseAuth>,
+  auth: CredentialValueForAuthProperty<typeof instabaseAuth>,
   endpoint: string,
   method: HttpMethod = HttpMethod.GET,
   body?: any

@@ -15,7 +15,7 @@ export const sendInvoiceDunningNotificationsAction = createAction({
   description: 'Sends dunning notifications to the customer of an overdue Zoho Books invoice.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends the configured dunning notifications for an overdue invoice to its customer. Each call sends again; use Send Invoice Payment Reminder for a single reminder email. Needs payment reminders configured in Zoho Books.',
     idempotent: false,

@@ -14,7 +14,7 @@ export const listPurchasesAction = createAction({
   displayName: 'List Purchases',
   description: 'Lists the most recent credit purchases of a Deepgram project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the most recent credit purchases (orders) of a Deepgram project with amount, units, order type, creation and expiry date. Returns at most Limit orders and cannot page further. Use deepgram_list_balances for the credit that is left. Needs an admin or owner key. Read-only.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const calculateGeoDistanceAction = createAction({
     displayName: 'Calculate Geo Distance',
     description: 'Get the travel distance and time between two addresses.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Return the route distance in kilometres and the estimated travel time between two addresses or places for a travel mode (driving, walking, bicycling, transit). This is a route distance, not a straight line. Read-only and safe to retry.',
         idempotent: true,

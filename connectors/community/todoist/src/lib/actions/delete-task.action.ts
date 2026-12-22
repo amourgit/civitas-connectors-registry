@@ -10,7 +10,7 @@ export const todoistDeleteTaskAction = createAction({
   displayName: 'Delete Task',
   description: 'Permanently delete a task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Todoist task (and its sub-tasks) by task_id. This is destructive and not recoverable via the API — prefer Complete Task when the work is simply done, since completing preserves history. Resolve the ID via Find Task or Filter Tasks first. Idempotent: deleting an already-deleted task is treated as success.',
     idempotent: true,

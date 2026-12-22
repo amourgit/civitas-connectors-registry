@@ -15,7 +15,7 @@ export const shopifyAiCountUrlRedirects = createAction({
   displayName: 'Count URL Redirects',
   description: 'Count the online store\'s URL redirects, optionally filtered.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Counts the online store\'s URL redirects, optionally filtered with search syntax such as "path:/collections". Shopify stops counting at 10,000 by default; precision is AT_LEAST when it did. Use list_url_redirects to see them. Needs the read_online_store_navigation access scope. Read-only.',
     idempotent: true,

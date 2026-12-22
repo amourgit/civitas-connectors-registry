@@ -22,7 +22,7 @@ export const generatePresentationAi = createAction({
   description: 'Start generating a new presentation from text.',
   audience: 'ai',
   outputSchema: alaiOutputSchemas.generation,
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts generating a new Alai presentation from inputText and creates it with a shareable link. Returns generation_id right away; call Get Generation with it about every 5 seconds until status is "completed" or "failed". The finished job has presentation_id and link_url. Uses Alai AI credits (more slides cost more); max 5 generations at once per user. themeId comes from List Themes, vibeId from List Vibes. Not idempotent: each call creates another presentation, so do not retry a call that returned a generation_id.',
     idempotent: false,
@@ -54,7 +54,7 @@ export const addSlideAi = createAction({
   description: 'Start generating a new slide in an existing presentation.',
   audience: 'ai',
   outputSchema: alaiOutputSchemas.generation,
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts generating one AI slide from slideContext and inserts it into an existing Alai presentation. slideOrder is a 0-based position; omit it to append. Returns generation_id right away; call Get Generation with it about every 5 seconds until status is "completed" or "failed". The job\'s slide_id is the new slide (use it with Delete Slide). Uses AI credits. Not idempotent: each call adds another slide.',
     idempotent: false,
@@ -90,7 +90,7 @@ export const exportPresentationAi = createAction({
   description: 'Start exporting a presentation as link, PDF and/or PowerPoint.',
   audience: 'ai',
   outputSchema: alaiOutputSchemas.generation,
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts an export of an Alai presentation to the given formats: link, pdf, ppt. Returns generation_id right away; call Get Generation with it about every 5 seconds until status is "completed" or "failed". The finished job has link_url, pdf_url and ppt_url (signed, valid about 24 hours); a format with formats.<name>.status "failed" did not export. Not idempotent: each call starts a new export job (repeating it is harmless but wasteful).',
     idempotent: false,
@@ -117,7 +117,7 @@ export const generateSpeakerNotesAi = createAction({
   description: 'Start generating speaker notes for a presentation.',
   audience: 'ai',
   outputSchema: alaiOutputSchemas.generation,
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts AI speaker-notes generation for an Alai presentation, for all slides or only slideIds. Returns generation_id right away; call Get Generation with it about every 5 seconds until status is "completed" or "failed". The finished job has transcripts (slide_id, slide_order, title, content), which also give you slide IDs. Uses AI credits per slide. Not idempotent: each call uses credits again.',
     idempotent: false,

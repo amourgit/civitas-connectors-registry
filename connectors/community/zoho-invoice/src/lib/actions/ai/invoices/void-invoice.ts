@@ -13,7 +13,7 @@ export const voidInvoiceAction = createAction({
 	description: 'Marks an invoice as void.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Voids an invoice so it no longer counts towards receivables; the record is kept and can be returned to draft with Mark Invoice as Draft. Use List Invoices to find the ID.',
 		idempotent: true,

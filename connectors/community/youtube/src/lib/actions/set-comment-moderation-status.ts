@@ -13,7 +13,7 @@ export const youtubeSetCommentModerationStatusAction = createAction({
   description:
     'Publish, hold for review, or reject comments on the connected account videos.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the moderation status of one or more comments on videos the authenticated account owns via comments.setModerationStatus. Use it instead of Delete Comment when the comment should be hidden or approved rather than destroyed. Ban Author only applies with the Rejected status and permanently bars that author from the channel, so leave it off unless that is intended; re-applying the same status is a no-op.',
     idempotent: true,

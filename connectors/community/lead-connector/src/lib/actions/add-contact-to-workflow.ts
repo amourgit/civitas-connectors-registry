@@ -10,7 +10,7 @@ export const addContactToWorkflowAction = createAction({
   displayName: 'Add Contact to Workflow',
   description: 'Add an existing contact to a workflow.',
   audience: 'both',
-  aiMetadata: { description: 'Enrolls an existing GoHighLevel/LeadConnector contact into an automation workflow by contact ID and workflow ID. Use to trigger a workflow sequence for a known contact. Not idempotent — each call re-enrolls the contact.', idempotent: false },
+  usageHints: { description: 'Enrolls an existing GoHighLevel/LeadConnector contact into an automation workflow by contact ID and workflow ID. Use to trigger a workflow sequence for a known contact. Not idempotent — each call re-enrolls the contact.', idempotent: false },
   props: {
     contact: leadConnectorProps.contact({ required: true }),
     workflow: Property.Dropdown({

@@ -12,7 +12,7 @@ export const getCommentsAction = createAction({
   displayName: 'Get File Comments',
   description: 'Lists the comments on a Figma file, optionally only unresolved ones or ones after a date.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all comments on a Figma file (file URL or key) under response_body.comments; each has id, message, parent_id (empty for top-level), user, created_at, resolved_at and client_meta.node_id. Filters: Unresolved Only, Created After. Use the id with Post File Comment (reply), Delete Comment or the reaction actions. Read-only and idempotent.',
     idempotent: true,

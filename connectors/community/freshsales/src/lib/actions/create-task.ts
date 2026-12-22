@@ -13,7 +13,7 @@ export const createTask = createAction({
   description: 'Create a task linked to a contact, account or deal',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Freshsales task linked to a contact, account or deal (Related To + Related Record ID) with a due date and owner. Returns the task with its ID. Not idempotent: each call creates a new task.',
     idempotent: false,

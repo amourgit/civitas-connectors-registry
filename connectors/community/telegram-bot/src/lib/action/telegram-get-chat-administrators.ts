@@ -11,7 +11,7 @@ export const telegramGetChatAdministrators = createAction({
   displayName: 'Get Chat Administrators',
   description: 'List the administrators of a Telegram chat.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the administrators of a chat by chat_id (a numeric id or @channelusername) — each admin's user, status (creator/administrator), and granted rights. Use to discover who can moderate a chat, or to find a user_id before checking one member with telegram_get_chat_member. Returns an empty list for private chats. Read-only.",
     idempotent: true,

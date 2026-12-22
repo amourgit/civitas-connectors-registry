@@ -12,7 +12,7 @@ export const zendeskSearchTicketTriggers = createAction({
   description: 'Search ticket triggers by title.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds ticket triggers whose title matches the query. Requires an admin.',
     idempotent: true,

@@ -17,7 +17,7 @@ export const getCustomField = createAction({
   description: 'Read one custom field definition by id.',
   audience: 'ai',
   outputSchema: customFieldActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads a single custom field definition, returning its name, type and the board it belongs to. Use it to confirm a field type before writing a value, since Set Card Custom Field Value needs a different body per type. Use List Board Custom Fields when only the board is known. Read-only and idempotent.',
     idempotent: true,

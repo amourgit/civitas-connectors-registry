@@ -1,6 +1,6 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
-export const letsCalendarAuth = PieceAuth.CustomAuth({
+export const letsCalendarAuth = ConnectorAuth.CustomAuth({
   displayName: 'API Key',
   description: "Authenticate with your Let's Calendar API Key",
   props: {

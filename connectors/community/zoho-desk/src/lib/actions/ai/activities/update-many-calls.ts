@@ -15,7 +15,7 @@ export const zohoDeskUpdateManyCallsAction = createAction({
 	description: 'Sets one field to the same value on several calls.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Sets one field (by API name) to the same value on several calls at once.',
 		idempotent: true,
 	},

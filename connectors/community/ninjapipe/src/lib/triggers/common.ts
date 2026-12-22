@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, Store } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, Store } from '@civitas/connector-sdk';
 import { DedupeStrategy, HttpMethod, Polling } from '@civitas/connector-common';
 import { ninjapipeAuth } from '../auth';
 import { NinjaPipeRecord, ninjapipeClient } from '../common/client';
@@ -56,7 +56,7 @@ async function fetchSince({
   field,
   lastFetchEpochMS,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof ninjapipeAuth>;
+  auth: CredentialValueForAuthProperty<typeof ninjapipeAuth>;
   path: string;
   field: TimestampField;
   lastFetchEpochMS: number;
@@ -84,7 +84,7 @@ async function fetchSince({
   return records;
 }
 
-function buildPolling({ path, field }: { path: string; field: TimestampField }): Polling<AppConnectionValueForAuthProperty<typeof ninjapipeAuth>, Record<string, never>> {
+function buildPolling({ path, field }: { path: string; field: TimestampField }): Polling<CredentialValueForAuthProperty<typeof ninjapipeAuth>, Record<string, never>> {
   return {
     strategy: DedupeStrategy.TIMEBASED,
     items: async ({ auth, store, lastFetchEpochMS }) => {
@@ -94,7 +94,7 @@ function buildPolling({ path, field }: { path: string; field: TimestampField }):
   };
 }
 
-function buildProjectTasksPolling({ field }: { field: TimestampField }): Polling<AppConnectionValueForAuthProperty<typeof ninjapipeAuth>, { projectId: string }> {
+function buildProjectTasksPolling({ field }: { field: TimestampField }): Polling<CredentialValueForAuthProperty<typeof ninjapipeAuth>, { projectId: string }> {
   return {
     strategy: DedupeStrategy.TIMEBASED,
     items: async ({ auth, store, propsValue, lastFetchEpochMS }) => {

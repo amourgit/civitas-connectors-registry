@@ -1,23 +1,22 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { sendText } from './lib/actions/send/text';
 import { send_iMessage } from './lib/actions/send/imessage';
 
-export const contiguityAuth = PieceAuth.SecretText({
+export const contiguityAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: 'Authenticate with the Contiguity API using a revocable key. Create one at console.contiguity.com/dashboard/tokens',
 });
 
-export const contiguity = createPiece({
+export const contiguity = createConnector({
   displayName: 'Contiguity',
   description: 'Communications for what you\'re building',
   auth: contiguityAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/contiguity.png',
   authors: ["Owlcept","Ozak93","kishanprmr","MoShizzle","abuaboud","Contiguity"],
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   actions: [
     sendText,
     send_iMessage,

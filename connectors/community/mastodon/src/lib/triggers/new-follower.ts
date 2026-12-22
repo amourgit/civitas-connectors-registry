@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   MarkdownVariant,
   Property,
@@ -20,7 +20,7 @@ const props = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof mastodonAuth>,
+  CredentialValueForAuthProperty<typeof mastodonAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.LAST_ITEM,
@@ -41,7 +41,7 @@ export const newFollower = createTrigger({
   classification: 'READ',
   displayName: 'New Follower',
   description: 'Triggers when someone starts following your account.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per new follow notification of the connected account; the payload is the notification, and its account field is the new follower (use its id with Follow Account to follow back). Pending follow requests on a locked account do not fire until accepted.',
   },

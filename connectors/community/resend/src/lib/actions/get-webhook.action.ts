@@ -13,7 +13,7 @@ export const getWebhook = createAction({
   outputSchema: getWebhookOutputSchema,
   description: 'Retrieve a single webhook by its ID',
   audience: 'ai',
-  aiMetadata: { description: 'Retrieves the endpoint URL, status, and subscribed event types of a single webhook by its ID. Use List Webhooks to find the ID. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Retrieves the endpoint URL, status, and subscribed event types of a single webhook by its ID. Use List Webhooks to find the ID. Read-only and idempotent.', idempotent: true },
   props: {
     webhook_id: resendProps.webhookId,
   },

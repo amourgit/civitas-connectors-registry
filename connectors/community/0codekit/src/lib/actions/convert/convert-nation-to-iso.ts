@@ -10,7 +10,7 @@ export const convertNationToIsoAction = createAction({
     displayName: 'Convert Nation to ISO',
     description: 'Get the ISO country code for an English country name.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Return the ISO country code for a country name written in English, such as Germany. Use "Convert ISO to Nation" for the reverse direction. Read-only and safe to retry.',
         idempotent: true,

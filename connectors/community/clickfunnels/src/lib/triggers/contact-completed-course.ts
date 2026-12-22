@@ -11,7 +11,7 @@ export const contactCompletedCourse = createTrigger({
   name: 'contactCompletedCourse',
   displayName: MODULE_NAME,
   description: 'Triggers when a contact completes a course.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a contact completes a course in the selected ClickFunnels workspace, representing the enrollment reaching completed status. Delivers the enrollment payload.',
   },

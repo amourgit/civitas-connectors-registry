@@ -14,7 +14,7 @@ export const getSpaceCalendarAction = createAction({
   description: 'Lists the calendar events (dated items and tasks) of a workspace.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the dated items and tasks the connected user can access in one Podio workspace, in a date range; tasks that belong to other workspaces or to no workspace are left out. The space id comes from Get Space or List Org Spaces.',
     idempotent: true,

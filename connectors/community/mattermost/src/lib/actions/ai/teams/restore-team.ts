@@ -13,7 +13,7 @@ export const restoreTeamAction = createAction({
   description: 'Restores a team that was archived.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Brings back a team archived with Archive Team, with its channels and members. Needs the manage_team permission.',
     idempotent: false,

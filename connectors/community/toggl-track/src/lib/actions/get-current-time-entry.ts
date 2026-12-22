@@ -12,7 +12,7 @@ export const getCurrentTimeEntry = createAction({
   displayName: 'Get Current Time Entry',
   description: 'Get the time entry that is running right now, if any.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the running time entry with running = true, or { running: false } when no timer runs. On Toggl 2.0 only the given workspace is checked. Read-only.',
     idempotent: true,

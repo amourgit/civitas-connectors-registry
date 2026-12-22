@@ -11,7 +11,7 @@ export const markConversationRead = createAction({
   displayName: 'Mark Conversation as Read',
   description: 'Mark a direct-message conversation as read.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks a direct-message conversation of the connected account as read. Get the conversation ID from List Conversations. Safe to retry. Returns the updated conversation.',
     idempotent: true,

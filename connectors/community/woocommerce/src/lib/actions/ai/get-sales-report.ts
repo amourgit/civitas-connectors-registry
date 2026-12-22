@@ -11,7 +11,7 @@ export const wooAiGetSalesReport = createAction({
   displayName: 'Get Sales Report',
   description: 'Get sales totals for a period or date range.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns store sales totals (gross and net sales, orders, items, tax, shipping, refunds, discounts) for a preset period or a custom date range, plus a per-day or per-month breakdown. Give either a period or both dates, not both; with neither, the current week is used. For best-selling products use get_top_sellers_report; for order counts by status use get_order_totals_report.',
     idempotent: true,

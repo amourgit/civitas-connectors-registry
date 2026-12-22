@@ -13,7 +13,7 @@ export const createInviteAction = createAction({
   displayName: 'Create Invite',
   description: 'Creates a Discourse invite link, optionally emailed to someone.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a Discourse invite. With an Email and Skip Email off, Discourse sends a real invitation email to that address, so only do this for people who asked to be invited. Without an email it returns a shareable link usable Max Redemptions times. Can add the invitee to groups and open a topic. Each call creates a new invite.',
     idempotent: false,

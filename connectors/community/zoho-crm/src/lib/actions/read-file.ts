@@ -9,7 +9,7 @@ export const readFile = createAction({
   displayName: 'Read File',
   description: 'Downloads a file from Zoho CRM, such as a data backup.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads the binary content of a Zoho CRM file (e.g. a data backup or bulk-read result) from its full https URL and returns it as a stored file. Only URLs on the connection\'s own Zoho API host under /crm/ or its data centre\'s download host are accepted, because the token is sent with the request. The file size limit of this Activepieces deployment applies. Read-only and idempotent.',
     idempotent: true,

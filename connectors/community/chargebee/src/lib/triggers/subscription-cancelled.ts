@@ -11,7 +11,7 @@ export const subscriptionCancelled = createTrigger({
   displayName: 'Subscription Cancelled',
   description:
     'Triggers when a subscription is cancelled.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when Chargebee records a subscription_cancelled event — a subscription has been cancelled (immediately or at end of term). The payload carries the cancelled subscription with its customer and invoice. Only deliveries carrying the per-trigger basic-auth credentials created on enable are accepted; Chargebee allows at most 5 webhook endpoints per site, and each enabled trigger uses one.',
   },

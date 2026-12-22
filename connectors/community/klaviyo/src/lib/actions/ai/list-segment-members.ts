@@ -11,7 +11,7 @@ export const listSegmentMembersAi = createAction({
   displayName: 'List Segment Members',
   description: 'List the profiles in a Klaviyo segment, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the profiles that belong to one Klaviyo segment, with the time each joined (joined_group_at), optionally only those with an exact email or joined after a date-time. Find the segment ID with List Segments. Pass next_cursor back as cursor for more. Read-only and idempotent.',
     idempotent: true,
   },

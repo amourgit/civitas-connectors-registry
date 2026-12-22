@@ -51,7 +51,7 @@ export const listGroups = createAction({
   displayName: 'List Groups',
   description: 'List groups (companies, teams...) of one group type.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists PostHog groups (group analytics entities such as companies) of one group type. groupTypeIndex is 0-4, the index of the group type set up in the project (e.g. 0 = company). Optional search matches group key or name. Returns groupKey, properties and createdAt, plus hasMore/nextCursor; pass nextCursor back as cursor for the next page. Empty when the project has no group analytics. Read-only.',
     idempotent: true,
   },

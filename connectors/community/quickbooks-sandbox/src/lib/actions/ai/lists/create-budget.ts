@@ -13,7 +13,7 @@ export const createBudgetAction = createAction({
 	description: 'Creates a budget with per-account amounts.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a budget for a date range with planned amounts per account and period; account ids come from List Accounts. Needs QuickBooks Online Plus or Advanced. Not idempotent: each call creates a new budget.',
 		idempotent: false,

@@ -13,7 +13,7 @@ export const createListItemAction = createAction({
   displayName: 'Create List Item',
   description: 'Creates a new item in a list.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Adds a new item (row) to a SharePoint list on a given site, setting the list column field values you provide. Use to record a new entry in an existing list. Not idempotent: each call appends another item, so repeating it creates duplicates.',
     idempotent: false,
   },

@@ -11,7 +11,7 @@ export const initiateCallAction = createAction({
     displayName: 'Initiate Call',
     description: "Ring a user's device and connect it to a number.",
     audience: 'both',
-    aiMetadata: { description: 'Places an outbound (click-to-call) phone call from a specific ConnectUC device/extension to a destination number, under the given domain and subscriber. Use when an agent needs to ring a user\'s device and connect it to a phone number. Not idempotent: each call starts a new outbound call.', idempotent: false },
+    usageHints: { description: 'Places an outbound (click-to-call) phone call from a specific ConnectUC device/extension to a destination number, under the given domain and subscriber. Use when an agent needs to ring a user\'s device and connect it to a phone number. Not idempotent: each call starts a new outbound call.', idempotent: false },
     props: {
         domain: domainProp(),
         user: subscriberUuidProp({ description: 'The user placing the call.' }),

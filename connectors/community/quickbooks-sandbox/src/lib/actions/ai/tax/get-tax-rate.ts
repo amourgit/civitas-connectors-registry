@@ -12,7 +12,7 @@ export const getTaxRateAction = createAction({
 	description: 'Gets one tax rate by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Reads one tax rate with its percentage and tax agency. Get the id from List Tax Rates or Create Tax Code (TaxRateDetails[].TaxRateId).',
 		idempotent: true,
 	},

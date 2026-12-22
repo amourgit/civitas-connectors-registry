@@ -13,7 +13,7 @@ export const mauticListFieldsAction = createAction({
 	description: 'Lists Mautic fields.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the custom and core fields of contacts or companies with alias, type and options. The aliases are the keys for contact and company field values. Page with Start and Limit; the response has the total count.',
 		idempotent: true,

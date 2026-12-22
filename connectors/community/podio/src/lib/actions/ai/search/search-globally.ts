@@ -14,7 +14,7 @@ export const searchGloballyAction = createAction({
   description: 'Searches everything the user can see in Podio.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the conversations, profiles, statuses, items, files and tasks the user can see across Podio, most recently updated first, up to 20 per call. Use Search In Organization, Search In Space or Search In App to narrow the scope, or Search Globally With Statuses to search only statuses.',
     idempotent: true,

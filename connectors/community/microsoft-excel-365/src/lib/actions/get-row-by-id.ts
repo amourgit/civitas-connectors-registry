@@ -13,7 +13,7 @@ export const getRowAction = createAction({
   displayName: 'Get Table Row',
   description: 'Retrieve a table row by its position.',
   audience: 'both',
-  aiMetadata: { description: 'Retrieve the full contents of a single table row by its zero-based index within the table. Pick this when you already know the row position; use Find Row instead to locate a row by a column value. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Retrieve the full contents of a single table row by its zero-based index within the table. Pick this when you already know the row position; use Find Row instead to locate a row by a column value. Read-only and idempotent.', idempotent: true },
   propertyGroups: [
     {
       key: 'workbook',

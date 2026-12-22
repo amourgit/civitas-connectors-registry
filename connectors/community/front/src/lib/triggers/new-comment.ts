@@ -19,7 +19,7 @@ export const newComment = createTrigger({
   name: 'newComment',
   displayName: 'New Comment',
   description: 'Fires when a new comment is posted on a conversation in Front.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a teammate posts an internal comment on the selected Front conversation. Represents private team-only notes (not customer-facing replies) and emits the comment event with its body, author, and parent conversation, enabling an agent to react to internal discussion on a thread.',
   },
@@ -216,10 +216,10 @@ export const newComment = createTrigger({
     return await frontEventPoller.test({ auth: context.auth, filter: buildFilter(context.propsValue) });
   },
   async onEnable(context) {
-    await frontEventPoller.onEnable({ auth: context.auth, store: context.store, filter: buildFilter(context.propsValue), isRepublish: context.isRepublish });
+    await frontEventPoller.onEnable({ auth: context.auth, store: context.store, filter: buildFilter(context.propsValue), isResubscribe: context.isResubscribe });
   },
   async onDisable(context) {
-    await frontEventPoller.onDisable({ store: context.store, isRepublish: context.isRepublish });
+    await frontEventPoller.onDisable({ store: context.store, isResubscribe: context.isResubscribe });
   },
   async run(context) {
     return await frontEventPoller.poll({ auth: context.auth, store: context.store, filter: buildFilter(context.propsValue) });

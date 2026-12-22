@@ -11,7 +11,7 @@ export const updateLead = createAction({
     displayName: 'Update Lead',
     description: 'Updates a lead.',
     audience: 'human',
-    aiMetadata: { description: 'Update fields on an existing Lead selected by its ID; only the fields you provide are changed and the Lead must already exist. Use Create Lead to add a new one; this does not convert the Lead.', idempotent: false },
+    usageHints: { description: 'Update fields on an existing Lead selected by its ID; only the fields you provide are changed and the Lead must already exist. Use Create Lead to add a new one; this does not convert the Lead.', idempotent: false },
     outputSchema: successOutputSchema,
     propertyGroups: [
         { key: 'lead', display: 'section', label: 'Lead to Update', icon: 'tag', props: ['lead_id'] },

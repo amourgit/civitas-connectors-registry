@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import {
 	webSearch,
 	searchNews,
@@ -7,20 +7,19 @@ import {
 	crawlWebsite,
 	extractDocument,
 } from './lib/actions';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { dumplingAuth } from './lib/auth';
 
 const DUMPLING_BASE_URL = 'https://app.dumplingai.com/api/v1';
 
-export const dumplingAi = createPiece({
+export const dumplingAi = createConnector({
 	displayName: 'Dumpling AI',
 	description: 'Transform unstructured website content into clean, AI-ready data',
 	auth: dumplingAuth,
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/dumpling-ai.png',
 	authors: ['neo773'],
-	categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE, PieceCategory.PRODUCTIVITY],
+	categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE, ConnectorCategory.PRODUCTIVITY],
 	actions: [
 		webSearch,
 		searchNews,

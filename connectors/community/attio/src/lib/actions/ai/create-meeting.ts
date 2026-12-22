@@ -13,7 +13,7 @@ export const attioCreateMeetingAction = createAction({
 	description: 'Creates a meeting with participants and linked records.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a meeting, e.g. to log an external call before attaching a recording with Create Call Recording. Not idempotent: repeated calls create duplicates.',
 		idempotent: false,
 	},

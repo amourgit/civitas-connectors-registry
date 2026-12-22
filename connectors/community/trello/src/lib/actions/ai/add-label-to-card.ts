@@ -17,7 +17,7 @@ export const addLabelToCard = createAction({
   description: 'Attach an existing label to a Trello card.',
   audience: 'ai',
   outputSchema: addLabelToCardActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Attaches an existing board label to a Trello card. Obtain card_id from Search Cards and label_id from List Board Labels (or Create Board Label). Re-attaching an already-present label converges to the same label set, so it is idempotent.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const biginCreateCompanyAi = createAction({
   description: 'Create a new company in Bigin.',
   audience: 'ai',
   outputSchema: biginOutputSchemas.aiCreateResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new company (Accounts record) in Bigin. Company Name is required. Not idempotent: each call creates a new company, so search first to avoid duplicates. Returns the new id and the saved record.',
     idempotent: false,

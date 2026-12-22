@@ -12,7 +12,7 @@ export const getWorkspace = createAction({
   displayName: 'Get Workspace',
   description: 'Get the details of a workspace.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one workspace by ID. On Toggl 2.0 only id, name, organization ID, and currency are filled. Read-only.',
     idempotent: true,

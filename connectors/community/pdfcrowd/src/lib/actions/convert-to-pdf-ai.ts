@@ -9,7 +9,7 @@ export const convertToPdfAiAction = createAction({
   description: 'Convert a web page URL or an HTML string to a PDF file.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Converts either a public web page (URL) or an HTML string into a PDF file with Pdfcrowd. Give exactly one of URL or HTML. Optional page size, orientation, one margin applied to all sides, and header/footer HTML (use <span class="pdfcrowd-page-number"></span> and <span class="pdfcrowd-page-count"></span> for page numbers). Returns the PDF as a file reference plus page count and remaining credits. Each call is a fresh conversion that creates a new file and consumes Pdfcrowd credits.',
     idempotent: false,

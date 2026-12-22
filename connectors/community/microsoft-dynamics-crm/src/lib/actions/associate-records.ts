@@ -12,7 +12,7 @@ export const associateRecordsAction = createAction({
   displayName: 'Associate Records',
   description: 'Links two records through a one-to-many or many-to-many relationship.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Links two Dynamics 365 records through a collection relationship. A repeated many-to-many link fails as a duplicate.',
     idempotent: false,
   },

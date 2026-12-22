@@ -13,7 +13,7 @@ export const moxieListTasksAction = createAction({
   displayName: 'List Tasks',
   description: 'List tasks, optionally filtered by project, client, stage or archived state.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Moxie tasks filtered by any mix of project id, client id, stage id and archived state; with no filters it returns every active task (archived ones only when Archived is Yes). Use to review the work on a project or find tasks in a given stage; use Search Tasks to match by name. Read-only and idempotent.',
     idempotent: true,

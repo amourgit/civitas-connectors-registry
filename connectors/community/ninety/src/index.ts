@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { ninetyAuth } from './lib/auth';
 import { createIssue } from './lib/actions/create-issue';
 import { createMilestone } from './lib/actions/create-milestone';
@@ -19,14 +19,13 @@ import { newIssue } from './lib/triggers/new-issue';
 import { newRock } from './lib/triggers/new-rock';
 import { newTodo } from './lib/triggers/new-todo';
 
-export const ninety = createPiece({
+export const ninety = createConnector({
   displayName: 'Ninety',
   description:
     'Run the EOS operating system in Ninety: to-dos, issues, rocks, milestones and the scorecard',
   auth: ninetyAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/ninety.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ['OdaiAhmed99'],
   actions: [
     createTodo,

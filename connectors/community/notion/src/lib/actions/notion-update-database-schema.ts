@@ -12,7 +12,7 @@ export const notionUpdateDatabaseSchema = createAction({
   description:
     "Updates a Notion database's title and/or column schema (add, rename, retype, or remove properties) by id.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Updates a database's title or column schema (add/rename/retype/remove properties) by id. Use to edit a database's STRUCTURE; to add a ROW use notion_create_database_item instead. Resolve database_id via notion_search. WARNING: removing or renaming a column is destructive to its existing row data. Safe to retry — re-applying the same schema converges.",
     idempotent: true,

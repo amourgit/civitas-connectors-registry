@@ -4,7 +4,7 @@ import {
     pollingHelper,
 } from '@civitas/connector-common';
 import {
-    AppConnectionValueForAuthProperty,
+    CredentialValueForAuthProperty,
     createTrigger,
     StaticPropsValue,
     TriggerStrategy,
@@ -20,7 +20,7 @@ const props = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof microsoft365PlannerAuth>,
+  CredentialValueForAuthProperty<typeof microsoft365PlannerAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -46,7 +46,7 @@ export const newTaskCreatedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Task Created',
   description: 'Triggers when a new Task is created in Microsoft 365 Planner.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new task is created within a specified Planner plan. Polls periodically and emits each newly created task for the configured plan.',
   },
   props,

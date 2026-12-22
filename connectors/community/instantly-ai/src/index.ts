@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { createCampaignAction } from './lib/actions/create-campaign';
 import { createLeadListAction } from './lib/actions/create-lead-list';
@@ -12,13 +12,12 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 import { BASE_URL } from './lib/common/client';
 import { instantlyAiAuth } from './lib/auth';
 
-export const instantlyAi = createPiece({
+export const instantlyAi = createConnector({
   displayName: 'Instantly.ai',
   description: 'Powerful cold email outreach and lead engagement platform.',
   auth: instantlyAiAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/instantly-ai.png',
-  categories: [PieceCategory.MARKETING, PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.MARKETING, ConnectorCategory.SALES_AND_CRM],
   authors: [],
   actions: [
     createCampaignAction,

@@ -11,7 +11,7 @@ export const campaignLinkClickedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Campaign Link Click',
 	description: 'Triggers once per contact and link when a campaign link is clicked.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a contact clicks a tracked link inside a sent campaign email, firing only once per unique link per contact. Represents the click event with the contact and the campaign that contained the link.',
 	},
 	outputSchema: campaignLinkClickedTriggerOutputSchema,

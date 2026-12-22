@@ -5,8 +5,8 @@ import {
     pollingHelper,
 } from '@civitas/connector-common';
 import {
-    AppConnectionValueForAuthProperty,
-    PiecePropValueSchema,
+    CredentialValueForAuthProperty,
+    ConnectorPropValueSchema,
     Property,
     StaticPropsValue,
     TriggerStrategy,
@@ -39,7 +39,7 @@ const props = {
     }),
 };
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof cloudinaryAuth>, StaticPropsValue<typeof props>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof cloudinaryAuth>, StaticPropsValue<typeof props>> = {
     strategy: DedupeStrategy.TIMEBASED,
     items: async ({ auth, propsValue, lastFetchEpochMS }) => {
         const resourceType = propsValue.resource_type || 'image';
@@ -81,7 +81,7 @@ export const newTagAddedToAsset = createTrigger({
     classification: 'READ',
     displayName: 'New Tag Added to Asset',
     description: 'Triggers when a tag is added to an asset in Cloudinary.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when an existing Cloudinary asset has its tags updated, detected via the asset tags-updated timestamp, optionally scoped to a resource type and folder. Each event represents one asset whose tags changed.',
     },
     props,

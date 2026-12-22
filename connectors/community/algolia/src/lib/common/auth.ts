@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { tryCatch } from '@civitas/connector-sdk';
 
 import { validateAlgoliaAuth } from './client';
@@ -17,7 +17,7 @@ function describeValidationError(message: string): string {
   return message;
 }
 
-export const algoliaAuth = PieceAuth.CustomAuth({
+export const algoliaAuth = ConnectorAuth.CustomAuth({
   displayName: 'Connection',
   description: `Authenticate with your Algolia Application ID and API key.
 
@@ -35,7 +35,7 @@ This piece needs the ACLs listIndexes, search, browse, settings, addObject and d
       description: 'Your Algolia application ID.',
       required: true,
     }),
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'An Algolia API key with index browsing and record write permissions.',
       required: true,

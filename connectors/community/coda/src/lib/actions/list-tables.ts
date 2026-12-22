@@ -11,7 +11,7 @@ export const listTablesAction = createAction({
 	displayName: 'List Tables',
 	description: 'Lists the tables in a doc, sorted by name.',
 	audience: 'human',
-	aiMetadata: { description: 'List the tables in a Coda doc, up to a caller-specified maximum, returning each table reference. Use to discover available tables and their IDs before reading or writing rows. Read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'List the tables in a Coda doc, up to a caller-specified maximum, returning each table reference. Use to discover available tables and their IDs before reading or writing rows. Read-only and idempotent.', idempotent: true },
 	props: {
 		docId: docIdDropdown,
 		max: Property.Number({

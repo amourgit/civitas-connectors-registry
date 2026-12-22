@@ -17,7 +17,7 @@ export const newPost = createTrigger({
   classification: 'READ',
   displayName: 'New Beamer Post',
   description: 'Triggers when new post is found in your beamer account',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new post is published in the connected Beamer account, delivered via a Beamer webhook integration. Represents a freshly created announcement or changelog entry.',
   },
   props: {

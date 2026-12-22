@@ -12,7 +12,7 @@ export const listContacts = createAction({
 	displayName: 'List Contacts',
 	description: 'List contacts in a Brevo account, optionally filtered by list, segment, or modification date.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists Brevo contacts, optionally filtered by list membership, segment, creation date, or last modification date, with pagination and sort control. Use this to discover contacts matching criteria before acting on them with other contact actions. List and segment filters are mutually exclusive per Brevo. Read-only and idempotent.',
 		idempotent: true,

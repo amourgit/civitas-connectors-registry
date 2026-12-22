@@ -1,6 +1,6 @@
-import { PieceAuth } from "@civitas/connector-sdk";
+import { ConnectorAuth } from "@civitas/connector-sdk";
 
-export const influencersClubAuth = PieceAuth.SecretText({
+export const influencersClubAuth = ConnectorAuth.SecretText({
   displayName: "Influencers Club API Key",
   description: "API Key for Influencers Club",
   required: true,

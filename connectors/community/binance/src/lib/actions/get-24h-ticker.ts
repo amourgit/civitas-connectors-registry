@@ -10,7 +10,7 @@ export const get24hTicker = createAction({
   displayName: 'Get 24h Ticker Stats',
   description: 'Get 24-hour price change, high, low, volume and best bid/ask for a Binance spot trading pair.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets rolling 24-hour statistics for one Binance spot pair such as BTCUSDT. The Full detail level (default) returns price change and percent, weighted average, previous close, best bid/ask, open/high/low/last price, volumes and trade count; Mini returns only open/high/low/last price, volumes and trade count. Use for a daily market summary; use Get Price Change (Rolling Window) for any other window from 1 minute to 7 days. Prices and volumes are exact decimal strings. Read-only and idempotent.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const listCustomerProperties = createAction({
   displayName: 'List Customer Properties',
   description: 'Lists the custom customer property definitions.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the custom customer property definitions of the Help Scout account: slug, name, type (text, number, url, date, dropdown) and dropdown options. Use to learn valid slugs and values before Update Customer Properties. Read-only and idempotent.',
     idempotent: true,

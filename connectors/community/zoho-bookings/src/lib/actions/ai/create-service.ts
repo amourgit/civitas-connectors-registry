@@ -13,7 +13,7 @@ export const zohoBookingsCreateServiceAction = createAction({
 	description: 'Create a one-on-one or resource service in a workspace.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Create a one-on-one or resource-booking service in a workspace (group and collective services are not supported). Returns the new service ID. Not idempotent.',
 		idempotent: false,

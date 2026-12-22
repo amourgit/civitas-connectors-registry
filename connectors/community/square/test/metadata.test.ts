@@ -13,11 +13,11 @@ describe('piece metadata', () => {
     expect(triggers.map((trigger) => trigger.name).sort()).toEqual(['customer_updated', 'new_customer', 'new_order', 'new_payment', 'order_updated']);
   });
 
-  test.each(handWritten.map((action) => [action.name, action]))('%s declares audience, classification, aiMetadata and outputSchema', (_name, action) => {
+  test.each(handWritten.map((action) => [action.name, action]))('%s declares audience, classification, usageHints and outputSchema', (_name, action) => {
     expect(['both', 'ai', 'human']).toContain(action.audience);
     expect(['READ', 'SEARCH', 'WRITE', 'DESTRUCTIVE']).toContain(action.classification);
-    expect(action.aiMetadata?.description?.length ?? 0).toBeGreaterThan(60);
-    expect(typeof action.aiMetadata?.idempotent).toBe('boolean');
+    expect(action.usageHints?.description?.length ?? 0).toBeGreaterThan(60);
+    expect(typeof action.usageHints?.idempotent).toBe('boolean');
     expect(action.outputSchema?.fields.length).toBeGreaterThan(0);
   });
 
@@ -50,10 +50,10 @@ describe('piece metadata', () => {
     }
   });
 
-  test('triggers are READ with aiMetadata and an output schema', () => {
+  test('triggers are READ with usageHints and an output schema', () => {
     for (const trigger of triggers) {
       expect(trigger.classification).toBe('READ');
-      expect(trigger.aiMetadata?.description?.length ?? 0).toBeGreaterThan(40);
+      expect(trigger.usageHints?.description?.length ?? 0).toBeGreaterThan(40);
       expect(trigger.outputSchema?.fields.length).toBeGreaterThan(0);
     }
   });

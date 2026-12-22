@@ -21,10 +21,10 @@ const NEW_CONFIG: ContactPollConfig = {
 };
 
 describe('trigger metadata', () => {
-  test('every trigger is READ with aiMetadata, sampleData and outputSchema', () => {
+  test('every trigger is READ with usageHints, sampleData and outputSchema', () => {
     for (const trigger of [newContactTrigger, updatedContactTrigger, contactUnsubscribedTrigger]) {
       expect(trigger.classification).toBe('READ');
-      expect(trigger.aiMetadata?.description).toBeTruthy();
+      expect(trigger.usageHints?.description).toBeTruthy();
       expect(trigger.sampleData).toBeTruthy();
       expect(trigger.outputSchema?.fields.length).toBeGreaterThan(0);
     }
@@ -35,9 +35,9 @@ describe('trigger metadata', () => {
 describe('contact polling', () => {
   test('onEnable sets the checkpoint to now and keeps it on republish', async () => {
     const { store, data } = memoryStore({});
-    await contactPolling.onEnable({ store, isRepublish: false, config: NEW_CONFIG, now: () => Date.parse('2026-11-10T10:00:00Z') });
+    await contactPolling.onEnable({ store, isResubscribe: false, config: NEW_CONFIG, now: () => Date.parse('2026-11-10T10:00:00Z') });
     expect(data.get('k')).toEqual({ scanned_through: '2026-11-10T10:00:00.000Z', recent: [], enabled_at: '2026-11-10T10:00:00.000Z' });
-    await contactPolling.onEnable({ store, isRepublish: true, config: NEW_CONFIG, now: () => Date.parse('2026-11-11T10:00:00Z') });
+    await contactPolling.onEnable({ store, isResubscribe: true, config: NEW_CONFIG, now: () => Date.parse('2026-11-11T10:00:00Z') });
     expect(data.get('k')).toEqual({ scanned_through: '2026-11-10T10:00:00.000Z', recent: [], enabled_at: '2026-11-10T10:00:00.000Z' });
   });
 
@@ -290,7 +290,7 @@ describe('contact polling', () => {
 
   test('the first poll after enable does not fire contacts created in the 5 minutes before enable', async () => {
     const { store, data } = memoryStore({});
-    await contactPolling.onEnable({ store, isRepublish: false, config: NEW_CONFIG, now: () => Date.parse('2026-11-10T10:00:00Z') });
+    await contactPolling.onEnable({ store, isResubscribe: false, config: NEW_CONFIG, now: () => Date.parse('2026-11-10T10:00:00Z') });
     const seen = windowedContacts({
       contacts: [
         { contact_id: 'before', created_at: '2026-11-10T09:58:00.000Z' },
@@ -317,7 +317,7 @@ describe('contact polling', () => {
     const initial = { scanned_through: '2026-11-10T09:00:00.000Z', recent: [] };
     const { store, data } = memoryStore({ initial: { cc_new_contact_checkpoint: initial } });
     await newContactTrigger.onDisable(ctx({ propsValue: {}, store }));
-    await newContactTrigger.onEnable({ ...ctx({ propsValue: {}, store }), isRepublish: true });
+    await newContactTrigger.onEnable({ ...ctx({ propsValue: {}, store }), isResubscribe: true });
     expect(data.get('cc_new_contact_checkpoint')).toEqual(initial);
   });
 

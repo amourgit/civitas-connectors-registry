@@ -1,6 +1,6 @@
 import {
   createAction,
-  PieceAuth,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { additionActionOutputSchema } from '../output-schemas';
@@ -10,10 +10,10 @@ export const addition = createAction({
   name: 'addition_math',
   classification: 'READ',
   outputSchema: additionActionOutputSchema,
-  auth: PieceAuth.None(),
+  auth: ConnectorAuth.None(),
   displayName: 'Addition',
   description: 'Add two numbers together.',
-  aiMetadata: { description: 'Compute the sum of exactly two numbers, returning first_number + second_number. Pick this only for a two-operand addition; use the sibling Subtraction, Multiplication, Division, or Modulo actions for other operations, and the Code piece for summing a list or evaluating any multi-term formula. Both operands are required and must be numeric; read-only and idempotent, with no external side effects.', idempotent: true },
+  usageHints: { description: 'Compute the sum of exactly two numbers, returning first_number + second_number. Pick this only for a two-operand addition; use the sibling Subtraction, Multiplication, Division, or Modulo actions for other operations, and the Code piece for summing a list or evaluating any multi-term formula. Both operands are required and must be numeric; read-only and idempotent, with no external side effects.', idempotent: true },
   propertyGroups: [
     {
       key: 'numbers',

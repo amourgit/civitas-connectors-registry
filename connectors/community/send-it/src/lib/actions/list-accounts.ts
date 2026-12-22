@@ -11,7 +11,7 @@ export const listAccounts = createAction({
   displayName: 'List Connected Accounts',
   description: 'Get a list of connected social media accounts',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the social media accounts connected to SendIt (id, platform, username, connectedAt). Use it to see which platform values can be published to before Publish Post or Schedule Post. count is the number returned in this response. Read-only and idempotent.',
     idempotent: true,

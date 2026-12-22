@@ -12,7 +12,7 @@ export const deleteWhiteboardAction = createAction({
 	description: 'Moves a whiteboard to the trash.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes a Confluence whiteboard by ID, moving it to the trash. Not idempotent: deleting again returns an error.',
 		idempotent: false,

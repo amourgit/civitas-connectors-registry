@@ -13,7 +13,7 @@ export const odooSearchRecords = createAction({
   displayName: 'Search Records',
   description: 'Search any Odoo model with a domain and return the chosen fields.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches records of any Odoo model with an Odoo domain and returns the chosen fields (search_read), with sort order and offset paging (has_more / next_offset). Many2one values come back as field (id) plus field_name. Prefer the app-specific find actions (partners, leads, orders, invoices, products, tasks) when they fit. Read-only and idempotent.',
     idempotent: true,

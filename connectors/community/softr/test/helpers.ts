@@ -1,15 +1,15 @@
 import {
 	ActionContext,
-	AppConnectionType,
-	AppConnectionValueForAuthProperty,
-	AuthValidationServerContext,
+	CredentialType,
+	CredentialValueForAuthProperty,
+	ServerContext,
 	createMockActionContext,
 	InputPropertyMap,
 	SecretTextProperty,
 	StaticPropsValue,
 } from '@civitas/connector-sdk';
 
-export const TEST_AUTH: SecretTextConnection = { type: AppConnectionType.SECRET_TEXT, secret_text: 'softr_test_key' };
+export const TEST_AUTH: SecretTextConnection = { type: CredentialType.SECRET_TEXT, secret_text: 'softr_test_key' };
 
 export function runAction({ action, propsValue }: RunActionParams): Promise<unknown> {
 	const base = createMockActionContext<InputPropertyMap>({ propsValue });
@@ -17,12 +17,12 @@ export function runAction({ action, propsValue }: RunActionParams): Promise<unkn
 	return action.run(context);
 }
 
-export function authValidationServerContext(): AuthValidationServerContext {
+export function authValidationServerContext(): ServerContext {
 	const { apiUrl, publicUrl } = createMockActionContext<InputPropertyMap>({ propsValue: {} }).server;
 	return { apiUrl, publicUrl, mintOidcToken: async () => 'test-oidc-token' };
 }
 
-type SecretTextConnection = AppConnectionValueForAuthProperty<SecretTextProperty<true>>;
+type SecretTextConnection = CredentialValueForAuthProperty<SecretTextProperty<true>>;
 
 type SoftrActionContext = ActionContext<SecretTextProperty<true>, InputPropertyMap>;
 

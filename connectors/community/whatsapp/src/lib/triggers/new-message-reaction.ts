@@ -11,7 +11,7 @@ export const newMessageReaction = createTrigger({
 	classification: 'READ',
 	displayName: 'New Message Reaction',
 	description: 'Fires when a customer reacts to one of your messages with an emoji, or removes a reaction.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires once each time a WhatsApp user adds or removes an emoji reaction on a message from the business number. The payload carries the reacted-to message id and the emoji; an empty emoji means the reaction was removed. Use New Incoming Message for every other message type.',
 	},

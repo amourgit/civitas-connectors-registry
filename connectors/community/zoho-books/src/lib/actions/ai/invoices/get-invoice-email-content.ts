@@ -15,7 +15,7 @@ export const getInvoiceEmailContentAction = createAction({
   description: 'Gets the email content of an invoice in Zoho Books.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the email Zoho Books would send for an invoice (recipients, subject, body, sender and email templates), to review or adapt before Email Invoice.',
     idempotent: true,

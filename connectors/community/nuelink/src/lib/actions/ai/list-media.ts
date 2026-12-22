@@ -14,7 +14,7 @@ export const aiListMedia = createAction({
   displayName: 'List Media',
   description: 'Lists the files in a brand\'s Nuelink media library, newest first.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the brand media library (id, name, MIME type, size, dates), newest first, optionally filtered by type. Reuse an item\'s id in the media list of nuelink_create_post instead of uploading the file again with nuelink_upload_file. One page per call with hasMore. Read-only.',
     idempotent: true,

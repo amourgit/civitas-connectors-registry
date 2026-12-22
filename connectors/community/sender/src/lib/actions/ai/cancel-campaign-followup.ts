@@ -13,7 +13,7 @@ export const senderCancelCampaignFollowupAction = createAction({
 	description: 'Cancels the automatic follow-up of a campaign.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Cancels the automatic follow-up email (resent to subscribers who did not open) of a sent campaign that has auto follow-up turned on.',
 		idempotent: true,

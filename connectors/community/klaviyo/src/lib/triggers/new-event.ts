@@ -26,7 +26,7 @@ export const newEventTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Event',
   description: 'Triggers when Klaviyo records a new event for the chosen metric (for example Placed Order or Opened Email). Events whose time is more than 10 minutes before Klaviyo receives them are not caught; when more than 5,000 events land within 10 minutes, back-dated events older than the newest 5,000 are not caught either.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once per new Klaviyo event of the chosen metric, optionally only for one profile, by polling events by their event time with a 10-minute look-back and de-duplicating by event ID. Events back-dated by more than 10 minutes when they reach Klaviyo are not caught; when more than 5,000 events land within 10 minutes, back-dated events older than the newest 5,000 are not caught either.',
   },
   props: {
@@ -64,7 +64,7 @@ export const newEventTrigger = createTrigger({
   },
   type: TriggerStrategy.POLLING,
   async onEnable(context) {
-    if (context.isRepublish && isState(await context.store.get<NewEventState>(STORE_KEY))) {
+    if (context.isResubscribe && isState(await context.store.get<NewEventState>(STORE_KEY))) {
       return;
     }
     const enabledAt = new Date().toISOString();

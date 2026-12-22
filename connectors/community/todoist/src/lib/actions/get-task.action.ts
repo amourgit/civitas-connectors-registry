@@ -11,7 +11,7 @@ export const todoistGetTaskAction = createAction({
   displayName: 'Get Task',
   description: 'Fetch a single task by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches the full current record of one Todoist task by its task_id. Use when you already have an ID (e.g. from a trigger or webhook payload) and need the task\'s up-to-date state. To find a task whose ID you do not yet know, use Find Task or Filter Tasks. Read-only and idempotent.',
     idempotent: true,

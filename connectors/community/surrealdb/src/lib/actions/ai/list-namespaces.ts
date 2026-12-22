@@ -12,7 +12,7 @@ export const listNamespacesAction = createAction({
   description: 'Lists the namespaces on the SurrealDB server.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns every namespace defined on the server. Needs a root-level user; namespace and database users get a permission error. Use List Databases for the databases inside the connection\'s namespace. Read-only.',
     idempotent: true,
   },

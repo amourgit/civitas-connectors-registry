@@ -11,7 +11,7 @@ export const getLinkedAccountCalendarExportByReferenceAction = createAction({
   description: 'Gets how an app or workspace calendar is exported to a linked external calendar account.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the export of one app or workspace calendar to a linked external calendar account: the target calendar, minimum priority and whether tasks are exported. Needs a calendar account linked to the connected Podio user; its id comes from Get Linked Accounts. Use Get Calendar Exports by Reference to see every export of the object.',
     idempotent: true,

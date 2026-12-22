@@ -9,7 +9,7 @@ export const conversationAssigned = createTrigger({
 	classification: 'READ',
 	displayName: 'Conversation Assigned',
 	description: 'Triggers when a conversation is assigned to an admin.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a conversation is assigned to an Intercom admin or teammate, whether manually or via routing rules. Outputs the whole webhook notification (id, topic, created_at); the conversation, with the new parts, is under data.item.',
 	},
 	props: {},

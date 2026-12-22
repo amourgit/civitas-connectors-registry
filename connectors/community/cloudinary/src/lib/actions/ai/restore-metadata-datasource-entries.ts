@@ -13,7 +13,7 @@ export const cloudinaryRestoreMetadataDatasourceEntries = createAction({
   description: 'Restores previously deleted allowed values of a metadata field.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Restores allowed values of an enum or set metadata field that were removed with Delete Metadata Datasource Values, by value external_id. Returns the active values.',
     idempotent: true,

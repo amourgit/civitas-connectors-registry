@@ -9,7 +9,7 @@ export const newWorkspaceTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Member Added',
   description: 'Fires when a new member is added to a workspace',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new member is added to the selected Podio workspace (space), via a member.add webhook on that space. Represents a user gaining access to the workspace.',
   },
   props: {

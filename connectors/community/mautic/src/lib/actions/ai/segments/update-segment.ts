@@ -13,7 +13,7 @@ export const mauticUpdateSegmentAction = createAction({
 	description: 'Updates fields of a Mautic segment.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates an existing segment. Filters, when given, replace the existing filters. Only the fields given are changed.',
 		idempotent: true,

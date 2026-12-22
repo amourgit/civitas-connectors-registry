@@ -31,7 +31,7 @@ export const getCandles = createAction({
   displayName: 'Get Candles (Klines)',
   description: 'Get open, high, low, close and volume candles of a Binance spot trading pair at a chosen interval.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets OHLCV candlesticks (klines) for one Binance spot pair at an interval from 1s to 1M, either the most recent ones (optionally ending at an end time) or those from a start time onwards (optionally up to an end time). Use for price history, charts or indicators; use Get Price Change (Rolling Window) when only the change over one period is needed. At most 1000 candles per call; when a start time is given and more candles follow, hasMore is true and nextStartTime is where to continue. Prices and volumes are exact decimal strings. Read-only and idempotent.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const createToolAction = createAction({
 	description: 'Creates a custom tool that flows can call.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a custom tool: a name and description the LLM sees, an optional input schema and the JavaScript function it runs. Each call creates another tool.',
 		idempotent: false,

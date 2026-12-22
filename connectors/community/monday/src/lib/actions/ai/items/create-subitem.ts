@@ -12,7 +12,7 @@ export const createSubitemAction = createAction({
   displayName: 'Create Subitem',
   description: 'Creates a subitem under an item.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a subitem under a parent monday.com item, optionally with column values as a JSON map of subitem-board column ID to value. Subitems live on a separate subitems board, so their column IDs differ from the parent board; read them with List Subitems or List Columns on that board. Each call creates a new subitem, so retries duplicate.',
     idempotent: false,

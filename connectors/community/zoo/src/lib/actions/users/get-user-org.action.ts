@@ -8,7 +8,7 @@ export const getUserOrgAction = createAction({
   displayName: 'Get User Organization',
   description: 'Get the organization associated with your user account',
   audience: 'both',
-  aiMetadata: { description: 'Retrieve the organization that the authenticated Zoo user belongs to. Read-only and repeatable; takes no input.', idempotent: true },
+  usageHints: { description: 'Retrieve the organization that the authenticated Zoo user belongs to. Read-only and repeatable; takes no input.', idempotent: true },
   auth: zooAuth,
   // category: 'Users',
   props: {},

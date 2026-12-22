@@ -11,7 +11,7 @@ export const updateMemberProfileAi = createAction({
   displayName: 'Update Member Profile',
   description: 'Update the name, merge fields, language or VIP flag of an existing audience member.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates profile data of an existing member (list_id + email): first/last name, merge fields (JSON keyed by merge tag, from List Merge Fields or Resolve Merge Field), language code and VIP flag ("yes"/"no"). Only the fields you give change. It never changes subscription status (use Set Member Status) and fails if the member does not exist (use Upsert Member to create). Idempotent.',
     idempotent: true,
   },

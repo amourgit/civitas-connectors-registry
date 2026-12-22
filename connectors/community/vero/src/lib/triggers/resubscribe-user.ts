@@ -9,7 +9,7 @@ export const resubscribeUserTrigger = createTrigger({
   name: 'resubscribeUser',
   displayName: 'Resubscribe User',
   description: '',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a user resubscribes to communications in Vero, representing restored consent for a specific user after a prior unsubscribe.',
   },

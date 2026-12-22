@@ -16,7 +16,7 @@ export const mergeMergeRequestAction = createAction({
   description: 'Merges a merge request into its target branch.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Merges a GitLab merge request into its target branch, optionally squashing and deleting the source branch; this changes the target branch and cannot be undone through the API. Pass the expected head SHA to refuse the merge if new commits were pushed. With Auto Merge, GitLab merges once the pipeline succeeds instead of now.',
     idempotent: false,

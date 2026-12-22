@@ -1,6 +1,6 @@
 
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { createMemory } from './lib/actions/memory/create-memory';
 import { createMessage } from './lib/actions/messaging/create-message';
@@ -16,13 +16,12 @@ import { personalAiAuth } from './lib/auth';
 
 export const BASE_URL = 'https://api.personal.ai';
 
-export const aiAssistant = createPiece({
+export const aiAssistant = createConnector({
   displayName: 'Personal AI',
   description: 'Manage memory storage, messaging, and documents through AI integration.',
   logoUrl: 'https://cdn.activepieces.com/pieces/personal-ai.png',
   auth: personalAiAuth,
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
-  minimumSupportedRelease: '0.20.0',
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['reemayoush'],
   actions: [
     createMemory,

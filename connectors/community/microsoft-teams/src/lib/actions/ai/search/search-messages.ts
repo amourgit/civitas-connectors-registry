@@ -16,7 +16,7 @@ export const searchMessages = createAction({
   description: 'Searches the chat and channel messages the signed-in user can read.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Full-text search over the Teams chat and channel messages the signed-in user can read, returning matching messages with a summary and their chat or channel IDs. Page with Offset: when moreResultsAvailable is true, call again with Offset increased by Limit.',
     idempotent: true,

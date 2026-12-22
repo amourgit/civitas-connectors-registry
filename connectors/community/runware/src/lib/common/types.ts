@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import {
     IRemoveImageBackground,
     IRequestImage,
@@ -7,7 +7,7 @@ import {
 import { runwareAuth } from '.';
 
 export interface AuthorizationParams {
-  apiKey: AppConnectionValueForAuthProperty<typeof runwareAuth>;
+  apiKey: CredentialValueForAuthProperty<typeof runwareAuth>;
 }
 
 export interface GenerateImagesParams

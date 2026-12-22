@@ -14,7 +14,7 @@ export const kitAddSubscriberToForm = createAction({
   displayName: 'Add Subscriber To Form',
   description: 'Subscribe an email address to a form, creating the subscriber if needed.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Subscribes an email to a form, creating the subscriber if missing, and can set first name, custom fields and extra tags. This is the main way to add a subscriber. Each call can send the form double opt-in or incentive email and may reactivate an address that unsubscribed, so only use it with consent; retries can resend that email. To act on a subscriber ID, get the email with Get Subscriber first.',
     idempotent: false,

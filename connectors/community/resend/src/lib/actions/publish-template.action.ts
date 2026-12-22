@@ -13,7 +13,7 @@ export const publishTemplate = createAction({
   outputSchema: publishTemplateOutputSchema,
   description: "Make a template's latest version live",
   audience: 'ai',
-  aiMetadata: { description: 'Publishes the current draft version of a template, identified by ID or alias, making it the version used when the template is referenced elsewhere. Use this after Create Template or Update Template once the content is ready to go live. Idempotent — publishing an already-published version with no pending changes is a no-op.', idempotent: true },
+  usageHints: { description: 'Publishes the current draft version of a template, identified by ID or alias, making it the version used when the template is referenced elsewhere. Use this after Create Template or Update Template once the content is ready to go live. Idempotent — publishing an already-published version with no pending changes is a no-op.', idempotent: true },
   props: {
     template_id: resendProps.templateId,
   },

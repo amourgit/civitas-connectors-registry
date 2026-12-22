@@ -9,7 +9,7 @@ export const findTestimonialAction = createAction({
   displayName: 'Find Testimonial',
   description: 'Finds a testimonial by ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch a single Trust testimonial by its testimonial ID. Pick this to inspect a known testimonial before updating or deleting it; it requires the exact ID and cannot search by author email or text. Read-only and safe to retry (idempotent).',
     idempotent: true,

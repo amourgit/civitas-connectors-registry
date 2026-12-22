@@ -16,7 +16,7 @@ export const getDatasourceAction = createAction({
   description: 'Gets a datasource and its sync status.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one Chaindesk (Askli) datasource by ID, including its name, type, datastore and sync status (unsynched, pending, running, synched, error, usage_limit_reached). Use after Upload File, Add Text to Datastore or Add Web Page to Datastore to check whether ingestion finished. Read-only and idempotent.',
     idempotent: true,

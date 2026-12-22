@@ -1,7 +1,7 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const shippoAuth = PieceAuth.SecretText({
+export const shippoAuth = ConnectorAuth.SecretText({
   displayName: 'API Token',
   description: 'Your Shippo API token',
   required: true,

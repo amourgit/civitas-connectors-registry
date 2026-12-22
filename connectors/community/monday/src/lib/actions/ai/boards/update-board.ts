@@ -11,7 +11,7 @@ export const updateBoardAction = createAction({
   displayName: 'Update Board',
   description: "Updates a board's name, description or communication value.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Change one attribute of an existing monday.com board: its name, description, or communication value. Only the chosen attribute is changed. To move a board to another workspace or folder use Update Board Hierarchy. Setting the same value again leaves the board unchanged, so it is safe to retry.",
     idempotent: true,

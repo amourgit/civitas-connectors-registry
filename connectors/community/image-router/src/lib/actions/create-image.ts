@@ -16,7 +16,7 @@ export const createImageAction = createAction({
   classification: 'WRITE',
   displayName: 'Create Image',
   description: 'Generate an image from a text prompt using any available model',
-  aiMetadata: { description: 'Generates brand-new images from a text prompt alone, routing the request through ImageRouter to whichever hosted image model is named in the required Model input, then downloading each result and saving it as a flow file. Pick this when there is no source picture to work from; use Image to Image instead to edit, mask, or transform images you already have. Quality and size are advisory and are ignored by models that do not support them. Not idempotent: each call runs a fresh generation and returns different images.', idempotent: false },
+  usageHints: { description: 'Generates brand-new images from a text prompt alone, routing the request through ImageRouter to whichever hosted image model is named in the required Model input, then downloading each result and saving it as a flow file. Pick this when there is no source picture to work from; use Image to Image instead to edit, mask, or transform images you already have. Quality and size are advisory and are ignored by models that do not support them. Not idempotent: each call runs a fresh generation and returns different images.', idempotent: false },
   propertyGroups: [
     { key: 'request', display: 'section', label: 'What to Create', icon: 'text', props: ['prompt', 'model'] },
     { key: 'output', display: 'section', label: 'Output', icon: 'sliders', props: ['outputNote', 'quality', 'size', 'responseFormat'] },

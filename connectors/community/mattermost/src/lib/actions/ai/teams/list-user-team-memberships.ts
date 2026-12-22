@@ -13,7 +13,7 @@ export const listUserTeamMembershipsAction = createAction({
   description: 'Lists a user\'s membership and roles in each of their teams.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the user\'s team memberships (team ID, roles, admin flag) across all their teams; pass "me" for the connected account. For the teams themselves use List User Teams.',
     idempotent: true,

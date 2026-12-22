@@ -15,7 +15,7 @@ export const getContactClientReviewEmailContentAction = createAction({
   description: 'Gets the client review email content for a Zoho Books contact.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the default recipients, subject and body of the client review email for a contact, to check or edit before sending it with Send Contact Client Review Email.',
     idempotent: true,

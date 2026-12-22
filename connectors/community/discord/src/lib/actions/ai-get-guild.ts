@@ -14,7 +14,7 @@ export const discordGetGuild = createAction({
   displayName: 'Get Guild',
   description: 'Fetch metadata about a guild.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches metadata about a guild by guild ID (GET /guilds/{guild_id}?with_counts=), returning its name, owner, and optional member counts. Read-only and idempotent.',
     idempotent: true,

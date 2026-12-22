@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createChannelAction } from './lib/actions/create-channel';
 import { createChatAndSendMessageAction } from './lib/actions/create-chat-and-send-message';
 import { microsoftTeamsAiActions } from './lib/actions/ai';
@@ -12,8 +12,6 @@ import { getChatMessageAction } from './lib/actions/get-chat-message';
 import { getMeetingTranscriptAction } from './lib/actions/get-meeting-transcript';
 import { getMeetingRecordingAction } from './lib/actions/get-meeting-recording';
 import { replyToChannelMessageAction } from './lib/actions/reply-to-channel-message';
-import { requestApprovalInChannel } from './lib/actions/request-approval-channel-message';
-import { requestApprovalDirectMessage } from './lib/actions/request-approval-direct-message';
 import { sendChannelMessageAction } from './lib/actions/send-channel-message';
 import { sendChatMessageAction } from './lib/actions/send-chat-message';
 import { microsoftTeamsAuth } from './lib/auth';
@@ -23,14 +21,13 @@ import { newChannelMessageTrigger } from './lib/triggers/new-channel-message';
 import { newChatTrigger } from './lib/triggers/new-chat';
 import { newChatMessageTrigger } from './lib/triggers/new-chat-message';
 
-export const microsoftTeams = createPiece({
+export const microsoftTeams = createConnector({
   displayName: 'Microsoft Teams',
   auth: microsoftTeamsAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-teams.png',
   categories: [
-    PieceCategory.BUSINESS_INTELLIGENCE,
-    PieceCategory.COMMUNICATION,
+    ConnectorCategory.BUSINESS_INTELLIGENCE,
+    ConnectorCategory.COMMUNICATION,
   ],
   authors: ['kishanprmr'],
   actions: [
@@ -47,8 +44,6 @@ export const microsoftTeams = createPiece({
     findTeamMemberAction,
     getMeetingTranscriptAction,
     getMeetingRecordingAction,
-    requestApprovalInChannel,
-    requestApprovalDirectMessage,
     ...microsoftTeamsAiActions,
     createCustomApiCallAction({
       auth: microsoftTeamsAuth,

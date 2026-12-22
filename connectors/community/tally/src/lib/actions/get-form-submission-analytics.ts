@@ -11,7 +11,7 @@ export const getFormSubmissionAnalyticsAction = createAction({
 	displayName: 'Get Form Submission Analytics',
 	description: 'Get completed vs partial submission counts over time for a form',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns a time-bucketed breakdown of completed vs. partial submission counts for a form over the given period. For a single summary number use Get Form Metrics instead. Read-only, safe to retry.',
 		idempotent: true,

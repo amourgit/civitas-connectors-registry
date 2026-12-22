@@ -18,7 +18,7 @@ export const listCardActivity = createAction({
   description: "Read a card's activity history.",
   audience: 'ai',
   outputSchema: listCardActivityActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the activity history of a card: when it was created, moved between lists, and who changed it. Use it to answer questions about how a card got to its current state; use List Card Comments for the discussion on a card, which this action leaves out by default. Results are newest first and paginated 50 at a time, so pass an increasing Page to reach older entries. Read-only and idempotent.',
     idempotent: true,

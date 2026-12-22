@@ -13,7 +13,7 @@ export const updateChannelAction = createAction({
   displayName: 'Update Channel',
   description: "Changes a channel's name, description, posting or access.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Changes a channel's name, description, read-only setting or access: 'public' opens it to everyone, 'restricted' limits it to the given emails and group IDs (replacing the previous list). Omitted fields stay as they are; a call with nothing to change is refused. Applying the same values again changes nothing, so it is idempotent.",
     idempotent: true,
   },

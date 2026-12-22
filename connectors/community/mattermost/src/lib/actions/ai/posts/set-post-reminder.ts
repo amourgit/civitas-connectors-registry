@@ -13,7 +13,7 @@ export const setPostReminderAction = createAction({
   description: 'Sets a reminder about a post for a user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Schedules a reminder about a post; at Target Time the system bot messages the user about it. Pass "me" for the connected account. Setting it again for the same post replaces the earlier time.',
     idempotent: true,

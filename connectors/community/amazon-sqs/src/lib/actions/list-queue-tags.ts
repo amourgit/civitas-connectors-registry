@@ -11,7 +11,7 @@ export const listQueueTags = createAction({
   auth: amazonSqsAuth,
   description: 'Gets all tags on a queue.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns all cost allocation tags on one Amazon SQS queue as a key/value object, plus the tag count. Read-only.',
     idempotent: true,

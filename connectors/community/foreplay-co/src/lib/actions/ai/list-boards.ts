@@ -11,7 +11,7 @@ const listBoards = createAction({
   displayName: 'List Boards',
   description: 'List all boards in your Foreplay account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns every board the Foreplay user or team can access (ID, name, description, created date) in one call. Use the board ID with List Board Ads or List Board Brands. Costs 1 credit per call.',
     idempotent: true,
   },

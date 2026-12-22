@@ -12,7 +12,7 @@ export const emailPriorityChanged = createTrigger({
   classification: 'READ',
   displayName: 'Email Priority Changed',
   description: 'Fires when an email’s priority is changed.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an Aidbase email’s priority changes (Low, Medium, High), representing a re-prioritization of a support email. Can be filtered to a specific target priority and/or inbox, or left open to fire on any priority change.',
   },

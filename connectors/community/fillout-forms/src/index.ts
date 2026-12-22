@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { getFormResponses } from './lib/actions/get-form-responses';
 import { getSingleResponse } from './lib/actions/get-single-response';
@@ -7,13 +7,12 @@ import { newFormResponse } from './lib/triggers/new-form-response';
 import { BASE_URL } from './lib/common';
 import { filloutFormsAuth } from './lib/auth';
 
-export const filloutForms = createPiece({
+export const filloutForms = createConnector({
 	displayName: 'Fillout Forms',
 	description: 'Create interactive forms and automate workflows with Fillout',
 	auth: filloutFormsAuth,
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/fillout-forms.png',
-	categories: [PieceCategory.FORMS_AND_SURVEYS],
+	categories: [ConnectorCategory.FORMS_AND_SURVEYS],
 	authors: ['Sanket6652', 'onyedikachi-david'],
 	actions: [
 		getFormResponses,

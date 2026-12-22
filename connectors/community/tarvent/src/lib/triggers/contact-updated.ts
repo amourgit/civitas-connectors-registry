@@ -10,7 +10,7 @@ export const contactUpdatedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Contact Profile Updated',
   description: 'Triggers when a contact\'s profile is updated.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a contact\'s profile fields are updated in Tarvent. Retried deliveries with the same event ID are ignored. Represents a change to an existing contact\'s details.',
   },
   type: TriggerStrategy.WEBHOOK,

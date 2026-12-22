@@ -13,7 +13,7 @@ export const pauseMonitorAction = createAction({
 	description: 'Pauses a monitor so it stops running.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Pauses a monitor: future runs stop but the monitor and its history are kept. Undo with Resume Monitor.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const archiveTeamAction = createAction({
   description: 'Archives a team (soft delete); it can be restored later.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Archives a team: it is soft deleted and hidden from users, but its data is kept and Restore Team brings it back. Never deletes permanently. Needs the manage_team permission.',
     idempotent: false,

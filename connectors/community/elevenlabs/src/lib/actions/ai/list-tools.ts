@@ -12,7 +12,7 @@ export const listTools = createAction({
   description: 'List agent tools',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists workspace agent tools with their ids and configuration. Search by name and page with next_cursor.',
     idempotent: true,
   },

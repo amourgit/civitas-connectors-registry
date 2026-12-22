@@ -4,7 +4,7 @@ import {
   OAuth2PropertyValue,
   Property,
   DropdownOption,
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
 } from '@civitas/connector-sdk';
 import { getGraphBaseUrl } from '../common/microsoft-cloud';
 import { microsoftSharePointCommon } from '../common';
@@ -20,7 +20,7 @@ export const findFileAction = createAction({
   displayName: 'Find File',
   description: 'Look up a file by its name or path.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Locates files in a SharePoint document library (drive) on a given site, either by exact path from the drive root or by keyword search on the file name (optionally scoped to a folder). Use to resolve a file ID/metadata before downloading, moving, or copying. Read-only and idempotent; path mode returns an empty result rather than erroring when the file is missing.',
     idempotent: true,
   },
@@ -81,7 +81,7 @@ export const findFileAction = createAction({
             options: [],
           };
         }
-        const authValue = auth as PiecePropValueSchema<
+        const authValue = auth as ConnectorPropValueSchema<
           typeof microsoftSharePointAuth
         >;
         const cloud = (authValue as OAuth2PropertyValue).props?.['cloud'] as string | undefined;

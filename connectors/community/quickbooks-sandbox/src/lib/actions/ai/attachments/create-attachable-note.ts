@@ -13,7 +13,7 @@ export const createAttachableNoteAction = createAction({
 	description: 'Adds a text note, optionally attached to a transaction or contact.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a text-only attachable note, linked to one record when Linked Entity Type and Linked Entity ID are both set (e.g. Invoice and an id from List Invoices). To attach a file, use Upload Attachable instead. Not idempotent: each call creates a new note.',
 		idempotent: false,

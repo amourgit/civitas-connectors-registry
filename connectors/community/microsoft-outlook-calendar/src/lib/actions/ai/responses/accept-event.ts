@@ -13,7 +13,7 @@ export const outlookCalendarAcceptEventAction = createAction({
   description: "Accepts a meeting invitation in the signed-in user's calendar.",
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Accepts a meeting the signed-in user was invited to, optionally with a comment, and by default notifies the organizer; Send Response must stay on when a Comment is given. Takes the event ID from List Events or Get Calendar View; use Tentatively Accept Event or Decline Event for the other answers. Repeating it re-sends the response.',
     idempotent: false,

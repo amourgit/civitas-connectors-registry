@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { FIRECRAWL_API_BASE_URL } from './common/common';
 
@@ -9,7 +9,7 @@ Follow these steps to obtain your Firecrawl API Key:
 2. Copy your API key from the API Keys page.
 `;
 
-export const firecrawlAuth = PieceAuth.SecretText({
+export const firecrawlAuth = ConnectorAuth.SecretText({
   description: markdownDescription,
   displayName: 'API Key',
   required: true,

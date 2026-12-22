@@ -76,9 +76,9 @@ function memoryStore() {
   };
 }
 
-function triggerContext({ store, isRepublish }: { store: ReturnType<typeof memoryStore>['store']; isRepublish?: boolean }) {
+function triggerContext({ store, isResubscribe }: { store: ReturnType<typeof memoryStore>['store']; isResubscribe?: boolean }) {
   const base = createMockPollingTriggerContext<InputPropertyMap>({ propsValue: {} });
-  return { ...base, store, isRepublish, auth: { type: 'CUSTOM_AUTH', props: AUTH } };
+  return { ...base, store, isResubscribe, auth: { type: 'CUSTOM_AUTH', props: AUTH } };
 }
 
 function call({ hook, context }: { hook: unknown; context: unknown }): Promise<unknown> {
@@ -224,7 +224,7 @@ describe('polling', () => {
     const { store, data } = memoryStore();
     data.set(key, 40);
     sendRequest.mockResolvedValue(ok(body));
-    await call({ hook: trigger.onEnable, context: triggerContext({ store, isRepublish: true }) });
+    await call({ hook: trigger.onEnable, context: triggerContext({ store, isResubscribe: true }) });
     expect(data.get(key)).toBe(40);
     expect(sendRequest).not.toHaveBeenCalled();
     await call({ hook: trigger.onDisable, context: triggerContext({ store }) });
@@ -243,7 +243,7 @@ describe('polling', () => {
     await call({ hook: trigger.onEnable, context: triggerContext({ store }) });
     expect(data.get(key)).toBe(50);
     data.delete(key);
-    await call({ hook: trigger.onEnable, context: triggerContext({ store, isRepublish: true }) });
+    await call({ hook: trigger.onEnable, context: triggerContext({ store, isResubscribe: true }) });
     expect(data.get(key)).toBe(50);
   });
 
@@ -253,7 +253,7 @@ describe('polling', () => {
     const { store, data } = memoryStore();
     data.set('lastItem', 40);
     sendRequest.mockResolvedValue(ok(body));
-    await call({ hook: trigger.onEnable, context: triggerContext({ store, isRepublish: true }) });
+    await call({ hook: trigger.onEnable, context: triggerContext({ store, isResubscribe: true }) });
     expect(data.get(key)).toBe(40);
     expect(data.has('lastItem')).toBe(false);
     expect(data.has('clockodo_new_entry_skip_ids')).toBe(false);
@@ -264,11 +264,11 @@ describe('polling', () => {
   it.each([
     ['a changed input', false],
     ['an off/on toggle', undefined],
-  ])('new entry drops the previous version checkpoint and re-baselines on %s', async (_label, isRepublish) => {
+  ])('new entry drops the previous version checkpoint and re-baselines on %s', async (_label, isResubscribe) => {
     const { store, data } = memoryStore();
     data.set('lastItem', 40);
     sendRequest.mockResolvedValue(ok({ entries: [{ id: 41 }, { id: 50 }], paging: { count_pages: 1 } }));
-    await call({ hook: newEntry.onEnable, context: triggerContext({ store, isRepublish }) });
+    await call({ hook: newEntry.onEnable, context: triggerContext({ store, isResubscribe }) });
     expect(data.get('clockodo_new_entry_last_id')).toBe(50);
     expect(data.has('lastItem')).toBe(false);
   });
@@ -302,7 +302,7 @@ describe('polling', () => {
       }
       return ok({ entries: [{ id: 30 }, { id: 41 }, { id: 45 }], paging: { count_pages: 2 } });
     });
-    await call({ hook: newEntry.onEnable, context: triggerContext({ store, isRepublish: true }) });
+    await call({ hook: newEntry.onEnable, context: triggerContext({ store, isResubscribe: true }) });
     expect(data.get('clockodo_new_entry_last_id')).toBe(40);
     expect(data.get('clockodo_new_entry_skip_ids')).toEqual([41, 45]);
     const fired = await call({ hook: newEntry.run, context: triggerContext({ store }) });
@@ -354,7 +354,7 @@ describe('polling', () => {
     const today = new Date().toISOString().slice(0, 10);
     const old = '2026-01-05';
     sendRequest.mockResolvedValue(ok({ data: [{ id: 41, date_enquired: old }, { id: 50, date_enquired: today }] }));
-    await call({ hook: newAbsence.onEnable, context: triggerContext({ store, isRepublish: true }) });
+    await call({ hook: newAbsence.onEnable, context: triggerContext({ store, isResubscribe: true }) });
     expect(data.get('clockodo_new_absence_last_id')).toBe(40);
     expect(data.has('lastItem')).toBe(false);
     expect(data.get('clockodo_new_absence_skip_ids')).toEqual([41]);

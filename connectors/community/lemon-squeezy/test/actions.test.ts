@@ -36,7 +36,6 @@ describe('piece metadata', () => {
   it('has 36 actions + custom API call and 16 triggers', () => {
     expect(actions).toHaveLength(37);
     expect(triggers).toHaveLength(16);
-    expect(lemonSqueezy.minimumSupportedRelease).toBe('0.88.2');
   });
 
   it('gives every action except Custom API Call and every trigger an outputSchema', () => {

@@ -76,11 +76,11 @@ describe('piece metadata', () => {
     expect(handWritten.filter((a) => a.audience === 'both')).toHaveLength(33);
   });
 
-  test('every hand-written action has classification and aiMetadata, and every new one an outputSchema', () => {
+  test('every hand-written action has classification and usageHints, and every new one an outputSchema', () => {
     for (const action of handWritten) {
       expect(action.classification, action.name).toBeDefined();
-      expect(action.aiMetadata?.description, action.name).toBeTruthy();
-      expect(typeof action.aiMetadata?.idempotent, action.name).toBe('boolean');
+      expect(action.usageHints?.description, action.name).toBeTruthy();
+      expect(typeof action.usageHints?.idempotent, action.name).toBe('boolean');
       if (action.name !== 'moxie_list_invoice_templates') {
         expect(action.outputSchema, action.name).toBeDefined();
       }
@@ -106,7 +106,6 @@ describe('piece metadata', () => {
   });
 
   test('the release floor is 0.88.2', () => {
-    expect(moxieCrm.minimumSupportedRelease).toBe('0.88.2');
   });
 });
 

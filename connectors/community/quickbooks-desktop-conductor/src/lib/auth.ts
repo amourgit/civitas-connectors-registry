@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { conductorClient } from './common/client';
 
 const authDescription = `
@@ -19,12 +19,12 @@ cannot talk to QuickBooks Desktop directly, since it has no cloud API of its own
    See this piece's README for the full walkthrough.
 `;
 
-export const quickbooksDesktopConductorAuth = PieceAuth.CustomAuth({
+export const quickbooksDesktopConductorAuth = ConnectorAuth.CustomAuth({
   displayName: 'Connection',
   description: authDescription,
   required: true,
   props: {
-    secretKey: PieceAuth.SecretText({
+    secretKey: ConnectorAuth.SecretText({
       displayName: 'Conductor Secret Key',
       description: 'From your Conductor dashboard, Settings → API Keys.',
       required: true,

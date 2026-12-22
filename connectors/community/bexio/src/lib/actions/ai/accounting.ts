@@ -11,7 +11,7 @@ export const bexioListAccounts = createAction({
   displayName: 'List Accounts',
   description: 'List chart-of-accounts entries in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists chart-of-accounts entries in Bexio. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists chart-of-accounts entries in Bexio. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.accountListOutputSchema,
   props: {
     ...bexioAi.listProps({}),
@@ -28,7 +28,7 @@ export const bexioSearchAccounts = createAction({
   displayName: 'Search Accounts',
   description: 'Search chart-of-accounts entries in Bexio by field criteria.',
   audience: 'ai',
-  aiMetadata: { description: 'Finds chart-of-accounts entries matching one or two field criteria (operators like, =, >, in, is_null, ...). Use this to resolve an ID by name or number. Read-only.', idempotent: true },
+  usageHints: { description: 'Finds chart-of-accounts entries matching one or two field criteria (operators like, =, >, in, is_null, ...). Use this to resolve an ID by name or number. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.accountListOutputSchema,
   props: {
     ...bexioAi.searchProps({ fieldsHint: 'account_no, name, account_type, fibu_account_group_id' }),
@@ -46,7 +46,7 @@ export const bexioListTaxes = createAction({
   displayName: 'List Taxes',
   description: 'List tax rates in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists tax rates in Bexio. Filter types=sales_tax and scope=active for taxes valid on invoices. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists tax rates in Bexio. Filter types=sales_tax and scope=active for taxes valid on invoices. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.taxListOutputSchema,
   props: {
     ...bexioAi.listProps({}),
@@ -66,7 +66,7 @@ export const bexioListCurrencies = createAction({
   displayName: 'List Currencies',
   description: 'List currencies in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists currencies in Bexio. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists currencies in Bexio. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.currencyListOutputSchema,
   props: {
     ...bexioAi.listProps({}),
@@ -83,7 +83,7 @@ export const bexioListManualEntries = createAction({
   displayName: 'List Manual Entries',
   description: 'List manual journal entries in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists manual journal entries in Bexio. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists manual journal entries in Bexio. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.manualEntryListOutputSchema,
   props: {
     ...bexioAi.listProps({}),
@@ -100,7 +100,7 @@ export const bexioCreateManualEntry = createAction({
   displayName: 'Create Manual Entry',
   description: 'Book a manual accounting entry.',
   audience: 'ai',
-  aiMetadata: { description: 'Books a manual journal entry (single, compound or group) with debit/credit account lines. This writes to the ledger; each call books another entry, so check bexio_list_manual_entries before retrying.', idempotent: false },
+  usageHints: { description: 'Books a manual journal entry (single, compound or group) with debit/credit account lines. This writes to the ledger; each call books another entry, so check bexio_list_manual_entries before retrying.', idempotent: false },
   outputSchema: bexioOutputSchemas.manualEntryOutputSchema,
   props: {
     type: Property.StaticDropdown<string>({ displayName: 'Type', description: 'single = one debit/credit line; compound = several lines with one side shared; group = several independent lines.', required: true, options: { disabled: false, options: [{ label: 'Single', value: 'manual_single_entry' }, { label: 'Compound', value: 'manual_compound_entry' }, { label: 'Group', value: 'manual_group_entry' }] } }),
@@ -122,7 +122,7 @@ export const bexioListBusinessYears = createAction({
   displayName: 'List Business Years',
   description: 'List business (fiscal) years in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists business (fiscal) years in Bexio. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists business (fiscal) years in Bexio. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.businessYearListOutputSchema,
   props: {
     ...bexioAi.listProps({}),
@@ -139,7 +139,7 @@ export const bexioListVatPeriods = createAction({
   displayName: 'List VAT Periods',
   description: 'List VAT periods in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists VAT periods in Bexio. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists VAT periods in Bexio. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.vatPeriodListOutputSchema,
   props: {
     ...bexioAi.listProps({}),

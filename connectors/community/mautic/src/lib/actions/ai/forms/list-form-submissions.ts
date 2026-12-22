@@ -13,7 +13,7 @@ export const mauticListFormSubmissionsAction = createAction({
 	description: 'Lists the submissions of a Mautic form.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the submissions of a form with the submitted values, the contact and the page. Page with Start and Limit; the response has the total count. Order By and Where columns take the "s." prefix, e.g. "s.date_submitted"; a bare column name fails.',
 		idempotent: true,

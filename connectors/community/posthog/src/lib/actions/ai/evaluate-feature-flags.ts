@@ -10,7 +10,7 @@ export const evaluateFeatureFlags = createAction({
   displayName: 'Evaluate Feature Flags for User',
   description: 'Check which feature flags are on for a user.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Evaluates every active feature flag for one distinct_id, the same way PostHog SDKs do, and returns each flag key with enabled, variant (for multivariate flags), reason and payload. Optional personProperties (object) override stored person properties for this check, e.g. {"email": "a@b.com"}. Read-only; does not record an event.',
     idempotent: true,
   },

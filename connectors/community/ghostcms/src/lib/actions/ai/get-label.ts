@@ -13,7 +13,7 @@ export const ghostGetLabel = createAction({
   displayName: 'Get Label',
   description: 'Get a member label by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one member label by ID with its name, slug and member count.',
     idempotent: true,
   },

@@ -40,7 +40,7 @@ export const shopifyAiCreateMarketingEngagement = createAction({
   displayName: 'Report Marketing Engagement',
   description: 'Report one day of engagement metrics for a marketing activity or channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Records engagement metrics (impressions, clicks, sends, ad spend, sales, conversions and so on) for ONE day, occurred_on, on an external marketing activity (by marketing_activity_id or remote_id) or on a whole channel (by channel_handle); pass exactly one of the three. The numbers are daily values for that day only, never running totals: Shopify phased out cumulative metrics, so this action always sends them as non-cumulative. Send at least one metric. Each call records another engagement entry, so do not repeat a day that was already reported. Needs the write_marketing_events access scope.',
     idempotent: false,

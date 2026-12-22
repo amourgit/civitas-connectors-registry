@@ -14,7 +14,7 @@ export const searchPostsAction = createAction({
   description: 'Searches posts by text in one team or across all teams.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the posts the connected user can see, in one team when Team ID is set, otherwise across all teams. Terms support Mattermost search modifiers such as from:username, in:channel-name, before:/after:/on: YYYY-MM-DD and "exact phrase".',
     idempotent: true,

@@ -13,7 +13,7 @@ export const searchPapers = createAction({
   displayName: 'Search Papers',
   description: 'Search research papers indexed on Hugging Face.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Searches the research papers indexed on Hugging Face Papers with a hybrid semantic and full-text query, returning up to 120 matches with their arXiv-style IDs, titles, authors and summaries. Use it to find papers on a topic; use List Daily Papers for what was featured on a given day and Get Paper for one paper's full details. Read-only and safe to retry.",
     idempotent: true,

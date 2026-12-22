@@ -12,7 +12,7 @@ export const mailjetCreateTemplateAction = createAction({
 	description: 'Creates an email template.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an empty email template. Add its content with Create Template Content, then Publish Template Content before using it in Send Email.',
 		idempotent: false,

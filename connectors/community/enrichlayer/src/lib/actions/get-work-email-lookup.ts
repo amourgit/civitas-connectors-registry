@@ -26,7 +26,7 @@ export const getWorkEmailLookup = createAction({
   audience: 'both',
   classification: 'WRITE',
   outputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       "Queue a lookup of a person's work (business) email from their professional-network profile URL (3 credits per call). The email is NOT in this step's output: the output only contains email_queue_count and notes; the result is delivered later to the Callback URL or appears in the Work Email Lookup log in the Enrich Layer dashboard. Each call queues a new lookup, so do not retry to fetch the result. Only set Callback URL to a webhook URL the user explicitly gave you; otherwise leave it empty. For personal emails use Look Up Personal Email, and to go from an email back to profiles use Reverse Email Lookup.",
     idempotent: false,

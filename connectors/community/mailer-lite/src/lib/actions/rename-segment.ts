@@ -11,7 +11,7 @@ export const renameSegmentAction = createAction({
 	displayName: 'Rename Segment',
 	description: 'Rename a segment.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Rename a MailerLite segment by ID. Only the name changes; the segment rules are untouched. Get the ID from list_segments. Idempotent.',
 		idempotent: true,

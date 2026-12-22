@@ -11,7 +11,7 @@ export const createLeadsListAction = createAction({
   displayName: 'Create Leads List',
   description: 'Create a new leads list.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a leads list with the given name and returns it (id, name). Each call creates a new list, even with a name that already exists, so check List Leads Lists first. Uses no credits.',
     idempotent: false,

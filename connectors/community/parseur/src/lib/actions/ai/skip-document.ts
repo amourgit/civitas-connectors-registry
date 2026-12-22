@@ -14,7 +14,7 @@ export const skipDocumentAction = createAction({
   description: 'Marks a document as skipped, so it is not parsed.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks a Parseur document as skipped (status SKIPPED), so it is not parsed and uses no more credits. Reprocess Document parses it again. Returns the updated document.',
     idempotent: true,

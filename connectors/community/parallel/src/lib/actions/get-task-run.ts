@@ -10,7 +10,7 @@ export const getTaskRunAction = createAction({
   displayName: 'Get Task Run Status',
   description: 'Retrieve the current status of a task run by its ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Look up the current status of a previously created Parallel research task by its run id, without blocking. Use it to poll whether a task started with Create Task Run is still queued or running before fetching its result. Read-only and idempotent.',
     idempotent: true,

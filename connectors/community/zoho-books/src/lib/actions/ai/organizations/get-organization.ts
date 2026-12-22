@@ -13,7 +13,7 @@ export const getOrganizationAction = createAction({
   description: 'Gets the details of a Zoho Books organization.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one organization by ID: name, base currency, fiscal year, time zone, address and tax settings.',
     idempotent: true,

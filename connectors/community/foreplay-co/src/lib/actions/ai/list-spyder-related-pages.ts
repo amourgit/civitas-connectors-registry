@@ -12,7 +12,7 @@ const listSpyderRelatedPages = createAction({
   displayName: 'List Spyder Related Pages',
   description: 'Pages and brands often seen alongside a tracked page (lookalikes, competitors).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns pages/brands frequently seen alongside a page on the user\'s Spyder watchlist, useful for competitor and lookalike research. Each result has the page ID, name, Foreplay brand ID, likes and ad counts. Takes the numeric Facebook page ID; limit 1 to 50 (default 5). Fails with 403 if the page is not tracked. Costs 1 credit.',
     idempotent: true,
   },

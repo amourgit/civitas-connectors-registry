@@ -13,7 +13,7 @@ export const mauticGetNoteAction = createAction({
 	description: 'Gets one Mautic note by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a single note by its numeric id.',
 		idempotent: true,
 	},

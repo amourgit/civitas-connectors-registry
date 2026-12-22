@@ -11,7 +11,7 @@ export const unfollowAccount = createAction({
   displayName: 'Unfollow Account',
   description: 'Stop following an account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Unfollows an account (or withdraws a pending follow request) as the connected account. Safe to retry. Returns the updated relationship.',
     idempotent: true,

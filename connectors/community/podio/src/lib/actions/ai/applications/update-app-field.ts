@@ -15,7 +15,7 @@ export const updateAppFieldAction = createAction({
   description: 'Updates the configuration of an app field; settings left empty keep their current value.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the configuration of one field of a Podio app (label, description, position, settings, required); props left empty keep their current value, and the field type cannot change. Settings replace the whole settings object, so for a category field send every option, with the ids from Get App Field. The app id comes from List Apps or Get App, the field id from the fields of Get App.',
     idempotent: true,

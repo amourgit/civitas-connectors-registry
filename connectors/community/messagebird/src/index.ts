@@ -1,17 +1,16 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { sendSMSAction } from './lib/actions/send-sms.action';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { listMessages } from './lib/actions/list-messages';
 import { birdAuth, BirdAuthValue } from './lib/auth';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const messagebird = createPiece({
+export const messagebird = createConnector({
   displayName: 'MessageBird',
   description: 'Unified CRM for Marketing, Service & Payments',
   auth: birdAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/messagebird.png',
-  categories: [PieceCategory.MARKETING, PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.MARKETING, ConnectorCategory.COMMUNICATION],
   authors: ['kishanprmr', 'geekyme','prasanna2000-max'],
   actions: [
     sendSMSAction,

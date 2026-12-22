@@ -11,7 +11,7 @@ export const listFollowRequests = createAction({
   displayName: 'List Follow Requests',
   description: 'List pending requests to follow your account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of accounts with a pending request to follow the connected (locked) account, with Link-header cursors for further pages. Handle them with Accept Follow Request or Reject Follow Request. Read-only and safe to retry.',
     idempotent: true,

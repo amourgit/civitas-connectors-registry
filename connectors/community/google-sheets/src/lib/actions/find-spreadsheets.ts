@@ -17,7 +17,7 @@ export const findSpreadsheets = createAction({
 	displayName: 'Find Spreadsheet(s)',
 	description: 'Find spreadsheet(s) by name.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches Google Drive for spreadsheets whose name matches a query (exact or contains) and returns the matches. Use to resolve a spreadsheet id from a human-readable name before acting on it. Read-only and idempotent.',
 		idempotent: true,

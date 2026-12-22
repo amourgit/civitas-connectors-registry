@@ -12,7 +12,7 @@ export const lettaCreateBlock = createAction({
   classification: 'WRITE',
   audience: 'ai',
   outputSchema: lettaSchemas.block,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a standalone Letta memory block (label + value) that can then be attached to one or more agents with Attach Memory Block. Not idempotent: each call creates another block.',
     idempotent: false,

@@ -1,6 +1,6 @@
 import { ElevenLabsClient } from '@elevenlabs/elevenlabs-js';
 import { ElevenLabsEnvironment } from '@elevenlabs/elevenlabs-js/environments';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { elevenlabsAuth } from './auth';
 
 export type ElevenResidency = 'default' | 'us' | 'eu';
@@ -20,7 +20,7 @@ export const ELEVEN_RESIDENCY: Record<ElevenResidency, ElevenLabsEnvironment> = 
 // get API key with backward compatibility:
 // new format is object { apiKey: '', region: '' }
 // old format is a secret that is deserealised as an object
-export const getApiKey = (auth: AppConnectionValueForAuthProperty<typeof elevenlabsAuth> | string): string => {
+export const getApiKey = (auth: CredentialValueForAuthProperty<typeof elevenlabsAuth> | string): string => {
   if (typeof auth === 'string') {
     return auth;
   }
@@ -31,7 +31,7 @@ export const getRegionApiUrl = (region?: ElevenResidency) => {
   return ELEVEN_RESIDENCY[region ?? 'default'].base;
 }
 
-export const createClient = (auth: AppConnectionValueForAuthProperty<typeof elevenlabsAuth>) => {
+export const createClient = (auth: CredentialValueForAuthProperty<typeof elevenlabsAuth>) => {
   return new ElevenLabsClient({
     apiKey: `${getApiKey(auth)}`,
     environment: ELEVEN_RESIDENCY[auth.props.region ?? 'default'],

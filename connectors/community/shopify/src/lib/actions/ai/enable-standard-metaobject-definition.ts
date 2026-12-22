@@ -16,7 +16,7 @@ export const shopifyAiEnableStandardMetaobjectDefinition = createAction({
   displayName: 'Enable Standard Metaobject Definition',
   description: 'Add one of Shopify\'s standard metaobject types to the store.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Enables one of Shopify\'s standard metaobject definitions from its template by type (for example "shopify--color-pattern"), creating that content type with its standard fields, and returns the new definition. If the type is already enabled, Shopify returns the existing definition unchanged, so repeating the call is safe. Needs the write_metaobject_definitions access scope.',
     idempotent: true,

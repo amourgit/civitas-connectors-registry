@@ -12,7 +12,7 @@ export const moveItemToGroupAction = createAction({
   displayName: 'Move Item to Group',
   description: 'Moves an item to another group on the same board.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Move a monday.com item (with its subitems) to a different group on the same board. Use Move Item to Board to move it across boards, or Change Item Position to reorder it within a group. Safe to retry: moving to the group it is already in is a no-op.',
     idempotent: true,

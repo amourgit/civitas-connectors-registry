@@ -13,7 +13,7 @@ export const linkAccountToOpportunityAction = createAction({
   displayName: 'Link Account to Opportunity',
   description: 'Links a CRM contact or organization to an opportunity.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Links one Flowlu CRM account (contact or organization) to one opportunity, so the deal shows that customer. Checks for an existing link first and returns it with already_linked true instead of adding a duplicate, so it is safe to retry. Needs the opportunity ID, the account ID and whether the account is a contact or an organization.',
     idempotent: true,

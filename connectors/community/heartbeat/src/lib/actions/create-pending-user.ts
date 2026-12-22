@@ -12,7 +12,7 @@ export const createPendingUserAction = createAction({
   displayName: 'Pre-register Member',
   description: 'Pre-registers a person who joins with this role on first login.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Pre-registers a person by email with a role ID and optional group IDs; they become a member the first time they log in. Use when someone should get a set role and groups on their first login. Fails if the email is already a member. Calling again for the same pending email updates the pre-registration, so it is idempotent.',
     idempotent: true,
   },

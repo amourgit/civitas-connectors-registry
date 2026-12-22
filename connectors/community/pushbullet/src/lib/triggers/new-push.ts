@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   TriggerStrategy,
   createTrigger,
 } from '@civitas/connector-sdk';
@@ -12,7 +12,7 @@ const PAGE_SIZE = 100;
 const MAX_PAGES = 50;
 const TEST_SAMPLE_SIZE = 5;
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof bushbulletAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof bushbulletAuth>, Record<string, never>> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ auth, lastFetchEpochMS }) => {
     const isTest = lastFetchEpochMS === 0;
@@ -62,7 +62,7 @@ export const newPushTrigger = createTrigger({
   displayName: 'New Push',
   description: 'Triggers when a new push (note, link or file) appears on your Pushbullet account.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new push is created on the Pushbullet account, sent or received, emitting the push object (iden, type, title, body, url, sender). Polls by creation time, so pushes created since the last check are captured once each, including pushes already dismissed on a device; deleted pushes are skipped.',
   },

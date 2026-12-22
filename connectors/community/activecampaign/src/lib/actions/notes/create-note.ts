@@ -11,7 +11,7 @@ export const createNoteAction = createAction({
 	displayName: 'Add Note',
 	description: 'Adds a note to a contact, deal or account.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Adds a note to a contact, deal or account. Each call adds another note.',
 		idempotent: false,
 	},

@@ -13,7 +13,7 @@ export const mauticGetAssetAction = createAction({
 	description: 'Gets one Mautic asset by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a single asset by its numeric id, with its download URL.',
 		idempotent: true,
 	},

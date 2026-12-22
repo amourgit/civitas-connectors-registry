@@ -9,7 +9,7 @@ export const newPerson = createTrigger({
   name: 'newPerson',
   displayName: 'New Person',
   description: 'Triggers when a new person/contact is created.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new person (contact) is created in Copper CRM, via a Copper webhook. Emits the newly created person record.',
   },

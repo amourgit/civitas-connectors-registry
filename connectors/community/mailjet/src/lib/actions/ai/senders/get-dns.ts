@@ -13,7 +13,7 @@ export const mailjetGetDnsAction = createAction({
 	description: 'Gets the SPF and DKIM state of one sending domain.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets a sending domain by its DNS ID or domain name, with its SPF and DKIM records and status.',
 		idempotent: true,

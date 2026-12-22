@@ -12,7 +12,7 @@ export const listToolDependentAgents = createAction({
   description: 'List agents using a tool',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the agents that use a tool. Check this before deleting a tool.',
     idempotent: true,
   },

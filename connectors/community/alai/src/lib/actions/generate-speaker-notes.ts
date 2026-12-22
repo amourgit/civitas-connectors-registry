@@ -12,7 +12,7 @@ export const generateSpeakerNotes = createAction({
   description: 'Generate speaker notes for the slides of a presentation.',
   audience: 'human',
   outputSchema: alaiOutputSchemas.generation,
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts AI speaker-notes generation for an Alai presentation, for all slides or only the given slide IDs. Uses AI credits per slide. By default returns at once with generation_id; set waitForCompletion to wait (max 480 s) and get transcripts (slide_id, slide_order, title, content). Not idempotent: each call starts a new job and uses credits again.',
     idempotent: false,

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { HttpMethod, HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType, createMockActionContext, InputPropertyMap } from '@civitas/connector-sdk';
+import { CredentialType, createMockActionContext, InputPropertyMap } from '@civitas/connector-sdk';
 import '../../index';
 import { asanaCreateTaskAction } from './create-task';
 
@@ -34,7 +34,7 @@ function runCreateTask(overrides: Record<string, unknown>) {
   return asanaCreateTaskAction.run({
     ...base,
     auth: {
-      type: AppConnectionType.OAUTH2,
+      type: CredentialType.OAUTH2,
       access_token: 'token',
       client_id: 'client',
       client_secret: 'secret',

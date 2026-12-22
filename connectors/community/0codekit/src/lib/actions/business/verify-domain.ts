@@ -10,7 +10,7 @@ export const verifyDomainAction = createAction({
     displayName: 'Verify a Domain',
     description: 'Check whether a domain or website is reachable and get its main domain.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Check whether a domain or website URL is valid by requesting it, and return the main domain without subdomains. Read-only and safe to retry.',
         idempotent: true,

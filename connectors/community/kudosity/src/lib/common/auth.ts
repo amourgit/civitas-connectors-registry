@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const kudosityAuth = PieceAuth.SecretText({
+export const kudosityAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Kudosity API Key',
   required: true,

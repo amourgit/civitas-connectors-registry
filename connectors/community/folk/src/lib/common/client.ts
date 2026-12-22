@@ -1,5 +1,5 @@
 import { httpClient, HttpMethod, QueryParams } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import type { folkAuth } from './auth';
 
 const BASE_URL = 'https://api.folk.app';
@@ -289,7 +289,7 @@ export const folkClient = {
   baseUrl: BASE_URL,
 };
 
-export type FolkAuthValue = AppConnectionValueForAuthProperty<typeof folkAuth>;
+export type FolkAuthValue = CredentialValueForAuthProperty<typeof folkAuth>;
 
 export type FolkPage<T> = {
   items: T[];

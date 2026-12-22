@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import dayjs from 'dayjs';
 import { quickbooksAuth } from '../auth';
@@ -6,7 +6,7 @@ import { quickbooksApi } from '../common/api';
 import type { QuickbooksInvoice } from '../common/types';
 import { newOrUpdatedInvoiceOutputSchema } from '../output-schemas';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof quickbooksAuth>, Record<string, unknown>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof quickbooksAuth>, Record<string, unknown>> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, lastFetchEpochMS }) {
 		const records = await quickbooksApi.listChangedEntities<QuickbooksInvoice>({
@@ -29,7 +29,7 @@ export const newOrUpdatedInvoice = createTrigger({
 	outputSchema: newOrUpdatedInvoiceOutputSchema,
 	displayName: 'New or Updated Invoice',
 	description: 'Triggers when an invoice is created or updated in QuickBooks.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when an invoice is created or changed (e.g. line items, balance, or status updated) in the connected QuickBooks company, emitting the invoice record. Use to keep an external system in sync with invoice changes, not just creation.',
 	},
 	props: {},

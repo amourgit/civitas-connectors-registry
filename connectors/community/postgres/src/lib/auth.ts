@@ -1,7 +1,7 @@
-import { AppConnectionType, PieceAuth, Property } from '@civitas/connector-sdk';
+import { CredentialType, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { pgClient } from './client';
 
-export const postgresAuth = PieceAuth.CustomAuth({
+export const postgresAuth = ConnectorAuth.CustomAuth({
   props: {
     host: Property.ShortText({
       displayName: 'Host',
@@ -20,7 +20,7 @@ export const postgresAuth = PieceAuth.CustomAuth({
       required: true,
       description: 'The database user to sign in as.',
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       description: 'The password for that user.',
       required: true,
@@ -56,7 +56,7 @@ export const postgresAuth = PieceAuth.CustomAuth({
   validate: async ({ auth }) => {
     try {
       const client = await pgClient({
-        type: AppConnectionType.CUSTOM_AUTH,
+        type: CredentialType.CUSTOM_AUTH,
         props: auth,
       });
       await client.end();

@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { oktaAuth } from './lib/common/common';
 import { createUserAction } from './lib/actions/create-user';
 import { activateUserAction } from './lib/actions/activate-user';
@@ -13,13 +13,12 @@ import { findGroupByNameAction } from './lib/actions/find-group-by-name';
 import { newEventTrigger } from './lib/triggers/new-event';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const okta = createPiece({
+export const okta = createConnector({
   displayName: 'Okta',
   auth: oktaAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/okta.png',
   authors: ['Ani-4x', 'sanket-a11y'],
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   actions: [
     createUserAction,
     activateUserAction,

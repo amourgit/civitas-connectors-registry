@@ -10,7 +10,7 @@ export const findProjects = createAction({
   description: 'Find projects by name, optionally in one portfolio.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Nifty projects you can see, optionally only those whose name contains a text (case-insensitive), in one portfolio, or archived ones too. Leave the name empty to list them all. Use to get the project_id that task, status and milestone actions need. Read-only and idempotent.',
     idempotent: true,

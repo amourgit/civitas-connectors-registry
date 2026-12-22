@@ -12,7 +12,7 @@ export const notionDeleteBlock = createAction({
   description:
     'Deletes (archives) a single block by id, removing it from its page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes (archives) a single block by id, removing it from its page (recoverable from Notion trash). Use to remove one block resolved via notion_get_block_children; to trash a whole page use notion_archive_page. A repeat call on an already-deleted block 404s.',
     idempotent: false,

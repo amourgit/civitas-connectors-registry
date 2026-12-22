@@ -10,7 +10,7 @@ export const shopifyAiGetOrderRiskAssessments = createAction({
   displayName: 'Get Order Risk Assessments',
   description: 'Get the fraud risk recommendation and assessments of an order.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the fraud-risk summary of one order: the overall recommendation (accept, investigate, cancel) and every risk assessment with its level, provider and supporting facts. Use it before fulfilling or cancelling a suspicious order. Read-only.',
     idempotent: true,

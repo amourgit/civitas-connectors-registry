@@ -14,7 +14,7 @@ export const listCommentsAction = createAction({
   description: 'Lists the comments on an item, task, status or other object.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the comments on one Podio object, oldest first, one page at a time with Limit and Offset. The object is chosen by Object Type and Object ID (an item id from the item actions, a task id from List Tasks, a status id from Create Status).',
     idempotent: true,

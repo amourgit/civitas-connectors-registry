@@ -11,7 +11,7 @@ export const deleteList = createAction({
   displayName: 'Delete List',
   description: 'Delete one of your lists.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one of the connected account\'s lists (the accounts in it are not affected). Irreversible; repeating the call fails with not found.',
     idempotent: false,

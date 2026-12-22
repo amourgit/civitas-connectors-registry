@@ -12,7 +12,7 @@ export const getSubmission = createAction({
   displayName: 'Get Submission',
   description: 'Get a single submission by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns a single submission's detail: status, created date and answers keyed by question ID, each with its text, answer and type.",
     idempotent: true,

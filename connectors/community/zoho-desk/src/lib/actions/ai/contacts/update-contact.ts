@@ -14,7 +14,7 @@ export const zohoDeskUpdateContactAction = createAction({
 	description: 'Updates fields on a contact.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates only the fields you set on one contact; fields left empty are not changed.',
 		idempotent: true,

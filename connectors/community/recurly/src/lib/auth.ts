@@ -1,8 +1,8 @@
-import { AppConnectionValueForAuthProperty, PieceAuth } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, ConnectorAuth } from '@civitas/connector-sdk';
 import { tryCatch } from '@civitas/connector-sdk';
 import { Client } from 'recurly';
 
-export const recurlyAuth = PieceAuth.SecretText({
+export const recurlyAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `You can obtain API key from [Developer Settings](https://app.recurly.com/go/developer/api_keys).`,
   required: true,
@@ -24,4 +24,4 @@ export const recurlyAuth = PieceAuth.SecretText({
   },
 });
 
-export type RecurlyAuthType = AppConnectionValueForAuthProperty<typeof recurlyAuth>
+export type RecurlyAuthType = CredentialValueForAuthProperty<typeof recurlyAuth>

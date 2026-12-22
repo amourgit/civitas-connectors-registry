@@ -15,7 +15,7 @@ export const shopifyAiListOrderTransactions = createAction({
   displayName: 'List Order Transactions',
   description: 'List every payment transaction on an order.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all payment transactions of one order (authorizations, captures, sales, refunds, voids) with amount, status, gateway and parent transaction. Use it to find the authorization id for capture_order_payment or void_order_transaction, or the parent id and gateway for create_refund. Returns up to 100 transactions in one call (no paging); truncated=true means the order may have more. Read-only.',
     idempotent: true,

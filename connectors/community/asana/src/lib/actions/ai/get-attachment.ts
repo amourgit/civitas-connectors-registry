@@ -11,7 +11,7 @@ export const asanaGetAttachmentAction = createAction({
   displayName: 'Get Attachment',
   description: 'Get an Asana attachment and its download link.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one attachment: name, size, host, parent and its download, view and permanent URLs. The download_url is short-lived, so fetch it right before downloading. Use List Attachments to find attachment gids on a task, project or project brief. Read-only and safe to retry.',
     idempotent: true,

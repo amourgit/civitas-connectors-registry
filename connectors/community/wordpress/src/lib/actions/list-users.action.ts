@@ -12,7 +12,7 @@ export const listUsersAction = createAction({
   displayName: 'List Users',
   description: 'Lists site users, optionally filtered by name or role.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists WordPress users with their IDs, display names and slugs, filtered by keyword or role. Use it to find an author ID for create_blog_post or list_posts; use get_current_user for the connected account. Without the list_users capability (Administrator) only users with published posts are returned and role filtering fails. Read-only and safe to retry.',
     idempotent: true,

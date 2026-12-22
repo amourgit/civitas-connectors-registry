@@ -13,7 +13,7 @@ export const zendeskAddTicketTags = createAction({
   description: 'Add tags to a ticket, keeping its existing tags.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds tags to one ticket and keeps the tags already on it; re-adding an existing tag changes nothing. Returns the full tag list. Update Ticket with Tags replaces the whole set instead. Pass Updated Stamp to fail with 409 rather than race a concurrent change.',
     idempotent: true,

@@ -1,8 +1,8 @@
-import type { AppConnectionType } from '@civitas/connector-sdk';
+import type { CredentialType } from '@civitas/connector-sdk';
 import type { ConfigType } from 'dayjs';
 
 export type SurrealdbAuthValue = {
-  type: AppConnectionType.CUSTOM_AUTH;
+  type: CredentialType.CUSTOM_AUTH;
   props: {
     url: string;
     database: string;

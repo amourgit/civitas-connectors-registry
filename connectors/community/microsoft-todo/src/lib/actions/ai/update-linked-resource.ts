@@ -14,7 +14,7 @@ export const microsoftTodoUpdateLinkedResourceAction = createAction({
   description: 'Change the title, app name, URL or external ID of a linked resource.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Change one or more fields of a linked resource on a Microsoft To Do task. Get the linked resource ID from List Linked Resources. Fields left empty keep their values.',
     idempotent: true,

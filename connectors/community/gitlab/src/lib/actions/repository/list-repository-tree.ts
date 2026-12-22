@@ -16,7 +16,7 @@ export const listRepositoryTreeAction = createAction({
   description: 'Lists files and folders in the repository.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists files (blob) and folders (tree) in a GitLab repository at a path and branch/tag/commit, optionally recursively. Returns one page plus nextPage/hasMore. Use Get File to read a file found here.',
     idempotent: true,

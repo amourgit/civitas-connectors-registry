@@ -21,7 +21,7 @@ export const startDeploy = createAction({
   displayName: 'Start Deploy',
   description: 'Start a new build and deploy of a site from its Git repository.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts a new build of one Netlify site from its linked Git repository\'s production branch, optionally clearing the build cache first. Returns the build with its deploy_id; follow progress with Get Deploy. Each call queues another build, so do not retry blindly. The site must be linked to a repository.',
     idempotent: false,
@@ -43,7 +43,7 @@ export const startDeployById = createAction({
   displayName: 'Start Deploy by Site ID',
   description: 'Start a new build and deploy of a site given its ID or domain.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts a new build of one Netlify site from its linked Git repository\'s production branch, optionally clearing the build cache first. Returns the build with its deploy_id; follow progress with Get Deploy. Each call queues another build, so do not retry blindly. The site must be linked to a repository. Get the site ID from List Sites.',
     idempotent: false,

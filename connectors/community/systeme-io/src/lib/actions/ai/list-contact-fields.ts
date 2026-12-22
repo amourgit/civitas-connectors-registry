@@ -11,7 +11,7 @@ export const systemeListContactFields = createAction({
   displayName: 'List Contact Fields',
   description: 'List the contact fields defined in the account',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the contact fields defined in the Systeme.io account (slug and display name), such as first_name, surname, phone_number, country and custom fields. Use before systeme_create_contact or systeme_update_contact to get the exact slugs. Returns every field in one response (this list has no paging). Read-only and idempotent.",
     idempotent: true,

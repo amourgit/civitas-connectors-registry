@@ -13,7 +13,7 @@ export const listSentCampaignsAction = createAction({
 	description: 'Lists the most recently sent campaigns.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the most recently sent campaigns with their campaign keys, names and send times, newest first. Use it to find a sent campaign for Get Campaign Report or List Campaign Recipients.',
 		idempotent: true,

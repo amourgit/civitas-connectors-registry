@@ -11,7 +11,7 @@ export const moveFolderItem = createAction({
   displayName: 'Move Folder Item',
   description: 'Move a design or image into another folder.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Moves a Canva design or image into a folder. Human step; agents use canva_move_folder_item. Repeating the same move leaves the item in the same folder.',
     idempotent: true,
   },

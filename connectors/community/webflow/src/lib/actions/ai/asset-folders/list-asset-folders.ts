@@ -13,7 +13,7 @@ export const listAssetFoldersAction = createAction({
 	description: 'Lists the asset folders of a site.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists the asset folders of a site, with each folder's id, name, parent folder and the asset ids it holds. Get the site id from List Sites.",
 		idempotent: true,

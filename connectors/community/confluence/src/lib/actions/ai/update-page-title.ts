@@ -13,7 +13,7 @@ export const updatePageTitleAction = createAction({
 	description: 'Renames a page.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the title of a Confluence page, leaving its body untouched. Use Update Page to change the body or status too. Idempotent: setting the same title again leaves the page unchanged.',
 		idempotent: true,

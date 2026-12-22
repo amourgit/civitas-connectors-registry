@@ -14,7 +14,7 @@ export const kitAddSubscriberToSequence = createAction({
   displayName: 'Add Subscriber To Sequence',
   description: 'Enroll an email address in a sequence, creating the subscriber if needed.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Enrolls an email in a sequence, creating the subscriber if missing, and can set first name, custom fields and extra tags. This starts the sequence emails for that person and may reactivate an address that unsubscribed, so only use it with consent. Enrolling the same email again does not create a second enrollment. Get the sequence ID from List Sequences.',
     idempotent: true,

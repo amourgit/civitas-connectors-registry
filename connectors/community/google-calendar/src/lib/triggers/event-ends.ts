@@ -21,7 +21,7 @@ export const eventEnds = createTrigger({
   classification: 'READ',
   displayName: 'Event Ends',
   description: 'Fires when an event ends.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once per event when an event in the selected calendar reaches its end time, detected by polling. Each fired item is the event that just ended. An end time missed by a late or failed check still fires at the next check (up to 7 days late), never before the event ends. All-day events end at midnight in the calendar\'s time zone. Cancelled events never fire. Can watch all events in the calendar or be scoped to a single specific event.',
   },
   propertyGroups: [
@@ -82,7 +82,7 @@ export const eventEnds = createTrigger({
       store: context.store,
       storeKey: STORE_KEY,
       watchKey: buildWatchKey({ propsValue: context.propsValue }),
-      isRepublish: context.isRepublish === true,
+      isResubscribe: context.isResubscribe === true,
       legacyResume: 'after-last-poll',
     });
   },

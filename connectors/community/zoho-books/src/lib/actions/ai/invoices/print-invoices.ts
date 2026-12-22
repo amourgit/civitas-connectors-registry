@@ -15,7 +15,7 @@ export const printInvoicesAction = createAction({
   description: 'Gets a print-ready PDF of several invoices from Zoho Books.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Builds a print-ready PDF of up to 25 invoices and returns the file. Use Export Invoices PDF for the plain export.',
     idempotent: true,

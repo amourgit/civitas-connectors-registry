@@ -11,7 +11,7 @@ export const listFoldersAction = createAction({
   displayName: 'List Folders',
   description: 'Lists folders in workspaces.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List monday.com folders with their workspace, parent folder, sub-folders and the boards inside them. Use to resolve a folder name to the folder ID needed by Create Board, Move Board and the folder actions. Filter by workspace IDs or folder IDs; max 100 per page. Read-only and safe to retry.',
     idempotent: true,

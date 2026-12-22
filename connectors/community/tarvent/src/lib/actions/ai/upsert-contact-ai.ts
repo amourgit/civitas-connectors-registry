@@ -22,7 +22,7 @@ export const upsertContactAi = createAction({
   displayName: 'Create or Update Contact (AI)',
   description: 'Creates a contact by email, or updates the existing one.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Tarvent contact in an audience by email, or updates the contact that already has that email (set ifExists=FAIL to fail instead). Optional name and address fields are set, and comma-separated group IDs and tag names are added; existing groups and tags are never removed. customFields maps data field IDs to values (GDPR fields take 1 or 0). Empty fields are not sent. Returns the contact with its ID. To change a known contact by ID, for example its email, use Update Contact. Repeating the same call leaves the same contact, but groups and tags only ever grow.',
     idempotent: true,

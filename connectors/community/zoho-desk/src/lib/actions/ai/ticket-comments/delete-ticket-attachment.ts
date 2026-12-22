@@ -14,7 +14,7 @@ export const zohoDeskDeleteTicketAttachmentAction = createAction({
 	description: 'Deletes a file attached to a ticket.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one file attached to a ticket (attachment ID from List Ticket Attachments).',
 		idempotent: false,

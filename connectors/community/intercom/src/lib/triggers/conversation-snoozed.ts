@@ -9,7 +9,7 @@ export const conversationSnoozed = createTrigger({
 	classification: 'READ',
 	displayName: 'Conversation Snoozed',
 	description: 'Triggers when a conversation is snoozed.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a conversation is snoozed in Intercom, meaning an admin temporarily pauses it until a chosen time. Outputs the whole webhook notification (id, topic, created_at); the conversation, with the new parts, is under data.item.',
 	},
 	props: {},

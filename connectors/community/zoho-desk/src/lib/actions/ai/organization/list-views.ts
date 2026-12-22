@@ -14,7 +14,7 @@ export const zohoDeskListViewsAction = createAction({
 	description: 'Lists the saved views of a module.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the predefined and custom views for one module; view `id` values feed View ID inputs on List Tickets, List Contacts and the other list and count actions.',
 		idempotent: true,

@@ -10,7 +10,7 @@ export const createTagAction = createAction({
 	displayName: 'Create Tag',
 	description: 'Creates a new tag in the ManyChat account.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new tag in the ManyChat account and returns its ID and name. Check "List Tags" first, since the tag may already exist; then assign it with "Add Tag to Subscriber". Each call tries to create another tag.',
 		idempotent: false,

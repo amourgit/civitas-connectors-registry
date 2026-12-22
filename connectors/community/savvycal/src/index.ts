@@ -1,6 +1,6 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { getCurrentUserAction } from './lib/actions/get-current-user';
 import { listEventsAction } from './lib/actions/list-events';
@@ -24,12 +24,11 @@ import { workflowActionTriggeredTrigger } from './lib/triggers/workflow-action-t
 import { savvyCalAuth, getToken } from './lib/auth';
 import { SAVVYCAL_BASE_URL } from './lib/common';
 
-export const savvyCal = createPiece({
+export const savvyCal = createConnector({
   displayName: 'SavvyCal',
   description: 'Scheduling tool that lets invitees overlay their calendar when picking a time.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/savvycal.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   auth: savvyCalAuth,
   authors: ['bst1n','sanket-a11y', 'onyedikachi-david'],
   actions: [

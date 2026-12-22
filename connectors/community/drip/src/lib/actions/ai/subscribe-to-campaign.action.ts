@@ -12,7 +12,7 @@ export const subscribeToCampaignAction = createAction({
   description: 'Subscribes a contact to an Email Series Campaign by campaign ID, which starts sending that sequence to them.',
   classification: 'WRITE',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Subscribes a contact by email to a Drip Email Series Campaign by Campaign ID (from List Email Series), creating the subscriber if needed; this starts sending that email sequence to them. The double opt-in confirmation email is skipped unless Double Opt-In is true. Not idempotent: a repeat call can restart the series for a subscriber who was removed from it.',
     idempotent: false,

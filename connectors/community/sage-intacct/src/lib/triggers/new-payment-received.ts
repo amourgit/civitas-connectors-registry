@@ -11,7 +11,7 @@ export const newPaymentReceivedTrigger = createTrigger({
   displayName: 'New Payment Received',
   description: 'Triggers when an AR payment is recorded in Sage Intacct.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per AR payment recorded in Sage Intacct after the trigger is enabled, polling on the server-side creation timestamp; payments that existed before enabling are not replayed. The payload is the payment: key, id, paid date, payer name, payment method, document and reference numbers, state, customer id and name, total amount, currency and the created timestamp.',
   },
@@ -39,7 +39,7 @@ export const newPaymentReceivedTrigger = createTrigger({
       auth: context.auth,
       store: context.store,
       storeKey: STORE_KEY,
-      isRepublish: context.isRepublish,
+      isResubscribe: context.isResubscribe,
       object: sageIntacctRecords.PAYMENT_OBJECT,
     });
   },

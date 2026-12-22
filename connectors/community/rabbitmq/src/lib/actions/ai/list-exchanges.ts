@@ -26,7 +26,7 @@ export const listExchanges = createAction({
       { key: 'count', label: 'Count', format: 'number' },
     ],
   },
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the exchanges in the connection\'s virtual host with their type (direct, topic, fanout, headers). The unnamed default exchange is left out. Use it to find an exchange name for Publish to Exchange. Requires the Management API URL in the connection; without it the call fails with a message saying so.',
     idempotent: true,

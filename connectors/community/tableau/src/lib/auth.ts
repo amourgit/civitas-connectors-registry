@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 const markdown = `
 ## Tableau Authentication Setup
@@ -27,7 +27,7 @@ Choose **either** Username/Password **or** Personal Access Token:
 **Security Note:** Personal Access Tokens are recommended for production use as they provide better security and can be revoked individually.
 `;
 
-export const tableauAuth = PieceAuth.CustomAuth({
+export const tableauAuth = ConnectorAuth.CustomAuth({
   description: markdown,
   required: true,
   props: {
@@ -53,7 +53,7 @@ export const tableauAuth = PieceAuth.CustomAuth({
       description: 'Your Tableau username (email for Tableau Cloud, or domain\\username for Server)',
       required: false,
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       description: 'Your Tableau password',
       required: false,
@@ -64,7 +64,7 @@ export const tableauAuth = PieceAuth.CustomAuth({
       description: 'Name of your Personal Access Token',
       required: false,
     }),
-    personalAccessTokenSecret: PieceAuth.SecretText({
+    personalAccessTokenSecret: ConnectorAuth.SecretText({
       displayName: 'Personal Access Token Secret',
       description: 'Secret value of your Personal Access Token',
       required: false,

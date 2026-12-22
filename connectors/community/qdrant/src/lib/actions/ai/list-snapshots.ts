@@ -13,7 +13,7 @@ export const listSnapshotsAction = createAction({
 	description: 'Lists the snapshots of a collection.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: "List a collection's snapshots with their name, creation time and size.",
 		idempotent: true,
 	},

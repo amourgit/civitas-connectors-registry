@@ -10,7 +10,7 @@ export const asanaListTaskDependenciesAction = createAction({
   displayName: 'List Task Dependencies',
   description: 'List the tasks that an Asana task depends on (paid Asana plans only).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tasks a task is waiting on (its dependencies), with name, completion, due dates and assignee. Use it before Add Task Dependencies (30 dependencies and dependents combined at most) or to find the gids for Remove Task Dependencies. Needs a paid Asana plan; a free workspace gets a paid-plan error. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const deleteSubmission = createAction({
   description: 'Delete a submission by its id',
   classification: 'DESTRUCTIVE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a Form.io submission by its id. Destructive and not recoverable through this piece, so confirm the id before calling it. Deleting an already-deleted submission has no further effect.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const runBulkIngestJob = createAction({
 	displayName: 'Run Bulk Ingest Job',
 	description: 'Start a Bulk API 2.0 job that inserts, updates, upserts or deletes records from CSV.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a Bulk API 2.0 ingest job, uploads the CSV and queues it for processing in one call, returning the job id right away while Salesforce works asynchronously. Poll Get Bulk Ingest Job until the state is JobComplete, Failed or Aborted, then read per-row outcomes with Get Bulk Ingest Results. Use it for thousands of rows; the CSV header must be field API names (Id for update/delete), and upsert needs an external id field. Not idempotent: rerunning inserts again.',
 		idempotent: false,

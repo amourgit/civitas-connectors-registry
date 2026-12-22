@@ -16,7 +16,7 @@ export const sendInvoicePaymentRemindersAction = createAction({
   description: 'Emails payment reminders for several unpaid invoices in Zoho Books.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Emails a payment reminder with the default content for up to 10 invoices at once; only open or overdue invoices get one. Each call sends the reminders again. Use Send Invoice Payment Reminder to customize one reminder.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const setRoomTopic = createAction({
   displayName: 'Set Room Topic',
   description: 'Set the topic of a room.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Sets the topic (description line) of a room (roomId !...). An empty topic clears it. Needs state-event power level. Setting the same topic again is harmless.',
     idempotent: true,
   },

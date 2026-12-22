@@ -13,7 +13,7 @@ export const mailjetImportListAction = createAction({
 	description: 'Starts a job that copies the contacts of one list into another.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Starts an asynchronous job that applies an action to every contact of a source list in the destination list (e.g. addnoforce to copy them). Returns a JobID; read it with Get Import Contact List Job.',
 		idempotent: false,

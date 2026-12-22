@@ -12,7 +12,7 @@ export const addTagsToContactsAiAction = createAction({
   displayName: 'Add Tags to Contacts',
   description: 'Adds tags to contacts.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds up to 50 tags to up to 500 Constant Contact contacts in one background activity. Waits up to about 12 seconds and returns the activity state. Fails when the activity reports errors. status.items_total_count 0 means nothing changed: the contacts were already in that state, or the IDs do not exist; check with Get Contact.',
     idempotent: true,

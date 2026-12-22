@@ -12,7 +12,7 @@ export const deleteBudgetAction = createAction({
 	description: 'Permanently deletes a budget.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes one budget; it cannot be restored, though Get Budget still returns it with Active false and status Deleted. Reads the latest SyncToken first. Needs QuickBooks Online Plus or Advanced. Get the id from List Budgets.',
 		idempotent: false,

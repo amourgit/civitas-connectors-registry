@@ -12,7 +12,7 @@ export const cancelPipelineAction = createAction({
   description: 'Cancels the running and pending jobs of a pipeline.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Cancels a running or pending GitLab pipeline; its unfinished jobs stop and cannot be resumed (Retry Pipeline starts the failed and canceled jobs again as new runs). Cancelling a finished pipeline changes nothing and returns it as is.',
     idempotent: true,
   },

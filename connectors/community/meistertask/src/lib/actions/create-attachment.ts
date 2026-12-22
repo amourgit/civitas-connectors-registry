@@ -2,7 +2,6 @@ import { meistertaskAuth } from '../auth';
 import { meisterTaskCommon, makeRequest } from '../common/common';
 import { createAction, Property } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
-import { Project } from '@civitas/connector-sdk';
 
 export const createAttachment = createAction({
   auth: meistertaskAuth,
@@ -11,7 +10,7 @@ export const createAttachment = createAction({
   displayName: 'Create Attachment',
   description: 'Creates a new attachment',
   audience: 'both',
-  aiMetadata: { description: 'Upload a file as an attachment on a specific MeisterTask task, with an optional display name. Use to attach a document or image to a task; requires the task ID and the file. Not idempotent — each call adds another attachment.', idempotent: false },
+  usageHints: { description: 'Upload a file as an attachment on a specific MeisterTask task, with an optional display name. Use to attach a document or image to a task; requires the task ID and the file. Not idempotent — each call adds another attachment.', idempotent: false },
   props: {
     task_id: meisterTaskCommon.task_id,
     file_url: Property.File({

@@ -12,7 +12,7 @@ export const runCronAction = createAction({
   description: 'Runs a cron job now.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Starts one registered cron job right away, outside its schedule, and returns without waiting for it to finish. The job ID comes from List Cron Jobs.',
     idempotent: false,
   },

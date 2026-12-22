@@ -8,7 +8,7 @@ export default createAction({
   displayName: 'Get Queue',
   description: 'Gets the currently playing item and the playback queue',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Returns the item that is playing now and the upcoming items in the user's playback queue. Use it to see what will play next; use Add to Queue to append. Read-only and repeatable.",
     idempotent: true,
   },

@@ -11,7 +11,7 @@ export const asanaRemoveTaskFromProjectAction = createAction({
   displayName: 'Remove Task from Project',
   description: 'Remove a task from one of its Asana projects.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a task from one project without deleting it; the task stays in its other projects (or becomes project-less) and can be added back with Add Task to Project, though its section position is lost. Use Delete Task to delete it. Removing it again converges, so it is safe to retry.',
     idempotent: true,

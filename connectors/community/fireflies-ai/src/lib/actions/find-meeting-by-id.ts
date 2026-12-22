@@ -12,7 +12,7 @@ export const findMeetingByIdAction = createAction({
   displayName: 'Find Meeting by ID',
   description: "Gets one meeting's details, summary and transcript link.",
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Fireflies meeting with its summary, speakers, attendees and media URLs by its exact meeting ID. Fails when the meeting does not exist or the API key cannot see it. Read-only and safe to retry.',
     idempotent: true,

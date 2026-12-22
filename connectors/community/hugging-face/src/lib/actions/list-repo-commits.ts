@@ -14,7 +14,7 @@ export const listRepoCommits = createAction({
   displayName: 'List Repo Commits',
   description: 'List the commit history of a branch or revision in a Hub repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the commit history of a Hub repository revision, newest first, one page per call (page-number pagination with next_page); each commit carries its id, title, message, authors and date. Use commit ids as revisions for Compare Revisions or Read Repo File; use List Branches & Tags to find branch names. Read-only and safe to retry.',
     idempotent: true,

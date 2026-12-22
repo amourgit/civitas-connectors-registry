@@ -14,7 +14,7 @@ const findBrandsByDomain = createAction({
   displayName: 'Find Brands by Domain',
   description: 'Find brands that advertise from a website domain.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Finds brands whose ads point to a website domain (e.g. allbirds.com or a full URL). Use it to turn a company website into Foreplay brand IDs and Facebook page IDs. Costs 1 credit per call.',
     idempotent: true,
   },

@@ -12,7 +12,7 @@ export const listProjectInvitedGroupsAction = createAction({
   description: 'Lists the groups a project has been shared with.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the groups a GitLab project is shared with (invited groups), with optional name search and minimum access level. Returns one page plus nextPage/hasMore. Share a project with Share Project With Group.',
     idempotent: true,
   },

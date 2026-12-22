@@ -13,7 +13,7 @@ export const getUserAction = createAction({
 	description: 'Gets one user of a Zoho Invoice organization.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one user by ID: name, email, role and status. Use List Users to find the ID. Needs the Admin role.',
 		idempotent: true,

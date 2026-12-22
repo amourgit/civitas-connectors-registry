@@ -13,7 +13,7 @@ export const getProjectUserAction = createAction({
 	description: 'Gets one user assigned to a project.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one project user by ID with their role, rate, budget and logged hours on that project. Use List Projects for the project ID and List Project Users for the user ID.',
 		idempotent: true,

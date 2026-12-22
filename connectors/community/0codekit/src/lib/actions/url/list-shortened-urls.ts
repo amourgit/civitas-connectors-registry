@@ -10,7 +10,7 @@ export const listShortenedUrlsAction = createAction({
     displayName: 'List Shortened Urls',
     description: 'Get every short link created with your 0CodeKit account.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'List all shortened URLs in the connected 0CodeKit account, each with its identifier, full short URL, destination URL and creation date, plus the total count. Takes no input. Read-only and safe to retry.',
         idempotent: true,

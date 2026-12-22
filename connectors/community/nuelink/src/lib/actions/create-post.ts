@@ -9,7 +9,7 @@ export const createPost = createAction({
   displayName: 'Create Post',
   description: 'Adds a post to the collection linked to your Nuelink automation token. Needs an Automation Token connection; with an API key, use Create Post in Collection.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a post to the single Nuelink collection tied to this connection\'s automation token; the post then follows that collection\'s channels and schedule. It cannot choose the collection, publish mode or time, and needs an Automation Token connection; prefer Create Post in Collection. Each call creates a new post, so retries duplicate it.',
     idempotent: false,

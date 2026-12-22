@@ -11,7 +11,7 @@ export const recipientCompleted = createTrigger({
   classification: 'READ',
   displayName: 'Recipient Completed',
   description: 'Triggers when one recipient finishes their part of a document (signs or approves).',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires each time a single PandaDoc recipient completes their part of a document, before the whole document is necessarily complete. The action_by fields identify who finished. Optionally limited to specific templates or folders.',
   },

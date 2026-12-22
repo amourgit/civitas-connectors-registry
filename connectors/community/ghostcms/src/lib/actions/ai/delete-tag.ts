@@ -13,7 +13,7 @@ export const ghostDeleteTag = createAction({
   displayName: 'Delete Tag',
   description: 'Permanently delete a tag.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a tag and removes it from every post that has it; the posts themselves stay. It cannot be restored, and a retry fails with not found.',
     idempotent: false,

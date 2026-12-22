@@ -1,6 +1,6 @@
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import {
-    AppConnectionValueForAuthProperty,
+    CredentialValueForAuthProperty,
     TriggerStrategy,
     createTrigger,
 } from '@civitas/connector-sdk';
@@ -18,7 +18,7 @@ export const newUserTrigger = createTrigger({
     classification: 'READ',
     displayName: 'New User',
     description: 'Triggers when a new user is created in Microsoft Entra ID.',
-    aiMetadata: {
+    usageHints: {
         description: 'Fires when a new user account is created in the Microsoft Entra ID (Azure AD) directory, detected by polling the Microsoft Graph users delta endpoint. Each event represents one newly created user with profile fields such as display name, user principal name, mail, job title, and creation timestamp; updates to existing users do not re-fire it.',
     },
     type: TriggerStrategy.POLLING,
@@ -39,7 +39,7 @@ export const newUserTrigger = createTrigger({
         await pollingHelper.onEnable(polling, context);
     },
     async onDisable(context) {
-        if (context.isRepublish) {
+        if (context.isResubscribe) {
             return;
         }
         await pollingHelper.onDisable(polling, context);
@@ -58,7 +58,7 @@ export const newUserTrigger = createTrigger({
 });
 
 const polling: Polling<
-    AppConnectionValueForAuthProperty<typeof azureAdAuth>,
+    CredentialValueForAuthProperty<typeof azureAdAuth>,
     Record<string, never>
 > = {
     strategy: DedupeStrategy.TIMEBASED,

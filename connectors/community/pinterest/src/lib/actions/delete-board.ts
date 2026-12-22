@@ -12,7 +12,7 @@ export const deleteBoard = createAction({
   displayName: 'Delete Board',
   description: 'Permanently delete a board and every Pin saved on it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a board together with every Pin saved on it. This cannot be undone and destroys content, so confirm the board id with Get Board first and delete individual Pins instead when only some content should go. Deleting an already-deleted board returns an error rather than succeeding, so it is not idempotent.',
     idempotent: false,

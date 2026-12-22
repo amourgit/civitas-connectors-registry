@@ -9,7 +9,7 @@ export const enrichCompany = createAction({
   description:
     'Gets the full LinkedIn company profile from its LinkedIn company URL. Costs 1 credit.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the LinkedIn company profile for li_company_url (/company/, /school/, /showcase/ or /sales/company/ URLs): name, description, website, industries, type, headcount (number_employees, employees_range), headquarters and location, specialties, locations, last funding investors and affiliates. Costs 1 credit. Get li_company_url from Find Company or Search Companies.',
     idempotent: true,

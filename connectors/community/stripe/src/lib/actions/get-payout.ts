@@ -15,7 +15,7 @@ export const stripeGetPayout = createAction({
   displayName: 'Get Payout (Agent)',
   description: 'Retrieve a Stripe payout by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single Stripe payout (funds sent to your bank account) by its payout ID (e.g., po_...). Use to check a payout\'s status, amount, or arrival date; use List Payouts to discover IDs. Read-only and idempotent.',
     idempotent: true,

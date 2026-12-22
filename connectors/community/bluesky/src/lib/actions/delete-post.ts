@@ -13,7 +13,7 @@ export const deletePost = createAction({
   description: 'Permanently delete one of your own posts',
   audience: 'both',
   outputSchema: deletePostOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a post owned by the connected Bluesky account, given its bsky.app link or AT-URI; it refuses posts by other accounts. The deletion cannot be undone. Idempotent: deleting an already-deleted post succeeds and reports existed=false.',
     idempotent: true,

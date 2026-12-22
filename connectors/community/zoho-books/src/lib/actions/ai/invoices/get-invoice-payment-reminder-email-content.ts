@@ -15,7 +15,7 @@ export const getInvoicePaymentReminderEmailContentAction = createAction({
   description: 'Gets the payment reminder email content of an invoice in Zoho Books.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the default payment reminder email of an invoice (recipients, subject, body), to review or adapt before Send Invoice Payment Reminder.',
     idempotent: true,

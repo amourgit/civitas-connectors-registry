@@ -11,7 +11,7 @@ export const linearRemovedIssue = createTrigger({
   classification: 'READ',
   displayName: 'Removed Issue',
   description: 'Triggers when an issue in the selected team is deleted.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an existing issue is deleted from the selected Linear team. Represents the issue as it was at the time of removal.',
   },
   props: {

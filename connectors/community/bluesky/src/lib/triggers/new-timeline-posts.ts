@@ -15,7 +15,7 @@ export const newTimelinePosts = createTrigger({
   classification: 'READ',
   displayName: 'New Timeline Posts',
   description: 'Triggers when new posts appear in your timeline',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new post or repost appears in the authenticated account\'s home timeline (from accounts it follows); each event is one timeline item, and a repost fires when it is reposted even if the original post is older.',
   },
@@ -58,11 +58,11 @@ export const newTimelinePosts = createTrigger({
       auth: context.auth.props,
       action: 'read the timeline',
       fn: (agent) =>
-        blueskyPolling.onEnable({ store: context.store, storeKey: STORE_KEY, fetchPage: timelinePage({ agent }), isRepublish: context.isRepublish }),
+        blueskyPolling.onEnable({ store: context.store, storeKey: STORE_KEY, fetchPage: timelinePage({ agent }), isResubscribe: context.isResubscribe }),
     });
   },
   async onDisable(context) {
-    await blueskyPolling.onDisable({ store: context.store, storeKey: STORE_KEY, isRepublish: context.isRepublish });
+    await blueskyPolling.onDisable({ store: context.store, storeKey: STORE_KEY, isResubscribe: context.isResubscribe });
   },
   async run(context) {
     return blueskyClient.withBluesky({

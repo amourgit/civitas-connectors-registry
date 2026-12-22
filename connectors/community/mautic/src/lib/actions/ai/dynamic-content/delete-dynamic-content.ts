@@ -13,7 +13,7 @@ export const mauticDeleteDynamicContentAction = createAction({
 	description: 'Permanently deletes a Mautic dynamic content.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a dynamic content item. Cannot be undone.',
 		idempotent: false,
 	},

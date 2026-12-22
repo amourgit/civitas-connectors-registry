@@ -11,7 +11,7 @@ export const listImagesAction = createAction({
   description: 'Lists images in your AltText.ai library, one page at a time, optionally filtered by exact image URL.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of images (asset ID, URL, alt text, tags) from the AltText.ai library, newest first. Use to discover asset IDs, or pass an exact image URL to check whether alt text already exists for it before spending a credit. Returns total_count and total_pages; call again with page = next_page to continue (next_page is empty on the last page). Read-only and idempotent.',
     idempotent: true,

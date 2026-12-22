@@ -8,7 +8,7 @@ export const searchContactAction = createAction({
   auth: mauticAuth,
   description: 'Find the one contact that matches the fields you fill in.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Look up a contact in Mautic by matching the supplied field values (each provided field becomes an exact-equality filter), returning the first matching contact. Use to find a contact or resolve its id before updating, or to verify whether someone already exists before creating one. Read-only and idempotent.',
     idempotent: true,

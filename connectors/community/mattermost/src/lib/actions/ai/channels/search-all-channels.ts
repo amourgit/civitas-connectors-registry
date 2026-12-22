@@ -14,7 +14,7 @@ export const searchAllChannelsAction = createAction({
   description: 'Searches public and private channels across all teams.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches public and private channels across all teams by name, display name or purpose. An admin-level search; to search one team\'s channels as a regular member use Search Channels.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const createTimeEntryAiAction = createAction({
 	description: 'Logs a finished time entry for yourself.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Logs a finished time entry for the connected user from Start to End, optionally on a project, task and tags. To log time for another user use Create User Time Entry; to start a running timer use Start Timer. Not idempotent: each call adds an entry.',
 		idempotent: false,

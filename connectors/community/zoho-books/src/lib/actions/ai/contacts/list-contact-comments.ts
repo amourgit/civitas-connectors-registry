@@ -16,7 +16,7 @@ export const listContactCommentsAction = createAction({
   description: 'Lists the comments and recent activity of a Zoho Books contact.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the comments and recent activity of one contact, newest first, with each comment_id. Add Contact Comment adds one. Returns one page; page_context.has_more_page tells whether to fetch the next page.',
     idempotent: true,

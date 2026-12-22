@@ -14,7 +14,7 @@ export const applyCreditNoteToInvoicesAction = createAction({
 	description: "Applies a credit note's credit to one or more invoices.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Applies part or all of a credit note's open balance to unpaid invoices of the same customer. Use List Credit Notes for the credit note ID and List Invoices for the invoice IDs. Not idempotent: repeating the call applies the credit again.",
 		idempotent: false,

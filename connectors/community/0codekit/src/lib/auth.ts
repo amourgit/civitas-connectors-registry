@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { zeroCodeKitApi } from './common/client';
 
-export const zeroCodeKitAuth = PieceAuth.SecretText({
+export const zeroCodeKitAuth = ConnectorAuth.SecretText({
     displayName: 'API Key',
     description: `To get your API key:
 1. Log in to your [0CodeKit](https://0codekit.com) account.

@@ -12,7 +12,7 @@ export const deleteBillAction = createAction({
 	description: 'Permanently deletes a bill.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one bill; it cannot be restored. Reads the latest SyncToken first. Get the id from List Bills.',
 		idempotent: false,

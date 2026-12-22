@@ -13,7 +13,7 @@ export const getPostInfoAction = createAction({
   description: 'Gets the channel and team a post belongs to.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the channel and team a post belongs to (IDs, types, display names) and whether the connected user has joined them, without returning the post itself. Use Get Post for the message.',
     idempotent: true,

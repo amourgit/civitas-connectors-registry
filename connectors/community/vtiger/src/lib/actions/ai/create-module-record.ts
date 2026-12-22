@@ -37,7 +37,7 @@ export const createModuleRecordAction = createAction({
   description: 'Creates a record in any Vtiger module from a JSON object of field values.',
   classification: 'WRITE',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one record in a Vtiger module (e.g. Contacts, Leads, Cases) from field API names and values; mandatory fields (see Describe Module) must be included, and assigned_user_id defaults to the connected user when omitted. Each call creates a new record, so use Find or Create Record to avoid duplicates.',
     idempotent: false,

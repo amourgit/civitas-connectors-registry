@@ -12,7 +12,7 @@ export const deleteKbRagIndex = createAction({
   description: 'Delete a RAG index',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Deletes one RAG index of a knowledge base document. The rag_index_id comes from Get KB Document RAG Indexes.',
     idempotent: false,
   },

@@ -15,7 +15,7 @@ export const listMergeRequestDiscussionsAction = createAction({
   description: 'Lists the discussion threads of a merge request.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists discussion threads on a GitLab merge request, each with its notes and, for diff comments, the file position and resolved state. Returns one page plus nextPage/hasMore.',
     idempotent: true,

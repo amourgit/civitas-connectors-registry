@@ -12,7 +12,7 @@ export const githubGetPullRequestAction = createAction({
   displayName: 'Get Pull Request (Agent)',
   description: 'Fetches a single pull request by number.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single pull request (GET /repos/{owner}/{repo}/pulls/{pull_number}), including its mergeable state and head/base commit SHAs (head.sha feeds Create Pull Request Review Comment). Resolve PR numbers via List Pull Requests. Read-only and idempotent.',
     idempotent: true,

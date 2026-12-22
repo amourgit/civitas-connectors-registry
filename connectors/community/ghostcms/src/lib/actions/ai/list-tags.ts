@@ -13,7 +13,7 @@ export const ghostListTags = createAction({
   displayName: 'List Tags',
   description: 'List or search post tags.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists post tags with their post counts and pagination totals, optionally narrowed by an NQL filter such as visibility:public. Use it to find a tag ID or slug.',
     idempotent: true,

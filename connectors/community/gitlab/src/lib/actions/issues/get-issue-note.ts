@@ -11,7 +11,7 @@ export const getIssueNoteAction = createAction({
   description: 'Gets one comment (note) of an issue.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one comment on a GitLab issue by note ID, including author, body, timestamps and whether it is a system note. Use List Issue Comments to find the note ID.',
     idempotent: true,

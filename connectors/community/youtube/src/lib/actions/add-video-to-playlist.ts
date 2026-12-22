@@ -12,7 +12,7 @@ export const youtubeAddVideoToPlaylistAction = createAction({
   displayName: 'Add Video To Playlist',
   description: 'Add a video to a playlist owned by the connected account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one video to a playlist owned by the authenticated channel via playlistItems.insert and returns the new playlist item, whose ID is what Remove Video From Playlist needs. Use Create Playlist first when the playlist does not exist yet. YouTube allows the same video more than once, so retries add duplicate entries.',
     idempotent: false,

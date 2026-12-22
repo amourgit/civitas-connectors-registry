@@ -13,7 +13,7 @@ export const mauticListCampaignEventsAction = createAction({
 	description: 'Lists Mautic campaign events.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the events (actions, decisions and conditions) across all campaigns, with their campaign. Use Where on "campaign" to narrow to one campaign. Page with Start and Limit; the response has the total count.',
 		idempotent: true,

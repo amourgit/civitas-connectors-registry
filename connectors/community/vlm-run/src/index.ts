@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { analyzeAudio } from './lib/actions/analyze-audio';
 import { analyzeDocument } from './lib/actions/analyze-document';
 import { analyzeImage } from './lib/actions/analyze-image';
@@ -6,15 +6,14 @@ import { analyzeVideo } from './lib/actions/analyze-video';
 import { getFile } from './lib/actions/get-file';
 import { vlmRunAuth } from './lib/common';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const vlmRun = createPiece({
+export const vlmRun = createConnector({
   displayName: 'VLM Run',
   description:
     'VLM Run is a visual AI platform that extracts data from images, videos, audio, and documents. It helps automate analysis workflows, such as object detection, transcription, image/audio analysis, and document parsing.',
   auth: vlmRunAuth,
-  minimumSupportedRelease: '0.36.1',
-  categories: [PieceCategory.BUSINESS_INTELLIGENCE, PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.BUSINESS_INTELLIGENCE, ConnectorCategory.CONTENT_AND_FILES],
   logoUrl: 'https://cdn.activepieces.com/pieces/vlm-run.png',
   authors: ['LuizDMM', 'sanket-a11y'],
   actions: [

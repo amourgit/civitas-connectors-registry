@@ -12,7 +12,7 @@ export const getScheduledPost = createAction({
   displayName: 'Get Scheduled Post',
   description: 'Gets one pending scheduled post by schedule ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one pending scheduled post (platforms, content, scheduledTime) by schedule ID. Fails with a clear message when the ID is not pending (already published, cancelled or unknown). Read-only and idempotent.',
     idempotent: true,

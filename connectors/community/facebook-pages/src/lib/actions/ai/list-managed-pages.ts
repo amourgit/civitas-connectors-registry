@@ -11,7 +11,7 @@ export const listManagedPagesAction = createAction({
   displayName: 'List Managed Pages',
   description: 'Lists the Facebook Pages the connected account manages.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the Facebook Pages the connected account has a role on, with each Page ID, name, category, username, link and the tasks the account can perform on it. The starting point for every other Facebook Pages action, which all need a Page ID. Paginated with After Cursor. Read-only.',
     idempotent: true,

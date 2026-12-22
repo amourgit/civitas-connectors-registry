@@ -12,7 +12,7 @@ export const onedriveListDrives = createAction({
   audience: 'ai',
   outputSchema: onedriveListDrivesOutputSchema,
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the drives that belong to the signed-in user, with each drive\'s ID, type and quota. Use Get Drive instead when you only need the default drive; SharePoint site and group drives are not included. Read-only and safe to retry.',
     idempotent: true,

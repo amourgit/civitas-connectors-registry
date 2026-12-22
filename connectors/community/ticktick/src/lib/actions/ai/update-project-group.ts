@@ -12,7 +12,7 @@ export const updateProjectGroupAction = createAction({
 	description: 'Renames a project group.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Renames a project group by projectGroupId from ticktick_list_project_groups. Sets state, so repeating it is safe.',
 		idempotent: true,

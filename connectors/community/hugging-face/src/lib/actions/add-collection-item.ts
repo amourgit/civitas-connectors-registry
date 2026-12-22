@@ -12,7 +12,7 @@ export const addCollectionItem = createAction({
   displayName: 'Add Item to Collection',
   description: 'Add a model, dataset, Space, paper or collection to a Hugging Face collection.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Adds one model, dataset, Space, paper or nested collection to an existing collection, with an optional note. Get the collection slug from Create Collection, List Collections or the collection URL. If the Hub reports the item as already present the call fails with ITEM_ALREADY_IN_COLLECTION; before retrying a failed call, check the items with Get Collection. Requires a write-role token with write access to the collection owner.",
     idempotent: false,

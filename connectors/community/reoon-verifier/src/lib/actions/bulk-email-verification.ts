@@ -14,7 +14,7 @@ export const bulkEmailVerification = createAction({
   displayName: 'Create Bulk Email Verification',
   description: 'Start verifying a list of email addresses in the background.',
   audience: 'human',
-  aiMetadata: { description: 'Submits a named batch of email addresses to the Reoon API for asynchronous bulk verification and returns the task identifier used to poll for results later (pair with the Get Bulk Verification Result action). Use when validating many addresses at once rather than one-by-one; emails may be passed as separate entries or comma-separated. Not idempotent: each call creates a new verification task.', idempotent: false },
+  usageHints: { description: 'Submits a named batch of email addresses to the Reoon API for asynchronous bulk verification and returns the task identifier used to poll for results later (pair with the Get Bulk Verification Result action). Use when validating many addresses at once rather than one-by-one; emails may be passed as separate entries or comma-separated. Not idempotent: each call creates a new verification task.', idempotent: false },
   outputSchema: createBulkEmailVerificationActionOutputSchema,
   props: {
     taskName: Property.ShortText({

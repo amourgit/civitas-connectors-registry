@@ -11,7 +11,7 @@ export const flowluTaskGet = createAction({
   displayName: 'Get Task',
   description: 'Gets a Flowlu task by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Flowlu task (name, status, dates, assignee, workflow, linked project or account) by its numeric task_id. Use to read a task before updating it; use flowlu_find_tasks to look tasks up by name or filter. Fails if the task does not exist. Read-only and idempotent.',
     idempotent: true,

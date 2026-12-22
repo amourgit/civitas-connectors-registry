@@ -1,8 +1,8 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { teamhoodApiCall, TeamhoodAuth } from './client';
 
-export const teamhoodAuth = PieceAuth.CustomAuth({
+export const teamhoodAuth = ConnectorAuth.CustomAuth({
   required: true,
   description: `Connect your Teamhood account to use this piece.
 
@@ -18,7 +18,7 @@ export const teamhoodAuth = PieceAuth.CustomAuth({
         'Your tenant-specific Teamhood API URL (e.g. https://api-YOURTENANT.teamhood.com).',
       required: true,
     }),
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description:
         'Teamhood API key generated from Settings → Integrations → Teamhood API in Teamhood.',

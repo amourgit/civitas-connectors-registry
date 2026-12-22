@@ -11,7 +11,7 @@ export const createChannelCategoryAction = createAction({
   displayName: 'Create Channel Category',
   description: 'Creates a channel category in the sidebar.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a channel category (a sidebar section that groups channels) and returns its ID and name. Use before Create Channel when no suitable category exists. Not idempotent: each call creates another category even with the same name.',
     idempotent: false,
   },

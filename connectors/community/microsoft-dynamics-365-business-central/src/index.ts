@@ -1,9 +1,9 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import {
-  createPiece,
+  createConnector,
   OAuth2PropertyValue,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createRecordAction } from './lib/actions/create-record.action';
 import { deleteRecordAction } from './lib/actions/delete-record.action';
 import { getRecordAction } from './lib/actions/get-record.action';
@@ -12,12 +12,11 @@ import { updateRecordAction } from './lib/actions/update-record.action';
 import { businessCentralAuth } from './lib/auth';
 import { newOrUpdatedRecordTrigger } from './lib/triggers/new-or-updated-record.trigger';
 
-export const microsoftDynamics365BusinessCentral = createPiece({
+export const microsoftDynamics365BusinessCentral = createConnector({
   displayName: 'Microsoft Dynamics 365 Business Central',
   auth: businessCentralAuth,
   description: 'All-in-one business management solution by Microsoft.',
-  categories: [PieceCategory.SALES_AND_CRM],
-  minimumSupportedRelease: '0.27.1',
+  categories: [ConnectorCategory.SALES_AND_CRM],
   logoUrl:
     'https://cdn.activepieces.com/pieces/microsoft-dynamics-365-business-central.png',
   authors: ['kishanprmr'],

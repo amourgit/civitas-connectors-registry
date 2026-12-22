@@ -15,7 +15,7 @@ function message({ id, state, at }: { id: string; state: string; at: number }): 
 function setup() {
   const vendor = createVendor();
   const store = memoryStore();
-  const ctx = ({ isRepublish }: { isRepublish?: boolean } = {}) => triggerContext({ store, isRepublish });
+  const ctx = ({ isResubscribe }: { isResubscribe?: boolean } = {}) => triggerContext({ store, isResubscribe });
   return { vendor, store, ctx };
 }
 
@@ -66,8 +66,8 @@ describe.each(triggers)('$name multi-poll harness', ({ trigger, make }) => {
     expect(ids(await trigger.run(ctx()))).toEqual(['new']);
     expect(ids(await trigger.run(ctx()))).toEqual([]);
 
-    await trigger.onDisable(ctx({ isRepublish: true }));
-    await trigger.onEnable(ctx({ isRepublish: true }));
+    await trigger.onDisable(ctx({ isResubscribe: true }));
+    await trigger.onEnable(ctx({ isResubscribe: true }));
     expect(ids(await trigger.run(ctx()))).toEqual([]);
 
     await trigger.onDisable(ctx());
@@ -80,8 +80,8 @@ describe.each(triggers)('$name multi-poll harness', ({ trigger, make }) => {
     await trigger.onEnable(ctx());
     vi.setSystemTime(base + 5 * MIN);
     vendor.messages.push(make({ id: 'across', offset: 0 }));
-    await trigger.onDisable(ctx({ isRepublish: true }));
-    await trigger.onEnable(ctx({ isRepublish: true }));
+    await trigger.onDisable(ctx({ isResubscribe: true }));
+    await trigger.onEnable(ctx({ isResubscribe: true }));
     expect(ids(await trigger.run(ctx()))).toEqual(['across']);
     expect(ids(await trigger.run(ctx()))).toEqual([]);
   });

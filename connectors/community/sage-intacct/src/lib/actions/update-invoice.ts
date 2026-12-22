@@ -11,7 +11,7 @@ export const updateInvoiceAction = createAction({
   description: 'Update header fields on an existing AR invoice. Empty fields are left unchanged; lines are not changed.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates header fields on an existing Sage Intacct AR invoice with PATCH, sending only the fields you fill; empty fields keep their current values. invoice_key is the invoice record key (from Find Invoice or the New Invoice trigger), not the invoice number. Fields: invoice_date and due_date (strict YYYY-MM-DD), invoice_number, reference_number, description. Lines cannot be changed here. Returns the saved invoice. Idempotent: repeating the same update leaves the same values.',
     idempotent: true,

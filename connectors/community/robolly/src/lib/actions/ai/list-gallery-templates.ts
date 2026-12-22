@@ -12,7 +12,7 @@ export const listGalleryTemplatesAction = createAction({
 	description: "Lists Robolly's pre-built gallery templates.",
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists Robolly's pre-built gallery templates. These are designs offered by Robolly, not templates in the account; use List Templates for the account's own templates, which are the ones Render Template accepts. Pass paginationCursorNext from the previous page as the cursor to get the next page.",
 		idempotent: true,

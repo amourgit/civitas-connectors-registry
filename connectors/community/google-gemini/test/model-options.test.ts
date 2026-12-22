@@ -1,4 +1,4 @@
-import { AppConnectionType, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialType, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   getGeminiEmbeddingModelOptions,
@@ -21,8 +21,8 @@ vi.mock('@civitas/connector-common', async (importOriginal) => {
   };
 });
 
-const AUTH: AppConnectionValueForAuthProperty<typeof googleGeminiAuth> = {
-  type: AppConnectionType.SECRET_TEXT,
+const AUTH: CredentialValueForAuthProperty<typeof googleGeminiAuth> = {
+  type: CredentialType.SECRET_TEXT,
   secret_text: 'key',
 };
 

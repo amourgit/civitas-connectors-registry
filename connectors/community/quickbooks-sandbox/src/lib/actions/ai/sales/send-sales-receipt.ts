@@ -12,7 +12,7 @@ export const sendSalesReceiptAction = createAction({
 	description: 'Emails a sales receipt to the customer.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Emails one sales receipt as a PDF, to Send To or, when empty, to the billing email on the sales receipt. Each call sends another email. Get the id from List Sales Receipts.',
 		idempotent: false,

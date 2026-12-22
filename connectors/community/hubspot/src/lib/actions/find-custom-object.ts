@@ -15,7 +15,7 @@ export const findCustomObjectAction = createAction({
 	displayName: 'Find Custom Object',
 	description: 'Finds up to 200 custom object records matching one or two values.',
 	audience: 'both',
-	aiMetadata: { description: 'Search records of a selected HubSpot custom object type by one or two property/value pairs (matched with equality) and return the matches. Read-only and repeatable. Requires choosing the custom object type; use Create Custom Object to add a new record.', idempotent: true },
+	usageHints: { description: 'Search records of a selected HubSpot custom object type by one or two property/value pairs (matched with equality) and return the matches. Read-only and repeatable. Requires choosing the custom object type; use Create Custom Object to add a new record.', idempotent: true },
 	outputSchema: customObjectSearchOutputSchema,
 	propertyGroups: [
 		{

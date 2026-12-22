@@ -13,7 +13,7 @@ export const systemeUpdateContact = createAction({
   displayName: 'Update Contact (AI)',
   description: "Change a contact's field values or locale",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Partially updates a Systeme.io contact: only the field slugs you pass change, every other field is left as it is, and a field with an empty or null value is cleared. Optionally changes the locale. Use to correct or enrich a known contact (slugs from systeme_list_contact_fields); the email cannot be changed. Idempotent: sending the same values again converges on the same contact.",
     idempotent: true,

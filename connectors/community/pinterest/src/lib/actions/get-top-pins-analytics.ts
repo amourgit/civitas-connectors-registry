@@ -12,7 +12,7 @@ export const getTopPinsAnalytics = createAction({
   displayName: 'Get Top Pins',
   description: 'Rank the account Pins by a performance metric.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the account best-performing Pins over a date range, ranked by the chosen metric. Use it to find what worked without pulling analytics for each Pin one by one; use Get Top Video Pins for video-specific rankings. Start date, end date and the sort metric are all required, dates are YYYY-MM-DD and the range cannot start more than 90 days ago. Read-only and idempotent.',
     idempotent: true,

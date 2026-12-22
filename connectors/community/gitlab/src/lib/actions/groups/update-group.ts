@@ -12,7 +12,7 @@ export const updateGroupAction = createAction({
   description: 'Updates the name, path, description or visibility of a group. Fields left empty are not changed.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Changes a GitLab group name, path, description or visibility. Only the fields you set are sent; use Clear Description to blank it. Changing the path changes the URL of the group and of every project in it. Requires the Owner role.',
     idempotent: true,
   },

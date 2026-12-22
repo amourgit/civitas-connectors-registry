@@ -12,7 +12,7 @@ export const deleteAssistantAction = createAction({
 	description: 'Permanently deletes an assistant.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes an assistant from Flowise. With Delete on OpenAI Too, an OPENAI or AZURE assistant is also deleted on OpenAI. This cannot be undone.',
 		idempotent: false,

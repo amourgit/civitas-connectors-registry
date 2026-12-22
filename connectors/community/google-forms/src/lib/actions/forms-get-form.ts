@@ -15,7 +15,7 @@ export const formsGetForm = createAction({
   description:
     'Fetch a form\'s full structure: title, settings, items with their indices and itemIds, question IDs, and current revisionId.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a form\'s full structure: its title/description, settings, the ordered list of items with their itemId and index, the questionId of each question, and the current revisionId. Use this before any edit (to get item indices and the revision) and before reading responses (to map answer questionIds to prompts). Read-only and safe to retry.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const todoistGetLabelAction = createAction({
   displayName: 'Get Label',
   description: 'Gets a single personal label by ID in Todoist.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single personal Todoist label by label_id (full record: name, color, order, favorite). Use when you already have the ID and want its current state; to discover IDs from names list everything with List Labels or filter with Search Labels. Read-only and idempotent.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const aiListModels = createAction({
   displayName: 'List Models',
   description: 'List the embedders, rerankers and LLMs configured on the GoodMem server.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists the models configured on the GoodMem server: embedders (needed by Create Space), rerankers and LLMs (optional for Retrieve Memories), with their IDs and display names. Use it to find a model ID before creating a space or running a reranked or LLM-assisted retrieval. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Lists the models configured on the GoodMem server: embedders (needed by Create Space), rerankers and LLMs (optional for Retrieve Memories), with their IDs and display names. Use it to find a model ID before creating a space or running a reranked or LLM-assisted retrieval. Read-only and idempotent.', idempotent: true },
   outputSchema: goodmemOutputSchemas.listModels,
   props: {
     kind: Property.StaticDropdown<string>({

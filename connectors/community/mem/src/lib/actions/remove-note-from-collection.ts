@@ -11,7 +11,7 @@ export const removeNoteFromCollectionAction = createAction({
   displayName: 'Remove Note from Collection',
   description: 'Remove a note from a collection. Both the note and the collection are kept.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Removes the link between a Mem note and a collection; neither the note nor the collection is deleted. Use Move Note to move it to another collection in one step.',
     idempotent: false,
   },

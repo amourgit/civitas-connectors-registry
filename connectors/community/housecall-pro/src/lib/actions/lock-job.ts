@@ -9,7 +9,7 @@ export const lockJob = createAction({
   displayName: "Lock Job",
   description: "Lock the job identified by the given job_id",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Lock a Housecall Pro job by its job ID, preventing further edits. Targets a stable job ID, so re-running on an already-locked job is harmless.",
     idempotent: true,
   },

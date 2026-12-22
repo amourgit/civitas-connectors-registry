@@ -12,7 +12,7 @@ export const createDomain = createAction({
   outputSchema: createDomainOutputSchema,
   description: 'Add a sending domain and get the DNS records to verify it.',
   audience: 'both',
-  aiMetadata: { description: 'Registers a new sending domain on the Resend account and returns the DNS records that must be added to verify it. Use this as the first step in setting up a custom sending domain before triggering verification. Not idempotent — each call attempts to create a new domain entry.', idempotent: false },
+  usageHints: { description: 'Registers a new sending domain on the Resend account and returns the DNS records that must be added to verify it. Use this as the first step in setting up a custom sending domain before triggering verification. Not idempotent — each call attempts to create a new domain entry.', idempotent: false },
   propertyGroups: [
     { key: 'domain', display: 'section', label: 'Domain', icon: 'inbox', props: ['name', 'region', 'info'] },
   ],

@@ -11,7 +11,7 @@ export const tagsUpdated = createTrigger({
   classification: 'READ',
   displayName: 'Tags Updated',
   description: 'Triggers when tags on a conversation are modified.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fires when a conversation's tags are changed in the selected Help Scout mailbox (convo.tags webhook event), representing a tagging/categorization update. Can optionally be narrowed to conversations assigned to a specific user.",
   },

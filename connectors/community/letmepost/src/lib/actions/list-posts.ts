@@ -40,7 +40,7 @@ export const listPosts = createAction({
   displayName: 'List Posts',
   description: 'Search the post log with filters, newest first',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists per-account posts newest first (by creation time), filtered by status, platform, text, creation date range, profile or error code. Returns one page plus nextCursor; pass nextCursor back as Cursor with the same filters to get the next page. Use to find post ids for Get a Post, Reschedule a Post or Cancel a Scheduled Post. Idempotent, a read-only lookup.',
     idempotent: true,

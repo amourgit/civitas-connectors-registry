@@ -13,7 +13,7 @@ export const searchWebAction = createAction({
 	description: 'Runs a web search and returns the top results with their page content.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Runs a web search and returns the top results (1-20, default 3) with each page's content inline. Add a prompt (and optional schema) to also get one AI extraction across all results under `json`. Costs 2 credits per result, or 5 with a prompt.",
 		idempotent: true,

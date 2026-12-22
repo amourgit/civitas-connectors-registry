@@ -14,7 +14,7 @@ export const deleteVectorsAction = createAction({
 	description: 'Removes named vectors from points.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Remove the given named vectors from the points selected by exactly one of Point IDs or Filter. The points and their other vectors stay; the unnamed vector cannot be removed.',
 		idempotent: false,

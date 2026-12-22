@@ -14,7 +14,7 @@ export const zohoDeskUpdateTicketTimeEntryAction = createAction({
 	description: 'Updates a time entry on a ticket.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates only the fields you set on one ticket time entry; the rest keep their current values.',
 		idempotent: true,

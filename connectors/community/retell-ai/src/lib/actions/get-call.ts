@@ -13,7 +13,7 @@ export const getCall = createAction({
   displayName: 'Get Call',
   description: 'Retrieve detailed data of a specific call (e.g., transcript), given a Call ID.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Retell call with status, transcript, recording and analysis. Read-only.',
     idempotent: true,
   },

@@ -13,7 +13,7 @@ export const movePageAction = createAction({
 	description: 'Moves a page relative to a target page.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Moves a Confluence page relative to a target page: append makes it the last child of the target, before and after place it as a sibling. Both IDs come from List Pages. Idempotent: repeating the same move leaves the page where it is.',
 		idempotent: true,

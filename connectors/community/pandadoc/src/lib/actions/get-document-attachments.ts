@@ -12,7 +12,7 @@ export const getDocumentAttachments = createAction({
   displayName: 'Get Document Attachment',
   description: 'Retrieves details of a specific attachment from a document.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Get the details of one attachment on a PandaDoc document. Read-only.',
     idempotent: true,
   },

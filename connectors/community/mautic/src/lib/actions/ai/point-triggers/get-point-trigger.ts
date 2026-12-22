@@ -13,7 +13,7 @@ export const mauticGetPointTriggerAction = createAction({
 	description: 'Gets one Mautic point trigger by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a single point trigger by its numeric id, with its events.',
 		idempotent: true,
 	},

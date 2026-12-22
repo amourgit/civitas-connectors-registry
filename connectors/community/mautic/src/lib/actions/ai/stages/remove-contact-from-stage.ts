@@ -13,7 +13,7 @@ export const mauticRemoveContactFromStageAction = createAction({
 	description: 'Removes a contact from a Mautic stage.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Takes a contact out of a stage, leaving it without a stage. Repeating it changes nothing.',
 		idempotent: true,

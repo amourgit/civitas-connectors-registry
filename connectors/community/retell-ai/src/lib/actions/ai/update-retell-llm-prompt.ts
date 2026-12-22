@@ -13,7 +13,7 @@ export const updateRetellLlmPromptAction = createAction({
   displayName: 'Update Retell LLM Prompt',
   description: 'Changes the prompt, begin message or model of a Retell LLM.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Replaces the general prompt, begin message and/or model of one Retell LLM response engine's draft; only fields you set are sent. Agents on a published version keep the old prompt until the agent is published again. Safe to retry with the same values.",
     idempotent: true,

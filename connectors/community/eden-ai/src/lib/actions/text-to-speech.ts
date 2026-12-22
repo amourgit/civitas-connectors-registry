@@ -295,7 +295,7 @@ export const textToSpeechAction = createAction({
   displayName: 'Generate Audio From Text',
   description: 'Turn text into spoken audio.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Synthesize spoken audio from text via Eden AI text-to-speech, routed to a chosen provider, with optional language/locale, voice gender, and rate/pitch/volume tuning. Use it to turn text into an audio clip. Requires a provider and the text; language defaults to en-US and voice to female. Generative but stateless — repeating the call creates no extra side effect.',
     idempotent: true,

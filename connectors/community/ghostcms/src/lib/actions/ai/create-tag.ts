@@ -12,7 +12,7 @@ export const ghostCreateTag = createAction({
   displayName: 'Create Tag',
   description: 'Create a post tag.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a post tag. Not needed before tagging a post, because Create Post and Update Post create missing tags by name. Each call creates a new tag, so check List Tags first to avoid duplicates.',
     idempotent: false,

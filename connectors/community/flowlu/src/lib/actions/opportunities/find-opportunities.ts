@@ -11,7 +11,7 @@ export const findOpportunitiesAction = createAction({
   displayName: 'Find Opportunities',
   description: 'Searches CRM opportunities (deals).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Flowlu opportunities by text and optional filters for pipeline, stage, status (in progress, lost, won) and assignee, returning one page of deals with has_more for paging. Use to find an opportunity ID before reading, updating, linking or deleting it. Read-only and idempotent.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const zohoDeskSearchContactsAction = createAction({
 	description: 'Searches contacts by text, name, email, phone or account.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches contacts by free text (supports a trailing * wildcard), name, email, phone, mobile, account name or time range. Use it to resolve an email address to a Contact ID before creating a ticket. Page with From and Limit.',
 		idempotent: true,

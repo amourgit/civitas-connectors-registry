@@ -56,7 +56,7 @@ export const listSessionRecordings = createAction({
   displayName: 'List Session Recordings',
   description: 'List session replay recordings, optionally for one person.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists PostHog session replay recordings, newest first, optionally only for one person (personId = person UUID from Get Person) and after dateFrom (ISO 8601 or relative like -7d; PostHog default is the last 3 days). Returns minimal metadata per recording: id, distinctId, person, start/end time, duration and active seconds, click count, start URL, viewed. No replay content. hasMore/nextOffset for paging (limit 1-50). Read-only.',
     idempotent: true,
   },

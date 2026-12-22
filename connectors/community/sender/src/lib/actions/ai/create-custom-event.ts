@@ -12,7 +12,7 @@ export const senderCreateCustomEventAction = createAction({
 	description: 'Records a custom event for a subscriber.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Records a custom event (e.g. "product_viewed", "order_placed") against a subscriber, identified by at least one of email, phone or subscriber ID, with an optional value and properties. Events can start automation workflows. Each call records a new event.',
 		idempotent: false,

@@ -13,7 +13,7 @@ export const relateRecordsAction = createAction({
   description: 'Creates a graph edge from one record to another.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates an edge record in an edge table linking one record (in) to another (out), e.g. person:tobie -> knows -> person:jaime, with optional fields on the edge, and returns the edge. Each call adds a new edge unless the edge table has a unique index. Read edges back with Find Related Records.',
     idempotent: false,
   },

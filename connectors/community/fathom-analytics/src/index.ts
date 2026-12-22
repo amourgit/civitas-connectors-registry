@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { fathomAuth } from './lib/auth';
 import { FATHOM_API_BASE } from './lib/common/constants';
@@ -23,13 +23,12 @@ import { getEventStats } from './lib/actions/get-event-stats';
 import { newSite } from './lib/triggers/new-site';
 import { newEventName } from './lib/triggers/new-event-name';
 
-export const fathomAnalytics = createPiece({
+export const fathomAnalytics = createConnector({
   displayName: 'Fathom Analytics',
   description:
     'Privacy-focused website analytics. Query your site traffic, manage sites, events and milestones, and generate custom reports.',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/fathom-analytics.png',
-  categories: [PieceCategory.MARKETING, PieceCategory.BUSINESS_INTELLIGENCE],
+  categories: [ConnectorCategory.MARKETING, ConnectorCategory.BUSINESS_INTELLIGENCE],
   auth: fathomAuth,
   actions: [
     listSites,

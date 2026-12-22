@@ -11,7 +11,7 @@ export const getReceiptStatus = createAction({
   displayName: 'Get Emergency Receipt Status',
   description: 'Read the acknowledgement status of an emergency notification receipt',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read whether an emergency (priority 2) notification has been acknowledged, and whether its retries have expired. The receipt comes from Send Push Message sent at priority 2; no other priority produces one. This is a single read, not a wait loop: re-call it at most once every 5 seconds until acknowledged is 1 or expired is 1. Receipts stay valid for up to one week and older ids return an error. Safe to retry.',
     idempotent: true,

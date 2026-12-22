@@ -13,7 +13,7 @@ export const removeReactionAction = createAction({
   description: 'Removes a user\'s emoji reaction from a post.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one emoji reaction a user left on a post; pass "me" for the connected account. Removing someone else\'s reaction needs admin permission. Undo with Add Reaction.',
     idempotent: true,

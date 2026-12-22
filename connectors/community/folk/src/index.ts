@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { folkAuth } from './lib/common/auth';
 import { companyAdded } from './lib/triggers/company-added';
 import { companyRemoved } from './lib/triggers/company-removed';
@@ -47,13 +47,12 @@ import { updateNote } from './lib/actions/ai/update-note';
 import { updatePersonAi } from './lib/actions/ai/update-person-ai';
 import { updateTask } from './lib/actions/ai/update-task';
 
-export const folk = createPiece({
+export const folk = createConnector({
   displayName: 'Folk',
   auth: folkAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/folk.png',
   authors: ['sparkybug', 'OdaiAhmed99'],
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   description:
     'Folk is a CRM for building relationships at scale. Manage your contacts, companies, and relationships in one place.',
   actions: [

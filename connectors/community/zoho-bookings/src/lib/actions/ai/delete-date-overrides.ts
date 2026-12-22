@@ -12,7 +12,7 @@ export const zohoBookingsDeleteDateOverridesAction = createAction({
 	description: 'Delete date overrides by ID.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently delete 1-10 date overrides by ID, restoring the regular working hours for those dates. Use List Date Overrides for the IDs.',
 		idempotent: false,

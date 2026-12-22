@@ -11,7 +11,7 @@ export const updateTransaction = createAction({
   displayName: 'Update Transaction',
   description: 'Update a transaction for a Lofty lead',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing transaction on a Lofty lead, identified by both the lead id and transaction id, sending only the provided fields (amount, property details, dates, agent, source, note). Use to amend a known deal rather than create one. Idempotent: applying the same field values repeatedly leaves the transaction in the same state.',
     idempotent: true,

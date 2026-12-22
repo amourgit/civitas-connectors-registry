@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createMockActionContext, createMockPollingTriggerContext } from '@civitas/connector-sdk';
-import { AppConnectionType, AppConnectionValueForAuthProperty, TriggerStrategy } from '@civitas/connector-sdk';
+import { CredentialType, CredentialValueForAuthProperty, TriggerStrategy } from '@civitas/connector-sdk';
 import { googleTasksAuth } from '../src/lib/auth';
 import { newTaskTrigger } from '../src/lib/triggers/new-task';
 
@@ -151,8 +151,8 @@ function memoryStore() {
 
 type HookStore = ReturnType<typeof memoryStore>['store'];
 
-const auth: AppConnectionValueForAuthProperty<typeof googleTasksAuth> = {
-  type: AppConnectionType.OAUTH2,
+const auth: CredentialValueForAuthProperty<typeof googleTasksAuth> = {
+  type: CredentialType.OAUTH2,
   access_token: 'ya29.test',
   refresh_token: 'refresh',
   token_type: 'Bearer',
@@ -168,12 +168,12 @@ const auth: AppConnectionValueForAuthProperty<typeof googleTasksAuth> = {
 
 function hookContext({
   store,
-  isRepublish,
+  isResubscribe,
   runOn = 'new_only',
   list = 'list-1',
 }: {
   store: HookStore;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
   runOn?: string;
   list?: string;
 }) {
@@ -182,7 +182,7 @@ function hookContext({
     auth,
     store,
     files: createMockActionContext({ propsValue: {} }).files,
-    isRepublish,
+    isResubscribe,
   };
 }
 
@@ -248,8 +248,8 @@ describe('Google Tasks New Task behaviour (Run on = new_only)', () => {
     expect(ids(await trigger.run(hookContext({ store })))).toEqual(['new-1']);
     tick(5);
     expect(await trigger.run(hookContext({ store }))).toEqual([]);
-    await trigger.onDisable(hookContext({ store, isRepublish: true }));
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onDisable(hookContext({ store, isResubscribe: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
     tick(5);
     expect(await trigger.run(hookContext({ store }))).toEqual([]);
     addTask({ id: 'new-2' });
@@ -348,8 +348,8 @@ describe('Google Tasks New Task behaviour (Run on = new_only)', () => {
     addTask({ id: 'b-2', list: 'list-2' });
     const { store } = memoryStore();
     await trigger.onEnable(hookContext({ store }));
-    await trigger.onDisable(hookContext({ store, isRepublish: true }));
-    await trigger.onEnable(hookContext({ store, isRepublish: true, list: 'list-2' }));
+    await trigger.onDisable(hookContext({ store, isResubscribe: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true, list: 'list-2' }));
     tick(5);
     expect(await trigger.run(hookContext({ store, list: 'list-2' }))).toEqual([]);
     addTask({ id: 'b-3', list: 'list-2' });
@@ -362,14 +362,14 @@ describe('Google Tasks New Task behaviour (Run on = new_only)', () => {
     const { store } = memoryStore();
     await trigger.onEnable(hookContext({ store, runOn: 'new_and_edited' }));
     editTask({ id: 'a', change: { title: 'Edited before switch' } });
-    await trigger.onDisable(hookContext({ store, isRepublish: true, runOn: 'new_only' }));
-    await trigger.onEnable(hookContext({ store, isRepublish: true, runOn: 'new_only' }));
+    await trigger.onDisable(hookContext({ store, isResubscribe: true, runOn: 'new_only' }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true, runOn: 'new_only' }));
     editTask({ id: 'a', change: { title: 'Edited after switch' } });
     tick(5);
     expect(await trigger.run(hookContext({ store }))).toEqual([]);
   });
 
-  it('keeps its state when onDisable runs without isRepublish before a republish, as older servers do', async () => {
+  it('keeps its state when onDisable runs without isResubscribe before a republish, as older servers do', async () => {
     addTask({ id: 'a' });
     const { store, data } = memoryStore();
     await trigger.onEnable(hookContext({ store }));
@@ -379,7 +379,7 @@ describe('Google Tasks New Task behaviour (Run on = new_only)', () => {
     addTask({ id: 'during-republish' });
     await trigger.onDisable(hookContext({ store }));
     expect(data.get('new_task_state')).toBe(before);
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
     expect(data.get('new_task_state')).toBe(before);
     tick(5);
     expect(ids(await trigger.run(hookContext({ store })))).toEqual(['during-republish']);
@@ -518,8 +518,8 @@ describe('Google Tasks New Task behaviour (Run on = new_and_edited and legacy)',
     const { store, data } = memoryStore();
     data.set('lastPoll', JSON.stringify(clock));
     editTask({ id: 'a', change: { title: 'Edited during republish' } });
-    await trigger.onDisable(hookContext({ store, isRepublish: true, runOn: '' }));
-    await trigger.onEnable(hookContext({ store, isRepublish: true, runOn: '' }));
+    await trigger.onDisable(hookContext({ store, isResubscribe: true, runOn: '' }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true, runOn: '' }));
     expect(data.has('lastPoll')).toBe(false);
     tick(5);
     expect(ids(await trigger.run(hookContext({ store, runOn: '' })))).toEqual(['a']);
@@ -551,8 +551,8 @@ describe('Google Tasks New Task behaviour (Run on = new_and_edited and legacy)',
     tick(3);
     addTask({ id: 'call-the-dentist' });
     tick(1);
-    await trigger.onDisable(hookContext({ store, isRepublish: true }));
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onDisable(hookContext({ store, isResubscribe: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
     expect(data.has('lastPoll')).toBe(false);
     tick(5);
     expect(ids(await trigger.run(hookContext({ store })))).toEqual(['call-the-dentist']);
@@ -564,7 +564,7 @@ describe('Google Tasks New Task behaviour (Run on = new_and_edited and legacy)',
     expect(await trigger.run(hookContext({ store }))).toEqual([]);
   });
 
-  it('starts from now, like main, when the upgrade publishes without isRepublish, even if the list changed', async () => {
+  it('starts from now, like main, when the upgrade publishes without isResubscribe, even if the list changed', async () => {
     for (const runOn of ['new_only', '']) {
       vendor.lists.clear();
       addTask({ id: 'old' });
@@ -574,8 +574,8 @@ describe('Google Tasks New Task behaviour (Run on = new_and_edited and legacy)',
       tick(3);
       addTask({ id: 'gap', list: 'list-2' });
       tick(1);
-      await trigger.onDisable(hookContext({ store, isRepublish: false, runOn, list: 'list-2' }));
-      await trigger.onEnable(hookContext({ store, isRepublish: false, runOn, list: 'list-2' }));
+      await trigger.onDisable(hookContext({ store, isResubscribe: false, runOn, list: 'list-2' }));
+      await trigger.onEnable(hookContext({ store, isResubscribe: false, runOn, list: 'list-2' }));
       expect(data.has('lastPoll')).toBe(false);
       tick(5);
       expect(await trigger.run(hookContext({ store, runOn, list: 'list-2' }))).toEqual([]);
@@ -616,7 +616,7 @@ describe('Google Tasks New Task behaviour (Run on = new_and_edited and legacy)',
     addTask({ id: 'gap' });
     tick(1);
     vendor.msPerCall = 50_000;
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
     vendor.msPerCall = 0;
     expect(storedState({ data }).pending).not.toBeNull();
     for (let poll = 0; poll < 5 && storedState({ data }).pending !== null; poll += 1) {

@@ -13,7 +13,7 @@ export const getDocumentAction = createAction({
 	description: 'Gets a document, its status and, once completed, its output.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one document by id: its status (QUEUED, PENDING, PROCESSING, COMPLETED, FAILED, EXPIRED) and, once COMPLETED, its output (markdown for a conversion, extracted data for an extractor run). Use it to poll a document started by Convert Document or Run Extractor; it checks once and never waits.',
 		idempotent: true,

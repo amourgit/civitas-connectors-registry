@@ -10,7 +10,7 @@ export const listPipelines = createAction({
   description: 'List deal pipelines with their stages',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every Freshsales deal pipeline with its stages (id, name, position). Use it to resolve a pipeline or stage name to the IDs needed by Create Deal and Update Deal.',
     idempotent: true,

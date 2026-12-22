@@ -10,7 +10,7 @@ export const newClientTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Client',
   description: 'Triggered when a new client is added to Campaign Monitor.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new client account appears in the authenticated Campaign Monitor login, detected by polling the account client list for IDs not previously seen.',
   },
@@ -23,7 +23,7 @@ export const newClientTrigger = createTrigger({
   },
   async onEnable(context) {
     if (
-      context.isRepublish &&
+      context.isResubscribe &&
       !isNil(await context.store.get('existing_clients'))
     ) {
       return;
@@ -43,7 +43,7 @@ export const newClientTrigger = createTrigger({
     });
   },
   async onDisable(context) {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       return;
     }
     await context.store.delete('existing_clients');

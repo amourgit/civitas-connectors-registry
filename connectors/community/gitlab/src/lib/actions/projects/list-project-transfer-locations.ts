@@ -12,7 +12,7 @@ export const listProjectTransferLocationsAction = createAction({
   description: 'Lists the groups a project can be moved to.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the groups the connected user may transfer (move) a GitLab project to. Read-only; it does not move anything. Returns one page plus nextPage/hasMore.',
     idempotent: true,
   },

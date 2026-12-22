@@ -12,7 +12,7 @@ export const removeLabelResources = createAction({
   displayName: 'Remove Label Resources',
   description: 'Detach resources (forms, workflows, sheets, portals) from a label.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Detaches resources from a label from a JSON array of {"id":"...","type":"FORM"} entries. Idempotent — detaching an already-detached resource is a no-op.',
     idempotent: true,

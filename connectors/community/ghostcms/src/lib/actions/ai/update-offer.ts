@@ -14,7 +14,7 @@ export const ghostUpdateOffer = createAction({
   displayName: 'Update Offer',
   description: 'Update the name, code or display text of an offer.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edits an offer by ID; only the name, code and display text can change, not the discount terms, and Clear Fields blanks the display description. Changing the code breaks links that use the old code. Use Archive Offer to stop redemptions.',
     idempotent: true,

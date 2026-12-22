@@ -11,7 +11,7 @@ export const listFavourites = createAction({
   displayName: 'List Favourites',
   description: 'List the statuses you have favourited.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of statuses favourited by the connected account, newest favourite first, with Link-header cursors for further pages. Read-only and safe to retry.',
     idempotent: true,

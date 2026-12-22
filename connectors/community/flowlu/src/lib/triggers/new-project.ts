@@ -9,7 +9,7 @@ export const newProjectTrigger = createTrigger({
   displayName: 'New Project',
   description: 'Triggers when a new project is created.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each new Flowlu project created after the trigger was turned on. Each run carries one project record.',
   },

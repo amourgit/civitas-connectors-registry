@@ -12,7 +12,7 @@ export const runFetchXmlAction = createAction({
   displayName: 'Run FetchXML Query',
   description: 'Runs a FetchXML query (joins, aggregates, advanced filters) and returns the matching rows.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Runs a read-only FetchXML query against a Dynamics 365 table. Safe to retry.',
     idempotent: true,
   },

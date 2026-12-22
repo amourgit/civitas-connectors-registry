@@ -14,7 +14,7 @@ export const updateVectorsAction = createAction({
 	description: 'Replaces the vectors of existing points.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Replace the vectors of existing points; payloads stay, and for named vectors only the names you send change. The points must already exist (Upsert Points creates them).',
 		idempotent: true,

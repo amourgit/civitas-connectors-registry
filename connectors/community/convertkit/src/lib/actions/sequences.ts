@@ -23,7 +23,7 @@ export const listSequences = createAction({
   displayName: 'List Sequences',
   description: 'Get every sequence in your account.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all sequences (automated email courses) in the account with their IDs and names. Use it to find a sequence ID before enrolling subscribers or listing enrollments. Takes no inputs; read-only and idempotent.',
     idempotent: true,
@@ -42,7 +42,7 @@ export const addSubscriberToSequence = createAction({
   displayName: 'Add Subscriber To Sequence',
   description: 'Subscribe an email address to a sequence.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Enrolls an email address in a sequence so it starts receiving that automated email course, optionally setting first name, tags, and custom field values. Effectively idempotent — re-subscribing the same email to the same sequence upserts instead of duplicating the enrollment.',
     idempotent: true,
@@ -109,7 +109,7 @@ export const listSubscriptionsToSequence = createAction({
   displayName: 'List Subscriptions To Sequence',
   description: 'Get the subscribers of a sequence.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all subscriber enrollments for one sequence by sequence ID. Use List Sequences first to find the ID. Read-only and idempotent.',
     idempotent: true,

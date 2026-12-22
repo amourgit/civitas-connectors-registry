@@ -13,7 +13,7 @@ export const createEmailCampaign = createAction({
 	displayName: 'Create Email Campaign',
 	description: 'Create a new email marketing campaign in Brevo.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new Brevo email marketing campaign, either by copying an existing transactional template or by supplying a subject with HTML content, and optionally assigns recipient lists and a send schedule. Use for bulk/marketing sends; use Send Transactional Email for per-recipient transactional mail instead. Provide either a template, or a subject with HTML content/HTML URL — Brevo rejects the request otherwise. Omitting Scheduled At creates an unsent draft. Not idempotent — each call creates a new campaign.',
 		idempotent: false,

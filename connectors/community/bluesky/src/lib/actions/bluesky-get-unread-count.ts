@@ -11,7 +11,7 @@ export const blueskyGetUnreadCount = createAction({
   description: 'Count unread notifications',
   audience: 'ai',
   outputSchema: unreadCountOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns how many notifications of the connected Bluesky account are unread. Use List Notifications to read them and Mark Notifications as Seen to reset the count. Read-only and idempotent.',
     idempotent: true,

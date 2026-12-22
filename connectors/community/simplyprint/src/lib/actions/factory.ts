@@ -18,7 +18,7 @@ export function createPrinterAction(opts: {
   displayName: string;
   description: string;
   path: string;
-  aiMetadata?: { description: string; idempotent?: boolean };
+  usageHints?: { description: string; idempotent?: boolean };
 }) {
   return createAction({
     auth: simplyprintAuth,
@@ -26,7 +26,7 @@ export function createPrinterAction(opts: {
     displayName: opts.displayName,
     description: opts.description,
     audience: 'both',
-    aiMetadata: opts.aiMetadata,
+    usageHints: opts.usageHints,
     props: {
       printerId: Property.Number({
         displayName: 'Printer ID',

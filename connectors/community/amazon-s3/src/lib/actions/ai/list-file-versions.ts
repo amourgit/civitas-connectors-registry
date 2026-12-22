@@ -13,7 +13,7 @@ export const amazonS3ListFileVersions = createAction({
 	description: 'Lists the versions and delete markers of files in the connected bucket.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every stored version and delete marker of files under a key prefix in the connected S3 bucket, newest first per key, one page at a time; pass nextKeyMarker and nextVersionIdMarker to continue. The returned version ids work with Read File, Get File Metadata and Copy File, e.g. to restore a version by copying it over the current key. On a bucket without versioning each file has one version with id "null".',
 		idempotent: true,

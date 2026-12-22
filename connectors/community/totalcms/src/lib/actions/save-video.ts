@@ -12,7 +12,7 @@ export const saveVideoAction = createAction({
   displayName: 'Save Video',
   description: 'Creates or replaces a video object from a video link.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the video link (YouTube, Vimeo, Loom, Wistia, a direct MP4 and others) of a Total CMS video object, creating the object if the ID is new. Total CMS detects the provider and thumbnail. Repeating the call with the same link is safe.',
     idempotent: true,

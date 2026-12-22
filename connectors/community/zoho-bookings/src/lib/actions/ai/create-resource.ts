@@ -12,7 +12,7 @@ export const zohoBookingsCreateResourceAction = createAction({
 	description: 'Create a bookable resource, such as a room or equipment.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Create a bookable resource (a room, equipment) in one or more workspaces. Returns the new resource with its ID. Resources depend on the account plan. Not idempotent.',
 		idempotent: false,

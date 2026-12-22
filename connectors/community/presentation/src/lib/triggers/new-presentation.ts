@@ -1,8 +1,8 @@
 import {
   createTrigger,
   TriggerStrategy,
-  PiecePropValueSchema,
-  AppConnectionValueForAuthProperty,
+  ConnectorPropValueSchema,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -16,7 +16,7 @@ import { HttpMethod } from '@civitas/connector-common';
 import { newpresentationOutputSchema } from '../output-schemas';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof presentonAuth>,
+  CredentialValueForAuthProperty<typeof presentonAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -47,7 +47,7 @@ export const newPresentation = createTrigger({
   classification: 'READ',
   displayName: 'New Presentation',
   description: 'Triggers when a new presentation is created in Presenton.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new presentation is created in the connected Presenton account, emitting the newly created presentation. Polls the presentation list and deduplicates by creation time, so each presentation is delivered once.',
   },

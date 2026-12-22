@@ -11,7 +11,7 @@ export const listConversations = createAction({
   displayName: 'List Conversations',
   description: 'List your direct-message conversations.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of the connected account\'s direct-message conversations (participants, last status, unread flag), with cursors for further pages. Read-only and safe to retry.',
     idempotent: true,

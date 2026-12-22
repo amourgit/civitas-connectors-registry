@@ -14,7 +14,7 @@ export const createFieldAction = createAction({
 	description: 'Adds a custom field to a list.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a custom contact field to an EmailOctopus list. Choice fields (choice_single, choice_multiple) need Choices; other types must not have them. The field tag is what contact actions use as the key in Fields.',
 		idempotent: false,

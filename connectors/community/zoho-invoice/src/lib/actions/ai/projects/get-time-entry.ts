@@ -13,7 +13,7 @@ export const getTimeEntryAction = createAction({
 	description: 'Gets one time entry from Zoho Invoice.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one time entry by ID with its project, task, user, date, duration, timer state and billed status. Use List Time Entries to find the ID.',
 		idempotent: true,

@@ -2,7 +2,7 @@ import { httpClient, HttpMethod } from '@civitas/connector-common';
 import {
   createTrigger,
   DEDUPE_KEY_PROPERTY,
-  PieceAuth,
+  ConnectorAuth,
   Store,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -18,11 +18,11 @@ export const youtubeNewVideoTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Video In Channel',
   description: 'Runs when a new video is added to a YouTube channel.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new video is published on the specified YouTube channel. The event represents a single newly detected video from the channel RSS feed, including its title, link, video ID, publish date, author, and thumbnail.',
   },
-  auth: PieceAuth.None(),
+  auth: ConnectorAuth.None(),
   requireAuth: false,
   outputSchema: newVideoTriggerOutputSchema,
 
@@ -230,13 +230,13 @@ export const youtubeNewVideoTrigger = createTrigger({
     const items = await getRssItems(channelId);
     return sortNewestFirst(items).slice(0, 5).reverse();
   },
-  async onEnable({ propsValue, store, isRepublish }): Promise<void> {
+  async onEnable({ propsValue, store, isResubscribe }): Promise<void> {
     const seenIds = await store.get<string[]>(SEEN_IDS_KEY);
     const channel = await resolveChannel({
       store,
       identifier: propsValue.channel_identifier,
     });
-    if (isRepublish && !isNil(seenIds) && !channel.changed) {
+    if (isResubscribe && !isNil(seenIds) && !channel.changed) {
       await saveChannel({ store, channel });
       return;
     }
@@ -244,8 +244,8 @@ export const youtubeNewVideoTrigger = createTrigger({
     await store.put(SEEN_IDS_KEY, toSeenIds({ items, previous: [] }));
     await saveChannel({ store, channel });
   },
-  async onDisable({ store, isRepublish }): Promise<void> {
-    if (isRepublish) {
+  async onDisable({ store, isResubscribe }): Promise<void> {
+    if (isResubscribe) {
       return;
     }
     await store.delete(SEEN_IDS_KEY);

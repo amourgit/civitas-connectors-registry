@@ -13,7 +13,7 @@ export const pineconeGetNamespaceAction = createAction({
 	description: 'Gets one namespace of an index.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one namespace of an index by name: record count and indexed metadata fields.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const gmailCreateDraftAction = createAction({
   description:
     'Create a new draft email (optionally inside an existing thread).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates an unsent draft email with the given recipients, subject, body, and optional attachments, optionally placing it inside an existing thread. Use this when a message should be saved for later review or sending rather than sent immediately; send it afterwards with Send Draft. To attach the draft to a conversation, pass a thread ID from Search Email or Get Thread. Not idempotent: each call creates a separate draft.',
     idempotent: false,

@@ -9,7 +9,7 @@ export const subscriptionPaymentSuccessTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Subscription Payment Success',
   description: 'Triggers when a subscription payment is successful',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a subscription invoice payment in Lemon Squeezy succeeds (an initial or renewal charge is collected). Represents the successful subscription payment/invoice.',
   },
   type: TriggerStrategy.WEBHOOK,

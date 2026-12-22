@@ -13,7 +13,7 @@ export const checkinHabitAction = createAction({
 	description: 'Creates or updates the check-in of a habit for one date.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Records a check-in for a habit (habitId from ticktick_list_habits) on one date given as a YYYYMMDD stamp, with an optional value and goal (both default to 1). Creates the check-in or overwrites the one for that date, so repeating it is safe.',
 		idempotent: true,

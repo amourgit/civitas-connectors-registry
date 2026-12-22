@@ -11,7 +11,7 @@ export const airtableUpdateRecordAiAction = createAction({
   description: 'Update fields on an existing Airtable record by its ID.',
   audience: 'ai',
   outputSchema: updateRecordAiActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing record by its ID, writing only the supplied fields and leaving the rest untouched (PATCH semantics). Use when you know the record ID and want to change specific fields; to set a field empty pass null. Idempotent: repeating with the same input yields the same final state.',
     idempotent: true,

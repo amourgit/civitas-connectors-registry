@@ -12,7 +12,7 @@ export const githubListMyRepositoriesAction = createAction({
   displayName: 'List My Repositories (Agent)',
   description: 'Lists repositories the connected account can access.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the repositories the connected user can access (GET /user/repos) — the top-level resolver for owner/repo used by most other GitHub atomics. Filter by visibility, affiliation, and sort. Returns all pages. Under GitHub App auth the token is a bot, so this reflects the installation, not a user. Read-only and idempotent.',
     idempotent: true,

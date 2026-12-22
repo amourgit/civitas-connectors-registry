@@ -12,7 +12,7 @@ export const deleteBackupAction = createAction({
   description: 'Permanently deletes a stored backup file.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes one stored backup zip; the live data is not touched. The key comes from List Backups.',
     idempotent: false,
   },

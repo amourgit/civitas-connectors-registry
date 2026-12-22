@@ -12,7 +12,7 @@ export const listCommentReplies = createAction({
   displayName: 'List Comment Replies',
   description: 'List the replies to one comment.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the replies made to one Instagram comment, given the parent comment id. A comment with no replies returns an empty list. Read-only and idempotent.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const pineconeUpsertVectorsAction = createAction({
 	description: 'Inserts or overwrites vector records in a namespace.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Writes up to 1000 vector records into a namespace of a vectors index; a record with an existing ID is overwritten. Each record is {"id", "values" (dense), "sparseValues" ({"indices", "values"}), "metadata"}; values must match the index dimension. Does not work on documents indexes.',
 		idempotent: true,

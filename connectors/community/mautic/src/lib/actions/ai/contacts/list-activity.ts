@@ -13,7 +13,7 @@ export const mauticListActivityAction = createAction({
 	description: 'Lists activity events across all Mautic contacts.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists timeline events (page hits, email opens, form submissions, point changes and more) across all contacts, newest first by default. Filter by event type and date range; page with Page and Limit. Use List Contact Activity for a single contact.',
 		idempotent: true,

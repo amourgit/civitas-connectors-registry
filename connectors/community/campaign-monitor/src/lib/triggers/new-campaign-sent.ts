@@ -11,7 +11,7 @@ export const newCampaignSentTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Campaign Sent',
   description: 'Triggers when a client sends a new campaign.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each campaign that a Campaign Monitor client sends, detected by polling the client sent campaigns (newest first) for campaign IDs not seen before, and returns the campaign name, subject, sender, sent date, recipient count and web version links.',
   },
@@ -34,7 +34,7 @@ export const newCampaignSentTrigger = createTrigger({
     Tags: [],
   },
   async onEnable(context) {
-    if (context.isRepublish && (await context.store.get(STORE_KEY))) {
+    if (context.isResubscribe && (await context.store.get(STORE_KEY))) {
       return;
     }
     const campaigns = await fetchRecentCampaigns({

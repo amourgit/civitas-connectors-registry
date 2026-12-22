@@ -13,7 +13,7 @@ export const sendCampaignAiAction = createAction({
 	description: 'Sends a draft campaign now.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a draft campaign (key from Create Campaign, Clone Campaign or List Campaigns) to its recipients immediately. Use Schedule Campaign to send later. Not idempotent and irreversible: emails go out to every recipient. Sending needs a sender domain with SPF and DKIM set up in Zoho; until then it fails with "Content not reviewed".',
 		idempotent: false,

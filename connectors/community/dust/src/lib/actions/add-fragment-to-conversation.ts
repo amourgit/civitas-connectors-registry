@@ -15,7 +15,7 @@ export const addFragmentToConversation = createAction({
   description:
     'Create a new content fragment in a conversation. Content fragments are pieces of information that can be inserted in conversations and are passed as context to assistants to when they generate an answer.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Attach a file as a content fragment to an existing Dust conversation, supplying extra context the assistant can use when answering. Requires the conversation ID and a file. Each call adds another fragment, so it is not idempotent.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const getTableAction = createAction({
   displayName: 'Get Table',
   description: 'Gets a table by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a Baserow table\'s ID, name, order and database ID. Use to confirm a table ID or its parent database; to discover tables use List Tables and for its columns use Get Table Fields. Requires an Email & Password connection. Read-only and idempotent.',
     idempotent: true,

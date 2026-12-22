@@ -13,7 +13,7 @@ export const searchOrdersByIdAction = createAction({
   displayName: 'Search Orders (by ID)',
   description: 'Finds orders by location IDs, state, customer ID and creation date.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Square orders newest first and returns one page with totals and line items. Filter by up to 10 location IDs (empty = all active locations), states (OPEN, COMPLETED, CANCELED, DRAFT), customer IDs and a created-at range (ISO 8601). Use Next Cursor within about 5 minutes for more. Read-only and safe to retry.',
     idempotent: true,

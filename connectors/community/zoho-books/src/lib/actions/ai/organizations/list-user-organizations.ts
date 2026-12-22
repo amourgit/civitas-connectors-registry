@@ -15,7 +15,7 @@ export const listUserOrganizationsAction = createAction({
   description: 'Lists the organizations a user can access, with filters.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the organizations of a user, filtered to admin-only, active-only or same-currency organizations. Use List Organizations when no filter is needed.',
     idempotent: true,

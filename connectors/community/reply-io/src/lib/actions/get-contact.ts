@@ -9,7 +9,7 @@ export const getContactAction = createAction({
   displayName: 'Get Contact',
   description: 'Look up a contact in Reply.io by their email address and retrieve their details.',
   audience: 'both',
-  aiMetadata: { description: 'Fetch a single Reply.io contact and their profile/stats by exact email address. Use to check whether a contact exists or to read their current details before acting on them. Email is required; this is a read-only lookup that is safe to retry.', idempotent: true },
+  usageHints: { description: 'Fetch a single Reply.io contact and their profile/stats by exact email address. Use to check whether a contact exists or to read their current details before acting on them. Email is required; this is a read-only lookup that is safe to retry.', idempotent: true },
   auth: replyIoAuth,
   props: {
     email: Property.ShortText({

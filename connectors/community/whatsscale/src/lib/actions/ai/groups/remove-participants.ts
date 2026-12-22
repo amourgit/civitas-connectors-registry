@@ -13,7 +13,7 @@ export const removeGroupParticipantsAction = createAction({
   displayName: 'Remove Participants from a Group (By ID)',
   description: 'Remove (kick) one or more people from a WhatsApp group by group ID.',
   audience: 'ai',
-  aiMetadata: { description: 'Removes one or more phone numbers from a WhatsApp group, given the raw group ID. Idempotent: removing someone already outside the group converges on the same end state.', idempotent: true },
+  usageHints: { description: 'Removes one or more phone numbers from a WhatsApp group, given the raw group ID. Idempotent: removing someone already outside the group converges on the same end state.', idempotent: true },
   outputSchema: groupParticipantResultOutputSchema,
   props: {
     session: whatsscaleProps.session,

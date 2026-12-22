@@ -14,7 +14,7 @@ export const googleContactsListContactGroupsAction = createAction({
   displayName: 'List Contact Groups',
   description: 'List every contact group of the connected Google account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the contact groups (labels) of the connected Google account with the opaque resourceName, name, type and member count of each. Use it to resolve a group name to its resourceName before Get Contact Group, Update Contact Group, Delete Contact Group or Add Or Remove Contact Group Members. Member resource names are not included here — read a single group with Get Contact Group for those. Read-only and safe to retry.',
     idempotent: true,

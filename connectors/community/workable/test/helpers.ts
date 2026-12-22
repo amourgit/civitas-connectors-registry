@@ -1,12 +1,12 @@
 /// <reference types="vitest/globals" />
 import { HttpRequest, HttpResponse, httpClient } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { createMockActionContext } from '@civitas/connector-sdk';
 
 export const TOKEN = 'test-token-123';
 export const SUB = 'acme';
 export const BASE = 'https://acme.workable.com/spi/v3';
-export const AUTH = { type: AppConnectionType.SECRET_TEXT, secret_text: TOKEN };
+export const AUTH = { type: CredentialType.SECRET_TEXT, secret_text: TOKEN };
 
 export type Reply = { status?: number; body: unknown } | { error: { status: number; body: unknown } };
 

@@ -10,7 +10,7 @@ export const removeTestimonialAction = createAction({
   displayName: 'Remove Testimonial',
   description: 'Permanently delete a testimonial from your Senja project. This action cannot be undone.',
   audience: 'ai',
-  aiMetadata: { description: 'Permanently deletes a Senja testimonial by ID; this cannot be undone and there is no archive or recovery. Use only when removal is explicitly intended. Requires the testimonial ID (resolve via Find Testimonials). Destructive — a repeat call targets a now-missing record and returns 404.', idempotent: false },
+  usageHints: { description: 'Permanently deletes a Senja testimonial by ID; this cannot be undone and there is no archive or recovery. Use only when removal is explicitly intended. Requires the testimonial ID (resolve via Find Testimonials). Destructive — a repeat call targets a now-missing record and returns 404.', idempotent: false },
   outputSchema: deleteTestimonialActionOutputSchema,
   props: {
     id: Property.ShortText({

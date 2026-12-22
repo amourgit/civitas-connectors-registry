@@ -13,7 +13,7 @@ export const cloudinaryListResourcesByContext = createAction({
   description: 'Lists assets that have a contextual metadata key, optionally with a specific value.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists assets of one resource type whose contextual metadata (free-form key=value pairs such as alt or caption) contains the given key, optionally matching an exact value. For structured metadata fields use Search Assets instead. Pages with next_cursor.',
     idempotent: true,

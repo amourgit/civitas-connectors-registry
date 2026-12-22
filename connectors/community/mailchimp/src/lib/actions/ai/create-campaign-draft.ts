@@ -13,7 +13,7 @@ export const createCampaignDraftAi = createAction({
   displayName: 'Create Campaign Draft',
   description: 'Create a regular email campaign draft for an audience or segment.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a regular email campaign as a draft (nothing is sent) for an audience (list_id), optionally limited to one segment or tag (segment_id from List Segments or Resolve Segment). reply_to must be a verified sender address in Mailchimp. Add the body with Set Campaign Content, test with Send Test Email, then Send Campaign. Not idempotent: each call creates a new draft.',
     idempotent: false,
   },

@@ -30,7 +30,7 @@ export const generatePresentation = createAction({
   description: 'Create a new AI-generated presentation from text.',
   audience: 'human',
   outputSchema: alaiOutputSchemas.generation,
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts a new Alai presentation generated from input text. Uses Alai AI credits (more slides cost more); Alai allows 5 generations at once per user. By default returns at once with generation_id and status "pending"; set waitForCompletion to wait (max 480 s) and get presentation_id and link/pdf/ppt URLs. Theme, vibe and image IDs come from List Themes, List Vibes and Upload Images. Tone, content mode and text density are added to the instructions sent to Alai. Not idempotent: each call creates another presentation.',
     idempotent: false,

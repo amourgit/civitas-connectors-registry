@@ -12,7 +12,7 @@ export const getItemAction = createAction({
 	description: 'Gets one product or service by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one item (product, service or category) with its type, prices, accounts, quantity on hand and SyncToken. Get the id from List Items or Create Item.',
 		idempotent: true,

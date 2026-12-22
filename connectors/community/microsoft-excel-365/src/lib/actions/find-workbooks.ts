@@ -12,7 +12,7 @@ export const findWorkbookAction = createAction({
   displayName: 'Find Workbook',
   description: 'Find a workbook by its file name.',
   audience: 'both',
-  aiMetadata: { description: 'Search a OneDrive or SharePoint drive for an .xlsx workbook by exact file name (the .xlsx extension is added if omitted), returning a found flag plus matching files. Use to resolve a workbook id from a known name before other actions; to browse all workbooks use Get Workbooks. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Search a OneDrive or SharePoint drive for an .xlsx workbook by exact file name (the .xlsx extension is added if omitted), returning a found flag plus matching files. Use to resolve a workbook id from a known name before other actions; to browse all workbooks use Get Workbooks. Read-only and idempotent.', idempotent: true },
   propertyGroups: [
     {
       key: 'drive',

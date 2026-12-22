@@ -1,4 +1,4 @@
-import { PieceAuth, TriggerStrategy, createTrigger } from '@civitas/connector-sdk';
+import { ConnectorAuth, TriggerStrategy, createTrigger } from '@civitas/connector-sdk';
 import { rssFeedUrl } from '../common/props';
 import { rssFeedPoller } from '../common/feed-poller';
 import { sampleData } from '../common/sampleData';
@@ -9,13 +9,13 @@ export const rssNewItemTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Item in Feed',
   description: 'Runs when a new item is published in an RSS feed.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new entry is published in a single monitored RSS/Atom feed. Polls the configured feed URL and emits each newly detected item (deduplicated by item id and publish date), representing a freshly published article, post, or update from that feed.',
   },
   type: TriggerStrategy.POLLING,
   sampleData: sampleData,
-  auth: PieceAuth.None(),
+  auth: ConnectorAuth.None(),
   props: {
     rss_feed_url: rssFeedUrl,
   },
@@ -27,7 +27,7 @@ export const rssNewItemTrigger = createTrigger({
     await rssFeedPoller.enable({
       store: context.store,
       urls: [context.propsValue.rss_feed_url],
-      isRepublish: context.isRepublish === true,
+      isResubscribe: context.isResubscribe === true,
     });
   },
   async onDisable(): Promise<void> {

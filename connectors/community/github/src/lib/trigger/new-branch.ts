@@ -15,7 +15,7 @@ export const newBranchTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Branch',
   description: 'Triggers when a branch is created.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new branch is created in the chosen repository (GitHub create events of ref type branch; tag creations are ignored). Represents the appearance of a new branch.',
   },

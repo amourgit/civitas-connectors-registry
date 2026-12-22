@@ -12,7 +12,7 @@ export const rankTaskAction = createAction({
   description: 'Moves a task before or after other tasks in the task list order.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reorders one Podio task in the connected user\'s task list by placing it after one task, before another, or between the two; set at least one of After Task ID and Before Task ID. The task id comes from List Tasks, List Object Tasks or Create Task.',
     idempotent: true,

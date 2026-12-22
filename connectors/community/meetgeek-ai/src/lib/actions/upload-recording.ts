@@ -10,7 +10,7 @@ export const uploadRecording = createAction({
   description:
     'Upload a video or audio file for analysis and receive a notification upon completion via webhook',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Submit a video or audio recording to MeetGeek for transcription and AI analysis by passing a publicly accessible download URL (e.g. an S3 signed URL); analysis runs asynchronously and completion is signaled via the New Meeting webhook. Use to ingest an external recording into MeetGeek. Not idempotent: each call queues a new analysis job.',
     idempotent: false,
   },

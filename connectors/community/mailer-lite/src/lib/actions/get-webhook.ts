@@ -11,7 +11,7 @@ export const getWebhookAction = createAction({
 	displayName: 'Get Webhook',
 	description: 'Get a webhook by ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Get one MailerLite webhook by ID: name, URL, subscribed events, enabled and batchable flags. The signing secret is never returned. Get the ID from list_webhooks. Read-only; returns a 404 error if the ID does not exist.',
 		idempotent: true,

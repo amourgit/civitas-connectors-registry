@@ -1,5 +1,5 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { GhostApiError, ghostClient } from './common/client';
 
 const authMarkdown = `
@@ -10,7 +10,7 @@ To generate an API key, follow the steps below in GhostCMS:
 4. Copy the API URL and the Admin API Key into the fields below.
 `;
 
-export const ghostAuth = PieceAuth.CustomAuth({
+export const ghostAuth = ConnectorAuth.CustomAuth({
   description: authMarkdown,
   required: true,
   props: {
@@ -20,7 +20,7 @@ export const ghostAuth = PieceAuth.CustomAuth({
         'The API URL of your application (https://test-publication.ghost.io)',
       required: true,
     }),
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'Admin API Key',
       description: 'The admin API key for your application',
       required: true,

@@ -18,7 +18,7 @@ export const contactCompanyChangedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Contact Company Changed',
 	description: 'Triggers when a contact is added to or removed from a company.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Fires when a contact's company association changes in Mautic — that is, when the contact is added to or removed from a company. Use to react to a contact's organization membership changing.",
 	},

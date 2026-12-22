@@ -14,7 +14,7 @@ export const createProjectAction = createAction({
 	description: 'Creates a project in a workspace or folder, optionally with tasks.',
 	classification: 'WRITE',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new Taskade project in a workspace or folder (a workspace ID uses its home folder) with the given title, and optional Markdown content where each "- item" line becomes a task. Returns the new project ID and link. Not idempotent: each call creates another project.',
 		idempotent: false,

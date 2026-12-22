@@ -11,7 +11,7 @@ export const unblockAccount = createAction({
   displayName: 'Unblock Account',
   description: 'Unblock an account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a block on an account. Follows removed by the block are not restored. Safe to retry. Returns the updated relationship.',
     idempotent: true,

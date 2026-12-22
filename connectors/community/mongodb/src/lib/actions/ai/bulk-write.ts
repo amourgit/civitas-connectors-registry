@@ -15,7 +15,7 @@ export const bulkWriteAction = createAction({
   description: 'Run up to 500 single-document inserts, updates, replaces and deletes in one call.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Runs a list of single-document operations (insertOne, updateOne, replaceOne, deleteOne) on one collection in one call, e.g. to upsert many records that each need different values. At most 500 operations; updateMany and deleteMany are not allowed. Ordered by default: it stops at the first failure and the error says how many operations ran. Not idempotent.',
     idempotent: false,
   },

@@ -13,7 +13,7 @@ export const removeUserFromGroupAction = createAction({
   displayName: 'Remove User from Group',
   description: 'Remove a user from an Okta group',
   audience: 'both',
-  aiMetadata: { description: 'Removes a user from a specific Okta group, identified by group ID and user ID. Use to revoke group-based access or roles. Idempotent — removing a user who is not a member leaves membership unchanged.', idempotent: true },
+  usageHints: { description: 'Removes a user from a specific Okta group, identified by group ID and user ID. Use to revoke group-based access or roles. Idempotent — removing a user who is not a member leaves membership unchanged.', idempotent: true },
   props: {
     groupId: groupIdDropdown,
     userId: userIdDropdown(true),

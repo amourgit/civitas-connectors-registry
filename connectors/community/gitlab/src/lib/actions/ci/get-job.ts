@@ -12,7 +12,7 @@ export const getJobAction = createAction({
   description: 'Gets one CI/CD job with its status and timings.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one GitLab CI/CD job by its numeric ID: name, stage, status, failure reason, timings, commit and pipeline. Use Get Job Log for its console output.',
     idempotent: true,
   },

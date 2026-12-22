@@ -14,7 +14,7 @@ export const kitListSequenceSubscriptions = createAction({
   displayName: 'List Sequence Subscriptions',
   description: 'List the subscribers enrolled in a sequence, 50 per page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the subscribers enrolled in one sequence, each with the subscriber record, 50 per page, with total counts for paging. Filter by active or cancelled state. Get the sequence ID from List Sequences.',
     idempotent: true,

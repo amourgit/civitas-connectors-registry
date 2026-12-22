@@ -15,7 +15,7 @@ export const findDocumentsAiAction = createAction({
   audience: 'ai',
   classification: 'SEARCH',
   outputSchema: findDocumentsOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Reads documents from a collection that match a filter, with projection, sort, skip and limit (default 100, max 1000). Use Find One Document for a single document by _id, Count Documents when only the number matters, and Aggregate Documents for grouping or joins. The collection comes from List Collections.',
     idempotent: true,
   },

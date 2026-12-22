@@ -12,7 +12,7 @@ export const getPlatformRequirements = createAction({
   displayName: 'Get Platform Requirements',
   description: 'Gets the text limit and media rules for one platform.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the posting rules for one platform before writing a post: textLimit, image formats and max size, max images, video formats, max duration and size, rate limit and notes. Unknown platforms fail with SendIt\'s list of valid values. Read-only and idempotent.',
     idempotent: true,

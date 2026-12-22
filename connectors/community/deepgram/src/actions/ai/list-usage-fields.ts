@@ -15,7 +15,7 @@ export const listUsageFieldsAction = createAction({
   description:
     'Lists the tags, model builds, methods and features used by a Deepgram project in a date range.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tags, model builds (with model_id UUIDs), processing methods and features a Deepgram project actually used in a date range (YYYY-MM-DD). Use to find valid tag and model values for deepgram_get_usage_summary and deepgram_get_usage_breakdown; tags are returned without the tag= prefix. Read-only.',
     idempotent: true,

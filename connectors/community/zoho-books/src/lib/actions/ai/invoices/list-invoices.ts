@@ -28,7 +28,7 @@ export const listInvoicesAction = createAction({
   description: 'Lists Zoho Books invoices, with filters.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists invoices with their invoice_id, filtered by customer, status, number, reference, dates, item or free text. Returns one page; page_context.has_more_page tells whether to fetch the next page.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const drupalDeleteEntityAction = createAction({
   displayName: 'Delete Entity',
   description: 'Permanently delete a Drupal entity by its UUID.',
   audience: 'both',
-  aiMetadata: { description: 'Permanently deletes a Drupal entity identified by its entity type, bundle, and UUID via JSON:API. Use to remove known content. Not idempotent: the first call deletes the entity and a repeat call for the same UUID fails because the resource no longer exists.', idempotent: false },
+  usageHints: { description: 'Permanently deletes a Drupal entity identified by its entity type, bundle, and UUID via JSON:API. Use to remove known content. Not idempotent: the first call deletes the entity and a repeat call for the same UUID fails because the resource no longer exists.', idempotent: false },
   propertyGroups: [
     { key: 'item', display: 'section', label: 'Entity to Delete', icon: 'trash', props: ['entity_type', 'entity_uuid'] },
   ],

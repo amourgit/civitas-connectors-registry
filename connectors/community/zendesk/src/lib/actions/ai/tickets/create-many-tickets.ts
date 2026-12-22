@@ -12,7 +12,7 @@ export const zendeskCreateManyTickets = createAction({
   description: 'Queue the creation of up to 100 tickets.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Queues a background job that creates up to 100 tickets and returns the job status, not the tickets. Poll Get Job Status with the returned id until status is completed; its results list the new ticket IDs. Each ticket object needs a comment, e.g. {"subject": "...", "comment": {"body": "..."}, "requester": {"email": "..."}}. Not idempotent. Use Create Ticket for a single ticket.',
     idempotent: false,

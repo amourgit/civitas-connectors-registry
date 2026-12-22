@@ -10,7 +10,7 @@ export const identifyAction = createAction({
   description: 'Identify a user in Dittofeed.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: { description: 'Sends an identify event to Dittofeed that links a userId (or anonymousId for a logged-out visitor) to a set of traits (e.g. email, name, attributes), creating or updating that user profile. Use to register a user or refresh trait data before tracking activity. Provide exactly one of userId or anonymousId. Each call posts a new event with a fresh messageId, so it is not idempotent.', idempotent: false },
+  usageHints: { description: 'Sends an identify event to Dittofeed that links a userId (or anonymousId for a logged-out visitor) to a set of traits (e.g. email, name, attributes), creating or updating that user profile. Use to register a user or refresh trait data before tracking activity. Provide exactly one of userId or anonymousId. Each call posts a new event with a fresh messageId, so it is not idempotent.', idempotent: false },
   props: {
     userId: dittofeedProps.userIdProp(),
     anonymousId: dittofeedProps.anonymousIdProp(),

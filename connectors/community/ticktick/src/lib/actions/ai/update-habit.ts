@@ -13,7 +13,7 @@ export const updateHabitAction = createAction({
 	description: 'Updates fields of an existing habit.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you supply on a habit identified by habitId from ticktick_list_habits; omitted fields are not sent. Empty values cannot clear a field. Sets state, so repeating it is safe.',
 		idempotent: true,

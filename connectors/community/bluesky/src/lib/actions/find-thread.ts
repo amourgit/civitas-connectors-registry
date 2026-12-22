@@ -15,7 +15,7 @@ export const findThread = createAction({
   description: 'Get a full conversation thread with replies',
   audience: 'both',
   outputSchema: findThreadOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves the full conversation thread around a Bluesky post (parent posts and nested replies) given a bsky.app post URL or AT-URI, with configurable reply depth (default 10) and parent height (default 3), each 0-1000. Use to read an entire discussion rather than a single post. Read-only and idempotent.',
     idempotent: true,

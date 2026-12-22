@@ -9,7 +9,7 @@ export const getLiveStreams = createAction({
   description: 'List streams that are live right now, optionally filtered by streamer, category or language.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List Twitch streams that are currently live, sorted by viewer count. Filter by streamer usernames (up to 100), a category/game ID (from Search Categories) and/or a language code such as en. With no filters it returns the most-watched live streams on Twitch. Offline streamers are simply absent from the result. Returns streams[] (id, user_id, user_login, user_name, game_id, game_name, title, viewer_count, started_at, language, thumbnail_url, tags, is_mature), count, and next_cursor (null when there are no more results).',
     idempotent: true,

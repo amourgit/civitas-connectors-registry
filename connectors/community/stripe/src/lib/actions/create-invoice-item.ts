@@ -15,7 +15,7 @@ export const stripeCreateInvoiceItem = createAction({
   displayName: 'Create Invoice Item (Agent)',
   description: 'Add a one-off pending line item to a customer.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a pending invoice item for a customer that attaches to their next invoice, or to a specific invoice if one is given. Amount is in the smallest currency unit (e.g. cents) — pass a raw integer, not a decimal. Use to add ad-hoc charges before invoicing. Not idempotent: each call creates a new item.',
     idempotent: false,

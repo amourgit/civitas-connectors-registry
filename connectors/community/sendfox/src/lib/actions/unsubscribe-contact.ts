@@ -11,7 +11,7 @@ export const unsubscribeContactAction = createAction({
   displayName: 'Unsubscribe Contact',
   description: 'Stop all SendFox emails to a contact',
   audience: 'both',
-  aiMetadata: { description: 'Unsubscribes a contact from SendFox by email so they stop receiving emails. Use to honor an opt-out or remove someone from sends. Effectively idempotent in outcome (the contact ends up unsubscribed), but flagged not idempotent because each call issues a state-changing request.', idempotent: false },
+  usageHints: { description: 'Unsubscribes a contact from SendFox by email so they stop receiving emails. Use to honor an opt-out or remove someone from sends. Effectively idempotent in outcome (the contact ends up unsubscribed), but flagged not idempotent because each call issues a state-changing request.', idempotent: false },
   outputSchema: unsubscribeContactOutputSchema,
   props: {
     info: Property.MarkDown({

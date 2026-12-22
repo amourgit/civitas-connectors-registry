@@ -1,9 +1,9 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { MatrixApiError, matrixClient } from './common/client';
 import { matrixIds } from './common/ids';
 
-export const matrixAuth = PieceAuth.CustomAuth({
+export const matrixAuth = ConnectorAuth.CustomAuth({
   description: `
     To obtain access token & Home server:
 
@@ -19,7 +19,7 @@ export const matrixAuth = PieceAuth.CustomAuth({
       description: 'The client API address of your homeserver, e.g. https://matrix-client.matrix.org (shown under Help & About in Element).',
       required: true,
     }),
-    access_token: PieceAuth.SecretText({
+    access_token: ConnectorAuth.SecretText({
       displayName: 'Access Token',
       required: true,
     }),

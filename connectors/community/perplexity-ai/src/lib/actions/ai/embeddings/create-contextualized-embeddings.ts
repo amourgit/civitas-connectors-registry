@@ -15,7 +15,7 @@ export const createContextualizedEmbeddingsAction = createAction({
   description: 'Generate document-aware embeddings for chunks of documents.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Embeds document chunks so chunks of the same document share context, which improves retrieval over plain Create Embeddings. Input is an array of documents, each an array of chunk strings in order; returns base64-encoded vectors grouped the same way, plus token usage.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const listMonitorsAction = createAction({
 	description: 'Lists all monitors on the account.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns every monitor on the account with its `cronId`, status (active or paused), schedule and config. Takes no filters or paging.',
 		idempotent: true,

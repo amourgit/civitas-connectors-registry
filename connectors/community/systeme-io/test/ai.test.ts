@@ -23,12 +23,12 @@ beforeEach(() => {
 describe('piece metadata', () => {
   const actions = Object.values(systemeIo.actions());
 
-  it('every action declares audience, classification and aiMetadata', () => {
+  it('every action declares audience, classification and usageHints', () => {
     for (const action of actions) {
       expect(action.audience, action.name).toBeDefined();
       expect(action.classification, action.name).toBeDefined();
-      expect(action.aiMetadata?.description, action.name).toBeTruthy();
-      expect(typeof action.aiMetadata?.idempotent, action.name).toBe('boolean');
+      expect(action.usageHints?.description, action.name).toBeTruthy();
+      expect(typeof action.usageHints?.idempotent, action.name).toBe('boolean');
     }
   });
 

@@ -1,12 +1,12 @@
  import {
-      PieceAuth,
+      ConnectorAuth,
       Property,
-      createPiece,
+      createConnector,
     } from '@civitas/connector-sdk';
-    import { PieceCategory } from '@civitas/connector-sdk';
+    import { ConnectorCategory } from '@civitas/connector-sdk';
     import { createUser } from './lib/actions/createUser';
 
-    export const aminosAuth = PieceAuth.CustomAuth({
+    export const aminosAuth = ConnectorAuth.CustomAuth({
       description: 'Enter Aminos One authentication details',
       props: {
           base_url: Property.ShortText({
@@ -14,7 +14,7 @@
               description: 'Enter the base URL',
               required: true,
           }),
-          access_token: PieceAuth.SecretText({
+          access_token: ConnectorAuth.SecretText({
               displayName: 'API key',
               description: 'Enter the API key from your Aminos One panel',
               required: true
@@ -35,11 +35,10 @@
       required: true
   });
 
-    export const aminos = createPiece({
+    export const aminos = createConnector({
       displayName: "Aminos",
       auth: aminosAuth,
-      categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
-      minimumSupportedRelease: '0.30.0',
+      categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
       logoUrl: "https://cdn.activepieces.com/pieces/aminos.png",
       authors: ["buttonsbond"],
       actions: [createUser],

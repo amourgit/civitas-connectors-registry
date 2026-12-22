@@ -17,7 +17,7 @@ export const todoistGetCommentAction = createAction({
   displayName: 'Get Comment',
   description: 'Fetches a single Todoist comment by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Todoist comment by its comment_id (resolve the ID via List Comments). Use when you already have a comment ID and want its full record; to read every comment on a task or project use List Comments instead. Read-only and idempotent.',
     idempotent: true,

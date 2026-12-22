@@ -10,7 +10,7 @@ export const driveMoveFile = createAction({
   displayName: 'Move File',
   description: 'Move a Drive file from its current folder(s) to a target folder.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Relocates a file to a target folder, detaching it from its current parents and attaching the new one. Use to reorganize a file by ID; to copy instead of move use drive_copy_file, and to rename without moving use drive_update_file_metadata. Safe to retry — repeating leaves the file in the same destination.',
     idempotent: true,

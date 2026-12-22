@@ -11,7 +11,7 @@ export const createContactNote = createAction({
   displayName: 'Add Note To Contact',
   description: 'Adds a note to a contact.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a free-text note (up to 255 characters) to one Tarvent contact by contact ID. Use to log context or activity against a contact. Returns the contact ID and the note text; Tarvent does not return the new note ID (use List Contact Notes). Not idempotent: each call adds another note.',
     idempotent: false,

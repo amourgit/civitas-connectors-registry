@@ -38,14 +38,14 @@ import { ActiveCampaignApiError } from '../src/lib/common/client';
 afterEach(() => vi.unstubAllGlobals());
 
 describe('AI action metadata', () => {
-  test('31 ai actions, each with outputSchema, aiMetadata and no Checkbox or dynamic props', () => {
+  test('31 ai actions, each with outputSchema, usageHints and no Checkbox or dynamic props', () => {
     expect(activeCampaignAiActions).toHaveLength(31);
     const names = new Set(activeCampaignAiActions.map((action) => action.name));
     expect(names.size).toBe(31);
     for (const action of activeCampaignAiActions) {
       expect(action.audience).toBe('ai');
       expect(action.outputSchema?.fields.length).toBeGreaterThan(0);
-      expect(action.aiMetadata?.description).toBeTruthy();
+      expect(action.usageHints?.description).toBeTruthy();
       for (const prop of Object.values(action.props)) {
         expect(['CHECKBOX', 'DROPDOWN', 'DYNAMIC', 'MULTI_SELECT_DROPDOWN']).not.toContain(prop.type);
       }
@@ -155,11 +155,11 @@ describe('aiInput rules', () => {
   });
 
   test('metadata from the live run', () => {
-    expect(createTagAction.aiMetadata?.idempotent).toBe(true);
-    expect(createTagAction.aiMetadata?.description).toContain('already exists');
-    expect(removeContactFromAutomationAction.aiMetadata?.idempotent).toBe(true);
-    expect(associateContactWithAccountAction.aiMetadata?.idempotent).toBe(false);
-    expect(associateContactWithAccountAction.aiMetadata?.description).toContain('only one account');
+    expect(createTagAction.usageHints?.idempotent).toBe(true);
+    expect(createTagAction.usageHints?.description).toContain('already exists');
+    expect(removeContactFromAutomationAction.usageHints?.idempotent).toBe(true);
+    expect(associateContactWithAccountAction.usageHints?.idempotent).toBe(false);
+    expect(associateContactWithAccountAction.usageHints?.description).toContain('only one account');
     expect(associateContactWithAccountAction.description).toContain('only one account');
   });
 

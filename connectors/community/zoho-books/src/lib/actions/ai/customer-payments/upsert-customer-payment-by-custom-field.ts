@@ -16,7 +16,7 @@ export const upsertCustomerPaymentByCustomFieldAction = createAction({
     'Updates the customer payment matching a unique custom field value, or creates it when none matches.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds the customer payment whose unique custom field (one that rejects duplicate values) has the given value and updates it; with Create If Missing set to Yes, records a new payment when none matches. Repeating the call with the same key does not create duplicates.',
     idempotent: true,

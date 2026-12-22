@@ -37,7 +37,7 @@ export const createTable = createAction({
 	displayName: 'Create Table',
 	description: 'Creates a new table in a solution.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Builder version with a solution picker; agents should use Create Table (by ID). SmartSuite adds its default fields (Title, Description, Assigned To, Status, Due Date, Priority and system fields). Needs permission to change the solution. Returns the table and its fields. Not idempotent: each call creates another table.',
 		idempotent: false,
 	},
@@ -58,7 +58,7 @@ export const createTableById = createAction({
 	displayName: 'Create Table (by ID)',
 	description: 'Creates a new table in a solution, by solution ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a new SmartSuite table (application) in a solution (Solution ID from List Solutions). SmartSuite adds its default fields (Title, Description, Assigned To, Status, Due Date, Priority and system fields). Needs permission to change the solution. Returns the table and its fields. Not idempotent: each call creates another table. Check List Tables (by ID) first to avoid a duplicate name. Next: Add Field (by ID) with the returned id.',
 		idempotent: false,
 	},

@@ -10,7 +10,7 @@ export const updatePersonAction = createAction({
   displayName: 'Update Person',
   description: 'Update an existing person in Salesloft.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates fields on an existing Salesloft person identified by person ID; only the fields you supply are changed. Use when editing a known contact rather than creating one. Idempotent — applying the same field values repeatedly leaves the person in the same state.',
     idempotent: true,

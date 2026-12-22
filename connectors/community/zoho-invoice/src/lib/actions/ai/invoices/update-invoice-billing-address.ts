@@ -14,7 +14,7 @@ export const updateInvoiceBillingAddressAction = createAction({
 	description: 'Changes the billing address shown on one invoice.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes the billing address on one invoice only; the customer record is not changed. Fields left empty are not sent. Use List Invoices to find the ID.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const amazonBedrockConverse = createAction({
   description: 'Sends a conversation to a Bedrock model and returns its reply.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Calls the Amazon Bedrock Converse API with a model, inference profile, prompt router or managed prompt and returns the model\'s reply message, stop reason and token usage. Supports prior messages, a system prompt, tool definitions, a guardrail and prompt variables; pick it over Ask Bedrock when you need tools, multi-turn history or a managed prompt from List Prompts (pass its version ARN from Create Prompt Version as the model id, fill promptVariables, and leave the system prompt, inference settings and tools empty: the prompt supplies them). Get model ids from List Foundation Models or List Inference Profiles. Not idempotent: each call bills a new, non-deterministic completion.',
     idempotent: false,

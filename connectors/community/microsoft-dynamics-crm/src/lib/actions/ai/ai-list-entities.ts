@@ -12,7 +12,7 @@ export const aiListEntitiesAction = createAction({
   displayName: 'List Entities',
   description: 'Lists the tables (entities) in the environment with their entity set names.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Dynamics 365 / Dataverse tables with their logicalName and entitySet. Call this first to find the entitySet that the other tools take, then Describe Entity for its columns. Read-only.',
     idempotent: true,

@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { deepgramAuth } from './common/auth';
 import { createSummaryAction } from './actions/create-summary';
 import { createTranscriptionCallbackAction } from './actions/create-transcription';
@@ -32,16 +32,15 @@ import { getBillingBreakdownAiAction } from './actions/ai/get-billing-breakdown'
 import { listBillingFieldsAction } from './actions/ai/list-billing-fields';
 import { listPurchasesAction } from './actions/ai/list-purchases';
 import { listThinkModelsAction } from './actions/ai/list-think-models';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { deepgramCustomApiCall } from './actions/custom-api-call';
 
-export const deepgramPiece = createPiece({
+export const deepgramPiece = createConnector({
   displayName: 'Deepgram',
   logoUrl: 'https://cdn.activepieces.com/pieces/deepgram.png',
   description:
     'Deepgram is an AI-powered speech recognition platform that provides real-time transcription, text-to-speech, and audio analysis capabilities.',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
-  minimumSupportedRelease: '0.88.2',
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['Ani-4x', 'kishanprmr', 'Talaljaber'],
   auth: deepgramAuth,
   actions: [

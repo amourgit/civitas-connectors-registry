@@ -12,7 +12,7 @@ export const getMyPresence = createAction({
   description: "Gets the signed-in user's Teams presence.",
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Gets the signed-in user's current Teams availability (for example Available, Busy, Away), activity and status message. Use Get User Presence for someone else.",
     idempotent: true,

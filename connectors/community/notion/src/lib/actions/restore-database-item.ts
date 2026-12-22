@@ -11,7 +11,7 @@ export const restoreDatabaseItem = createAction({
   displayName: 'Restore Database Item',
   description: 'Restore an archived database item.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Un-archives a previously archived Notion database item, returning it to active status. Use when an agent must recover a record that was archived; requires the database_id and the archived item id. Idempotent: restoring an already-active item leaves it active.',
     idempotent: true,

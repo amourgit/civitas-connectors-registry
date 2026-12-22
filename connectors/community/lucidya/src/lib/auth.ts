@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { makeRequest } from './common/client';
 
-export const lucidyaAuth = PieceAuth.SecretText({
+export const lucidyaAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `To get your API Key:
 

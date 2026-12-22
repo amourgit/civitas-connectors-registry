@@ -10,7 +10,7 @@ export const sendMessage = createAction({
   displayName: 'Send Message',
   description: 'Send a message to an existing conversation and receive the assistant\'s reply.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Post a message into an existing Famulor conversation (identified by its UUID) and get back the AI assistant\'s reply in the same call. Use to continue a chat thread you already created or retrieved; not idempotent, as each call appends a new message and generates a new reply.',
     idempotent: false,

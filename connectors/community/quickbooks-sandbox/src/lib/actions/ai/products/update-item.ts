@@ -13,7 +13,7 @@ export const updateItemAction = createAction({
 	description: 'Changes fields of an existing product or service, or deactivates it.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you set on one item (a sparse update); the latest SyncToken is read first. Items cannot be deleted: set Active to No to deactivate one, Yes to restore it. The same type rules as Create Item apply (Inventory needs Plus or Advanced and its three accounts). Get the id from List Items.',
 		idempotent: true,

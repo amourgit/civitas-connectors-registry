@@ -13,7 +13,7 @@ export const mauticListContactNotesAction = createAction({
 	description: 'Lists the notes of a Mautic contact.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the notes on a contact, newest first by default; page with Start and Limit. Order By takes a column with the "n." prefix, e.g. "n.dateAdded"; a bare column name fails.',
 		idempotent: true,

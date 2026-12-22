@@ -12,7 +12,7 @@ const getTask = createAction({
   displayName: 'Get Task',
   description: 'Get one task by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Close task by ID (task_...), including lead, assignee, text, due date and completion state. Use List Tasks to find IDs.',
     idempotent: true,
   },

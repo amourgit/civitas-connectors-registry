@@ -13,7 +13,7 @@ export const createSmsChatAction = createAction({
   displayName: 'Create SMS Chat',
   description: 'Starts an outbound SMS conversation with a phone number.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Texts a real phone number from a Retell number: the chat agent writes and sends the first SMS, then replies to the person's answers. Billed per message and subject to SMS consent rules; each run sends another first message, so never retry blindly.",
     idempotent: false,

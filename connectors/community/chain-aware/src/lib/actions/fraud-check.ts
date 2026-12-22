@@ -10,7 +10,7 @@ export const fraudCheck = createAction({
   displayName: 'Fraud Check',
   description: 'Calculate fraud probability for a wallet address',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Calculate a ChainAware fraud-probability score for a wallet address on a given network. Choose this when you need a quantified fraud likelihood for a wallet; the optional "Only Fraud" flag narrows the result to fraud-related signals only. Requires the network name and wallet address. Read-only analysis — idempotent.',
     idempotent: true,
   },

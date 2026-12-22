@@ -1,6 +1,6 @@
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import {
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	TriggerStrategy,
 	createTrigger,
 } from '@civitas/connector-sdk';
@@ -12,7 +12,7 @@ import { outlookCommon } from '../common/client';
 import { mailFolderIdDropdown } from '../common/props';
 import { newEmailTriggerOutputSchema } from '../output-schemas';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof microsoftOutlookAuth>, { folderId?: string }> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof microsoftOutlookAuth>, { folderId?: string }> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	items: async ({ auth, lastFetchEpochMS, propsValue }) => {
 		const client = outlookCommon.createClient(auth);
@@ -61,7 +61,7 @@ export const newEmailInFolderTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Email in Folder',
 	description: 'Triggers when a new email lands in the folder you pick.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new message appears in the chosen Outlook mail folder. Each fire represents one new email added to that folder.',
 	},
 	outputSchema: newEmailTriggerOutputSchema,

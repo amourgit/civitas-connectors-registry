@@ -1,9 +1,7 @@
 import {
   createAction,
   DynamicPropsValue,
-  ExecutionType,
   Property,
-  StoreScope,
 } from '@civitas/connector-sdk';
 import * as YAML from 'yaml';
 import { githubAuth } from '../auth';
@@ -28,7 +26,7 @@ export const githubTriggerWorkflowDispatchAction = createAction({
   description:
     'Starts a GitHub Actions workflow run, optionally waiting for it.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Triggers a GitHub Actions workflow run on a given branch/tag, optionally passing inputs. The target workflow's YAML must declare an `on: workflow_dispatch` trigger, or the call fails. Not idempotent: every call starts a new, separate workflow run.",
     idempotent: false,
@@ -151,45 +149,6 @@ export const githubTriggerWorkflowDispatchAction = createAction({
     const { owner, repo } = propsValue.repository!;
     const workflow = propsValue.workflow as { id: number; path: string };
     const waitSettings = propsValue.waitSettings ?? {};
-    const waitStateKey = `github_trigger_workflow_dispatch_wait_${context.run.id}`;
-
-    if (context.executionType === ExecutionType.RESUME) {
-      const state = await context.store.get<WaitState>(
-        waitStateKey,
-        StoreScope.FLOW
-      );
-      if (!state) {
-        throw new Error(
-          'Lost track of the dispatched workflow run while resuming — no wait state found for this execution.'
-        );
-      }
-
-      const runStatus = await getWorkflowRun(auth, owner, repo, state.runId);
-
-      if (runStatus.status === 'completed') {
-        await context.store.delete(waitStateKey, StoreScope.FLOW);
-        return runStatus;
-      }
-
-      if (Date.now() >= state.deadline) {
-        await context.store.delete(waitStateKey, StoreScope.FLOW);
-        throw new Error(
-          `Timed out waiting for workflow run ${state.runId} to finish (last status: "${runStatus.status}"). The run itself keeps going on GitHub: ${runStatus.html_url}`
-        );
-      }
-
-      const resumeAt = new Date(
-        Date.now() +
-          parseWaitSetting(waitSettings, 'pollIntervalInSeconds', 60) * 1000
-      );
-      const nextPoll = await context.run.createWaitpoint({
-        type: 'DELAY',
-        resumeDateTime: resumeAt.toUTCString(),
-      });
-      context.run.waitForWaitpoint(nextPoll.id);
-      return runStatus;
-    }
-
     const { ref } = propsValue;
     const inputs = propsValue.inputs ?? {};
 
@@ -204,7 +163,7 @@ export const githubTriggerWorkflowDispatchAction = createAction({
       },
     });
 
-    const initialRun = await getWorkflowRun(
+    let runStatus = await getWorkflowRun(
       auth,
       owner,
       repo,
@@ -212,37 +171,25 @@ export const githubTriggerWorkflowDispatchAction = createAction({
     );
 
     if (!propsValue.waitForCompletion) {
-      return initialRun;
+      return runStatus;
     }
 
-    const timeoutMinutes = parseWaitSetting(
-      waitSettings,
-      'timeoutInMinutes',
-      30
-    );
-    const state: WaitState = {
-      runId: initialRun.id,
-      deadline: Date.now() + timeoutMinutes * 60 * 1000,
-    };
-    await context.store.put(waitStateKey, state, StoreScope.FLOW);
-
-    const resumeAt = new Date(
-      Date.now() +
-        parseWaitSetting(waitSettings, 'pollIntervalInSeconds', 60) * 1000
-    );
-    const firstPoll = await context.run.createWaitpoint({
-      type: 'DELAY',
-      resumeDateTime: resumeAt.toUTCString(),
-    });
-    context.run.waitForWaitpoint(firstPoll.id);
-    return initialRun;
+    // Attente par interrogation dans l'action elle-même (le registre borne la durée d'exécution).
+    const deadline =
+      Date.now() + parseWaitSetting(waitSettings, 'timeoutInMinutes', 30) * 60 * 1000;
+    const intervalMs = parseWaitSetting(waitSettings, 'pollIntervalInSeconds', 60) * 1000;
+    while (runStatus.status !== 'completed') {
+      if (Date.now() + intervalMs >= deadline) {
+        throw new Error(
+          `Timed out waiting for workflow run ${runStatus.id} to finish (last status: "${runStatus.status}"). The run itself keeps going on GitHub: ${runStatus.html_url}`
+        );
+      }
+      await new Promise((resolve) => setTimeout(resolve, intervalMs));
+      runStatus = await getWorkflowRun(auth, owner, repo, runStatus.id);
+    }
+    return runStatus;
   },
 });
-
-type WaitState = {
-  runId: number;
-  deadline: number;
-};
 
 function parseWaitSetting(
   waitSettings: DynamicPropsValue,

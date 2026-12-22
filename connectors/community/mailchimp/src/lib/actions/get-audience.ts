@@ -12,7 +12,7 @@ export const getAudience = createAction({
   displayName: 'Get Audience',
   description: 'Get the details and statistics of one audience (list).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one audience (list) by list_id: name, default sender, double opt-in setting, subscribe URL and statistics (members, unsubscribes, open and click rates). Get the list_id from List Audiences or Resolve Audience. Read-only.',
     idempotent: true,
   },

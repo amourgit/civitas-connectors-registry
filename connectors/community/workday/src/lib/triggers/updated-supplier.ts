@@ -2,7 +2,7 @@ import dayjs from 'dayjs';
 
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import {
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	TriggerStrategy,
 	createTrigger,
 } from '@civitas/connector-sdk';
@@ -12,7 +12,7 @@ import { workdayApi } from '../common/api';
 import { workdayUtils } from '../common/utils';
 
 const polling: Polling<
-	AppConnectionValueForAuthProperty<typeof workdayAuth>,
+	CredentialValueForAuthProperty<typeof workdayAuth>,
 	Record<string, never>
 > = {
 	strategy: DedupeStrategy.TIMEBASED,
@@ -42,7 +42,7 @@ export const updatedSupplierTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Updated Supplier',
 	description: 'Triggers when a supplier is updated in Workday.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when an existing supplier record is updated in Workday (polling). Use to react to supplier changes such as contact, banking, or status updates.',
 	},

@@ -13,7 +13,7 @@ export const createNoteAiAction = createAction({
 	displayName: 'Create Note',
 	description: 'Adds a note to a contact, deal or account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a text note to a contact (record ID or email), a deal or an account. ActiveCampaign escapes HTML and strips emoji. Each call adds another note, so do not repeat it.',
 		idempotent: false,

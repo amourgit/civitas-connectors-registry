@@ -12,7 +12,7 @@ export const findUsersAction = createAction({
   displayName: 'Find Users',
   description: 'Finds YouTrack users by name, login or email.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       `Find YouTrack users whose name, login or email matches the search text (leave empty to list users), returning ID, login, full name and email. Use the login for an Assignee in Create Issue or Update Issue custom fields or the Author of Log Work on Issue, and the ID for Add User to Project Team. Returns items plus hasMore; Skip and Limit count matching users. With search text, at most the first ${youtrackClient.SEARCH_MAX_ROWS} users are checked, and scanLimitReached is true when more were not checked (use a more specific name, login or email). Read-only and idempotent.`,
     idempotent: true,

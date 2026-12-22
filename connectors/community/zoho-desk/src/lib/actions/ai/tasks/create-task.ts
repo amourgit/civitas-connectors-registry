@@ -14,7 +14,7 @@ export const zohoDeskCreateTaskAction = createAction({
 	description: 'Creates a task.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a task in a department, optionally on a ticket and assigned to an agent. Not idempotent: each call creates a new task.',
 		idempotent: false,

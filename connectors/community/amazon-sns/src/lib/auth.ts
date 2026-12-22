@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { callSns, createSnsClient } from './common/client';
 
 const description = `
@@ -7,14 +7,14 @@ Connect with an IAM user's access key. The connection check calls sns:ListTopics
 Refer to [this](https://docs.aws.amazon.com/general/latest/gr/sns.html) for **Region**. Leave **Endpoint** blank unless you use a custom endpoint.
 `;
 
-export const amazonSnsAuth = PieceAuth.CustomAuth({
+export const amazonSnsAuth = ConnectorAuth.CustomAuth({
   description: description,
   props: {
     accessKeyId: Property.ShortText({
       displayName: 'Access Key ID',
       required: true,
     }),
-    secretAccessKey: PieceAuth.SecretText({
+    secretAccessKey: ConnectorAuth.SecretText({
       displayName: 'Secret Access Key',
       required: true,
     }),

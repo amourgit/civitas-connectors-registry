@@ -9,7 +9,7 @@ export const deleteTask = createAction({
   displayName: 'Delete Task',
   description: 'Deletes a task',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently delete an Onfleet task by its ID. Idempotent in effect: once the task is gone the result is the same, though deleting an already-removed task may error. Destructive and irreversible, so confirm the task ID before calling.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const shopifyAiGetGrantedAccessScopes = createAction({
   displayName: 'Get Granted Access Scopes',
   description: 'List the Admin API access scopes granted to the connected app.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the access scopes (for example read_orders, write_customers) granted to the connected custom app. Use it to diagnose an "access denied" or missing-scope error before retrying: if the scope is absent, the merchant must add it to the app and reinstall. Read-only.',
     idempotent: true,

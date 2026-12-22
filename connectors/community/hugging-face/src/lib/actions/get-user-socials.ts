@@ -11,7 +11,7 @@ export const getUserSocials = createAction({
   displayName: 'Get User Social Handles',
   description: 'Get the social media handles a Hugging Face user lists on their profile.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the social media handles a Hugging Face user has added to their profile (Twitter/X, GitHub, LinkedIn, Bluesky); a handle the user has not provided is null. Get User Profile has the rest of the profile but no handles; use Get Organization Social Handles for an organization. Read-only and safe to retry.",
     idempotent: true,

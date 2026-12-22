@@ -1,5 +1,5 @@
 import { trelloAuth } from '../..';
-import { TriggerStrategy, createTrigger, Property, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { TriggerStrategy, createTrigger, Property, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { trelloCommon, getCardsInBoard, getCardsInList } from '../common';
 import { deadlineTriggerOutputSchema } from '../output-schemas';
 
@@ -85,7 +85,7 @@ export const deadlineTrigger = createTrigger({
     displayName: 'Card Deadline',
     description: "Fires a set time before each card's due date.",
     outputSchema: deadlineTriggerOutputSchema,
-    aiMetadata: {
+    usageHints: {
         description: 'Fires for each card whose due date falls within a configured lead time (e.g. 24 hours) ahead of now, scoped to a board or an optional list. Represents an approaching, not-yet-completed card deadline; polls periodically and skips cards already marked due-complete or archived. Fires once per card and due date; fires again if the due date changes.',
     },
     type: TriggerStrategy.POLLING,
@@ -122,10 +122,10 @@ export const deadlineTrigger = createTrigger({
     async onEnable(context) {
         const propsKey = buildPropsKey(context.propsValue);
         const existing = await context.store.get<DeadlineState>(STATE_KEY);
-        if (context.isRepublish === true) {
+        if (context.isResubscribe === true) {
             return;
         }
-        if (context.isRepublish === undefined && existing) {
+        if (context.isResubscribe === undefined && existing) {
             if (existing.propsKey !== propsKey) {
                 await context.store.put<DeadlineState>(STATE_KEY, { ...existing, propsKey });
             }
@@ -190,7 +190,7 @@ type DeadlineProps = {
     time_unit: string;
 };
 
-type TrelloAuthValue = AppConnectionValueForAuthProperty<typeof trelloAuth>;
+type TrelloAuthValue = CredentialValueForAuthProperty<typeof trelloAuth>;
 
 type TrelloCard = {
     id: string;

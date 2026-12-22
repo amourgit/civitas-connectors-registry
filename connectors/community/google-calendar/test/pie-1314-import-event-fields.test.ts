@@ -1,6 +1,6 @@
 /// <reference types="vitest/globals" />
 
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 const importMock = vi.fn();
 
@@ -133,7 +133,7 @@ describe('PIE-1314 Import Event sends the optional fields', () => {
   });
 
   it('agent description no longer claims a full copy', () => {
-    const description = aiImportEvent.aiMetadata?.description ?? '';
+    const description = aiImportEvent.usageHints?.description ?? '';
     expect(description).not.toContain('private copy');
     expect(description).toContain('does NOT read or copy the source event');
   });
@@ -144,5 +144,5 @@ function context(propsValue: Record<string, unknown>) {
 }
 
 function fakeContext(propsValue: Record<string, unknown>) {
-  return { auth: { type: AppConnectionType.OAUTH2, access_token: 'token-123', data: {} }, propsValue, store: {}, files: {} };
+  return { auth: { type: CredentialType.OAUTH2, access_token: 'token-123', data: {} }, propsValue, store: {}, files: {} };
 }

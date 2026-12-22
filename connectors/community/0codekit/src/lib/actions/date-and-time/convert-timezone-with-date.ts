@@ -11,7 +11,7 @@ export const convertTimezoneWithDateAction = createAction({
     displayName: 'Convert Between Timezones with Date',
     description: 'Convert a date and time from one time zone to another.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Convert a date and time written as text from a source time zone to a destination time zone, optionally reformatting it. Use "Convert Between Timezones with Unix Timestamp" when the input is a numeric timestamp. Read-only and safe to retry.',
         idempotent: true,

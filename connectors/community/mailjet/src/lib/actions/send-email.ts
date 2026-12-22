@@ -11,7 +11,7 @@ export const sendEmailAction = createAction({
   displayName: 'Send Email',
   description: 'Send a text, HTML or template email through Mailjet',
   audience: 'human',
-  aiMetadata: { description: 'Sends an email to one or more recipients via the Mailjet transactional send API. Supply the body inline as plain text and/or HTML, or set a Mailjet template ID to render a predefined template with optional variables. Use when delivering a notification, alert, or transactional message; the sender address must be a verified Mailjet sender. Not idempotent — each call dispatches a new email.', idempotent: false },
+  usageHints: { description: 'Sends an email to one or more recipients via the Mailjet transactional send API. Supply the body inline as plain text and/or HTML, or set a Mailjet template ID to render a predefined template with optional variables. Use when delivering a notification, alert, or transactional message; the sender address must be a verified Mailjet sender. Not idempotent — each call dispatches a new email.', idempotent: false },
   propertyGroups: [
     { key: 'recipients', display: 'section', label: 'Recipients', icon: 'users', props: ['toEmails'] },
     { key: 'sender', display: 'section', label: 'Sender', icon: 'user', props: ['fromEmail', 'fromName'] },

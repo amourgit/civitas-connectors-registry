@@ -1,5 +1,5 @@
 import { HttpRequest, HttpResponse, httpClient } from '@civitas/connector-common';
-import { AppConnectionType, createMockActionContext } from '@civitas/connector-sdk';
+import { CredentialType, createMockActionContext } from '@civitas/connector-sdk';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import '../src';
 import { updateWordPressPost } from '../src/lib/actions/update-post.action';
@@ -53,7 +53,7 @@ function runUpdatePost({ changes }: { changes: Partial<UpdatePostPropsValue> }):
   return updateWordPressPost.run({
     ...createMockActionContext<UpdatePostProps>({ propsValue }),
     auth: {
-      type: AppConnectionType.CUSTOM_AUTH,
+      type: CredentialType.CUSTOM_AUTH,
       props: { username: 'editor', password: 'app-password', website_url: SITE },
     },
   });

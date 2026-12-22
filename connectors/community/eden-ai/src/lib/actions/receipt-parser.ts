@@ -33,7 +33,7 @@ export const receiptParserAction = createAction({
   displayName: 'Parse Receipt',
   description: 'Extract fields from a receipt or other document at a public URL.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Extract structured fields from a document referenced by URL via Eden AI data-extraction (OCR) endpoint, routed to a chosen provider. Use it for general field extraction from receipts and similar documents; unlike the invoice parser this takes a public file URL rather than a file upload. Requires a provider and a valid file URL; optionally a password for protected PDFs. Read-only extraction with no side effect, so it is safe to repeat.',
     idempotent: true,

@@ -15,7 +15,7 @@ export const createEmbeddingsAction = createAction({
   description: 'Generate vector embeddings for independent texts.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Embeds up to 512 independent texts (queries, sentences, documents) and returns one base64-encoded vector per text, in input order, plus token usage. For chunks of the same document that should share context, use Create Contextualized Embeddings. Empty strings are rejected.',
     idempotent: true,

@@ -1,7 +1,7 @@
-import type { AppConnectionType } from '@civitas/connector-sdk';
+import type { CredentialType } from '@civitas/connector-sdk';
 
 export type MattermostAuthValue = {
-  type: AppConnectionType.CUSTOM_AUTH;
+  type: CredentialType.CUSTOM_AUTH;
   props: { workspace_url: string; token: string };
 };
 

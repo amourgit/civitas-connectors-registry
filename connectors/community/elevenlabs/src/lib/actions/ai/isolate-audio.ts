@@ -13,7 +13,7 @@ export const isolateAudio = createAction({
   description: 'Remove background noise and keep only the voice',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Removes background noise and music from an audio file, keeping the speech, and returns the cleaned audio as a file. Use to clean a recording before cloning a voice or transcribing it. Not idempotent: each call consumes credits.',
     idempotent: false,
   },

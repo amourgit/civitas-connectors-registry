@@ -11,7 +11,7 @@ export const uploadAttachmentAction = createAction({
   displayName: 'Upload Attachment',
   description: 'Uploads a file as an attachment to a field in a Teable record.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Attaches a file to an attachment field of an existing record. The File input accepts a URL or binary data. Each call adds another attachment, so a retry duplicates the file.',
     idempotent: false,

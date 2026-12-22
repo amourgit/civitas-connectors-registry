@@ -1,16 +1,15 @@
-import { PiecePropertyMap } from "./property";
+import { ConnectorPropertyMap } from "./property";
 import { WebhookRenewConfiguration } from "./trigger/trigger";
 import { ErrorHandlingOptionsParam } from "./action/action";
-import { PieceAuthProperty } from "./property/authentication";
+import { ConnectorAuthProperty } from "./property/authentication";
 import * as z from "zod/mini";
 import { LocalesEnum } from "@civitas/connector-utils";
-import { PackageType, PieceCategory, PieceType, TriggerStrategy, TriggerTestStrategy, WebhookHandshakeConfiguration } from "@civitas/connector-types";
-import { ContextVersion } from "./context/versioning";
+import { ConnectorCategory, TriggerStrategy, TriggerTestStrategy, WebhookHandshakeConfiguration } from "@civitas/connector-types";
 import type { OutputSchema } from "./output-schema";
 
-const I18nForPiece = z.optional(z.record(z.string(), z.record(z.string(), z.string())));
-export type I18nForPiece = Partial<Record<LocalesEnum, Record<string, string>>> | undefined
-export const PieceBase = z.object({
+const I18nForConnector = z.optional(z.record(z.string(), z.record(z.string(), z.string())));
+export type I18nForConnector = Partial<Record<LocalesEnum, Record<string, string>>> | undefined
+export const ConnectorBase = z.object({
   id: z.optional(z.string()),
   name: z.string(),
   displayName: z.string(),
@@ -19,17 +18,15 @@ export const PieceBase = z.object({
   authors: z.array(z.string()),
   platformId: z.optional(z.string()),
   directoryPath: z.optional(z.string()),
-  auth: z.optional(z.union([PieceAuthProperty, z.array(PieceAuthProperty)])),
+  auth: z.optional(z.union([ConnectorAuthProperty, z.array(ConnectorAuthProperty)])),
   version: z.string(),
-  categories: z.optional(z.array(z.enum(PieceCategory))),
-  minimumSupportedRelease: z.optional(z.string()),
+  categories: z.optional(z.array(z.enum(ConnectorCategory))),
   requires: z.optional(z.array(z.string())),
-  maximumSupportedRelease: z.optional(z.string()),
   deprecated: z.optional(z.boolean()),
-  i18n: I18nForPiece,
+  i18n: I18nForConnector,
 })
 
-export type PieceBase = {
+export type ConnectorBase = {
   id?: string;
   name: string;
   displayName: string;
@@ -38,16 +35,13 @@ export type PieceBase = {
   platformId?: string;
   authors: string[],
   directoryPath?: string;
-  auth?: PieceAuthProperty | PieceAuthProperty[];
+  auth?: ConnectorAuthProperty | ConnectorAuthProperty[];
   version: string;
-  categories?: PieceCategory[];
-  minimumSupportedRelease?: string;
+  categories?: ConnectorCategory[];
   requires?: string[];
-  maximumSupportedRelease?: string;
   deprecated?: boolean;
   i18n?: Partial<Record<LocalesEnum, Record<string, string>>>
   // this method didn't exist in older version
-  getContextInfo: (() => { version: ContextVersion }) | undefined;
 }
 
 
@@ -85,13 +79,13 @@ export const ActionBase = z.object({
   name: z.string(),
   displayName: z.string(),
   description: z.string(),
-  props: PiecePropertyMap,
+  props: ConnectorPropertyMap,
   propertyGroups: z.optional(z.array(PropertyGroup)),
   requireAuth: z.boolean(),
   errorHandlingOptions: z.optional(ErrorHandlingOptionsParam),
   outputSchema: z.optional(z.custom<OutputSchema>()),
   audience: z.optional(Audience),
-  aiMetadata: z.optional(AiMetadata),
+  usageHints: z.optional(AiMetadata),
   classification: z.optional(ActionClassification),
 })
 
@@ -99,13 +93,13 @@ export type ActionBase = {
   name: string,
   displayName: string,
   description: string,
-  props: PiecePropertyMap,
+  props: ConnectorPropertyMap,
   propertyGroups?: PropertyGroup[];
   requireAuth: boolean;
   errorHandlingOptions?: ErrorHandlingOptionsParam;
   outputSchema?: OutputSchema;
   audience?: Audience;
-  aiMetadata?: AiMetadata;
+  usageHints?: AiMetadata;
   classification?: ActionClassification;
 }
 
@@ -113,7 +107,7 @@ export const TriggerBase = z.object({
   name: z.string(),
   displayName: z.string(),
   description: z.string(),
-  props: PiecePropertyMap,
+  props: ConnectorPropertyMap,
   propertyGroups: z.optional(z.array(PropertyGroup)),
   errorHandlingOptions: z.optional(ErrorHandlingOptionsParam),
   type: z.enum(TriggerStrategy),
@@ -122,7 +116,7 @@ export const TriggerBase = z.object({
   renewConfiguration: z.optional(WebhookRenewConfiguration),
   testStrategy: z.enum(TriggerTestStrategy),
   outputSchema: z.optional(z.custom<OutputSchema>()),
-  aiMetadata: z.optional(AiMetadata),
+  usageHints: z.optional(AiMetadata),
   classification: z.optional(ActionClassification),
 })
 export type TriggerBase = Omit<ActionBase, 'audience'> & {
@@ -133,57 +127,28 @@ export type TriggerBase = Omit<ActionBase, 'audience'> & {
   testStrategy: TriggerTestStrategy;
 };
 
-export const PieceMetadata = z.object({
-  ...PieceBase.shape,
+export const ConnectorMetadata = z.object({
+  ...ConnectorBase.shape,
   actions: z.record(z.string(), ActionBase),
   triggers: z.record(z.string(), TriggerBase),
 })
 
-export type PieceMetadata = Omit<PieceBase, 'getContextInfo'> & {
+export type ConnectorMetadata = ConnectorBase & {
   actions: Record<string, ActionBase>;
   triggers: Record<string, TriggerBase>;
   // this property didn't exist in older version
-  contextInfo: { version: ContextVersion } | undefined;
 };
 
-export const PieceMetadataSummary = z.object({
-  ...PieceBase.shape,
+export const ConnectorMetadataSummary = z.object({
+  ...ConnectorBase.shape,
   actions: z.number(),
   triggers: z.number(),
   suggestedActions: z.optional(z.array(ActionBase)),
   suggestedTriggers: z.optional(z.array(TriggerBase)),
 })
-export type PieceMetadataSummary = Omit<PieceMetadata, "actions" | "triggers"> & {
+export type ConnectorMetadataSummary = Omit<ConnectorMetadata, "actions" | "triggers"> & {
   actions: number;
   triggers: number;
   suggestedActions?: ActionBase[];
   suggestedTriggers?: TriggerBase[];
 }
-
-
-const PiecePackageMetadata = z.object({
-  projectUsage: z.number(),
-  pieceType: z.enum(PieceType),
-  packageType: z.enum(PackageType),
-  platformId: z.optional(z.string()),
-  archiveId: z.optional(z.string()),
-})
-type PiecePackageMetadata = z.infer<typeof PiecePackageMetadata>
-
-export const PieceMetadataModel = z.object({
-  ...PieceMetadata.shape,
-  ...PiecePackageMetadata.shape,
-})
-export type PieceMetadataModel = PieceMetadata & PiecePackageMetadata
-
-export const PieceMetadataModelSummary = z.object({
-  ...PieceMetadataSummary.shape,
-  ...PiecePackageMetadata.shape,
-})
-export type PieceMetadataModelSummary = PieceMetadataSummary & PiecePackageMetadata;
-
-export const PiecePackageInformation = z.object({
-  name: z.string(),
-  version: z.string(),
-})
-export type PiecePackageInformation = z.infer<typeof PiecePackageInformation>

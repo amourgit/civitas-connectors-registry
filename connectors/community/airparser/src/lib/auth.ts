@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { AirparserApiError, airparserClient, vendorMessage } from './common';
 
-export const airparserAuth = PieceAuth.SecretText({
+export const airparserAuth = ConnectorAuth.SecretText({
 	displayName: 'API Key',
 	required: true,
 	description: 'Find your API key in the Airparser dashboard under Account Settings.',

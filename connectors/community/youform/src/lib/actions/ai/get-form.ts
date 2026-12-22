@@ -13,7 +13,7 @@ export const youformGetFormAction = createAction({
   description: 'Gets a form by its slug, including its questions and settings.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one form by slug (from List Forms), including its published questions (`fields.blocks`, whose block ids are the answer keys in List Submissions; `draft_fields` holds unpublished edits), settings, hidden fields and submission count. Returns found: false when no form has that slug.',
     idempotent: true,

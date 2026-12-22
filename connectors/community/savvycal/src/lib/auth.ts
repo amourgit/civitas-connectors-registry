@@ -1,10 +1,10 @@
-import { AppConnectionValueForAuthProperty, PieceAuth } from '@civitas/connector-sdk';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, ConnectorAuth } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod, AuthenticationType } from '@civitas/connector-common';
 import { SAVVYCAL_BASE_URL } from './common';
 
 export const savvyCalAuth = [
-  PieceAuth.OAuth2({
+  ConnectorAuth.OAuth2({
     description: 'Connect your SavvyCal account using OAuth2.',
     authUrl: 'https://savvycal.com/oauth/authorize',
     tokenUrl: 'https://savvycal.com/oauth/token',
@@ -12,7 +12,7 @@ export const savvyCalAuth = [
     scope: [],
     getConnectionIdentifier: async ({ auth }) => fetchUserLabel(auth.access_token),
   }),
-  PieceAuth.CustomAuth({
+  ConnectorAuth.CustomAuth({
     displayName: 'Personal Access Token',
     description: `To get your SavvyCal API token:
 1. Log in to your SavvyCal account at https://savvycal.com
@@ -24,7 +24,7 @@ export const savvyCalAuth = [
 **Note:** Keep this token secret — it gives full access to your SavvyCal account.`,
     required: true,
     props: {
-      token: PieceAuth.SecretText({
+      token: ConnectorAuth.SecretText({
         displayName: 'Personal Access Token',
         description: 'Your SavvyCal Personal Access Token (Private Key).',
         required: true,
@@ -49,10 +49,10 @@ export const savvyCalAuth = [
   }),
 ];
 
-export type SavvyCalAuthValue = AppConnectionValueForAuthProperty<typeof savvyCalAuth>
+export type SavvyCalAuthValue = CredentialValueForAuthProperty<typeof savvyCalAuth>
 
 export function getToken(auth: SavvyCalAuthValue): string {
-  if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+  if (auth.type === CredentialType.CUSTOM_AUTH) {
     return auth.props.token;
   }
   return auth.access_token;

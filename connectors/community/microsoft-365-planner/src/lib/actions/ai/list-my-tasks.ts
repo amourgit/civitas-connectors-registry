@@ -12,7 +12,7 @@ export const listMyTasksAction = createAction({
   description: 'Lists the Planner tasks assigned to you.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every Planner task assigned to the signed-in user, across all plans, with each task’s plan ID, bucket ID, dates, priority and percent complete.',
     idempotent: true,

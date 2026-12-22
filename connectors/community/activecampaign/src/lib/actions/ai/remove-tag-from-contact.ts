@@ -11,7 +11,7 @@ export const removeTagFromContactAiAction = createAction({
 	displayName: 'Remove Tag from Contact',
 	description: 'Removes a tag from a contact.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes a tag from a contact (by contact ID or email). Find the tag ID with List Tags or Get Contact. Safe to repeat: when the contact does not have the tag, nothing changes and removed is false.',
 		idempotent: true,

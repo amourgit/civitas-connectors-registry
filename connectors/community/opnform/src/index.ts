@@ -1,17 +1,16 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { opnformAiActions } from './lib/actions/ai';
 import { opnformAuth } from './lib/auth';
 import { opnformClient } from './lib/common/client';
 import { newSubmissionTrigger } from './lib/triggers/new-submission';
 
-export const opnform = createPiece({
+export const opnform = createConnector({
     displayName: 'Opnform',
     description: 'Create beautiful online forms and surveys with unlimited fields and submissions',
     auth: opnformAuth,
-    minimumSupportedRelease: '0.88.2',
     logoUrl: 'https://cdn.activepieces.com/pieces/opnform.png',
-    categories: [PieceCategory.FORMS_AND_SURVEYS],
+    categories: [ConnectorCategory.FORMS_AND_SURVEYS],
     authors: ['JhumanJ', 'chiragchhatrala'],
     actions: [
         ...opnformAiActions,

@@ -13,7 +13,7 @@ export const aiUpdateCollection = createAction({
   displayName: 'Update Collection',
   description: 'Renames a collection, changes its description or evergreen interval, or pauses or resumes it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you set on a collection: title, description (or clearDescription to empty it), status ACTIVE/PAUSED, maxRepublish (evergreen interval in weeks, 0 = off). Setting status PAUSED is the safe way to stop a collection from publishing, since collections cannot be deleted through the API. Do not copy a maxRepublish of -1 read from nuelink_list_collections back; it is read-only. The response lists no queue slots while paused, but the slots are kept. Re-sending the same values changes nothing.',
     idempotent: true,

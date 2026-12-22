@@ -61,7 +61,7 @@ export const listRelatedRecordsAtomic = createAction({
   displayName: 'List Related Records',
   description: 'Lists records in a related list of a record.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the records in one related list of a Zoho CRM record, e.g. the Contacts or Deals of an Account, one page of up to 200 (at most 50 fields per record; default id, then custom fields, then standard fields of the related module). Get related_list_api_name from Get Related Lists. Read-only and idempotent.',
     idempotent: true,
@@ -118,7 +118,7 @@ export const linkRelatedRecordAtomic = createAction({
   displayName: 'Link Related Record',
   description: 'Associates a record with another record through a related list.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Associates an existing record with a Zoho CRM record through a related list, or updates the relation\'s own fields (e.g. add a Contact to a Campaign with a Member_Status, or a Product to a Deal). Supported relations include Campaigns with Leads/Contacts and Products with Leads/Accounts/Contacts/Deals/Price Books. Idempotent: linking the same pair again leaves one link.',
     idempotent: true,
@@ -162,7 +162,7 @@ export const listAttachmentsAtomic = createAction({
   displayName: 'List Attachments',
   description: 'Lists the attachments of a record.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the attachments of one Zoho CRM record (file name, size, type, link URL, owner, attachment id), one page of up to 200 (page numbers reach the first 2,000). Use to find the attachment_id for Download Attachment; a "Link URL" attachment cannot be downloaded and carries its link_url instead. Read-only and idempotent.',
     idempotent: true,
@@ -198,7 +198,7 @@ export const uploadAttachmentAtomic = createAction({
   displayName: 'Attach Link',
   description: 'Attaches a URL to a record as a link attachment.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a link attachment (a public http(s) URL plus an optional title) to one Zoho CRM record. Use to attach a document that lives online; Zoho stores the link, not a copy of the file. Not idempotent: each call adds another attachment.',
     idempotent: false,
@@ -228,7 +228,7 @@ export const downloadAttachmentAtomic = createAction({
   displayName: 'Download Attachment',
   description: 'Downloads a file attachment of a record.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads one file attachment of a Zoho CRM record by attachment id (from List Attachments) and returns it as a stored file. Link attachments cannot be downloaded. The file size limit of this Activepieces deployment applies. Read-only and idempotent.',
     idempotent: true,

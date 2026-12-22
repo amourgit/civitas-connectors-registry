@@ -10,7 +10,7 @@ export const updateUserSettings = createAction({
   displayName: 'Update User Settings',
   description: "Update one or more of the connected account's account settings.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Updates the connected account's account settings from a key/value map, e.g. {\"time_format\":\"24\"}. Only the supplied keys change; every other setting is left alone. Idempotent — setting the same value again is a no-op.",
     idempotent: true,

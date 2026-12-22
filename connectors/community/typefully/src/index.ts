@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { typefullyAuth } from './lib/auth';
 import { TYPEFULLY_API_URL } from './lib/common/client';
@@ -13,14 +13,13 @@ import { scheduleDraftAction } from './lib/actions/schedule-draft.action';
 import { uploadMediaAction } from './lib/actions/upload-media.action';
 import { newEventTrigger } from './lib/triggers/new-event.trigger';
 
-export const typefully = createPiece({
+export const typefully = createConnector({
 	displayName: 'Typefully',
 	description: 'Write, schedule, and publish social media content.',
 	auth: typefullyAuth,
-	minimumSupportedRelease: '0.36.1',
 	logoUrl: 'https://cdn.activepieces.com/pieces/typefully.png',
 	authors: ['bst1n', 'sanket-a11y'],
-	categories: [PieceCategory.MARKETING],
+	categories: [ConnectorCategory.MARKETING],
 	actions: [
 		createDraftAction,
 		createDraftAdvancedAction,

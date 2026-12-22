@@ -11,7 +11,7 @@ export const todoistGetProjectAction = createAction({
   displayName: 'Get Project',
   description: 'Get a single Todoist project by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches the full record of one Todoist project by its project_id. Use when you already have a project ID (e.g. from a task or List Projects) and need its current details; to find a project by name use Search Projects or List Projects instead. Read-only and idempotent.',
     idempotent: true,

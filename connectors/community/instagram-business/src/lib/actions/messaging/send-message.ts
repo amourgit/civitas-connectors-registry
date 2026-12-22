@@ -12,7 +12,7 @@ export const sendMessage = createAction({
   displayName: 'Send Message',
   description: 'Send a direct message to an Instagram user.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a text direct message to one Instagram user, addressed by their Instagram-scoped user id as supplied by List Conversations or List Messages. Instagram only allows a reply within 24 hours of that user last messaging the account, so an older thread is rejected. Not idempotent, since each call sends another message.',
     idempotent: false,

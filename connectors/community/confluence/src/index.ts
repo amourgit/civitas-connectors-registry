@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
 import { confluenceAuth } from './lib/auth';
@@ -34,13 +34,12 @@ import { newCommentTrigger } from './lib/triggers/new-comment';
 import { newAttachmentTrigger } from './lib/triggers/new-attachment';
 import { newBlogPostTrigger } from './lib/triggers/new-blog-post';
 
-export const confluence = createPiece({
+export const confluence = createConnector({
   displayName: 'Confluence',
   auth: confluenceAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/confluence.png',
   authors: ['geekyme', 'sanket-a11y', 'Talaljaber'],
-  categories: [PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.CONTENT_AND_FILES],
   actions: [
     getPageContent,
     getPageByUrlAction,

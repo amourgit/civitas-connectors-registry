@@ -11,7 +11,7 @@ export const changeAccountPlanAction = createAction({
   description:
     "Change an account's current subscription plan (upgrade, downgrade, or switch to free).",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Changes the plan on an account's current subscription (upgrade, downgrade, or switch to free) and sets the billing renewal term, identified by account UID. Use to move an account between plans. Requires the account to already have an active subscription, otherwise it errors. Not idempotent: it is a billing mutation that can prorate/charge, so repeating may have further effect.",
     idempotent: false,

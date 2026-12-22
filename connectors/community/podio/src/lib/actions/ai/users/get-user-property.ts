@@ -13,7 +13,7 @@ export const getUserPropertyAction = createAction({
   description: 'Gets the value of a stored property of the connected user.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the JSON value of one named property stored on the connected user with Set User Property or Set User Properties; properties are private to this connection\'s OAuth client. Get User Status lists all of them.',
     idempotent: true,

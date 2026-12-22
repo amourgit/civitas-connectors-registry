@@ -8,7 +8,7 @@ export const refundUpdatedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Refund Updated',
   description: 'Triggers when a refund is updated (e.g., status change)',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an existing refund changes in Pinch Payments, most commonly a status change (e.g., from pending to completed). Use to track a refund through to settlement.',
   },
   type: TriggerStrategy.WEBHOOK,

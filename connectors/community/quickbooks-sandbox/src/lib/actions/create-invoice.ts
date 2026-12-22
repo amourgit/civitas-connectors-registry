@@ -13,7 +13,7 @@ export const createInvoiceAction = createAction({
 	displayName: 'Create Invoice',
 	description: 'Creates an invoice in QuickBooks.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Create a new QuickBooks invoice for a customer with one or more line items (each line needs an amount and an Item/product Id). Optionally set due date, transaction date, invoice number, memos, and email status; setting email status to "Needs To Be Sent" requires a billing email. Not idempotent: each call creates a new invoice, so guard against duplicates.',
 		idempotent: false,
 	},

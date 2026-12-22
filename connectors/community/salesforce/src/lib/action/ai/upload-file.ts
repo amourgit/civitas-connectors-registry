@@ -12,7 +12,7 @@ export const uploadFile = createAction({
 	displayName: 'Upload File',
 	description: 'Upload a file to Salesforce Files, optionally linked to a record.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Uploads a file to Salesforce Files (creates a ContentVersion) and, when a record id is given, shares it on that record. Returns the content document id (starts with 069), which is what Get File Info, Download File and Delete File take. Not idempotent: every call uploads another file.',
 		idempotent: false,

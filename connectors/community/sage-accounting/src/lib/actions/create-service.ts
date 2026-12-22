@@ -12,7 +12,7 @@ export const createServiceAction = createAction({
   displayName: 'Create Service',
   description: 'Creates a new service in Sage Accounting.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new service in Sage Accounting, for use as a line item on invoices and quotes. Each call creates a new service, so retries duplicate.',
     idempotent: false,

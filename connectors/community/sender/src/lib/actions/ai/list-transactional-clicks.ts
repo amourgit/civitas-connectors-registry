@@ -13,7 +13,7 @@ export const senderListTransactionalClicksAction = createAction({
 	description: 'Lists one page of the clicks of a transactional campaign.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists one page of link clicks in emails sent from the campaign, with the URL. Page through with Page and Limit using the returned meta.',
 		idempotent: true,

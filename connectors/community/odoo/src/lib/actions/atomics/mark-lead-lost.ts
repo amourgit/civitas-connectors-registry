@@ -14,7 +14,7 @@ export const odooMarkLeadLost = createAction({
   displayName: 'Mark Lead Lost',
   description: 'Mark an Odoo CRM lead or opportunity as lost.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks one Odoo CRM lead or opportunity as lost (action_set_lost), which archives it, with an optional lost reason. Recover it later with odoo_mark_lead_won or odoo_call_method action_unarchive. Needs the CRM app. Idempotent: a second call leaves it lost.',
     idempotent: true,

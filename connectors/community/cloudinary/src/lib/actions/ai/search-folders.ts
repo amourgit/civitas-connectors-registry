@@ -13,7 +13,7 @@ export const cloudinarySearchFolders = createAction({
   description: 'Searches folders by name, path or creation date.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds folders anywhere in the tree with an expression on name, path, id or created_at, e.g. `name:banners`, `path:marketing/*`, `created_at>1w`. Returns name, path, external_id and created_at for each. Pages with next_cursor (max 500).',
     idempotent: true,

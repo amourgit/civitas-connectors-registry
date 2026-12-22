@@ -11,7 +11,7 @@ export const deleteFileAction = createAction({
   description: 'Permanently deletes a file.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Podio file and removes it from every object it is attached to; this cannot be undone. The file id comes from Upload File, Get Files, Get Files On App or Get Files On Space.',
     idempotent: false,

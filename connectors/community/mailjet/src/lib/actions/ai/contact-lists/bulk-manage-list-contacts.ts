@@ -13,7 +13,7 @@ export const mailjetBulkManageListContactsAction = createAction({
 	description: 'Starts a job that applies one action to many contacts in one list.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Starts an asynchronous job that applies one action (addforce, addnoforce, remove, unsub) to many contacts in one list, creating missing contacts. Returns a JobID; read the result with Get Bulk Manage List Contacts Job.',
 		idempotent: false,

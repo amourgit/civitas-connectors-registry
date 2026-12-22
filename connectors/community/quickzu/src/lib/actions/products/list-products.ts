@@ -11,7 +11,7 @@ export const listProductsAction = createAction({
   displayName: 'List Products',
   description: 'Retrieves all or single product details from store.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves products from a Quickzu store. With no search term or category it returns all products; supplying a name term and/or a category filters the result to matches. Use to look up products or resolve a product ID before another action. Idempotent read-only lookup.',
     idempotent: true,

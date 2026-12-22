@@ -36,7 +36,7 @@ export const updateSubscriptionItem = createAction({
   displayName: 'Update Subscription Item',
   description: 'Add an item price to a Chargebee subscription or change its quantity.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Change one item on a Chargebee subscription: if the item price is already on the subscription its quantity is set to Quantity, otherwise the item price is added. Other add-ons and charges are kept, but a plan item price replaces the current plan (a subscription has one plan). Any scheduled change already on the subscription is removed (when ramps are not enabled on the site). Never reactivates a cancelled subscription (use Reactivate Subscription for that). May prorate and raise an invoice that charges the customer, depending on Prorate, Invoice Immediately and Apply at Term End. Repeating the same call with the same quantity leaves the subscription unchanged but can still create proration entries, so treat as not idempotent.',
     idempotent: false,

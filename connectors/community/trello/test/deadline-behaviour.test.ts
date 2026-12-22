@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { httpClient } from '@civitas/connector-common';
-import { AppConnectionType, TriggerStrategy } from '@civitas/connector-sdk';
+import { CredentialType, TriggerStrategy } from '@civitas/connector-sdk';
 import '../src';
 import { deadlineTrigger } from '../src/lib/triggers/deadline';
 
@@ -96,10 +96,10 @@ function memoryStore() {
   };
 }
 
-function hookContext({ store, isRepublish, propsValue }: { store: ReturnType<typeof memoryStore>['store']; isRepublish?: boolean; propsValue?: Record<string, unknown> }): PollingContext {
+function hookContext({ store, isResubscribe, propsValue }: { store: ReturnType<typeof memoryStore>['store']; isResubscribe?: boolean; propsValue?: Record<string, unknown> }): PollingContext {
   const props: Record<string, unknown> = { ...DEFAULT_PROPS, ...propsValue };
   return {
-    auth: { type: AppConnectionType.BASIC_AUTH, username: 'api-key', password: 'token' },
+    auth: { type: CredentialType.BASIC_AUTH, username: 'api-key', password: 'token' },
     propsValue: {
       board_id: String(props.board_id),
       list_id_opt: typeof props.list_id_opt === 'string' ? props.list_id_opt : undefined,
@@ -107,7 +107,7 @@ function hookContext({ store, isRepublish, propsValue }: { store: ReturnType<typ
       time_unit: String(props.time_unit),
     },
     store,
-    isRepublish,
+    isResubscribe,
     flows: {
       list: async () => ({ data: [], next: null, previous: null }),
       current: { id: 'test-flow-id', version: { id: 'test-flow-version-id' } },
@@ -274,8 +274,8 @@ describe('Trello Card Deadline behaviour', () => {
     const { poll, store } = await enabled();
     addCard({ id: 'A', due: at(HOUR) });
     expect(await poll()).toEqual(['A']);
-    await trigger.onDisable(hookContext({ store, isRepublish: true }));
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onDisable(hookContext({ store, isResubscribe: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
     expect(await poll()).toEqual([]);
     addCard({ id: 'D', due: at(20 * MIN) });
     expect(await poll()).toEqual(['D']);
@@ -304,8 +304,8 @@ describe('Trello Card Deadline behaviour', () => {
       { ...DEFAULT_PROPS, list_id_opt: 'todo' },
     ];
     for (const variant of variants) {
-      await trigger.onDisable(hookContext({ store, isRepublish: true, propsValue: variant }));
-      await trigger.onEnable(hookContext({ store, isRepublish: true, propsValue: variant }));
+      await trigger.onDisable(hookContext({ store, isResubscribe: true, propsValue: variant }));
+      await trigger.onEnable(hookContext({ store, isResubscribe: true, propsValue: variant }));
       expect(await poll(variant)).toEqual([]);
     }
   });
@@ -325,7 +325,7 @@ describe('Trello Card Deadline behaviour', () => {
     addCard({ id: 'sent', due: at(30 * MIN) });
     addCard({ id: 'new', due: at(90 * MIN) });
     await memory.store.put('lastPoll', clock + 30 * MIN);
-    await trigger.onEnable(hookContext({ store: memory.store, isRepublish: true }));
+    await trigger.onEnable(hookContext({ store: memory.store, isResubscribe: true }));
     expect(ids(await trigger.run(hookContext({ store: memory.store })))).toEqual(['new']);
     expect(memory.data.has('lastPoll')).toBe(false);
     findCard({ id: 'sent' }).due = at(40 * MIN);
@@ -416,39 +416,39 @@ describe('Trello Card Deadline behaviour', () => {
     expect(await poll()).toEqual(['B']);
   });
 
-  it('does not re-fire on a republish from an old platform without isRepublish', async () => {
+  it('does not re-fire on a republish from an old platform without isResubscribe', async () => {
     const { poll, store } = await enabled();
     addCard({ id: 'A', due: at(HOUR) });
     expect(await poll()).toEqual(['A']);
-    await trigger.onDisable(hookContext({ store, isRepublish: undefined }));
-    await trigger.onEnable(hookContext({ store, isRepublish: undefined }));
+    await trigger.onDisable(hookContext({ store, isResubscribe: undefined }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: undefined }));
     expect(await poll()).toEqual([]);
   });
   it('does not re-fire on a republish from a server before 0.93 that runs onDisable first', async () => {
     const { poll, store, data } = await enabled();
     addCard({ id: 'A', due: at(HOUR) });
     expect(await poll()).toEqual(['A']);
-    await trigger.onDisable(hookContext({ store, isRepublish: false }));
+    await trigger.onDisable(hookContext({ store, isResubscribe: false }));
     expect(data.has(STATE_KEY)).toBe(true);
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
     expect(await poll()).toEqual([]);
   });
 
-  it('resets on enable with isRepublish false even when state is still stored', async () => {
+  it('resets on enable with isResubscribe false even when state is still stored', async () => {
     const { poll, store } = await enabled();
     addCard({ id: 'A', due: at(HOUR) });
     expect(await poll()).toEqual(['A']);
-    await trigger.onEnable(hookContext({ store, isRepublish: false }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: false }));
     expect(await poll()).toEqual(['A']);
   });
 
-  it('keeps state on a republish with isRepublish true', async () => {
+  it('keeps state on a republish with isResubscribe true', async () => {
     const { poll, store, data } = await enabled();
     addCard({ id: 'A', due: at(HOUR) });
     expect(await poll()).toEqual(['A']);
-    await trigger.onDisable(hookContext({ store, isRepublish: true }));
+    await trigger.onDisable(hookContext({ store, isResubscribe: true }));
     expect(data.has(STATE_KEY)).toBe(true);
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
     expect(await poll()).toEqual([]);
   });
 });

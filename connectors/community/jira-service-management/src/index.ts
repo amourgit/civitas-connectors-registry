@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory, createPiece } from '@civitas/connector-sdk';
+import { ConnectorCategory, createConnector } from '@civitas/connector-sdk';
 import { addCommentAction } from './lib/actions/add-comment';
 import { addCustomersToServiceDeskAction } from './lib/actions/add-customers-to-service-desk';
 import { addOrganizationToServiceDeskAction } from './lib/actions/add-organization-to-service-desk';
@@ -16,13 +16,12 @@ import { jsmAuth, jsmConnection } from './lib/auth';
 import { jsmClient } from './lib/common/client';
 import { newRequestTrigger } from './lib/triggers/new-request';
 
-export const jiraServiceManagement = createPiece({
+export const jiraServiceManagement = createConnector({
 	displayName: 'Jira Service Management',
 	description:
 		'Service desk for IT and support teams: customer requests, comments, approvals, customers and queues. Works with Jira Cloud and Jira Data Center. For alerts and on-call, use Jira Service Management Operations.',
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/jira.png',
-	categories: [PieceCategory.CUSTOMER_SUPPORT],
+	categories: [ConnectorCategory.CUSTOMER_SUPPORT],
 	auth: jsmAuth,
 	authors: ['ibrahim-abuznaid'],
 	actions: [

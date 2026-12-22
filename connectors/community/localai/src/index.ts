@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { askLocalAI } from './lib/actions/send-prompt';
 import { listModels } from './lib/actions/list-models';
 import { createEmbedding } from './lib/actions/create-embedding';
@@ -9,13 +9,12 @@ import { transcribeAudio } from './lib/actions/transcribe-audio';
 import { localaiAuth } from './lib/auth';
 import { localaiCommon } from './lib/common';
 
-export const openai = createPiece({
+export const openai = createConnector({
   displayName: 'LocalAI',
   description:
     'The free, Self-hosted, community-driven and local-first. Drop-in replacement for OpenAI running on consumer-grade hardware. No GPU required.',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/localai.jpeg',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   auth: localaiAuth,
   actions: [
     askLocalAI,

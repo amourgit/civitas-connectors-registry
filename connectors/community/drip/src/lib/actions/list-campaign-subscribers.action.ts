@@ -11,7 +11,7 @@ export const listCampaignSubscribersAction = createAction({
   description: 'Lists the subscribers of one Email Series, one page at a time.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the subscribers of one Drip Email Series Campaign by Campaign ID, one page at a time, filtered by subscription status (active by default, unsubscribed or removed). Pass the next page while hasMore is true. Read-only and idempotent.',
     idempotent: true,

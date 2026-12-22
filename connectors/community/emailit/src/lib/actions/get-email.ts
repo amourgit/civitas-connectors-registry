@@ -12,7 +12,7 @@ export const getEmailAction = createAction({
   description: 'Get one sent or received email with its status, headers, body and attachment list.',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Emailit email by ID: status (accepted, delivered, bounced, …), from, to, subject, metadata, headers, HTML/text body and attachment names and sizes. Attachment contents are not returned. Read-only; needs a Full Access key.',
     idempotent: true,

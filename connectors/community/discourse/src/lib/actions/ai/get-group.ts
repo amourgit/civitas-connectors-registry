@@ -13,7 +13,7 @@ export const getGroupAction = createAction({
   displayName: 'Get Group',
   description: 'Returns a Discourse group by name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Get one Discourse group by its name (not the display name), including its numeric ID, member count and settings. Read-only.',
     idempotent: true,
   },

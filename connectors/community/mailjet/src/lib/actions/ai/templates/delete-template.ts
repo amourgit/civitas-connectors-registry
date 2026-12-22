@@ -13,7 +13,7 @@ export const mailjetDeleteTemplateAction = createAction({
 	description: 'Deletes an email template.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a template and all its content versions. Cannot be undone.',
 		idempotent: false,
 	},

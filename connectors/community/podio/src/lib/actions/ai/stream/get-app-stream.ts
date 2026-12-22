@@ -14,7 +14,7 @@ export const getAppStreamAction = createAction({
   description: 'Gets the activity stream of an app.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the activity stream of one Podio app, newest first, paged with limit and offset. Each entry is an object (such as an item or status) with its latest activity grouped; its type and id feed Get Stream Object and Get Object Event Groups. Use Filter App Stream to limit it to the items of a view or filter. The app id comes from List Apps In Space.',
     idempotent: true,

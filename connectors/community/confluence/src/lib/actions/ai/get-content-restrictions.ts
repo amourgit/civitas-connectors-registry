@@ -13,7 +13,7 @@ export const getContentRestrictionsAction = createAction({
 	description: 'Gets who may view or edit a page or blog post.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the read and update restrictions on a Confluence page or blog post, including the users and groups each one allows. Empty restrictions mean the space permissions apply.',
 		idempotent: true,

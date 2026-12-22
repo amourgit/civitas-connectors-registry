@@ -10,7 +10,7 @@ export const getConversation = createAction({
   displayName: 'Get Conversation',
   description: 'Retrieve the full message history for a conversation.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch the complete message history of one conversation by its UUID. Use to read prior turns before deciding how to reply or to inspect a thread\'s contents. Read-only and idempotent.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const listStatuses = createAction({
   description: 'List the status columns of a project.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every status (board column) of a Nifty project in board order. Use to get the status_id that Create Task and Update Task need. Requires project_id. Read-only and idempotent.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const updateSnippetAction = createAction({
   description: 'Change or archive a SQL snippet.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you set on a SQL snippet; renaming breaks questions that reference the old name. Archived = Yes hides it (recoverable).',
     idempotent: true,

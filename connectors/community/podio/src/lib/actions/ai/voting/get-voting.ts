@@ -13,7 +13,7 @@ export const getVotingAction = createAction({
   description: 'Gets one voting with its question and answers.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Podio voting: its kind, question and answers with their ids. The voting id comes from Get App Votings or Create Voting.',
     idempotent: true,

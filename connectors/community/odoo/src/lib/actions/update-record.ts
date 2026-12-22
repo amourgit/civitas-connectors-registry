@@ -11,7 +11,7 @@ export default createAction({
     displayName: 'Custom Update Record',
     description: 'Update fields on a record in any Odoo model.',
     audience: 'human',
-    aiMetadata: { description: 'Overwrites fields on an existing Odoo record via the XML-RPC write call, given a model name, the target record id, and a JSON object of field names to new values. Requires a known record id (look it up first if needed). Idempotent — writing the same fields to the same id repeatedly leaves the record in the same state.', idempotent: true },
+    usageHints: { description: 'Overwrites fields on an existing Odoo record via the XML-RPC write call, given a model name, the target record id, and a JSON object of field names to new values. Requires a known record id (look it up first if needed). Idempotent — writing the same fields to the same id repeatedly leaves the record in the same state.', idempotent: true },
     outputSchema: updateRecordOutputSchema,
     props: {
         model: Property.ShortText({

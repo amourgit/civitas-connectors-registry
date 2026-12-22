@@ -13,7 +13,7 @@ export const mailjetUpdateSenderAction = createAction({
 	description: 'Updates a sender.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates the name, email type or default flag of a sender. Only the fields you set change.',
 		idempotent: true,

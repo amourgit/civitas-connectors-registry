@@ -14,7 +14,7 @@ export const createCompanyUpdate = createAction({
   displayName: 'Create Company Update',
   description: 'Post on a LinkedIn Company Page you manage',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Publishes a new post to a LinkedIn organization (company) page, with optional image and link preview; posts are always public. Use this to share content on behalf of a company rather than a personal profile, and requires the target organization id plus admin access to that page. Not idempotent: each call creates a separate post, so repeating it with the same text produces a duplicate.',
     idempotent: false,

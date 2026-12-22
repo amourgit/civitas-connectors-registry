@@ -10,7 +10,7 @@ export const getIncident = createAction({
   displayName: 'Get Incident',
   description: 'Retrieve a PagerDuty incident by ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single PagerDuty incident by its incident ID. Use when you already have the ID and need the full current details of one incident. Read-only and idempotent.',
     idempotent: true,

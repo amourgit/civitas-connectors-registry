@@ -10,7 +10,7 @@ export const recordCustomEventAi = createAction({
   displayName: 'Record Custom Event (AI)',
   description: 'Records a custom event for a contact.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Records a predefined Tarvent custom event for one contact; journeys listening for it can then run. Give the contact ID and the event key (the key field from Find Custom Event, not its ID). Not idempotent: each call records another occurrence.',
     idempotent: false,

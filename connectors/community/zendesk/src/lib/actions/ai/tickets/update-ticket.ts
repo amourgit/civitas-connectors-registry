@@ -13,7 +13,7 @@ export const zendeskUpdateTicket = createAction({
   description: 'Change fields on an existing ticket.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates fields on one ticket; omitted fields keep their values. Use Add Ticket Comment to reply, Add Ticket Tags or Remove Ticket Tags to change tags without replacing them (Tags here replaces the whole set), and Update Many Tickets for bulk changes. To clear a field such as the assignee, pass {"assignee_id": null} in Additional Fields. Pass Updated Stamp (the ticket updated_at) to fail with 409 instead of overwriting a concurrent change.',
     idempotent: true,

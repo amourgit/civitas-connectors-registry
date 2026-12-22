@@ -1,6 +1,6 @@
-import { AppConnectionValueForAuthProperty, PieceAuth } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, ConnectorAuth } from '@civitas/connector-sdk';
 
-export const cursorAuth = PieceAuth.SecretText({
+export const cursorAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `
 User API Keys provide secure, programmatic access to your Cursor account, including the Cloud Agent API.
@@ -17,5 +17,5 @@ Note: The Cloud Agent API is in beta.
   required: true,
 });
 
-export type CursorAuth = AppConnectionValueForAuthProperty<typeof cursorAuth>;
+export type CursorAuth = CredentialValueForAuthProperty<typeof cursorAuth>;
 

@@ -1,9 +1,9 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { makeRequest } from './client';
 import { HttpMethod } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
-export const openmicAiAuth = PieceAuth.SecretText({
+export const openmicAiAuth = ConnectorAuth.SecretText({
   displayName: 'Openmic AI API Key',
   description: `
 To get your Openmic AI API key:
@@ -18,7 +18,7 @@ To get your Openmic AI API key:
       try {
         await makeRequest({
           secret_text: auth,
-          type: AppConnectionType.SECRET_TEXT,
+          type: CredentialType.SECRET_TEXT,
         }, HttpMethod.GET, '/calls');
         return {
           valid: true,

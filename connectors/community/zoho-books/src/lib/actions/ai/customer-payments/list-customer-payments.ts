@@ -34,7 +34,7 @@ export const listCustomerPaymentsAction = createAction({
   description: 'Lists payments received from customers in Zoho Books, with filters.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists customer payments with their payment_id, filtered by customer, reference number, date, amount, payment mode or free text. Returns one page; page_context.has_more_page tells whether to fetch the next page.',
     idempotent: true,

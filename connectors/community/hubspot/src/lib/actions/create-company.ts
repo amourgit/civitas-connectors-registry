@@ -14,7 +14,7 @@ export const createCompanyAction = createAction({
 	displayName: 'Create Company',
 	description: 'Creates a company in HubSpot.',
 	audience: 'both',
-	aiMetadata: { description: 'Create a new HubSpot company record from the supplied properties (name, domain, industry, etc.). Always inserts a new company even if one with the same domain already exists, so it is not idempotent; to change an existing record use Update Company, and to locate one first use a find action.', idempotent: false },
+	usageHints: { description: 'Create a new HubSpot company record from the supplied properties (name, domain, industry, etc.). Always inserts a new company even if one with the same domain already exists, so it is not idempotent; to change an existing record use Update Company, and to locate one first use a find action.', idempotent: false },
 	outputSchema: crmObjectOutputSchema,
 	propertyGroups: [
 		{

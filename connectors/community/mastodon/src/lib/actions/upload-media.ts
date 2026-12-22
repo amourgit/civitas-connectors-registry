@@ -12,7 +12,7 @@ export const uploadMedia = createAction({
   displayName: 'Upload Media',
   description: 'Upload an image, video or audio file to attach to a status.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a media file and returns its ID to pass as Media IDs to Create Status, Schedule Status or Edit Status. Large video and audio are processed asynchronously: when processing is true the url is still null, so call Get Media until url is non-null before attaching it. Unattached uploads expire after a while. Each call uploads a new file.',
     idempotent: false,

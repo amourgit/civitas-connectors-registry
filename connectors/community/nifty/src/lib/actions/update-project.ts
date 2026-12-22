@@ -11,7 +11,7 @@ export const updateProject = createAction({
   description: 'Rename a project, change its description, access or view, or archive it.',
   audience: 'human',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a Nifty project picked from a dropdown (agents: use nifty_project_update): name, description, access level, default view, or archive/unarchive. Only filled fields change. Idempotent.',
     idempotent: true,

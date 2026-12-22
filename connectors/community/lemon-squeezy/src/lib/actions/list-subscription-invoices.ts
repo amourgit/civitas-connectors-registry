@@ -11,7 +11,7 @@ export const listSubscriptionInvoices = createAction({
   description: 'List subscription invoices (renewal payments).',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Lemon Squeezy subscription invoices (initial, renewal and plan-change payments), optionally filtered by store, subscription ID, status (paid, pending, void, refunded, partial_refund) or refunded flag, with page-based pagination. Read-only and idempotent.',
     idempotent: true,

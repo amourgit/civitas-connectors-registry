@@ -15,7 +15,7 @@ export const newTaskCreatedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Task Created',
 	description: 'Triggers when a new task is added to a list.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires for each new task that appears in a selected TickTick list (project) since the last poll. Represents a newly added task; use to start a flow whenever a task is created in that list.',
 	},
@@ -47,7 +47,7 @@ export const newTaskCreatedTrigger = createTrigger({
 			resourceUri: `/project/${propsValue.projectId}/data`,
 		});
 
-		if (context.isRepublish && !isNil(await store.get(TRIGGER_KEY))) {
+		if (context.isResubscribe && !isNil(await store.get(TRIGGER_KEY))) {
 			return;
 		}
 
@@ -56,7 +56,7 @@ export const newTaskCreatedTrigger = createTrigger({
 		await store.put(TRIGGER_KEY, JSON.stringify(taskIds));
 	},
 	async onDisable(context) {
-		if (context.isRepublish) {
+		if (context.isResubscribe) {
 			return;
 		}
 		await context.store.delete(TRIGGER_KEY);

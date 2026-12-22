@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { OAuth2PropertyValue, createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { OAuth2PropertyValue, createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { newActivity } from './lib/trigger/new-activity';
 import { newDeal } from './lib/trigger/new-deal';
 import { newPerson } from './lib/trigger/new-person';
@@ -78,13 +78,12 @@ import { mergePersonsAction } from './lib/actions/merge-persons';
 import { mergeOrganizationsAction } from './lib/actions/merge-organizations';
 import { pipedriveAuth } from './lib/auth';
 
-export const pipedrive = createPiece({
+export const pipedrive = createConnector({
 	displayName: 'Pipedrive',
 	description: 'Sales CRM and pipeline management software',
 
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/pipedrive.png',
-	categories: [PieceCategory.SALES_AND_CRM],
+	categories: [ConnectorCategory.SALES_AND_CRM],
 	auth: pipedriveAuth,
 	actions: [
 		addFollowerAction,

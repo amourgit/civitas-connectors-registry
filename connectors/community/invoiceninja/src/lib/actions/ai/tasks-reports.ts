@@ -16,7 +16,7 @@ export const getTask = createAction({
   displayName: 'Get Task',
   description: 'Get one task by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Invoice Ninja task (time entry) by ID: description, client, project, rate, duration and time log. Read-only.',
     idempotent: true,
   },
@@ -34,7 +34,7 @@ export const listTasks = createAction({
   displayName: 'List Tasks',
   description: 'List tasks, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Invoice Ninja tasks, optionally for one client or project, by exact task number, or by free-text search on the description. Use number to check whether a task number already exists (total 0 = no). Returns {items, page, perPage, total, hasMore}. Read-only.',
     idempotent: true,
   },
@@ -73,7 +73,7 @@ export const createTaskAi = createAction({
   displayName: 'Create Task (by IDs)',
   description: 'Create a task (billable time entry), optionally with logged time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates an Invoice Ninja task with description, optional client_id, project_id, hourly rate and number (must be unique; empty = auto). Pass start_time and end_time (ISO 8601) to log a finished time block, or start_time alone to leave a timer running. Not idempotent unless number is given (a duplicate number is rejected).',
     idempotent: false,
   },
@@ -103,7 +103,7 @@ export const updateTask = createAction({
   displayName: 'Update Task',
   description: 'Change fields of a task. Empty fields are left unchanged.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates an Invoice Ninja task by ID: description, client, project or hourly rate. Only fields you pass change; clear_fields blanks description or project_id. Use Start Task / Stop Task for the timer. Idempotent.',
     idempotent: true,
   },
@@ -136,7 +136,7 @@ export const startTask = createAction({
   displayName: 'Start Task Timer',
   description: 'Start the timer of a task (adds a new running time entry).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Starts the timer of an Invoice Ninja task by adding a running time-log entry from now. A task that is already running is left as is. Idempotent.',
     idempotent: true,
   },
@@ -154,7 +154,7 @@ export const stopTask = createAction({
   displayName: 'Stop Task Timer',
   description: 'Stop the running timer of a task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Stops the running timer of an Invoice Ninja task, closing its open time-log entry at now; duration grows accordingly. A stopped task is left as is. Idempotent.',
     idempotent: true,
   },
@@ -172,7 +172,7 @@ export const runReport = createAction({
   displayName: 'Run Report',
   description: 'Run an Invoice Ninja report and return its rows.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Runs an Invoice Ninja report (clients, contacts, invoices, invoice_items, quotes, quote_items, credits, payments, recurring_invoices, expenses, tasks, products, vendors) for a date range (all, last7, last30, this_month, last_month, this_quarter, last_quarter, this_year, last_year, or custom with start_date and end_date) and optionally one client. Waits up to 60 seconds for the result and returns {columns, rows (keyed by column identifier), rowCount}. Read-only.',
     idempotent: true,
   },

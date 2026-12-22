@@ -14,7 +14,7 @@ export const raindropListHighlightsAction = createAction({
   description: 'Lists highlights across all bookmarks or in one collection.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists highlights with their text, color, tags and the bookmark they belong to (raindropRef), newest first, one page at a time. Set Collection ID (from List Collections) to limit to one collection; leave it empty for all. Returns the highlight IDs Update Highlight and Delete Highlight need.',
     idempotent: true,

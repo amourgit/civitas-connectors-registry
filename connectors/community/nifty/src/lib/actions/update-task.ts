@@ -11,7 +11,7 @@ export const updateTask = createAction({
   description: 'Change the name, description, status, milestone, dates or story points of a task.',
   audience: 'human',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates fields on a Nifty task picked from cascading project and task dropdowns (agents: use nifty_task_update, which takes IDs). Only the fields you fill change; clear options blank the description or a date. Idempotent: repeating the same update leaves the task in the same state.',
     idempotent: true,

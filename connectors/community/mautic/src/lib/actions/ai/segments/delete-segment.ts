@@ -13,7 +13,7 @@ export const mauticDeleteSegmentAction = createAction({
 	description: 'Permanently deletes a Mautic segment.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a segment. Its contacts are kept. Cannot be undone.',
 		idempotent: false,
 	},

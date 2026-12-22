@@ -1,4 +1,4 @@
-import { TriggerStrategy, createTrigger, AppConnectionValueForAuthProperty, isNil } from '@civitas/connector-sdk';
+import { TriggerStrategy, createTrigger, CredentialValueForAuthProperty, isNil } from '@civitas/connector-sdk';
 import { microsoftToDoAuth } from '../auth';
 import { TodoTaskList } from '@microsoft/microsoft-graph-types';
 import { createTodoClient } from '../common';
@@ -14,7 +14,7 @@ export const newListCreatedTrigger = createTrigger({
     classification: 'READ',
     displayName: 'New List',
     description: 'Triggers when a new task list is created.',
-    aiMetadata: {
+    usageHints: {
         description: 'Fires when a new task list is created in the authenticated user\'s Microsoft To Do account. Each event represents one newly added task list; watches all of the user\'s lists rather than a single one.',
     },
     props: {},
@@ -29,7 +29,7 @@ export const newListCreatedTrigger = createTrigger({
     },
 
     async onEnable(context) {
-        if (context.isRepublish && !isNil(await context.store.get<string[]>(SEEN_LIST_IDS_KEY))) {
+        if (context.isResubscribe && !isNil(await context.store.get<string[]>(SEEN_LIST_IDS_KEY))) {
             return;
         }
         const lists = await fetchAllLists(context.auth);
@@ -63,7 +63,7 @@ export const newListCreatedTrigger = createTrigger({
     },
 });
 
-async function fetchAllLists(auth: AppConnectionValueForAuthProperty<typeof microsoftToDoAuth>): Promise<TodoTaskList[]> {
+async function fetchAllLists(auth: CredentialValueForAuthProperty<typeof microsoftToDoAuth>): Promise<TodoTaskList[]> {
     return todoApi.listAll<TodoTaskList>({ client: createTodoClient(auth), path: '/me/todo/lists' });
 }
 

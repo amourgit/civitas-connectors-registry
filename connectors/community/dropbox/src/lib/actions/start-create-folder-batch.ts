@@ -10,7 +10,7 @@ export const dropboxStartCreateFolderBatch = createAction({
   displayName: 'Start Create Folder Batch',
   description: 'Create many folders in one job',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts a job creating up to 10000 Dropbox folders in one call. Small batches complete immediately; larger ones return an async job id that Get Create Folder Batch Status polls. Not idempotent: without autorename a second call conflicts on folders that already exist.',
     idempotent: false,

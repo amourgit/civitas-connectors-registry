@@ -13,7 +13,7 @@ export const mauticUpdateStageAction = createAction({
 	description: 'Updates fields of a Mautic stage.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Updates an existing stage. Only the fields given are changed.',
 		idempotent: true,
 	},

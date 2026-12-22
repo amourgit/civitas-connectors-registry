@@ -12,7 +12,7 @@ export const removeTagFromContactAction = createAction({
   displayName: 'Remove Tag from Contact',
   description: 'Remove one or more tags from a contact in a specified list.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one or more tags from a contact in an EmailOctopus list, located by email address. Use to unlabel or re-segment a known subscriber. Requires the list id, the contact email, and the tags to remove. Idempotent — removing tags the contact no longer has leaves it unchanged.',
     idempotent: true,

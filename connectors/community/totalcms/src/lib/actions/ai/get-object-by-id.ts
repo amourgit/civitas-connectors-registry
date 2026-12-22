@@ -12,7 +12,7 @@ export const getObjectByIdAction = createAction({
   displayName: 'Get Object (by ID)',
   description: 'Gets one object by collection ID and object ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Total CMS object with all its fields, given the collection ID (from List Collections) and object ID (from Find Objects (by Collection ID)). Use it to fetch long fields such as blog content, which Find Objects leaves out. Read-only and safe to retry.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const kitGetSubscriber = createAction({
   displayName: 'Get Subscriber',
   description: 'Get one subscriber by subscriber ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one subscriber by ID: email, first name, state and custom field values. To look someone up by email, use List Subscribers with the Email Address filter instead.',
     idempotent: true,

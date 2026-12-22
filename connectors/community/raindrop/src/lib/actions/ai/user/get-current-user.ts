@@ -13,7 +13,7 @@ export const raindropGetCurrentUserAction = createAction({
   description: 'Gets the profile and settings of the connected account.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the connected Raindrop.io account: name, email, Pro status, storage usage, settings (config) and the sidebar collection groups. Read it before Update User, whose groups input replaces the whole list. Use Get User by Name for someone else's public profile.",
     idempotent: true,

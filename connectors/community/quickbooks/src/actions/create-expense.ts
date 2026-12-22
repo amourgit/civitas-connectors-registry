@@ -21,7 +21,7 @@ export const createExpenseAction = createAction({
 	displayName: 'Create Expense',
 	description: 'Records money spent from a bank or credit card account.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Record a new expense (purchase) paid from a chosen bank or credit-card account, with one or more account-based line items (each needs an amount and an expense account Id) and a payment type of cash, check, or credit card. Optionally attach a payee/vendor, payment date, and memo. Not idempotent: each call creates a new purchase, so guard against duplicates.',
 		idempotent: false,
 	},

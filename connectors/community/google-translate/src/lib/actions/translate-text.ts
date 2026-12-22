@@ -13,7 +13,7 @@ export const translateTextAction = createAction({
 	displayName: 'Translate Text',
 	description: 'Translate text into a target language with Google Cloud Translation',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Translates a text into a target language code (e.g. pt, es) with Google Cloud Translation and returns the translated text and the source language. Leave the source language empty to auto-detect it; set format to html to keep markup intact. Changes nothing in Google, safe to retry, but every call is billed per character on the connected Google Cloud project.',
 		idempotent: true,

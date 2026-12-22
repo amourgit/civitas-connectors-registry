@@ -11,7 +11,7 @@ export const deletePostAction = createAction({
   displayName: 'Delete Post',
   description: 'Permanently deletes a Facebook Page post.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently delete one Facebook Page post by its PageID_PostID, including a scheduled post. This cannot be undone; confirm with the user first.',
     idempotent: false,

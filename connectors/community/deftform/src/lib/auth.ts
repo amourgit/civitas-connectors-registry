@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod, AuthenticationType } from '@civitas/connector-common';
 
-export const deftformAuth = PieceAuth.SecretText({
+export const deftformAuth = ConnectorAuth.SecretText({
     displayName: 'API Key',
     description: `To get your Deftform API key:
 1. Log in to your Deftform workspace at https://deftform.com

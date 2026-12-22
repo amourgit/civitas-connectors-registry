@@ -13,7 +13,7 @@ export const addConversationParticipantsAction = createAction({
   description: 'Adds people to an existing conversation.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds users to an existing Podio conversation so they can read and reply to it. The conversation id comes from Get Conversations, Search Conversations or Create Conversation; user ids come from List Space Members or Get Organization Members.',
     idempotent: false,

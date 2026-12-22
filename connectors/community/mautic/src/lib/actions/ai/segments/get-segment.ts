@@ -13,7 +13,7 @@ export const mauticGetSegmentAction = createAction({
 	description: 'Gets one Mautic segment by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a single segment by its numeric id, with its filters.',
 		idempotent: true,
 	},

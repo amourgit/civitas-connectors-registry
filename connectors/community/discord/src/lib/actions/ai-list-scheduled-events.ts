@@ -24,7 +24,7 @@ export const discordListScheduledEvents = createAction({
   displayName: 'List Scheduled Events',
   description: 'List the scheduled events of a guild.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the scheduled events of a guild by guild ID (GET /guilds/{guild_id}/scheduled-events?with_user_count=). Read-only and idempotent.',
     idempotent: true,

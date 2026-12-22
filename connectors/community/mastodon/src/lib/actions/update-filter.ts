@@ -25,7 +25,7 @@ export const updateFilter = createAction({
   displayName: 'Update Filter',
   description: 'Change the title, contexts, action or expiry of a content filter.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates one of the connected account\'s content filters; only the fields you set are sent. Apply In replaces the whole context list when set. Keywords are not changed here. Setting the same values again converges, so it is safe to retry. Requires Mastodon 4.0 or later.',
     idempotent: true,

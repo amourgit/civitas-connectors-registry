@@ -1,10 +1,10 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import {
   OAuth2PropertyValue,
-  PieceAuth,
-  createPiece,
+  ConnectorAuth,
+  createConnector,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { xeroCreateContact } from './lib/actions/create-contact';
 import { xeroCreateInvoice } from './lib/actions/create-invoice';
 import { xeroAllocateCreditNoteToInvoice } from './lib/actions/allocate-credit-note-to-invoice';
@@ -99,7 +99,7 @@ export const xeroScopes = [
   'projects',
 ];
 
-export const xeroAuth = PieceAuth.OAuth2({
+export const xeroAuth = ConnectorAuth.OAuth2({
   description: `
   1. Log in to Xero.
   2. Go to [Developer portal](https://developer.xero.com/app/manage/).
@@ -116,14 +116,13 @@ export const xeroAuth = PieceAuth.OAuth2({
   scope: xeroScopes,
 });
 
-export const xero = createPiece({
+export const xero = createConnector({
   displayName: 'Xero',
   description: 'Beautiful accounting software',
 
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/xero.png',
   authors: ['kanarelo', 'kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'thejaachi', 'Talaljaber'],
-  categories: [PieceCategory.ACCOUNTING],
+  categories: [ConnectorCategory.ACCOUNTING],
   auth: xeroAuth,
   actions: [
     xeroCreateContact,

@@ -12,16 +12,16 @@ async function enable({
   storeKey,
   object,
   extraFilters,
-  isRepublish,
+  isResubscribe,
 }: {
   auth: SageIntacctAuthValue;
   store: PollStore;
   storeKey: string;
   object: string;
   extraFilters?: QueryFilter[];
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
 }): Promise<void> {
-  if (isRepublish === true) {
+  if (isResubscribe === true) {
     const existing = await store.get<PollState>(storeKey);
     if (existing && typeof existing.marker === 'string') {
       return;
@@ -191,16 +191,16 @@ async function enableByKey({
   storeKey,
   object,
   extraFilters,
-  isRepublish,
+  isResubscribe,
 }: {
   auth: SageIntacctAuthValue;
   store: PollStore;
   storeKey: string;
   object: string;
   extraFilters?: QueryFilter[];
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
 }): Promise<void> {
-  if (isRepublish === true) {
+  if (isResubscribe === true) {
     const existing = await store.get<KeyPollState>(storeKey);
     if (existing && typeof existing.lastKey === 'number') {
       return;

@@ -13,7 +13,7 @@ export const updateAnswerInVotingAction = createAction({
   description: 'Changes the text of an answer in a voting.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the text of one answer option in an answer-type Podio voting; votes already cast on it stay. The answer id comes from Get Voting or Get App Votings.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const listFiles = createAction({
 	displayName: 'List Files',
 	description: 'List files uploaded to your Mistral account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists files stored in the Mistral account with their UUIDs, names, purpose, size and creation time, optionally filtered by purpose or a filename search, one page at a time. Use it to find a file id for Get File, Delete File, Download File, OCR, transcription or a batch job. Read-only; safe to retry.',
 		idempotent: true,

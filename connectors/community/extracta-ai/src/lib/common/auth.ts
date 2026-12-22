@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { extractaApi } from './client';
 
-export const extractaAiAuth = PieceAuth.SecretText({
+export const extractaAiAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: 'Your Extracta.ai API key, from the API page of the Extracta.ai dashboard.',

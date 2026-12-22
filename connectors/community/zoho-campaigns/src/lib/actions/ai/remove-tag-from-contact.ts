@@ -14,7 +14,7 @@ export const removeTagFromContactAction = createAction({
 	description: 'Removes a tag from a contact.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes a tag (by name, from List Tags) from a contact matched by email. The tag itself stays; use Delete Tag to remove it from the account. Idempotent.',
 		idempotent: true,

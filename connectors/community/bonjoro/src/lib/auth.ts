@@ -1,14 +1,14 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { getCampaigns } from './api';
 import * as z from 'zod/mini'
 import { propsValidation } from '@civitas/connector-common';
 
 export type BonjoroAuthType = { apiKey: string };
 
-export const bonjoroAuth = PieceAuth.CustomAuth({
+export const bonjoroAuth = ConnectorAuth.CustomAuth({
   description: 'Authenticate with your Bonjoro account',
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'The API key for your Bonjoro account',
       required: true,

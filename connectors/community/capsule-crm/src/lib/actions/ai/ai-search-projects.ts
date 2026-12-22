@@ -10,7 +10,7 @@ export const aiSearchProjects = createAction({
   displayName: 'Search Projects',
   description: 'Searches projects.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Searches Capsule CRM projects (called cases or kases in the API) by free text, one page at a time. Leave Query empty to list all. Use the returned id as Project ID in other tools. Read-only.',
     idempotent: true,
   },

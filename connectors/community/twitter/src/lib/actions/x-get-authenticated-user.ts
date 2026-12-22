@@ -11,7 +11,7 @@ export const xGetAuthenticatedUser = createAction({
   displayName: 'Get Authenticated User',
   description: 'Retrieve the X account the connection belongs to.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieve the profile of the X account this connection authenticates as, including its numeric id, @handle, bio and follower counts. Use it to confirm which X account a connection belongs to, or to read the follower, following and post counts for that account. It only ever returns the connected account and takes no input, so it cannot look up any other user.',
     idempotent: true,

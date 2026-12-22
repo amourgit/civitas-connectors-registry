@@ -10,7 +10,7 @@ export const createCustomShortenedUrlAction = createAction({
     displayName: 'Create Custom Shortened Url',
     description: 'Create a short lyl.ai link with your own ending that redirects to a URL.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Create a new shortened URL on lyl.ai with a chosen identifier (the part after lyl.ai/) that redirects to the given destination URL. The identifier must be globally unique across all 0CodeKit users, so the call fails if it is already taken. Returns the identifier, the full short URL and the destination. Not safe to retry blindly.',
         idempotent: false,

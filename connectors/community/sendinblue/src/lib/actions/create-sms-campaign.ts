@@ -13,7 +13,7 @@ export const createSmsCampaign = createAction({
 	displayName: 'Create SMS Campaign',
 	description: 'Create a new SMS campaign in Brevo.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a Brevo SMS campaign targeting one or more contact lists, exclusion lists and/or segments. Omit scheduled_at to create an unsent draft that can be reviewed or scheduled later. Not idempotent — calling this again creates another campaign.',
 		idempotent: false,

@@ -9,7 +9,7 @@ export const getQuotas = createAction({
   description:
     'Gets your workspace plan and how many Captain Data credits are left this month. Free (0 credits).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the Captain Data workspace plan and credit usage: credits_left, credits_max, credits_used and the current billing month. Costs 0 credits. Call it before credit-heavy searches to check the budget.',
     idempotent: true,

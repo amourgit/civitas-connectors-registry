@@ -15,7 +15,7 @@ export const copySectionToSectionGroupAction = createAction({
   description: 'Starts copying a OneNote section to a section group.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts copying a section (ID from List Sections) into a section group (ID from List Section Groups). Returns the copy operation; poll Get Operation with its id until it succeeds to get the new section.',
     idempotent: false,

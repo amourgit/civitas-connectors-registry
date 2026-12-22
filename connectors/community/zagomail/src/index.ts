@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { addedSubscriber } from './lib/triggers/added-subscriber';
 import { unsubscribedSubscriber } from './lib/triggers/unsubscribed-subscriber';
 import { taggedSubscriber } from './lib/triggers/tagged-subscriber';
@@ -12,7 +12,7 @@ import { getCampaignDetails } from './lib/actions/get-campaign-details';
 import { zagoMailApiService } from './lib/common/request';
 import { zagomailAuth } from './lib/auth';
 
-export const zagomail = createPiece({
+export const zagomail = createConnector({
 	displayName: 'Zagomail',
 	description: 'All-in-one email marketing and automation platform',
 	logoUrl: 'https://cdn.activepieces.com/pieces/zagomail.png',
@@ -30,5 +30,5 @@ export const zagomail = createPiece({
 		getCampaignDetails,
 	],
 	triggers: [addedSubscriber, unsubscribedSubscriber, taggedSubscriber],
-	categories: [PieceCategory.MARKETING],
+	categories: [ConnectorCategory.MARKETING],
 });

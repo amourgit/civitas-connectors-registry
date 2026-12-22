@@ -13,7 +13,7 @@ export const editMessage = createAction({
   displayName: 'Edit Message',
   description: 'Replace the text of a message this account sent.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edits a message previously sent by this account by posting an m.replace edit event; clients then show the new text with an "(edited)" marker. Needs roomId (!...) and eventId ($...) of the original message. Only the original sender can edit, and only text, notice and emote messages; the edit keeps the original message type. The original text stays in the room history. Each call adds a new edit event; a retry after a failed call, or a repeated transactionId, returns the original edit event instead of adding another.',
     idempotent: false,
@@ -31,7 +31,7 @@ export const editMessage = createAction({
     }),
     transactionId: Property.ShortText({ displayName: 'Transaction ID', required: false }),
   },
-  async run({ auth, propsValue, run, step }) {
+  async run({ auth, propsValue, requestId, idempotencyKey }) {
     const roomId = matrixIds.roomId(propsValue.roomId);
     const eventId = matrixIds.eventId(propsValue.eventId);
     const text = matrixClient.messageText({ value: propsValue.text, label: 'New Text' });
@@ -46,8 +46,8 @@ export const editMessage = createAction({
     if (typeof newContent['formatted_body'] === 'string') content['formatted_body'] = `* ${newContent['formatted_body']}`;
     const sent = await matrixIds.withTransactionId({
       value: propsValue.transactionId,
-      run,
-      step,
+      run: { id: idempotencyKey ?? requestId },
+      step: { name: "matrix" },
       parts: [roomId, content],
       send: (txnId) => matrixCommon.sendEvent({ auth: auth.props, roomId, eventType: 'm.room.message', content, txnId }),
     });

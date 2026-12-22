@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -14,7 +14,7 @@ import { projectDropdown } from '../common/props';
 import { makeRequest } from '../common/client';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof lokaliseAuth>,
+  CredentialValueForAuthProperty<typeof lokaliseAuth>,
   { projectId: string }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -42,7 +42,7 @@ export const translationUpdated = createTrigger({
   name: 'translationUpdated',
   displayName: 'Translation Updated',
   description: 'Trigger when a translation is updated in your Lokalise project',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a translation is modified in the selected Lokalise project, emitting that translation. Polls the project translations list and detects changes by modification timestamp.',
   },
   props: {

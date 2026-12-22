@@ -13,7 +13,7 @@ export const cloudinaryConcatenateVideos = createAction({
   description: 'Joins video segments, in order, into a single MP4 asset.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Concatenates two or more videos, given as ordered URLs, into one new MP4 video asset. Processing is asynchronous: the response has status and public_id; call Get Resource (resource type video) on the public_id to check when it is ready. Not idempotent.',
     idempotent: false,

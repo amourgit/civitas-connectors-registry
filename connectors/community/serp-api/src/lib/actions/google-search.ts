@@ -15,7 +15,7 @@ export const googleSearch = createAction({
   displayName: 'Google Search',
   description: 'Search Google and get the results as seen from a place and language.',
   audience: 'human',
-  aiMetadata: { description: 'Runs a Google web search via SerpApi and returns organic results for a query. Use to look up current web information, check rankings, or research a topic with controls for location, language, country, device, and pagination. Read-only and idempotent; requires the search query and a SerpApi API key.', idempotent: true },
+  usageHints: { description: 'Runs a Google web search via SerpApi and returns organic results for a query. Use to look up current web information, check rankings, or research a topic with controls for location, language, country, device, and pagination. Read-only and idempotent; requires the search query and a SerpApi API key.', idempotent: true },
   outputSchema: googleSearchOutputSchema,
   propertyGroups: [
     { key: 'search', display: 'section', label: 'Search', icon: 'text', props: ['cost_note', 'query'] },

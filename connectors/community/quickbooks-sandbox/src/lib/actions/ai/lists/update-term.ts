@@ -13,7 +13,7 @@ export const updateTermAction = createAction({
 	description: 'Changes fields of an existing payment term.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you set on one payment term: it reads the current term and sends it back with your changes, so unset fields keep their values. Terms cannot be deleted; set Active to No to deactivate one. Get the id from List Terms.',
 		idempotent: true,

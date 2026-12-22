@@ -11,7 +11,7 @@ export const validateUserKey = createAction({
   displayName: 'Validate User or Group Key',
   description: 'Check whether a Pushover user or group key is valid and reachable',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Check before sending whether a user or group key exists, is not disabled, and has at least one active device, returning its device names and licenses. Use it to validate a key handed to you by someone else; leave the key blank to check the key stored on the connection. Read-only despite being a POST: nothing is delivered and nothing changes. Safe to retry.',
     idempotent: true,

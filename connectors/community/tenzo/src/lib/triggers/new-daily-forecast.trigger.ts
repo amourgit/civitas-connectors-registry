@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
   Property,
 } from '@civitas/connector-sdk';
 import {
@@ -89,7 +89,7 @@ export const newDailyForecastTrigger = createTrigger({
   name: 'new_daily_forecast',
   displayName: 'New Daily Forecast',
   description: 'Triggers when there is a new daily forecast for a selected location.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when Tenzo generates a new daily sales forecast for the selected location. Each event represents one forecasted day of business and includes the predicted paid sales (with and without tax), promos, comps, and included service charges, along with the date of business and timestamps. Use it to react to freshly produced forecasts for a specific location.',
   },
   props: {

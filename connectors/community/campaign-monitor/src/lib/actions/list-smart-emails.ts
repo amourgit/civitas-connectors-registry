@@ -12,7 +12,7 @@ export const listSmartEmailsAction = createAction({
   displayName: 'List Smart Emails',
   description: 'Returns the smart transactional emails of a client.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the smart transactional emails (ID, name, status, creation date) of one Campaign Monitor client, filtered by status. Choose this to discover the smart email ID that Send Smart Transactional Email needs. Read-only and idempotent.',
     idempotent: true,

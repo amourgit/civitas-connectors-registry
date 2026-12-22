@@ -10,7 +10,7 @@ export const clickupGetSpaceTags = createAction({
   classification: 'SEARCH',
   description: 'List all tags defined in a ClickUp space',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read-only: list every tag defined in a ClickUp space. Use this to discover valid tag names before calling Add Tag To Task, Remove Tag From Task, Update Space Tag, or Delete Space Tag. Safe to call repeatedly.',
     idempotent: true,

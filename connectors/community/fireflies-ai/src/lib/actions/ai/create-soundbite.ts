@@ -12,7 +12,7 @@ export const createSoundbiteAction = createAction({
   displayName: 'Create Soundbite',
   description: 'Creates a soundbite (clip) from part of a meeting.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Fireflies soundbite (a short audio or video clip) from a time range of one meeting, in seconds. Get sentence start/end times from Get Meeting Transcript. Returns the clip ID with status "pending" while it renders. Each call creates a new clip, so retries duplicate.',
     idempotent: false,

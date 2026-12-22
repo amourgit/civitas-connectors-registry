@@ -1,8 +1,8 @@
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { ContentfulAuth } from './auth';
 import * as Contentful from 'contentful-management';
 
-export const makeClient = (auth: AppConnectionValueForAuthProperty<typeof ContentfulAuth>) => {
+export const makeClient = (auth: CredentialValueForAuthProperty<typeof ContentfulAuth>) => {
   return {
     client: Contentful.createClient(
       { accessToken: auth.props.apiKey },

@@ -12,7 +12,7 @@ export const createRoom = createAction({
   displayName: 'Create Room',
   description: 'Create a new room, optionally public, with invites.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a new Matrix room owned by this account and returns its roomId (and alias when aliasName was given). preset private_chat (default, invite only), public_chat (anyone can join) or trusted_private_chat (invitees become admins). publishToDirectory lists it in the public room directory. invite takes user IDs (@user:server). aliasName is only the local part (e.g. "team-ops" makes #team-ops:yourserver) and fails if taken. Each call creates another room.',
     idempotent: false,
   },

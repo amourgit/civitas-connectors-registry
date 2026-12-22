@@ -1,6 +1,6 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createWorkItemAction } from './lib/actions/create-work-item';
 import { getWorkItemAction } from './lib/actions/get-work-item';
 import { updateWorkItemAction } from './lib/actions/update-work-item';
@@ -10,12 +10,11 @@ import { newUpdatedWorkItemTrigger } from './lib/triggers/new-updated-work-item'
 import { newUpdatedWorkItemWebhookTrigger } from './lib/triggers/new-updated-work-item-webhook';
 import { azureDevOpsAuth, azureDevOpsCommon } from './lib/common';
 
-export const azureDevOps = createPiece({
+export const azureDevOps = createConnector({
   displayName: 'Azure DevOps',
   description: 'Track work, code, and ship software with Azure Boards, Repos, and Pipelines.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/azure-devops.png',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   auth: azureDevOpsAuth,
   authors: ['majewskibartosz'],
   actions: [

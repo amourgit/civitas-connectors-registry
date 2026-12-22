@@ -17,7 +17,7 @@ export const todoistGetProductivityStatsAction = createAction({
   displayName: 'Get Productivity Stats',
   description: 'Retrieves the authenticated user\'s Todoist productivity statistics.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves the authenticated user\'s Todoist productivity statistics: karma score and trend, completed-task counts, and daily and weekly goals. Use for reporting or progress summaries; for the raw list of completed tasks use List Completed Tasks instead. Takes no input; read-only and idempotent.',
     idempotent: true,

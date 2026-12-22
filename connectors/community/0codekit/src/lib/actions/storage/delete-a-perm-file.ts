@@ -11,7 +11,7 @@ export const deleteAPermFileAction = createAction({
     displayName: 'Delete a Perm File',
     description: 'Permanently remove a file from 0CodeKit permanent storage.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Permanently delete a file, identified by its file_id, from permanent storage in the connected 0CodeKit account. Its download link stops working and the file cannot be recovered. Fails if the file no longer exists.',
         idempotent: false,

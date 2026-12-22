@@ -186,7 +186,7 @@ export const transferData = createAction({
   description:
     "Transfer a user's application data (Drive files, Calendar events, ...) to another user, e.g. when offboarding",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Starts a Google Workspace data transfer that moves one application's data (Drive files, Calendar events, Looker Studio assets, ...) from one user to another, typically when offboarding. Both users must exist; the source may be suspended. Each call starts a new transfer, so do not retry a successful call.",
     idempotent: false,

@@ -7,7 +7,7 @@ export const outputQrcodeAction = createAction({
   classification: 'READ',
   displayName: 'Generate QR Code',
   description: 'Turn text or a link into a PNG QR code image.',
-  aiMetadata: { description: 'Encodes a text string (URL, plain text, or any short payload) into a QR code image and returns it as a PNG file; this piece has no counterpart action for decoding or reading a QR code. Takes only the text content - no size, margin, or color options - and throws if the content exceeds the QR format\'s few-kilobyte capacity ceiling; deterministic and idempotent.', idempotent: true },
+  usageHints: { description: 'Encodes a text string (URL, plain text, or any short payload) into a QR code image and returns it as a PNG file; this piece has no counterpart action for decoding or reading a QR code. Takes only the text content - no size, margin, or color options - and throws if the content exceeds the QR format\'s few-kilobyte capacity ceiling; deterministic and idempotent.', idempotent: true },
   props: {
     text: Property.LongText({
       displayName: 'Text or Link',

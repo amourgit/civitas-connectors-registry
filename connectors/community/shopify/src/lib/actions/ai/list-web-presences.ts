@@ -20,7 +20,7 @@ export const shopifyAiListWebPresences = createAction({
   displayName: 'List Markets Web Presences',
   description: 'List the store\'s Markets web presences (the domains and subfolders markets are sold through).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the store\'s Markets web presences: the domains or subfolders (for example example.com/fr-ca) through which markets\' shoppers reach the storefront. Each item has id (what delete_web_presence takes), kind ("domain" or "subfolder"), subfolder_suffix (for example "fr-ca", empty for a domain presence), domain_id / domain_host / domain_url (empty for a subfolder presence, which has no domain of its own), default_locale and root_urls (the storefront URL per language). A store that does not use Markets with extra domains or subfolders may return only its primary domain presence or nothing. Paged: pass end_cursor back as the cursor while has_next_page is true. Needs the read_markets access scope. Read-only.',
     idempotent: true,

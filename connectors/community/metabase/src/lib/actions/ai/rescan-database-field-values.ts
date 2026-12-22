@@ -12,7 +12,7 @@ export const rescanDatabaseFieldValuesAction = createAction({
   description: 'Start a rescan of filter values for a database.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts a background rescan of the distinct values Metabase caches for filter dropdowns across a database; returns before it finishes. Needs an admin key.',
     idempotent: true,

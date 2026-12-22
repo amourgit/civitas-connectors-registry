@@ -11,7 +11,7 @@ export const checkContactSuppression = createAction({
   description: 'Checks whether a contact is on the Loops suppression list.',
   audience: 'both',
   outputSchema: loopsSchemas.suppression,
-  aiMetadata: {
+  usageHints: {
     description:
       'Checks whether one Loops contact, identified by exactly one of email or internal user ID, is suppressed (emails to them are blocked). Returns isSuppressed plus the remaining suppression-removal quota. Read-only.',
     idempotent: true,

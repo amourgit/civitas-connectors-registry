@@ -15,7 +15,7 @@ export const searchTicketsAction = createAction({
 	displayName: 'Search Tickets',
 	description: 'Finds tickets by type, state, contact, assignee, title or date.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Finds tickets by ticket type, state, open flag, contact, assigned admin, words in the title and created/updated dates, one page at a time; pass next_starting_after to continue. Read-only.',
 		idempotent: true,

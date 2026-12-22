@@ -65,7 +65,7 @@ describe('PIE-1470 property-change triggers ignore values set at creation', () =
         expect(hubspotTestKit.ids({ events: await newDealPropertyChangeTrigger.run(ctx) })).toEqual(['d1'])
         expect(await newDealPropertyChangeTrigger.run(ctx)).toEqual([])
 
-        const republished = hubspotTestKit.pollingContext({ store, propsValue: { propertyName: 'amount' }, isRepublish: true })
+        const republished = hubspotTestKit.pollingContext({ store, propsValue: { propertyName: 'amount' }, isResubscribe: true })
         await newDealPropertyChangeTrigger.onEnable(republished)
         expect(await newDealPropertyChangeTrigger.run(republished)).toEqual([])
     })

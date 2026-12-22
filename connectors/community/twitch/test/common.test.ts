@@ -368,17 +368,17 @@ function liveStream({ i, startedAt }: { i: number; startedAt: string }) {
 function triggerCtx({
   streamers,
   store = memoryStore(),
-  isRepublish,
+  isResubscribe,
 }: {
   streamers: unknown[];
   store?: ReturnType<typeof memoryStore>;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
 }) {
   return {
     ...createMockPollingTriggerContext({ propsValue: { streamers } }),
     auth: { access_token: 'tok', client_id: 'cid', data: {} },
     store,
-    isRepublish,
+    isResubscribe,
     files: { write: async () => 'file-url' },
   };
 }
@@ -440,7 +440,7 @@ describe('trigger: stream_started', () => {
     mockTwitch(() => ({ status: 200, body: { data: [liveStream({ i: 1, startedAt: '2030-01-01T00:00:00Z' })] } }));
     const store = memoryStore();
     await store.put('seenStreams', { s9: Date.now() });
-    const republish = triggerCtx({ streamers: ['user1'], store, isRepublish: true });
+    const republish = triggerCtx({ streamers: ['user1'], store, isResubscribe: true });
     await streamStarted.onDisable(republish);
     await streamStarted.onEnable(republish);
     expect(seenIds({ store })).toEqual(['s9']);
@@ -455,7 +455,7 @@ describe('trigger: stream_started', () => {
     }));
     const store = memoryStore();
     await store.put('lastPoll', Date.parse('2030-01-01T01:00:00Z'));
-    await streamStarted.onEnable(triggerCtx({ streamers: ['user1', 'user2'], store, isRepublish: true }));
+    await streamStarted.onEnable(triggerCtx({ streamers: ['user1', 'user2'], store, isResubscribe: true }));
     expect(store.data.has('lastPoll')).toBe(false);
     expect(idsOf(await streamStarted.run(triggerCtx({ streamers: ['user1', 'user2'], store })))).toEqual(['s2']);
   });

@@ -12,7 +12,7 @@ export const findContactAction = createAction({
   displayName: 'Find Contact',
   description: 'Finds a contact by email or user ID.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Find a Formbricks contact by exact email or user ID in a workspace picked from a dropdown. Read-only, safe to retry.',
     idempotent: true,
   },

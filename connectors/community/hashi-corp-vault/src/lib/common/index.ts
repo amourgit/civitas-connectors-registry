@@ -1,6 +1,6 @@
 import { httpClient, HttpMethod, HttpRequest } from '@civitas/connector-common';
 import { hashiCorpVaultAuth } from '../auth';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 export interface VaultAuthResult {
   token: string;
@@ -10,7 +10,7 @@ export interface VaultAuthResult {
 }
 
 export async function getVaultToken(
-  auth: AppConnectionValueForAuthProperty<typeof hashiCorpVaultAuth>
+  auth: CredentialValueForAuthProperty<typeof hashiCorpVaultAuth>
 ): Promise<VaultAuthResult> {
   const baseUrl = auth.props.url.replace(/\/$/, '');
   const namespace = auth.props.namespace || undefined;

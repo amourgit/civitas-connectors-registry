@@ -13,7 +13,7 @@ export const mauticListFocusItemsAction = createAction({
 	description: 'Lists Mautic focus items.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists focus items (website pop-ups, bars and notices). Needs the Focus plugin. Page with Start and Limit; the response has the total count.',
 		idempotent: true,

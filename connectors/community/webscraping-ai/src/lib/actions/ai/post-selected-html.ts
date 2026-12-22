@@ -14,7 +14,7 @@ export const postSelectedHtmlAction = createAction({
 		'Sends a POST request to a web page and returns the HTML of the element matching a CSS selector in the response.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends Request Body to the target URL as a POST and returns, in result, the HTML of the element matching one CSS selector in the response page. Use Get Selected HTML for a plain GET. The body is sent to the target site as a POST, so it can change state there (log in, submit a form); not idempotent.',
 		idempotent: false,

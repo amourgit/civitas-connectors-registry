@@ -11,7 +11,7 @@ export const subscriptionChanged = createTrigger({
   displayName: 'Subscription Changed',
   description:
     'Triggers when a subscription is updated — plan change, quantity, or add-ons.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when Chargebee records a subscription_changed event — an existing subscription was modified (plan/item price change, quantity, or add-ons). The payload carries the updated subscription with its customer and invoice. Only deliveries carrying the per-trigger basic-auth credentials created on enable are accepted; Chargebee allows at most 5 webhook endpoints per site, and each enabled trigger uses one.',
   },

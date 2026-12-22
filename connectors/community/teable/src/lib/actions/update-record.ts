@@ -11,7 +11,7 @@ export const updateRecordAction = createAction({
   displayName: 'Update Record',
   description: 'Updates an existing record in a Teable table.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the given fields of one existing record; other fields keep their values, and Fields to Clear are emptied. Safe to retry.',
     idempotent: true,

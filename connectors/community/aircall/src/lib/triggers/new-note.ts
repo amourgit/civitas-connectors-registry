@@ -11,7 +11,7 @@ export const newNote = createTrigger({
   classification: 'READ',
   displayName: 'New Note',
   description: 'Triggers when a new note is added to a call.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a comment (note) is added to an Aircall call (the call.commented webhook event), emitting the call with its comments and associated contact.',
   },
   props: {},

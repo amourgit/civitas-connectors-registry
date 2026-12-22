@@ -12,7 +12,7 @@ export const editPost = createAction({
   displayName: 'Edit a Post',
   description: 'Change the text, time, media, tags or settings of a Buffer post.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes an existing Buffer post (Post ID from List Posts; check its allowedActions has updatePost). Give only what should change; empty fields keep their current value. Buffer checks the edited post as a whole, so this action first reads the post and resends its current text (and its media when it has no text) and, on YouTube, its stored title, category and other YouTube settings, which lets a time-only or text-only edit pass. Fields you give win. Scheduled For (future ISO 8601 with a timezone) moves the post to that time. Share Mode reschedules the post even when unchanged, so give it only to move the post; shareNow publishes immediately. Image URLs replace all media; Clear Media = yes removes it. Service Metadata: a youtube object is merged over the stored YouTube settings; any other service object replaces the stored one, so include its required members (facebook type, instagram type and shouldShareToFeed). Link cards and other settings you leave out are kept. Save as Draft = yes moves the post back to drafts. Returns the saved post. Repeating an edit with a Share Mode moves the post again.',
     idempotent: false,

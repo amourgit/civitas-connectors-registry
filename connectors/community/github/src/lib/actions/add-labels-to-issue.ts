@@ -11,7 +11,7 @@ export const githubAddLabelsToIssueAction = createAction({
   displayName: 'Add Labels to Issue',
   description: 'Adds labels to an issue and keeps the ones it has.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one or more labels to an existing issue (by number) in a repository, leaving any labels already on the issue in place. Use to tag or categorize an issue. Idempotent in effect: re-adding a label the issue already has does not duplicate it.',
     idempotent: true,

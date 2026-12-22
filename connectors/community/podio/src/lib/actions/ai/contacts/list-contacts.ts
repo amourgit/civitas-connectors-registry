@@ -14,7 +14,7 @@ export const listContactsAction = createAction({
   description: 'Lists or searches the contacts of the current user.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists or searches the Podio contacts of the connected user across all organizations, filtered by field values, type or external id. Use Get Space Contacts or Get Organization Contacts to scope the search to one workspace or organization.',
     idempotent: true,

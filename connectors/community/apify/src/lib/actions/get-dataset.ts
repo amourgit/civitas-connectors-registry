@@ -11,7 +11,7 @@ export const apifyGetDataset = createAction({
   description: 'Retrieves metadata for an Apify dataset by dataset ID.',
   audience: 'ai',
   outputSchema: getDatasetActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Get metadata for one dataset by its dataset ID (name, itemCount, stats) — distinct from reading its rows. Use this to check how many items a dataset holds before paging through it with Get Dataset Items. Obtain the dataset ID from List Datasets or a run\'s defaultDatasetId. Read-only and idempotent.',
     idempotent: true,

@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { featheryCommon } from './client';
 
-export const featheryAuth = PieceAuth.SecretText({
+export const featheryAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Your Feathery admin API key. You can get an API key by creating an account.',
   required: true,

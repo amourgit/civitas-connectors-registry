@@ -16,7 +16,7 @@ export const evseReadAction = createAction({
   displayName: 'Resources - Evses - Read',
   description: 'Get an EVSE.',
   audience: 'both',
-  aiMetadata: { description: 'Retrieve a single EVSE (charging connector) by its numeric id, optionally including related charging profile, connectors, or external app data. Read-only and idempotent; use this when you already know the EVSE id, and use Listing to search across many EVSEs.', idempotent: true },
+  usageHints: { description: 'Retrieve a single EVSE (charging connector) by its numeric id, optionally including related charging profile, connectors, or external app data. Read-only and idempotent; use this when you already know the EVSE id, and use Listing to search across many EVSEs.', idempotent: true },
   props: {
         
   evse: Property.Number({

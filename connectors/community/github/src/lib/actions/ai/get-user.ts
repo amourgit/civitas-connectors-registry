@@ -12,7 +12,7 @@ export const githubGetUserAction = createAction({
   displayName: 'Get User (Agent)',
   description: "Fetches a user's public profile by login.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fetches a user's public profile (GET /users/{username}) — name, bio, public repo/follower counts, type (User or Organization). Resolve logins via Search Users. Read-only and idempotent.",
     idempotent: true,

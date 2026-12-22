@@ -10,7 +10,7 @@ export const dropboxDeleteEntry = createAction({
   displayName: 'Delete Entry',
   description: 'Delete a file or folder',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a Dropbox file or folder, sending it to trash where it stays restorable rather than erasing it. Deleting a folder also deletes everything inside it. Handles both files and folders, so no separate action is needed for each. Not idempotent: a second call fails because the path is already gone.',
     idempotent: false,

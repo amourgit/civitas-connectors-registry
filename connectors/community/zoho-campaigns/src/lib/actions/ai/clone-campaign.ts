@@ -14,7 +14,7 @@ export const cloneCampaignAiAction = createAction({
 	description: 'Copies a campaign into a new draft.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Copies an existing campaign (key from List Campaigns) into a new draft, optionally overriding its name, subject, sender, reply-to and encoding. Not idempotent: each call creates a new campaign.',
 		idempotent: false,

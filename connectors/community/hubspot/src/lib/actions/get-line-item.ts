@@ -13,7 +13,7 @@ export const getLineItemAction = createAction({
 	displayName: 'Get Line Item',
 	description: 'Gets a line item by its ID.',
 	audience: 'both',
-	aiMetadata: { description: 'Fetches a single line item by its HubSpot line item ID, returning default and any requested additional properties. Use when you already have the line item ID and need its details (price, quantity, product). Read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'Fetches a single line item by its HubSpot line item ID, returning default and any requested additional properties. Use when you already have the line item ID and need its details (price, quantity, product). Read-only and idempotent.', idempotent: true },
 	outputSchema: crmObjectOutputSchema,
 	propertyGroups: [
 		{

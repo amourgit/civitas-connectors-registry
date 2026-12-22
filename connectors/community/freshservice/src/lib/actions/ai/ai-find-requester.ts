@@ -19,7 +19,7 @@ export const aiFindRequester = createAction({
   audience: 'ai',
   classification: 'SEARCH',
   outputSchema: freshserviceSchemas.requesterList,
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up Freshservice requesters to get their numeric id. Pass an exact email, or a filter query such as "first_name:\'Jane\'" or "job_title:\'Engineer\'". With neither, lists requesters page by page. A filter query returns 30 per page, at most 40 pages. Returns an empty list when nothing matches. Read-only and idempotent.',
     idempotent: true,

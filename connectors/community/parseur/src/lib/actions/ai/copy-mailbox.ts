@@ -14,7 +14,7 @@ export const copyMailboxAction = createAction({
   description: 'Makes a copy of a mailbox with its fields and templates.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Copies a Parseur mailbox with its settings, fields and templates (not its documents) into a new mailbox. Asynchronous and returns no new ID: find the copy with List Mailboxes. Every call makes another copy.',
     idempotent: false,

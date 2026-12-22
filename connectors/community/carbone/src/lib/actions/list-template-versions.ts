@@ -16,7 +16,7 @@ export const listTemplateVersionsAction = createAction({
   displayName: 'List Template Versions',
   description: 'List every version of one Carbone template.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists all versions of one Carbone template (each with its version ID, deployedAt and createdAt) for a template ID (a version ID or legacy template ID returns just that version), with cursor pagination via nextCursor/hasMore. Use to pick a specific version ID to render, update or delete. An unknown template ID returns an empty list. Idempotent: read-only lookup.',
     idempotent: true,
   },

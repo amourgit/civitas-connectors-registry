@@ -15,7 +15,7 @@ export const stripeCreateProductAi = createAction({
   displayName: 'Create Product (Agent)',
   description: 'Create a new product object in Stripe.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Stripe product (the catalog item that prices attach to), with optional description, images, URL, and metadata. Use before creating a price or when adding a sellable item; to archive a product use Update Product with active=false. Not idempotent: each call creates a distinct product.',
     idempotent: false,

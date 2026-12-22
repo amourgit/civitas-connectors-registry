@@ -13,7 +13,7 @@ export const pineconeGetImportAction = createAction({
 	description: 'Gets the status of one bulk import.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one bulk import by ID, once: status, percent complete, records imported and any error. Use it to poll an import started with Start Import.',
 		idempotent: true,

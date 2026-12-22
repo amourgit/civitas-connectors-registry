@@ -11,7 +11,7 @@ export const aiListCalendars = createAction({
   description:
     'List every calendar in the user\'s calendar list, returning each calendar\'s id, summary, access role, time zone, and whether it is primary.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List all calendars on the user\'s calendar list, returning each one\'s calendarId, summary, accessRole, timeZone, and whether it is the primary calendar. This is the calendarId resolver: call it first to discover which calendars exist and obtain the calendarId that every event/freebusy atomic needs (default "primary"). Read-only and idempotent.',
     idempotent: true,

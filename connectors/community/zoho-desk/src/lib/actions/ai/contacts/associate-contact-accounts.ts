@@ -15,7 +15,7 @@ export const zohoDeskAssociateContactAccountsAction = createAction({
 	description: 'Links accounts to a contact.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Links one contact to one or more accounts (from Search Accounts). Can View Account Tickets lets the contact see those accounts' tickets in the help center; it defaults to No.",
 		idempotent: true,

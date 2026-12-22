@@ -10,7 +10,7 @@ export const listPricebooks = createAction({
 	displayName: 'List Price Books',
 	description: 'List price books and, optionally, their product entries.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists Salesforce price books (id, name, active, standard) and, when Include Entries is on, their price book entries with product name, code and list price, filtered by price book id and product name. Use it to find the Price Book ID for Create Opportunity and the Price Book Entry ID for Add Opportunity Product. Each list returns at most 200 rows (default 50). Read-only; safe to retry.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const deleteWorklogAiAction = createAction({
 	displayName: 'Delete Worklog',
 	description: 'Deletes a worklog from an issue.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently delete one worklog entry from an issue, restoring the logged time to the remaining estimate automatically unless told otherwise. Worklog IDs come from Get Worklogs. Not idempotent: a retry returns not found.',
 		idempotent: false,

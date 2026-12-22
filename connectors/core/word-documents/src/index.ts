@@ -1,19 +1,18 @@
 import {
-  createPiece,
-  PieceAuth,
-  PieceCategory,
+  createConnector,
+  ConnectorAuth,
+  ConnectorCategory,
 } from '@civitas/connector-sdk';
 import { extractText } from './lib/actions/extract-text';
 import { fillTemplate } from './lib/actions/fill-template';
 
-export const wordDocuments = createPiece({
+export const wordDocuments = createConnector({
   displayName: 'Word Documents',
   description:
     'Read Word documents (.docx) and fill Word templates in your flow, no Microsoft account needed.',
-  auth: PieceAuth.None(),
-  minimumSupportedRelease: '0.88.2',
+  auth: ConnectorAuth.None(),
   logoUrl: 'https://cdn.activepieces.com/pieces/new-core/word-documents.svg',
-  categories: [PieceCategory.CORE],
+  categories: [ConnectorCategory.CORE],
   authors: ['kishanprmr'],
   actions: [extractText, fillTemplate],
   triggers: [],

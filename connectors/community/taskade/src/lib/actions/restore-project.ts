@@ -14,7 +14,7 @@ export const restoreProjectAction = createAction({
 	description: 'Restores a completed (archived) project.',
 	classification: 'WRITE',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Restores a completed (archived) Taskade project so it is active again; the opposite of Complete (Archive) Project. Repeating it leaves the project active, so it is idempotent.',
 		idempotent: true,

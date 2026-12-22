@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { parallelAuth } from './lib/auth';
 import { chatCompletionAction } from './lib/actions/chat-completion';
 import { createFindAllRunAction } from './lib/actions/create-findall-run';
@@ -12,14 +12,13 @@ import { getTaskRunResultAction } from './lib/actions/get-task-run-result';
 import { searchAction } from './lib/actions/search';
 import { PARALLEL_BASE_URL } from './lib/common/client';
 
-export const parallel = createPiece({
+export const parallel = createConnector({
   displayName: 'Parallel',
   description:
     'Web research APIs for AI: search, extract, multi-hop research tasks, entity discovery (FindAll), and web monitoring.',
   auth: parallelAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/parallel.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['sanket-a11y'],
   actions: [
     searchAction,

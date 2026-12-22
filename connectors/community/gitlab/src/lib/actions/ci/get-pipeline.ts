@@ -12,7 +12,7 @@ export const getPipelineAction = createAction({
   description: 'Gets one pipeline with its status and timings.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one GitLab CI/CD pipeline by its numeric ID: status (created, pending, running, success, failed, canceled, skipped, manual), ref, SHA, who triggered it, timings and URL. Use List Pipeline Jobs for its jobs.',
     idempotent: true,
   },

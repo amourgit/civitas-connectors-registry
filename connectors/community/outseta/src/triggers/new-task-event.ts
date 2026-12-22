@@ -9,7 +9,7 @@ export const newTaskEventTrigger = createTrigger({
   displayName: 'New Task Event',
   description: 'Triggers on task lifecycle events (created, updated).',
   type: TriggerStrategy.WEBHOOK,
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires on Outseta task events (created, updated). Each webhook delivers one Task object; the event\'s details are nested in its ActivityEventData.',
   },

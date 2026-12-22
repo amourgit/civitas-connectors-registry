@@ -13,7 +13,7 @@ export const getRemoteIssueLinksAiAction = createAction({
 	displayName: 'Get Remote Issue Links',
 	description: 'Lists the links from an issue to external resources.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the remote links on an issue that point outside Jira, such as Confluence pages, pull requests or web URLs, with each title and URL. Links between two Jira issues are not included; read those from the issuelinks field of Fetch Issue. Read-only.',
 		idempotent: true,

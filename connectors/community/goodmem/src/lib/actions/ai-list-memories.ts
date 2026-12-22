@@ -10,7 +10,7 @@ export const aiListMemories = createAction({
   displayName: 'List Memories',
   description: 'List the memories stored in a space.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists the memories stored in one GoodMem space, with their IDs, content type, processing status and metadata. Use it to find a memory ID for Get Memory or Delete Memory, or to check whether stored content has finished processing. Needs a space ID (get one from List Spaces). Optionally narrow with a filter expression such as val(\'$.source\') = \'docs\' or exists(\'$.source\'). Returns a nextToken when more memories exist. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Lists the memories stored in one GoodMem space, with their IDs, content type, processing status and metadata. Use it to find a memory ID for Get Memory or Delete Memory, or to check whether stored content has finished processing. Needs a space ID (get one from List Spaces). Optionally narrow with a filter expression such as val(\'$.source\') = \'docs\' or exists(\'$.source\'). Returns a nextToken when more memories exist. Read-only and idempotent.', idempotent: true },
   outputSchema: goodmemOutputSchemas.listMemories,
   props: {
     spaceId: Property.ShortText({

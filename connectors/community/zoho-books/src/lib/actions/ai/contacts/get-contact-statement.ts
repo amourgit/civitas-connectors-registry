@@ -15,7 +15,7 @@ export const getContactStatementAction = createAction({
   description: 'Gets the statement of account of a Zoho Books contact.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the statement of account of a contact (its transactions and balances) for a date range. To email the statement use Email Contact Statement.',
     idempotent: true,

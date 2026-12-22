@@ -12,7 +12,7 @@ export const googleContactsCreateContactAction = createAction({
   displayName: 'Create Contact',
   description: 'Create a new contact in the connected Google account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one new person in the connected Google Contacts account from name, nickname, email, phone, organization and notes fields. Supply at least one of name, email or phone; email addresses and phone numbers are arrays of strings, so pass ["ada@example.com"] rather than a bare string. Use Batch Create Contacts for many at once, and Update Contact Fields to change someone who already exists. Not idempotent — every call creates a separate person, so check with Search Contacts first if duplicates matter.',
     idempotent: false,

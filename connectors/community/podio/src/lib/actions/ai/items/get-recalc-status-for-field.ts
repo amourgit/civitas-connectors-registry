@@ -11,7 +11,7 @@ export const getRecalcStatusForFieldAction = createAction({
   description: 'Gets whether a calculation field on an item is queued for recalculation or done.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the recalculation status of a calculation field on an item: "Queued" with a null timestamp while pending, or how long ago it finished. The item id comes from Filter Items or Get Item; the field id from Get App.',
     idempotent: true,

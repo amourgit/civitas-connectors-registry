@@ -13,7 +13,7 @@ export const getDocumentStoreAction = createAction({
 	description: 'Gets one document store by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one document store by ID, including its loaders (each with the Loader ID that the chunk and loader actions take), status and vector store, embedding and record manager config.',
 		idempotent: true,

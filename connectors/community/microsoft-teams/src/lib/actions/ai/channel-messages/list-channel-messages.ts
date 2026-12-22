@@ -16,7 +16,7 @@ export const listChannelMessages = createAction({
   description: 'Lists the top-level messages in a channel, one page at a time.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the top-level messages of one channel, newest first, without their replies, one page at a time; pass @odata.nextLink back as Next Page Link for the next page. Team IDs come from List Joined Teams and channel IDs from List Channels; use List Channel Message Replies for a thread.',
     idempotent: true,

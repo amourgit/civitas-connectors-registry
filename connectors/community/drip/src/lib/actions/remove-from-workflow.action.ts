@@ -12,7 +12,7 @@ export const removeFromWorkflowAction = createAction({
   description: 'Removes a subscriber from a workflow. Nothing happens if they are not on it.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a subscriber (by email or subscriber ID) from a Drip workflow by Workflow ID so it stops acting on them; nothing happens if they are not on it. Repeating it changes nothing more, so it is idempotent.',
     idempotent: true,

@@ -15,7 +15,7 @@ export const zohoDeskAssociateContactProductsAction = createAction({
 	description: 'Links or unlinks products on a contact.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Links products (from List Products) to one contact, or unlinks them when Associate is No.',
 		idempotent: true,

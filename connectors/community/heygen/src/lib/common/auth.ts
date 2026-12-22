@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { heygenApiCall } from './client';
 
-export const heygenAuth = PieceAuth.SecretText({
+export const heygenAuth = ConnectorAuth.SecretText({
 	displayName: 'API Key',
 	description: `You can obtain your API key by navigating to your Space Settings in HeyGen App.`,
 	required: true,

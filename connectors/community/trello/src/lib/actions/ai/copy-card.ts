@@ -18,7 +18,7 @@ export const copyCard = createAction({
   description: 'Copy an existing card into a list.',
   audience: 'ai',
   outputSchema: copyCardActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Copies an existing card into a list, optionally carrying over parts of the original such as its checklists, attachments, comments, custom fields, labels, members or dates. Only the parts listed in Keep From Source are carried over, so leaving it empty produces a bare copy. Use it to instantiate a template card; use Create Card when there is nothing to copy from. Both the source card id and the destination list id are required, and each call produces another copy, so it is not idempotent.',
     idempotent: false,

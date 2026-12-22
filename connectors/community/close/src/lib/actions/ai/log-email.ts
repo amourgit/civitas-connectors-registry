@@ -12,7 +12,7 @@ const logEmail = createAction({
   displayName: 'Log Email',
   description: 'Record an email that was already sent or received, without sending anything.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Records an email that already happened as an email activity on one Close lead (leadId, lead_...). It never sends an email. direction: sent (the user emailed the lead, status sent) or received (the lead emailed the user, status inbox; sender is then required). Pass subject and bodyText; optional to (list of addresses), sender ("Name <a@b.com>"), contactId (cont_...), activityAt (ISO 8601). Creates a new activity on every call. Returns the email activity.',
     idempotent: false,
   },

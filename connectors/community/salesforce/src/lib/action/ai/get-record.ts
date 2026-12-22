@@ -12,7 +12,7 @@ export const getRecord = createAction({
 	displayName: 'Get Record',
 	description: 'Get one record of any object by its id.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns a single Salesforce record of any object (Account, Contact, Lead, Opportunity, Case, custom objects…) by its 15- or 18-character id, with all fields or only the ones you list. Use it after a search or query returned an id; to fetch many records of one object at once use Get Records Batch. Field and object names are API names from Describe Object. Read-only; safe to retry.',
 		idempotent: true,

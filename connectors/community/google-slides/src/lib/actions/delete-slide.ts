@@ -13,7 +13,7 @@ export const deleteSlide = createAction({
   displayName: 'Delete Slide',
   description: 'Delete a slide from the presentation.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete one slide, chosen by slide number or slide object ID (only slides, never other elements). Use it to remove a slide from a deck; it can only be undone from the version history in Google Slides. Not idempotent: a repeat by object ID fails because the slide is gone, and a repeat by slide number deletes the next slide, so prefer the object ID.',
     idempotent: false,

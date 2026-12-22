@@ -11,7 +11,7 @@ export const deleteMilestone = createAction({
   description: 'Delete a milestone from a site. This cannot be undone; analytics data is not affected.',
   audience: 'both',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete a milestone from a Fathom Analytics site by site ID and milestone ID. Only the date marker is removed; analytics data is not affected. Cannot be undone. Not idempotent: a second call for the same milestone fails with not found.',
     idempotent: false,

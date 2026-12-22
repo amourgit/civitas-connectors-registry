@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createSubscriptionAction } from './lib/actions/create-subscription.action';
 import { updateSubscriptionAction } from './lib/actions/update-subscription.action';
 import { deleteSubscriptionAction } from './lib/actions/delete-subscription.action';
@@ -10,18 +10,17 @@ import { newPostSentTrigger } from './lib/triggers/new-post-sent.trigger';
 import { userUnsubscribesTrigger } from './lib/triggers/user-unsubscribes.trigger';
 import { newSubscriptionConfirmedTrigger } from './lib/triggers/new-subscription-confirmed.trigger';
 import { newSubscriberCreatedTrigger } from './lib/triggers/new-subscriber-created.trigger';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { beehiivAuth } from './lib/common/auth';
 import { beehiivCustomApiCallAction } from './lib/actions/custom-api-call.action';
 import { beehiivAiActions } from './lib/actions/ai';
 
-export const beehiiv = createPiece({
+export const beehiiv = createConnector({
 	displayName: 'Beehiiv',
 	auth: beehiivAuth,
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/beehiiv.png',
 	authors: ['onyedikachi-david', 'kishanprmr', 'tosh2308', 'OdaiAhmed99'],
-	categories: [PieceCategory.MARKETING],
+	categories: [ConnectorCategory.MARKETING],
 	actions: [
 		createSubscriptionAction,
 		updateSubscriptionAction,

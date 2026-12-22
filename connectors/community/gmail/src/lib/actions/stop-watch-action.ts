@@ -9,7 +9,7 @@ export const gmailStopWatchAction = createAction({
   displayName: 'Stop Watch',
   description: 'Stop push notifications on the mailbox.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Stops any active push (Cloud Pub/Sub) notifications for the connected mailbox. Use this to cancel a previously started watch. Takes no parameters. Idempotent: stopping when no watch is active is a no-op.',
     idempotent: true,

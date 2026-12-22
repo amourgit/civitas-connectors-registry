@@ -12,7 +12,7 @@ export const getKbDocumentRagIndexes = createAction({
   description: 'List the RAG indexes of a document',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the RAG indexes of a knowledge base document with their model and build status. Poll this after Create KB RAG Index.',
     idempotent: true,
   },

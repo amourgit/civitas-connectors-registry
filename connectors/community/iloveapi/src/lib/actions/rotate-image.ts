@@ -12,7 +12,7 @@ export const rotateImageAction = createAction({
   description: 'Rotate an image by 90, 180 or 270 degrees.',
   audience: 'both',
   outputSchema: iloveSchemas.toolResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Rotate an image clockwise by 90, 180 or 270 degrees with iLoveIMG and store the result as a new file. Each run spends credits.',
     idempotent: false,

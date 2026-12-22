@@ -11,7 +11,7 @@ export const deleteBookmarkAction = createAction({
   description: 'Remove a bookmark.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Removes the connection user's bookmark from an item; the item itself is untouched.",
     idempotent: true,

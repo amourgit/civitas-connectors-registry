@@ -10,7 +10,7 @@ export const sendShoutout = createAction({
   description: 'Give another channel a shoutout in chat.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Send a Twitch shoutout for to_broadcaster_id in a channel\'s chat (default channel: the connected account). Requires moderator:manage:shoutouts; the connected account acts as the moderator and must have moderator rights. The channel must be live and the target live with viewers. Limits: one shoutout every 2 minutes, and the same target once per 60 minutes (429 otherwise). Returns success, from_broadcaster_id and to_broadcaster_id. Not idempotent.',
     idempotent: false,

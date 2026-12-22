@@ -9,7 +9,7 @@ export const deleteMediaAction = createAction({
   displayName: 'Delete Media',
   description: 'Permanently delete a video or media file from your account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently removes a Wistia media item identified by its hashed media id. Use only when the media should be irreversibly deleted; this cannot be undone. Not idempotent in effect: the first call deletes the media and subsequent calls target a media that no longer exists.',
     idempotent: false,

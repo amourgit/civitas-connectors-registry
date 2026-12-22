@@ -63,7 +63,7 @@ export const createBillAction = createAction({
   displayName: 'Create Bill',
   description: 'Creates a vendor bill (accounts payable) in QuickBooks Desktop, expensed against one or more accounts.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Record a new bill from an existing vendor, expensed against one or more Chart of Accounts entries (fuel, maintenance, insurance, etc.) — this is the accounts-payable expense-line shape, not an item/inventory purchase. Not idempotent — each call creates a new bill, so retries duplicate it; use Query Transactions first to check whether an equivalent bill already exists.',
     idempotent: false,

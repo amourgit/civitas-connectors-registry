@@ -11,7 +11,7 @@ export const getModel = createAction({
 	displayName: 'Get Model',
 	description: 'Get details and capabilities of one Mistral model.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one model’s details by id: capabilities (chat, function calling, vision, fine-tuning, OCR, audio), context length, aliases, owner and deprecation date. Use it to check what a model supports before calling it; use List Models to discover ids. Read-only; safe to retry.',
 		idempotent: true,

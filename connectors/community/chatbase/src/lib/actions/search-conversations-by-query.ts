@@ -11,7 +11,7 @@ export const searchConversationsAction = createAction({
 	displayName: 'Find Conversations',
 	description: "Gets a chatbot's conversations, filtered by source and date.",
 	audience: 'both',
-	aiMetadata: { description: 'Retrieves logged conversations for a specific Chatbase chatbot (selected by its ID), with optional filters for source channels (API, WhatsApp, Slack, etc.), a start/end date range, and pagination. Use when an agent needs to review or audit past chatbot conversations; leaving the optional filters empty returns all conversations for the chatbot. Idempotent read-only lookup.', idempotent: true },
+	usageHints: { description: 'Retrieves logged conversations for a specific Chatbase chatbot (selected by its ID), with optional filters for source channels (API, WhatsApp, Slack, etc.), a start/end date range, and pagination. Use when an agent needs to review or audit past chatbot conversations; leaving the optional filters empty returns all conversations for the chatbot. Idempotent read-only lookup.', idempotent: true },
 	propertyGroups: [
 		{
 			key: 'conversations',

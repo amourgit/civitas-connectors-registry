@@ -11,7 +11,7 @@ export const downloadFileContentAction = createAction({
   description: 'Download a batch input, output or error file.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Downloads a batch file, typically a finished batch's output_file_id or error_file_id from Get Batch, and returns it as a file reference. Output files are JSONL, one result per input line.",
     idempotent: true,

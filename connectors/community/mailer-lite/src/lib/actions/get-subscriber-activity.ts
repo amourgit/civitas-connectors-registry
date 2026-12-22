@@ -11,7 +11,7 @@ export const getSubscriberActivityAction = createAction({
 	displayName: 'Get Subscriber Activity',
 	description: 'List the activity log of a subscriber.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the activity log of a MailerLite subscriber (campaign sends, opens, clicks, bounces, unsubscribes and more), given the subscriber ID from find_subscriber. Optionally filter by one log type. Page-paginated. Read-only.',
 		idempotent: true,

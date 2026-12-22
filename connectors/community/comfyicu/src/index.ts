@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { getRunOutputAction } from './lib/actions/get-run-outputs';
 import { getRunStatusAction } from './lib/actions/get-run-status';
 import { listWorkflowsAction } from './lib/actions/list-workflows';
@@ -9,11 +9,10 @@ import { runCompletedTrigger } from './lib/triggers/run-completed';
 import { runFailedTrigger } from './lib/triggers/run-failed';
 import { comfyIcuAuth } from './lib/auth';
 
-export const comfyicu = createPiece({
+export const comfyicu = createConnector({
   displayName: 'Comfy.ICU',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   auth: comfyIcuAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/comfyicu.png',
   authors: ['rimjhimyadav'],
   actions: [getRunOutputAction,getRunStatusAction,listWorkflowsAction,submitWorkflowRunAction],

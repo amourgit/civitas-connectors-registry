@@ -14,7 +14,7 @@ export const zohoDeskGetLatestTicketThreadAction = createAction({
 	description: 'Gets the most recent thread on a ticket.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Gets the most recent thread on one ticket, optionally only public or only incoming (customer) threads. Use it to read the customer's latest message before replying.",
 		idempotent: true,

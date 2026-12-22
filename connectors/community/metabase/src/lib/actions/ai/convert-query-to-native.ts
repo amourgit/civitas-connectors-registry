@@ -12,7 +12,7 @@ export const convertQueryToNativeAction = createAction({
   description: 'Get the SQL that a query-builder query compiles to.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the native SQL (or database query) that a query-builder (MBQL) query compiles to, without running it.',
     idempotent: true,

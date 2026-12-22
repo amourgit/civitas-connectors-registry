@@ -13,7 +13,7 @@ export const markThreadUnreadAction = createAction({
   description: 'Marks a followed thread as unread from a given reply onward.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks a thread a user follows as unread starting at one of its posts; pass "me" for the connected account. Post ID must belong to the thread (Get Post Thread lists them).',
     idempotent: true,

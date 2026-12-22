@@ -12,7 +12,7 @@ export const createTaskAiAction = createAction({
 	displayName: 'Create Task',
 	description: 'Creates a task on a contact or deal.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a task (call, email, …) on a contact (ID or email) or a deal, due at a given time. Get the task type ID from List Task Types and assignee IDs from List Users. Each call creates a task, so do not repeat it; use Complete Task to close one.',
 		idempotent: false,

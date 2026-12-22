@@ -13,7 +13,7 @@ export const mergePdfs = createAction({
 	description: 'Combine two or more PDFs into one PDF, in the order given.',
 	audience: 'both',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Merges two or more PDFs, given as public URLs and/or files, into one new PDF in the order listed (URLs first, then files) and returns a temporary link, optionally saving the file. Use to combine documents; convert Word, Excel or images to PDF first. Costs 2 credits per page. Not idempotent: each call runs a new job and creates a new output.',
 		idempotent: false,

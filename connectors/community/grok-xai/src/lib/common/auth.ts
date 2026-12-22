@@ -3,9 +3,9 @@ import {
   HttpMethod,
   httpClient,
 } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const grokAuth = PieceAuth.SecretText({
+export const grokAuth = ConnectorAuth.SecretText({
   description: `
 **Get your xAI API Key**
 

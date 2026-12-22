@@ -10,7 +10,7 @@ export const detectGenderAction = createAction({
     displayName: 'Detect Gender',
     description: 'Guess whether a first name is male, female or unisex.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Guess the gender (male, female or unisex) most associated with a first name. Accepts a first name or a full name; when both are given the first name wins. Read-only and safe to retry.',
         idempotent: true,

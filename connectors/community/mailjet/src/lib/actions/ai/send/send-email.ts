@@ -13,7 +13,7 @@ export const mailjetSendEmailAction = createAction({
 	description: 'Sends one email through the Mailjet Send API v3.1.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends one transactional email. The sender must be a validated sender (see List Senders). Provide Text Part, HTML Part or Template ID; with a template, Variables fill its placeholders. Sandbox Mode validates the message without delivering it. A success status means accepted only: an unvalidated sender or a wrong template ID shows up later as Status "blocked" in Get Message. Not idempotent: each call sends a new email.',
 		idempotent: false,

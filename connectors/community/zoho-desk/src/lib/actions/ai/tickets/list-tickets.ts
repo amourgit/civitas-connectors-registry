@@ -16,7 +16,7 @@ export const zohoDeskListTicketsAction = createAction({
 		'Lists tickets, optionally filtered by department, view, status, priority, assignee or channel.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists tickets in an organization, filtered by department, view, status, priority, assignee or channel. Use Search Tickets to match text, email, phone or ticket number instead. Page with From and Limit.',
 		idempotent: true,

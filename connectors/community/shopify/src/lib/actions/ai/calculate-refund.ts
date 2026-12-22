@@ -16,7 +16,7 @@ export const shopifyAiCalculateRefund = createAction({
   displayName: 'Calculate Refund',
   description: 'Preview the refund Shopify suggests for an order, without refunding.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Previews a refund without moving money: returns the amount, tax, shipping and the suggested refund transactions (parent transaction id, gateway, amount) for the chosen line items and shipping. Every amount is in the shop currency; the presentment_* fields give the same amounts in the customer (presentment) currency. Run it before create_refund and pass its suggested transactions and line items there; when presentment_currency_code differs from currency_code, pass the presentment amounts and presentment_currency_code to create_refund. Read-only and safe to repeat.',
     idempotent: true,

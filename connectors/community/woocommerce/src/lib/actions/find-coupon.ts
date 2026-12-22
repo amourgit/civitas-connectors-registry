@@ -16,7 +16,7 @@ export const wooFindCoupon = createAction({
   displayName: 'Find Coupon',
   description: 'Get a coupon by its ID',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves a single coupon from a WooCommerce store by its numeric coupon ID, including the discount type, amount, usage limits and restrictions. Use when an agent already has a coupon ID and needs the full coupon record. Read-only and idempotent.',
     idempotent: true,

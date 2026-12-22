@@ -13,7 +13,7 @@ export const sendChannelMessageAction = createAction({
   displayName: 'Send Channel Message',
   description: 'Posts a message to a channel in a team.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Posts a new top-level message to a Microsoft Teams channel, identified by team ID and channel ID. Use to broadcast to a channel rather than a private chat; to answer an existing thread use Reply to Channel Message instead. Supports @username mentions, which are resolved to team members before posting. Not idempotent — each call posts another message.',
     idempotent: false,
   },

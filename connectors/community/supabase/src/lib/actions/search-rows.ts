@@ -18,7 +18,7 @@ export const searchRows = createAction({
     displayName: 'Search Rows',
     description: 'Search for rows in a table with filters and pagination',
     audience: 'both',
-    aiMetadata: { description: 'Queries rows from a Supabase table, applying an optional list of column filters (equality, comparison, LIKE, in-list, JSON containment) with column selection and page-based pagination. Use to look up or list records before acting on them, or to fetch a specific subset. Read-only and idempotent.', idempotent: true },
+    usageHints: { description: 'Queries rows from a Supabase table, applying an optional list of column filters (equality, comparison, LIKE, in-list, JSON containment) with column selection and page-based pagination. Use to look up or list records before acting on them, or to fetch a specific subset. Read-only and idempotent.', idempotent: true },
     auth: supabaseAuth,
     propertyGroups: [
         {

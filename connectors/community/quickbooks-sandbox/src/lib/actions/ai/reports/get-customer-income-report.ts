@@ -12,7 +12,7 @@ export const getCustomerIncomeReportAction = createAction({
 	description: 'Runs the Income by Customer Summary report.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs the Income by Customer Summary report: income, expenses and net income per customer for a date range or named period. Pick Get Customer Sales Report for sales totals only. Returns QuickBooks\' report body: Header, Columns and nested Rows.',
 		idempotent: true,

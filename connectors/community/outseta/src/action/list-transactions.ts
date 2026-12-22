@@ -10,7 +10,7 @@ export const listTransactionsAction = createAction({
   description:
     'Retrieve all billing transactions (payments, refunds, invoices) for a given account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a paginated list of all billing transactions (payments, refunds, invoices) for an account, by account UID. Use for full history; for just the latest payment use Get Last Payment for Account. Read-only and idempotent.',
     idempotent: true,

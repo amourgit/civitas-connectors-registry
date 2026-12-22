@@ -11,7 +11,7 @@ export const unsilenceUserAction = createAction({
   displayName: 'Unsilence User',
   description: 'Lets a silenced Discourse user post again.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Remove the silence from a Discourse user by numeric user ID so they can post again. Moderation action: needs an admin or moderator key and should follow an explicit request. Safe to retry.',
     idempotent: true,

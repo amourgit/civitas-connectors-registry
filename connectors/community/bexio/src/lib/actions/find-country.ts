@@ -11,7 +11,7 @@ export const findCountryAction = createAction({
   description: 'Search for countries using various criteria',
   audience: 'human',
   outputSchema: bexioOutputSchemas.countryArrayOutputSchema,
-  aiMetadata: { description: 'Searches the Bexio country list by name or short code with operators such as contains or equals. Use to resolve a country to its id before setting country_id on a contact or other record. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Searches the Bexio country list by name or short code with operators such as contains or equals. Use to resolve a country to its id before setting country_id on a contact or other record. Read-only and idempotent.', idempotent: true },
   props: {
     search_criteria: Property.Array({
       displayName: 'Search Criteria',

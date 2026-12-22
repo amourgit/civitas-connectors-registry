@@ -13,7 +13,7 @@ export const getCreditNoteAction = createAction({
 	description: 'Gets one credit note by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one credit note by ID with its customer, line items (with line_item_id), totals, balance and status. Use List Credit Notes to find the ID.',
 		idempotent: true,

@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -65,7 +65,7 @@ const MAX_PAGES = 5;
 const PAGE_SIZE = 200;
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof letmepostAuth>,
+  CredentialValueForAuthProperty<typeof letmepostAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -81,7 +81,7 @@ export const newPublishedPost = createTrigger({
   classification: 'READ',
   displayName: 'New Published Post',
   description: 'Triggers when a post is published',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per post that reaches the published state, emitting the post id, account, platform, text, publish time and the platform URI. Polls the 1,000 most recently created published posts, so a post scheduled long before many newer posts can be missed; use Post Event for instant, complete delivery.',
   },

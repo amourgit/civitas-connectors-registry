@@ -11,7 +11,7 @@ export const addCommentAction = createAction({
   displayName: 'Add Comment',
   description: 'Adds a comment to a record.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a plain-text comment on a Teable record, identified by its table and record ID. Each call adds another comment, so a retry duplicates it.',
     idempotent: false,

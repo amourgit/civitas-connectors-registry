@@ -11,7 +11,7 @@ export const outlookDeleteFocusedInboxOverrideAction = createAction({
 	displayName: 'Delete Focused Inbox Override',
 	description: 'Removes a Focused Inbox sender override.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes one Focused Inbox override so mail from that sender is classified by Outlook again. The override ID comes from List Focused Inbox Overrides. Not idempotent: repeating the call with the same ID fails once the override is gone.',
 		idempotent: false,

@@ -17,7 +17,7 @@ export const shopifyAiUpdateInventoryItem = createAction({
   displayName: 'Update Inventory Item',
   description: 'Change the SKU, unit cost, tracking, shipping, weight or customs data of an inventory item.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes one inventory item; fields left empty are not sent and keep their values. Turning tracking off stops Shopify from counting stock for the variant. Quantities are not changed here; use set_inventory_quantities or adjust_inventory_quantities. Needs the write_inventory access scope. Re-running with the same values is safe.',
     idempotent: true,

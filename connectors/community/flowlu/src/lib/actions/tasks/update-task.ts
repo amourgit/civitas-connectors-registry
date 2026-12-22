@@ -17,7 +17,7 @@ export const updateTaskAction = createAction({
   displayName: 'Update Task',
   description: 'Updates an existing task.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       "Updates fields on an existing task in Flowlu, identified by its task id. Use to change a task's name, priority, dates, assignee, status, project, or workflow stage, or to change its type to Inbox, Event or Task template (choosing Task keeps the current type). Empty fields are not sent; the two approval/deadline checkboxes are always sent. The task id is required and must reference an existing task. Idempotent: repeating the same update leaves the task unchanged. For agents use flowlu_task_update.",
     idempotent: true,

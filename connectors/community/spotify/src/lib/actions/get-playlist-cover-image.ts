@@ -9,7 +9,7 @@ export default createAction({
   displayName: 'Get Playlist Cover Image',
   description: 'Gets the cover image URLs of a playlist',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the cover image URLs (with sizes) of one playlist, given its ID, spotify:playlist: URI or open.spotify.com link. The URLs expire after a while, so download them soon. Read-only and repeatable.',
     idempotent: true,
   },

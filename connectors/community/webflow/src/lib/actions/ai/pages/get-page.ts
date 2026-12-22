@@ -13,7 +13,7 @@ export const getPageAction = createAction({
 	description: 'Gets the metadata of a page.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Gets one page's metadata: title, slug, parent folder, SEO and Open Graph settings, draft and archived state. Use Get Page Content for its text nodes. Get the page id from List Pages.",
 		idempotent: true,

@@ -12,7 +12,7 @@ export const getLabelResources = createAction({
   displayName: 'Get Label Resources',
   description: 'List the resources (forms, workflows, sheets, portals) tagged with a label.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the resources tagged with a label — forms, workflows, sheets or portals — each with its ID, type and status. Idempotent — a repeated call returns the same list.',
     idempotent: true,

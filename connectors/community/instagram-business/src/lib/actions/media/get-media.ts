@@ -12,7 +12,7 @@ export const getMedia = createAction({
   displayName: 'Get Media',
   description: 'Read a single Instagram post by its id.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Instagram post, reel or album by its media id, returning caption, permalink, media type, media URL, timestamp and engagement counts. Use it after List Media, or when a trigger or earlier step supplied a media id. Read-only and idempotent.',
     idempotent: true,

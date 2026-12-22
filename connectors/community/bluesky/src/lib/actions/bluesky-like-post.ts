@@ -14,7 +14,7 @@ export const blueskyLikePost = createAction({
   description: 'Like a post, or return the existing like',
   audience: 'ai',
   outputSchema: aiLikeOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Likes a Bluesky post given its bsky.app link or AT-URI, and returns the existing like if the account already liked it. Use Unlike Post to undo. Idempotent: a repeat call does not create a second like.',
     idempotent: true,

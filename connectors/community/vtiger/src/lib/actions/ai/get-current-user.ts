@@ -11,7 +11,7 @@ export const getCurrentUserAction = createAction({
   description: 'Returns the Vtiger user the connection authenticates as.',
   classification: 'READ',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the profile of the connected Vtiger user (webservice user ID, name, email, role, time zone, date format). Use it to get your own user ID for assigned_user_id fields or to read the user time zone before interpreting record timestamps.',
     idempotent: true,

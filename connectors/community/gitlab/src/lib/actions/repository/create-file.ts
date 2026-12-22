@@ -15,7 +15,7 @@ export const createFileAction = createAction({
   description: 'Creates a new file in the repository with a commit.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new file on a branch of a GitLab repository as one commit. GitLab answers 400 if the file already exists, so a second call fails; use Update File to change it. Use Create Commit for several files at once.',
     idempotent: false,

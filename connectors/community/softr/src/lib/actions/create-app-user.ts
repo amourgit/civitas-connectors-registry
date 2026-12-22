@@ -11,7 +11,7 @@ export const createAppUser = createAction({
 	displayName: 'Create App User',
 	description: 'Creates a new user inside a Softr app.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a user account in a published Softr app. Needs the app domain, email and full name; the password is optional (Softr makes one if empty) and it can also return a magic login link. Returns the new user. A second call with the same email fails because the user already exists.',
 		idempotent: false,

@@ -10,7 +10,7 @@ export const subscribeCustomer = createAction({
   description:
     'Enroll a customer in an existing plan. The customer must have a valid payment method on file.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Enrolls an existing customer into an existing plan, creating a recurring subscription. Requires customer ID and plan ID; optionally set a trial end timestamp, promo code, or quantity. The customer must already have a valid payment method on file. Use to start recurring billing. Not idempotent: each call creates another subscription.',
     idempotent: false,

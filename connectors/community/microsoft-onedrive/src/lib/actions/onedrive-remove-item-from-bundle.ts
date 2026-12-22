@@ -12,7 +12,7 @@ export const onedriveRemoveItemFromBundle = createAction({
   audience: 'ai',
   outputSchema: onedriveBundleMembershipOutputSchema,
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Take one file out of a bundle or photo album in a personal OneDrive; the file itself is not deleted and stays in its folder. Get the bundle ID from List Albums and Bundles and the item ID from Search Files and Folders or List Folder Contents; to delete the file itself use Delete File or Folder instead. Works only on personal OneDrive (Microsoft account); repeating the call after success fails because the item is no longer in the bundle.',
     idempotent: false,

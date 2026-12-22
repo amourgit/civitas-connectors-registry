@@ -11,7 +11,7 @@ export const moodDetectionAction = createAction({
     displayName: 'Mood Detection',
     description: 'Analyze whether a text sounds positive, neutral or negative.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Run sentiment analysis on a text. Returns the overall mood (typically `positive`, `neutral`, `negative` or `mixed`), a score between 0 and 1 for each of positive, neutral and negative, and the mood of every sentence. Nothing is stored; safe to retry.',
         idempotent: true,

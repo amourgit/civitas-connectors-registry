@@ -13,7 +13,7 @@ export const getAccountHierarchyAction = createAction({
   description: 'Returns the parent and child accounts of an Organization.',
   classification: 'READ',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the account hierarchy (parent and member organizations) around one Accounts (Organizations) record. Only works with Accounts IDs.',
     idempotent: true,

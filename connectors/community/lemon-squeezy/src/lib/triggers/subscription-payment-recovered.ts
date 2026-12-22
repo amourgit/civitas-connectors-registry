@@ -9,7 +9,7 @@ export const subscriptionPaymentRecoveredTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Subscription Payment Recovered',
   description: 'Triggers when a subscription has a successful payment after a failed payment',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a subscription payment in Lemon Squeezy succeeds after a prior failed attempt (dunning recovery). Represents the recovered subscription invoice, signaling the account is back in good standing.',
   },
   type: TriggerStrategy.WEBHOOK,

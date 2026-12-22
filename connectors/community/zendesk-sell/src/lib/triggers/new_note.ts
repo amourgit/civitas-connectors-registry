@@ -1,8 +1,8 @@
 import {
     createTrigger,
     TriggerStrategy,
-    PiecePropValueSchema,
-    AppConnectionValueForAuthProperty
+    ConnectorPropValueSchema,
+    CredentialValueForAuthProperty
 } from '@civitas/connector-sdk';
 import { HttpMethod, DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { zendeskSellAuth } from '../common/auth';
@@ -21,7 +21,7 @@ interface ZendeskNote {
     created_at: string;
 }
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof zendeskSellAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof zendeskSellAuth>, Record<string, never>> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, lastFetchEpochMS }) {
 		const response = await callZendeskApi<{ items: ZendeskNoteItem[] }>(
@@ -47,7 +47,7 @@ export const newNote = createTrigger({
     name: 'new_note',
     displayName: 'New Note',
     description: 'Fires when a new note is added to a record (lead, contact, deal) (polls for new records).',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a new note is added to any lead, contact, or deal in Zendesk Sell. Each event represents one newly created note along with the resource type and ID it is attached to, discovered by polling sorted by creation time.',
     },
     props: {},

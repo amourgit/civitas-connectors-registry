@@ -10,7 +10,7 @@ export const listContactsAi = createAction({
   displayName: 'List Contacts (AI)',
   description: 'Lists contacts in an audience one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists contacts in a Tarvent audience, optionally only one group or segment ID, up to 50 per call. Returns items, hasMore and nextCursor; pass nextCursor as cursor for the next page. Read-only.',
     idempotent: true,

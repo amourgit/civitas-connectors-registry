@@ -13,7 +13,7 @@ export const updateChat = createAction({
   audience: 'ai',
   outputSchema: microsoftTeamsGetChatOutputSchema,
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the topic (title) of a group chat by chat ID from List Chats. Only group chats have a topic; one-on-one and meeting chats are rejected.',
     idempotent: true,

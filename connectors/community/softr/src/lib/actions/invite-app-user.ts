@@ -12,7 +12,7 @@ export const inviteAppUser = createAction({
 	displayName: 'Invite App User',
 	description: 'Sends an invitation email to an existing user of a Softr app.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a Softr invitation email to an existing user of a published Softr app and marks them Invited. Needs the app domain and user email; create the user first with Create App User. Each call sends another email.',
 		idempotent: false,

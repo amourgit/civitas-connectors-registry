@@ -11,7 +11,7 @@ export const createDatabaseRecord = createAction({
 	displayName: 'Create Database Record',
 	description: 'Creates a record in a Softr table.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds one new record to a Softr table using the table field form. Empty values are skipped. Each call adds a new record, so a retry makes a duplicate.',
 		idempotent: false,

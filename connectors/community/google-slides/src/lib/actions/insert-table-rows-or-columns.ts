@@ -14,7 +14,7 @@ export const insertTableRowsOrColumns = createAction({
   displayName: 'Insert Table Rows or Columns',
   description: 'Add rows or columns to a table, optionally filling one new row or column.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Add 1-20 empty rows (Dimension ROW) or columns (COLUMN) to an existing table so that the first new one sits at Position (1-based; leave empty to add at the end), and optionally fill a single new row/column from Values in the same call. Use it to append a data row ("add EMEA, 12, 15"); use Set Element Text to change existing cells. The table objectId comes from Create Table or List Slide Elements. Not idempotent: each call adds more rows or columns.',
     idempotent: false,

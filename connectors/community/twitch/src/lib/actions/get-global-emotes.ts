@@ -10,7 +10,7 @@ export const getGlobalEmotes = createAction({
   description: 'List the emotes available in every Twitch chat.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List Twitch global emotes, which every user can use in any chat. Returns emotes[] with id, name, images {url_1x,url_2x,url_4x}, format, scale and theme_mode, plus template (the URL template for other sizes/formats).',
     idempotent: true,

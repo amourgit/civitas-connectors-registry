@@ -12,7 +12,7 @@ export const cloudinaryDeleteMetadataField = createAction({
   description: 'Deletes a structured metadata field and its values on all assets.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a structured metadata field definition by external_id, removing its values from every asset. Irreversible.',
     idempotent: false,
   },

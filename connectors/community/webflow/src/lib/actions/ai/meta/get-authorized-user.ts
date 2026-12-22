@@ -12,7 +12,7 @@ export const getAuthorizedUserAction = createAction({
 	description: 'Gets the Webflow user who authorized this connection.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the id, email and name of the Webflow user who authorized this connection. Use it to confirm which account the connection acts as.',
 		idempotent: true,

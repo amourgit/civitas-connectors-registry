@@ -16,7 +16,7 @@ export const googleTasksUpdateTaskAction = createAction({
   displayName: 'Update Task',
   description: 'Edit an existing task — title, notes, due date, or status.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edit an existing task\'s title, notes, due date, or status (e.g. rename, change due date, reopen). Partial update — only provided fields change. Not idempotent (use Mark Task Complete for the common complete case).',
     idempotent: false,

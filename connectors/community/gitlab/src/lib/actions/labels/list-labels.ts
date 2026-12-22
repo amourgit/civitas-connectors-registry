@@ -12,7 +12,7 @@ export const listLabelsAction = createAction({
   description: 'Lists the labels of a project, one page at a time.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the labels available in a GitLab project, including labels inherited from parent groups unless Include Group Labels is no, with optional name search. Returns one page plus nextPage/hasMore. Use to check a label exists before Create Label or Update Issue.',
     idempotent: true,
   },

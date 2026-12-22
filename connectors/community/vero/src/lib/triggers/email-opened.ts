@@ -9,7 +9,7 @@ export const emailOpened = createTrigger({
   name: 'emailOpened',
   displayName: 'Email Opened',
   description: 'Triggered when an email is opened',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a recipient opens an email sent through Vero, representing an open/read engagement event for a specific user and campaign.',
   },

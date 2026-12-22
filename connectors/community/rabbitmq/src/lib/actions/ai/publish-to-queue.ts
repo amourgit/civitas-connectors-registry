@@ -10,7 +10,7 @@ export const publishToQueue = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: publishOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Publishes one message straight onto an existing RabbitMQ queue through the default exchange, and waits for the broker to confirm it. Use Publish to Exchange instead when the message should be routed by an exchange and routing key. Use Get Queue Info or List Queues first if the queue name is unknown; the call fails if the queue does not exist. Not idempotent: every call adds a new message.',
     idempotent: false,

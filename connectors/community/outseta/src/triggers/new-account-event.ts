@@ -9,7 +9,7 @@ export const newAccountEventTrigger = createTrigger({
   displayName: 'New Account Event',
   description: 'Triggers on account-scoped events (lifecycle, stage, billing, subscription, invoice).',
   type: TriggerStrategy.WEBHOOK,
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires on any account-scoped Outseta event (account lifecycle, stage change, billing, subscription, invoice). Each webhook delivers one Account object; the specific event\'s details are nested in its ActivityEventData.',
   },

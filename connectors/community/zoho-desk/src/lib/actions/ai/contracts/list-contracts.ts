@@ -15,7 +15,7 @@ export const zohoDeskListContractsAction = createAction({
 	description: 'Lists support contracts.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists support contracts, optionally for one account, by name, owner or department. Page with From and Limit.',
 		idempotent: true,

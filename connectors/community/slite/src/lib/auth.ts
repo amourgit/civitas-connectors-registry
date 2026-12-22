@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { sliteApi } from './common/client';
 
@@ -11,7 +11,7 @@ const markdownDescription = `
 4. Copy the key (it is shown only once) and paste it here.
 `;
 
-export const sliteAuth = PieceAuth.SecretText({
+export const sliteAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: markdownDescription,
   required: true,

@@ -14,7 +14,7 @@ export const getNotebookFromWebUrlAction = createAction({
   description: 'Gets a OneNote notebook from its web URL.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Resolves a OneNote notebook web URL (the oneNoteWebUrl a link or Get Recent Notebooks gives) to the notebook with its ID, so other actions can use it. Work or school accounts only.',
     idempotent: true,

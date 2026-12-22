@@ -12,7 +12,7 @@ export const createBulkQueryJob = createAction({
 	displayName: 'Create Bulk Query Job',
 	description: 'Start a Bulk API 2.0 query job for large SOQL exports.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Starts an asynchronous Bulk API 2.0 SOQL query and returns the job id immediately. Poll Get Bulk Query Job until JobComplete, then page through rows with Get Bulk Query Results. Use it for exports of many thousands of rows; for small result sets use the regular SOQL query action. queryAll also returns deleted and archived records. Starts a new job every call.',
 		idempotent: false,

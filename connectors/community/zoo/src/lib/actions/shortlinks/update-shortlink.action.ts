@@ -8,7 +8,7 @@ export const updateShortlinkAction = createAction({
   displayName: 'Update Shortlink',
   description: 'Update an existing shortlink',
   audience: 'both',
-  aiMetadata: { description: 'Change the destination URL of an existing Zoo shortlink, identified by its key. Idempotent: re-applying the same key and URL leaves the shortlink unchanged. Use the create shortlink action to make a new one instead.', idempotent: true },
+  usageHints: { description: 'Change the destination URL of an existing Zoo shortlink, identified by its key. Idempotent: re-applying the same key and URL leaves the shortlink unchanged. Use the create shortlink action to make a new one instead.', idempotent: true },
   auth: zooAuth,
   // category: 'Shortlinks',
   props: {

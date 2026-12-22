@@ -10,7 +10,7 @@ export const searchAccounts = createAction({
 	displayName: 'Search Accounts',
 	description: 'Find accounts by name, industry, type, location or owner.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Finds Salesforce Accounts matching all the filters you give (name contains, exact industry, type, billing city/country, owner id), newest-modified first; with no filters it lists recent accounts. Use it to get an account id before Update Account or to link contacts and opportunities; for arbitrary conditions use a SOQL query action instead. Returns at most 200 rows (default 50). Read-only; safe to retry.',
 		idempotent: true,

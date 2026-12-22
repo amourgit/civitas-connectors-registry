@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -13,7 +13,7 @@ import { freshserviceListPages, pollSince, markPollStart, withBoundary } from '.
 import { freshserviceSchemas } from '../common/schemas';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof freshserviceAuth>,
+  CredentialValueForAuthProperty<typeof freshserviceAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -46,7 +46,7 @@ export const updatedTicket = createTrigger({
   outputSchema: freshserviceSchemas.ticket,
   displayName: 'Updated Ticket',
   description: 'Triggers when an existing ticket is updated in Freshservice. Note: newly created tickets may also fire this trigger because their updated_at matches created_at.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an existing ticket is modified in Freshservice (e.g. status, priority, assignment, or content change), representing the latest state of that ticket. Polls every page of records since the last check, by last-updated time across all tickets in the account; note that newly created tickets can also fire this because their updated time initially equals their creation time.',
   },
   props: {},
@@ -74,7 +74,7 @@ export const updatedTicket = createTrigger({
   async onEnable(context) {
     const hadCheckpoint = (await context.store.get<number>('lastPoll')) !== null;
     await pollingHelper.onEnable(polling, context);
-    if (!hadCheckpoint || !context.isRepublish) {
+    if (!hadCheckpoint || !context.isResubscribe) {
       await markPollStart({ store: context.store, epochMs: Number(await context.store.get<number>('lastPoll')) || Date.now() });
     }
   },

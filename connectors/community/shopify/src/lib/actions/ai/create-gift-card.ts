@@ -16,7 +16,7 @@ export const shopifyAiCreateGiftCard = createAction({
   displayName: 'Create Gift Card',
   description: 'Issue a new gift card with an initial balance.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Issues a new gift card with an initial amount and returns it. The full redeemable code is returned ONLY by this call (as gift_card_code); every later read shows just the last characters, so hand the code to whoever needs it now. Leave code empty to let Shopify generate a random 16-character code. Optionally assign it to a customer, set an expiry date and an internal note, or schedule a notification email to a recipient customer with a message. Each call issues another gift card with real store value, so do not repeat it after a success (also when the output has a warning: the card exists and gift_card_code holds its code). Plan availability of gift cards is to be confirmed on the store. Needs the write_gift_cards access scope.',
     idempotent: false,

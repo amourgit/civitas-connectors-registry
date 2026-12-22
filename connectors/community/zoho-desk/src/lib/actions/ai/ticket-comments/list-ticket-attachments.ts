@@ -14,7 +14,7 @@ export const zohoDeskListTicketAttachmentsAction = createAction({
 	description: 'Lists the files attached to a ticket.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the files attached directly to one ticket, with name, size and download link (`href`).',
 		idempotent: true,

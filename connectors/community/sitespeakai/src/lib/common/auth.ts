@@ -1,8 +1,8 @@
-import { PieceAuth } from "@civitas/connector-sdk";
+import { ConnectorAuth } from "@civitas/connector-sdk";
 import { makeRequest } from "./client";
 import { HttpMethod } from "@civitas/connector-common";
 
-export const SiteSpeakAuth = PieceAuth.SecretText({
+export const SiteSpeakAuth = ConnectorAuth.SecretText({
     displayName: 'SiteSpeakAI API Key',
     description: `**Enter your SiteSpeakAI API Key.**
 ---

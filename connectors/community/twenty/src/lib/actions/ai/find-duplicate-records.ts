@@ -13,7 +13,7 @@ export const findDuplicateRecordsAction = createAction({
 	description: 'Finds likely duplicates of existing records or of candidate record data.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Finds records that Twenty's duplicate rules (e.g. same email, domain or name) consider duplicates, either of existing records (Record IDs) or of candidate data before creating it (Records). Pass exactly one of the two. Returns one result per input, in order. Use before Create Record to avoid duplicates, or before Merge Records.",
 		idempotent: true,

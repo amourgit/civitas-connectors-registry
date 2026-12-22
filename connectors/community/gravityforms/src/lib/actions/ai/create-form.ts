@@ -13,7 +13,7 @@ export const createFormAction = createAction({
   description: 'Creates a form with the given title and fields.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new form. Fields are Gravity Forms Field Objects, e.g. [{"id":1,"type":"text","label":"Name"}]; copy the shape from Get Form on an existing form. Not idempotent: each call creates another form.',
     idempotent: false,

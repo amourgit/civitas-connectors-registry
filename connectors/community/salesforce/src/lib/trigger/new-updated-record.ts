@@ -4,7 +4,7 @@ import {
   pollingHelper,
 } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   Property,
   TriggerStrategy,
   createTrigger,
@@ -22,7 +22,7 @@ export const newOrUpdatedRecord = createTrigger({
   classification: 'READ',
   displayName: 'New or Updated Record',
   description: 'Fires when a record of the chosen object is created or changed.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires whenever a record of the selected Salesforce object is created or updated, detected by polling for records whose LastModifiedDate is later than the last poll. Each event emits all fields of the changed record. An optional SOQL where-clause condition can further filter which records trigger the event.',
   },
   outputSchema: newRecordTriggerOutputSchema,
@@ -41,7 +41,7 @@ export const newOrUpdatedRecord = createTrigger({
     return await pollingHelper.test(polling, ctx);
   },
   async onEnable(ctx) {
-    await salesforcePolling.resetScanCursor({ store: ctx.store, isRepublish: ctx.isRepublish });
+    await salesforcePolling.resetScanCursor({ store: ctx.store, isResubscribe: ctx.isResubscribe });
     await pollingHelper.onEnable(polling, ctx);
   },
   async onDisable(ctx) {
@@ -53,7 +53,7 @@ export const newOrUpdatedRecord = createTrigger({
 });
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof salesforceAuth>,
+  CredentialValueForAuthProperty<typeof salesforceAuth>,
   { object: string | undefined; conditions: string | undefined }
 > = {
   strategy: DedupeStrategy.TIMEBASED,

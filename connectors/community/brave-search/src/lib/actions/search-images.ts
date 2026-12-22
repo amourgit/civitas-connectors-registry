@@ -10,7 +10,7 @@ export const searchImagesAction = createAction({
   displayName: 'Search Images',
   description: 'Find images with Brave Image Search.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches images with Brave Image Search: pictures of people, places, things, design ideas or art inspiration. Returns results with title, url (page hosting the image), source, image_url (full image), thumbnail_url, width, height and confidence, plus count and might_be_offensive. count 1-200 (default 50); image search has no paging, so raise count for more, and Brave may return fewer than asked. safesearch is off or strict only (default strict). Read-only; one billed Brave request per call.',
     idempotent: true,

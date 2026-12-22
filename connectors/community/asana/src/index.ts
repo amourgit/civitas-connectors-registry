@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { asanaCreateTaskAction } from './lib/actions/create-task';
 import { asanaGetCurrentUserAction } from './lib/actions/ai/get-current-user';
 import { asanaListWorkspacesAction } from './lib/actions/ai/list-workspaces';
@@ -128,12 +128,11 @@ import { asanaListCustomTypesAction } from './lib/actions/ai/list-custom-types';
 import { asanaUpdateUserAction } from './lib/actions/ai/update-user';
 import { asanaAuth } from './lib/auth';
 
-export const asana = createPiece({
+export const asana = createConnector({
   displayName: 'Asana',
   description: "Work management platform designed to help teams organize, track, and manage their work.",
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/asana.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ["ShayPunter","kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
   auth: asanaAuth,
   actions: [

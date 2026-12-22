@@ -4,7 +4,7 @@ export const newCommentTrigger = createCannyTrigger({
   name: 'new_comment',
   displayName: 'New Comment',
   description: 'Triggers when a new comment is created on a post.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new comment is added to any Canny post, delivering the comment along with its author and parent post. Use to react to discussion activity on feedback.',
   },

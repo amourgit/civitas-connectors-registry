@@ -21,7 +21,7 @@ export const createHiddenRenderLinkAction = createAction({
 	description: 'Builds a signed render link that looks like a static file URL.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Builds a signed, static-looking render link for a template with the given element values, for embedding in public pages or emails. It sends no request; the template renders, and uses render credits, each time the link is opened. Use Render Template instead to render now and get the file URL.',
 		idempotent: true,

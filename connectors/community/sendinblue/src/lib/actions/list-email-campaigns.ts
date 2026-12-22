@@ -12,7 +12,7 @@ export const listEmailCampaigns = createAction({
 	displayName: 'List Email Campaigns',
 	description: 'List email campaigns in the Brevo account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists Brevo email campaigns with optional filters by type, status and date range, returning each campaign id, name, status and subject. Use this to resolve a campaign name to the numeric id that Get Email Campaign, Update Email Campaign and Send Email Campaign Now require. Start Date and End Date only narrow results when Status is "Sent" or left empty. Read-only and idempotent.',
 		idempotent: true,

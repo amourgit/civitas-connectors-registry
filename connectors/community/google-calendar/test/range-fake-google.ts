@@ -1,5 +1,5 @@
 import { HttpError, HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType, Store } from '@civitas/connector-sdk';
+import { CredentialType, Store } from '@civitas/connector-sdk';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
@@ -111,7 +111,7 @@ export function setNow({ iso }: { iso: string }): void {
 }
 
 export const fakeAuth = {
-  type: AppConnectionType.OAUTH2,
+  type: CredentialType.OAUTH2,
   access_token: 'token-123',
   data: {},
 };

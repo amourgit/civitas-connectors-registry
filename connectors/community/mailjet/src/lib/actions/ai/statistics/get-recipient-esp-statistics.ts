@@ -12,7 +12,7 @@ export const mailjetGetRecipientEspStatisticsAction = createAction({
 	description: 'Gets campaign statistics per mailbox provider.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets delivered, opened, clicked and bounced counts of a campaign per recipient mailbox provider (Gmail, Outlook, ...).',
 		idempotent: true,

@@ -1,4 +1,4 @@
-import type { AppConnectionType } from '@civitas/connector-sdk';
+import type { CredentialType } from '@civitas/connector-sdk';
 
 export type {
   Attachment,
@@ -15,9 +15,7 @@ export type {
 
 export type OutlookCalendarAuthValue = {
   type:
-    | AppConnectionType.OAUTH2
-    | AppConnectionType.CLOUD_OAUTH2
-    | AppConnectionType.PLATFORM_OAUTH2;
+    | CredentialType.OAUTH2;
   access_token: string;
   props?: { cloud?: string | null };
 };

@@ -11,7 +11,7 @@ export const updateBillAction = createAction({
   description: 'Update header fields on an existing AP bill. Empty fields are left unchanged; lines are not changed.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates header fields on an existing Sage Intacct AP bill with PATCH, sending only the fields you fill; empty fields keep their current values. bill_key is the bill record key (from Find Bill), not the bill number. Fields: bill_date and due_date (strict YYYY-MM-DD), bill_number, reference_number, description. Lines cannot be changed here. Returns the saved bill. Idempotent: repeating the same update leaves the same values.',
     idempotent: true,

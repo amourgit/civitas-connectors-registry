@@ -11,7 +11,7 @@ export const githubUpdateIssueAiAction = createAction({
   displayName: 'Update Issue (Agent)',
   description: 'Edits an existing issue, including closing or reopening it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edits an existing issue (PATCH /repos/{owner}/{repo}/issues/{issue_number}), setting only the fields you provide — title, body, state (open/closed) with state_reason, milestone (set Clear Milestone to remove it), labels, or assignees. Use to modify, close, or reopen an issue (no separate close action). Labels and assignees here REPLACE the existing set; use Add Labels to Issue / Add Assignees to Issue to append. Leaving Labels or Assignees out, or passing an empty list, keeps the current ones; set Clear Labels / Clear Assignees to remove them all. Idempotent: applying the same field values again leaves the issue in the same state.',
     idempotent: true,

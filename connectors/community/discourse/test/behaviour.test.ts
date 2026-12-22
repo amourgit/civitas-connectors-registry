@@ -248,30 +248,30 @@ describe('metadata', () => {
     const count = (audience: string) => actions.filter((action) => action.audience === audience).length;
     expect({ human: count('human'), both: count('both'), ai: count('ai') }).toEqual({ human: 4, both: 1, ai: 51 });
   });
-  it('every action has classification, aiMetadata and an outputSchema', () => {
+  it('every action has classification, usageHints and an outputSchema', () => {
     for (const action of actions) {
       expect(['READ', 'SEARCH', 'WRITE', 'DESTRUCTIVE'], action.name).toContain(action.classification);
-      expect(action.aiMetadata?.description?.length ?? 0, action.name).toBeGreaterThan(40);
-      expect(typeof action.aiMetadata?.idempotent, action.name).toBe('boolean');
+      expect(action.usageHints?.description?.length ?? 0, action.name).toBeGreaterThan(40);
+      expect(typeof action.usageHints?.idempotent, action.name).toBe('boolean');
       expect(action.outputSchema?.fields.length ?? 0, action.name).toBeGreaterThan(0);
     }
   });
-  it('every trigger is READ with aiMetadata and outputSchema', () => {
+  it('every trigger is READ with usageHints and outputSchema', () => {
     const triggers = Object.values(discourse.triggers());
     expect(triggers).toHaveLength(5);
     for (const trigger of triggers) {
       expect(trigger.classification).toBe('READ');
-      expect(trigger.aiMetadata?.description).toBeTruthy();
+      expect(trigger.usageHints?.description).toBeTruthy();
       expect(trigger.outputSchema?.fields.length ?? 0).toBeGreaterThan(0);
     }
   });
   it('email-sending and moderation actions warn the agent', () => {
     const all = discourse.actions();
     for (const name of ['create_invite', 'invite_to_topic', 'create_user']) {
-      expect(all[name].aiMetadata?.description).toMatch(/email/i);
+      expect(all[name].usageHints?.description).toMatch(/email/i);
     }
     for (const name of ['suspend_user', 'silence_user', 'deactivate_user', 'log_out_user', 'delete_topic', 'delete_post', 'remove_group_members']) {
-      expect(all[name].aiMetadata?.description).toMatch(/explicit|clearly/i);
+      expect(all[name].usageHints?.description).toMatch(/explicit|clearly/i);
     }
   });
 });

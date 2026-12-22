@@ -1,10 +1,10 @@
 import { httpClient, HttpError, HttpMethod } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import FormData from 'form-data';
 import { elevenlabsAuth } from './auth';
 import { getApiKey, getRegionApiUrl } from './common';
 
-type ElevenlabsAuth = AppConnectionValueForAuthProperty<typeof elevenlabsAuth>;
+type ElevenlabsAuth = CredentialValueForAuthProperty<typeof elevenlabsAuth>;
 
 type QueryValue = string | number | boolean | undefined | null;
 

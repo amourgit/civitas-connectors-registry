@@ -14,7 +14,7 @@ export const updateProjectAction = createAction({
 	description: 'Updates or archives a project.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates a project name, client, color, note, billable or public flag, or archives / unarchives it. Only the fields you set change: the action reads the project and sends the rest back unchanged. Archiving is required before Delete Project.',
 		idempotent: true,

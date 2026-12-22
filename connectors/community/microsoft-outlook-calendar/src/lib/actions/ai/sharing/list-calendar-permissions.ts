@@ -16,7 +16,7 @@ export const outlookCalendarListCalendarPermissionsAction = createAction({
   description: 'Lists who a calendar is shared with or delegated to.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the share recipients and delegates of a calendar, each with its permission ID, email address and role. Use it to find the permission ID that Get, Update and Delete Calendar Permission take; Calendar ID comes from List Calendars or Get Calendar. Returns @odata.nextLink when more pages exist; pass it as Page URL.',
     idempotent: true,

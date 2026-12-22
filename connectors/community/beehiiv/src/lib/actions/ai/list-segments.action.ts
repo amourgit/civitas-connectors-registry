@@ -11,7 +11,7 @@ export const listSegmentsAiAction = createAction({
 	displayName: 'List Segments',
 	description: 'Lists the subscriber segments of a publication.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the subscriber segments of a beehiiv publication with type, status and member count. Use a segment ID with "List Segment Members". Read-only.',
 		idempotent: true,

@@ -1,9 +1,9 @@
-import { AppConnectionValueForAuthProperty, createAction, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, createAction, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { fountainAuth } from '../auth';
 import { getAuthHeaders, getApiUrl } from '../common/auth';
 
-async function getApplicantsDropdown(auth: AppConnectionValueForAuthProperty<typeof fountainAuth>): Promise<{ label: string; value: string }[]> {
+async function getApplicantsDropdown(auth: CredentialValueForAuthProperty<typeof fountainAuth>): Promise<{ label: string; value: string }[]> {
   try {
     const response = await httpClient.sendRequest({
       method: HttpMethod.GET,
@@ -28,7 +28,7 @@ export const fountainDeleteApplicant = createAction({
   displayName: 'Delete Applicant',
   description: 'Delete an applicant by their ID',
   audience: 'both',
-  aiMetadata: { description: 'Permanently deletes an applicant from Fountain by their applicant ID. Use to remove a candidate from the system. Idempotent in effect: once the applicant is gone, repeating the call has no further effect, though it is a destructive mutation.', idempotent: true },
+  usageHints: { description: 'Permanently deletes an applicant from Fountain by their applicant ID. Use to remove a candidate from the system. Idempotent in effect: once the applicant is gone, repeating the call has no further effect, though it is a destructive mutation.', idempotent: true },
   props: {
     id: Property.Dropdown({
       auth: fountainAuth,

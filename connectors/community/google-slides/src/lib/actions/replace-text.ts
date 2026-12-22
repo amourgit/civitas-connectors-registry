@@ -13,7 +13,7 @@ export const replaceText = createAction({
   displayName: 'Replace Text',
   description: 'Replace every occurrence of a text in the presentation.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replace every occurrence of a text (for example a {{placeholder}}) in the shapes and tables of a Google Slides presentation, optionally only on chosen slides, and report how many were changed. Use it to fill or fix text in an existing deck; to copy a template and fill all its placeholders in one step use Generate from Template. An empty replacement deletes the matched text. Idempotent: a repeat finds nothing left to replace, unless the replacement itself contains the search text.',
     idempotent: true,

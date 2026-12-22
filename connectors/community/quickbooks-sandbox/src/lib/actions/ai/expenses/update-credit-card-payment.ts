@@ -13,7 +13,7 @@ export const updateCreditCardPaymentAction = createAction({
 	description: 'Changes fields of an existing credit card payment.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you set on one credit card payment (a sparse update); the latest SyncToken is read first. Get the id from List Credit Card Payments and account ids from List Accounts.',
 		idempotent: true,

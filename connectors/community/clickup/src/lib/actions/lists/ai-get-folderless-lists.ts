@@ -10,7 +10,7 @@ export const clickupGetFolderlessLists = createAction({
   classification: 'SEARCH',
   description: 'List the folderless lists directly under a ClickUp space',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read-only: list the lists that sit directly under a ClickUp space (not inside any folder), returning their IDs and names. Use to discover top-level list IDs in a space; for lists inside a folder, use Get Folder Lists instead. Safe to call repeatedly.',
     idempotent: true,

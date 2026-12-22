@@ -11,7 +11,7 @@ export const listBoardsAction = createAction({
   displayName: 'List Boards',
   description: 'Lists boards, optionally filtered by workspace, IDs or state.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List monday.com boards the connected user can access, with their workspace, folder, owners and item count. Use to resolve a board name to the board ID that every item, column and group action needs. Filter by workspace IDs or board IDs; paginate with page and limit. Read-only and safe to retry.',
     idempotent: true,

@@ -12,7 +12,7 @@ const getAnnotation = createAction({
   displayName: 'Get Annotation',
   description: 'Get one annotation by its numeric ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one PostHog annotation by numeric annotation id (from Create Annotation): content, dateMarker, scope and createdAt. Read-only.',
     idempotent: true,
   },

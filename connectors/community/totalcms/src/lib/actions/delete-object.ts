@@ -12,7 +12,7 @@ export const deleteObjectAction = createAction({
   displayName: 'Delete Object',
   description: 'Permanently deletes an object and its files.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one Total CMS object, including its uploaded files. This cannot be undone; a second call fails because the object is gone.',
     idempotent: false,

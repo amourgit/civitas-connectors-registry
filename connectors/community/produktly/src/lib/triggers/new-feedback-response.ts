@@ -5,7 +5,7 @@ import {
   HttpMethod,
 } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   StaticPropsValue,
   TriggerStrategy,
   createTrigger,
@@ -19,7 +19,7 @@ const triggerProps = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof produktlyAuth>,
+  CredentialValueForAuthProperty<typeof produktlyAuth>,
   StaticPropsValue<typeof triggerProps>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -65,7 +65,7 @@ export const newFeedbackResponse = createTrigger({
   name: 'new_feedback_response',
   displayName: 'New Feedback Response',
   description: 'Fires when a user submits a new response to the selected feedback widget.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an end user submits feedback through one selected Produktly feedback widget. Polls that widget on a schedule and emits each new submission, carrying the reaction type and option, any free-text message, the submitter name and email, and the page the feedback came from.',
   },
   props: triggerProps,

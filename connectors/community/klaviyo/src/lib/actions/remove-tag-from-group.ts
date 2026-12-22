@@ -12,7 +12,7 @@ export const removeTagFromGroup = createAction({
   displayName: 'Remove Tag from List or Segment',
   description: 'Remove a tag from lists or segments. The tag itself is kept. Needs a Private API Key connection.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Removes a tag from one or more Klaviyo lists or segments; the tag itself and the groups are kept. Find the tag ID with Find Tag by Name and list or segment IDs with List Lists, Find List by Name or List Segments. Idempotent: removing a tag the group does not have changes nothing. Needs a Private API Key connection; on an OAuth connection it fails without calling Klaviyo.',
     idempotent: true,
   },

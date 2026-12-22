@@ -12,7 +12,7 @@ export const getUserAccountAnalytics = createAction({
   displayName: 'Get Account Analytics',
   description: 'Read performance metrics for the whole account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads profile-wide performance metrics over a date range, such as impressions, engagements, saves and outbound clicks. Use it for an account-level summary; use Get Pin Analytics for one Pin and Get Top Pins for a ranked list. Start and end date are required as YYYY-MM-DD and the range cannot start more than 90 days ago; unlike the Pin endpoint, metrics are optional here and Pinterest returns all of them when none are given. Read-only and idempotent.',
     idempotent: true,

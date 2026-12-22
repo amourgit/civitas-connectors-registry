@@ -11,7 +11,7 @@ export const listImagesAction = createAction({
   displayName: 'List Images',
   description: 'Lists images uploaded to the Typeform account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List images uploaded to the Typeform account, newest first, with each ID, file name and link. Typeform returns them all at once; Limit caps how many are returned. Read-only.',
     idempotent: true,

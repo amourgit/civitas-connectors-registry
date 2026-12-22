@@ -13,7 +13,7 @@ export const raindropParseUrlAction = createAction({
   description: 'Extracts title, excerpt, media and type from any URL without saving it.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a URL and returns what Raindrop.io would parse from it (title, excerpt, cover media, type, canonical link) without saving anything. Use it to preview a page before Create Bookmark; use Check URLs Exist to see whether a URL is already saved. Fails when the URL is unreachable or invalid.',
     idempotent: true,

@@ -19,7 +19,7 @@ export const asanaUpdateCustomFieldAction = createAction({
   displayName: 'Update Custom Field',
   description: 'Change the name, description, number format or notifications of an Asana custom field (paid Asana plans only).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates only the custom field settings you set (name, description, number format, precision, currency, custom label, follower notifications); everything else is left unchanged. The field type can never change, and select options are edited with Create, Update and Reorder Custom Field Enum Option, not here. Locked fields can only be changed by the user who locked them. Needs a paid Asana plan; a free workspace gets a paid-plan error. Setting the same values again converges, so it is safe to retry.',
     idempotent: true,

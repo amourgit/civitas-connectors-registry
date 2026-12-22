@@ -12,7 +12,7 @@ export const askAvian = createAction({
   displayName: 'Ask Avian',
   description: 'Ask Avian anything you want!',
   audience: 'both',
-  aiMetadata: { description: 'Generate a text (or JSON) completion from an Avian language model for a given prompt, choosing the model and sampling parameters (temperature, top_p, penalties, max tokens). Use it for free-form LLM generation, Q&A, or rewriting against Avian. Optionally pass a memory key to persist and continue a conversation across runs. Not idempotent: each call produces a fresh generation and, when a memory key is set, appends to stored chat history.', idempotent: false },
+  usageHints: { description: 'Generate a text (or JSON) completion from an Avian language model for a given prompt, choosing the model and sampling parameters (temperature, top_p, penalties, max tokens). Use it for free-form LLM generation, Q&A, or rewriting against Avian. Optionally pass a memory key to persist and continue a conversation across runs. Not idempotent: each call produces a fresh generation and, when a memory key is set, appends to stored chat history.', idempotent: false },
   props: {
     model: Property.Dropdown({
       auth: avianAuth,
@@ -153,7 +153,7 @@ export const askAvian = createAction({
 
     let messageHistory: any[] | null = [];
     if (memoryKey) {
-      messageHistory = (await store.get(memoryKey, StoreScope.PROJECT)) ?? [];
+      messageHistory = (await store.get(memoryKey, StoreScope.SHARED)) ?? [];
     }
 
     messageHistory.push({
@@ -198,7 +198,7 @@ export const askAvian = createAction({
           messageHistory.length - MAX_HISTORY_MESSAGES
         );
       }
-      await store.put(memoryKey, messageHistory, StoreScope.PROJECT);
+      await store.put(memoryKey, messageHistory, StoreScope.SHARED);
     }
 
     return completion.choices[0].message.content;

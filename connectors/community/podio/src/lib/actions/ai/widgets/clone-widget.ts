@@ -13,7 +13,7 @@ export const cloneWidgetAction = createAction({
   description: 'Copies a widget to a user or space dashboard.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Copies a Podio widget to the bottom of a user or space dashboard and returns the new widget id. The widget id comes from List Widgets; the space id from Get Space, the user id from Get User.',
     idempotent: false,

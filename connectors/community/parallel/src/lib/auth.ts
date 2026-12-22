@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { parallelClient } from './common/client';
 
-export const parallelAuth = PieceAuth.SecretText({
+export const parallelAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: `

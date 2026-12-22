@@ -11,7 +11,7 @@ export const getParagraphs = createAction({
   displayName: 'Get Transcript Paragraphs',
   description: 'Get a transcript split into paragraphs.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the paragraph-level segmentation of an existing transcript, identified by its ID, with per-paragraph text and timestamps. Use this when you need the transcript grouped into paragraphs rather than the raw text or individual sentences. Requires a valid transcript ID; read-only and idempotent.',
     idempotent: true,

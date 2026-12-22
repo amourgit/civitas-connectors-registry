@@ -1,4 +1,4 @@
-import { createAction, Property, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { createAction, Property, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { teamworkAuth } from '../common/auth';
 import { teamworkRequest } from '../common/client';
 import { HttpMethod } from '@civitas/connector-common';
@@ -9,7 +9,7 @@ export const createMilestone = createAction({
 	displayName: 'Create Milestone',
 	description: 'Add a milestone with due date, description, responsible user, etc.',
 	audience: 'both',
-	aiMetadata: { description: 'Creates a milestone in a Teamwork project with a title, deadline, and responsible parties (optionally a description, notify flag, and private flag). Use to set a dated project goal. Requires the project, title, deadline, and at least one responsible party. Not idempotent — each call creates a new milestone.', idempotent: false },
+	usageHints: { description: 'Creates a milestone in a Teamwork project with a title, deadline, and responsible parties (optionally a description, notify flag, and private flag). Use to set a dated project goal. Requires the project, title, deadline, and at least one responsible party. Not idempotent — each call creates a new milestone.', idempotent: false },
 	auth: teamworkAuth,
 	props: {
 		projectId: Property.Dropdown({

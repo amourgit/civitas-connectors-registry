@@ -13,7 +13,7 @@ export const mauticUpdateCampaignAction = createAction({
 	description: 'Updates fields of a Mautic campaign.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates an existing campaign, e.g. to publish or unpublish it. Only the fields given are changed.',
 		idempotent: true,

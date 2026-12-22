@@ -18,7 +18,7 @@ export const newRecord = createTrigger({
   classification: 'READ',
   displayName: 'New Record',
   description: 'Fires when a campaign, ad group, ad, keyword or audience list is created in the selected account (removed records are ignored)',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per newly created record of the chosen type (campaign, ad group, ad, keyword or audience list) in one Google Ads account. Campaigns, ad groups and audience lists are detected by polling for ids above the last one seen; ads and keywords are detected from the account change history (creations from the last 30 days) because their ids repeat across ad groups. Each payload is one GAQL row nested under the resource (for example campaign.id); removed records and updates do not fire.',
   },
@@ -44,13 +44,13 @@ export const newRecord = createTrigger({
   async onEnable(context) {
     const { customerId, resourceType } = context.propsValue;
     const def = googleAdsUtils.resourceDefinition(resourceType);
-    if (context.isRepublish && !isNil(await context.store.get(def.changeEventType ? EVENTS_KEY : LAST_ID_KEY))) {
+    if (context.isResubscribe && !isNil(await context.store.get(def.changeEventType ? EVENTS_KEY : LAST_ID_KEY))) {
       return;
     }
     await saveBaseline({ auth: context.auth, customerId, def, store: context.store });
   },
   async onDisable(context) {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       return;
     }
     await context.store.delete(LAST_ID_KEY);

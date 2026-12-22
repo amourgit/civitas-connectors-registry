@@ -16,7 +16,7 @@ export const stripeListProducts = createAction({
   displayName: 'List Products (Agent)',
   description: 'List Stripe products.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pages through products, newest first, optionally filtered by active status. Use to enumerate the catalog or resolve a product ID; for name matching use Search Products, or Get Product when you have the prod_ ID. Read-only and idempotent.',
     idempotent: true,

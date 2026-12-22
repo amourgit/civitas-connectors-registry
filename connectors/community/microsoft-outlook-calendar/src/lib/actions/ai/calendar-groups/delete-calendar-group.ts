@@ -13,7 +13,7 @@ export const outlookCalendarDeleteCalendarGroupAction = createAction({
   description: 'Deletes a calendar group.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Deletes a calendar group, whose ID comes from List Calendar Groups. The default calendar group can't be deleted.",
     idempotent: false,

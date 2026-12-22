@@ -11,7 +11,7 @@ export const createPdfFromHtmlAction = createAction({
     displayName: 'Creates a PDF from HTML',
     description: 'Render HTML markup into a PDF file.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Render an HTML document (inline CSS and absolute image URLs supported) into a PDF and return it as a file. Pass the HTML source itself, not a web address; use "Creates a PDF file from URL" for live pages. Creates a new file on every call.',
         idempotent: false,

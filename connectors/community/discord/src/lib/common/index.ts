@@ -1,6 +1,6 @@
 import { HttpError, HttpMethod, HttpRequest, HttpResponse, httpClient } from '@civitas/connector-common';
 import { Channel, Guild, Role } from '../common/models';
-import { AppConnectionValueForAuthProperty, Property, isNil, tryCatch } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, Property, isNil, tryCatch } from '@civitas/connector-sdk';
 import { discordAuth } from '../auth';
 
 const MESSAGE_CHANNEL_TYPES = [0, 2, 5, 13];
@@ -174,7 +174,7 @@ async function listAllGuilds({
   auth,
   after,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof discordAuth>;
+  auth: CredentialValueForAuthProperty<typeof discordAuth>;
   after?: string;
 }): Promise<Guild[]> {
   const res = await sendWithRateLimitRetry<Guild[]>({

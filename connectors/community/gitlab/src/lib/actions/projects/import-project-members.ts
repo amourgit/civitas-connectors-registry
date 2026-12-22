@@ -34,7 +34,7 @@ export const importProjectMembersAction = createAction({
   description: 'Copies the members of another project into this project.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Copies the direct members of a source GitLab project into a target project with their roles; the source must be given as a numeric project ID. Members who cannot be added are listed in errors with the reason, and status is error when any failed. Running it again with the same members succeeded unchanged in testing. Requires Maintainer role on the target.',
     idempotent: false,
   },

@@ -13,7 +13,7 @@ export const addAttachmentToIssueAction = createAction({
 	displayName: 'Add Attachment to Issue',
 	description: 'Adds an attachment to an issue.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Upload a file as an attachment on an existing Jira issue, identified by project and issue. Use when a file (image, log, document) needs to be stored on the issue itself rather than referenced in a comment. Not idempotent: re-running uploads a duplicate copy of the same file.',
 		idempotent: false,

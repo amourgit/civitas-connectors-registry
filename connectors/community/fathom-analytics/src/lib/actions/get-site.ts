@@ -11,7 +11,7 @@ export const getSite = createAction({
   description: 'Retrieve details for a specific site by its ID.',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch one Fathom Analytics site by its site ID (e.g. CDBUGS): name, sharing setting, timezone and creation time. Call List Sites first if you only know the site name. Read-only and safe to repeat.',
     idempotent: true,

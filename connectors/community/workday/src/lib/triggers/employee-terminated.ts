@@ -2,7 +2,7 @@ import dayjs from 'dayjs';
 
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import {
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	TriggerStrategy,
 	createTrigger,
 } from '@civitas/connector-sdk';
@@ -12,7 +12,7 @@ import { workdayApi } from '../common/api';
 import { workdayUtils } from '../common/utils';
 
 const polling: Polling<
-	AppConnectionValueForAuthProperty<typeof workdayAuth>,
+	CredentialValueForAuthProperty<typeof workdayAuth>,
 	Record<string, never>
 > = {
 	strategy: DedupeStrategy.TIMEBASED,
@@ -38,7 +38,7 @@ export const employeeTerminatedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Employee Terminated',
 	description: 'Triggers when an employee is terminated in Workday.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires for each worker whose termination is recorded in Workday after the trigger was enabled, detected by polling workers by termination date. Represents an employee offboarding event. Use to drive offboarding workflows (access revocation, notifications).',
 	},

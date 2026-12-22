@@ -1,6 +1,6 @@
-import type { AppConnectionType } from '@civitas/connector-sdk';
+import type { CredentialType } from '@civitas/connector-sdk';
 
-export type FiletopdfAuthValue = { type: AppConnectionType.SECRET_TEXT; secret_text: string };
+export type FiletopdfAuthValue = { type: CredentialType.SECRET_TEXT; secret_text: string };
 
 export type FiletopdfPdfEnvelope = {
   status: string;

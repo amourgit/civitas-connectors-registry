@@ -11,7 +11,7 @@ export const listTagsAction = createAction({
 	displayName: 'List Tags',
 	description: 'Lists or searches tags.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches tags by name, one page at a time. Use it to find the tag ID that Add Tag to Contact (AI), Remove Tag from Contact and List Contacts need; use Create Tag when no tag matches. Read-only and safe to repeat.',
 		idempotent: true,

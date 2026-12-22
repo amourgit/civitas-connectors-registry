@@ -13,7 +13,7 @@ export const cancelCrawl = createAction({
     displayName: 'Cancel Crawl',
     description: 'Stop a running crawl. Pages already scraped stay available.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Stops a running crawl by its ID so no more pages are scraped (and billed); pages already finished stay readable with Get Crawl Results. A cancelled crawl cannot be resumed. If the crawl already finished, it reports cancelled=false with the final status instead of failing, so a retry is safe.',
         idempotent: true,

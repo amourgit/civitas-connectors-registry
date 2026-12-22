@@ -8,7 +8,7 @@ export const getClientList = createAction({
   displayName: 'Get Client List',
   description: 'Find all Clients',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List all clients (customers) registered in the VTEX store master data. Use to enumerate customers. Takes no input; read-only and idempotent.',
     idempotent: true,

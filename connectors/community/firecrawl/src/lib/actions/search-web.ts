@@ -12,7 +12,7 @@ export const searchWeb = createAction({
   description: 'Search the web, news, or images for a query. Optionally include each result page as markdown.',
   audience: 'ai',
   outputSchema: searchWebActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the web, and optionally news and images, for a query; the entry point when you have a query but no URL yet. Set includePageContent to true to also get each result page as markdown in the same call instead of following up with Scrape URL (each page uses scrape credits). Read-only, so repeating the call is safe.',
     idempotent: true,

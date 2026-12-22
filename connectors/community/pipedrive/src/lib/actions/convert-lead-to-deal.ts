@@ -12,7 +12,7 @@ export const convertLeadToDealAction = createAction({
 	displayName: 'Convert Lead to Deal',
 	description: 'Starts converting a lead into a deal.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Starts an asynchronous conversion of a lead into a deal and returns a conversion_id, not the deal. The new deal_id comes from Get Lead Conversion Status (call it with the lead ID and conversion_id until status is completed). On success Pipedrive deletes the lead. Set Stage ID or Pipeline ID, not both (Pipedrive ignores the pipeline when a stage is given); leave both empty to let Pipedrive pick the placement. Not safe to retry: poll the status instead of calling this again.',
 		idempotent: false,

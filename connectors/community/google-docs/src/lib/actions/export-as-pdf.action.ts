@@ -12,7 +12,7 @@ export const exportAsPdf = createAction({
 	displayName: 'Export as PDF',
 	description: 'Export a Google Docs document as a PDF file.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Exports a Google Docs document as a PDF and returns the file for use in later steps (e.g. sending via email or uploading to storage). Uses the Drive export endpoint, so the document must not exceed the Drive 10 MB export limit. Read-only and idempotent — it never modifies the document.',
 		idempotent: true,

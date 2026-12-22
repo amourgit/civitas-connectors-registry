@@ -9,7 +9,7 @@ export const newSubtask = createTrigger({
   name: 'new_subtask_created',
   displayName: 'New Subtask Created',
   description: 'Triggers when a subtask is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a subtask is created in Wrike, registered via a webhook on the TaskCreated event and kept only when the new task has a parent task; can be scoped to a single parent task so it only fires for subtasks added beneath it.',
   },
   classification: 'READ',

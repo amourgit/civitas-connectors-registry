@@ -12,7 +12,7 @@ export const getLeadByIdAction = createAction({
   displayName: 'Get Lead by ID',
   description: 'Get one lead by its numeric ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the full record of one lead (contact, company, verification, list, custom attributes) by numeric lead ID from Search Leads or Create Lead. Fails with "not found" for an unknown ID. Uses no credits. Read-only and idempotent.',
     idempotent: true,

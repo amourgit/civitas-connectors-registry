@@ -11,7 +11,7 @@ export const memberDeleted = createTrigger({
   classification: 'READ',
   displayName: 'Member Deleted',
   description: 'Triggers when a member is deleted',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a member is removed from the Ghost publication (member.deleted). Payload carries the deleted member record under the previous values.',
   },
   type: TriggerStrategy.WEBHOOK,

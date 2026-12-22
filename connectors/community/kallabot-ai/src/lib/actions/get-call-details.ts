@@ -8,7 +8,7 @@ export const getCallDetailsAction = createAction({
     displayName: 'Get Call Details',
     description: 'Retrieve details of a specific call by call SID.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description: 'Look up the full record of one past or in-progress call by its call SID, including status, duration, cost, recording URL, and transcription. Use it to inspect or report on a known call. Read-only and idempotent.',
         idempotent: true,
     },

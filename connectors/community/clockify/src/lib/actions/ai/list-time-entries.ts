@@ -14,7 +14,7 @@ export const listTimeEntriesAction = createAction({
 	description: "Lists or searches a user's time entries.",
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists one user's time entries in a workspace, newest first, optionally filtered by date range, description, project, task, tags or running state. Defaults to the connected user. Returns one page.",
 		idempotent: true,

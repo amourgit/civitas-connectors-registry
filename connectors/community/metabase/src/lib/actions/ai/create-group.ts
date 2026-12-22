@@ -11,7 +11,7 @@ export const createGroupAction = createAction({
   description: 'Create a permission group.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a permission group. Fails if a group with the same name exists. Needs an admin key.',
     idempotent: false,

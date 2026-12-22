@@ -10,7 +10,7 @@ export const findSupplierAction = createAction({
 	displayName: 'Find Supplier',
 	description: 'Finds a supplier by ID in Workday using WQL.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Looks up a single supplier by its ID via a Workday Query Language (WQL) query against the suppliers dataset, returning the supplier and its name. Use to resolve or verify a supplier when you already have its ID. Read-only and idempotent.',
 		idempotent: true,

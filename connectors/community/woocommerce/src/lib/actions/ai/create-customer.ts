@@ -11,7 +11,7 @@ export const wooAiCreateCustomer = createAction({
   displayName: 'Create Customer',
   description: 'Create a customer account. Only the email is required.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a customer account (a WordPress user with the customer role); only the email is required. Check list_customers by email first, because an email that is already registered is rejected. Username and password are generated when the store settings allow it, otherwise a password must be given; the store may email the new customer their account details.',
     idempotent: false,

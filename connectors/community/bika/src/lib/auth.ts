@@ -1,7 +1,7 @@
-import { AppConnectionValueForAuthProperty, PieceAuth } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, ConnectorAuth } from '@civitas/connector-sdk';
 import { BikaApiError, bikaClient } from './common/client';
 
-export const BikaAuth = PieceAuth.CustomAuth({
+export const BikaAuth = ConnectorAuth.CustomAuth({
   required: true,
   description: `Connect Bika.ai with a personal API token.
 
@@ -12,7 +12,7 @@ export const BikaAuth = PieceAuth.CustomAuth({
 
 The token can reach every space your Bika user belongs to. On the Free plan each space allows 100 API requests a month.`,
   props: {
-    token: PieceAuth.SecretText({
+    token: ConnectorAuth.SecretText({
       displayName: 'Token',
       description: 'The API token from Bika (My Settings > Developer).',
       required: true,
@@ -31,4 +31,4 @@ The token can reach every space your Bika user belongs to. On the Free plan each
   },
 });
 
-export type BikaConnection = AppConnectionValueForAuthProperty<typeof BikaAuth>;
+export type BikaConnection = CredentialValueForAuthProperty<typeof BikaAuth>;

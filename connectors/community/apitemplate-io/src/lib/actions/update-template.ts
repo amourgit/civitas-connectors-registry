@@ -13,7 +13,7 @@ export const updateTemplate = createAction({
   displayName: 'Update Template',
   description: 'Updates the HTML body, CSS, or settings of a PDF template.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates the HTML body, CSS, and/or print settings of an existing PDF template, identified by its template ID (get one from list-templates). Any field left empty leaves the current value unchanged. This is an experimental vendor endpoint limited to PDF templates and may not be available on every account. Update-to-state, idempotent.',
     idempotent: true,

@@ -20,7 +20,7 @@ export const shopifyAiListCarrierServices = createAction({
   displayName: 'List Carrier Services',
   description: 'List the carrier-calculated shipping rate services set up on the store.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the carrier services that provide live shipping rates at checkout (apps or carriers that Shopify calls for rates), with name, whether active, callback URL and whether they support service discovery. Carrier-calculated rates need the Advanced plan or higher (or a development store), so the list is often empty on smaller plans. Optionally filter with search syntax such as "active:true". Paged: pass end_cursor back as the cursor while has_next_page is true. Needs the read_shipping access scope. Read-only.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const listTagsAction = createAction({
   description: 'List the contact tags in your SendFox account',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of contact tags with their IDs, names, colors and contact counts. Use it to find a tag ID for Get Tag or Add Tag to Contact.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const getAggregatePostStatsAiAction = createAction({
 	displayName: 'Get Aggregate Post Stats',
 	description: 'Gets combined email and web stats across the posts of a publication.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets combined email (recipients, opens, clicks, unsubscribes) and web (views, clicks) stats summed over all beehiiv posts that match the filters. Use it for totals; use "Get Post" with stats for one post. Read-only.',
 		idempotent: true,

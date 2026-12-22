@@ -11,7 +11,7 @@ export const listDocumentParserTemplates = createAction({
 	description: 'List the Document Parser templates on your PDF.co account.',
 	audience: 'both',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every Document Parser template (built-in system ones such as "Invoice Parser" and your own) with ID, title, type and description. Use to find the template ID for Parse Document with Template. Costs 2 credits per call. Read-only and idempotent.',
 		idempotent: true,

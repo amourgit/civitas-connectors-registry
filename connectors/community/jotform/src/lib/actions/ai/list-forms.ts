@@ -12,7 +12,7 @@ export const listForms = createAction({
   displayName: 'List Forms',
   description: 'List the forms owned by the connected account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists forms owned by the connected account, each with its form ID, title and status. Use the returned form ID with other form and submission actions.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const getDocumentAi = createAction({
   displayName: 'Get Document (AI)',
   description: 'Gets the details of a document by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get one PandaDoc document by ID: status, dates, recipients (with who has completed), fields with values, tokens, tags, metadata and totals. Use it to check whether a document is ready, sent or signed. Read-only.',
     idempotent: true,

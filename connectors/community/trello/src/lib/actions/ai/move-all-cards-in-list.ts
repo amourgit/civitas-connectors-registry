@@ -15,7 +15,7 @@ export const moveAllCardsInList = createAction({
   displayName: 'Move All Cards In List (Agent)',
   description: 'Move every card from one Trello list to another.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves every card from a source list to a destination list (e.g. clear a "Done" column into an "Archive" list). Obtain board_id from List Boards and both list ids from List Lists; the destination list must be on the given board. This is a bulk mutation, so it is not idempotent.',
     idempotent: false,

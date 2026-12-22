@@ -1,17 +1,17 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import {
-  PieceAuth,
+  ConnectorAuth,
   Property,
-  createPiece,
+  createConnector,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { getContactFromID } from './lib/actions/get-contact-from-id';
 import { getTicketStatus } from './lib/actions/get-ticket-status';
 import { getTickets } from './lib/actions/get-tickets';
 import { getContacts } from './lib/actions/get-contacts';
 import { getAllTicketsByStatus } from './lib/actions/get-all-tickets-by-status';
 
-export const freshdeskAuth = PieceAuth.CustomAuth({
+export const freshdeskAuth = ConnectorAuth.CustomAuth({
   props: {
     base_url: Property.ShortText({
       displayName: 'Base URL',
@@ -28,12 +28,12 @@ export const freshdeskAuth = PieceAuth.CustomAuth({
   required: true,
 });
 
-export const freshdesk = createPiece({
+export const freshdesk = createConnector({
   displayName: 'Freshdesk',
   description: 'Customer support software',
 
   logoUrl: 'https://cdn.activepieces.com/pieces/freshdesk.png',
-  categories: [PieceCategory.CUSTOMER_SUPPORT],
+  categories: [ConnectorCategory.CUSTOMER_SUPPORT],
   authors: ["buttonsbond","kishanprmr","MoShizzle","AbdulTheActivePiecer","abuaboud"],
   auth: freshdeskAuth,
   actions: [

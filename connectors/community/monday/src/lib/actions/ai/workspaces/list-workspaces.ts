@@ -11,7 +11,7 @@ export const listWorkspacesAction = createAction({
   displayName: 'List Workspaces',
   description: 'Lists workspaces.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List monday.com workspaces the connected user can see, with kind (open/closed), state and description. Use to resolve a workspace name to the workspace ID needed by List Boards, Create Board, List Folders and the workspace membership actions. Read-only and safe to retry.',
     idempotent: true,

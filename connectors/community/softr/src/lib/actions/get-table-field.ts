@@ -14,7 +14,7 @@ export const getTableField = createAction({
 	displayName: 'Get Table Field',
 	description: 'Retrieves one field definition of a Softr table.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one column of a Softr table by field ID: name, type, options (such as select choices), read-only and required. To see all columns at once, use Get Table. Read-only.',
 		idempotent: true,

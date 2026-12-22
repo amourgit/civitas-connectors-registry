@@ -12,7 +12,7 @@ export const listSentCampaignsAction = createAction({
   displayName: 'List Sent Campaigns',
   description: 'Returns one page of campaigns a client has sent.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of sent campaigns for a Campaign Monitor client (ID, name, subject, sender, sent date, recipient count, web version links), optionally limited to a sent-date range (To date exclusive) and to campaigns with given tags. The output includes PageNumber, NumberOfPages and TotalNumberOfRecords; request the next Page to read further. Page size is clamped to 10-1000. Read-only and idempotent.',
     idempotent: true,

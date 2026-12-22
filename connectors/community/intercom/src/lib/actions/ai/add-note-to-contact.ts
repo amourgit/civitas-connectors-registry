@@ -13,7 +13,7 @@ export const addNoteToContactAction = createAction({
 	displayName: 'Add Note to Contact (by ID)',
 	description: 'Adds an internal note to a contact by contact ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds an internal note to one contact (user or lead) by Intercom contact ID; only teammates see it. Get the ID from Get Contact or Search Contacts. Use Add Note to Conversation (by ID) to annotate a conversation instead. Each call adds another note, so retries duplicate.',
 		idempotent: false,

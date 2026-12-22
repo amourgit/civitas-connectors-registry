@@ -1,17 +1,16 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { addAnnotationAction } from './lib/actions/add-annotation';
 import { matomoAuth } from './lib/auth';
 
-export const matomo = createPiece({
+export const matomo = createConnector({
   displayName: 'Matomo',
   description: 'Open source alternative to Google Analytics',
 
   auth: matomoAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/matomo.png',
-  categories: [PieceCategory.BUSINESS_INTELLIGENCE],
+  categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   authors: ["joeworkman","kishanprmr","MoShizzle","abuaboud"],
   actions: [
     addAnnotationAction,

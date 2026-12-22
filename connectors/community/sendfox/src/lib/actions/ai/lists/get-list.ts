@@ -13,7 +13,7 @@ export const getListAction = createAction({
   description: 'Get one SendFox contact list',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one contact list by ID with its name, subscriber and unsubscriber counts and average open and click rates. List IDs come from List Lists.',
     idempotent: true,

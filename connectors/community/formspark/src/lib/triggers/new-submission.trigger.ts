@@ -1,6 +1,6 @@
 import {
   createTrigger,
-  PieceAuth,
+  ConnectorAuth,
   Property,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -27,9 +27,9 @@ To set up the trigger for new form submissions, follow these steps:
 export const newSubmissionTrigger = createTrigger({
   name: 'new-submission',
   displayName: 'New Submission',
-  auth: PieceAuth.None(),
+  auth: ConnectorAuth.None(),
   description: 'Triggers when form receives a new submission.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a Formspark form receives a new submission, delivered via webhook. The event represents one completed form submission and carries the submitted field values as its payload.',
   },

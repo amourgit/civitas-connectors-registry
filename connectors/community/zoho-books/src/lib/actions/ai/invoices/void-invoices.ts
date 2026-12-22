@@ -16,7 +16,7 @@ export const voidInvoicesAction = createAction({
   description: 'Marks several Zoho Books invoices as void.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Voids several invoices in one call; voided invoices stay on record but leave receivables. Use Void Invoice for one, and Mark Invoice Draft to reopen a voided invoice.',
     idempotent: false,

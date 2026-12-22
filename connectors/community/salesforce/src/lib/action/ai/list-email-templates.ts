@@ -12,7 +12,7 @@ export const listEmailTemplates = createAction({
 	displayName: 'List Email Templates',
 	description: 'List email templates, optionally filtered by name or folder.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists Salesforce email templates (classic and Lightning) with their folder, type, subject and active flag, filtered by name, folder id or active only. Use it to look up a template id or developer name; it does not send anything, use Send Email Message for that. Returns at most 200 templates per call. Read-only; safe to retry.',
 		idempotent: true,

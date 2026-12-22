@@ -11,7 +11,7 @@ export const clickupUpdateTaskAi = createAction({
   classification: 'WRITE',
   description: 'Update task in a ClickUp workspace and list',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Modify fields of an existing ClickUp task identified by its task ID, including name, description, status, priority, and adding or removing assignees. Pick this to change multiple fields of a task you already have the ID for; for only the status use Set Task Status, and to create a new task use Create Task. Only the fields you supply are changed, so repeating the same update yields the same end state.',
     idempotent: true,

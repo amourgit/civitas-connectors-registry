@@ -119,7 +119,7 @@ export const updateProductAction = createAction({
   displayName: 'Update Product',
   description: 'Updates an existing product in store.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing Quickzu product identified by its product ID; only the provided fields (name, price, category, availability, etc.) are changed. Use to edit a product already in the catalog. Idempotent: repeating with the same input leaves the product in the same state.',
     idempotent: true,

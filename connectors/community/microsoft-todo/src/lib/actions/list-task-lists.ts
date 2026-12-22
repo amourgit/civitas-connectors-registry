@@ -13,7 +13,7 @@ export const listTaskListsAction = createAction({
 	displayName: 'List Task Lists',
 	description: 'Returns a list of all task lists.',
 	audience: 'human',
-	aiMetadata: { description: 'List all of the authenticated user\'s Microsoft To Do task lists, paging through all results. Use to discover available lists or to resolve a list id before creating, reading, or filtering tasks. Takes no input. Read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'List all of the authenticated user\'s Microsoft To Do task lists, paging through all results. Use to discover available lists or to resolve a list id before creating, reading, or filtering tasks. Takes no input. Read-only and idempotent.', idempotent: true },
 	props: {},
 	async run(context) {
 		const { auth } = context;

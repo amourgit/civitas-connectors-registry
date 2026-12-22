@@ -11,7 +11,7 @@ export const listSubscribersAction = createAction({
   description: 'Lists subscribers one page at a time, optionally filtered by status, tags or sign-up date.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists subscribers of a Drip account one page at a time, optionally only those with at least one of the given tags, a status (active by default, unsubscribed, undeliverable or all) or created within a date range. Use to find contacts in a segment; pass the next page number while hasMore is true. Read-only and idempotent.',
     idempotent: true,

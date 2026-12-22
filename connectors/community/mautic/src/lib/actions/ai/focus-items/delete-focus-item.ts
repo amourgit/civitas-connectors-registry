@@ -13,7 +13,7 @@ export const mauticDeleteFocusItemAction = createAction({
 	description: 'Permanently deletes a Mautic focus item.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a focus item. Needs the Focus plugin. Cannot be undone.',
 		idempotent: false,
 	},

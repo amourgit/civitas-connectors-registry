@@ -13,7 +13,7 @@ export const onedriveDownloadItemVersion = createAction({
   audience: 'ai',
   outputSchema: onedriveDownloadItemVersionOutputSchema,
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Download the content of one earlier version of a file without restoring it. Get the version ID from List File Versions and provide the file ID (from Search Files and Folders or List Folder Contents) or a path; OneDrive does not serve the current version this way, so use Download File for the latest content. Read-only and safe to retry.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const searchGoogleLocalServices = createAction({
   displayName: 'Search Google Local Services',
   description: 'Find local-services-ads providers for a service category in a region.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Google Local Services Ads for vetted local service providers (plumbers, electricians, cleaners, and similar trades) matching a query. Requires a Data CID identifying the geographic region; this is an opaque id with no resolver in this piece, so it must be supplied by the caller.',
     idempotent: true,

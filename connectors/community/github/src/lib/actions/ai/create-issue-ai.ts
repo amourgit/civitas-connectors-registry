@@ -11,7 +11,7 @@ export const githubCreateIssueAiAction = createAction({
   displayName: 'Create Issue (Agent)',
   description: 'Opens a new issue in a GitHub repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Opens a new issue in a GitHub repository (POST /repos/{owner}/{repo}/issues) with a title and optional body, labels, and assignees. Resolve owner/repo via List My Repositories or Search Repositories. Not idempotent: each call creates a separate issue even with identical input.',
     idempotent: false,

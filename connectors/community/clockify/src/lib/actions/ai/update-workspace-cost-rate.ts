@@ -13,7 +13,7 @@ export const updateWorkspaceCostRateAction = createAction({
 	description: 'Sets the default cost rate of a workspace.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets the workspace default cost (labour) rate, in cents. Needs workspace admin and a Clockify plan with cost rates (Pro or higher). Returns the updated workspace.',
 		idempotent: true,

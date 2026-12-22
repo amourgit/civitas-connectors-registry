@@ -13,7 +13,7 @@ export const createFlowAction = createAction({
   description: 'Creates a flow on an app that runs effects when an item is created or updated.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Podio flow on an app: when an item is created ("item.create") or one of the given fields is updated ("item.update"), Podio runs the listed effects. Field IDs are required for "item.update" and not allowed for "item.create". Find effect attribute ids with Get Flow Effect Attributes and usable variables with Get Flow Attributes; the app id comes from List Apps or Get App.',
     idempotent: false,

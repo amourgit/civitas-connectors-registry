@@ -12,7 +12,7 @@ export const deleteIssueCommentAction = createAction({
 	displayName: 'Delete Issue Comment',
 	description: 'Deletes a comment from an issue.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a specific comment from a Jira Data Center/Server issue, identified by issue and comment ID. Use to remove a comment that was posted in error. Idempotent on its target — once the comment is gone, the end state is unchanged by repeating.',
 		idempotent: true,

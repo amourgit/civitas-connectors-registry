@@ -12,7 +12,7 @@ export const getDashboardSubscriptionAction = createAction({
   description: 'Get a dashboard subscription by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one dashboard subscription with its cards, channels, schedule and recipients.',
     idempotent: true,

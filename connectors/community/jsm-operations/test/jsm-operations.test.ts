@@ -1,7 +1,7 @@
 import { HttpError, httpClient, HttpMethod } from '@civitas/connector-common';
 import {
-    AppConnectionType,
-    AppConnectionValueForAuthProperty,
+    CredentialType,
+    CredentialValueForAuthProperty,
     createMockActionContext,
     createMockPollingTriggerContext,
     InputPropertyMap,
@@ -36,17 +36,17 @@ const ACCOUNT_BASE = `https://api.atlassian.com/jsm/ops/api/${CLOUD_ID}/v1`;
 const SITE = 'https://acme.atlassian.net';
 
 const ACCOUNT_AUTH: JsmConnection = {
-    type: AppConnectionType.CUSTOM_AUTH,
+    type: CredentialType.CUSTOM_AUTH,
     props: { siteUrl: 'acme.atlassian.net', email: 'ops@acme.com', apiToken: 'tok', cloudId: CLOUD_ID },
 };
 
 const ACCOUNT_AUTH_NO_CLOUD_ID: JsmConnection = {
-    type: AppConnectionType.CUSTOM_AUTH,
+    type: CredentialType.CUSTOM_AUTH,
     props: { siteUrl: 'https://acme.atlassian.net/', email: 'ops@acme.com', apiToken: 'tok', cloudId: undefined },
 };
 
 function keyAuth(host: string): JsmConnection {
-    return { type: AppConnectionType.BASIC_AUTH, username: host, password: FAKE_ALERT_KEY };
+    return { type: CredentialType.BASIC_AUTH, username: host, password: FAKE_ALERT_KEY };
 }
 
 const API_ALERT = {
@@ -866,7 +866,7 @@ describe('Custom API Call', () => {
     };
 
     it('is tagged for humans as an arbitrary write', () => {
-        expect(customApiCallAction).toMatchObject({ classification: 'WRITE', audience: 'human', aiMetadata: { idempotent: false } });
+        expect(customApiCallAction).toMatchObject({ classification: 'WRITE', audience: 'human', usageHints: { idempotent: false } });
     });
 
     it('resolves the Cloud ID before calling a relative path on an account connection', async () => {
@@ -1144,7 +1144,7 @@ describe('output schemas', () => {
     });
 });
 
-type JsmConnection = AppConnectionValueForAuthProperty<typeof jsmOpsAuth>;
+type JsmConnection = CredentialValueForAuthProperty<typeof jsmOpsAuth>;
 
 type Request = {
     method: string;

@@ -12,7 +12,7 @@ export const getContentAction = createAction({
   displayName: 'Get Object',
   description: 'Gets one object (all its fields) from a collection.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Total CMS object with all its fields, given the collection and the object ID. Use it to fetch full content (Find Objects only returns index fields). Read-only and safe to retry.',
     idempotent: true,

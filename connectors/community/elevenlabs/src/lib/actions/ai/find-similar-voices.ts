@@ -13,7 +13,7 @@ export const findSimilarVoices = createAction({
   description: 'Find library voices that sound like an audio sample',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Uploads an audio sample and returns public library voices that sound similar to it. Use to pick a stock voice close to a target speaker. Results carry the ids that Add Shared Voice needs.',
     idempotent: true,
   },

@@ -1,18 +1,17 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { zohoInvoiceAiActions } from './lib/actions/ai';
 import { zohoInvoiceAuth } from './lib/auth';
 import { zohoInvoiceClient } from './lib/common/client';
 import { newInvoiceTrigger } from './lib/triggers/new-invoice';
 
-export const zohoInvoice = createPiece({
+export const zohoInvoice = createConnector({
   displayName: 'Zoho Invoice',
   description: 'Online invoicing software for businesses',
 
   auth: zohoInvoiceAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/zoho-invoice.png',
-  categories: [PieceCategory.ACCOUNTING],
+  categories: [ConnectorCategory.ACCOUNTING],
   authors: ["kishanprmr","MoShizzle","abuaboud"],
   actions: [
     ...zohoInvoiceAiActions,

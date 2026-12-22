@@ -11,7 +11,7 @@ export const updateDatabaseRecord = createAction({
 	displayName: 'Update Database Record',
 	description: 'Updates an existing database record.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes some fields of one existing Softr record by its record ID, using the table field form. Only the given fields change; empty values are skipped, so it cannot clear a field. Safe to retry.',
 		idempotent: true,

@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { createConversationAction } from './lib/actions/create-conversation';
 import { createCustomerAction } from './lib/actions/create-customer';
@@ -10,13 +10,12 @@ import { updateConversationAction } from './lib/actions/update-conversation';
 import { kustomerAuth } from './lib/common/auth';
 import { KUSTOMER_API_BASE_URL, kustomerClient } from './lib/common/client';
 
-export const kustomer = createPiece({
+export const kustomer = createConnector({
   displayName: 'Kustomer',
   description:
     'Create and manage Kustomer customers, conversations, and custom objects.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/kustomer.png',
-  categories: [PieceCategory.CUSTOMER_SUPPORT],
+  categories: [ConnectorCategory.CUSTOMER_SUPPORT],
   authors: ['veri5ied', 'sanket-a11y'],
   auth: kustomerAuth,
   actions: [

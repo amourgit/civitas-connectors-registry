@@ -11,7 +11,7 @@ export const createChannelAiAction = createAction({
   displayName: 'Create Channel',
   description: 'Creates a new public or private channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new public or private Slack channel with the given name. Not idempotent: if a channel with that name already exists Slack returns a name-taken error rather than reusing it, so do not retry blindly. Slack normalizes names (lowercased, spaces become hyphens).',
     idempotent: false,

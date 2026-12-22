@@ -12,7 +12,7 @@ export const updateTaskTextAction = createAction({
   description: 'Changes the title of a task.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces the text (title) of one Podio task. Use Update Task to change several fields at once. The task id comes from List Tasks, List Object Tasks or Create Task.',
     idempotent: true,

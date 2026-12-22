@@ -13,7 +13,7 @@ export const deleteTaskAiAction = createAction({
   description: 'Permanently deletes a Planner task.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Planner task. Cannot be undone; repeating the call fails because the task no longer exists. To close a task instead, use Complete Task.',
     idempotent: false,

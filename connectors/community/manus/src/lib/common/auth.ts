@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod, httpClient } from '@civitas/connector-common';
 
-export const manusAuth = PieceAuth.SecretText({
+export const manusAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Your Manus API key from https://app.manus.ai/settings/api-keys',
   required: true,

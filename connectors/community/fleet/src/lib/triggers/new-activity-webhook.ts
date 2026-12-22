@@ -12,7 +12,7 @@ export const newActivityWebhookTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Activity (Instant)',
   description: 'Real time, but only one flow per Fleet server can use it. Sets itself up in Fleet with an admin token. Can filter by type, actor, host or details.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires in real time once per Fleet audit activity delivered by the Fleet activities webhook, which the flow registers in Fleet (with a generated secret) when turned on; turning on fails if the token is not a global admin, Fleet is managed with GitOps (unless Fleet still has the URL this flow set, turned on, from an earlier turn-on), or another URL is already set; optionally filtered by activity type, actor, host and detail values; non-matching activities start no run. Each payload is one activity with type, actor, timestamp and details; webhook deliveries carry no activity ID.',
   },
@@ -32,10 +32,10 @@ export const newActivityWebhookTrigger = createTrigger({
   sampleData: webhookActivitySampleData,
   async onEnable(context) {
     fleetActivity.buildFieldFilter({ actor: context.propsValue.actor, host: context.propsValue.host, details: context.propsValue.detail_matches });
-    await enableWebhook({ auth: context.auth.props, webhookUrl: context.webhookUrl, isRepublish: context.isRepublish, store: context.store });
+    await enableWebhook({ auth: context.auth.props, webhookUrl: context.webhookUrl, isResubscribe: context.isResubscribe, store: context.store });
   },
   async onDisable(context) {
-    await disableWebhook({ auth: context.auth.props, webhookUrl: context.webhookUrl, isRepublish: context.isRepublish, store: context.store });
+    await disableWebhook({ auth: context.auth.props, webhookUrl: context.webhookUrl, isResubscribe: context.isResubscribe, store: context.store });
   },
   async run(context) {
     const filter = fleetActivity.buildTypeFilter({ selected: context.propsValue.activity_types, other: context.propsValue.other_activity_types });
@@ -63,12 +63,12 @@ export const newActivityWebhook = {
   sampleActivities,
 };
 
-async function enableWebhook({ auth, webhookUrl, isRepublish, store, settleMs }: { auth: FleetCredentials; webhookUrl: string; isRepublish?: boolean; store: Store; settleMs?: number }): Promise<void> {
+async function enableWebhook({ auth, webhookUrl, isResubscribe, store, settleMs }: { auth: FleetCredentials; webhookUrl: string; isResubscribe?: boolean; store: Store; settleMs?: number }): Promise<void> {
   if (fleetActivitiesWebhook.isTestUrl(webhookUrl)) {
     return;
   }
   const registered = await store.get<string>(REGISTERED_URL_KEY);
-  if (isRepublish === true && typeof registered === 'string' && registered.length > 0) {
+  if (isResubscribe === true && typeof registered === 'string' && registered.length > 0) {
     return;
   }
   const stored = await store.get<string>(SECRET_KEY);
@@ -84,8 +84,8 @@ async function enableWebhook({ auth, webhookUrl, isRepublish, store, settleMs }:
   }
 }
 
-async function disableWebhook({ auth, webhookUrl, isRepublish, store }: { auth: FleetCredentials; webhookUrl: string; isRepublish: boolean | undefined; store: Store }): Promise<void> {
-  if (isRepublish === true || fleetActivitiesWebhook.isTestUrl(webhookUrl)) {
+async function disableWebhook({ auth, webhookUrl, isResubscribe, store }: { auth: FleetCredentials; webhookUrl: string; isResubscribe: boolean | undefined; store: Store }): Promise<void> {
+  if (isResubscribe === true || fleetActivitiesWebhook.isTestUrl(webhookUrl)) {
     return;
   }
   const registeredUrl = await store.get<string>(REGISTERED_URL_KEY);
@@ -94,7 +94,7 @@ async function disableWebhook({ auth, webhookUrl, isRepublish, store }: { auth: 
     return;
   }
   await store.delete(REGISTERED_URL_KEY);
-  if (isRepublish === false) {
+  if (isResubscribe === false) {
     return;
   }
   await store.delete(SECRET_KEY);

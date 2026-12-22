@@ -11,7 +11,7 @@ export const getOrderAction = createAction({
   displayName: 'Get Order',
   description: 'Gets one order by ID, with its line items if you want them.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Salla order by its internal order ID (2116149737, not the reference number 41027662 the customer sees), with its line items unless Include Items is off. Use Find Orders to look up an order by reference number, customer or status first, and List Order Items when you only need the items. Read-only and safe to retry; shipments are not included.',
     idempotent: true,

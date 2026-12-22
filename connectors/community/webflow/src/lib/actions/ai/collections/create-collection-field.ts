@@ -13,7 +13,7 @@ export const createCollectionFieldAction = createAction({
 	description: 'Adds a custom field to a CMS collection.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds one custom field to a CMS collection. Option fields need Options; Reference and MultiReference fields need Referenced Collection ID. To add several fields at once, pass them to Create Collection instead. Get the collection id from List Collections.',
 		idempotent: false,

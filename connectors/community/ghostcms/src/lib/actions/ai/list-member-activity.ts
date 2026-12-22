@@ -23,7 +23,7 @@ export const ghostListMemberActivity = createAction({
   displayName: 'List Member Activity',
   description: 'List member activity events such as signups, logins, newsletter changes, email opens and payments.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the newest member activity events, newest first: signups, logins, newsletter subscribe/unsubscribe, email deliveries, opens and clicks, comments, feedback, donations, email address changes and paid subscription changes. Give a Member ID for one member\'s timeline, an Event Type to narrow it, or an NQL filter for anything else. Page back by filtering on data.created_at older than the last event returned.',
     idempotent: true,

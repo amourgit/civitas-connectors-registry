@@ -99,7 +99,7 @@ export const onedriveCustomApiCall = createAction({
   audience: 'human',
   classification: 'WRITE',
   outputSchema: customApiCallOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends any request to Microsoft Graph for the connection cloud (https://graph.microsoft.com or https://graph.microsoft.us) with the connection token, for OneDrive endpoints the other actions do not cover. Paths are relative to /v1.0/me/drive. Returns the status, headers and body. Can change files depending on the method.',
     idempotent: false,

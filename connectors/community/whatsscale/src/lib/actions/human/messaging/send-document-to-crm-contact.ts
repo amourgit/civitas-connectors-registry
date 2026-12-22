@@ -15,7 +15,7 @@ export const sendDocumentToCrmContactAction = createAction({
   displayName: 'Send a Document to a CRM Contact',
   description: 'Send a document to a WhatsScale CRM contact selected from the dropdown.',
   audience: 'human',
-  aiMetadata: { description: 'Sends a document/file to a contact stored in the WhatsScale CRM, identified by CRM contact ID chosen from the dropdown, with an optional display filename and caption. Pick this when the recipient is a managed CRM record; use the plain contact, group, manual-entry, or channel document variants for non-CRM recipients. Takes either a directly downloadable document URL or a file from a previous step. Not idempotent: each call delivers another document.', idempotent: false },
+  usageHints: { description: 'Sends a document/file to a contact stored in the WhatsScale CRM, identified by CRM contact ID chosen from the dropdown, with an optional display filename and caption. Pick this when the recipient is a managed CRM record; use the plain contact, group, manual-entry, or channel document variants for non-CRM recipients. Takes either a directly downloadable document URL or a file from a previous step. Not idempotent: each call delivers another document.', idempotent: false },
   outputSchema: sendMessageResultOutputSchema,
   props: {
     session: whatsscaleProps.session,

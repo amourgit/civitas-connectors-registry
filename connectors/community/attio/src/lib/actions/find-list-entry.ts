@@ -13,7 +13,7 @@ export const findListEntryAction = createAction({
 	displayName: 'Find List Entry',
 	description: 'Finds entries in a list by matching field values.',
 	audience: 'human',
-	aiMetadata: { description: 'Queries the entries of a specific Attio list, returning entries that match the supplied attribute filters; at least one filter is required. Use this to find list entries before updating or referencing them. Read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'Queries the entries of a specific Attio list, returning entries that match the supplied attribute filters; at least one filter is required. Use this to find list entries before updating or referencing them. Read-only and idempotent.', idempotent: true },
 	auth: attioAuth,
 	props: {
 		listId: listIdDropdown({

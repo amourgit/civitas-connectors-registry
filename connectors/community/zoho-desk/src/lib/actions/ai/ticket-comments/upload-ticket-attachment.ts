@@ -14,7 +14,7 @@ export const zohoDeskUploadTicketAttachmentAction = createAction({
 	description: 'Attaches a file to a ticket.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Uploads a file and attaches it to one ticket, private unless Is Public is Yes. Not idempotent: each call adds another copy.',
 		idempotent: false,

@@ -19,7 +19,7 @@ export const listTasksAction = createAction({
 	description: 'Lists TickTick tasks matching project, date, priority, tag, kind and status filters.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Single-call task filter returning at most 200 tasks. Filters: projectIds, startDate/endDate (on the task start date), priority, tag (tasks must have all given tags), kind, status. Use ticktick_search_tasks for keyword search and ticktick_list_completed_tasks to filter on completion time. Read-only.',
 		idempotent: true,

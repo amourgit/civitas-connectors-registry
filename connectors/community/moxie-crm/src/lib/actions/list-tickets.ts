@@ -13,7 +13,7 @@ export const moxieListTicketsAction = createAction({
   displayName: 'List Tickets',
   description: 'List tickets, optionally filtered by client, open state or archived state.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Moxie tickets filtered by any mix of client id, open state and archived state; with no filters it returns every active ticket (archived ones only when Archived is Yes). Use to review open requests for a client or build a support report; use Search Tickets to match by text. Read-only and idempotent.',
     idempotent: true,

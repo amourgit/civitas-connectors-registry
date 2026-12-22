@@ -39,7 +39,7 @@ export const listDocumentsAction = createAction({
   description: 'Lists documents in a mailbox, with filters and paging.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists documents in one Parseur mailbox, newest first unless Ordering says otherwise, filtered by name, status or received date. Use it to find a document ID for Get Document, Reprocess Document, Skip Document, Copy Document or Delete Document. Set Include Result to "true" to also get each document\'s parsed data as a JSON string.',
     idempotent: true,

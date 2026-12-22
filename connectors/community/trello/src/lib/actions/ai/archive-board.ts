@@ -17,7 +17,7 @@ export const archiveBoard = createAction({
   description: 'Close (archive) or reopen a Trello board.',
   audience: 'ai',
   outputSchema: archiveBoardActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Closes (archives, closed=true) or reopens (closed=false) a Trello board identified by board_id. Archiving is recoverable; prefer this over permanently deleting a board. Obtain board_id from List Boards. Setting the same closed state again converges, so it is idempotent.',
     idempotent: true,

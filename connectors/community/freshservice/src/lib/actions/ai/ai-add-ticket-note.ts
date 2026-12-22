@@ -13,7 +13,7 @@ export const aiAddTicketNote = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: freshserviceSchemas.note,
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a note to a Freshservice ticket by numeric ticket id. Notes are private (agents only) unless private is "no". Use Reply to Ticket instead to email the requester. Not idempotent — each call adds another note.',
     idempotent: false,

@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from "@civitas/connector-common";
 
-export const fellowAuth = PieceAuth.CustomAuth({
+export const fellowAuth = ConnectorAuth.CustomAuth({
     required: true,
     props: {
         apiKey: Property.ShortText({

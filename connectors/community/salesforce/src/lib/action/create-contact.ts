@@ -11,7 +11,7 @@ export const createContact = createAction({
     displayName: 'Create Contact',
     description: 'Creates a contact.',
     audience: 'human',
-    aiMetadata: { description: 'Create a new Contact in Salesforce; Last Name is required and the contact can be linked to an existing Account. Not idempotent — calling it twice creates duplicate contacts, so check for an existing match (e.g. via Find Record) first if dedup matters.', idempotent: false },
+    usageHints: { description: 'Create a new Contact in Salesforce; Last Name is required and the contact can be linked to an existing Account. Not idempotent — calling it twice creates duplicate contacts, so check for an existing match (e.g. via Find Record) first if dedup matters.', idempotent: false },
     outputSchema: sobjectCreateResponseOutputSchema,
     propertyGroups: [
         { key: 'name', display: 'section', label: 'Name', icon: 'user', props: ['FirstName', 'LastName'] },

@@ -1,5 +1,5 @@
 import { HttpError, HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType, Store } from '@civitas/connector-sdk';
+import { CredentialType, Store } from '@civitas/connector-sdk';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { calendarEventChanged } from '../src/lib/triggers/calendar-event';
 import { eventCancelled } from '../src/lib/triggers/event-cancelled';
@@ -326,7 +326,7 @@ function searchContext({ store }: { store: Store }): Parameters<typeof newEventM
 function baseContext({ store, propsValue }: { store: Store; propsValue: Record<string, unknown> }) {
   return {
     store,
-    auth: { type: AppConnectionType.OAUTH2, access_token: 'token-123', data: {} },
+    auth: { type: CredentialType.OAUTH2, access_token: 'token-123', data: {} },
     propsValue,
     files: {},
   };

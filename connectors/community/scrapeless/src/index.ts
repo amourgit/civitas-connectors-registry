@@ -1,23 +1,22 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { googleSearchApi } from './lib/actions/google-search-api';
 import { crawlScrapeApi } from './lib/actions/crawl-scrape';
 import { crawlCrawlApi } from './lib/actions/crawl-crawl';
 import { googleTrendsApi } from './lib/actions/google-trends-api';
 import { universalScrapingApi } from './lib/actions/universal-scraping-api';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { scrapelessApiAuth } from './lib/auth';
 
 const scrapelessBaseUrl = 'https://api.scrapeless.com/api/v1';
 
-export const scrapeless = createPiece({
+export const scrapeless = createConnector({
   displayName: 'Scrapeless',
   description:
     'Scrapeless is an all-in-one and highly scalable web scraping toolkit for enterprises and developers.',
   auth: scrapelessApiAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/scrapeless.png',
-  categories:[PieceCategory.PRODUCTIVITY],
+  categories:[ConnectorCategory.PRODUCTIVITY],
   authors: ['sunorains'],
   actions: [
     googleSearchApi,

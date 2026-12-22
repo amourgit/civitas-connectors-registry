@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const veroAuth = PieceAuth.SecretText({
+export const veroAuth = ConnectorAuth.SecretText({
   displayName: 'Auth Token',
   description: 'Vero auth token',
   required: true,

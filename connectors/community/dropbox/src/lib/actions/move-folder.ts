@@ -13,7 +13,7 @@ export const dropboxMoveFolder = createAction({
   classification: 'WRITE',
   description: 'Move or rename a folder',
   audience: 'human',
-  aiMetadata: { description: 'Moves (or renames) the folder at the source path, including its contents, to a new destination path within Dropbox; optionally autorenames on conflict. Use to relocate or rename an entire directory. Not idempotent: after a successful move the source no longer exists, so repeating the call fails or, with autorename, produces a differently named folder.', idempotent: false },
+  usageHints: { description: 'Moves (or renames) the folder at the source path, including its contents, to a new destination path within Dropbox; optionally autorenames on conflict. Use to relocate or rename an entire directory. Not idempotent: after a successful move the source no longer exists, so repeating the call fails or, with autorename, produces a differently named folder.', idempotent: false },
   displayName: 'Move Folder',
   outputSchema: folderMetadataOutputSchema,
   props: {

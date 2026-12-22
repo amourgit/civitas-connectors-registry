@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { formioCommon } from './common/client';
 
-export const formioAuth = PieceAuth.CustomAuth({
+export const formioAuth = ConnectorAuth.CustomAuth({
   description: `Connect to a Form.io project, hosted or self-hosted.
 
 **Project URL** — the URL your forms live under. On a self-hosted server that is usually the host itself, for example \`https://forms.example.gov\`, or the host plus the project name if your deployment uses projects, for example \`https://forms.example.gov/intake\`. On Form.io's cloud it looks like \`https://xyzabc.form.io\`.
@@ -14,7 +14,7 @@ export const formioAuth = PieceAuth.CustomAuth({
       description: 'For example https://forms.example.gov/intake',
       required: true,
     }),
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Sent as the x-token header',
       required: true,

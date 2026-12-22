@@ -15,7 +15,7 @@ export const pineconeUpdateVectorAction = createAction({
 		'Updates the values or metadata of one record, or the metadata of all records matching a filter.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates one record by ID, or every record matching a metadata filter (set exactly one of Vector ID or Filter). Only what you set changes: new dense values, new sparse values, and metadata keys to set (other metadata keys are kept). A filter update can only set metadata.',
 		idempotent: true,

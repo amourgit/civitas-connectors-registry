@@ -13,7 +13,7 @@ export const mauticRemoveContactUtmTagsAction = createAction({
 	description: 'Removes one UTM tag entry from a Mautic contact.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Removes one UTM tag entry from a contact. The UTM id is the id of an entry in the contact's utmtags, from Get Contact.",
 		idempotent: true,

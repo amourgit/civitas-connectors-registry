@@ -10,7 +10,7 @@ export const aiDeleteCampaignAction = createAction({
   displayName: 'Delete Campaign',
   description: 'Permanently delete a SmartLead campaign.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a SmartLead campaign by numeric campaign_id, including its sequences and lead associations. Cannot be undone; confirm with the user first. To only stop sending, use Update Campaign Status with PAUSED or STOPPED instead. Not idempotent: a second call fails because the campaign no longer exists.',
     idempotent: false,

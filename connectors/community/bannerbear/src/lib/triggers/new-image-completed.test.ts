@@ -36,10 +36,10 @@ describe('bannerbear new-image-completed', () => {
     return added;
   };
 
-  const context = ({ isRepublish }: { isRepublish: boolean }) => ({
+  const context = ({ isResubscribe }: { isResubscribe: boolean }) => ({
     auth: { secret_text: 'v2-key' },
     propsValue: {},
-    isRepublish,
+    isResubscribe,
     store: {
       get: async (key: string) => store.get(key) ?? null,
       put: async (key: string, value: unknown) => {
@@ -52,8 +52,8 @@ describe('bannerbear new-image-completed', () => {
     },
   });
 
-  const call = async ({ hook, isRepublish = false }: { hook: 'onEnable' | 'onDisable' | 'run'; isRepublish?: boolean }) =>
-    Reflect.apply(newImageCompletedTrigger[hook], newImageCompletedTrigger, [context({ isRepublish })]);
+  const call = async ({ hook, isResubscribe = false }: { hook: 'onEnable' | 'onDisable' | 'run'; isResubscribe?: boolean }) =>
+    Reflect.apply(newImageCompletedTrigger[hook], newImageCompletedTrigger, [context({ isResubscribe })]);
 
   const runUntilQuiet = async () => {
     const emitted: string[] = [];
@@ -172,7 +172,7 @@ describe('bannerbear new-image-completed', () => {
     addImages({ count: 4, status: 'completed' });
 
     await call({ hook: 'onDisable' });
-    await call({ hook: 'onEnable', isRepublish: true });
+    await call({ hook: 'onEnable', isResubscribe: true });
 
     expect(store.get(STORE_KEY)).toEqual(before);
     const emitted = await runUntilQuiet();

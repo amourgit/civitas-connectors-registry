@@ -13,7 +13,7 @@ export const publishAgentAction = createAction({
   displayName: 'Publish Agent',
   description: 'Publishes a draft version of a voice agent.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Publishes one draft version of a voice agent in place, so phone numbers and calls bound to the published agent start using it. Use List Agent Versions to find the draft version number. Publishing the same version again changes nothing.',
     idempotent: true,

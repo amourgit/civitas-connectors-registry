@@ -11,7 +11,7 @@ export const deleteQueue = createAction({
   auth: amazonSqsAuth,
   description: 'Permanently deletes a queue and every message in it.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one Amazon SQS queue and all messages in it. Irreversible: the messages cannot be recovered. Deletion can take up to 60 seconds, and a queue with the same name cannot be created until 60 seconds after the delete. Use only when the user explicitly wants the whole queue removed; to only empty it use Purge Queue, to remove one message use Delete Message.',
     idempotent: false,

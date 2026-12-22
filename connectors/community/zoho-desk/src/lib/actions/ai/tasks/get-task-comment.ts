@@ -14,7 +14,7 @@ export const zohoDeskGetTaskCommentAction = createAction({
 	description: 'Gets one comment on a task.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one comment on a task, with its author and content.',
 		idempotent: true,
 	},

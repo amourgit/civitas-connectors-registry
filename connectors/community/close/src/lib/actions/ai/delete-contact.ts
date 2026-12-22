@@ -11,7 +11,7 @@ const deleteContact = createAction({
   displayName: 'Delete Contact',
   description: 'Permanently delete a contact person from its lead.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes one Close contact by contact id (cont_...). The lead and its other contacts stay. This cannot be undone. Repeating it on an already-deleted contact returns not found.',
     idempotent: false,
   },

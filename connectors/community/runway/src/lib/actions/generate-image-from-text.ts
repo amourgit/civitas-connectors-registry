@@ -11,7 +11,7 @@ export const generateImageFromText = createAction({
 	displayName: 'Generate Image From Text',
 	description: 'Start an image generation from a text prompt.',
 	audience: 'both',
-	aiMetadata: { description: 'Submits a text-to-image generation job to Runway and returns the created task ID; the image is produced asynchronously, so poll Get Task Details with that ID to retrieve the result. Choose when an agent needs to create an image from a prompt. Each call starts a new billable generation, so it is not idempotent; the gen4_image_turbo model requires at least one reference image.', idempotent: false },
+	usageHints: { description: 'Submits a text-to-image generation job to Runway and returns the created task ID; the image is produced asynchronously, so poll Get Task Details with that ID to retrieve the result. Choose when an agent needs to create an image from a prompt. Each call starts a new billable generation, so it is not idempotent; the gen4_image_turbo model requires at least one reference image.', idempotent: false },
 	propertyGroups: [
 		{ key: 'model', display: 'section', label: 'Model', icon: 'sliders', props: ['model', 'ratio'] },
 		{ key: 'prompt', display: 'section', label: 'Prompt and References', icon: 'text', props: ['promptText', 'referenceImagesInfo', 'referenceImages'] },

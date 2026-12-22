@@ -1,8 +1,8 @@
 import {
-  PieceAuth,
+  ConnectorAuth,
   Property,
   OAuth2AuthorizationMethod,
-  AppConnectionType,
+  CredentialType,
 } from '@civitas/connector-sdk';
 import {
   buildConnectionOptions,
@@ -14,7 +14,7 @@ function optionalString(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim() !== '' ? value : undefined;
 }
 
-export const snowflakeOAuth2Auth = PieceAuth.OAuth2({
+export const snowflakeOAuth2Auth = ConnectorAuth.OAuth2({
   displayName: 'OAuth',
   description: `Connect via Snowflake OAuth using a custom security integration.
 
@@ -102,7 +102,7 @@ Enter the **Client ID** and **Client Secret** in the Activepieces OAuth2 setting
       await withConnectionOptions({
         options: buildConnectionOptions({
           auth: {
-            type: AppConnectionType.OAUTH2,
+            type: CredentialType.OAUTH2,
             access_token: auth.access_token,
             props: {
               account: String(auth.props?.['account'] ?? ''),
@@ -122,7 +122,7 @@ Enter the **Client ID** and **Client Secret** in the Activepieces OAuth2 setting
   },
 });
 
-export const snowflakeCustomAuth = PieceAuth.CustomAuth({
+export const snowflakeCustomAuth = ConnectorAuth.CustomAuth({
   displayName: 'Username & Password / Key Pair',
   description: `Connect using your Snowflake username with either a **password** or an **RSA private key**.
 
@@ -175,19 +175,19 @@ ALTER USER <your_username>
       description:
         'Your Snowflake login name. Shown in the profile section (top-left of the console) or under **Admin → Users & Roles → Users**.',
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       description:
         'Your Snowflake password *(Option A)*. Leave blank if you are using a Private Key.',
       required: false,
     }),
-    privateKey: PieceAuth.SecretText({
+    privateKey: ConnectorAuth.SecretText({
       displayName: 'Private Key',
       description:
         'RSA private key in PEM format *(Option B)*. Paste the full contents of your `.p8` file, including the `-----BEGIN PRIVATE KEY-----` and `-----END PRIVATE KEY-----` lines. Leave blank if you are using a Password.',
       required: false,
     }),
-    privateKeyPassphrase: PieceAuth.SecretText({
+    privateKeyPassphrase: ConnectorAuth.SecretText({
       displayName: 'Private Key Passphrase',
       description:
         'Passphrase for the private key. Only required if you generated an **encrypted** key pair.',

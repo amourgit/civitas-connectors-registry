@@ -15,7 +15,7 @@ export const outlookCalendarCreateEventExtensionAction = createAction({
   description: 'Stores custom data on an event as an open extension.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates an open extension on an event that stores custom key-value data under a unique extensionName in reverse-DNS form (e.g. "Com.Contoso.Referral"). If the event already has an extension with that name, its data is replaced, so read it first with Get Event Extension when it must be kept. The event ID comes from List Events or Create Event.',
     idempotent: false,

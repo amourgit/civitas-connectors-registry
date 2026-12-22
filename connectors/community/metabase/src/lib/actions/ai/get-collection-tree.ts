@@ -12,7 +12,7 @@ export const getCollectionTreeAction = createAction({
   description: 'Get the nested hierarchy of collections.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns every collection as a nested tree (each with its children), to resolve a path like "Marketing / Reports" to a collection id.',
     idempotent: true,

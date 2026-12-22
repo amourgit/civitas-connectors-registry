@@ -10,7 +10,7 @@ export const getRegistrationFolder = createAction({
   displayName: 'Récupérer un dossier de formation',
   description: 'Récupère un dossier de formation à partir de son n° de dossier.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves a single training registration folder by its folder number (externalId). Read-only and safe to repeat. Use when you already know the folder number; to find folders by criteria use the search-folders action instead.',
     idempotent: true,

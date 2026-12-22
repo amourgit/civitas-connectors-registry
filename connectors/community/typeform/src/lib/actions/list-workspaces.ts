@@ -11,7 +11,7 @@ export const listWorkspacesAction = createAction({
   displayName: 'List Workspaces',
   description: 'Lists workspaces in the Typeform account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List Typeform workspaces with each ID, name, account ID, whether it is the default or shared workspace, and its form count. This is where the account ID for Create Workspace comes from. Filter by name, or by Account ID to list one account. Paginated with Page and Page Size (up to 200). Read-only.',
     idempotent: true,

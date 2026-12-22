@@ -52,7 +52,7 @@ vi.mock('@aws-sdk/client-textract', async (importOriginal) => ({
   }),
 }));
 
-import { ApFile, ApStreamingFile, AppConnectionType, createMockActionContext } from '@civitas/connector-sdk';
+import { ApFile, ApStreamingFile, CredentialType, createMockActionContext } from '@civitas/connector-sdk';
 import { analyzeDocumentAsync } from './analyze-document-async';
 
 const BUCKET = 'docs-bucket';
@@ -700,7 +700,7 @@ async function runAction({
         ...props,
       },
     }),
-    auth: { type: AppConnectionType.CUSTOM_AUTH, props: auth },
+    auth: { type: CredentialType.CUSTOM_AUTH, props: auth },
   });
   const state: { outcome?: { value: unknown } | { error: unknown } } = {};
   run.then(

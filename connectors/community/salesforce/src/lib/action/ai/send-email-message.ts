@@ -12,7 +12,7 @@ export const sendEmailMessage = createAction({
 	displayName: 'Send Email Message',
 	description: 'Send a real email through Salesforce.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Actually delivers an email from Salesforce (the standard Send Email action) to email addresses and/or a Contact, Lead or User id, optionally logged against a related record. Pick it when the email must reach the inbox; to only record an email that was sent elsewhere use Log Email Activity. Counts against the org daily external email limit, which is very small on Developer Edition orgs. Not idempotent: every call sends another email.',
 		idempotent: false,

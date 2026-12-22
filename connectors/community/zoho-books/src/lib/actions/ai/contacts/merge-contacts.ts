@@ -16,7 +16,7 @@ export const mergeContactsAction = createAction({
   description: 'Merges duplicate Zoho Books contacts into one contact.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Merges the contacts in Contact IDs To Merge into the contact in Contact ID: their transactions move to it and the merged contacts are removed. It cannot be undone. Contact IDs come from List Contacts.',
     idempotent: false,

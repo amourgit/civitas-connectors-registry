@@ -14,7 +14,7 @@ export const associateContentTypeWithHubSitesAction = createAction({
   description: 'Enforces a Content Type Hub content type on hub sites.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Enforces one content type from the Content Type Hub site on the given hub sites, for new lists only or also for existing lists. Site ID must be the Content Type Hub site; List Content Types on it returns the content type IDs.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const getPostReposts = createAction({
   description: 'List the accounts that reposted a post',
   audience: 'both',
   outputSchema: profileListOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the accounts that reposted a Bluesky post, given its bsky.app link or AT-URI, with cursor pagination. Use Get Post Quotes for reposts that added a comment. Read-only and idempotent.',
     idempotent: true,

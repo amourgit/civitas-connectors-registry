@@ -1,6 +1,6 @@
 import { APITableAuth } from '../auth';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   TriggerStrategy,
   createTrigger,
   isNil,
@@ -16,7 +16,7 @@ import dayjs from 'dayjs';
 import { newRecordTriggerOutputSchema } from '../output-schemas';
 
 const polling: Polling<
-   AppConnectionValueForAuthProperty<typeof APITableAuth>,
+   CredentialValueForAuthProperty<typeof APITableAuth>,
   { datasheet_id: string }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -54,7 +54,7 @@ export const newRecordTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Record',
   description: 'Triggers when a new record is added to a datasheet.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new record is created in the selected AITable datasheet. Polls by creation time, so each newly added row in the chosen space and datasheet surfaces as one event.',
   },

@@ -12,7 +12,7 @@ export const deleteTeamsFromWorkspaceAction = createAction({
   displayName: 'Remove Teams from Workspace',
   description: 'Removes teams from a workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Revoke whole teams' membership of a monday.com workspace. Use for teams; for individual people use Remove Users from Workspace. Removing teams that are no longer members has no further effect.",
     idempotent: true,

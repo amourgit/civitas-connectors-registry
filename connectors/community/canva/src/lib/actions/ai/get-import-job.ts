@@ -10,7 +10,7 @@ export const canvaGetImportJobAi = createAction({
   audience: 'ai',
   classification: 'READ',
   outputSchema: canvaOutputSchemas.job,
-  aiMetadata: {
+  usageHints: {
     description:
       'Checks a design import job started by canva_import_design_from_url. status is in_progress, success or failed. On success, designs holds the new design(s); large files can be split into several designs. On failure, error_code and error_message say why. Wait a few seconds between checks while in_progress.',
     idempotent: true,

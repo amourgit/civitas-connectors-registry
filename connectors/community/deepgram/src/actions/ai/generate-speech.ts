@@ -13,7 +13,7 @@ export const generateSpeechAction = createAction({
   displayName: 'Generate Speech',
   description: 'Converts text to an audio file with a Deepgram Aura voice ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Converts up to 2,000 characters of text to speech with a Deepgram Aura voice ID (default aura-2-thalia-en; Aura-2 voices exist for en, es, de, fr, nl, it and ja) and returns an audio file. Get voice IDs from deepgram_list_models with type tts. Each call is billed per character, so retries are billed again.',
     idempotent: false,

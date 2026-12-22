@@ -9,7 +9,7 @@ import { getDefaultPropertiesForObject, standardObjectPropertiesDropdown } from 
 import { OBJECT_TYPE } from '../common/constants';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 type Props = {
 	propertyName?: string | string[];
@@ -33,7 +33,7 @@ const polling = {
 			lastFetchEpochMS,
 		});
 	},
-} satisfies Polling<AppConnectionValueForAuthProperty<typeof hubspotAuth>, Props>;
+} satisfies Polling<CredentialValueForAuthProperty<typeof hubspotAuth>, Props>;
 
 export const newDealPropertyChangeTrigger = createTrigger({
 	auth: hubspotAuth,
@@ -41,7 +41,7 @@ export const newDealPropertyChangeTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Deal Property Change',
 	description: 'Triggers when a specified property is updated on a deal (not when a record is created with it set).',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when the value of a chosen property changes on a HubSpot deal. Polls the CRM deals API for deals modified since the last check, then inspects each deal\'s property history to confirm the selected property was actually updated, emitting the deal with its default properties and the watched property only when that property\'s most recent change is newer than the last poll. Clearing the watched property also fires. A record created with the property already set does not fire; only later edits do. Represents a tracked field (e.g. deal stage, amount, close date) being modified on an existing deal.',
 	},

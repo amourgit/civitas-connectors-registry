@@ -13,7 +13,7 @@ export const findWorksheetAction = createAction({
   displayName: 'Find Worksheet',
   description: 'Find worksheets by name.',
   audience: 'both',
-  aiMetadata: { description: 'Search a workbook for worksheets whose name matches a search string, returning a found flag plus the matching sheets. By default matches sheets that contain the string (case-insensitive); enable Exact Match for an exact-name match only. Use to locate a sheet by name; to list every sheet use Get Worksheets. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Search a workbook for worksheets whose name matches a search string, returning a found flag plus the matching sheets. By default matches sheets that contain the string (case-insensitive); enable Exact Match for an exact-name match only. Use to locate a sheet by name; to list every sheet use Get Worksheets. Read-only and idempotent.', idempotent: true },
   propertyGroups: [
     {
       key: 'workbook',

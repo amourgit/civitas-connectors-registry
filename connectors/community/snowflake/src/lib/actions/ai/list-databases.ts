@@ -17,7 +17,7 @@ export const listDatabasesAction = createAction({
   displayName: 'List Databases',
   description: 'List the databases visible to the current role.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists databases the current role can see (SHOW DATABASES), with owner, kind and comment; filter with a LIKE name pattern. Use to find a database name for other actions. Safe to retry.',
     idempotent: true,

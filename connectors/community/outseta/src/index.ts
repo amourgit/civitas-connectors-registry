@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { outsetaAuth } from './auth';
 
 // Actions — Retrieve
@@ -76,14 +76,13 @@ import { newTaskEventTrigger } from './triggers/new-task-event';
 import { newPlanEventTrigger } from './triggers/new-plan-event';
 import { newAddOnEventTrigger } from './triggers/new-add-on-event';
 
-export const outseta = createPiece({
+export const outseta = createConnector({
   displayName: 'Outseta',
   description: 'Triggers and actions for Outseta CRM and Billing',
   auth: outsetaAuth,
-  minimumSupportedRelease: '0.20.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/outseta.png',
   authors: ['bst1n', 'sanket-a11y'],
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   triggers: [
     newAccountEventTrigger,
     newPersonEventTrigger,

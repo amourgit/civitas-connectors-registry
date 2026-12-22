@@ -13,7 +13,7 @@ export const uploadAttachmentAction = createAction({
 	description: 'Uploads a file as an attachment to a page or blog post.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Uploads a file as an attachment to a Confluence page or blog post. Uploading a file whose name already exists on that page fails; the response lists the new attachment with its ID. Not idempotent: each call uploads again.',
 		idempotent: false,

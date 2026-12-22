@@ -17,7 +17,7 @@ export const addCommentToCard = createAction({
   description: 'Add a comment to a Trello card.',
   audience: 'ai',
   outputSchema: addCommentToCardActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a comment on a Trello card identified by card_id. This is the primary way for an agent to report status or notes on a card. Obtain card_id from Search Cards. Each call adds a new comment, so it is not idempotent.',
     idempotent: false,

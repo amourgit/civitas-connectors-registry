@@ -12,7 +12,7 @@ export const getTableByIdAction = createAction({
 	displayName: 'Get Table (by ID)',
 	description: 'Gets a table\'s details by doc ID and table ID or name.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns one Coda table\'s metadata (name, type, row count, display column, page, link) by doc ID and table ID or name. It does not return columns; use List Columns for those. Read-only and idempotent.',
 		idempotent: true,
 	},

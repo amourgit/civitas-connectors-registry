@@ -14,7 +14,7 @@ export const zohoDeskDeleteAccountsAction = createAction({
 	description: 'Moves accounts to the recycle bin.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Moves one or more accounts to the recycle bin, where an admin can restore them. Needs the Desk.contacts.DELETE scope.',
 		idempotent: true,

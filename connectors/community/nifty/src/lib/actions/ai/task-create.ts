@@ -10,7 +10,7 @@ export const niftyTaskCreate = createAction({
   description: 'Creates a task from IDs. Built for AI agents.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a task in a Nifty project by placing it in a status column (status_id decides the project), optionally in a milestone or list, as a subtask of another task, with start/due dates, story points and assignees. Use for agents adding work items by ID; get status_id from List Statuses, milestone_id from List Milestones and member IDs from List Members. Requires status_id and name. Not idempotent: each call creates a new task.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const markEstimateAcceptedAction = createAction({
 	description: 'Marks a sent estimate as accepted by the customer.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Records that the customer accepted a sent estimate. Use List Estimates to find the ID.',
 		idempotent: true,

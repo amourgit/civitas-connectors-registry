@@ -11,7 +11,7 @@ export const replyReceived = createTrigger({
   classification: 'READ',
   displayName: 'Reply Received',
   description: 'Triggers when a lead replies to an email.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a lead replies to an outreach email (REPLY_RECEIVED). Represents an inbound response; payload includes the lead, sending account, campaign, and the replied message body. Requires the webhook to be configured in ReachInbox.',
   },

@@ -12,7 +12,7 @@ export const downloadDocumentAi = createAction({
   displayName: 'Download Document (AI)',
   description: 'Downloads a document as a PDF file by document ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Download a PandaDoc document as a PDF file that later steps can use. Set Protected Copy for the certified PDF of a completed document (fails if it is not completed). Read-only and safe to retry.',
     idempotent: true,

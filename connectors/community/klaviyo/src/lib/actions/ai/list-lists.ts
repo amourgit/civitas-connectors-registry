@@ -11,7 +11,7 @@ export const listListsAi = createAction({
   displayName: 'List Lists',
   description: 'List Klaviyo lists, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Klaviyo lists (up to 10 per page) with their IDs, optionally only those with a given whole name. Use to discover list IDs; pass next_cursor back as cursor for more. For member counts use Get List. Read-only and idempotent.',
     idempotent: true,
   },

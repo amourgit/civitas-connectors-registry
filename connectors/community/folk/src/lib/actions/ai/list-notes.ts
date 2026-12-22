@@ -13,7 +13,7 @@ export const listNotes = createAction({
   audience: 'ai',
   classification: 'SEARCH',
   outputSchema: folkOutputSchemas.notes,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Folk notes the API key can see, one page at a time (hasMore and nextCursor). Filter by Record ID to get the notes of one person, company or object, by text, or by creation time. count is the number of items on this page. Read-only.',
     idempotent: true,

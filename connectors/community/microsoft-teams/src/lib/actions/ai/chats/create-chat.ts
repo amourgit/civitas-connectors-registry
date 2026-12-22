@@ -14,7 +14,7 @@ export const createChat = createAction({
   description: 'Creates a one-on-one or group chat with the signed-in user and other users.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a chat between the signed-in user (added automatically) and other users by user ID from List Users: oneOnOne takes exactly one other user, group takes two or more and an optional topic. Creating a oneOnOne chat that already exists returns the existing chat. Send messages to it with Post Chat Message.',
     idempotent: false,

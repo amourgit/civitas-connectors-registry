@@ -14,7 +14,7 @@ export const zohoDeskListTicketHistoryAction = createAction({
 	description: 'Lists the change history of a ticket.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the audit history of one ticket: field changes, comments, attachments and other events, with who did them and when. Narrow it with Event Filter, Field Name or Agent ID.',
 		idempotent: true,

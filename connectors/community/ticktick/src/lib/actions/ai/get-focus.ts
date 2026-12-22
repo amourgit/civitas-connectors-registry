@@ -12,7 +12,7 @@ export const getFocusAction = createAction({
 	description: 'Retrieves a focus record by its ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetches one focus record by focusId from ticktick_list_focuses. The type (pomodoro or timing) must match the record. Read-only.',
 		idempotent: true,

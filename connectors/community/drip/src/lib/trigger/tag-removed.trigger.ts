@@ -14,7 +14,7 @@ export const dripTagRemovedEvent = createTrigger({
   classification: 'READ',
   displayName: 'Tag Removed',
   description: 'Triggers when a tag is removed from a subscriber.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a tag is removed from a subscriber in the selected Drip account (Drip event subscriber.removed_tag), optionally only for one tag; the payload has the subscriber and the tag in data.properties.tag.',
   },
   props: {

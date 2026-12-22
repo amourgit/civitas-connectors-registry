@@ -13,7 +13,7 @@ export const updateDepartmentAction = createAction({
 	description: 'Changes fields of an existing department.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you set on one department (a location in QuickBooks): it reads the current department and sends it back with your changes, so unset fields keep their values. Departments cannot be deleted; set Active to No to deactivate one. Needs QuickBooks Online Plus or Advanced with location tracking on. Get the id from List Departments.',
 		idempotent: true,

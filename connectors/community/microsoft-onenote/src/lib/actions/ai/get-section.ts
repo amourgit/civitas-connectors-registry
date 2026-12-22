@@ -15,7 +15,7 @@ export const getSectionAction = createAction({
   description: 'Gets a OneNote section by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one OneNote section (ID from List Sections) with its name, links, parent notebook and parent section group.',
     idempotent: true,

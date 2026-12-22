@@ -14,7 +14,7 @@ export const createWebCallAction = createAction({
   displayName: 'Create Web Call',
   description: 'Creates a browser web call and returns its access token.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Registers a browser (web) call with a Retell voice agent and returns the call ID plus a short-lived access token for the Retell web client SDK. Billed per minute once someone joins. Each run creates a new call.',
     idempotent: false,

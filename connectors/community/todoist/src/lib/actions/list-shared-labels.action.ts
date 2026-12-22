@@ -11,7 +11,7 @@ export const todoistListSharedLabelsAction = createAction({
   displayName: 'List Shared Labels',
   description: 'Lists shared (workspace) label names in Todoist.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the names of shared (workspace) labels — labels applied to tasks but not saved in the personal label list. Use this to resolve the exact name before renaming or removing a shared label; for the user\'s own saved labels use List Labels instead. Shared labels are identified by name, not ID. Read-only and idempotent.',
     idempotent: true,

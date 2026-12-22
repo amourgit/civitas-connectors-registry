@@ -13,7 +13,7 @@ export const deleteCustomDownloadAction = createAction({
   description: 'Permanently deletes a custom download.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a custom download from a Parseur mailbox; its links stop working. The parsed data itself is kept. Get both IDs from List Custom Downloads.',
     idempotent: false,

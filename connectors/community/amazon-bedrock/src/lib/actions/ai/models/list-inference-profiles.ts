@@ -12,7 +12,7 @@ export const amazonBedrockListInferenceProfiles = createAction({
   description: 'Lists the inference profiles in the connected region.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Amazon Bedrock inference profiles one page at a time: SYSTEM_DEFINED cross-region profiles (e.g. "us.amazon.nova-micro-v1:0") that many newer models require, and APPLICATION profiles the account created for cost tracking. Each inferenceProfileId works as the model id in Converse and Invoke Model; pass nextToken to continue.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const updateOrderAction = createAction({
   displayName: 'Update Order',
   description: 'Update an existing order.',
   audience: 'both',
-  aiMetadata: { description: 'Update editable fields on an existing Shopify order by order ID (email, phone, tags, note). Use to amend order metadata; this does not change line items, fulfillment, or payment. Sets absolute field values, so re-running with the same input is idempotent.', idempotent: true },
+  usageHints: { description: 'Update editable fields on an existing Shopify order by order ID (email, phone, tags, note). Use to amend order metadata; this does not change line items, fulfillment, or payment. Sets absolute field values, so re-running with the same input is idempotent.', idempotent: true },
   propertyGroups: [
     {
       key: 'order',

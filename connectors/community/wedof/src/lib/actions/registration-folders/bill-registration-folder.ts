@@ -11,7 +11,7 @@ export const billRegistrationFolder = createAction({
   description:
     'Associe le dossier à un n° de facture et transmet la facturation au financeur (EDOF par exemple).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Associates an invoice number with a training registration folder and transmits the billing details to the funder (e.g. EDOF), optionally forcing a VAT rate. Not idempotent: it triggers a billing transmission and should be called once per folder. VAT is computed from the folder unless explicitly overridden.",
     idempotent: false,

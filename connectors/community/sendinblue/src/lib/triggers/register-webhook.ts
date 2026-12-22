@@ -28,7 +28,7 @@ export const brevoRegisterTrigger = ({
 		displayName,
 		description,
 		classification: 'READ',
-		aiMetadata: { description: aiDescription },
+		usageHints: { description: aiDescription },
 		type: TriggerStrategy.WEBHOOK,
 		props: triggerProps(note),
 		sampleData,

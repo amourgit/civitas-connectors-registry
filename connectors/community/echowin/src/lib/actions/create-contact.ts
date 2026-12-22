@@ -10,7 +10,7 @@ export const createContact = createAction({
   description:
     'Create a new contact with optional tags, custom fields, notes, and board assignments',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new contact in the Echowin CRM. Requires a phone number; first/last name, email, and carrier are optional. Use when adding a person to Echowin. Not idempotent — each call creates a separate contact even with identical input.',
     idempotent: false,

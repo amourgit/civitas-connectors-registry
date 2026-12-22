@@ -11,7 +11,7 @@ export const replaceFormAction = createAction({
   displayName: 'Replace Form',
   description: "Replaces a form's whole definition, including its questions.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Replace a Typeform form's whole definition (title, fields, screens, logic, settings) with the JSON you send. Call Get Form first and edit that result: any existing field missing from the definition, or sent without its original id, is deleted together with all its answers. The action refuses to delete fields unless Allow Field Deletion is on. The current theme is kept when the definition has none. For title, theme, workspace or public status use Update Form instead.",
     idempotent: true,

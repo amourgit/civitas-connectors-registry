@@ -12,7 +12,7 @@ export const retryPipelineAction = createAction({
   description: 'Retries the failed and canceled jobs of a pipeline.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Retries the failed or canceled jobs of a GitLab pipeline as new job runs in the same pipeline. Each call queues new job runs, so do not repeat it while the pipeline is still running. Use Run Pipeline to start a fresh pipeline instead.',
     idempotent: false,
   },

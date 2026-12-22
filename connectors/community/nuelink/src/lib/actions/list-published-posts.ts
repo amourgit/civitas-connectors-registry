@@ -12,7 +12,7 @@ export const listPublishedPosts = createAction({
   displayName: 'List Published Posts',
   description: 'Lists what Nuelink sent to each channel, with the delivery status, the link to the post and its engagement counts.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists what Nuelink actually sent to each channel, one entry per channel: delivery status (published, failed, retrying, skipped), the platform post URL, and engagement counts (likes, comments, shares, views, saves, clicks, impressions, reach). Filter by collection, channel, source post, text search or publish date; one page per call with hasMore. Read-only.',
     idempotent: true,

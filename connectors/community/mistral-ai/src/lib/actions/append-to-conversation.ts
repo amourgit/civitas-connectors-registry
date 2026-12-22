@@ -12,7 +12,7 @@ export const appendToConversation = createAction({
 	displayName: 'Append to Conversation',
 	description: 'Send a follow-up message in an existing conversation (Beta).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a follow-up user message to an existing stored conversation (Beta) and returns the new reply and output entries; Mistral keeps the earlier turns, so only send the new message. Needs a conversation id from Start Conversation or List Conversations. Use Restart Conversation to branch from an earlier entry instead. Not idempotent: each call adds a turn and bills a new reply.',
 		idempotent: false,

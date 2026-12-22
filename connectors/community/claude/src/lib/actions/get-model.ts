@@ -10,7 +10,7 @@ export const getModelAction = createAction({
   classification: 'READ',
   displayName: 'Get Model',
   description: 'Reads details for a single Claude model, or resolves a model alias to its ID.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Reads a single Claude model by ID or alias (e.g. 'claude-sonnet-5-5'), returning its resolved ID, display name, and release date. Use to confirm a model ID is valid or resolve an alias before using it elsewhere. Idempotent: it only reads data.",
     idempotent: true,

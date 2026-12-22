@@ -10,7 +10,7 @@ export const aiAddNoteAction = createAction({
   displayName: 'Add Note',
   description: 'Adds a text note to a record.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a text note (annotation) to a Dynamics 365 record such as a contact, account, lead or opportunity. Not idempotent: each call adds another note.',
     idempotent: false,

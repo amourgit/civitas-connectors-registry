@@ -7,22 +7,20 @@ vi.mock('@aws-sdk/client-sts', () => ({
   AssumeRoleWithWebIdentityCommand: vi.fn(function (input: unknown) { return { input } }),
 }));
 
-import { PieceServerContextError } from '@civitas/connector-sdk';
+import { HostContextError } from '@civitas/connector-sdk';
 import { amazonTextractOidcAuth } from './auth';
 import { createS3Client, createTextractClient } from './common';
 
 const mintOidcToken = vi.fn();
 
 const validationServer = {
-  apiUrl: 'http://127.0.0.1:4200/api/',
   publicUrl: 'http://127.0.0.1:4200/api/',
   mintOidcToken,
 };
 
 const runtimeServer = {
-  apiUrl: 'http://127.0.0.1:3000/',
   publicUrl: 'http://127.0.0.1:4200/api/',
-  token: 'engine-token',
+  mintOidcToken: async () => 'engine-oidc-token',
 };
 
 const stsCredentials = {
@@ -87,15 +85,15 @@ describe('amazonTextractOidcAuth.validate', () => {
     });
   });
 
-  it('re-throws PieceServerContextError so an engine failure is not reported as an invalid connection', async () => {
-    mintOidcToken.mockRejectedValue(new PieceServerContextError('Failed to get OIDC token: Forbidden'));
+  it('re-throws HostContextError so an engine failure is not reported as an invalid connection', async () => {
+    mintOidcToken.mockRejectedValue(new HostContextError('Failed to get OIDC token: Forbidden'));
 
     await expect(
       amazonTextractOidcAuth.validate?.({
         auth: { roleArn: 'arn:aws:iam::123456789012:role/token-endpoint-down', region: 'us-east-1' },
         server: validationServer,
       }),
-    ).rejects.toBeInstanceOf(PieceServerContextError);
+    ).rejects.toBeInstanceOf(HostContextError);
     expect(sendMock).not.toHaveBeenCalled();
   });
 
@@ -125,7 +123,6 @@ describe('createTextractClient', () => {
   });
 
   it('uses temporary credentials from the assumed role for an OIDC connection', async () => {
-    fetchMock.mockResolvedValue({ ok: true, json: async () => ({ token: 'engine-oidc-token' }) });
     sendMock.mockResolvedValue(stsCredentials);
 
     const client = await createTextractClient({
@@ -133,7 +130,6 @@ describe('createTextractClient', () => {
       server: runtimeServer,
     });
 
-    expect(fetchMock).toHaveBeenCalledWith('http://127.0.0.1:3000/v1/worker/oidc-token', expect.objectContaining({ method: 'POST' }));
     expect(sendMock.mock.calls[0][0].input).toMatchObject({
       RoleArn: 'arn:aws:iam::123456789012:role/textract',
       WebIdentityToken: 'engine-oidc-token',
@@ -160,37 +156,6 @@ describe('createTextractClient', () => {
     });
   });
 
-  it('reuses cached credentials for the same run instead of assuming the role again', async () => {
-    fetchMock.mockResolvedValue({ ok: true, json: async () => ({ token: 'engine-oidc-token' }) });
-    sendMock.mockResolvedValue(stsCredentials);
-    const params = {
-      auth: { roleArn: 'arn:aws:iam::123456789012:role/cached', region: 'us-east-1' },
-      server: runtimeServer,
-    };
-
-    await createTextractClient(params);
-    const client = await createTextractClient(params);
-    await client.config.credentials();
-
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(sendMock).toHaveBeenCalledTimes(1);
-  });
-
-  it('never shares cached credentials between runs that assume the same role', async () => {
-    fetchMock.mockResolvedValue({ ok: true, json: async () => ({ token: 'engine-oidc-token' }) });
-    sendMock
-      .mockResolvedValueOnce({ Credentials: { ...stsCredentials.Credentials, AccessKeyId: 'ASIARUNA' } })
-      .mockResolvedValueOnce({ Credentials: { ...stsCredentials.Credentials, AccessKeyId: 'ASIARUNB' } });
-    const auth = { roleArn: 'arn:aws:iam::123456789012:role/shared-role', region: 'us-east-1' };
-
-    const clientA = await createTextractClient({ auth, server: { ...runtimeServer, token: 'engine-token-run-a' } });
-    const clientB = await createTextractClient({ auth, server: { ...runtimeServer, token: 'engine-token-run-b' } });
-
-    await expect(clientA.config.credentials()).resolves.toMatchObject({ accessKeyId: 'ASIARUNA' });
-    await expect(clientB.config.credentials()).resolves.toMatchObject({ accessKeyId: 'ASIARUNB' });
-    expect(sendMock).toHaveBeenCalledTimes(2);
-  });
-
   it('refreshes credentials that are close to expiry so long-running actions keep working', async () => {
     fetchMock.mockResolvedValue({ ok: true, json: async () => ({ token: 'engine-oidc-token' }) });
     sendMock
@@ -208,30 +173,6 @@ describe('createTextractClient', () => {
 
     await expect(client.config.credentials()).resolves.toMatchObject({ accessKeyId: 'ASIAFRESH' });
     expect(sendMock).toHaveBeenCalledTimes(2);
-  });
-
-  it('reports the HTTP status when the engine cannot mint an OIDC token', async () => {
-    fetchMock.mockResolvedValue({ ok: false, status: 403, statusText: 'Forbidden' });
-
-    await expect(
-      createTextractClient({
-        auth: { roleArn: 'arn:aws:iam::123456789012:role/token-denied', region: 'us-east-1' },
-        server: runtimeServer,
-      }),
-    ).rejects.toThrow('Failed to get OIDC token: 403 Forbidden');
-    expect(sendMock).not.toHaveBeenCalled();
-  });
-
-  it('does not call STS when the token response has no token', async () => {
-    fetchMock.mockResolvedValue({ ok: true, json: async () => ({}) });
-
-    await expect(
-      createTextractClient({
-        auth: { roleArn: 'arn:aws:iam::123456789012:role/token-missing', region: 'us-east-1' },
-        server: runtimeServer,
-      }),
-    ).rejects.toThrow('Failed to get OIDC token: the response did not include a token');
-    expect(sendMock).not.toHaveBeenCalled();
   });
 });
 
@@ -267,5 +208,38 @@ describe('createS3Client', () => {
       sessionToken: 'temp-session',
     });
     await expect(s3.config.region()).resolves.toBe('eu-north-1');
+  });
+
+  it('does not share credentials between calls: each client assumes the role again', async () => {
+    sendMock.mockResolvedValue(stsCredentials);
+    const params = {
+      auth: { roleArn: 'arn:aws:iam::123456789012:role/no-cache', region: 'us-east-1' },
+      server: runtimeServer,
+    };
+
+    await createTextractClient(params);
+    await createTextractClient(params);
+
+    expect(sendMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('fails before calling STS when the host provides no identity', async () => {
+    await expect(
+      createTextractClient({
+        auth: { roleArn: 'arn:aws:iam::123456789012:role/no-identity', region: 'us-east-1' },
+        server: { publicUrl: 'http://127.0.0.1:4200/api/' },
+      }),
+    ).rejects.toThrow(/OIDC/);
+    expect(sendMock).not.toHaveBeenCalled();
+  });
+
+  it('propagates a failure of the identity provider without calling STS', async () => {
+    await expect(
+      createTextractClient({
+        auth: { roleArn: 'arn:aws:iam::123456789012:role/token-denied', region: 'us-east-1' },
+        server: { publicUrl: 'http://127.0.0.1:4200/api/', mintOidcToken: async () => { throw new Error('identity denied'); } },
+      }),
+    ).rejects.toThrow('identity denied');
+    expect(sendMock).not.toHaveBeenCalled();
   });
 });

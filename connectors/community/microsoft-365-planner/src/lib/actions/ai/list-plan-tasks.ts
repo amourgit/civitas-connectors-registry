@@ -13,7 +13,7 @@ export const listPlanTasksAction = createAction({
   description: 'Lists the tasks of a Planner plan.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every task in a Planner plan (Plan ID from List Plans), with IDs, bucket, assignees, dates, priority and percent complete. Title Contains narrows the result to tasks whose title contains the text, case-insensitive. For one bucket use List Bucket Tasks; for your own tasks across plans use List My Tasks.',
     idempotent: true,

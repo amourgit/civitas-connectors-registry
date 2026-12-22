@@ -12,7 +12,7 @@ export const listProjectMembersAction = createAction({
 	description: 'Lists the members of a TickTick project.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists a shared project\'s members (username, displayName, self). Use to get the username that ticktick_assign_task needs. Read-only.',
 		idempotent: true,

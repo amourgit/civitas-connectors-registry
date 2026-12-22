@@ -34,11 +34,11 @@ afterEach(() => vi.restoreAllMocks());
 
 describe('metadata', () => {
   const all = [createOpportunityAi, getOpportunity, updateOpportunity, deleteOpportunity, listOpportunities, createTask, getTask, updateTask, deleteTask, listTasks];
-  it('all are ai actions with outputSchema and aiMetadata', () => {
+  it('all are ai actions with outputSchema and usageHints', () => {
     for (const a of all) {
       expect(a.audience, a.name).toBe('ai');
       expect(a.outputSchema, a.name).toBeDefined();
-      expect(a.aiMetadata?.description, a.name).toBeTruthy();
+      expect(a.usageHints?.description, a.name).toBeTruthy();
     }
   });
   it('classifications match side effects', () => {

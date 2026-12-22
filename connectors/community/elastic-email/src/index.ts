@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { elasticEmailAuth } from './lib/auth';
 import { ELASTIC_EMAIL_API_BASE } from './lib/common/constants';
@@ -15,15 +15,14 @@ import { unsubscribeContactAction } from './lib/actions/unsubscribe-contact';
 import { updateCampaignAction } from './lib/actions/update-campaign';
 import { updateContactAction } from './lib/actions/update-contact';
 
-export const elasticEmail = createPiece({
+export const elasticEmail = createConnector({
   displayName: 'Elastic Email',
   description:
     'Email delivery and marketing platform for sending emails, managing contacts, campaigns, and segments.',
   auth: elasticEmailAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/elastic-email.png',
   authors: ['Harmatta'],
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   actions: [
     addContactAction,
     createCampaignAction,

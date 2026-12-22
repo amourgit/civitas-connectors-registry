@@ -1,17 +1,17 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import {
   captainDataClient,
   CaptainDataError,
   VALIDATE_TIMEOUT_MS,
 } from './common';
 
-const captainDataAuth = PieceAuth.CustomAuth({
+const captainDataAuth = ConnectorAuth.CustomAuth({
   displayName: 'Connection',
   description:
     'Copy your personal API key from Captain Data Developer Settings (https://app.captaindata.com/developers).',
   required: true,
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API key',
       required: true,
     }),

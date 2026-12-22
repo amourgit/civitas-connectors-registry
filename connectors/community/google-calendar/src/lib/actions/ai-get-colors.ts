@@ -11,7 +11,7 @@ export const aiGetColors = createAction({
   description:
     'Fetch the Google Calendar color palette mapping colorId values to their hex background/foreground colors.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch the global color palette: the mapping from each colorId to its background/foreground hex color, for both events and calendars. Use this to resolve a colorId before setting the color on google_calendar_create_event or google_calendar_update_event. Read-only and idempotent.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const getOrganizationOverview = createAction({
   displayName: 'Get Organization Profile',
   description: 'Get the public profile of a Hugging Face organization.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the public profile of a Hugging Face organization: full name, avatar URL, verification and Enterprise status, follower and member counts, and how many models, datasets and Spaces it owns. Use List Organization Members for its members and Get User Profile for an individual user. Read-only and safe to retry.",
     idempotent: true,

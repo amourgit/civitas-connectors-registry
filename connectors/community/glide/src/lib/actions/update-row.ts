@@ -11,7 +11,7 @@ export const updateRowAction = createAction({
   displayName: 'Update Row',
   description: 'Update an existing row in a Glide Big Table.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Patch an existing row in a Glide Big Table, targeted by table ID and the specific row ID. Supply a JSON object with only the columns to change; omitted columns are left untouched. Requires a known row ID (look one up first via Get Rows if needed). Idempotent — repeating with the same values yields the same row state.',
     idempotent: true,
   },

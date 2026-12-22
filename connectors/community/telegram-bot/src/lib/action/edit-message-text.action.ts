@@ -15,7 +15,7 @@ export const telegramEditMessageTextAction = createAction({
   displayName: 'Edit Message Text',
   description: 'Replace the text of a message the bot sent.',
   audience: 'human',
-  aiMetadata: { description: 'Replaces the text of a message the bot already sent, identified either by chat_id + message_id or by inline_message_id (the two targeting modes are mutually exclusive). Use to update a status or correct a message in place rather than sending a new one. Not idempotent: Telegram rejects an edit whose text matches the current content.', idempotent: false },
+  usageHints: { description: 'Replaces the text of a message the bot already sent, identified either by chat_id + message_id or by inline_message_id (the two targeting modes are mutually exclusive). Use to update a status or correct a message in place rather than sending a new one. Not idempotent: Telegram rejects an edit whose text matches the current content.', idempotent: false },
   propertyGroups: [
     {
       key: 'target',

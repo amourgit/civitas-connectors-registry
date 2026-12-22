@@ -11,7 +11,7 @@ export const getTradingPairRules = createAction({
   displayName: 'Get Trading Pair Rules',
   description: 'Get the trading rules of a Binance spot pair: status, tick size, quantity step, minimum and maximum order size and value.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the trading rules for one Binance spot pair such as BTCUSDT: status, base and quote asset, precisions, allowed order types, and the price filter (tick size, min/max price), lot size (step size, min/max quantity) and notional limits (min/max order value), plus the raw filter list. Use before computing an order price or quantity; use List Trading Pairs to find pairs. A rule the pair does not define is null. Read-only and idempotent.',
     idempotent: true,

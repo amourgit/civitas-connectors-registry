@@ -12,7 +12,7 @@ export const createEmailCampaignDraftAiAction = createAction({
   displayName: 'Create Email Campaign Draft',
   description: 'Creates a draft email campaign from custom HTML. It is not sent or scheduled.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a DRAFT Constant Contact email campaign from custom HTML; it is never sent or scheduled (do that in Constant Contact). from_email and reply_to_email must be CONFIRMED sender addresses (see List Sender Email Addresses), the name must be unique, and the HTML must contain [[trackingImage]] inside <body>. Each call creates a new draft. Needs the campaign_data permission.',
     idempotent: false,

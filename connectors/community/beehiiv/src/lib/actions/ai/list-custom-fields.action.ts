@@ -11,7 +11,7 @@ export const listCustomFieldsAiAction = createAction({
 	displayName: 'List Custom Fields',
 	description: 'Lists the custom subscriber fields of a publication.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the custom subscriber fields defined in a beehiiv publication with their name, kind and list options. Use the name (display) as the key in Custom Fields of "Create Subscription (AI)" and "Update Subscription (AI)". Read-only.',
 		idempotent: true,

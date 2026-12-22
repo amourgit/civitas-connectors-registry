@@ -10,7 +10,7 @@ export const sheetsDeleteDimension = createAction({
 	displayName: 'Delete Rows/Columns',
 	description: 'Delete a range of rows or columns, shifting the rest.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes a range of rows or columns, shifting the rest. Use to remove whole columns (which the row-delete atomics cannot) or a row range by 0-based index. For deleting rows by 1-based row number prefer sheets_delete_multiple_rows. Not idempotent — indices shift after deletion.',
 		idempotent: false,

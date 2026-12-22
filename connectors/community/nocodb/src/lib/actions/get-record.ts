@@ -11,7 +11,7 @@ export const getRecordAction = createAction({
 	displayName: 'Get a Record',
 	description: 'Gets a record by the Record ID.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetches a single NocoDB row by its numeric Record ID from the chosen base and table. Use when an agent already knows the exact Record ID and needs that row\'s current field values; to find records by criteria instead, use Search Records. Idempotent read-only lookup.',
 		idempotent: true,

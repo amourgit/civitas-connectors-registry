@@ -13,7 +13,7 @@ export const getSiteAction = createAction({
 	description: 'Gets the details of a Webflow site.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Returns one site's details: name, short name, preview URL, time zone, locales, custom domains and last publish time. Get the site id from List Sites.",
 		idempotent: true,

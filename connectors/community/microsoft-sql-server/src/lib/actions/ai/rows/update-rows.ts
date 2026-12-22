@@ -12,7 +12,7 @@ export const updateRowsAi = createAction({
   description: 'Updates every row that matches the filters, up to a safety limit.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Sets the given column values on all rows matching every filter (at least one filter required) and returns the updated rows. Runs in a transaction and changes nothing if more than Max Rows match; check with Count Rows first. Rows come back empty on tables with triggers; rows_affected is always set. Setting the same values again changes nothing new, so it is safe to retry.',
     idempotent: true,
   },

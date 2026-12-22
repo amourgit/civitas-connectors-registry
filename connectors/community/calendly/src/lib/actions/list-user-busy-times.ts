@@ -11,7 +11,7 @@ export const listUserBusyTimesAction = createAction({
   displayName: 'List User Busy Times',
   description: "Lists a user's busy time blocks.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "List a Calendly user's busy intervals between Start Time and End Time (at most 7 days apart, End Time in the future; a past Start Time is moved to now), in ascending order. Includes Calendly bookings and events from connected calendars that have conflict checking on. Each item has type (calendly or external), start_time and end_time. Defaults to the connected user. Not paginated. Read-only.",
     idempotent: true,

@@ -10,7 +10,7 @@ export const createOrderAction = createAction({
   displayName: 'Create Order',
   description: 'Create an order with one line item.',
   audience: 'both',
-  aiMetadata: { description: 'Create a new placed Shopify order from a single line item, with optional customer, email, and receipt toggles. Pick this for a finalized order; use Create Draft Order when it should remain an editable, unpaid draft. Each call creates a new order, so repeating it may produce duplicates.', idempotent: false },
+  usageHints: { description: 'Create a new placed Shopify order from a single line item, with optional customer, email, and receipt toggles. Pick this for a finalized order; use Create Draft Order when it should remain an editable, unpaid draft. Each call creates a new order, so repeating it may produce duplicates.', idempotent: false },
   propertyGroups: [
     {
       key: 'line_item',

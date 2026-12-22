@@ -13,7 +13,7 @@ export const updateTopic = createAction({
   outputSchema: updateTopicOutputSchema,
   description: "Update a topic's name, description, or visibility",
   audience: 'ai',
-  aiMetadata: { description: 'Updates the name, description, or visibility of an existing topic, identified by ID. Only supplied fields change; the default subscription setting cannot be changed after creation. Idempotent — re-applying the same values leaves the topic unchanged.', idempotent: true },
+  usageHints: { description: 'Updates the name, description, or visibility of an existing topic, identified by ID. Only supplied fields change; the default subscription setting cannot be changed after creation. Idempotent — re-applying the same values leaves the topic unchanged.', idempotent: true },
   props: {
     topic_id: resendProps.topicId,
     name: Property.ShortText({ displayName: 'Name', required: false }),

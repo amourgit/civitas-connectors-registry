@@ -53,7 +53,7 @@ export const createLeadAtomic = createAction({
   displayName: 'Create Lead',
   description: 'Creates a lead.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one Zoho CRM lead with typed fields (Last Name required; company, email, phone, source, status) plus optional custom fields. Use for new prospects; use Upsert Record on Leads with Email to avoid duplicates, or Create Contact for an existing customer. Not idempotent: each call creates another lead.',
     idempotent: false,
@@ -99,7 +99,7 @@ export const createContactAtomic = createAction({
   displayName: 'Create Contact',
   description: 'Creates a contact.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one Zoho CRM contact with typed fields (Last Name required; email, phone, account, mailing address) plus optional custom fields. Use for a person tied to a customer account; use Upsert Record on Contacts with Email to avoid duplicates. Not idempotent: each call creates another contact.',
     idempotent: false,
@@ -149,7 +149,7 @@ export const createDealAtomic = createAction({
   displayName: 'Create Deal',
   description: 'Creates a deal.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one Zoho CRM deal (Deal Name and Stage required; amount, closing date, pipeline, account and contact optional). Stage and Pipeline values are org-specific, so read them from Get Module Fields on Deals first. Not idempotent: each call creates another deal.',
     idempotent: false,
@@ -189,7 +189,7 @@ export const createEventAtomic = createAction({
   displayName: 'Create Event',
   description: 'Creates a calendar event (meeting).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one Zoho CRM event (meeting) with a title, start and end date-time, optional venue and an optional link to a record (What_Id plus its module, e.g. a Deal or Account). Use to log or schedule a meeting against a CRM record. Not idempotent: each call creates another event.',
     idempotent: false,
@@ -238,7 +238,7 @@ export const convertLeadAtomic = createAction({
   displayName: 'Convert Lead',
   description: 'Converts a lead to a contact, account and optional deal.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Converts one Zoho CRM lead into a contact and account (new, or existing ones by id) and optionally creates a deal when deal_name is given (deal_stage and deal_closing_date then required). Use once a lead is qualified. Not idempotent: a converted lead cannot be converted again (ID_ALREADY_CONVERTED).',
     idempotent: false,

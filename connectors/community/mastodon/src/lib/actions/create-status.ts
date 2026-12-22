@@ -16,7 +16,7 @@ export const createStatus = createAction({
   displayName: 'Create Status',
   description: 'Publish a status (toot), reply, or poll from the connected account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Publishes a new status from the connected account, with control over visibility, content warning, language, attached media (IDs from Upload Media) or a poll; replies are this action with In Reply To set. Use Schedule Status instead to publish later. Media and a poll cannot be combined. Each call creates a new post; an optional Idempotency Key makes Mastodon ignore a duplicate submitted within about an hour, but retries after that duplicate the post.',
     idempotent: false,

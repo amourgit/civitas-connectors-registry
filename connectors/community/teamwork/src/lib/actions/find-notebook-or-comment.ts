@@ -1,4 +1,4 @@
-import { createAction, Property, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { createAction, Property, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { teamworkAuth } from '../common/auth';
 import { teamworkRequest } from '../common/client';
 import { HttpMethod } from '@civitas/connector-common';
@@ -9,7 +9,7 @@ export const findNotebookOrComment = createAction({
 	displayName: 'Find Notebook / Notebook Comment',
 	description: 'Locate notebooks or note comments by search parameters.',
 	audience: 'both',
-	aiMetadata: { description: 'Searches Teamwork by keyword for either notebooks or notebook comments (selected via the search-for mode), optionally scoped to a single project. Use to locate a notebook or its comments and obtain their details. Requires choosing the item type and a search term. Idempotent — a read-only search with no side effects.', idempotent: true },
+	usageHints: { description: 'Searches Teamwork by keyword for either notebooks or notebook comments (selected via the search-for mode), optionally scoped to a single project. Use to locate a notebook or its comments and obtain their details. Requires choosing the item type and a search term. Idempotent — a read-only search with no side effects.', idempotent: true },
 	auth: teamworkAuth,
 	props: {
 		searchFor: Property.StaticDropdown({

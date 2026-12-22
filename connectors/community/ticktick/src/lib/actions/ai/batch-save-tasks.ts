@@ -12,7 +12,7 @@ export const batchSaveTasksAction = createAction({
 	description: 'Creates and updates many tasks in a single request.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates up to 50 tasks (add) and updates up to 50 tasks (update) in one call. Each add item needs title and projectId; each update item needs id and projectId. Returns id2etag for saved tasks and failed (task id to error code) for rejected ones. Not idempotent because add creates new tasks.',
 		idempotent: false,

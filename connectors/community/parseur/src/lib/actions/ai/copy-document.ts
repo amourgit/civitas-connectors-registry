@@ -14,7 +14,7 @@ export const copyDocumentAction = createAction({
   description: 'Copies a document into another mailbox.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Copies a Parseur document into another mailbox, where it is parsed again with that mailbox\'s fields and uses credits. Asynchronous and returns no new ID: find the copy with List Documents on the target mailbox. Every call makes another copy.',
     idempotent: false,

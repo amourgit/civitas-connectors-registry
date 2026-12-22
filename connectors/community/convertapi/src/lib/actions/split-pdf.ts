@@ -10,7 +10,7 @@ export const splitPdfAction = createAction({
     displayName: 'Split PDF File',
     description: 'Split a PDF into several PDFs by page count, page ranges, single pages, matching text or bookmarks.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Splits one PDF into multiple new PDFs with ConvertAPI and returns a list with one stored file per part. Pick the mode that matches the request: fixed page counts, explicit page ranges, individual pages, a regular expression that starts each new part, or the document bookmarks. Use Merge PDF Files for the opposite. Each call uses ConvertAPI conversions and creates new output files.',
         idempotent: false,

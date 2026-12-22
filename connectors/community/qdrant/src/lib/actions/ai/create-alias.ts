@@ -13,7 +13,7 @@ export const createAliasAction = createAction({
 	description: 'Creates an alias for a collection.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Point an alias at a collection, so readers can use a stable name while the collection behind it changes. If the alias already exists it is moved to this collection, so repeating the call converges on the same state.',
 		idempotent: true,

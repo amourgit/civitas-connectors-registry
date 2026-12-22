@@ -13,7 +13,7 @@ export const listTables = createAction({
 	displayName: 'List Tables',
 	description: 'Lists the tables in a Softr database, including their fields.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the tables in a Softr database with their IDs, names and columns. Agents: Get Database Schema (Agent) returns the same in a simpler shape, with select options. Read-only.',
 		idempotent: true,

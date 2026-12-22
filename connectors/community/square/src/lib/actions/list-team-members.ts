@@ -15,7 +15,7 @@ export const listTeamMembersAction = createAction({
   displayName: 'List Team Members',
   description: 'Lists staff members of the Square account. Needs a connection created or reconnected with piece version 1.0.0 or later.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Square team members (staff) with IDs, names, status and assigned locations, one page at a time. Use it to see who works at which location. Needs the EMPLOYEES_READ permission (reconnect older connections). Read-only and safe to retry.',
     idempotent: true,

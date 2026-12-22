@@ -17,7 +17,7 @@ export const queryAgentAction = createAction({
   auth: chaindeskAuth,
   description: 'Asks question to your Agent.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Sends a query to a specific Chaindesk (Askli) agent and returns its generated answer, the conversation ID, the visitor ID and the knowledge-base sources used. Use to get an AI answer grounded in the agent's datastores. Pass a conversation ID from an earlier answer to continue that thread, or omit it to start a new conversation. Not idempotent: each call adds messages to a conversation and consumes message credits.",
     idempotent: false,

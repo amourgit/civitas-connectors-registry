@@ -13,7 +13,7 @@ export const mauticGetCategoryAction = createAction({
 	description: 'Gets one Mautic category by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a single category by its numeric id.',
 		idempotent: true,
 	},

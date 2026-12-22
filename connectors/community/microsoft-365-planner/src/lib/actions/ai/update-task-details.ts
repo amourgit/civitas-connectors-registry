@@ -16,7 +16,7 @@ export const updateTaskDetailsAction = createAction({
   description: 'Edits a task’s description, checklist and links.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets a Planner task’s description, adds checklist items, checks, unchecks or removes existing ones (item IDs from Get Task Details), and adds or removes links. Returns the updated details. Only what you set changes. Each call with Add Checklist Items adds new items, even with the same titles.',
     idempotent: false,

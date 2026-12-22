@@ -11,7 +11,7 @@ export const listCustomFieldsAiAction = createAction({
   displayName: 'List Custom Fields',
   description: 'Lists the contact custom fields in the account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Constant Contact contact custom fields (custom_field_id, label, type, choices), one page at a time. Use the IDs as keys in the Custom Fields input of contact actions.',
     idempotent: true,

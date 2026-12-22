@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { sardisApiCall } from './common';
 
-export const sardisAuth = PieceAuth.SecretText({
+export const sardisAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `To get your Sardis API key:
 1. Log in to your [Sardis Dashboard](https://sardis.sh/dashboard).

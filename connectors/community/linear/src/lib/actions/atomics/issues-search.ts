@@ -13,7 +13,7 @@ export const linearIssuesSearchAtomic = createAction({
   displayName: 'Search Issues (AI)',
   description: 'Full-text and semantic search over issues, best matches first.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Linear issues by free text (full-text plus semantic ranking) over titles and descriptions, optionally comments, optionally limited to one team, best matches first. Use to find duplicates or an issue described in words; use List Issues for exact field filters. Rate-limited by Linear to 30 requests per minute and new issues may take a moment to be indexed. Read-only and idempotent. labels_complete is false when Linear did not return every label page; label_ids and label_names then hold only the labels read.',
     idempotent: true,

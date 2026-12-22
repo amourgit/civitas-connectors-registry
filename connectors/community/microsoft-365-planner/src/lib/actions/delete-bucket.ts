@@ -12,7 +12,7 @@ export const deleteBucketAction = createAction({
   displayName: 'Delete Bucket',
   description: 'Delete an existing bucket.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a bucket from a Planner plan by bucket ID. Use to remove a category and stop grouping tasks under it. Destructive and not idempotent; once removed, repeating the call fails because the bucket no longer exists.',
     idempotent: false,
   },

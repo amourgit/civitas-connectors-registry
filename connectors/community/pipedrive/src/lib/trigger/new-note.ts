@@ -45,7 +45,7 @@ export const newNoteTrigger = createTrigger({
     classification: 'READ',
     displayName: 'New Note',
     description: 'Triggers when a new note is created.',
-    aiMetadata: {
+    usageHints: {
         description:
             'Fires when a new note is created in Pipedrive. A note carries free-text content and may be linked to a deal, person, organization, or lead. Use to react whenever someone records a comment or annotation in the CRM.',
     },

@@ -12,7 +12,7 @@ export const getWorkflowAction = createAction({
   description: 'Gets one workflow by ID.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Drip workflow by Workflow ID with its name, status (draft, active, paused) and creation date. Use to check a workflow is active before starting someone on it. Read-only and idempotent.',
     idempotent: true,

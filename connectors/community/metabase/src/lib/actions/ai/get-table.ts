@@ -12,7 +12,7 @@ export const getTableAction = createAction({
   description: 'Get a table by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns one table's settings (display name, description, visibility, schema, database). Use Get Table Metadata for its fields.",
     idempotent: true,

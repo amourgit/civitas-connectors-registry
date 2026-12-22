@@ -15,7 +15,7 @@ export const shopifyAiCountCustomers = createAction({
   displayName: 'Count Customers',
   description: 'Count customers, optionally filtered.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Counts customers, optionally filtered by created_at, updated_at or id (for example "created_at:>2026-01-01"). Shopify ignores other filters such as tag or email when counting customers; the action then fails with a clear error instead of returning the count of every customer, so use search_customers to find customers by tag or email. precision is AT_LEAST when Shopify stopped counting at its limit. Use search_customers to see them. Read-only.',
     idempotent: true,

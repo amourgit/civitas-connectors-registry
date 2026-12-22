@@ -28,7 +28,7 @@ export const asanaCreateCustomFieldAction = createAction({
   displayName: 'Create Custom Field',
   description: 'Create a custom field definition in an Asana workspace (paid Asana plans only).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a workspace-wide custom field definition (text, number, single-select, multi-select, date or people) and returns it with its enum options. The name must be unique in the workspace and must not clash with built-in fields such as Due Date or Assignee; the type can never be changed later. Check List Custom Fields first to avoid a duplicate. For select fields, pass the option names here or add them later with Create Custom Field Enum Option. Custom fields need a paid Asana plan; a free workspace gets a paid-plan error. Not idempotent: a repeat fails on the duplicate name.',
     idempotent: false,

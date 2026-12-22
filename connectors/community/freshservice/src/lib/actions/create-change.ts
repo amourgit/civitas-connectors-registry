@@ -13,7 +13,7 @@ export const createChange = createAction({
   description: 'Creates a new change request in Freshservice.',
   audience: 'human',
   outputSchema: freshserviceSchemas.change,
-  aiMetadata: {
+  usageHints: {
     description: 'Opens a new change request (change management record) in Freshservice. Use to propose an IT change for planning, approval, and tracking; requires a subject and the requester id, with optional risk, impact, change type, status, and planned start/end dates. Not idempotent — each call creates a separate change.',
     idempotent: false,
   },

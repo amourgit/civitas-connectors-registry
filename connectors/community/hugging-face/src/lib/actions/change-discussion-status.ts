@@ -13,7 +13,7 @@ export const changeDiscussionStatus = createAction({
   displayName: 'Open or Close Discussion',
   description: 'Close or reopen a discussion or pull request of a Hub repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Closes or reopens a discussion or pull request of a model, dataset or Space repository, optionally with a public closing comment. Closing is the reversible alternative to Delete Discussion, so prefer it. Every call records a new status event and re-posts the comment, so avoid blind retries. Requires a write-role token and being the thread author or having write access to the repository.",
     idempotent: false,

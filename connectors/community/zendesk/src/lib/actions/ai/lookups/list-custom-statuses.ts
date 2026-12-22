@@ -12,7 +12,7 @@ export const zendeskListCustomStatuses = createAction({
   description: 'List the custom ticket statuses.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the ticket statuses defined in the account with their IDs and status category, for Custom Status ID on Update Ticket and Update Many Tickets.',
     idempotent: true,

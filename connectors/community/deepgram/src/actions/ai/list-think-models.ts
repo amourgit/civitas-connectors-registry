@@ -13,7 +13,7 @@ export const listThinkModelsAction = createAction({
   description:
     'Lists the language models a Deepgram Voice Agent can use to think.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the LLMs (OpenAI, Anthropic, Google, Groq, Amazon Bedrock and others) that a Deepgram Voice Agent can use for its think step, each with its model ID, name and provider. Use when configuring a Deepgram Voice Agent. Read-only.',
     idempotent: true,

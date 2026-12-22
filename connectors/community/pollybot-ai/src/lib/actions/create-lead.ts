@@ -13,7 +13,7 @@ export const createLead = createAction({
   displayName: 'Create Lead',
   description: 'Creates a new lead in your PollyBot chatbot.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new lead record under the configured PollyBot chatbot. Requires name. Automatically assigns status NEW and priority MEDIUM.',
     idempotent: false,

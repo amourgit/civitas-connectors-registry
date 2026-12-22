@@ -11,7 +11,7 @@ export const apifyCreateTask = createAction({
   description: 'Creates a new saved Actor task.',
   audience: 'ai',
   outputSchema: createTaskActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new saved Actor task — a reusable, named Actor configuration with stored input. Use this to set up a task an agent or flow can run repeatedly with Run Task. Resolve the actor ID with Find Actor or List Actors, and build the input from Get Actor Input Schema. Not idempotent — each call creates a new task and a duplicate name errors.',
     idempotent: false,

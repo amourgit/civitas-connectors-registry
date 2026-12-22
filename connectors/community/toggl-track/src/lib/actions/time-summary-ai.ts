@@ -16,7 +16,7 @@ export const timeSummaryAi = createAction({
   displayName: 'Time Summary (Agent)',
   description: 'Sums tracked time in a date range, grouped by project, user, or client.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sums the tracked time of a workspace between two dates (YYYY-MM-DD, inclusive), grouped by "project" (default), "user", or "client". Agents: use this for totals instead of paging through Search Detailed Report or Find Time Entry. An optional project name or ID narrows the summary to that project. Returns { total_hours, total_seconds, groups: [{ name, id, hours, seconds, entry_count }] }. Read-only and safe to retry.',
     idempotent: true,

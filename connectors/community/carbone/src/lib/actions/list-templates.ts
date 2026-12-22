@@ -16,7 +16,7 @@ export const listTemplatesAction = createAction({
   description:
     'Retrieve a list of deployed Carbone templates with filtering and pagination.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists deployed Carbone templates, optionally narrowed by template ID, version ID, category, or a fuzzy name search, with cursor-based pagination. Leaving all filters empty returns the first page of all templates; supplying a filter restricts to matches. Returns one page; pass nextCursor as Cursor while hasMore is true. Use to discover available templates or look up a template ID before rendering, updating, or deleting. Idempotent: read-only lookup.',
     idempotent: true,
   },

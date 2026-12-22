@@ -12,7 +12,7 @@ export const createWebhook = createAction({
   outputSchema: createWebhookOutputSchema,
   description: 'Create a webhook subscription for Resend events',
   audience: 'ai',
-  aiMetadata: { description: 'Creates a webhook that sends real-time notifications to an endpoint URL for the selected Resend event types, returning its ID and a signing secret used to verify payloads. Store the signing secret immediately — it is only returned once, at creation. Not idempotent — each call creates a new webhook.', idempotent: false },
+  usageHints: { description: 'Creates a webhook that sends real-time notifications to an endpoint URL for the selected Resend event types, returning its ID and a signing secret used to verify payloads. Store the signing secret immediately — it is only returned once, at creation. Not idempotent — each call creates a new webhook.', idempotent: false },
   props: {
     endpoint: Property.ShortText({
       displayName: 'Endpoint URL',

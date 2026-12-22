@@ -12,7 +12,7 @@ export const createSecret = createAction({
   description: 'Create a workspace secret',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Stores a secret value for use by agent tools and returns its secret_id. The value cannot be read back. Not idempotent: each call creates another secret.',
     idempotent: false,
   },

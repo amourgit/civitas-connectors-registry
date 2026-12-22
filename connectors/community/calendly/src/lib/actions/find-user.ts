@@ -11,7 +11,7 @@ export const findUserAction = createAction({
   displayName: 'Find User',
   description: "Finds a user in your Calendly organization by email.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Find a member of the connected user's Calendly organization by exact email. Returns found=false when nobody matches, otherwise the user (URI, name, email, scheduling URL, timezone) and their role. Read-only.",
     idempotent: true,

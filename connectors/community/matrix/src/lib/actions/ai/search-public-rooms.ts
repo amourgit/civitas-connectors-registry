@@ -12,7 +12,7 @@ export const searchPublicRooms = createAction({
   displayName: 'Search Public Rooms',
   description: 'Search the homeserver\'s public room directory.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Searches the public room directory of the connection\'s homeserver (or of server, e.g. matrix.org) by a term matched against name, topic and alias. Returns up to limit (1-100, default 20) rooms; when hasMore is true pass nextToken back as since for the next page. Leave query empty to browse. Read-only; does not join anything.',
     idempotent: true,
   },

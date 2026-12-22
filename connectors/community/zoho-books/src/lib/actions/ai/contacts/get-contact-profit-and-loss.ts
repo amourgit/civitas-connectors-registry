@@ -15,7 +15,7 @@ export const getContactProfitAndLossAction = createAction({
   description: 'Gets the profit and loss summary of a Zoho Books contact.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the profit and loss summary of a contact. For income and expense totals use Get Contact Income And Expense.',
     idempotent: true,

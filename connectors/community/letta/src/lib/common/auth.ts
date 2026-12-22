@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { lettaApi } from './client';
 
 const markdown = `
@@ -8,11 +8,11 @@ To authenticate with Letta:
 2. **For Self-hosted**: Leave API key empty and provide your server URL (e.g., http://localhost:8283)
 `;
 
-export const lettaAuth = PieceAuth.CustomAuth({
+export const lettaAuth = ConnectorAuth.CustomAuth({
   description: markdown,
   required: true,
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Your Letta API key (required for Letta Cloud, leave empty for self-hosted)',
       required: false,

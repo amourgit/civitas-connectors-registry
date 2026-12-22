@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod, AuthenticationType } from '@civitas/connector-common';
 
 export type ZendeskSellAuth = {
@@ -8,7 +8,7 @@ export type ZendeskSellAuth = {
 
 const ZENDESK_SELL_API_URL = 'https://api.getbase.com';
 
-export const zendeskSellAuth = PieceAuth.CustomAuth({
+export const zendeskSellAuth = ConnectorAuth.CustomAuth({
     description: `
     To get your API token:
     1. Log in to your Zendesk Sell account.
@@ -25,7 +25,7 @@ export const zendeskSellAuth = PieceAuth.CustomAuth({
             description: 'Your Zendesk login email address.',
             required: true,
         }),
-        api_token: PieceAuth.SecretText({
+        api_token: ConnectorAuth.SecretText({
             displayName: 'API Token',
             description: 'Your Zendesk Sell API Token.',
             required: true,

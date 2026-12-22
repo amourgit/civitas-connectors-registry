@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, PieceAuth } from "@civitas/connector-sdk";
+import { CredentialValueForAuthProperty, ConnectorAuth } from "@civitas/connector-sdk";
 import { httpClient, HttpMethod } from "@civitas/connector-common";
 
 // Action imports
@@ -57,7 +57,7 @@ export { convertLeadToEstimateOrJob } from "../actions/convert-lead-to-estimate-
 
 export const baseUrl = "https://api.housecallpro.com";
 
-export const housecallProAuth = PieceAuth.SecretText({
+export const housecallProAuth = ConnectorAuth.SecretText({
   displayName: "API Key",
   description: "Your Housecall Pro API Key. You can find it in your Housecall Pro account settings under API.",
   required: true,
@@ -97,7 +97,7 @@ export const housecallProAuth = PieceAuth.SecretText({
 
 // Common API functions
 export async function makeHousecallProRequest(
-  auth: AppConnectionValueForAuthProperty<typeof housecallProAuth>,
+  auth: CredentialValueForAuthProperty<typeof housecallProAuth>,
   endpoint: string,
   method: HttpMethod = HttpMethod.GET,
   body?: any,

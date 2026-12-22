@@ -13,7 +13,7 @@ export const ghostUpdateLabel = createAction({
   displayName: 'Update Label',
   description: 'Rename a member label.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames a member label by ID; members keep the label. Filters that reference the old label slug may stop matching.',
     idempotent: true,

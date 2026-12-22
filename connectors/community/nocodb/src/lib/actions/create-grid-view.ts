@@ -11,7 +11,7 @@ export const createGridViewAction = createAction({
 	displayName: 'Create Grid View',
 	description: 'Creates a new grid view on the given table.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new grid view on a table with the given title. Use when an agent needs a dedicated view to configure (columns, sort) separately from the table\'s default view. Not idempotent: each call creates another view.',
 		idempotent: false,

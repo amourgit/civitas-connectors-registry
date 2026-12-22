@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 const markdownDescription = `
   Follow these instructions to get your Upgrade.chat API Key:
@@ -7,7 +7,7 @@ const markdownDescription = `
   2. Once on the website, locate and click on the admin to obtain your Upgrade.chat API Key.
 `;
 
-export const upgradechatAuth = PieceAuth.CustomAuth({
+export const upgradechatAuth = ConnectorAuth.CustomAuth({
   description: markdownDescription,
   required: true,
   props: {
@@ -29,7 +29,7 @@ export const upgradechatAuth = PieceAuth.CustomAuth({
         ],
       },
     }),
-    api_key: PieceAuth.SecretText({
+    api_key: ConnectorAuth.SecretText({
       displayName: 'Secret API Key',
       description: 'Enter the API Key',
       required: true,

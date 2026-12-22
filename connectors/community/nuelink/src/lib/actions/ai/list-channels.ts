@@ -13,7 +13,7 @@ export const aiListChannels = createAction({
   displayName: 'List Channels',
   description: 'Lists the social channels connected to a brand.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the social channels connected to the brand (id, name, platform type, status), including ones not in any collection yet. Use it to find a channelId for nuelink_add_collection_channel, nuelink_remove_collection_channel or nuelink_list_published_posts. Pages can be short or empty while total is above 0 (Nuelink counts before filtering), so follow hasMore, not the item count. Read-only.',
     idempotent: true,

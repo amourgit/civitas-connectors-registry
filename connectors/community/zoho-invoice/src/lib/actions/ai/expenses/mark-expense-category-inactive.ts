@@ -13,7 +13,7 @@ export const markExpenseCategoryInactiveAction = createAction({
 	description: 'Marks an expense category as inactive.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deactivates an expense category so new expenses cannot use it, keeping existing expenses. Use List Expense Categories to find the ID.',
 		idempotent: true,

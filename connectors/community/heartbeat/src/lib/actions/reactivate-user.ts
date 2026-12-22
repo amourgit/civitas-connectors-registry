@@ -11,7 +11,7 @@ export const reactivateUserAction = createAction({
   displayName: 'Reactivate Member',
   description: 'Gives a deactivated member access to the community again.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Restores community access for a member who was removed (deactivated), identified by email. Use to undo Remove Member. If the member is already active it reports alreadyActive=true instead of failing, so it is idempotent.',
     idempotent: true,
   },

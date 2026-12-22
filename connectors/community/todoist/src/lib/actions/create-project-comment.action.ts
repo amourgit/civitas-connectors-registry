@@ -17,7 +17,7 @@ export const todoistCreateProjectCommentAction = createAction({
   displayName: 'Create Project Comment',
   description: 'Adds a comment to a Todoist project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a comment to a specific Todoist project identified by project_id (resolve the ID via List Projects). Use for project-level comments; to comment on a single task instead use Create Task Comment. Each call appends a new comment, so retries create duplicates.',
     idempotent: false,

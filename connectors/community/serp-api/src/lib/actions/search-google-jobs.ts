@@ -11,7 +11,7 @@ export const searchGoogleJobs = createAction({
   displayName: 'Search Google Jobs',
   description: 'Find job listings on Google Jobs for a query.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Google Jobs for job listings, job openings, and vacancies matching a role, title, or keyword. Use to find open positions or job postings, optionally narrowed with a free-text Location; set Listing Type to "1" for remote / work-from-home roles. Paginate with the next page token from a prior response.',
     idempotent: true,

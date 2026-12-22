@@ -12,7 +12,7 @@ export const getEmojisByNamesAction = createAction({
   description: 'Gets several custom emoji by their names.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the custom emoji matching the given exact names (up to 200); names that match no custom emoji are left out. Needs server 9.2 or later.',
     idempotent: true,

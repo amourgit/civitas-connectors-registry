@@ -10,7 +10,7 @@ export const getUserSettingByKey = createAction({
   displayName: 'Get User Setting by Key',
   description: 'Get a single account setting value by its key.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the value of a single account setting by its key, e.g. "time_format". Resolve the available keys with Get User Settings.',
     idempotent: true,

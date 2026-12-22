@@ -10,7 +10,7 @@ export const duckdbDescribeData = createAction({
     'Detect the columns and DuckDB types of a JSON array of rows.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Loads a JSON array of row objects into a throwaway in-memory DuckDB and returns each column with the type DuckDB detected, plus the row count. Use before writing SQL for duckdb_run_query to learn column names and types; use duckdb_summarize_data when you also need per-column statistics.',
     idempotent: true,

@@ -11,7 +11,7 @@ export default createAction({
   displayName: 'Get Folder Hierarchy',
   description: 'Retrieves the tree of all your folders.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the full nested folder tree of the account in one request, or the subtree under a start folder picked from a dropdown. Read-only and idempotent. Needs an API key in the Pastefy connection.',
     idempotent: true,
   },

@@ -13,7 +13,7 @@ export const zendeskListMacros = createAction({
   description: 'List the macros available to the connected agent.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists macros, the canned responses and field changes agents apply to tickets, with their actions. Use Search Macros to find one by title, then Preview Macro on Ticket to see its effect.',
     idempotent: true,

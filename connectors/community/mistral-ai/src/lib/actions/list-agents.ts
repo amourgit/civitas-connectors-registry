@@ -12,7 +12,7 @@ export const listAgents = createAction({
 	displayName: 'List Agents',
 	description: 'List the Mistral agents in your organization (Beta).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists Mistral agents (Beta) with their ids, names, models, instructions and tools, optionally filtered by a name or id search, one page at a time. Use it to find the agent id for Start Conversation, Get Agent, Update Agent or Delete Agent. Pass the returned next page token to get the next page. Read-only; safe to retry.',
 		idempotent: true,

@@ -93,7 +93,7 @@ export const newReportingEvent = createTrigger({
   displayName: 'New Reporting Event',
   description:
     'Starts a flow when Customer.io reports a message or subscription event.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires on each Customer.io reporting-webhook event of the subscribed types (e.g. email_delivered, email_bounced, sms_clicked). Requires the event types to subscribe to, and optionally filters by campaign ID, action ID, or recipient email domain so only matching events start a run. Returns the raw Customer.io event envelope (event_id, object_type, metric, timestamp, data).',
   },

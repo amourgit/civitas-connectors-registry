@@ -1,4 +1,4 @@
-import type { AuthValidationServerContext, ServerContext } from '@civitas/connector-sdk';
+import type { ServerContext } from '@civitas/connector-sdk';
 
 import type { GoogleCloudStorageAccessToken, GoogleCloudStorageWorkloadIdentityProps } from './types';
 import { gcsUtils } from './utils';
@@ -12,19 +12,12 @@ async function exchangeAccessToken({
   server,
 }: {
   props: GoogleCloudStorageWorkloadIdentityProps;
-  server: ServerContext | AuthValidationServerContext;
+  server: ServerContext;
 }): Promise<string> {
   assertValidProps(props);
   const audience = buildAudience(props);
   const serviceAccountEmail = props.serviceAccountEmail?.trim() || undefined;
 
-  const cacheKey = 'token' in server ? `${server.token}:${audience}:${serviceAccountEmail ?? ''}` : undefined;
-  if (cacheKey) {
-    const cached = accessTokenCache.get(cacheKey);
-    if (cached && cached.expiresAtMS - Date.now() > EXPIRY_MARGIN_MS) {
-      return cached.accessToken;
-    }
-  }
 
   const subjectToken = await resolveOidcToken({ server, audience });
   const federated = await exchangeWithSts({ audience, subjectToken });
@@ -32,10 +25,6 @@ async function exchangeAccessToken({
     ? await impersonateServiceAccount({ serviceAccountEmail, federatedToken: federated.accessToken })
     : federated;
 
-  if (cacheKey) {
-    sweepExpiredTokens();
-    accessTokenCache.set(cacheKey, result);
-  }
   return result.accessToken;
 }
 
@@ -66,25 +55,13 @@ async function resolveOidcToken({
   server,
   audience,
 }: {
-  server: ServerContext | AuthValidationServerContext;
+  server: ServerContext;
   audience: string;
 }): Promise<string> {
-  if ('mintOidcToken' in server) {
+  if (server.mintOidcToken) {
     return server.mintOidcToken({ audience });
   }
-  const response = await fetch(`${server.apiUrl}v1/worker/oidc-token`, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${server.token}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ audience }),
-  });
-  const token = gcsUtils.stringField(await readJson(response), 'token');
-  if (!response.ok || !token) {
-    throw new Error(`Failed to get OIDC token from Activepieces (HTTP ${response.status}).`);
-  }
-  return token;
+  throw new Error("L'authentification OIDC est indisponible : l'hôte ne fournit pas de jeton d'identité (capacité identity:oidc).");
 }
 
 async function exchangeWithSts({

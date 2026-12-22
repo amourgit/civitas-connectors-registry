@@ -14,7 +14,7 @@ export const senderCreateOrUpdateSubscriberAction = createAction({
 	description: 'Adds a subscriber, or updates the one with the same email.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a subscriber to the Sender account by email, or updates the existing subscriber with that email (name, phone, groups and custom fields). To change statuses or edit by ID use Update Subscriber. Keyed on email, so repeating the call does not create a duplicate.',
 		idempotent: true,

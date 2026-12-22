@@ -13,7 +13,7 @@ export const deleteDashboardAction = createAction({
   description: 'Permanently delete a dashboard.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a dashboard; this cannot be undone. To move it to the trash instead (recoverable), use Update Dashboard with Archived = Yes.',
     idempotent: false,

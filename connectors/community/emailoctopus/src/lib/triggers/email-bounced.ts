@@ -10,7 +10,7 @@ export const emailBouncedTrigger = createTrigger({
     classification: 'READ',
     displayName: 'Email Bounced',
     description: 'Triggers when an email to a recipient bounces from a specific campaign.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when an EmailOctopus campaign email bounces for a recipient (a contact.bounced webhook event), representing a delivery failure. Can be scoped to a single campaign id, or left unfiltered to catch bounces across all campaigns.',
     },
     props: {

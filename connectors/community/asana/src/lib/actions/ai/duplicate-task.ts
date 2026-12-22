@@ -24,7 +24,7 @@ export const asanaDuplicateTaskAction = createAction({
   displayName: 'Duplicate Task',
   description: 'Start copying an Asana task into a new task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts an asynchronous copy of a task and returns a job (gid, status, new_task). The copy may not be finished yet: poll Get Job with the returned job gid until status is succeeded. Choose which parts to copy with Include. Each call starts a new copy, so retries duplicate.',
     idempotent: false,

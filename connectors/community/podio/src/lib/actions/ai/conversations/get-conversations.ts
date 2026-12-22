@@ -14,7 +14,7 @@ export const getConversationsAction = createAction({
   description: 'Lists your conversations, most recently active first.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the connected user\'s Podio conversations, ordered by their latest event. To find conversations by text use Search Conversations; for only unread or starred ones use Get Flagged Conversations.',
     idempotent: true,

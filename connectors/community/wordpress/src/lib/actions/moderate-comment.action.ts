@@ -31,7 +31,7 @@ export const moderateCommentAction = createAction({
   displayName: 'Moderate Comment',
   description: 'Approves, holds, marks as spam, or trashes a comment, or reverses spam or trash.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the moderation status of a WordPress comment: approve, hold for review, spam, trash, or reverse spam/trash. Trash is recoverable; use delete_comment only to remove a comment for good. Setting the status a comment already has returns the comment unchanged, so it is safe to retry. Needs a moderator (Editor or Administrator) connection.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const getContentTypeAction = createAction({
   description: 'Gets one content type of a SharePoint site.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one site content type by ID, with its name, group, parent and base content type. List Content Types returns the content type IDs; use Get List Content Type for a content type attached to a list.',
     idempotent: true,

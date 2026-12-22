@@ -13,7 +13,7 @@ export const moxieSearchTasksAction = createAction({
   displayName: 'Search Tasks',
   description: 'Find tasks by name or description, or look one up by id.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Moxie tasks whose name or description contains the query (case-insensitive), or returns the one task with an exact Task ID. Use to find a task id before updating or approving it; use List Tasks to filter by project, client or stage instead. Read-only and idempotent.',
     idempotent: true,

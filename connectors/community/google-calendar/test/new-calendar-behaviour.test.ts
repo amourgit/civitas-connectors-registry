@@ -81,8 +81,8 @@ describe('New Calendar behaviour', () => {
     google.calendars.push(calendar({ id: 'holidays', accessRole: 'reader' }));
     const { store } = memoryStore();
     await trigger.onEnable(hookContext({ store, propsValue: { access_role_filter: ['owner'] } }));
-    await trigger.onDisable(hookContext({ store, isRepublish: true }));
-    await trigger.onEnable(hookContext({ store, isRepublish: true, propsValue: { access_role_filter: [] } }));
+    await trigger.onDisable(hookContext({ store, isResubscribe: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true, propsValue: { access_role_filter: [] } }));
     expect(await trigger.run(hookContext({ store, propsValue: { access_role_filter: [] } }))).toEqual([]);
     google.calendars.push(calendar({ id: 'new-share', accessRole: 'reader' }));
     expect(idsOf(await trigger.run(hookContext({ store, propsValue: { access_role_filter: [] } })))).toEqual(['new-share']);
@@ -93,7 +93,7 @@ describe('New Calendar behaviour', () => {
     google.calendars.push(calendar({ id: 'added-during-upgrade', accessRole: 'owner' }));
     const { store } = memoryStore();
     await store.put('calendars', ['me@example.com']);
-    await trigger.onEnable(hookContext({ store, isRepublish: true, propsValue: { access_role_filter: ['owner'] } }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true, propsValue: { access_role_filter: ['owner'] } }));
     expect(idsOf(await trigger.run(hookContext({ store, propsValue: { access_role_filter: ['owner'] } })))).toEqual(['added-during-upgrade']);
   });
 });
@@ -128,18 +128,18 @@ async function answer(request: HttpRequest): Promise<unknown> {
 
 function hookContext({
   store,
-  isRepublish,
+  isResubscribe,
   propsValue,
 }: {
   store: Store;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
   propsValue?: Record<string, unknown>;
 }): Parameters<typeof trigger.run>[0] {
   return triggerContext({
     value: {
       auth: fakeAuth,
       store,
-      isRepublish,
+      isResubscribe,
       propsValue: propsValue ?? {},
       files: {},
     },

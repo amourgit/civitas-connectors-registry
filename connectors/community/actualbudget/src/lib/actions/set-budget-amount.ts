@@ -19,7 +19,7 @@ export const setBudgetAmount = createAction({
   description:
     'Sets how much is budgeted for a category in a month (replaces the current amount).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets (replaces, does not add to) the budgeted amount of one category for one month. month is YYYY-MM and must be a month the budget has; category_id from List Categories; amount in decimal currency units (e.g. 250 or 99.90). Returns the new budgeted amount and the category balance in cents. Idempotent: the same call twice leaves the same value.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const raindropAcceptInvitationAction = createAction({
   audience: 'ai',
   outputSchema: raindropAcceptInvitationOutputSchema,
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Joins a collection another user shared with you, using the secret token from the invitation email sent by Share Collection. Fails if the token is wrong or expired, or if you already own the collection.',
     idempotent: false,

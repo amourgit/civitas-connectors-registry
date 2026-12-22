@@ -14,7 +14,7 @@ export const mailjetListOpensAction = createAction({
 	description: 'Lists email open events.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists open events with the message, contact and time. Filter by campaign, list or period. Page with Limit and Offset.',
 		idempotent: true,

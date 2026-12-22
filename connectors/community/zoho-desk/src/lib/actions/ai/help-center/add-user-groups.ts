@@ -12,7 +12,7 @@ export const zohoDeskAddUserGroupsAction = createAction({
 	description: 'Adds a help-center user to groups.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds one help-center user to groups; groups decide which help-center content they can see.',
 		idempotent: true,

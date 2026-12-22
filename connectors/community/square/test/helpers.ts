@@ -58,9 +58,8 @@ export function context(propsValue: Record<string, unknown>) {
     propsValue,
     store: memoryStore(),
     files: {},
-    server: { apiUrl: '', publicUrl: '', token: '' },
-    run: { id: 'run-1' },
-    step: { name: 'step_1' },
+    server: { publicUrl: '' },
+    requestId: 'run-1',
   };
 }
 

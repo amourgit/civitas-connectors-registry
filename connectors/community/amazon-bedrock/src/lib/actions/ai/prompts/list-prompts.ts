@@ -12,7 +12,7 @@ export const amazonBedrockListPrompts = createAction({
   description: 'Lists the prompts saved in Bedrock Prompt Management.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Amazon Bedrock Prompt Management prompts one page at a time, with each prompt\'s id, ARN, name and version; given a prompt id from Create Prompt or this list, lists that prompt\'s DRAFT and published versions instead. The id is what Get Prompt, Update Prompt, Create Prompt Version and Delete Prompt take, and the ARN runs the prompt as the model id in Converse. Pass nextToken to continue.',
     idempotent: true,

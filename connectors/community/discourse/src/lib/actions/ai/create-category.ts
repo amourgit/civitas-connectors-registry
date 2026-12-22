@@ -14,7 +14,7 @@ export const createCategoryAction = createAction({
   displayName: 'Create Category',
   description: 'Creates a Discourse category.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new Discourse category, optionally as a subcategory of a parent category ID, with hex colors. Needs an admin key. Names must be unique, so a retry after success fails with a "name already taken" error rather than duplicating.',
     idempotent: false,

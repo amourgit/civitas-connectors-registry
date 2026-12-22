@@ -12,7 +12,7 @@ export const runSqlAction = createAction({
   description: 'Runs a SQL query against the instance database.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Runs raw SQLite SQL against the database and returns columns and rows; with several statements only the last result is returned. Writes bypass API rules and record hooks, so prefer the record actions for normal data changes. Needs PocketBase v0.39 or later.',
     idempotent: false,
   },

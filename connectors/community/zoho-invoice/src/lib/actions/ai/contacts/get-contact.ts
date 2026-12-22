@@ -13,7 +13,7 @@ export const getContactAction = createAction({
 	description: 'Gets one customer contact by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one contact by ID with its addresses, contact persons, currency, payment terms and balances. Use List Contacts to find the ID.',
 		idempotent: true,

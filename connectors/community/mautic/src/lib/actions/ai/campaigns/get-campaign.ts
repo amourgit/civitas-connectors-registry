@@ -13,7 +13,7 @@ export const mauticGetCampaignAction = createAction({
 	description: 'Gets one Mautic campaign by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a single campaign by its numeric id, with its events, segments and forms.',
 		idempotent: true,
 	},

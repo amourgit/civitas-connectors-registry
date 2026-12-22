@@ -59,7 +59,7 @@ export const queryCallsAction = createAction({
   displayName: 'Query Calls',
   description: 'Search Leexi calls by date, people, customer or conversation type.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Leexi calls/meetings and returns call metadata (uuid, title, performed_at, duration, direction, owner, participants, customers, leexi_url) without summary or transcript, plus pagination. Filter by period (from/to on created_at, performed_at or updated_at), participating user UUIDs, owner UUIDs (get them from List Users), customer email addresses or phone numbers, conversation type UUID and source. Team, direction and transcript-keyword filters are not supported by the API. Use the returned uuid values with Fetch Call Details, Fetch Call Transcript or List Call Notes. Read-only.',
     idempotent: true,

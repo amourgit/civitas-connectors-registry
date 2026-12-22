@@ -14,7 +14,7 @@ export const listAgentConversationsAction = createAction({
 	description: 'Lists the conversations of an AI agent.',
 	classification: 'SEARCH',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the conversations of one Taskade AI agent with ID, title and status, one page at a time. Use to get a conversation ID for Get Agent Conversation; pass nextPage to continue. Read-only and idempotent.',
 		idempotent: true,

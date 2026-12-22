@@ -12,7 +12,7 @@ export const updateBotAction = createAction({
   description: 'Changes a bot\'s username, display name or description.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes a bot\'s username, display name or description; only the fields given are changed. Takes the bot\'s user ID from Create Bot or List Bots. Needs the manage_bots permission.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const createCategoryAction = createAction({
   displayName: 'Create Category',
   description: 'Creates a post category, or returns the existing one with the same name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets or creates a WordPress post category by name. If a category with that name already exists under the same parent it is returned unchanged with created=false (its description is not updated); otherwise a new one is created with created=true. Use the returned ID in create_blog_post. Safe to retry.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const listConversionsAction = createAction({
   description: 'Lists conversion goals one page at a time.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Drip conversions (goals) one page at a time with ID, name, status, URL, default value in cents and counting method. Use to find a conversion before recording a conversion event. Pass the next page while hasMore is true. Read-only and idempotent.',
     idempotent: true,

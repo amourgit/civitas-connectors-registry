@@ -12,7 +12,7 @@ export const getUsageAction = createAction({
 	description: 'Gets credit balance and monthly usage.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads the account\'s current credit balance, auto top-up settings, and credits, pages and documents used per month, with totals and the 30-day burn rate. Use it to check whether there are enough credits before converting or extracting.',
 		idempotent: true,

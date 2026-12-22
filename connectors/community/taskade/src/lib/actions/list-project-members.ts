@@ -14,7 +14,7 @@ export const listProjectMembersAction = createAction({
 	description: 'Lists the people who can be assigned to tasks in a project.',
 	classification: 'SEARCH',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the members of one Taskade project with their handle and display name, one page at a time. Use to get the handle to pass to Assign Task; pass nextPage to continue. Read-only and idempotent.',
 		idempotent: true,

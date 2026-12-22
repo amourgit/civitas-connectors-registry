@@ -11,7 +11,7 @@ export const listAskStoriesAction = createAction({
 	description: 'Lists the latest Ask HN posts, with full details.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the latest Ask HN posts (up to 200), with full details for the first `limit` stories (default 10, max 100). Use for community questions; the question body is in text. Use Get Item with a story id from here to read a single story again later.',
 		idempotent: true,

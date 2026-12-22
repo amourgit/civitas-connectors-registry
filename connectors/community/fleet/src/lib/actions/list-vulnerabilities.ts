@@ -11,7 +11,7 @@ export const listVulnerableSoftwareAction = createAction({
   displayName: 'List Vulnerable Software',
   description: 'Lists software with known vulnerabilities (CVEs) across your hosts, most widely installed first.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List software titles on Fleet hosts that have at least one known CVE, ordered by most hosts first, with versions, host counts and the CVE IDs per title. Optionally filter by fleet, minimum CVSS score or known exploits (those filters need Fleet Premium and apply server-side, but the output holds CVE IDs only; CVSS, EPSS and exploit details are on Fleet\'s vulnerability page for each CVE). Use the CVE list to judge exposure. To see which devices are affected, open the CVE in Fleet; List or Search Hosts cannot filter by software or CVE, its search only matches hostname, serial, UUID, IP or email, so use it to check a device you already know. Read-only and safe to retry.',
     idempotent: true,

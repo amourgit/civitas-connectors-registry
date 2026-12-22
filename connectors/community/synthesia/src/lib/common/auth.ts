@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 const markdownDescription = `
 To get your Synthesia API Key:
@@ -12,7 +12,7 @@ To get your Synthesia API Key:
 **Note:** When you create an API key it will belong to your account, not the workspace.
 `;
 
-export const synthesiaAuth = PieceAuth.SecretText({
+export const synthesiaAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: markdownDescription,
   required: true,

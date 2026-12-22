@@ -12,7 +12,7 @@ export const findEmailAction = createAction({
   displayName: 'Find Email',
   description: 'Find the most likely email of a person at a company. Uses 1 credit when an email is found.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds the most likely professional email for a person at a company, with a confidence score, sources and verification status. Needs a domain, a company name or a LinkedIn handle, plus first and last name or a full name (not needed with a LinkedIn handle). Costs 1 Hunter credit when an email is found (none when not found; repeats of the same email in a billing month are free). Read-only on Hunter data.',
     idempotent: true,

@@ -1,10 +1,10 @@
-import { AppConnectionValueForAuthProperty, createAction, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, createAction, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { fountainAuth } from '../auth';
 import { getAuthHeaders, getApiUrl } from '../common/auth';
-import { PiecePropValueSchema } from '@civitas/connector-sdk';
+import { ConnectorPropValueSchema } from '@civitas/connector-sdk';
 
-async function getApplicantsDropdown(auth: AppConnectionValueForAuthProperty<typeof fountainAuth>): Promise<{ label: string; value: string }[]> {
+async function getApplicantsDropdown(auth: CredentialValueForAuthProperty<typeof fountainAuth>): Promise<{ label: string; value: string }[]> {
   try {
     const response = await httpClient.sendRequest({
       method: HttpMethod.GET,
@@ -29,7 +29,7 @@ export const fountainGetApplicantDetails = createAction({
   displayName: 'Get Applicant Details',
   description: 'Get complete applicant information',
   audience: 'both',
-  aiMetadata: { description: 'Retrieves the full record for a single applicant by their applicant ID. Use to look up a candidate\'s details, contact info, and current pipeline state. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Retrieves the full record for a single applicant by their applicant ID. Use to look up a candidate\'s details, contact info, and current pipeline state. Read-only and idempotent.', idempotent: true },
   props: {
     id: Property.Dropdown({
       displayName: 'Applicant',

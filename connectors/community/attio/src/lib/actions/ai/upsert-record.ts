@@ -14,7 +14,7 @@ export const attioUpsertRecordAction = createAction({
 	description: 'Creates a record, or updates it if one matches a unique attribute.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a record or updates the existing one whose unique matching attribute (e.g. `email_addresses` for people, `domains` for companies) equals the supplied value. Prefer this over Create Record to avoid duplicates. Multiselect values are added to existing ones.',
 		idempotent: true,
 	},

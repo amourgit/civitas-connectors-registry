@@ -1,4 +1,4 @@
-import { createAction, Property, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { createAction, Property, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { teamworkAuth } from '../common/auth';
 import { teamworkRequest } from '../common/client';
 import { HttpMethod } from '@civitas/connector-common';
@@ -9,7 +9,7 @@ export const createMessageReply = createAction({
 	displayName: 'Create Message Reply',
 	description: 'Post a reply in a message thread.',
 	audience: 'both',
-	aiMetadata: { description: 'Posts a reply to an existing Teamwork message thread, optionally notifying all project users. Use to respond within a message/discussion. Requires the message ID and reply body. Not idempotent — each call adds another reply.', idempotent: false },
+	usageHints: { description: 'Posts a reply to an existing Teamwork message thread, optionally notifying all project users. Use to respond within a message/discussion. Requires the message ID and reply body. Not idempotent — each call adds another reply.', idempotent: false },
 	auth: teamworkAuth,
 	props: {
 		messageId: Property.Dropdown({

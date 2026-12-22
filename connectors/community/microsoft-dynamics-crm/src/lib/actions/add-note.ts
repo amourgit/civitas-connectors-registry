@@ -11,7 +11,7 @@ export const addNoteAction = createAction({
   displayName: 'Add Note',
   description: 'Adds a note, optionally with a file attachment, to a record such as a contact, account, lead or opportunity.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Adds a note (annotation) to a Dynamics 365 record. Each call adds a new note.',
     idempotent: false,
   },

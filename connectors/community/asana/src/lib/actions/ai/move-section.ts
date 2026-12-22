@@ -11,7 +11,7 @@ export const asanaMoveSectionAction = createAction({
   displayName: 'Move Section',
   description: 'Reorder a section within its Asana project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves a section immediately before or after another section of the same project (exactly one of the two). Sections cannot move between projects. Repeating the same move converges, so it is safe to retry.',
     idempotent: true,

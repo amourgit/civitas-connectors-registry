@@ -12,7 +12,7 @@ export const createComment = createAction({
   displayName: 'Create Comment',
   description: 'Post a comment on one of your Instagram posts.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a new top-level comment on one of the connected account\u2019s own Instagram posts. To answer an existing comment use Reply to Comment instead, which threads the response. Not idempotent — each call posts another comment.',
     idempotent: false,

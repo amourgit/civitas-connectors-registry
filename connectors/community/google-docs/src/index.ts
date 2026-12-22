@@ -1,7 +1,7 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createDocument } from './lib/actions/create-document';
 import { createDocumentBasedOnTemplate } from './lib/actions/create-document-based-on-template.action';
 import { readDocument } from './lib/actions/read-document.action';
@@ -49,12 +49,11 @@ import { googleDocsAuth, getAccessToken, GoogleDocsAuthValue } from './lib/auth'
 
 export { googleDocsAuth, getAccessToken, GoogleDocsAuthValue } from './lib/auth';
 
-export const googleDocs = createPiece({
+export const googleDocs = createConnector({
 	displayName: 'Google Docs',
 	description: 'Create and edit documents online',
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/google-docs.png',
-	categories: [PieceCategory.CONTENT_AND_FILES],
+	categories: [ConnectorCategory.CONTENT_AND_FILES],
 	authors: [
 		'pfernandez98',
 		'kishanprmr',

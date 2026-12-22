@@ -13,7 +13,7 @@ export const cloudinaryUpdateResourceTags = createAction({
   description: 'Adds, removes or replaces tags on up to 1000 assets at once.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes tags on many assets of one resource type in one call: add tags, remove tags, replace all tags with the given ones, or remove all tags. Public IDs times tags must not exceed 1000. Returns the public_ids that were updated.',
     idempotent: true,

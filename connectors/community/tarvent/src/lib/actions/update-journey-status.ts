@@ -11,7 +11,7 @@ export const updateJourneyStatus = createAction({
   displayName: 'Start/Stop Journey',
   description: 'Starts or stops a journey.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts or stops a whole Tarvent automation journey by journey ID (not one contact; use Add/Remove A Contact From A Journey for that). Starting a journey can begin sending its emails to every contact it targets. Returns the journey ID and action. Not marked idempotent: Tarvent may reject starting a journey that is already running.',
     idempotent: false,

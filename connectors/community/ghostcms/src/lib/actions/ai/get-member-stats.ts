@@ -20,7 +20,7 @@ export const ghostGetMemberStats = createAction({
   displayName: 'Get Member Stats',
   description: 'Get the current member totals (free, paid, comped) and the daily history.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns how many members the publication has right now, split into free, paid, comped and gift, plus one row per day with the counts on that day. Use it to answer growth questions; use List Members to see who the members are.',
     idempotent: true,

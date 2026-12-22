@@ -57,8 +57,8 @@ function memoryStore() {
 }
 
 type Store = ReturnType<typeof memoryStore>
-const ctx = ({ store, eventType, isRepublish }: { store: Store, eventType?: string, isRepublish?: boolean }) =>
-    hubspotTestKit.pollingContext({ store, propsValue: { eventType }, isRepublish })
+const ctx = ({ store, eventType, isResubscribe }: { store: Store, eventType?: string, isResubscribe?: boolean }) =>
+    hubspotTestKit.pollingContext({ store, propsValue: { eventType }, isResubscribe })
 const ids = (events: unknown[]) => events.map((event) => Number(hubspotTestKit.field({ value: hubspotTestKit.field({ value: event, key: 'engagement' }), key: 'id' })))
 
 beforeEach(() => {
@@ -93,8 +93,8 @@ describe('New Engagement behaviour', () => {
         edit({ id: fresh })
         expect(await trigger.run(ctx({ store }))).toEqual([])
         const between = log()
-        await trigger.onDisable(ctx({ store, isRepublish: true }))
-        await trigger.onEnable(ctx({ store, isRepublish: true }))
+        await trigger.onDisable(ctx({ store, isResubscribe: true }))
+        await trigger.onEnable(ctx({ store, isResubscribe: true }))
         expect(ids(await trigger.run(ctx({ store })))).toEqual([between])
         expect(await trigger.run(ctx({ store }))).toEqual([])
     })

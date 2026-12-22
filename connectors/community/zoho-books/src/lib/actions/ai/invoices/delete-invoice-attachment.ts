@@ -15,7 +15,7 @@ export const deleteInvoiceAttachmentAction = createAction({
   description: 'Deletes the file attached to an invoice in Zoho Books.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes the file attached to an invoice (the one added with Add Invoice Attachment); it cannot be undone.',
     idempotent: false,

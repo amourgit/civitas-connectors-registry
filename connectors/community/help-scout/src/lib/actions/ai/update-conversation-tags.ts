@@ -11,7 +11,7 @@ export const updateConversationTags = createAction({
   displayName: 'Update Conversation Tags',
   description: 'Adds, removes or replaces the tags of a conversation.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds tags to, removes tags from, or replaces all tags of a Help Scout conversation. add and remove keep the other existing tags; replace sets exactly the given list (empty list clears all tags). Unknown tag names are created. Returns the resulting tag list. Idempotent: repeating converges to the same tags. Help Scout has no conditional tag update, so the action re-reads the tags after writing and re-applies once if a concurrent change was detected; a change made in the same instant can still be lost.',
     idempotent: true,

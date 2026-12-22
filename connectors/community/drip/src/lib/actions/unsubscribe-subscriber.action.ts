@@ -12,7 +12,7 @@ export const unsubscribeSubscriberAction = createAction({
   description: 'Unsubscribes a subscriber from all Drip mailings.',
   classification: 'DESTRUCTIVE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Unsubscribes a contact (by email or subscriber ID) from all Drip mailings and returns the updated subscriber with status unsubscribed. Use only when the user asks to opt someone out; re-subscribing them later needs their consent. Repeating it leaves them unsubscribed, so it is idempotent.',
     idempotent: true,

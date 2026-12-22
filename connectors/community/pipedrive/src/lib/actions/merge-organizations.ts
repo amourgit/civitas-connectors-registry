@@ -12,7 +12,7 @@ export const mergeOrganizationsAction = createAction({
 	displayName: 'Merge Organizations',
 	description: 'Merges one organization into another, removing the first.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Merges one organization into another: the organization given as Organization ID To Merge Away is REMOVED, and its people, deals and activities move to the organization given as Surviving Organization ID, which is the only one that still exists afterwards. Irreversible - confirm both IDs with Get Organization first. Not safe to retry.',
 		idempotent: false,

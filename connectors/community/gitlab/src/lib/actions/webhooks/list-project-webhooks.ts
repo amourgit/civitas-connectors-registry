@@ -12,7 +12,7 @@ export const listProjectWebhooksAction = createAction({
   description: 'Lists the webhooks of a project.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the webhooks of a GitLab project with their URL and enabled events (secret tokens are never returned), including the ones Activepieces triggers created. Returns one page plus nextPage/hasMore. Requires Maintainer role.',
     idempotent: true,
   },

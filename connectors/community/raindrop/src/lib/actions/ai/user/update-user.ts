@@ -13,7 +13,7 @@ export const raindropUpdateUserAction = createAction({
   description: "Updates the connected account's name, email, settings or collection groups.",
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Changes the connected account's full name, email, settings (config) or sidebar collection groups; only the inputs you set are sent. Groups replaces the whole list, so read the current groups with Get Current User first and send the full edited list; there is no revision check, so a concurrent edit can be overwritten. Password changes are not supported.",
     idempotent: true,

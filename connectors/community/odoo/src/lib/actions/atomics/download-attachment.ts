@@ -17,7 +17,7 @@ export const odooDownloadAttachment = createAction({
   displayName: 'Download Attachment',
   description: 'Download an Odoo attachment as a file.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads one Odoo attachment (ir.attachment) by ID and returns it as a file reference usable by later steps; link-type attachments return their URL and no file. Files larger than the instance file limit (AP_MAX_FILE_SIZE_MB, default 25 MB) are refused before download. Get IDs from odoo_list_record_attachments. Read-only and idempotent.',
     idempotent: true,

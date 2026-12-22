@@ -11,7 +11,7 @@ export const outlookForwardMessageAction = createAction({
 	displayName: 'Forward Message',
 	description: 'Forwards a message to new recipients.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Forwards an existing message to new recipients, keeping the original body and attachments and prepending an optional comment. Use Create Forward Draft when the forward should be edited before sending. Not idempotent: each call sends another forwarded copy.',
 		idempotent: false,

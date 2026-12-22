@@ -12,7 +12,7 @@ export const deleteNotifications = createAction({
   displayName: 'Delete Notifications',
   description: 'Delete specific notifications from the Hugging Face inbox of the connected account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Permanently removes the notifications for the given discussions from the connected account's Hub inbox; the discussions themselves are untouched. Pass the 24-character discussion_id values returned by List Notifications, not per-repository discussion numbers. Only the listed notifications are removed, never the whole inbox. Needs a 'write' role token. Cannot be undone, and a retry after success has nothing left to delete.",
     idempotent: false,

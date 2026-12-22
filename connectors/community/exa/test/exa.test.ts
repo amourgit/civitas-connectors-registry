@@ -437,7 +437,7 @@ describe('signature', () => {
     expect(verifyAt(at({ ms: nowMs + 16 * 60_000, unit: 's' }))).toBe(false);
   });
 
-  it('still accepts a delivery that waited 6 minutes in the Activepieces job queue', () => {
+  it('still accepts a delivery that waited 6 minutes in the delivery queue', () => {
     const nowMs = Date.parse('2026-09-30T12:00:00Z');
     const header = sign({ body: BODY, timestamp: String(Math.floor((nowMs - 6 * 60_000) / 1000)), secret: SECRET });
     expect(exaWebhookSignature.verify({ secret: SECRET, signatureHeader: header, rawBody: BODY, nowMs })).toBe(true);
@@ -460,7 +460,7 @@ describe('new_search_monitor_results trigger', () => {
     expect(sendRequest).toHaveBeenCalledTimes(1);
     expect(lastRequest().url).toBe('https://api.exa.ai/monitors');
     expect(lastRequest().body).toEqual({
-      name: 'Activepieces flow test-flow-id',
+      name: 'Monitor test-subscription',
       search: { query: 'battery recycling', numResults: 5, contents: { highlights: true } },
       trigger: { type: 'interval', period: '1d' },
       webhook: { url: 'https://hooks.example.com/abc', events: ['monitor.run.completed'] },

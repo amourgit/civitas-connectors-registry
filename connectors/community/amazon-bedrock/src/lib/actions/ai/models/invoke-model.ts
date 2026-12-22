@@ -12,7 +12,7 @@ export const amazonBedrockInvokeModel = createAction({
   description: 'Calls a Bedrock model with its own native JSON request body.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Calls an Amazon Bedrock model with the model provider\'s native JSON request body and returns the parsed JSON response, for features Converse does not expose (e.g. embeddings with model-specific options, image models, rerank models). The body format differs per provider; see the model\'s Bedrock documentation. Prefer Converse for chat and text generation. Not idempotent: each call bills a new invocation.',
     idempotent: false,

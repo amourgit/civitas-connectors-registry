@@ -13,7 +13,7 @@ export const outlookListMailFoldersAction = createAction({
 	displayName: 'List Mail Folders',
 	description: 'Lists the top-level mail folders of the mailbox.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the top-level mail folders with their IDs, display names and item counts, including hidden folders. Use this to resolve a folder ID before moving, copying or listing messages; use List Child Mail Folders to walk deeper into the tree. Read-only and safe to retry.',
 		idempotent: true,

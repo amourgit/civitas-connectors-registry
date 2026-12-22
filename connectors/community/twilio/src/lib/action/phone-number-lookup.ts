@@ -8,7 +8,7 @@ export const twilioPhoneNumberLookup = createAction({
   classification: 'READ',
   description: 'Look up the carrier and line type (mobile, landline) of a number.',
   audience: 'both',
-  aiMetadata: { description: 'Looks up carrier and line-type intelligence for a single phone number via the Twilio Lookup API. Use to validate or enrich a number (e.g. detect mobile vs landline, carrier) before messaging or calling it. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Looks up carrier and line-type intelligence for a single phone number via the Twilio Lookup API. Use to validate or enrich a number (e.g. detect mobile vs landline, carrier) before messaging or calling it. Read-only and idempotent.', idempotent: true },
   displayName: 'Phone Number Lookup',
   props: {
     phone_number:Property.ShortText({

@@ -15,7 +15,7 @@ export const statusAction = createAction({
   displayName: 'Get Subscription Status',
   description: "Check a subscriber's status on a list.",
   audience: 'both',
-  aiMetadata: { description: 'Looks up the subscription state (e.g. subscribed, unsubscribed, unconfirmed, bounced, complained) of a subscriber, identified by email, within a specific Sendy list. Use to check whether a contact is on a list before acting. Requires the list and a valid email; read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Looks up the subscription state (e.g. subscribed, unsubscribed, unconfirmed, bounced, complained) of a subscriber, identified by email, within a specific Sendy list. Use to check whether a contact is on a list before acting. Requires the list and a valid email; read-only and idempotent.', idempotent: true },
   props: {
     list: Property.Dropdown({
       auth: sendyAuth,

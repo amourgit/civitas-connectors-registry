@@ -12,7 +12,7 @@ export const lettaAttachTool = createAction({
   classification: 'WRITE',
   audience: 'ai',
   outputSchema: lettaSchemas.agentToolLink,
-  aiMetadata: {
+  usageHints: {
     description:
       'Attaches an existing tool to a Letta agent so the agent can call it. Returns the agent\'s resulting tool list. Idempotent in intent: attaching an attached tool leaves the same set.',
     idempotent: true,

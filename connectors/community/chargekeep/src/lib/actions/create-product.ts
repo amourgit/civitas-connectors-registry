@@ -10,7 +10,7 @@ export const createProduct = createAction({
   displayName: 'Create Product',
   description: 'Creates a product, or updates the one with the same SKU.',
   audience: 'both',
-  aiMetadata: { description: 'Creates or updates a product in the ChargeKeep/Sperse CRM with one price option. Requires productType (General, Event, Subscription, Digital), name and SKU (code, the upsert key). General/Event/Digital products take price and unit (one-time price). Subscription products take the subscription fee and payment cycle (Monthly, Annual, LifeTime, OneTime, Custom), plus optional signup fee, cycles, trial days and grace period. Reusing the same SKU updates that product and replaces its price option. Returns the product with its price options.', idempotent: true },
+  usageHints: { description: 'Creates or updates a product in the ChargeKeep/Sperse CRM with one price option. Requires productType (General, Event, Subscription, Digital), name and SKU (code, the upsert key). General/Event/Digital products take price and unit (one-time price). Subscription products take the subscription fee and payment cycle (Monthly, Annual, LifeTime, OneTime, Custom), plus optional signup fee, cycles, trial days and grace period. Reusing the same SKU updates that product and replaces its price option. Returns the product with its price options.', idempotent: true },
   outputSchema: chargekeepOutputSchemas.product,
   auth: chargekeepAuth,
   propertyGroups: [

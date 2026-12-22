@@ -13,7 +13,7 @@ export const getPaymentAction = createAction({
   displayName: 'Get Payment',
   description: 'Gets a payment with its amount, status and card summary.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Square payment by payment ID (from the New Payment trigger, List Payments or an order): status, amounts as decimal strings, refunded amount, card brand and last 4 digits, linked order and customer. Read-only and safe to retry.',
     idempotent: true,

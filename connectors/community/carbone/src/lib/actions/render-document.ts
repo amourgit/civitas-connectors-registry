@@ -11,7 +11,7 @@ export const renderDocumentAction = createAction({
   displayName: 'Render Document',
   description: 'Render a stored Carbone template with JSON data and download the generated document.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Merges a stored Carbone template (referenced by template ID or version ID) with a JSON data object and returns the generated document as a file, optionally converted to another format such as PDF, XLSX or DOCX. Use after the template is uploaded (Upload Template) and its ID is known (List Templates). The JSON keys must match the `{d.variableName}` placeholders in the template. Each call spends Carbone render credits. Not idempotent: every call generates and stores a new file.',
     idempotent: false,
   },

@@ -11,7 +11,7 @@ export const deleteStatus = createAction({
   displayName: 'Delete Status',
   description: 'Permanently delete one of your own statuses.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a status posted by the connected account and returns the deleted status including its source text (useful to redraft). Followers and remote servers may already have received it, so deletion cannot recall copies. Only works on your own posts; repeating the call fails with not found.',
     idempotent: false,

@@ -1,7 +1,7 @@
-import type { AppConnectionType } from '@civitas/connector-sdk';
+import type { CredentialType } from '@civitas/connector-sdk';
 
 export type SendfoxAuthValue = {
-  type: AppConnectionType.SECRET_TEXT;
+  type: CredentialType.SECRET_TEXT;
   secret_text: string;
 };
 

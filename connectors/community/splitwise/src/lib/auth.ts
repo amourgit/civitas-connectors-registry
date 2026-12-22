@@ -1,11 +1,11 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 const markdownDescription = `
 You can generate an API key from your app's details page on Splitwise.
 The API key should be kept secure as it provides access to your personal account.
 `;
 
-export const splitwiseAuth = PieceAuth.SecretText({
+export const splitwiseAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: markdownDescription,
   required: true,

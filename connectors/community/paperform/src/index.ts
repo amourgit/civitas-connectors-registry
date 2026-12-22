@@ -1,4 +1,4 @@
-import { createPiece } from "@civitas/connector-sdk"
+import { createConnector } from "@civitas/connector-sdk"
 import { paperformAuth } from "./lib/common/auth"
 
 import { newPartialFormSubmission } from './lib/triggers/new-partial-form-submission';
@@ -20,13 +20,12 @@ import { findForm } from './lib/actions/find-form';
 import { findSpace } from './lib/actions/find-space';
 import { createCustomApiCallAction } from "@civitas/connector-common";
 import { paperformCommon } from "./lib/common/client";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const paperform = createPiece({
+export const paperform = createConnector({
   displayName: "Paperform",
   auth: paperformAuth,
-  categories:[PieceCategory.FORMS_AND_SURVEYS],
-  minimumSupportedRelease: '0.36.1',
+  categories:[ConnectorCategory.FORMS_AND_SURVEYS],
   logoUrl: "https://cdn.activepieces.com/pieces/paperform.png",
   authors: ['nuvex-dev'],
   actions: [

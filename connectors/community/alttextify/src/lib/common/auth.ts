@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpError, HttpMethod } from '@civitas/connector-common';
 import { ALTTEXTIFY_BASE_URL, verifiedTlsDispatcher } from './client';
 
-export const alttextifyAuth = PieceAuth.SecretText({
+export const alttextifyAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description:

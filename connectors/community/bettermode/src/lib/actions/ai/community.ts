@@ -18,7 +18,7 @@ export const listBadgesAction = createAction({
   displayName: 'List Badges',
   description: 'List the badges defined in the community.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every badge of the community with its ID and name. Use to get the Badge ID for Assign Badge to Member or Revoke Badge from Member. Read-only, safe to retry.',
     idempotent: true,
@@ -39,7 +39,7 @@ export const assignBadgeToMemberAction = createAction({
   displayName: 'Assign Badge to Member',
   description: 'Give a badge to a member by member ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gives an existing badge to a member, both by ID (List Badges, Find Member by Email). Admin only. Safe to retry: assigning a badge the member already holds succeeds again with no change.',
     idempotent: true,
@@ -67,7 +67,7 @@ export const revokeBadgeFromMemberAction = createAction({
   displayName: 'Revoke Badge from Member',
   description: 'Take a badge away from a member by member ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a badge from a member, both by ID; it can be assigned again later. Admin only. Safe to retry: revoking a badge the member does not hold succeeds with no change.',
     idempotent: true,
@@ -95,7 +95,7 @@ export const listEventsAction = createAction({
   displayName: 'List Events',
   description: 'List community events.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists events one page at a time, optionally only in some spaces or with a status. Use to find an Event ID for Register for Event. Events need a plan that includes them. Read-only, safe to retry.',
     idempotent: true,
@@ -149,7 +149,7 @@ export const registerForEventAction = createAction({
   displayName: 'Register for Event',
   description: 'Register the connected member for an event.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Registers the connected member (not another member) for an event by Event ID. Events need a plan that includes them. Not verified as retry-safe: registering twice may error.',
     idempotent: false,
@@ -182,7 +182,7 @@ export const listModerationItemsAction = createAction({
   displayName: 'List Moderation Items',
   description: 'List reported or flagged content waiting for moderation.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists moderation queue items (reported or auto-flagged posts and members) one page at a time, optionally by status or space. Admin or moderator only. Read-only, safe to retry.',
     idempotent: true,

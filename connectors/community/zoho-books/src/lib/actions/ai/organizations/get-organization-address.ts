@@ -15,7 +15,7 @@ export const getOrganizationAddressAction = createAction({
   description: 'Gets the addresses of a Zoho Books organization.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the organization addresses with their address_id, which Update Organization Address and Delete Organization Address take.',
     idempotent: true,

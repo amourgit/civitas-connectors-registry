@@ -15,7 +15,7 @@ export const createOrganizationAddressAction = createAction({
   description: 'Adds an address to a Zoho Books organization.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds an address to the organization and returns it with its address_id. Each call adds another address. Needs the admin role in Zoho Books.',
     idempotent: false,

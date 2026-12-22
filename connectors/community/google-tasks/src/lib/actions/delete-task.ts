@@ -16,7 +16,7 @@ export const googleTasksDeleteTaskAction = createAction({
   displayName: 'Delete Task',
   description: 'Permanently delete a task by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete a task by id. Idempotent — deleting an already-removed task succeeds (converges to absent).',
     idempotent: true,

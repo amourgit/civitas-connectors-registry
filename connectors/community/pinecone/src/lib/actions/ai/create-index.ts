@@ -16,7 +16,7 @@ export const pineconeCreateIndexAction = createAction({
 	description: 'Creates a serverless index for vectors or for documents with full-text search.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a serverless index. Without Full-Text Fields it is a vectors index (dense "_values" and/or sparse "_sparse_values"), which the vector actions (Upsert Vectors, Query Vectors…) work with. With Full-Text Fields it is a documents index, which only the document actions work with; its dense field is named "embedding" and its sparse field "sparse_embedding". Set at least one of Dense Dimension, Include Sparse Vectors or Full-Text Fields. The index starts initializing; check readiness with Get Index.',
 		idempotent: false,

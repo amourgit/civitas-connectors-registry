@@ -14,7 +14,7 @@ export const mailerooSearchDomainEmailLogs = createAction({
   description: 'Searches email event logs of one domain.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Same as maileroo_search_email_logs but limited to a single domain; use it when the domain is known. Each hit carries a message ID usable with maileroo_get_email_log and maileroo_render_email_log. Requires an Account Key connection.',
     idempotent: true,
   },

@@ -10,7 +10,7 @@ export const aiDeleteParty = createAction({
   displayName: 'Delete Contact',
   description: 'Deletes a person or organisation.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a Capsule CRM person or organisation by Party ID. Capsule may also remove the notes, tasks and other records attached to it. Cannot be undone. Result async=true (HTTP 202) means Capsule queued the delete and finishes it shortly; completed=true means it is already gone. A second call for the same ID fails with not found.',
     idempotent: false,
   },

@@ -13,7 +13,7 @@ export const mauticUpdateDynamicContentAction = createAction({
 	description: 'Updates fields of a Mautic dynamic content.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Updates an existing dynamic content item. Only the fields given are changed.',
 		idempotent: true,
 	},

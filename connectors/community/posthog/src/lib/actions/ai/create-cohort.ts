@@ -19,7 +19,7 @@ const createCohort = createAction({
   displayName: 'Create Cohort',
   description: 'Create a static cohort, or a dynamic cohort that matches person properties.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a PostHog cohort. With isStatic true it creates an empty static cohort; fill it with Add Persons to Static Cohort. Otherwise it creates a dynamic cohort of every person whose properties exactly equal all pairs in matchProperties (e.g. {"plan":"pro","country":"US"}); matchProperties is required for a dynamic cohort. PostHog calculates count in the background. Each call creates another cohort. Returns the cohort id.',
     idempotent: false,
   },

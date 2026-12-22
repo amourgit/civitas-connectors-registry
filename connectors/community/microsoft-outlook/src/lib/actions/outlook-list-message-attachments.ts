@@ -12,7 +12,7 @@ export const outlookListMessageAttachmentsAction = createAction({
 	displayName: 'List Message Attachments',
 	description: 'Lists the attachments of a message without downloading them.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every attachment on one message with its ID, name, content type, size and kind, without transferring any file bytes. Use this first to pick an attachment ID for Download Message Attachment or Get Message Attachment. Read-only and safe to retry.',
 		idempotent: true,

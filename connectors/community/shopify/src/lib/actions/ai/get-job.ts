@@ -10,7 +10,7 @@ export const shopifyAiGetJob = createAction({
   displayName: 'Get Job Status',
   description: 'Check whether an asynchronous Shopify job has finished.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the status of an asynchronous Shopify job, such as the job returned by start_order_cancellation. Returns done=true once Shopify has finished the work; call it again later while done is false. Shopify also reports done=true for an unknown job id, so pass the exact id you were given. One status read, it never waits.',
     idempotent: true,

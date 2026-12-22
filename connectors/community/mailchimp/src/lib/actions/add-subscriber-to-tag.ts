@@ -13,7 +13,7 @@ export const addSubscriberToTag = createAction({
   displayName: 'Add Subscriber to Tag',
   description: 'Add a subscriber to a specific tag in your Mailchimp audience',
   audience: 'both',
-  aiMetadata: { description: 'Activates a tag on a subscriber, identified by email within a given audience (list); the tag is created if it does not already exist. Use to segment or label a contact. Idempotent: re-applying an already-active tag leaves the member state unchanged.', idempotent: true },
+  usageHints: { description: 'Activates a tag on a subscriber, identified by email within a given audience (list); the tag is created if it does not already exist. Use to segment or label a contact. Idempotent: re-applying an already-active tag leaves the member state unchanged.', idempotent: true },
   outputSchema: mailchimpOutputSchemas['tagChange'],
   propertyGroups: [
     {

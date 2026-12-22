@@ -14,7 +14,7 @@ export const updateCustomerPaymentRefundAction = createAction({
 	description: 'Changes a refund recorded against a customer payment.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes the date, amount, mode, reference or description of a customer payment refund. Fields left empty keep their current value. Use List Customer Payments for the payment ID and List Customer Payment Refunds for the refund ID.',
 		idempotent: true,

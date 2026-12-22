@@ -3,17 +3,17 @@ import {
   HttpError,
 } from '@civitas/connector-common';
 import {
-  createPiece,
-  PieceAuth,
+  createConnector,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
-import { AppConnectionType, PieceCategory } from '@civitas/connector-sdk';
+import { CredentialType, ConnectorCategory } from '@civitas/connector-sdk';
 import { kimaiCreateTimesheetAction } from './lib/actions/create-timesheet';
 import { makeClient } from './lib/common';
 import * as z from 'zod/mini'
 import { propsValidation } from '@civitas/connector-common';
 
-export const kimaiAuth = PieceAuth.CustomAuth({
+export const kimaiAuth = ConnectorAuth.CustomAuth({
   description: `
   To configure API access:
 
@@ -27,7 +27,7 @@ export const kimaiAuth = PieceAuth.CustomAuth({
       description: 'Kimai Instance URL (e.g. https://demo.kimai.org)',
       required: true,
     }),
-    api_token: PieceAuth.SecretText({
+    api_token: ConnectorAuth.SecretText({
       displayName: 'API Token',
       description: 'Kimai API Token',
       required: true,
@@ -48,7 +48,7 @@ export const kimaiAuth = PieceAuth.CustomAuth({
     }
 
     const client = await makeClient({
-      type: AppConnectionType.CUSTOM_AUTH,
+      type: CredentialType.CUSTOM_AUTH,
       props: auth,
     });
 
@@ -83,14 +83,13 @@ export const kimaiAuth = PieceAuth.CustomAuth({
   required: true,
 });
 
-export const kimai = createPiece({
+export const kimai = createConnector({
   displayName: 'Kimai',
   description: 'Open-source time tracking software',
 
   auth: kimaiAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/kimai.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ["facferreira","kishanprmr","MoShizzle","abuaboud"],
   actions: [
     kimaiCreateTimesheetAction,

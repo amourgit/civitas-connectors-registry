@@ -12,7 +12,7 @@ export const getOrgsWithPrivateSharesAction = createAction({
   description: 'Lists the organizations of the user that have shared private apps.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the Podio organizations the user is a member of that have shared private apps or packs in the app market.',
     idempotent: true,
   },

@@ -163,7 +163,7 @@ describe('field types', () => {
 describe('metadata and inputs', () => {
   it('does not claim update and upsert are idempotent', () => {
     for (const action of [updateRecordAction, upsertRecordAction, updateRecordAtomic, upsertRecordAtomic]) {
-      expect(action.aiMetadata?.idempotent).toBe(false);
+      expect(action.usageHints?.idempotent).toBe(false);
     }
   });
 

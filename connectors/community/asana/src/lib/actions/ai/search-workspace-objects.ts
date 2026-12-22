@@ -23,7 +23,7 @@ export const asanaSearchWorkspaceObjectsAction = createAction({
   displayName: 'Search Workspace Objects',
   description: 'Find tasks, projects, users, tags or teams by name in a workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Name-based typeahead lookup in one workspace: returns the gid and name of matching tasks, projects, users, tags, teams and more. Use it to turn a name into the gid other actions need; it works on free plans. Results are fuzzy and capped at one page (up to 100), with no pagination. Read-only and safe to retry.',
     idempotent: true,

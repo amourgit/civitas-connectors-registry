@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const clearoutphoneAuth = PieceAuth.SecretText({
+export const clearoutphoneAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `ClearoutPhone API Key
 

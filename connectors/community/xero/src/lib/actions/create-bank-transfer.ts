@@ -16,7 +16,7 @@ export const xeroCreateBankTransfer = createAction({
   displayName: 'Create Bank Transfer',
   description: 'Transfers money between two bank accounts in Xero.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Record a transfer of money between two of the organization\'s own Xero bank accounts (the two account currencies must match). Pick this for internal account-to-account movements, not for paying invoices (use Create Payment). Not idempotent: each call records another transfer, so re-running duplicates it.',
     idempotent: false,

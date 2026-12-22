@@ -14,7 +14,7 @@ export const createExchangeRateAction = createAction({
 	description: 'Adds an exchange rate to a currency in Zoho Invoice.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds an exchange rate (to the base currency) for a foreign currency, effective from a given date. Use List Currencies to find the currency ID. Needs the Admin role. Not idempotent.',
 		idempotent: false,

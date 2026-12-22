@@ -11,7 +11,7 @@ export const createBillAiAction = createAction({
   description: 'Create an AP bill in Sage Intacct from plain fields and a JSON line list.',
   classification: 'WRITE',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates an AP bill in Sage Intacct. vendor_id is the vendor ID (for example "V-100", from Find Vendor). bill_date and due_date are strict YYYY-MM-DD dates. lines is a JSON array where each entry is {"gl_account_id": "<GL account ID from List GL Accounts>", "amount": <non-zero number>, "memo": "<optional>", "location_id": "<optional>", "department_id": "<optional>"}. Many companies require location_id on expense accounts (error "requires a Site"); get IDs from List Locations. bill_number is the vendor\'s bill number and optional. Returns the saved bill with its key (record number), totals and state. Not idempotent: a repeat call creates another bill.',
     idempotent: false,

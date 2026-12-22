@@ -12,7 +12,7 @@ export const listCustomerTypesAction = createAction({
 	description: 'Lists customer types, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists customer types one page at a time, with an optional QuickBooks query filter (e.g. "Name LIKE \'%Retail%\'") and sort. Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

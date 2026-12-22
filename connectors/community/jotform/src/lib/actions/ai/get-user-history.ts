@@ -12,7 +12,7 @@ export const getUserHistory = createAction({
   displayName: 'Get User History',
   description: "Get the connected account's activity log.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the connected account's activity log (action, date, IP address), optionally filtered by action type and date range.",
     idempotent: true,

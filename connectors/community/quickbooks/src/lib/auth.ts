@@ -1,8 +1,8 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { quickbooksCommon } from './common';
 
-export const quickbooksAuth = PieceAuth.OAuth2({
+export const quickbooksAuth = ConnectorAuth.OAuth2({
 	description: 'You can find Company ID under **settings->Additional Info**.',
 	required: true,
 	props: {

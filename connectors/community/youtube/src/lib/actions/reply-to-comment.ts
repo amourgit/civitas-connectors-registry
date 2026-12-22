@@ -12,7 +12,7 @@ export const youtubeReplyToCommentAction = createAction({
   displayName: 'Reply To Comment',
   description: 'Reply to an existing top-level comment.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a reply to an existing top-level YouTube comment via comments.insert, as the authenticated account. Use Post Video Comment to start a new thread instead. The parent must be a top-level comment ID from List Comment Threads — YouTube has no nested replies, so replying to a reply fails — and each call posts another reply.',
     idempotent: false,

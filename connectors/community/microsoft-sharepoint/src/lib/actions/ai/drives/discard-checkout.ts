@@ -13,7 +13,7 @@ export const discardCheckoutAction = createAction({
   description: 'Discards the checkout of a file, dropping changes made while it was checked out.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Releases the checkout of a file and throws away every change made since Check Out File, restoring the last checked-in version. Use Check In File to keep the changes instead. Fails if the file is not checked out or another user checked it out.',
     idempotent: false,

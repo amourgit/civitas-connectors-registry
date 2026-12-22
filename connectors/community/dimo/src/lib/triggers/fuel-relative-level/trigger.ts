@@ -15,7 +15,7 @@ export const fuelRelativeTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Fuel System Relative Level Trigger',
 	description: 'Triggers when vehicle fuel system relative level meets the specified condition.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires via DIMO webhook when a monitored vehicle reports a fuel-system relative level reading (percent of tank capacity, 0-100) that satisfies the configured comparison operator against the threshold. Each event represents a single relative fuel-level telemetry signal and includes the vehicle token ID, timestamp, and the fuel percentage. Use to detect a fuel tank dropping below or rising above a percentage threshold.',
 	},

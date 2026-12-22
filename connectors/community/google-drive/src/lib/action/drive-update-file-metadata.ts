@@ -11,7 +11,7 @@ export const driveUpdateFileMetadata = createAction({
   description:
     "Rename a Drive file/folder or update its description or starred flag (metadata only).",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Renames a file/folder or updates its description or starred flag via a metadata-only PATCH. Use to rename or annotate a resource; this never changes the file's location — to re-parent use `drive_move_file`, and to replace the file's bytes use `drive_replace_file_content`. Safe to retry — re-applying the same values is a no-op.",
     idempotent: true,

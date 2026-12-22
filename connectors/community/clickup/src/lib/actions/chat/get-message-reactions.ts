@@ -11,7 +11,7 @@ export const getClickupMessageReactions = createAction({
   classification: 'SEARCH',
   description: 'Get the emoji reactions on a chat message.',
   audience: 'both',
-  aiMetadata: { description: 'Read-only: list the emoji reactions on a specific Chat message in a ClickUp workspace, given the workspace and message IDs. Use to inspect who reacted and with what; does not modify the message. Safe to call repeatedly.', idempotent: true },
+  usageHints: { description: 'Read-only: list the emoji reactions on a specific Chat message in a ClickUp workspace, given the workspace and message IDs. Use to inspect who reacted and with what; does not modify the message. Safe to call repeatedly.', idempotent: true },
   displayName: 'Get Message Reactions',
   props: {
     workspace_id: clickupCommon.workspace_id(),

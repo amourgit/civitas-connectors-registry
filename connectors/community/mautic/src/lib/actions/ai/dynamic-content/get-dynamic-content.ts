@@ -13,7 +13,7 @@ export const mauticGetDynamicContentAction = createAction({
 	description: 'Gets one Mautic dynamic content by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a single dynamic content item by its numeric id.',
 		idempotent: true,
 	},

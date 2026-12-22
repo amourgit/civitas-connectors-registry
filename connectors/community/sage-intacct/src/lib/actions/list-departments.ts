@@ -9,7 +9,7 @@ export const listDepartmentsAction = createAction({
   description: 'List the departments of the Sage Intacct company.',
   classification: 'READ',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the departments of the connected Sage Intacct company, up to 1000, with key, id and name. Use it to discover the department_id to put on invoice or bill lines when the company requires a department dimension. Read-only.',
     idempotent: true,

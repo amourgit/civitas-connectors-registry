@@ -19,7 +19,7 @@ export const sheetsAddColumn = createAction({
 	displayName: 'Add Column',
 	description: 'Create a new column in a worksheet.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Inserts a new column into a worksheet and writes a header name into its first row, at a given 1-based column index or after the last column. Use to add a field. Not idempotent — each call inserts another column.',
 		idempotent: false,

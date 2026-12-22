@@ -14,7 +14,7 @@ export const zohoDeskGetTicketThreadAction = createAction({
 	description: 'Gets one thread on a ticket with its full content.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one thread on a ticket with its full content (HTML `content` and `plainText`) and its attachments; the attachment ids feed Download Thread Attachment. Long content is fetched in full, never truncated.',
 		idempotent: true,

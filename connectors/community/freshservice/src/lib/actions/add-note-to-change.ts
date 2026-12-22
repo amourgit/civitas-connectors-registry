@@ -13,7 +13,7 @@ export const addNoteToChange = createAction({
   description: 'Adds a private or public note to an existing change request.',
   audience: 'human',
   outputSchema: freshserviceSchemas.note,
-  aiMetadata: {
+  usageHints: {
     description: 'Appends a note to an existing Freshservice change request identified by change id. The note can be private (agent-only, the default) or public. Use to record commentary or an update on a change. Not idempotent — each call appends another note.',
     idempotent: false,
   },

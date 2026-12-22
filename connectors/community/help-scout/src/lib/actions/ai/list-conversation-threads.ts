@@ -10,7 +10,7 @@ export const listConversationThreads = createAction({
   displayName: 'List Conversation Threads',
   description: 'Lists the threads (messages, replies, notes) of a conversation.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the threads of one Help Scout conversation, newest first: customer messages, agent replies, internal notes and system line items, each with type, body and author. Use to read the full history before answering. Read-only and idempotent.',
     idempotent: true,

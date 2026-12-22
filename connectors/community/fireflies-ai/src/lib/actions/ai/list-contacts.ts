@@ -12,7 +12,7 @@ export const listContactsAction = createAction({
   displayName: 'List Contacts',
   description: 'Lists the people the user has had meetings with.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the contacts of the API key owner (people they have met with): email, name and last meeting date, a page at a time. Use the emails as participants in Find Meetings or Ask Fred. Page with offset/next_offset. Read-only and safe to retry.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const getPdfPageCountAction = createAction({
     displayName: 'Gets PDF page count',
     description: 'Count the pages in a PDF file.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Return the number of pages in a PDF. Pass the PDF as a file from an earlier step or as a public URL to the file. Read-only and safe to retry.',
         idempotent: true,

@@ -14,7 +14,7 @@ export const updateEstimateShippingAddressAction = createAction({
 	description: 'Changes the shipping address printed on one estimate.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Changes the shipping address on one estimate only, not on the customer's contact. Fields left empty keep their current value. Use List Estimates to find the ID.",
 		idempotent: true,

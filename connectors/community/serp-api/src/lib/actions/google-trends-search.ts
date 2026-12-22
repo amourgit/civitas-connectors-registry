@@ -11,7 +11,7 @@ export const googleTrendsSearch = createAction({
   displayName: 'Google Trends Search',
   description: 'See how interest in a search term changes over time and by region.',
   audience: 'human',
-  aiMetadata: { description: 'Queries Google Trends via SerpApi for interest in a keyword over time and across regions. Use to gauge a topic\'s popularity trajectory, compare geographic interest, or find related/rising queries for content and market research. Read-only and idempotent; requires the query, a SerpApi API key, and a chosen data type (interest over time, by region, related topics, or related queries).', idempotent: true },
+  usageHints: { description: 'Queries Google Trends via SerpApi for interest in a keyword over time and across regions. Use to gauge a topic\'s popularity trajectory, compare geographic interest, or find related/rising queries for content and market research. Read-only and idempotent; requires the query, a SerpApi API key, and a chosen data type (interest over time, by region, related topics, or related queries).', idempotent: true },
   outputSchema: googleTrendsSearchOutputSchema,
   propertyGroups: [
     { key: 'search', display: 'section', label: 'Search', icon: 'text', props: ['cost_note', 'query'] },

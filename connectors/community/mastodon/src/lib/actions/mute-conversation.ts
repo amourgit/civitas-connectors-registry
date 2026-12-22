@@ -11,7 +11,7 @@ export const muteConversation = createAction({
   displayName: 'Mute Conversation',
   description: 'Stop receiving notifications for a thread.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Mutes notifications from the conversation thread a status belongs to, for a thread the connected account participates in. Use Mute Account to silence a person instead. Safe to retry. Returns the updated status.',
     idempotent: true,

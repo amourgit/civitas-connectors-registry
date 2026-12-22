@@ -12,7 +12,7 @@ export const opnformListWorkspacesAction = createAction({
 	description: 'Lists the workspaces the connected user belongs to.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every workspace the connected user belongs to, with its numeric id and name. Use it to find the Workspace ID other actions need.',
 		idempotent: true,

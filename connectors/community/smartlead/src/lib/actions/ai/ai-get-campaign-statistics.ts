@@ -10,7 +10,7 @@ export const aiGetCampaignStatisticsAction = createAction({
   displayName: 'Get Campaign Statistics',
   description: 'Get analytics for a SmartLead campaign.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns aggregate analytics for one SmartLead campaign by numeric campaign_id: sent, open, click, reply, bounce and unsubscribe counts plus lead status counts. Use List Campaigns to find the id. Read-only.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const updateObjectByIdAction = createAction({
   displayName: 'Update Object (by ID)',
   description: 'Changes some fields of an object, given the collection ID and object ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates only the given fields of an existing Total CMS object, given the collection ID (from List Collections) and object ID (from Find Objects (by Collection ID)); other fields stay as stored. Get field names from Get Collection Fields (by ID). Fails if the object does not exist. Sending the same values again changes nothing.',
     idempotent: true,

@@ -9,7 +9,7 @@ export const markInvoiceFinal = createAction({
   displayName: 'Mark Invoice Final',
   description: 'Marks an invoice currently in draft as final and ready to accept payment',
   audience: 'both',
-  aiMetadata: { description: 'Transitions a draft JustInvoice invoice (by ID or invoice number) to final status so it can accept payment. Use after a draft invoice is ready to issue. Idempotent: an invoice already final stays final.', idempotent: true },
+  usageHints: { description: 'Transitions a draft JustInvoice invoice (by ID or invoice number) to final status so it can accept payment. Use after a draft invoice is ready to issue. Idempotent: an invoice already final stays final.', idempotent: true },
   props: {
     invoiceId: Property.ShortText({
       displayName: 'Invoice ID',

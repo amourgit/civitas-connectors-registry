@@ -13,7 +13,7 @@ export const moxieAddTicketCommentAction = createAction({
   displayName: 'Add Ticket Comment',
   description: 'Add a comment to a ticket.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a comment to a Moxie ticket identified by its ticket number, as public reply or private internal note. Needs the email of a workspace user or client contact as author, and only works on tickets that belong to a client. Use to post an update or answer on an existing ticket; ticket numbers come from Search Tickets, List Tickets or Create Ticket. Not idempotent: each call adds another comment.',
     idempotent: false,

@@ -16,7 +16,7 @@ export const updateRecurringInvoiceAction = createAction({
 	description: 'Changes a recurring invoice profile.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes a recurring invoice profile: name, customer, schedule, reference or line items. Fields left empty keep their current value; Line Items, when given, replace all current lines (pass Line Item ID to keep an existing line). Use List Recurring Invoices to find the ID.',
 		idempotent: true,

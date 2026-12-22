@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { captainDataAuth, CaptainDataAuthType } from './lib/auth';
 import { CAPTAIN_DATA_BASE_URL } from './lib/common';
@@ -16,12 +16,11 @@ import { enrichCompany } from './lib/actions/enrich-company';
 import { findCompanyEmployees } from './lib/actions/find-company-employees';
 import { getQuotas } from './lib/actions/get-quotas';
 
-const captainData = createPiece({
+const captainData = createConnector({
   displayName: 'Captain Data',
   description:
     'Find, search and enrich people and companies from LinkedIn and Sales Navigator data.',
   auth: captainDataAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/captain-data.png',
   authors: ['AdamSelene'],
   actions: [

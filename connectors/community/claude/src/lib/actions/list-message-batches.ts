@@ -10,7 +10,7 @@ export const listMessageBatchesAction = createAction({
   classification: 'SEARCH',
   displayName: 'List Message Batches',
   description: 'Lists message batches, most recently created first.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists message batches in the workspace, most recently created first, returning each batch\'s ID and processing_status. Use to discover a batch ID before calling Get Message Batch, Get Message Batch Results, Cancel Message Batch, or Delete Message Batch. Idempotent: it only reads data.',
     idempotent: true,

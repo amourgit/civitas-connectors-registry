@@ -14,7 +14,7 @@ export const onedriveCopyItem = createAction({
   audience: 'ai',
   outputSchema: onedriveCopyItemOutputSchema,
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts an asynchronous copy of a file or a whole folder (with its contents) into a destination folder, optionally under a new name, and returns a monitor URL rather than the new item. Next, call Get Copy Status with that monitor URL until it reports completed; its resourceId is the new copy\'s ID, while the source ID keeps pointing at the original. Each call starts another copy; name conflicts are reported by Get Copy Status as failed, and the conflict setting is not supported on personal OneDrive.',
     idempotent: false,

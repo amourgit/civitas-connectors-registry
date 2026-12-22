@@ -13,7 +13,7 @@ export const deleteContact = createAction({
   outputSchema: deleteContactOutputSchema,
   description: 'Remove a contact from an audience',
   audience: 'both',
-  aiMetadata: { description: 'Permanently removes a contact from a Resend audience, identified by audience ID and contact ID. Use this to delete a subscriber from a list. Effectively idempotent — once removed, repeating the call has no further effect.', idempotent: true },
+  usageHints: { description: 'Permanently removes a contact from a Resend audience, identified by audience ID and contact ID. Use this to delete a subscriber from a list. Effectively idempotent — once removed, repeating the call has no further effect.', idempotent: true },
   propertyGroups: [
     {
       key: 'contact',

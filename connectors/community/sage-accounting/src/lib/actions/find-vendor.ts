@@ -10,7 +10,7 @@ export const findVendorAction = createAction({
   displayName: 'Find Vendor',
   description: 'Searches for vendor contacts in Sage Accounting by name or reference.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Sage Accounting vendor contacts by name or reference (partial match). Returns zero or more matches. Read-only, safe to retry.',
     idempotent: true,

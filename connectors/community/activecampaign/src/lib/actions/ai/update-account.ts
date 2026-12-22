@@ -12,7 +12,7 @@ export const updateAccountAiAction = createAction({
 	displayName: 'Update Account (AI)',
 	description: 'Updates an account (company).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes the name, URL or custom field values of an existing account; fields you leave empty are not sent. Find the account ID with List Accounts. Safe to repeat with the same input.',
 		idempotent: true,

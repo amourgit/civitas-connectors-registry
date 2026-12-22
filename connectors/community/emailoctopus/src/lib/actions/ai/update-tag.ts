@@ -13,7 +13,7 @@ export const updateTagAction = createAction({
 	description: 'Renames a tag on a list.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Renames a tag on an EmailOctopus list; contacts with the tag keep it under the new name. A repeat with the old name fails, since that tag no longer exists.',
 		idempotent: false,

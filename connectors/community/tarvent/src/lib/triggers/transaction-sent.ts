@@ -10,7 +10,7 @@ export const transactionSentTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Transaction Sent',
   description: 'Triggers when a transactional email is processed and sent to one or more recipients.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a transactional email is processed and delivered to one or more recipients. Retried deliveries with the same event ID are ignored. Represents a completed transactional send.',
   },
   type: TriggerStrategy.WEBHOOK,

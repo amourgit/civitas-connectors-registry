@@ -11,7 +11,7 @@ export const clickupLinkTasksAi = createAction({
   classification: 'WRITE',
   description: 'Link two tasks together',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a non-dependency link between two ClickUp tasks (a simple association, not a blocking relationship). For a blocking/depends-on relationship use Add Task Dependency instead; to remove a link use Unlink Tasks. Re-linking already-linked tasks is a no-op, so it is idempotent.',
     idempotent: true,

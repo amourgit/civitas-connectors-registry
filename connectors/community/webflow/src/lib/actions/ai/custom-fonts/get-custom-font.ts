@@ -13,7 +13,7 @@ export const getCustomFontAction = createAction({
 	description: 'Gets one custom font on a site.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Returns one custom font on a site, with its family, weight, style, font-display, variable axes and hosted URL. Get the site id from List Sites and the font id from List Custom Fonts.",
 		idempotent: true,

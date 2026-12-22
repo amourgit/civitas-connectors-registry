@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { cancelBooking } from './lib/actions/cancel-booking';
 import { createBooking } from './lib/actions/create-booking';
 import { createBookingComment } from './lib/actions/create-booking-comment';
@@ -17,10 +17,9 @@ import { newClient } from './lib/triggers/new-client';
 import { newInvoice } from './lib/triggers/new-invoice';
 import { newOffer } from './lib/triggers/new-offer';
 
-export const simplybookme = createPiece({
+export const simplybookme = createConnector({
   displayName: 'SimplyBook.me',
   auth: simplybookAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/simplybookme.png',
   authors: ['fortunamide','sanket-a11y'],
   actions: [

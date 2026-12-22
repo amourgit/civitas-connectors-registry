@@ -13,7 +13,7 @@ export const listObjectTasksAction = createAction({
   description: 'Lists the tasks linked to an item or other object.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every task, active and completed, linked to one Podio object chosen by Reference Type and Reference ID (an item id from the item actions, a status id from Create Status). Use List Tasks to filter across workspaces.',
     idempotent: true,

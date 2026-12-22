@@ -13,7 +13,7 @@ export const moxieSearchTicketsAction = createAction({
   displayName: 'Search Tickets',
   description: 'Find tickets by text, id or ticket number.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Moxie tickets whose subject, status, summary or number matches the query (case-insensitive), or returns the one ticket with an exact Ticket ID or Ticket Number. Use to find a ticket before commenting on it or changing its status; use List Tickets to filter by client or open state. Read-only and idempotent.',
     idempotent: true,

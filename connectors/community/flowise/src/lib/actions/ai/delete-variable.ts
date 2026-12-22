@@ -12,7 +12,7 @@ export const deleteVariableAction = createAction({
 	description: 'Permanently deletes a workspace variable.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a workspace variable by ID. Flows that read it get an empty value. This cannot be undone.',
 		idempotent: false,

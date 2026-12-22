@@ -12,7 +12,7 @@ export const linearProjectStatusUpdateGetAtomic = createAction({
   displayName: 'Get Project Status Update (AI)',
   description: 'Get one project status update by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Linear project status update (progress report) by ID with its markdown body, health, author and project. Use when the update ID is known, for example from the New Project Status Update trigger; use List Project Status Updates to browse a project\'s history. Read-only and idempotent.',
     idempotent: true,

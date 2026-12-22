@@ -12,7 +12,7 @@ export default createAction({
     displayName: 'Custom Search Records',
     description: 'Search any Odoo model and read the matching records.',
     audience: 'human',
-    aiMetadata: { description: 'Searches and reads records from any Odoo model via the XML-RPC search_read call, returning the chosen fields with optional offset/limit paging. Supply a model name and an optional Odoo domain (a list of [field, operator, value] criteria); an empty domain returns all records of the model. Read-only and idempotent. Use this generic reader when no model-specific get action fits.', idempotent: true },
+    usageHints: { description: 'Searches and reads records from any Odoo model via the XML-RPC search_read call, returning the chosen fields with optional offset/limit paging. Supply a model name and an optional Odoo domain (a list of [field, operator, value] criteria); an empty domain returns all records of the model. Read-only and idempotent. Use this generic reader when no model-specific get action fits.', idempotent: true },
     propertyGroups: [
         { key: 'records', display: 'section', label: 'Records', icon: 'filter', props: ['model', 'domain'] },
         { key: 'results', display: 'section', label: 'Results', icon: 'sliders', props: ['fields', 'order', 'limit', 'offset'] },

@@ -11,7 +11,7 @@ export const listUserPrivateMessagesAction = createAction({
   displayName: 'List User Private Messages',
   description: 'Lists the private message conversations of a user.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the private message conversations of a Discourse user by username, 30 per page starting at 0. Works for the API Username itself, or for any user with an admin key. Each item is a topic; read it with Get Topic Posts and answer with Reply to Topic. Read-only.',
     idempotent: true,

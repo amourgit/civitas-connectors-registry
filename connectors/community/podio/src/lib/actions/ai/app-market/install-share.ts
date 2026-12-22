@@ -14,7 +14,7 @@ export const installShareAction = createAction({
   description: 'Installs an app or pack from the app market into a space.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Installs a Podio app market share into a space as new apps and returns their app ids; each call installs another copy. Leave Dependencies empty to install all dependent shares. The share id comes from Get Top Shares or another share list, the space id from Get Space.',
     idempotent: false,

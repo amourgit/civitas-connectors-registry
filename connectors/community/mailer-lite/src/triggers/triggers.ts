@@ -49,7 +49,7 @@ export const triggers = [
 		outputSchema: subscriberEventTriggerOutputSchema,
 		displayName: 'Subscriber Created',
 		description: 'Triggers when a subscriber is added to your list.',
-		aiMetadata: {
+		usageHints: {
 			description:
 				'Fires when a new subscriber is added to the MailerLite account, regardless of source (manual, form, import, API). Represents a newly created contact and carries the subscriber record.',
 		},
@@ -60,7 +60,7 @@ export const triggers = [
 		outputSchema: subscriberEventTriggerOutputSchema,
 		displayName: 'Subscriber Fields Updated',
 		description: "Triggers when a subscriber's fields are updated.",
-		aiMetadata: {
+		usageHints: {
 			description:
 				"Fires when an existing subscriber's fields (name, custom fields, or other profile attributes) are changed. Represents an update to a contact's record and carries the updated subscriber.",
 		},
@@ -71,7 +71,7 @@ export const triggers = [
 		outputSchema: subscriberEventTriggerOutputSchema,
 		displayName: 'Subscriber Unsubscribed',
 		description: 'Triggers when a subscriber unsubscribes.',
-		aiMetadata: {
+		usageHints: {
 			description:
 				'Fires when a subscriber unsubscribes from the mailing list, with their status set to unsubscribed. Represents a contact opting out and carries the affected subscriber.',
 		},
@@ -116,7 +116,7 @@ export const triggers = [
 		outputSchema: subscriberAddedToGroupTriggerOutputSchema,
 		displayName: 'Subscriber Added to Group',
 		description: 'Triggers when a subscriber is added to a group.',
-		aiMetadata: {
+		usageHints: {
 			description:
 				'Fires when a subscriber is assigned to a group/segment. Represents group membership being granted and carries both the subscriber and the group it was added to.',
 		},
@@ -168,14 +168,14 @@ export function register({
 	name,
 	displayName,
 	description,
-	aiMetadata,
+	usageHints,
 	sampleData,
 	outputSchema,
 }: {
 	name: string;
 	displayName: string;
 	description: string;
-	aiMetadata: { description: string };
+	usageHints: { description: string };
 	sampleData: unknown;
 	outputSchema: OutputSchema;
 }) {
@@ -185,7 +185,7 @@ export function register({
 		classification: 'READ',
 		displayName,
 		description,
-		aiMetadata,
+		usageHints,
 		props: {
 			name: Property.ShortText({
 				displayName: 'Webhook Name',

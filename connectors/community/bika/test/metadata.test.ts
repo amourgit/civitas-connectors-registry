@@ -23,10 +23,10 @@ describe('piece metadata', () => {
     expect([count('human'), count('ai'), count('both')]).toEqual([5, 7, 1]);
   });
 
-  test.each(nonCustom.map((action) => [action.name, action]))('%s declares classification, aiMetadata and outputSchema', (_name, action) => {
+  test.each(nonCustom.map((action) => [action.name, action]))('%s declares classification, usageHints and outputSchema', (_name, action) => {
     expect(['READ', 'SEARCH', 'WRITE', 'DESTRUCTIVE']).toContain(action.classification);
-    expect(action.aiMetadata?.description?.length ?? 0).toBeGreaterThan(60);
-    expect(typeof action.aiMetadata?.idempotent).toBe('boolean');
+    expect(action.usageHints?.description?.length ?? 0).toBeGreaterThan(60);
+    expect(typeof action.usageHints?.idempotent).toBe('boolean');
     expect(action.outputSchema?.fields.length).toBeGreaterThan(0);
   });
 
@@ -42,7 +42,7 @@ describe('piece metadata', () => {
     const destructive = nonCustom.filter((action) => action.classification === 'DESTRUCTIVE');
     expect(destructive.map((action) => action.name).sort()).toEqual(['bika_delete_record', 'delete_record_by_id']);
     for (const action of destructive) {
-      expect(action.aiMetadata?.idempotent).toBe(false);
+      expect(action.usageHints?.idempotent).toBe(false);
     }
   });
 });

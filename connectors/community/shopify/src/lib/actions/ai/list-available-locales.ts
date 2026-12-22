@@ -15,7 +15,7 @@ export const shopifyAiListAvailableLocales = createAction({
   displayName: 'List Available Locales',
   description: 'List every language locale Shopify supports.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every locale Shopify supports (ISO code such as "fr" or "pt-BR" and its name). This is Shopify\'s full catalogue of languages a shop could enable, not the languages this shop has published. Returns the full list in one call (no paging). No access scope needed. Read-only.',
     idempotent: true,

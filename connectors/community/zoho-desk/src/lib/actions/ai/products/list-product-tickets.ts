@@ -14,7 +14,7 @@ export const zohoDeskListProductTicketsAction = createAction({
 	description: 'Lists the tickets about a product.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists the tickets linked to one product, optionally only in one department.',
 		idempotent: true,
 	},

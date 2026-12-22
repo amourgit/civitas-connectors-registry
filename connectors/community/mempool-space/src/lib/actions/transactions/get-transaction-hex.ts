@@ -1,14 +1,14 @@
-import { createAction, PieceAuth, Property } from '@civitas/connector-sdk';
+import { createAction, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { MEMPOOL_API_BASE_URL } from '../../common';
 
 export const getTransactionHex = createAction({
- auth:PieceAuth.None(),
+ auth:ConnectorAuth.None(),
   name: 'get_transaction_hex',
   displayName: 'Get Transaction Hex',
   description: 'Get the raw transaction in hex format',
   audience: 'both',
-  aiMetadata: { description: 'Fetch the hex-encoded serialized form of a transaction by its transaction ID from the /hex endpoint. Functionally equivalent to Get Raw Transaction; use Get Transaction instead for parsed/structured detail. Read-only.', idempotent: true },
+  usageHints: { description: 'Fetch the hex-encoded serialized form of a transaction by its transaction ID from the /hex endpoint. Functionally equivalent to Get Raw Transaction; use Get Transaction instead for parsed/structured detail. Read-only.', idempotent: true },
   // category: 'Transactions',
   props: {
     txid: Property.ShortText({

@@ -11,7 +11,7 @@ export const renameWorkspaceAction = createAction({
 	displayName: 'Rename Workspace',
 	description: 'Rename a workspace',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Renames a workspace to the given name. Repeating the same call converges on the same state, so it is idempotent.',
 		idempotent: true,

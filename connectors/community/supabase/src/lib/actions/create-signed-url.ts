@@ -9,7 +9,7 @@ export const createSignedUrl = createAction({
     displayName: 'Create Temporary File Link',
     description: 'Generates a time-limited URL that grants temporary access to a file in a private Storage bucket.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description: 'Generates a time-limited signed URL for a file in a Storage bucket, so it can be accessed (e.g. shared or fetched) without making the bucket public. Use for files in private buckets, or when a temporary link is preferable to returning the full file content. Read-only and idempotent: repeated calls just mint a new link with the same expiry window.',
         idempotent: true,
     },

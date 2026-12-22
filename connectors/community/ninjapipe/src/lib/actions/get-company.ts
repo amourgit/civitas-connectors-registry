@@ -11,7 +11,7 @@ export const getCompany = createAction({
   displayName: 'Get Company',
   description: 'Gets one company by ID.',
   audience: 'human',
-  aiMetadata: { description: 'Fetch a single NinjaPipe company by ID. Read-only.', idempotent: true },
+  usageHints: { description: 'Fetch a single NinjaPipe company by ID. Read-only.', idempotent: true },
   outputSchema: ninjapipeSchemas.company,
   props: {
     companyId: ninjapipeProps.companyRequired(),

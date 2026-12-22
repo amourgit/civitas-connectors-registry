@@ -1,8 +1,8 @@
 import {
   createTrigger,
   TriggerStrategy,
-  PiecePropValueSchema,
-  AppConnectionValueForAuthProperty,
+  ConnectorPropValueSchema,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import {
@@ -53,7 +53,7 @@ interface MolliePaymentResponse {
 }
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof mollieAuth>,
+  CredentialValueForAuthProperty<typeof mollieAuth>,
   Record<string, unknown>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -147,7 +147,7 @@ export const mollieNewPayment = createTrigger({
   name: 'new_payment',
   displayName: 'New Payment',
   description: 'Fires when a new payment is created/received',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new payment appears in the connected Mollie profile. Polls the payment list and emits each newly created payment regardless of status (open, paid, failed, etc.), so it signals payment creation rather than confirmed settlement.',
   },

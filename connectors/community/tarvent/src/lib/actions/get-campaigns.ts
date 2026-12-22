@@ -11,7 +11,7 @@ export const getCampaigns = createAction({
   displayName: 'Find Campaign',
   description: 'Finds campaigns by name, status or tags.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Tarvent campaigns whose name contains the given text, that have any of the given comma-separated tags, and/or that are in a status (COMPLETED = sent, READY_TO_SEND, NOT_SCHEDULED = draft, PENDING = scheduled, Paused, STOPPED, SENDING_PENDING_AB_WINNER), newest first; empty filters return all campaigns. Returns up to 50 per call with totalCount, hasMore and nextCursor. Use to get a campaign ID for Get Campaign Stats. Read-only.',
     idempotent: true,

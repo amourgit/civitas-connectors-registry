@@ -11,7 +11,7 @@ export const zoomGetMeeting = createAction({
   description: 'Get the details of a meeting by its meeting ID.',
   classification: 'READ',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Fetches one Zoom meeting by its numeric meeting ID, optionally a specific occurrence of a recurring meeting. Use after List Meetings or Create Meeting to read the join URL, settings or start time. Read-only and idempotent.',
     idempotent: true,
   },

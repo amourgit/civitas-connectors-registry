@@ -1,5 +1,5 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 import { googleWorkspaceClient } from './common/client';
 
@@ -58,7 +58,7 @@ ${delegationScopeList}
 3. Fill in below the key file's \`client_email\` and \`private_key\` (the whole value, with or without its line breaks), plus the e-mail of the **administrator the service account acts as**. Delegation can take a few minutes to propagate.
 `.trim();
 
-export const googleWorkspaceOAuth2 = PieceAuth.OAuth2({
+export const googleWorkspaceOAuth2 = ConnectorAuth.OAuth2({
   displayName: 'Google Account (OAuth2)',
   description: oauthInstructions,
   authUrl: 'https://accounts.google.com/o/oauth2/auth',
@@ -67,7 +67,7 @@ export const googleWorkspaceOAuth2 = PieceAuth.OAuth2({
   scope: [...googleWorkspaceClient.scopes, 'email'],
 });
 
-export const googleWorkspaceServiceAccount = PieceAuth.CustomAuth({
+export const googleWorkspaceServiceAccount = ConnectorAuth.CustomAuth({
   displayName: 'Service Account (Domain-Wide Delegation)',
   description: serviceAccountInstructions,
   required: true,
@@ -78,7 +78,7 @@ export const googleWorkspaceServiceAccount = PieceAuth.CustomAuth({
         'The `client_email` of the key file, e.g. `automation@my-project.iam.gserviceaccount.com`.',
       required: true,
     }),
-    privateKey: PieceAuth.SecretText({
+    privateKey: ConnectorAuth.SecretText({
       displayName: 'Private Key',
       description:
         'The `private_key` of the key file: the whole PEM block from `-----BEGIN PRIVATE KEY-----` to `-----END PRIVATE KEY-----`. Line breaks do not matter: the literal `\\n` of the JSON file, real newlines or a single line all work.',

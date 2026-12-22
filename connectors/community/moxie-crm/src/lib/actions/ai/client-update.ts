@@ -13,7 +13,7 @@ export const moxieClientUpdateAction = createAction({
   displayName: 'Update Client',
   description: 'Updates fields on an existing Moxie client.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing Moxie client by id: only the fields you pass change, and Clear Fields blanks text fields. Use to correct address, billing, rate or archive state once you have the client id from Search Clients or List Clients. Idempotent: repeating the same update leaves the client unchanged.',
     idempotent: true,

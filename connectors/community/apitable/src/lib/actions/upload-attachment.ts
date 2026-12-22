@@ -10,7 +10,7 @@ export const uploadAttachmentAction = createAction({
   displayName: 'Upload Attachment',
   description: 'Uploads a file to a datasheet and returns its storage URL.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a single file to an AITable datasheet and returns its stored token and URL. Use to obtain the URL for a file before writing it into an Attachment field with Create Record or Update Record. Not idempotent: each call stores a new file, so repeating it duplicates the upload.',
     idempotent: false,

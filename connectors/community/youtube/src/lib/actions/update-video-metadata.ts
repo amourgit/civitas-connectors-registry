@@ -45,7 +45,7 @@ export const youtubeUpdateVideoMetadataAction = createAction({
   description:
     'Update the title, description, tags, category or status of a video you own.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates metadata on a video owned by the authenticated channel via videos.update, reading the video first and merging only the fields you supply so untouched fields survive. Use it to retitle, re-describe, re-tag or re-categorise an upload; use Rate Video for likes and Set Comment Moderation Status for comments. The video must belong to the connected account, and applying the same values again converges on the same state.',
     idempotent: true,

@@ -12,7 +12,7 @@ export default createAction({
   description: 'Retrieves a single service from Clockodo',
   audience: 'human',
   outputSchema: clockodoOutputSchemas.service,
-  aiMetadata: { description: 'Fetch one Clockodo service (a billable activity type) by its numeric service ID. Read-only and repeatable. Use when you already hold the service ID; to browse or resolve a service by name use Get Services instead.', idempotent: true },
+  usageHints: { description: 'Fetch one Clockodo service (a billable activity type) by its numeric service ID. Read-only and repeatable. Use when you already hold the service ID; to browse or resolve a service by name use Get Services instead.', idempotent: true },
   props: {
     service_id: clockodoCommon.service_id(true, null),
   },

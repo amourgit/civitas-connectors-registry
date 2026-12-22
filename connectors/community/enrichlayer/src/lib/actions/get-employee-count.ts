@@ -27,7 +27,7 @@ export const getEmployeeCount = createAction({
   audience: 'both',
   classification: 'READ',
   outputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Return only the total employee head count for a company from its professional-network URL, with optional current/past/all status and an as-of date. Read-only and safe to retry. Use when you need a size metric, not the people; to retrieve the actual employee roster use List Company Employees. Estimated-count and historical date options add credits.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const batchRecordsAction = createAction({
   description: 'Runs several record create, update, upsert and delete requests in one transaction.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Runs up to the instance\'s batch limit of record create, update, upsert and delete requests as one transaction: either all succeed or none are applied. Requires the batch API to be enabled in settings (see Get Settings / Update Settings). Use it for multi-record writes; for a single record use Create Record, Update Record or Delete Record.',
     idempotent: false,
   },

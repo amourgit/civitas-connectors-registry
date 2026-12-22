@@ -13,7 +13,7 @@ export const lettaListAgentMessages = createAction({
   classification: 'SEARCH',
   audience: 'ai',
   outputSchema: lettaSchemas.messageList,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists messages in a Letta agent\'s history (newest first by default): user, assistant, reasoning, tool call and tool return messages with their text. Returns one page plus next_cursor for paging. Read-only.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const bulkGetIssuesAiAction = createAction({
 	displayName: 'Bulk Get Issues',
 	description: 'Fetches up to 100 issues by ID or key in one request.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetch up to 100 known issues by key or ID in a single request, optionally limiting the returned fields. Use it when you already hold a list of issue keys; to find issues by criteria use Search Issues by JQL. Keys that do not exist or are not visible are left out of issues without an error, so compare the returned keys with the requested ones. Read-only.',
 		idempotent: true,

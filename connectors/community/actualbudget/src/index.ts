@@ -1,4 +1,4 @@
-import { PieceCategory, createPiece } from '@civitas/connector-sdk';
+import { ConnectorCategory, createConnector } from '@civitas/connector-sdk';
 import { actualBudgetAuth } from './lib/common/auth';
 import { getBudget } from './lib/actions/get-budget';
 import { importTransaction } from './lib/actions/import-transaction';
@@ -19,14 +19,13 @@ import { newTransaction } from './lib/triggers/new-transaction';
 
 export { actualBudgetAuth };
 
-export const actualbudget = createPiece({
+export const actualbudget = createConnector({
   displayName: 'Actual Budget',
   description:
     'Open-source personal finance app with envelope budgeting (self-hosted)',
   auth: actualBudgetAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/actualbudget.png',
-  categories: [PieceCategory.ACCOUNTING],
+  categories: [ConnectorCategory.ACCOUNTING],
   authors: ['hugh-codes', 'OdaiAhmed99'],
   actions: [
     getBudget,

@@ -14,7 +14,7 @@ export const replyToConversationAction = createAction({
   description: 'Posts a reply in an existing conversation.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a message in an existing Podio conversation and returns the event it creates. The conversation id comes from Get Conversations, Search Conversations or Create Conversation; file ids come from Upload File and embed ids from Create Embed.',
     idempotent: false,

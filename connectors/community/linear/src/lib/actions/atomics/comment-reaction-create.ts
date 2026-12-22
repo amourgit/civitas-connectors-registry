@@ -12,7 +12,7 @@ export const linearCommentReactionCreateAtomic = createAction({
   displayName: 'React to Comment (AI)',
   description: 'Add an emoji reaction to a comment.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds an emoji reaction from the API key owner to a Linear comment, for example to acknowledge it without writing a reply. Pass the emoji as its name (thumbsup, eyes, white_check_mark) or as the emoji character. Remove it later with Delete Reaction using the returned ID. Not idempotent: a repeat call may add a second reaction or fail.',
     idempotent: false,

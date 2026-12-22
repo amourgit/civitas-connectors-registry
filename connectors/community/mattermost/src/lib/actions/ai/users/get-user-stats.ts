@@ -12,7 +12,7 @@ export const getUserStatsAction = createAction({
   description: 'Gets the total number of users on the server.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the total number of users on the server. To count only users in a team or channel or with given roles, or to choose whether bots and deactivated users count, use Get Filtered User Count.',
     idempotent: true,

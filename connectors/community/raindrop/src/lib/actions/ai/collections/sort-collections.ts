@@ -13,7 +13,7 @@ export const raindropSortCollectionsAction = createAction({
   description: 'Reorders all collections by title or bookmark count.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Reorders all of the user's collections at once: alphabetically ascending or descending, or by bookmark count descending.",
     idempotent: true,

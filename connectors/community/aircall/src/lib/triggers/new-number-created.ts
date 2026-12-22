@@ -11,7 +11,7 @@ export const newNumberCreated = createTrigger({
   classification: 'READ',
   displayName: 'New Number Created',
   description: 'Triggers when a new number is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new phone number is provisioned in Aircall (the number.created webhook event), emitting the number with its name, digits, country, time zone, and IVR messages.',
   },
   props: {},

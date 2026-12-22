@@ -1,8 +1,8 @@
 import { HttpMethod, httpClient, HttpRequest, QueryParams } from "@civitas/connector-common";
 import { sapAribaAuth } from "../auth";
-import { AppConnectionValueForAuthProperty } from "@civitas/connector-sdk";
+import { CredentialValueForAuthProperty } from "@civitas/connector-sdk";
 
-export type SapAribaAuth = AppConnectionValueForAuthProperty<typeof sapAribaAuth>;
+export type SapAribaAuth = CredentialValueForAuthProperty<typeof sapAribaAuth>;
 
 export const sapAribaCommon = {
     async getAccessToken(auth: SapAribaAuth): Promise<string | null> {

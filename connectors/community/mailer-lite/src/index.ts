@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createOrUpdateSubscriber } from './lib/actions/create-or-update-subscription';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { triggers } from './triggers/triggers';
@@ -53,13 +53,12 @@ import { mailerLiteAuth } from './lib/auth';
 
 export { mailerLiteAuth };
 
-export const mailerLite = createPiece({
+export const mailerLite = createConnector({
   displayName: 'MailerLite',
   description: 'Email marketing software',
 
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/mailer-lite.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ["Willianwg","kanarelo","kishanprmr","khaledmashaly","abuaboud"],
   auth: mailerLiteAuth,
   actions: [

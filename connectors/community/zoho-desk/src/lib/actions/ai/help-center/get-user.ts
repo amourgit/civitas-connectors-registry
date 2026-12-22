@@ -11,7 +11,7 @@ export const zohoDeskGetUserAction = createAction({
 	description: 'Gets a help-center user by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one help-center user with name, email, status, label and linked contact ID.',
 		idempotent: true,
 	},

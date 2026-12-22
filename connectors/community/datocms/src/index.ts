@@ -1,6 +1,6 @@
 import {
-  createPiece,
-  PieceAuth,
+  createConnector,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import {
@@ -10,10 +10,10 @@ import {
 
 export const DATO_BASE_URL = 'https://site-api.datocms.com';
 
-export const datoAuth = PieceAuth.CustomAuth({
+export const datoAuth = ConnectorAuth.CustomAuth({
   required: true,
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API key',
       required: true,
     }),
@@ -30,11 +30,10 @@ type DatoAuthType = {
   environment?: string;
 };
 
-export const datocms = createPiece({
+export const datocms = createConnector({
   displayName: 'Dato CMS',
   description: 'Dato is a modern headless CMS',
   auth: datoAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/datocms.png',
   authors: ['AdamSelene'],
   actions: [

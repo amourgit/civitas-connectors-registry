@@ -4,8 +4,8 @@ import {
 	createCustomApiCallAction,
 	httpClient,
 } from '@civitas/connector-common';
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createImage } from './lib/actions/create-image';
 import { createPdf } from './lib/actions/create-pdf';
 import { createVideo } from './lib/actions/create-video';
@@ -16,13 +16,12 @@ import { getVideo } from './lib/actions/get-video';
 import { PLACID_BASE_URL } from './lib/common';
 import { placidAuth } from './lib/auth';
 
-export const placid = createPiece({
+export const placid = createConnector({
 	displayName: 'Placid',
 	description:
 		'Creative automation engine that generates dynamic images, PDFs, and videos from templates and data.',
-	minimumSupportedRelease: '0.30.0',
 	logoUrl: 'https://cdn.activepieces.com/pieces/placid.png',
-	categories: [PieceCategory.CONTENT_AND_FILES, PieceCategory.MARKETING],
+	categories: [ConnectorCategory.CONTENT_AND_FILES, ConnectorCategory.MARKETING],
 	auth: placidAuth,
 	actions: [
 		createImage,

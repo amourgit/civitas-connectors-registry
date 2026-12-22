@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { ninjapipeAuth } from './lib/auth';
 import { addContactNote } from './lib/actions/add-contact-note';
 import { addToList } from './lib/actions/add-to-list';
@@ -86,12 +86,11 @@ import { newOrUpdatedDeal } from './lib/triggers/new-or-updated-deal';
 import { newOrUpdatedTask } from './lib/triggers/new-or-updated-task';
 import { newTask } from './lib/triggers/new-task';
 
-export const ninjapipe = createPiece({
+export const ninjapipe = createConnector({
   displayName: 'NinjaPipe',
   description: 'NinjaPipe CRM integration with contacts, companies, deals, tasks (under projects), pipelines and pipeline items, products, budgets, projects, orders, lists, and Databin webhook delivery.',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/ninjapipe.png',
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   auth: ninjapipeAuth,
   authors: ['hemmilicious', 'OdaiAhmed99'],
   actions: [

@@ -12,7 +12,7 @@ export const listPagesAction = createAction({
 	displayName: 'List Pages',
 	description: 'Lists the pages of a doc, one page of results at a time.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists the pages (and subpages) of a Coda doc with their IDs, names, parent and visibility, one page of results at a time. Use to find a page ID before Get Page Content, Update Page or Delete Page; pass Next Page Token to continue. Read-only and idempotent.',
 		idempotent: true,
 	},

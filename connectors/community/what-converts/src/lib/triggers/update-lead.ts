@@ -7,7 +7,7 @@ export const updatedLeadTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Updated Lead',
   description: 'Fires when an existing lead is updated in WhatConverts.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an existing WhatConverts lead is updated — for example when its quotable status, sales value, contact details, or attribution change. Delivers the updated lead record. Requires the WhatConverts webhook to be configured to send "update" lead events.',
   },
   props: {},

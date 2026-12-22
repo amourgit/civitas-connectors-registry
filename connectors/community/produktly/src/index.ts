@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-types';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-types';
 import { produktlyAuth } from './lib/common/auth';
 import { PRODUKTLY_BASE_URL } from './lib/common/client';
 import { listChangelogs } from './lib/actions/list-changelogs';
@@ -24,12 +24,11 @@ import { newTag } from './lib/triggers/new-tag';
 
 export { produktlyAuth } from './lib/common/auth';
 
-export const produktly = createPiece({
+export const produktly = createConnector({
   displayName: 'Produktly',
   description: 'Onboarding, in-app announcements, feedback collection and NPS for SaaS products.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/produktly.png',
-  categories: [PieceCategory.PRODUCTIVITY, PieceCategory.MARKETING],
+  categories: [ConnectorCategory.PRODUCTIVITY, ConnectorCategory.MARKETING],
   auth: produktlyAuth,
   authors: ['cumonvip1'],
   actions: [

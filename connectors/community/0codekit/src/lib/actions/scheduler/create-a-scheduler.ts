@@ -11,7 +11,7 @@ export const createASchedulerAction = createAction({
     displayName: 'Create a Scheduler',
     description: 'Have 0CodeKit call a webhook with your data once, at set times, on a cron schedule, or every n hours, days, weeks or months.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Create a 0CodeKit scheduler task that POSTs the given JSON data to a webhook URL on a schedule: once, at a list of dates, by cron expression, or every n periods. Returns the task_id needed to delete it later. Each call creates a new task, so retries create duplicates.',
         idempotent: false,

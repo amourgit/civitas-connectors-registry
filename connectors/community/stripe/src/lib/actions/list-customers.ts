@@ -16,7 +16,7 @@ export const stripeListCustomers = createAction({
   displayName: 'List Customers (Agent)',
   description: 'List Stripe customers, optionally filtered by email.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pages through Stripe customers, newest first, optionally filtered by an exact email. Use to enumerate customers or resolve a customer ID; for query-language matching use Search Customers, or Get Customer when you have the cus_ ID. Read-only and idempotent.',
     idempotent: true,

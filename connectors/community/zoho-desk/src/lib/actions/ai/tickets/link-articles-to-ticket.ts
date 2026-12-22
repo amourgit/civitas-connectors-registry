@@ -15,7 +15,7 @@ export const zohoDeskLinkArticlesToTicketAction = createAction({
 	description: 'Records that knowledge-base articles were used on a ticket.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Records that the given knowledge-base articles (from Search Articles or Get Suggested Articles) were used to answer one ticket.',
 		idempotent: true,

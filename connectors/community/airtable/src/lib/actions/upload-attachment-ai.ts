@@ -16,7 +16,7 @@ export const airtableUploadAttachmentAiAction = createAction({
   description: 'Upload a file into an attachment field on a record.',
   audience: 'ai',
   outputSchema: uploadAttachmentAiActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a file (base64-encoded content) into a multiple-attachments field on an existing record. Provide the attachment field ID (from Get Base Schema (Agent)), the record ID, the base64 content, its MIME content type, and a filename. Each call adds a new attachment, so it is not idempotent.',
     idempotent: false,

@@ -1,6 +1,6 @@
 import {
-	AppConnectionValueForAuthProperty,
-	PiecePropValueSchema,
+	CredentialValueForAuthProperty,
+	ConnectorPropValueSchema,
 	TriggerStrategy,
 	createTrigger,
 } from '@civitas/connector-sdk';
@@ -17,7 +17,7 @@ import { circleAuth } from '../common/auth';
 import dayjs from 'dayjs';
 import { ListCommunityMembersResponse } from '../common/types';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof circleAuth>, Record<string, any>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof circleAuth>, Record<string, any>> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, lastFetchEpochMS }) {
 		let page = 1;
@@ -75,7 +75,7 @@ export const newMemberAdded = createTrigger({
 	classification: 'READ',
 	displayName: 'New Member Added',
 	description: 'Triggers when a new member is added to the community.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new member joins the Circle community. Each event represents one newly added community member, across all spaces.',
 	},
 	props: {},

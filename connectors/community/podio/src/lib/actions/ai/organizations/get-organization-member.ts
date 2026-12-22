@@ -13,7 +13,7 @@ export const getOrganizationMemberAction = createAction({
   description: 'Gets one member of an organization.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one member of an organization: account email, profile, employee flag, organization role and how many workspaces they are in. The organization id comes from List Organizations and the user id from Get Organization Members or Search Organization Members.',
     idempotent: true,

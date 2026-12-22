@@ -1,11 +1,11 @@
 import {
-  AppConnectionType,
-  PieceAuth,
+  CredentialType,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { togglApi } from './common/client';
 
-const togglClassicAuth = PieceAuth.SecretText({
+const togglClassicAuth = ConnectorAuth.SecretText({
   displayName: 'Toggl Track (Classic)',
   description: `Use this for classic Toggl Track accounts (track.toggl.com).
 
@@ -16,7 +16,7 @@ const togglClassicAuth = PieceAuth.SecretText({
   validate: async ({ auth }) => {
     try {
       await togglApi.request({
-        auth: { type: AppConnectionType.SECRET_TEXT, secret_text: auth },
+        auth: { type: CredentialType.SECRET_TEXT, secret_text: auth },
         method: togglApi.HttpMethod.GET,
         path: '/me',
       });
@@ -38,7 +38,7 @@ const togglClassicAuth = PieceAuth.SecretText({
   },
 });
 
-const togglTwoAuth = PieceAuth.CustomAuth({
+const togglTwoAuth = ConnectorAuth.CustomAuth({
   displayName: 'Toggl 2.0',
   description: `Use this for Toggl 2.0 accounts (focus.toggl.com).
 
@@ -53,7 +53,7 @@ Open Toggl 2.0 in your browser and look at the address bar. The number after \`/
 Note: Toggl 2.0 limits API requests per hour (30 on the Free plan, 240 on Starter, 600 on Premium).`,
   required: true,
   props: {
-    token: PieceAuth.SecretText({
+    token: ConnectorAuth.SecretText({
       displayName: 'API Token',
       description: 'The Toggl 2.0 API token (starts with toggl_sk_).',
       required: true,

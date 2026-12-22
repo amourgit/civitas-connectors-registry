@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from "@civitas/connector-sdk";
+import { ConnectorAuth, Property } from "@civitas/connector-sdk";
 import { httpClient, HttpMethod, HttpRequest } from "@civitas/connector-common";
 
-export const sapAribaAuth = PieceAuth.CustomAuth({
+export const sapAribaAuth = ConnectorAuth.CustomAuth({
   description: `
 Authenticate to SAP Ariba APIs.
 
@@ -21,7 +21,7 @@ Authenticate to SAP Ariba APIs.
 7. **API Base URL**: The API runtime URL (e.g., \`https://openapi.ariba.com/api/purchase-orders-buyer/v1/prod\`).
   `,
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'Application Key (APIKey)',
       description: 'The Application Key for your application.',
       required: true,
@@ -36,7 +36,7 @@ Authenticate to SAP Ariba APIs.
       description: 'The OAuth Client ID (optional, for OAuth authentication).',
       required: false,
     }),
-    clientSecret: PieceAuth.SecretText({
+    clientSecret: ConnectorAuth.SecretText({
       displayName: 'OAuth Client Secret',
       description: 'The OAuth Client Secret (optional, for OAuth authentication).',
       required: false,

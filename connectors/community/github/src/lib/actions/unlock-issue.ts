@@ -10,7 +10,7 @@ export const githubUnlockIssueAction = createAction({
   displayName: 'Unlock Issue',
   description: 'Lets everyone comment on a locked issue again.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the conversation lock from an issue (by number) so anyone can comment again. Use to re-open discussion on a previously locked issue or pull request. Idempotent: unlocking an already-unlocked issue leaves it unlocked.',
     idempotent: true,

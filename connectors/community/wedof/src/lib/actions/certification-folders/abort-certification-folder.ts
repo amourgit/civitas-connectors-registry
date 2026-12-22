@@ -10,7 +10,7 @@ export const abortCertificationFolder = createAction({
   displayName: 'Passer à « Abandonné » le dossier de certification',
   description: "Enregistre l'abandon du dossier de certification.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Transition a Wedof certification folder into the 'aborted' (abandoned) state, optionally with a comment. Pick this when the candidate withdraws or the certification process is given up; distinct from 'refuse', which rejects an enrollment request. Follows the certification-folder state machine and is not idempotent. Requires the folder's externalId.",
     idempotent: false,

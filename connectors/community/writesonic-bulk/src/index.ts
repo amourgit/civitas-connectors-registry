@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { blogIdeas } from './lib/actions/blog-ideas';
 import { blogIntros } from './lib/actions/blog-intros';
 import { blogOutlines } from './lib/actions/blog-outlines';
@@ -11,19 +11,18 @@ import { landingPageHeadlines } from './lib/actions/landing-page-headlines';
 import { sentenceExpander } from './lib/actions/sentence-expander';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { writesonicBulkAuth } from './lib/common/auth';
 import { BASE_URL } from './lib/common/client';
 
-export const writesonicBulk = createPiece({
+export const writesonicBulk = createConnector({
   displayName: 'Writesonic',
   auth: writesonicBulkAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/writesonic-bulk.png',
   authors: ['sanket-a11y'],
   categories: [
-    PieceCategory.ARTIFICIAL_INTELLIGENCE,
-    PieceCategory.CONTENT_AND_FILES,
+    ConnectorCategory.ARTIFICIAL_INTELLIGENCE,
+    ConnectorCategory.CONTENT_AND_FILES,
   ],
   description: 'Writesonic AI-powered writing assistant',
   actions: [

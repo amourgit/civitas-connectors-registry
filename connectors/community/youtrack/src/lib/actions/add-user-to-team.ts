@@ -13,7 +13,7 @@ export const addUserToTeamAction = createAction({
   displayName: 'Add User to Project Team',
   description: 'Adds a user as a direct member of a project team, giving them access to the project.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Add a user as a direct member of a project team, granting them access to the project; requires the project ID (from List Projects) and the user ID (from Find Users). Idempotent: adding a user who is already a team member leaves membership unchanged.',
     idempotent: true,

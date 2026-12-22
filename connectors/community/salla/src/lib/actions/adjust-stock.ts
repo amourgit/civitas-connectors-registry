@@ -13,7 +13,7 @@ export const adjustStockAction = createAction({
   description:
     'Adds units to, removes units from, or sets the stock of a product or variant. Salla queues the change, so it can take a few minutes to show in the store.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds, removes or sets the stock quantity of one Salla product or variant, found by product ID, variant ID or SKU, optionally for one branch and with a stock change reason. Use Update Variant to change other variant fields. Salla queues the change and it can take minutes to show; Add and Remove stack up on every call, so do not retry blindly.',
     idempotent: false,

@@ -11,7 +11,7 @@ export const deleteOrder = createAction({
   displayName: 'Delete Order',
   description: 'Permanently deletes a order.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently delete one NinjaPipe order by ID (orderId; get it from a list or search step). Cannot be undone. A second call fails with 404 because the order is gone.',
     idempotent: false,
   },

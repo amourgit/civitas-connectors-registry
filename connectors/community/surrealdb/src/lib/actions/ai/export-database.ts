@@ -12,7 +12,7 @@ export const exportDatabaseAction = createAction({
   description: 'Exports the database as a SurrealQL file.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Exports the connection\'s database (definitions and, by default, records) as a SurrealQL file and returns a link to it, which Import Data accepts. Limit it to some tables, or to definitions only. Needs the VIEWER role or above. Read-only.',
     idempotent: true,
   },

@@ -12,7 +12,7 @@ export const createAlertAction = createAction({
   description: 'Create an email alert on a saved question.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates an email alert on a question (card) that runs on a cron schedule and emails Metabase users and/or external addresses when the condition is met. Each call creates a new alert.',
     idempotent: false,

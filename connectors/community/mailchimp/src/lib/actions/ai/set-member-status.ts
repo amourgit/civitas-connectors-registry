@@ -11,7 +11,7 @@ export const setMemberStatusAi = createAction({
   displayName: 'Set Member Status',
   description: 'Subscribe, unsubscribe or re-confirm an existing audience member.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Sets the subscription status of an existing member (list_id + email) to subscribed, unsubscribed or pending. Fails if the email is not in the audience (create it with Upsert Member). "pending" makes Mailchimp send a double opt-in confirmation email. Only subscribe people who gave consent. Idempotent: the same status converges to the same state.',
     idempotent: true,
   },

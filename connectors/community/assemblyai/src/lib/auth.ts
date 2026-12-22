@@ -1,8 +1,8 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { baseUrl } from './client';
 
-export const assemblyaiAuth = PieceAuth.SecretText({
+export const assemblyaiAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description:

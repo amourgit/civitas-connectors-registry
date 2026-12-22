@@ -11,7 +11,7 @@ export const postEditedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Post Edited',
   description: 'Triggers when a post is edited.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each edit of a post on the Discourse forum (private messages excluded unless enabled), with the post after the edit. Needs a global admin API key.',
   },

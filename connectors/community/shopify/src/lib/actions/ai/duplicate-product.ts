@@ -17,7 +17,7 @@ export const shopifyAiDuplicateProduct = createAction({
   displayName: 'Duplicate Product',
   description: 'Create a copy of a product under a new title.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Copies one product (options, variants, prices, tags) into a new product with the given title and returns the new product. Images are copied only when include_images is on; that copy runs in the background and its image_job_id is polled with get_job. The copy keeps the original status unless new_status is set. Very large products may time out. Each call creates another copy, so retries create duplicates.',
     idempotent: false,

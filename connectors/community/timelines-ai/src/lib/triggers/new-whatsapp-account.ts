@@ -8,7 +8,7 @@ export const newWhatsappAccount = createTrigger({
   classification: 'READ',
   displayName: 'New WhatsApp Account',
   description: 'Fires when a WhatsApp account is connected.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a WhatsApp account is connected to TimelinesAI. Represents a newly registered/connected account, carrying its id, phone number, status, and owner details.',
   },
   props: {},

@@ -12,7 +12,7 @@ export const listSmsCampaigns = createAction({
 	displayName: 'List SMS Campaigns',
 	description: 'List the SMS campaigns in the Brevo account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists Brevo SMS campaigns with their id, name, status and statistics, optionally filtered by status or sent date range. Use this to resolve a campaign name to the numeric id that Get SMS Campaign and Delete SMS Campaign require. Read-only and idempotent.',
 		idempotent: true,

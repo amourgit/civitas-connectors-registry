@@ -155,7 +155,7 @@ export const klaviyoCustomApiCallAction = createAction({
   propertyGroups: base.propertyGroups,
   classification: 'WRITE',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a raw authenticated request to the Klaviyo API (https://a.klaviyo.com/api) with revision 2025-04-15 unless a revision header is given. Needs a method and a path relative to that base; absolute URLs on other hosts are refused. Returns the HTTP status, response headers and body.',
     idempotent: false,

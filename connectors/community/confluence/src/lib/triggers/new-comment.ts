@@ -1,5 +1,5 @@
 import {
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	createTrigger,
 	TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -15,7 +15,7 @@ const props = {
 };
 
 const polling: Polling<
-	AppConnectionValueForAuthProperty<typeof confluenceAuth>,
+	CredentialValueForAuthProperty<typeof confluenceAuth>,
   { spaceId?: string; pageId?: string }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -43,7 +43,7 @@ export const newCommentTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Comment on Page',
   description: 'Triggers when a footer comment is added to the selected page.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new footer comment is added to the selected Confluence page. Each event represents one newly created top-level comment (first version); edits to existing comments and inline comments do not fire this.',
   },
   auth: confluenceAuth,

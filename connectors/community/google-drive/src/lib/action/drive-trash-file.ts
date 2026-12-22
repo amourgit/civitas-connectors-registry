@@ -10,7 +10,7 @@ export const driveTrashFile = createAction({
   displayName: 'Trash File',
   description: 'Move a Drive file to the trash by ID (reversible deletion).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves a file to the trash by ID — a reversible deletion restorable from Drive. Use for safe removal; for irreversible removal use drive_delete_file, and to restore use drive_untrash_file. Safe to retry — re-trashing leaves it trashed.',
     idempotent: true,

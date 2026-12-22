@@ -14,7 +14,7 @@ export const createInvoiceAction = createAction({
 	description: 'Creates an invoice for a customer.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an invoice for a customer with one or more line items; it is saved as a draft unless Send is Yes, which emails it to the customer. Use List Contacts for the customer ID and List Items for item IDs. Not idempotent: each call creates a new invoice.',
 		idempotent: false,

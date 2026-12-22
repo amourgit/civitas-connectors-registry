@@ -12,7 +12,7 @@ export const getCatalogItemAction = createAction({
   displayName: 'Get Catalog Item',
   description: 'Gets a catalog item with its variations and prices.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Square catalog item with its variations (IDs, SKUs, prices). Accepts an item ID or a variation ID (then returns the parent item), for example from an order line item. Read-only and safe to retry.',
     idempotent: true,

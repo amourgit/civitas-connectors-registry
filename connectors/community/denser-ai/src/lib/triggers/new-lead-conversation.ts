@@ -31,7 +31,7 @@ export const newLeadConversation = createTrigger({
   description:
     'Triggers when a new conversation starts with a lead (a visitor who filled in the lead form) on your Denser.ai chatbot. Checks on the polling interval.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each new conversation started by a lead (clientType lead) with the connected Denser.ai chatbot, checked on the polling interval. Needs no inputs. Each run gets one conversation: id, title, status, userId, createdAt, updatedAt and the last message.',
   },

@@ -16,7 +16,7 @@ export const getRecordAttachments = createAction({
     displayName: 'Get Record Attachments',
     description: 'Lists the files and classic attachments on a record.',
     audience: 'both',
-    aiMetadata: { description: 'List the files attached to a record, covering both legacy Attachment objects and modern Files (ContentDocument) in one read-only call. Use to discover what is attached to a record by its ID; it returns metadata only, not the file contents.', idempotent: true },
+    usageHints: { description: 'List the files attached to a record, covering both legacy Attachment objects and modern Files (ContentDocument) in one read-only call. Use to discover what is attached to a record by its ID; it returns metadata only, not the file contents.', idempotent: true },
     outputSchema: getRecordAttachmentsOutputSchema,
     props: {
         object: salesforcesCommon.object,

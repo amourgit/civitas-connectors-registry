@@ -12,7 +12,7 @@ export const listOrganizationsAction = createAction({
   description: 'Lists the organizations, and their workspaces, that you are a member of.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every organization the connected user is a member of, each with the user\'s role and rights and the workspaces in it the user belongs to. This is the source of organization ids and a source of space ids.',
     idempotent: true,

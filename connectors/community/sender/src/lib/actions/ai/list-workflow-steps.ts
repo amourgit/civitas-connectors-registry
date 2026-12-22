@@ -13,7 +13,7 @@ export const senderListWorkflowStepsAction = createAction({
 	description: 'Lists the steps of an automation workflow.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the steps of an automation workflow (trigger, delays, conditions, emails) as a tree. Large workflows come in batches: when the response includes next_batch, pass it as Batch Number to get the next one.',
 		idempotent: true,

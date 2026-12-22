@@ -14,7 +14,7 @@ export const findLineItemAction = createAction({
     displayName: 'Find Line Item',
     description: 'Finds up to 200 line items matching one or two property values.',
     audience: 'both',
-    aiMetadata: { description: 'Search HubSpot line items by one or two property/value pairs (matched with equality) and return the matches. Read-only and repeatable. Use this to locate an existing line item before updating it.', idempotent: true },
+    usageHints: { description: 'Search HubSpot line items by one or two property/value pairs (matched with equality) and return the matches. Read-only and repeatable. Use this to locate an existing line item before updating it.', idempotent: true },
     outputSchema: lineItemSearchOutputSchema,
     propertyGroups: [
         {

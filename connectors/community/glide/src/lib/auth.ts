@@ -1,9 +1,9 @@
-import { PieceAuth, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { ConnectorAuth, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { tryCatch } from '@civitas/connector-sdk';
 
 import { validateGlideAuth } from './common/client';
 
-export const glideAuth = PieceAuth.SecretText({
+export const glideAuth = ConnectorAuth.SecretText({
   displayName: 'Secret Token',
   description: `
 To get your token:
@@ -30,4 +30,4 @@ This piece uses Glide's Big Tables API, so the available actions work with Big T
   },
 });
 
-export type GlideAuthType = AppConnectionValueForAuthProperty<typeof glideAuth>
+export type GlideAuthType = CredentialValueForAuthProperty<typeof glideAuth>

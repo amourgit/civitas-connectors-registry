@@ -14,7 +14,7 @@ export const zohoDeskGetTicketTimeSummaryAction = createAction({
 	description: 'Get Ticket Time Summary.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns the total time (hours, minutes, seconds) and cost logged on one ticket.',
 		idempotent: true,
 	},

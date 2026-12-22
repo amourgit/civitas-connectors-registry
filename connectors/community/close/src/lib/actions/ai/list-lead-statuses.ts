@@ -11,7 +11,7 @@ export const listLeadStatuses = createAction({
   displayName: 'List Lead Statuses',
   description: 'List the lead statuses defined in Close.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every lead status in the Close organization with id (stat_...) and label. Use the id as the status when creating or updating a lead. Returns all statuses in one call. Read-only.',
     idempotent: true,
   },

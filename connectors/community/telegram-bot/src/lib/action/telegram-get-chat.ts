@@ -11,7 +11,7 @@ export const telegramGetChat = createAction({
   displayName: 'Get Chat',
   description: 'Get up-to-date information about a Telegram chat.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up current details about a chat (title, description, type, photo, member count) by chat_id (a numeric id or @channelusername). Use to resolve or inspect a chat before acting on it, or to confirm the bot can reach it; the bot must be a member of or have access to the chat. Read-only and safe to retry.',
     idempotent: true,

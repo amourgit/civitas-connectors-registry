@@ -12,7 +12,7 @@ export const listTranscripts = createAction({
   displayName: 'List Transcripts',
   description: 'List your transcripts, newest first.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists transcripts you have created, newest first, with paging support. Use this to discover transcript IDs or browse past transcription jobs when you do not already have a specific ID. Read-only and idempotent.',
     idempotent: true,

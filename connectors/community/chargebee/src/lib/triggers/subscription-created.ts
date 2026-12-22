@@ -11,7 +11,7 @@ export const subscriptionCreated = createTrigger({
   displayName: 'Subscription Created',
   description:
     'Triggers when a new subscription is created for a customer.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when Chargebee records a subscription_created event — a new subscription has been created for a customer. The payload carries the subscription along with its customer and (if applicable) invoice. Only deliveries carrying the per-trigger basic-auth credentials created on enable are accepted; Chargebee allows at most 5 webhook endpoints per site, and each enabled trigger uses one.',
   },

@@ -13,7 +13,7 @@ export const zendeskRedactComment = createAction({
   description: 'Permanently remove sensitive text or attachments from a ticket comment.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently redacts parts of one ticket comment, e.g. a card number or password. Read the comment html_body with List Ticket Comments, wrap each sensitive part in <redact></redact> tags, and pass that full HTML as HTML Body; or list attachment URLs to remove. Irreversible. Requires Agent Workspace and an agent allowed to delete tickets; does not work on closed tickets.',
     idempotent: true,

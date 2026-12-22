@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, Property } from '@civitas/connector-sdk';
 import { dripAuth } from '../auth';
 import { dripApi } from './client';
 
@@ -95,7 +95,7 @@ export const dripCommon = {
     required: false,
     description: 'Custom field values keyed by field identifier, e.g. {"shirt_size": "Medium"}. A new identifier creates the custom field in Drip.',
   }),
-  authorizationHeader: (apiKey: AppConnectionValueForAuthProperty<typeof dripAuth>) => dripApi.authHeader(apiKey.secret_text),
+  authorizationHeader: (apiKey: CredentialValueForAuthProperty<typeof dripAuth>) => dripApi.authHeader(apiKey.secret_text),
   dropdownError,
   listAllCampaigns,
 };

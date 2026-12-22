@@ -13,7 +13,7 @@ export const getMeetingRecordingAction = createAction({
 	description: 'Gets one meeting recording, or lists all of them.',
 	audience: 'human',
 	outputSchema: microsoftTeamsGetMeetingRecordingOutputSchema,
-	aiMetadata: {
+	usageHints: {
 		description: 'Retrieves recordings for a Microsoft Teams online meeting belonging to the authenticated user, resolved from a meeting identifier (join URL or ID). Operates in two modes: with a recording ID it fetches that recording\'s metadata; without one it lists all available recordings for the meeting. Idempotent read-only operation.',
 		idempotent: true,
 	},

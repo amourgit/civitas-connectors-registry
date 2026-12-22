@@ -52,8 +52,8 @@ describe('Postgres New Row behaviour', () => {
     expect(await poll({ store, table })).toEqual(['new-1']);
     expect(await poll({ store, table })).toEqual([]);
     await db.exec(`INSERT INTO ${table} (created_at, name) VALUES ('2026-11-01 10:03:00', 'between')`);
-    await trigger.onDisable(hookContext({ store, table, isRepublish: true }));
-    await trigger.onEnable(hookContext({ store, table, isRepublish: true }));
+    await trigger.onDisable(hookContext({ store, table, isResubscribe: true }));
+    await trigger.onEnable(hookContext({ store, table, isResubscribe: true }));
     expect(await poll({ store, table })).toEqual(['between']);
     expect(await poll({ store, table })).toEqual([]);
     await db.exec(`INSERT INTO ${table} (created_at, name) VALUES ('2026-11-01 10:04:00', 'new-2'), ('2026-11-01 10:05:00', 'new-3')`);
@@ -82,7 +82,7 @@ describe('Postgres New Row behaviour', () => {
     await db.exec(`INSERT INTO ${table} (created_at, name) VALUES ('2026-11-01T11:00:00Z', 'before-republish')`);
     await trigger.onDisable(hookContext({ store, table }));
     expect(data.get('new_row_cursor')).toEqual(cursor);
-    await trigger.onEnable(hookContext({ store, table, isRepublish: true }));
+    await trigger.onEnable(hookContext({ store, table, isResubscribe: true }));
     expect(await poll({ store, table })).toEqual(['before-republish']);
   });
 
@@ -451,7 +451,7 @@ describe('Postgres New Row behaviour', () => {
     await db.exec(`INSERT INTO ${table} (created_at, name) VALUES ('2026-11-01T10:00:00.123999Z', 'same-millisecond')`);
     const { store } = memoryStore();
     await store.put('lastItem', legacy);
-    await trigger.onEnable(hookContext({ store, table, isRepublish: true }));
+    await trigger.onEnable(hookContext({ store, table, isResubscribe: true }));
     expect(await poll({ store, table })).toEqual(['same-millisecond']);
     expect(await poll({ store, table })).toEqual([]);
 
@@ -500,11 +500,11 @@ describe('Postgres New Row behaviour', () => {
     await db.exec(`INSERT INTO ${other} (created_at, name) VALUES ('2026-11-01T09:00:00Z', 'o-1'), ('2026-11-01T12:00:00Z', 'o-2')`);
     const { store } = memoryStore();
     await trigger.onEnable(hookContext({ store, table: first }));
-    await trigger.onEnable(hookContext({ store, table: other, isRepublish: true }));
+    await trigger.onEnable(hookContext({ store, table: other, isResubscribe: true }));
     expect(await poll({ store, table: other })).toEqual([]);
     await db.exec(`INSERT INTO ${other} (created_at, name) VALUES ('2026-11-01T13:00:00Z', 'o-3')`);
     expect(await poll({ store, table: other })).toEqual(['o-3']);
-    await trigger.onEnable(hookContext({ store, table: first, orderBy: 'seq', isRepublish: true }));
+    await trigger.onEnable(hookContext({ store, table: first, orderBy: 'seq', isResubscribe: true }));
     expect(await poll({ store, table: first, orderBy: 'seq' })).toEqual([]);
     expect(await poll({ store, table: first })).toEqual([]);
     await db.exec(`INSERT INTO ${first} (created_at, seq, name) VALUES ('2026-11-01T11:00:00Z', 6, 'f-2')`);
@@ -517,7 +517,7 @@ describe('Postgres New Row behaviour', () => {
     const legacy = await legacyId({ table, name: 'delivered' });
     const viaRepublish = memoryStore();
     await viaRepublish.store.put('lastItem', legacy);
-    await trigger.onEnable(hookContext({ store: viaRepublish.store, table, isRepublish: true }));
+    await trigger.onEnable(hookContext({ store: viaRepublish.store, table, isResubscribe: true }));
     expect(viaRepublish.data.has('lastItem')).toBe(false);
     expect(await poll({ store: viaRepublish.store, table })).toEqual(['after-checkpoint']);
     expect(await poll({ store: viaRepublish.store, table })).toEqual([]);
@@ -530,7 +530,7 @@ describe('Postgres New Row behaviour', () => {
 
     const brokenLegacy = memoryStore();
     await brokenLegacy.store.put('lastItem', 'null|2392c4f8f80f288442364be47ee962ce');
-    await trigger.onEnable(hookContext({ store: brokenLegacy.store, table, isRepublish: true }));
+    await trigger.onEnable(hookContext({ store: brokenLegacy.store, table, isResubscribe: true }));
     expect(await poll({ store: brokenLegacy.store, table })).toEqual([]);
     await db.exec(`INSERT INTO ${table} (created_at, name) VALUES ('2026-11-01T12:00:00Z', 'new')`);
     expect(await poll({ store: brokenLegacy.store, table })).toEqual(['new']);

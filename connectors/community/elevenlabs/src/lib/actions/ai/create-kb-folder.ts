@@ -12,7 +12,7 @@ export const createKbFolder = createAction({
   description: 'Create a knowledge base folder',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a folder in the knowledge base and returns its id. Not idempotent: each call creates another folder.',
     idempotent: false,
   },

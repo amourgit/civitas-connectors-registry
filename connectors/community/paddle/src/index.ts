@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { cancelSubscriptionAction } from './lib/actions/cancel-subscription';
 import { createTransactionAction } from './lib/actions/create-transaction';
@@ -15,13 +15,12 @@ import { subscriptionCanceled } from './lib/triggers/subscription-canceled';
 import { subscriptionPastDue } from './lib/triggers/subscription-past-due';
 import { transactionCompleted } from './lib/triggers/transaction-completed';
 
-const paddle = createPiece({
+const paddle = createConnector({
   displayName: 'Paddle',
   description:
     'Manage customers, subscriptions, and recurring billing with Paddle Billing.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/paddle.png',
-  categories: [PieceCategory.COMMERCE, PieceCategory.PAYMENT_PROCESSING],
+  categories: [ConnectorCategory.COMMERCE, ConnectorCategory.PAYMENT_PROCESSING],
   authors: ['veri5ied'],
   auth: paddleAuth,
   actions: [

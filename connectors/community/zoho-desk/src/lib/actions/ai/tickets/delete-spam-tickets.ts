@@ -14,7 +14,7 @@ export const zohoDeskDeleteSpamTicketsAction = createAction({
 	description: 'Permanently deletes tickets that are marked as spam.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes tickets that are already marked as spam (see Mark Tickets Spam). This cannot be undone.',
 		idempotent: false,

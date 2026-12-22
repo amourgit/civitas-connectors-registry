@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { supadataConfig } from './config';
 
@@ -6,7 +6,7 @@ const markdownDescription = `
 To obtain your free Supadata API Key, sign up at [Supadata](https://supadata.ai) and then copy the key available in the [dashboard](https://dash.supadata.ai).
 `;
 
-export const supadataAuth = PieceAuth.SecretText({
+export const supadataAuth = ConnectorAuth.SecretText({
   description: markdownDescription,
   displayName: 'API Key',
   required: true,

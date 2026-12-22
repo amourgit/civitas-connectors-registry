@@ -11,7 +11,7 @@ export const exportGlobalEmailContactToLinkedAccountAction = createAction({
   description: 'Adds the personal task email-in address to a linked address book.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds the connected user\'s personal Podio task email-in address (the address that creates tasks by email) as a contact in a linked external address book. Needs a linked account with the "addressbook" capability, from Get Linked Accounts. Use Export Object Email Contact for the address of a workspace, app or item.',
     idempotent: false,

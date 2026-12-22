@@ -11,7 +11,7 @@ export const asanaRemoveTagFromTaskAction = createAction({
   displayName: 'Remove Tag from Task',
   description: 'Take a tag off an Asana task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one tag from one task; the tag itself and its other tasks are unaffected (use Delete Tag to delete the tag everywhere). Removing a tag the task does not have converges, so it is safe to retry.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const removeProfileFromList = createAction({
   displayName: 'Remove Profile from List',
   description: 'Remove profiles from a specific list.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Removes one or more profiles (by profile ID) from a Klaviyo list, ending their membership without changing subscription consent. Use to take profiles off a list; requires a list ID and 1-1000 profile IDs. Idempotent, since removing a profile that is not a member is a no-op.',
     idempotent: true,
   },

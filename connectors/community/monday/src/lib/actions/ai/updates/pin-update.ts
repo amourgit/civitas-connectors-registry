@@ -11,7 +11,7 @@ export const pinUpdateAction = createAction({
   displayName: 'Pin Update',
   description: 'Pins an update to the top of its item.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pin a monday.com update to the top of its item\'s update feed so it stays visible. Undo with Unpin Update. Pinning an already-pinned update leaves it pinned, so it is safe to retry.',
     idempotent: true,

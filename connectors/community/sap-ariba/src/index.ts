@@ -1,4 +1,4 @@
-import { createPiece } from "@civitas/connector-sdk";
+import { createConnector } from "@civitas/connector-sdk";
 import { sapAribaAuth } from "./lib/auth";
 import { listPurchaseOrders } from "./lib/actions/list-purchase-orders";
 import { listPurchaseOrderItems } from "./lib/actions/list-purchase-order-items";
@@ -14,15 +14,14 @@ import { createContractWorkspace } from "./lib/actions/create-contract-workspace
 import { updateContractWorkspace } from "./lib/actions/update-contract-workspace";
 import { updateContractStatus } from "./lib/actions/update-contract-status";
 import { deleteContractWorkspace } from "./lib/actions/delete-contract-workspace";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const sapAriba = createPiece({
+export const sapAriba = createConnector({
   displayName: "SAP Ariba",
   description: "Automate procurement, contracts, and invoices with SAP Ariba.",
   auth: sapAribaAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/sap-ariba.png",
-  categories: [PieceCategory.BUSINESS_INTELLIGENCE, PieceCategory.COMMERCE],
+  categories: [ConnectorCategory.BUSINESS_INTELLIGENCE, ConnectorCategory.COMMERCE],
   authors: ['onyedikachi-david'],
   actions: [
     listPurchaseOrders,

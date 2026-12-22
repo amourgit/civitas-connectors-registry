@@ -11,7 +11,7 @@ export const getAutomationAction = createAction({
 	displayName: 'Get Automation',
 	description: 'Get an automation by ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Get one MailerLite automation by ID, including its enabled state, trigger configuration, steps and stats. Get the ID from list_automations. Read-only; returns a 404 error if the ID does not exist.',
 		idempotent: true,

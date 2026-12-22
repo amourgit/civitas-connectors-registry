@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory, createPiece } from '@civitas/connector-sdk';
+import { ConnectorCategory, createConnector } from '@civitas/connector-sdk';
 import { heartbeatAuth } from './lib/auth';
 import { HEARTBEAT_BASE_URL, heartbeatApi } from './lib/common/client';
 import { heartBeatCreateUser } from './lib/actions/create-user';
@@ -55,13 +55,12 @@ import { newDirectMessageTrigger } from './lib/triggers/new-direct-message';
 
 export { heartbeatAuth } from './lib/auth';
 
-export const Heartbeat = createPiece({
+export const Heartbeat = createConnector({
   displayName: 'Heartbeat',
   description: 'Community platform for members, groups, channels, threads, events and courses',
   auth: heartbeatAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/heartbeat.png',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   authors: ['kanarelo', 'kishanprmr', 'abuaboud', 'Talaljaber'],
   actions: [
     heartBeatCreateUser,

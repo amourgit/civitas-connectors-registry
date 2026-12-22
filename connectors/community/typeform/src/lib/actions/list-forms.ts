@@ -11,7 +11,7 @@ export const listFormsAction = createAction({
   displayName: 'List Forms',
   description: 'Lists forms in the Typeform account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List Typeform forms with each ID, title, public status, created and updated time and share link. Filter by title text and workspace, sort by created or updated time. Paginated with Page and Page Size (up to 200); total_items and page_count show how many pages exist. Use Get Form for the questions. Read-only.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const updateBoardMuteSettingsAction = createAction({
   displayName: 'Update Board Mute Settings',
   description: 'Changes which notifications the connected user gets from a board.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Set the connected user\'s own notification preferences for one monday.com board: mute everything, only mentions and assignments, or custom (choose any of assigned, mentioned, automation notify). Affects only the current user, never other board members. Safe to retry: the same settings converge on the same state.',
     idempotent: true,

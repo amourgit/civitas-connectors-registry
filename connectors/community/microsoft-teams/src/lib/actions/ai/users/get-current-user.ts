@@ -12,7 +12,7 @@ export const getCurrentUser = createAction({
   description: 'Gets the profile of the signed-in user.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Gets the signed-in user's profile: user ID, display name, email and user principal name. Use it to learn who the connection acts as, for example before creating a chat that must include the signed-in user.",
     idempotent: true,

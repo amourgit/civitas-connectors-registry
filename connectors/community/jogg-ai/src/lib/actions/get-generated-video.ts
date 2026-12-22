@@ -14,7 +14,7 @@ export const getGeneratedVideo = createAction({
   description:
     'Get information about a specific generated video project using its ID',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves the current status and details of a JoggAI video project by its project_id. Use to poll an in-progress avatar/template video generation job for completion or to fetch the finished video URL. Idempotent: a read-only lookup with no side effects.',
     idempotent: true,

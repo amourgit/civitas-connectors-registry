@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { HttpRequest, httpClient } from '@civitas/connector-common';
 import {
 	Action,
-	AppConnectionType,
-	AppConnectionValueForAuthProperty,
+	CredentialType,
+	CredentialValueForAuthProperty,
 	createMockActionContext,
 	InputPropertyMap,
 	PropertyType,
@@ -14,8 +14,8 @@ import { brevoCommon } from '../src/lib/common';
 import { createOrUpdateEmailTemplate } from '../src/lib/actions/create-or-update-email-template';
 import { updateContact } from '../src/lib/actions/update-contact';
 
-const AUTH: AppConnectionValueForAuthProperty<typeof sendinblueAuth> = {
-	type: AppConnectionType.SECRET_TEXT,
+const AUTH: CredentialValueForAuthProperty<typeof sendinblueAuth> = {
+	type: CredentialType.SECRET_TEXT,
 	secret_text: 'test-key',
 };
 

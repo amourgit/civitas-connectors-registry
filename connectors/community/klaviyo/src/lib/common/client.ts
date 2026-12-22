@@ -1,5 +1,5 @@
 import { HttpError, HttpMethod, HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType, Store } from '@civitas/connector-sdk';
+import { CredentialType, Store } from '@civitas/connector-sdk';
 import type { KlaviyoAuthValue } from './auth';
 
 export class KlaviyoApiError extends Error {
@@ -84,14 +84,14 @@ export function duplicateProfileId(responseBody: unknown): string | undefined {
 }
 
 export function authorizationOf(auth: KlaviyoAuthValue): string {
-  if (auth.type === AppConnectionType.SECRET_TEXT) {
+  if (auth.type === CredentialType.SECRET_TEXT) {
     return `Klaviyo-API-Key ${auth.secret_text.trim()}`;
   }
   return `Bearer ${auth.access_token}`;
 }
 
 export function requirePrivateKey({ auth, scopes }: { auth: KlaviyoAuthValue; scopes: string[] }): void {
-  if (auth.type !== AppConnectionType.SECRET_TEXT) {
+  if (auth.type !== CredentialType.SECRET_TEXT) {
     throw new Error(privateKeyMessage(scopes));
   }
 }

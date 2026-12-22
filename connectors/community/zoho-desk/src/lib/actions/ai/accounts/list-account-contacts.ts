@@ -14,7 +14,7 @@ export const zohoDeskListAccountContactsAction = createAction({
 	description: 'Lists the contacts of an account.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: { description: 'Lists the contacts linked to one account.', idempotent: true },
+	usageHints: { description: 'Lists the contacts linked to one account.', idempotent: true },
 	props: {
 		orgId: zohoDeskProps.orgId({
 			required: true,

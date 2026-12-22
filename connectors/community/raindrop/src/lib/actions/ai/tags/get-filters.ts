@@ -14,7 +14,7 @@ export const raindropGetFiltersAction = createAction({
   description: 'Gets tag, type, favourite, broken and duplicate counts for a collection.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns bookmark counts for a collection (or all bookmarks): per tag, per type (article, image, video, ...), favourites, untagged, broken links and duplicates, optionally narrowed by a search query. Use List Tags when only tag names are needed.',
     idempotent: true,

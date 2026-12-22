@@ -12,7 +12,7 @@ export const getInventoryCountAction = createAction({
   displayName: 'Get Inventory Count',
   description: 'Gets the stock count of an item variation. Needs a connection created or reconnected with piece version 1.0.0 or later.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Reads the stock count of a variation picked from lists; agents use Get Inventory Count (by ID). Read-only and safe to retry.',
     idempotent: true,
   },

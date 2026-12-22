@@ -31,7 +31,7 @@ export const newAttachmentTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Attachment',
 	description: 'Triggers once for each attachment on a new email.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires once per attachment when a new email carrying one or more file attachments arrives, optionally scoped to a folder, sender, attachment-name, or file-extension filter. Each fire represents a single attachment from a newly received message.',
 	},
@@ -83,7 +83,7 @@ export const newAttachmentTrigger = createTrigger({
 	sampleData: {},
 	type: TriggerStrategy.POLLING,
 	async onEnable(context) {
-		if (context.isRepublish && (await hasPollCursor(context.store))) {
+		if (context.isResubscribe && (await hasPollCursor(context.store))) {
 			return;
 		}
 		await context.store.put<PollCursor>(POLL_CURSOR_KEY, {

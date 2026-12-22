@@ -240,7 +240,7 @@ describe('polling cursor', () => {
   it('onEnable keeps an existing cursor on republish', async () => {
     const { store, read } = memoryStore();
     await store.put(CURSOR_KEY, { time: 5, ids: [] });
-    await enableTrigger({ trigger: asPolling(newRecordTrigger), propsValue: { module: 'Leads', fields: undefined }, store, isRepublish: true });
+    await enableTrigger({ trigger: asPolling(newRecordTrigger), propsValue: { module: 'Leads', fields: undefined }, store, isResubscribe: true });
     expect(read(CURSOR_KEY)).toEqual({ time: 5, ids: [] });
   });
 });

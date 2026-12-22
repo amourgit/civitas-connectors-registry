@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createVideoFromTemplateAction } from './lib/actions/create-a-video-from-template';
 import { retrieveTranslatedVideoStatus } from './lib/actions/retrieve-a-translated-video-status';
 import { retrieveVideoStatusAction } from './lib/actions/retrieve-a-video-status';
@@ -16,14 +16,13 @@ import { videoGenerationFailedTrigger } from './lib/triggers/video-generation-fa
 import { heygenAuth } from './lib/common/auth';
 import { BASE_URL_V1 } from './lib/common/client';
 
-export const heygen = createPiece({
+export const heygen = createConnector({
   displayName: 'HeyGen',
   description: 'Generate and manage AI avatar videos using HeyGen.',
   auth: heygenAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/heygen.jpg',
   authors: ['krushnarout', 'Angelebeats'],
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   actions: [
     createVideoFromTemplateAction,
     retrieveTranslatedVideoStatus,

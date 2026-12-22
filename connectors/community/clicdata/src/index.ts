@@ -1,15 +1,14 @@
-import { createPiece } from "@civitas/connector-sdk";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from "@civitas/connector-sdk";
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { clicdataAuth } from "./lib/common/auth";
 import { insertRow, refreshTable } from "./lib/actions";
 
-export const clicdata = createPiece({
+export const clicdata = createConnector({
   displayName: "Clicdata",
   auth: clicdataAuth,
-  minimumSupportedRelease: '0.36.1',
   description: "ClicData enables True Performance with an end-to-end data analytics platform: connect, transform, automate, visualize and share data from 300+ sources.",
   logoUrl: "https://cdn.activepieces.com/pieces/clicdata.png",
-  categories: [PieceCategory.BUSINESS_INTELLIGENCE],
+  categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   authors: ["onyedikachi-david"],
   actions: [insertRow, refreshTable],
   triggers: [],

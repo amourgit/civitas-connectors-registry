@@ -14,7 +14,7 @@ export const updateChannelCategoryAction = createAction({
   description: 'Renames, reorders, mutes or collapses one of a user\'s sidebar categories.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes one sidebar category of a user in a team: name, channel list and order, sorting, muted or collapsed; pass "me" for the connected account. Fields left empty stay as they are. Channel IDs replaces the category\'s whole channel list. Set at least one field; to change several categories at once use Update Sidebar Categories.',
     idempotent: true,

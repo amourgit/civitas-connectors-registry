@@ -11,7 +11,7 @@ export const outlookReplyAllToMessageAction = createAction({
 	displayName: 'Reply All to Message',
 	description: 'Replies to the sender and all recipients of a message.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a reply to the sender and every other recipient of an existing message. Use Reply to Message to answer the sender only, or Create Reply-All Draft when the reply must be reviewed first. Not idempotent: each call sends another reply to everyone on the thread.',
 		idempotent: false,

@@ -12,7 +12,7 @@ export const updateKbDocument = createAction({
   description: 'Rename or edit a knowledge base document',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Renames a knowledge base document or replaces its text content. Only the supplied fields change.',
     idempotent: true,
   },

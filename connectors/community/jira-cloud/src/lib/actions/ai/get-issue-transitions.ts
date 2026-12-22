@@ -13,7 +13,7 @@ export const getIssueTransitionsAiAction = createAction({
 	displayName: 'Get Issue Transitions',
 	description: 'Lists the workflow transitions available on an issue.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the workflow transitions the connected user can perform on an issue from its current status, each with its numeric ID, name and target status. Call it before Transition Issue Status, which needs the numeric transition ID rather than a status name. Read-only.',
 		idempotent: true,

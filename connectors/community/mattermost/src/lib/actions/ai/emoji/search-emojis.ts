@@ -14,7 +14,7 @@ export const searchEmojisAction = createAction({
   description: 'Searches custom emoji by name.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds custom emoji whose name contains the term (or starts with it, with Prefix Only set to "true"); returns at most 200. Built-in emoji are not included.',
     idempotent: true,

@@ -38,13 +38,13 @@ afterEach(() => {
 });
 
 describe('piece metadata', () => {
-	it('every action has audience, classification, aiMetadata and outputSchema', () => {
+	it('every action has audience, classification, usageHints and outputSchema', () => {
 		const actions = Object.values(pdfCo.actions());
 		expect(actions.length).toBe(37);
 		for (const action of actions) {
 			expect(['both', 'human', 'ai']).toContain(action.audience);
 			expect(action.classification).toBeDefined();
-			expect(action.aiMetadata?.description.length).toBeGreaterThan(40);
+			expect(action.usageHints?.description.length).toBeGreaterThan(40);
 			expect(action.outputSchema?.fields.length).toBeGreaterThan(0);
 		}
 	});

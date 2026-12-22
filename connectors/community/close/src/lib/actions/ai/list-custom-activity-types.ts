@@ -26,7 +26,7 @@ export const listCustomActivityTypes = createAction({
   displayName: 'List Custom Activity Types',
   description: 'List the custom activity types defined in Close.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every custom activity type in the Close organization with id (actitype_...), name, description, whether it is archived or API-only, and its custom fields (id cf_..., name, type, required, choices). Read-only.',
     idempotent: true,
   },

@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { addTagToLinksAction } from './lib/actions/add-tag-to-links';
 import { createLinkAiAction } from './lib/actions/ai/create-link';
 import { deleteLinkAiAction } from './lib/actions/ai/delete-link';
@@ -37,10 +37,9 @@ import { shortIoAuth } from './lib/common/auth';
 import { newLinkCreatedTrigger } from './lib/triggers/new-link-created';
 import { shortIoCustomApiCall } from './lib/actions/custom-api-call';
 
-export const shortIo = createPiece({
+export const shortIo = createConnector({
   displayName: 'Short.io',
   auth: shortIoAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/short-io.png',
   authors: ['aryel780', 'Talaljaber'],
   actions: [

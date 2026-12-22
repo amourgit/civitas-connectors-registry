@@ -13,7 +13,7 @@ export const assignBadgeAction = createAction({
   displayName: 'Assign Badge To Member',
   description: 'Assign an existing badge to a member by email',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Grants an existing badge to the member whose email matches exactly. Agents should use Find Member by Email and Assign Badge to Member instead. Fails when no member has that exact email.',
     idempotent: false,
   },

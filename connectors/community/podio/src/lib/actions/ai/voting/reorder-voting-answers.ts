@@ -11,7 +11,7 @@ export const reorderVotingAnswersAction = createAction({
   description: 'Sets the display order of the answers in a voting.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the order in which the answers of an answer-type Podio voting are shown. The voting id comes from Get App Votings and the answer ids from Get Voting.',
     idempotent: true,

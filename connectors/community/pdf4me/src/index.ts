@@ -1,6 +1,6 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { pdf4meAuth } from './lib/auth';
 import { pdf4meCommon } from './lib/common';
 import { convertToPdfAction } from './lib/actions/convert-to-pdf';
@@ -13,12 +13,11 @@ import { pdfToImageAction } from './lib/actions/pdf-to-image';
 
 export { pdf4meAuth };
 
-export const pdf4me = createPiece({
+export const pdf4me = createConnector({
   displayName: 'PDF4me',
   description: 'Convert, merge, split, compress, and protect PDF documents.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/pdf4me.png',
-  categories: [PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.CONTENT_AND_FILES],
   auth: pdf4meAuth,
   authors: ['onyedikachi-david'],
   actions: [

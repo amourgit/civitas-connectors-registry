@@ -10,7 +10,7 @@ export const utmParseAction = createAction({
     displayName: 'UTM Parse',
     description: 'Read the UTM tracking parameters from a URL.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Extract the UTM parameters (utm_source, utm_medium, utm_campaign, utm_content, utm_term) from a URL. Parameters missing from the URL come back as null. Pure transformation with no side effects; safe to retry.',
         idempotent: true,

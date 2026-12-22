@@ -11,7 +11,7 @@ export const outlookRemoveMessageCategoriesAction = createAction({
 	displayName: 'Remove Categories from Message',
 	description: 'Removes categories (labels) from a message.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes one or more Outlook categories from a message while leaving its other categories intact. Use Add Categories to Message for the inverse, and Update Message when other fields change too. Idempotent: removing a category the message does not have changes nothing.',
 		idempotent: true,

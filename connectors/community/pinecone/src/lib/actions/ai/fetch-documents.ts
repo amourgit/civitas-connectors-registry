@@ -14,7 +14,7 @@ export const pineconeFetchDocumentsAction = createAction({
 	description: 'Gets documents by ID or by metadata filter.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets documents from a namespace by exact IDs or by a metadata filter (set exactly one), returning the fields you ask for, one page at a time. Works only on documents indexes (created by Create Index with Full-Text Fields).',
 		idempotent: true,

@@ -21,7 +21,7 @@ export const uploadAsset = createAction({
   displayName: 'Upload Asset',
   description: 'Upload an image or video to your Canva library and wait until Canva has processed it.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Uploads a file to the Canva library. Human step; agents use canva_upload_asset_from_url. Not idempotent: each run creates another asset.',
     idempotent: false,
   },

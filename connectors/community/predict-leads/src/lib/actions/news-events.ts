@@ -1,5 +1,5 @@
 import {
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
   Property,
   createAction,
 } from '@civitas/connector-sdk';
@@ -45,7 +45,7 @@ export const findNewsEventsByDomainAction = createAction({
   displayName: 'List Company News Events',
   description: 'Retrieves news events by company domain',
   audience: 'both',
-  aiMetadata: { description: 'Lists news events (buying/intent signals such as funding, acquisitions, leadership changes, office expansions, product launches) for a specific company, keyed by its domain in PredictLeads. Optional found-at date range and event categories narrow the results. Use to surface recent triggers for a known company; requires the company domain. Read-only and idempotent; supports pagination.', idempotent: true },
+  usageHints: { description: 'Lists news events (buying/intent signals such as funding, acquisitions, leadership changes, office expansions, product launches) for a specific company, keyed by its domain in PredictLeads. Optional found-at date range and event categories narrow the results. Use to surface recent triggers for a known company; requires the company domain. Read-only and idempotent; supports pagination.', idempotent: true },
   props: {
     domain: Property.ShortText({
       displayName: 'Domain',
@@ -106,7 +106,7 @@ export const findNewsEventByIdAction = createAction({
   displayName: 'Get News Event',
   description: 'Retrieves a single news event by ID.',
   audience: 'both',
-  aiMetadata: { description: 'Retrieves the full details of one news event in PredictLeads by its event ID. Use when you already have a news event ID (e.g. from a list call) and want its complete record. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Retrieves the full details of one news event in PredictLeads by its event ID. Use when you already have a news event ID (e.g. from a list call) and want its complete record. Read-only and idempotent.', idempotent: true },
   props: {
     id: Property.ShortText({
       displayName: 'ID',

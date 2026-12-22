@@ -13,7 +13,7 @@ export const createPurchaseOrderAction = createAction({
 	description: 'Creates a purchase order for a vendor.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a purchase order, an order to a vendor that does not affect the books until it becomes a bill. Needs the vendor id (from List Vendors) and at least one line; item ids come from List Items and account ids from List Accounts. Email it with Send Purchase Order. Not idempotent: each call creates a new purchase order.',
 		idempotent: false,

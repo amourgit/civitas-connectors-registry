@@ -9,7 +9,7 @@ export const pdfToTextAction = createAction({
   description: 'Get the text of a PDF as plain text and as a .txt file.',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Extracts the text of a PDF file with Pdfcrowd and returns it directly in the text field (plus a .txt file reference). Optionally limit to some pages ("1", "2-4", "1,3"), ignore the visual layout to get text in reading order, and remove end-of-line hyphenation. Works on PDFs that contain text; scanned images give no text. Each call consumes Pdfcrowd credits.',
     idempotent: false,

@@ -6,7 +6,7 @@ import { MagicalApiError, magicalApiRequest } from '../src/lib/common/client';
 import { fetchJobResult, runJob, POLL_MAX_ATTEMPTS } from '../src/lib/common/poll';
 import { toProfileSlug } from '../src/lib/actions/get-profile-data';
 import { magicalApi } from '../src/index';
-import { AppConnectionType, createMockActionContext } from '@civitas/connector-sdk';
+import { CredentialType, createMockActionContext } from '@civitas/connector-sdk';
 import { parseResume } from '../src/lib/actions/parse-resume';
 import { reviewResume } from '../src/lib/actions/review-resume';
 import { scoreResume } from '../src/lib/actions/score-resume';
@@ -156,7 +156,7 @@ describe('runJob', () => {
 
   it('every new-job action rejects a whitespace-only request_id even with valid new-job inputs', async () => {
     respondWith({ status: 201, body: { data: { request_id: 'new-paid-job' } } });
-    const auth: { type: AppConnectionType.SECRET_TEXT; secret_text: string } = { type: AppConnectionType.SECRET_TEXT, secret_text: 'k' };
+    const auth: { type: CredentialType.SECRET_TEXT; secret_text: string } = { type: CredentialType.SECRET_TEXT, secret_text: 'k' };
     const url = 'https://x.io/a.pdf';
     const request_id = '   ';
     const runs = [
@@ -231,14 +231,14 @@ describe('toProfileSlug', () => {
 });
 
 describe('piece metadata', () => {
-  it('every non-custom action has outputSchema, classification and aiMetadata', () => {
+  it('every non-custom action has outputSchema, classification and usageHints', () => {
     const actions = Object.values(magicalApi.actions());
     const named = actions.filter((a) => a.name !== 'custom_api_call');
     expect(named).toHaveLength(6);
     for (const action of named) {
       expect(action.outputSchema, action.name).toBeDefined();
       expect(action.classification, action.name).toBeDefined();
-      expect(action.aiMetadata?.description, action.name).toBeTruthy();
+      expect(action.usageHints?.description, action.name).toBeTruthy();
     }
     expect(actions.find((a) => a.name === 'get_job_result')?.audience).toBe('ai');
   });

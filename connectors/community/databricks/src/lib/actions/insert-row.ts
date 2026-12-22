@@ -13,7 +13,7 @@ export const insertRowAction = createAction({
   displayName: 'Insert Row',
   description: 'Adds one row to a Unity Catalog table.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Insert a single row into a Databricks Unity Catalog table, filling one value per column. For many rows at once use Insert Multiple Rows; to insert-or-update by a key use Upsert Row. Each call adds a new row, so retries duplicate.',
     idempotent: false,

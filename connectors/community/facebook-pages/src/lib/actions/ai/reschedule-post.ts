@@ -11,7 +11,7 @@ export const reschedulePostAction = createAction({
   displayName: 'Reschedule Post',
   description: 'Changes when a scheduled Facebook Page post will be published.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Move a scheduled, not yet published Facebook Page post to a new publish time at least 10 minutes ahead. Find scheduled posts with Get Scheduled Posts; use Publish Scheduled Post to publish now instead. Facebook only allows this on posts created through this same app.',
     idempotent: true,

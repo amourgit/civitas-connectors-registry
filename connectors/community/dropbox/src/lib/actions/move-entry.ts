@@ -10,7 +10,7 @@ export const dropboxMoveEntry = createAction({
   displayName: 'Move Entry',
   description: 'Move or rename a file or folder',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves a Dropbox file or folder to a new path, which also renames it. Handles both files and folders, so no separate action is needed for each. Use Start Move Batch for many entries at once. Not idempotent: once moved, repeating the call fails because the source path no longer exists.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const newOrUpdatedDeal = createTrigger({
   classification: 'READ',
   displayName: 'New or Updated Deal',
   description: 'Triggers when a deal is created or updated.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires whenever a NinjaPipe deal is created or changed (value, status, links), found by polling deals sorted by updated_at. The payload is the current deal record. One deal can fire many times as it progresses.',
   },

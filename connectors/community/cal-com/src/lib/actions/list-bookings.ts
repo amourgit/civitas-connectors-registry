@@ -14,7 +14,7 @@ export const calcomListBookings = createAction({
   description: 'Search Cal.com bookings by status, attendee, event type or date range.',
   audience: 'ai',
   outputSchema: listBookingsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists bookings with optional filters, including a team ID from List Teams. Returns { bookings, nextCursor, hasMore } — pass nextCursor as Cursor on the next call when hasMore is true. Use Get Booking for the full detail of a single result.',
     idempotent: true,

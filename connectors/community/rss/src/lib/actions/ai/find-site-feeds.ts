@@ -1,17 +1,17 @@
-import { createAction, PieceAuth, Property, tryCatch } from '@civitas/connector-sdk';
+import { createAction, ConnectorAuth, Property, tryCatch } from '@civitas/connector-sdk';
 
 import { rssFeedClient } from '../../common/feed-client';
 import { rssFindSiteFeedsOutputSchema } from '../../output-schemas';
 
 export const rssFindSiteFeedsAction = createAction({
-	auth: PieceAuth.None(),
+	auth: ConnectorAuth.None(),
 	name: 'rss_find_site_feeds',
 	outputSchema: rssFindSiteFeedsOutputSchema,
 	displayName: 'Find Site Feeds',
 	description: 'Finds the RSS and Atom feeds a website publishes.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Loads a web page (a homepage, blog or article URL) and returns the RSS, RDF and Atom feed URLs it advertises in its <link rel="alternate"> tags; if the URL is itself a feed, returns that feed. Use it to get the feed URL that RSS: Read Feed and RSS: Read Multiple Feeds need. Sites that publish a feed without advertising it in the page are not found.',
 		idempotent: true,

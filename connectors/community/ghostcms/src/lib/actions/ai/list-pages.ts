@@ -12,7 +12,7 @@ export const ghostListPages = createAction({
   displayName: 'List Pages',
   description: 'List or search pages with an optional filter.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists static pages (not posts) of any status with pagination totals, optionally narrowed by an NQL filter. Use it to find a page ID or slug; use Get Page for the full HTML.',
     idempotent: true,

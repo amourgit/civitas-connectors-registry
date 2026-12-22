@@ -11,7 +11,7 @@ export const reopenTaskAction = createAction({
 	description: 'Marks a completed task as not completed.',
 	classification: 'WRITE',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Marks a completed Taskade task as open again, by project and task ID. Use to undo Complete Task. Reopening an open task changes nothing, so it is idempotent.',
 		idempotent: true,

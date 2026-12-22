@@ -15,7 +15,7 @@ export const searchContactsAction = createAction({
 	displayName: 'Search Contacts',
 	description: 'Finds contacts (users and leads) by email, name, tag, segment, update time or a custom attribute.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Finds contacts (users and leads) by email, name, tag, segment, update time or a custom attribute, one page at a time. Use to get contact IDs before Get Contact, Update Contact or Send Message to Contact; pass next_starting_after to continue. Read-only.',
 		idempotent: true,

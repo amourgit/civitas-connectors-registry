@@ -1,5 +1,5 @@
 import {
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
   TriggerStrategy,
   createTrigger,
   tryCatch,
@@ -20,7 +20,7 @@ export const woocommerceRegisterTrigger = ({
   topic,
   displayName,
   description,
-  aiMetadata,
+  usageHints,
   sampleData,
   outputSchema,
   testDataEndpoint,
@@ -29,7 +29,7 @@ export const woocommerceRegisterTrigger = ({
   topic: string;
   displayName: string;
   description: string;
-  aiMetadata: { description: string };
+  usageHints: { description: string };
   sampleData: unknown;
   outputSchema: OutputSchema;
   testDataEndpoint: string;
@@ -40,7 +40,7 @@ export const woocommerceRegisterTrigger = ({
     classification: 'READ',
     displayName,
     description,
-    aiMetadata,
+    usageHints,
     props: {},
     sampleData,
     outputSchema,

@@ -12,7 +12,7 @@ export const listEmailAttachments = createAction({
   outputSchema: listEmailAttachmentsOutputSchema,
   description: 'Retrieve all attachments on a sent email',
   audience: 'ai',
-  aiMetadata: { description: "Retrieves every attachment on a previously sent email, identified by email ID, including each one's filename, size, and a time-limited download URL. Read-only and idempotent.", idempotent: true },
+  usageHints: { description: "Retrieves every attachment on a previously sent email, identified by email ID, including each one's filename, size, and a time-limited download URL. Read-only and idempotent.", idempotent: true },
   props: {
     email_id: Property.ShortText({
       displayName: 'Email ID',

@@ -13,7 +13,7 @@ export const listStageFilesAction = createAction({
   displayName: 'List Stage Files',
   description: 'List the files in a named stage.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists files in a named stage (LIST @stage) with size, MD5 and last-modified time, optionally under a path and matching a regular expression. Use before Copy Stage Files into Table. Safe to retry.',
     idempotent: true,

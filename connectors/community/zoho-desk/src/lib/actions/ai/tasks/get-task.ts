@@ -14,7 +14,7 @@ export const zohoDeskGetTaskAction = createAction({
 	description: 'Gets a task by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one task by ID with its subject, status, owner, due date, linked ticket and custom fields.',
 		idempotent: true,

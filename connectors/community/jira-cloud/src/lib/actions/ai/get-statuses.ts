@@ -12,7 +12,7 @@ export const getStatusesAiAction = createAction({
 	displayName: 'Get Statuses',
 	description: 'Lists the issue statuses used in active workflows.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the issue statuses used in active workflows, with their IDs, names and status category (To Do, In Progress, Done). Use it to write valid status names in JQL; to move an issue to a status use Get Issue Transitions, since statuses cannot be set directly. Read-only.',
 		idempotent: true,

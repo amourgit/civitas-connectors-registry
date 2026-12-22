@@ -14,7 +14,7 @@ export const sendFromTemplate = createAction({
   displayName: 'Send Email using Template',
   description: 'Send an email built from a saved Maileroo template.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Sends an email through Maileroo whose body is rendered from a saved template, passing key-value template data to fill its {{ variable }} placeholders (subject also supports these). Choose this over the plain send action when the message content lives in a Maileroo template; supports CC/BCC, reply-to, attachments, and tracking. Requires a numeric template_id from the Templates dashboard, and the sender address must be on a verified domain. Not idempotent: each call dispatches a new email.',
     idempotent: false,
   },

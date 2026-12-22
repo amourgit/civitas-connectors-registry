@@ -12,7 +12,7 @@ export const getAgentTestSummaries = createAction({
   description: 'Get summaries of several agent tests',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns short summaries for a list of test ids. Read-only despite using POST.',
     idempotent: true,
   },

@@ -1,9 +1,9 @@
 import {
-  AppConnectionValueForAuthProperty,
-  PieceAuth,
+  CredentialValueForAuthProperty,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { oauth2 as googleOauth2 } from '@googleapis/oauth2';
 import { JWT, OAuth2Client } from 'google-auth-library';
@@ -18,7 +18,7 @@ const gmailServiceAccountScopes = [
 export const gmailScopes = [...gmailServiceAccountScopes, 'email'];
 
 export const gmailAuth = [
-  PieceAuth.OAuth2({
+  ConnectorAuth.OAuth2({
     description: '',
     authUrl: 'https://accounts.google.com/o/oauth2/auth',
     tokenUrl: 'https://oauth2.googleapis.com/token',
@@ -38,7 +38,7 @@ export const gmailAuth = [
       }
     },
   }),
-  PieceAuth.CustomAuth({
+  ConnectorAuth.CustomAuth({
     displayName: 'Service Account (Advanced)',
     description:
       'Authenticate via service account from https://console.cloud.google.com/ > IAM & Admin > Service Accounts > Create Service Account > Keys > Add key.  <br> <br> You can optionally use domain-wide delegation (https://support.google.com/a/answer/162106?hl=en#zippy=%2Cset-up-domain-wide-delegation-for-a-client) to access Gmail without adding the service account to each mailbox. <br> <br> **Note:** A user email with domain-wide delegation is required for Gmail service account access.',
@@ -58,7 +58,7 @@ export const gmailAuth = [
     validate: async ({ auth }) => {
       try {
         await getAccessToken({
-          type: AppConnectionType.CUSTOM_AUTH,
+          type: CredentialType.CUSTOM_AUTH,
           props: { ...auth },
         });
       } catch (e) {
@@ -74,14 +74,14 @@ export const gmailAuth = [
   }),
 ];
 
-export type GmailAuthValue = AppConnectionValueForAuthProperty<
+export type GmailAuthValue = CredentialValueForAuthProperty<
   typeof gmailAuth
 >;
 
 export async function createGoogleClient(
   auth: GmailAuthValue
 ): Promise<OAuth2Client> {
-  if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+  if (auth.type === CredentialType.CUSTOM_AUTH) {
     let serviceAccount;
     try {
       serviceAccount = JSON.parse(auth.props.serviceAccount);
@@ -103,7 +103,7 @@ export async function createGoogleClient(
 }
 
 export const getAccessToken = async (auth: GmailAuthValue): Promise<string> => {
-  if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+  if (auth.type === CredentialType.CUSTOM_AUTH) {
     const googleClient = await createGoogleClient(auth);
     const response = await googleClient.getAccessToken();
     if (response.token) {
@@ -121,7 +121,7 @@ export async function getUserEmail(
   auth: GmailAuthValue,
   authClient: OAuth2Client
 ): Promise<string | undefined> {
-  if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+  if (auth.type === CredentialType.CUSTOM_AUTH) {
     return auth.props.userEmail?.trim();
   }
   return (

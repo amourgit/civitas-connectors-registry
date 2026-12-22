@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { gristCreateRecordAction } from './lib/actions/create-record.action';
 import { gristUpdateRecordAction } from './lib/actions/update-record.action';
 import { gristUploadAttachmentsToDocumnetAction } from './lib/actions/upload-attachments-to-document.action';
@@ -30,15 +30,14 @@ import { gristListOrganizationsAction } from './lib/actions/ai/list-organization
 import { gristGetOrgAccessAction } from './lib/actions/ai/get-org-access.action';
 import { gristListWorkspacesAction } from './lib/actions/ai/list-workspaces.action';
 import { gristAuth } from './lib/auth';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const grist = createPiece({
+export const grist = createConnector({
   displayName: 'Grist',
   auth: gristAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/grist.png',
   description: 'open source spreadsheet',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ['kishanprmr'],
   actions: [
     gristCreateRecordAction,

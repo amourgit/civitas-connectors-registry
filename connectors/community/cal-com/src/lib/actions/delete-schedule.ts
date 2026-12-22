@@ -10,7 +10,7 @@ export const calcomDeleteSchedule = createAction({
   displayName: 'Delete Schedule',
   description: 'Permanently delete an availability schedule by id.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes an availability schedule by id. Get the id from List Schedules. Not idempotent: a repeat call on the same id fails because it is already gone.',
     idempotent: false,

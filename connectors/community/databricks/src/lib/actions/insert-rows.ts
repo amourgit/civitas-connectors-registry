@@ -13,7 +13,7 @@ export const insertRowsAction = createAction({
   displayName: 'Insert Multiple Rows',
   description: 'Adds many rows to a Unity Catalog table in one statement.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Insert a batch of rows into a Databricks Unity Catalog table in a single atomic INSERT. Pass rows as an array of objects keyed by column name; missing or empty fields become NULL. For files (CSV/JSON) use Upload File to Volume with a target table instead. Each call adds new rows, so retries duplicate.',
     idempotent: false,

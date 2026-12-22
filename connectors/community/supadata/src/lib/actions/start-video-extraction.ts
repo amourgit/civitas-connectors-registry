@@ -10,7 +10,7 @@ export const startVideoExtractionAction = createAction({
   description: 'Starts an AI job extracting structured data from a video.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Starts an asynchronous AI job that analyses a video (YouTube, TikTok, Instagram, X, Facebook or a media file URL) and extracts data matching a prompt, a JSON Schema, or both. Provide at least one of Prompt or Schema. Returns a jobId: poll it with supadata_get_video_extraction_result. Not idempotent; uses credits.',
     idempotent: false,
   },

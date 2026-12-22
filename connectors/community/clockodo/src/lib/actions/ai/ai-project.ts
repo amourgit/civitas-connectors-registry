@@ -26,7 +26,7 @@ export const aiCreateProject = createAction({
   description: 'Creates a project in Clockodo',
   audience: 'ai',
   outputSchema: clockodoOutputSchemas.project,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Clockodo project under a customer (numeric customer id from Get Customers) and returns it with its id. Flags take "yes"/"no". Not idempotent: each call adds another project, so check Get Projects first.',
     idempotent: false,
@@ -63,7 +63,7 @@ export const aiGetProject = createAction({
   description: 'Retrieves a single project from Clockodo',
   audience: 'ai',
   outputSchema: clockodoOutputSchemas.project,
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Clockodo project by its numeric project id (find ids with Get Projects). Read-only and idempotent.',
     idempotent: true,
   },
@@ -84,7 +84,7 @@ export const aiUpdateProject = createAction({
   description: 'Updates a project in Clockodo',
   audience: 'ai',
   outputSchema: clockodoOutputSchemas.project,
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you give on a Clockodo project identified by its numeric project id, including moving it to another customer id, or marking it completed ("yes", needs at least one billable entry) or reopened ("no"), or billing complete ("yes"/"no" marks all of the project\'s entries as billed / not billed). Flags take "yes"/"no". Idempotent.',
     idempotent: true,
@@ -134,7 +134,7 @@ export const aiDeleteProject = createAction({
   description: 'Deletes a project in Clockodo',
   audience: 'ai',
   outputSchema: clockodoOutputSchemas.deleted,
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Clockodo project by its numeric project id. The project must be inactive first (Update Project with active "no"). Not idempotent: a second call for the same id fails because the project is gone.',
     idempotent: false,

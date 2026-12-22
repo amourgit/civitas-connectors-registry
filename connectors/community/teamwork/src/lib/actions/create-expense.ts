@@ -1,4 +1,4 @@
-import { createAction, Property, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { createAction, Property, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { teamworkAuth } from '../common/auth';
 import { teamworkRequest } from '../common/client';
 import { HttpMethod } from '@civitas/connector-common';
@@ -9,7 +9,7 @@ export const createExpense = createAction({
 	displayName: 'Create Expense',
 	description: 'Log new expense in a project with cost, description, date.',
 	audience: 'both',
-	aiMetadata: { description: 'Records an expense against a Teamwork project with a name, cost, and date (and optional description). Use to log a project cost for billing or tracking. Requires the project, name, cost, and date. Not idempotent — each call creates a new expense.', idempotent: false },
+	usageHints: { description: 'Records an expense against a Teamwork project with a name, cost, and date (and optional description). Use to log a project cost for billing or tracking. Requires the project, name, cost, and date. Not idempotent — each call creates a new expense.', idempotent: false },
 	auth: teamworkAuth,
 	props: {
 		'project-id': Property.Dropdown({

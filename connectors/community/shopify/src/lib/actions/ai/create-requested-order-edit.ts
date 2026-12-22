@@ -15,7 +15,7 @@ export const shopifyAiCreateRequestedOrderEdit = createAction({
   displayName: 'Create Requested Order Edit',
   description: 'Record a buyer request to remove unfulfilled line items from an order.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Records, on behalf of the buyer, a request to remove unfulfilled line items (with quantities) from one order. It does not edit the order or move money: it creates a requested order edit with status REQUESTED that the merchant then resolves (resolve_requested_order_edit) or declines (decline_requested_order_edit). Take line item ids and unfulfilled quantities from get_order; the quantity cannot exceed the unfulfilled quantity. Use calculate_requested_order_edit first to preview the amounts. Returns the new requested_order_edit id. Needs the write_orders access scope. If Shopify ever answers that it APPLIED the change but withheld the result, the request exists: do not repeat it. Not idempotent: each call creates another request, so after an error or timeout call list_requested_order_edits on the order and only retry if the request is not there.',
     idempotent: false,

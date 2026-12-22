@@ -14,7 +14,7 @@ export const replicateCampaign = createAction({
   displayName: 'Replicate Campaign',
   description: 'Create a new draft copy of an existing campaign.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Copies an existing campaign (campaign_id) into a new draft with the same settings and content, and returns the new campaign ID. Not idempotent: each call creates another copy.',
     idempotent: false,
   },

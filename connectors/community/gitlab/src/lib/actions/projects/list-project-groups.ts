@@ -12,7 +12,7 @@ export const listProjectGroupsAction = createAction({
   description: 'Lists the groups a project belongs to (its parent groups), optionally with the groups it is shared with.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the ancestor groups of a GitLab project (its parent group chain), and with Include Shared Groups also the groups it is shared with. Returns one page plus nextPage/hasMore. Use List Project Invited Groups for only the shared groups.',
     idempotent: true,
   },

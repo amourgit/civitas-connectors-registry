@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, isNil } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, isNil } from '@civitas/connector-sdk';
 import sql from 'mssql';
 import type { mssqlAuth } from '../auth';
 
@@ -354,7 +354,7 @@ export const mssqlCommon = {
   writeReturningRows,
 };
 
-export type MssqlAuth = AppConnectionValueForAuthProperty<typeof mssqlAuth>;
+export type MssqlAuth = CredentialValueForAuthProperty<typeof mssqlAuth>;
 
 export type MssqlTable = {
   table_schema: string;

@@ -13,7 +13,7 @@ export const editImageAction = createAction({
 	description: 'Transforms or inpaints existing images and returns the new image URLs.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends 1 to 16 source images (http(s) URLs or data URIs) with an optional prompt and optional masks to an ImageRouter editing model, and returns hosted URLs of the new images plus the credits charged. Use for image-to-image work (style transfer, inpainting, combining images); use Generate Image when there is no source image. The model must accept image input (input_modalities include image in List Models); masks only work with models listing mask. Not idempotent: each call runs and bills a new generation.',
 		idempotent: false,

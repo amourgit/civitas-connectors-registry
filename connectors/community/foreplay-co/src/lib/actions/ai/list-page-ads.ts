@@ -12,7 +12,7 @@ const listPageAds = createAction({
   displayName: 'List Page Ads',
   description: 'List the ads of one Facebook page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists ads run by one advertiser, identified by its numeric Facebook page ID (the pageId field of a brand), with optional filters. Costs 1 credit per ad returned (default limit 10, max 250). If the result is empty because Foreplay has not indexed the page yet, call again with collectIfEmpty true: Foreplay then fetches from Meta and the call can take about 30 seconds. When hasMore is true call again with cursor set to nextCursor.',
     idempotent: true,
   },

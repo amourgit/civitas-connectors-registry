@@ -14,7 +14,7 @@ export const createAudience = createAction({
   displayName: 'Create Audience',
   description: 'Create a new audience in your Mailchimp account',
   audience: 'both',
-  aiMetadata: { description: 'Creates a new audience (list) in the Mailchimp account, including the required physical contact address, permission reminder, and default campaign sender settings. Use to provision a brand-new list to hold subscribers. Not idempotent: each call creates a separate audience even with identical input.', idempotent: false },
+  usageHints: { description: 'Creates a new audience (list) in the Mailchimp account, including the required physical contact address, permission reminder, and default campaign sender settings. Use to provision a brand-new list to hold subscribers. Not idempotent: each call creates a separate audience even with identical input.', idempotent: false },
   outputSchema: mailchimpOutputSchemas['createAudience'],
   propertyGroups: [
     {

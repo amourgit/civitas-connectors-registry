@@ -12,7 +12,7 @@ export const getFormProperties = createAction({
   displayName: 'Get Form Properties',
   description: "Get all of a form's properties.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns all of a form's properties as a key/value map: title, height, theme and style settings.",
     idempotent: true,

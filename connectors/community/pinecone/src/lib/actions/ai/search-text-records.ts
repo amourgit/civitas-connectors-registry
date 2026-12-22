@@ -14,7 +14,7 @@ export const pineconeSearchTextRecordsAction = createAction({
 	description: 'Searches records by text, vector or record ID, with optional reranking.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches a namespace and returns the Top K records. Query by Query Text (needs an index from Create Index for Embedding Model), by Query Vector, or by Query Record ID; set exactly one. Optional metadata filter, returned Fields, and reranking with a hosted model (from List Models) over Rerank Fields.',
 		idempotent: true,

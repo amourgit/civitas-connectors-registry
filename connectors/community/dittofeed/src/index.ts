@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { dittofeedAuth } from './lib/auth';
 import { identifyAction } from './lib/actions/identify';
 import { trackAction } from './lib/actions/track';
@@ -13,13 +13,12 @@ import { listDeliveriesAction } from './lib/actions/list-deliveries';
 import { getUserEventsAction } from './lib/actions/get-user-events';
 import { deleteUserAction } from './lib/actions/delete-user';
 
-export const dittofeed = createPiece({
+export const dittofeed = createConnector({
   displayName: 'Dittofeed',
   auth: dittofeedAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/dittofeed.png',
   authors: ['SmarterService', 'OdaiAhmed99'],
-  categories: [PieceCategory.MARKETING, PieceCategory.BUSINESS_INTELLIGENCE],
+  categories: [ConnectorCategory.MARKETING, ConnectorCategory.BUSINESS_INTELLIGENCE],
   description: 'Customer data platform for user analytics and tracking',
   actions: [
     identifyAction,

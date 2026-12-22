@@ -3,7 +3,7 @@ import {
   ApFile,
   DynamicPropsValue,
   MarkdownVariant,
-  PieceAuth,
+  ConnectorAuth,
   Property,
   createAction,
   tryCatch,
@@ -15,14 +15,14 @@ import { wordFile } from '../common/word-file';
 import { fillTemplateActionOutputSchema } from '../output-schemas';
 
 export const fillTemplate = createAction({
-  auth: PieceAuth.None(),
+  auth: ConnectorAuth.None(),
   audience: 'both',
   name: 'fill_template',
   classification: 'READ',
   displayName: 'Fill Template',
   description:
     'Fill the {{placeholders}} in a Word template (.docx) and get a new document.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Word document (.docx) from a template by replacing its {{placeholders}} with values, keeping all formatting. Pass every value in data as one JSON object: nested values ({{customer.city}}), a list of objects to repeat a table row or paragraph per item ({{#items}}...{{/items}}), and true/false to show a section ({{#paid}}...{{/paid}}) or its opposite ({{^paid}}...{{/paid}}); fields only mirrors the template for the flow builder. Missing values come out blank. Use it to generate contracts, invoices, letters or certificates and pass the returned file to an email, storage or PDF step. The template itself is not changed, and the same inputs give the same document.',
     idempotent: true,
@@ -43,7 +43,7 @@ export const fillTemplate = createAction({
       required: true,
     }),
     fields: Property.DynamicProperties({
-      auth: PieceAuth.None(),
+      auth: ConnectorAuth.None(),
       displayName: 'Fields',
       description:
         'One field per placeholder in the template. They appear once the template is set, or mapped from a step you have tested.',

@@ -13,7 +13,7 @@ export const updateCollectionItemsAction = createAction({
 	description: 'Updates the staged version of several CMS collection items in one request.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates the staged version of several items of one CMS collection in one request; each entry changes only the fields and flags it carries. Changes reach the live site after Publish Collection Items or a site publish; use Update Live Collection Items to change and publish at once, or Update Collection Item for a single item. Get the collection id from List Collections and the item ids from List Collection Items.',
 		idempotent: true,

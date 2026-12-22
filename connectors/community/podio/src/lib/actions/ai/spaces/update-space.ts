@@ -12,7 +12,7 @@ export const updateSpaceAction = createAction({
   description: 'Changes the name, privacy, URL label or settings of a workspace.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the name, privacy, URL label, auto-join or announcement settings of a workspace; only the fields given are sent. The space id comes from List Organization Spaces, List Organizations or Get Top Spaces.',
     idempotent: true,

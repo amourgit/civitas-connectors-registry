@@ -13,7 +13,7 @@ export const sendChatMessageAction = createAction({
   displayName: 'Send Chat Message',
   description: 'Sends a user message to a chat and returns the agent reply.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends one user message to an ongoing Retell chat and returns the agent reply messages generated for it. Billed per message; each run adds another turn to the conversation, so do not retry a turn that succeeded.',
     idempotent: false,

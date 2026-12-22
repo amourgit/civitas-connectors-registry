@@ -13,7 +13,7 @@ export const deleteInvoicePaymentAction = createAction({
 	description: 'Removes a payment applied to an invoice.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes a payment applied to an invoice so the amount is due again; the customer payment itself is not deleted. Use List Invoices for the invoice ID and List Invoice Payments for the invoice_payment_id. Cannot be undone.',
 		idempotent: false,

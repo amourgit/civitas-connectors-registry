@@ -13,7 +13,7 @@ export const addTagsToRecordAction = createAction({
   description: 'Adds tags to a Vtiger record.',
   classification: 'WRITE',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one or more tags to a record; tags that do not exist yet are created. Adding a tag the record already has changes nothing.',
     idempotent: true,

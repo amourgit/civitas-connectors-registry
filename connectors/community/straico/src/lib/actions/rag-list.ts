@@ -13,7 +13,7 @@ export const listRags = createAction({
   name: 'list_rags',
   displayName: 'List RAGs',
   description: 'List all your knowledge bases.',
-  aiMetadata: { description: 'Returns every RAG knowledge base owned by the authenticated account with its id, name, source filename and chunking settings. Use it as the id-discovery step, since Get RAG by ID, Update RAG, Delete RAG and RAG Prompt Completion all take a raw id typed as text; prefer Get RAG by ID once that id is known. Takes no inputs and offers no server-side filtering or search. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Returns every RAG knowledge base owned by the authenticated account with its id, name, source filename and chunking settings. Use it as the id-discovery step, since Get RAG by ID, Update RAG, Delete RAG and RAG Prompt Completion all take a raw id typed as text; prefer Get RAG by ID once that id is known. Takes no inputs and offers no server-side filtering or search. Read-only and idempotent.', idempotent: true },
   props: {},
   async run({ auth }) {
     const response = await httpClient.sendRequest<{

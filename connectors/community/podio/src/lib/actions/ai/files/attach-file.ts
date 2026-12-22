@@ -12,7 +12,7 @@ export const attachFileAction = createAction({
   description: 'Attaches an uploaded file to an item, task, status, comment or space.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Attaches an already uploaded Podio file to an item, task, status, comment or space. Upload the file first with Upload File (or Copy File to reuse one that is attached elsewhere); the file id comes from Upload File, Get Files, Get Files On App or Get Files On Space. Each call adds another attachment.',
     idempotent: false,

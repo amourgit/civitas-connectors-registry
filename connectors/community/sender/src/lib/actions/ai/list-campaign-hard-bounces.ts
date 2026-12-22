@@ -13,7 +13,7 @@ export const senderListCampaignHardBouncesAction = createAction({
 	description: 'Lists one page of the hard bounces of a campaign.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists one page of the subscribers who hard-bounced (permanent delivery failure), with the reason. Page through with Page and Limit using the returned meta.',
 		idempotent: true,

@@ -1,10 +1,10 @@
 import * as z from "zod/mini";
-import { BasePieceAuthSchema } from "./common";
+import { BaseConnectorAuthSchema } from "./common";
 import { TPropertyValue } from "../input/common";
 import { PropertyType } from "../input/property-type";
 
 export const SecretTextProperty = z.object({
-    ...BasePieceAuthSchema.shape,
+    ...BaseConnectorAuthSchema.shape,
     ...TPropertyValue(z.object({
         auth: z.string()
     }), PropertyType.SECRET_TEXT).shape,
@@ -12,7 +12,7 @@ export const SecretTextProperty = z.object({
 
 
 export type SecretTextProperty<R extends boolean> =
-    BasePieceAuthSchema<string> &
+    BaseConnectorAuthSchema<string> &
     TPropertyValue<
         string,
         PropertyType.SECRET_TEXT,

@@ -15,7 +15,7 @@ export const trackContact1099Action = createAction({
   description: 'Tracks a Zoho Books contact for 1099 reporting.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Turns on 1099 tracking for one vendor. Only for organizations in the US edition. Use Track Contacts 1099 for several contacts and Untrack Contact 1099 to stop.',
     idempotent: true,

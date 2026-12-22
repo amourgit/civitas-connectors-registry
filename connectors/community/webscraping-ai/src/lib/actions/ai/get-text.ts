@@ -14,7 +14,7 @@ export const getTextAction = createAction({
 		'Returns the visible text of a web page as Markdown, with its title and description.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Fetches a web page and returns its visible text as Markdown in content, plus title, description and, with Return Links, the page's links. Use it to read or summarize a page; prefer Ask a Question or Extract Fields when you want an LLM to pull specific facts. Read-only on the target site.",
 		idempotent: true,

@@ -10,7 +10,7 @@ export const startCampaign = createAction({
   displayName: 'Start Campaign',
   description: 'Starts or resumes sending for a campaign.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts (launches or resumes) a ReachInbox campaign, identified by its campaign id, so it begins sending. Use to activate outreach for a campaign. Idempotent: starting an already-running campaign leaves it running.',
     idempotent: true,

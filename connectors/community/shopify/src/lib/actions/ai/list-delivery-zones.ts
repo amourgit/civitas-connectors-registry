@@ -21,7 +21,7 @@ export const shopifyAiListDeliveryZones = createAction({
   displayName: 'List Delivery Zones',
   description: 'List every shipping zone of one location group in a delivery profile, with countries and rates.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all shipping zones of one location group in one delivery (shipping) profile, each with its countries and up to 50 rates (name, flat price or carrier service). Use it when list_delivery_profiles reports zones_truncated or rates_truncated, or to read one group in full. Take profile_id and location_group_id from list_delivery_profiles. Paged, at most 10 zones per call even when first is larger: pass end_cursor back as the cursor while has_next_page is true. When a zone has rates_truncated, call again with the zone_token of that zone and rates_after set to its rates_end_cursor to read its next 50 rates (only that zone is returned). Needs the read_shipping access scope. Read-only.',
     idempotent: true,

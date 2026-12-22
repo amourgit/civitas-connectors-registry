@@ -12,7 +12,7 @@ export const searchIssues = createAction({
   displayName: 'Search Issues',
   description: 'Finds issues that match a JQL query.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Jira issues with an arbitrary JQL query, paginating automatically up to a max-results cap (1-5000) and optionally restricting which fields are returned or mapping field IDs to readable names. The go-to tool for finding issues by project, status, assignee, dates, or any JQL-expressible criteria; limit returned fields on large result sets to avoid memory issues. Read-only and idempotent.',
     idempotent: true,

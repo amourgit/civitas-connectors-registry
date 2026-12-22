@@ -26,7 +26,7 @@ export const listModelsAction = createAction({
   auth: openRouterAuth,
   displayName: 'List Models',
   description: 'Lists the models available through OpenRouter, with pricing and context limits.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every model in the OpenRouter catalog, with context length, per-token pricing, and supported parameters. Use this to discover a valid model id before calling Ask LLM or Chat Completion, or to compare pricing and context limits across providers. Optionally filter by category. Safe to retry: read-only.',
     idempotent: true,

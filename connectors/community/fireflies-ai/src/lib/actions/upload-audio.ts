@@ -12,7 +12,7 @@ export const uploadAudioAction = createAction({
   displayName: 'Upload Audio',
   description: "Sends a recording's public link to Fireflies to transcribe.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Submits a public HTTPS audio or video URL (mp3, mp4, wav, m4a, ogg) to Fireflies, which creates a new meeting and transcribes it. Needs a paid Fireflies plan. Each call queues a new transcription, so retries create duplicates.',
     idempotent: false,

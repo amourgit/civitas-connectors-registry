@@ -13,7 +13,7 @@ export const promoteAdminsInGroupAction = createAction({
   displayName: 'Promote Group Admins',
   description: 'Grant admin rights to members of a WhatsApp group, both selected from dropdowns.',
   audience: 'human',
-  aiMetadata: { description: 'Grants admin privileges to one or more current members of a WhatsApp group, with both the group and the members chosen from dropdowns. Pick this when a human is building the step; use the by-ID variant for a raw phone number an agent already holds. Idempotent: promoting an existing admin converges on the same end state.', idempotent: true },
+  usageHints: { description: 'Grants admin privileges to one or more current members of a WhatsApp group, with both the group and the members chosen from dropdowns. Pick this when a human is building the step; use the by-ID variant for a raw phone number an agent already holds. Idempotent: promoting an existing admin converges on the same end state.', idempotent: true },
   outputSchema: groupParticipantResultOutputSchema,
   props: {
     session: whatsscaleProps.session,

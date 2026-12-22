@@ -12,7 +12,7 @@ export const exportTableAction = createAction({
   displayName: 'Export Table',
   description: 'Starts a CSV export of a table or view.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts an asynchronous export of a Baserow table (or one of its views) to CSV and returns the export job ID. The file is not ready yet — call Get Export Job with the job ID until its state is "finished" to get the download URL. Requires an Email & Password connection. Not idempotent — each call starts a new export job.',
     idempotent: false,

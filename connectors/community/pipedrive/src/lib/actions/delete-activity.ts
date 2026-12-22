@@ -12,7 +12,7 @@ export const deleteActivityAction = createAction({
 	displayName: 'Delete Activity',
 	description: 'Deletes an activity.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes one activity by numeric ID. The activity is soft-deleted; Pipedrive purges it after 30 days and it cannot be restored via this piece. To mark an activity complete instead, use Update Activity. Not safe to retry blindly.',
 		idempotent: false,

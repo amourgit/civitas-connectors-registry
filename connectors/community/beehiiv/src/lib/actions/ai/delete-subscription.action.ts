@@ -11,7 +11,7 @@ export const deleteSubscriptionAiAction = createAction({
 	displayName: 'Delete Subscription (AI)',
 	description: 'Permanently deletes a subscriber found by subscription ID or email.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one beehiiv subscriber and their history, found by Subscription ID or exact Email (exactly one). Cannot be undone; to just stop emails use "Unsubscribe Subscriber". Running it again fails with not found.',
 		idempotent: false,

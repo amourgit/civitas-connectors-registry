@@ -43,19 +43,19 @@ describe('datalab piece', () => {
     expect(Object.keys(datalab.triggers())).toEqual([]);
   });
 
-  it('gives every hand-written action an audience, a classification, aiMetadata and an output schema', () => {
+  it('gives every hand-written action an audience, a classification, usageHints and an output schema', () => {
     for (const action of handWritten) {
       expect(action.audience, action.name).toMatch(/^(human|ai|both)$/);
       expect(action.classification, action.name).toBe('READ');
-      expect(action.aiMetadata?.description, action.name).toBeTruthy();
-      expect(action.aiMetadata?.idempotent, action.name).toBe(true);
+      expect(action.usageHints?.description, action.name).toBeTruthy();
+      expect(action.usageHints?.idempotent, action.name).toBe(true);
       expect(action.outputSchema, action.name).toBeDefined();
     }
   });
 
   it('says in every agent-facing description that a run spends Datalab credits', () => {
     for (const action of handWritten.filter((entry) => entry.name !== 'get_result')) {
-      expect(action.aiMetadata?.description, action.name).toMatch(/credit/i);
+      expect(action.usageHints?.description, action.name).toMatch(/credit/i);
     }
   });
 
@@ -129,13 +129,13 @@ describe('datalab piece', () => {
     expect(human?.description).toMatch(/Slow action: 1 to 4 minutes a page/);
     expect(ai?.description).toMatch(/Slow action: one page usually takes 1 to 4 minutes \(5 to 8 for a dense form with many fields\)/);
     for (const action of [human, ai]) {
-      expect(action?.aiMetadata?.description, action?.name).toMatch(/Slow action: one page usually takes 1 to 4 minutes, and a dense form with many fields can take 5 to 8, so a long wait is normal/);
+      expect(action?.usageHints?.description, action?.name).toMatch(/Slow action: one page usually takes 1 to 4 minutes, and a dense form with many fields can take 5 to 8, so a long wait is normal/);
     }
     expect(fillOperation.HUMAN_WAIT_MINUTES).toBe(fillOperation.HUMAN_MAX_WAIT_MS / 60_000);
     expect(fillOperation.AI_WAIT_MINUTES).toBe(datalabClient.MAX_WAIT_MS / 60_000);
-    expect(human?.aiMetadata?.description).toContain(`waits up to ${fillOperation.HUMAN_WAIT_MINUTES} minutes`);
+    expect(human?.usageHints?.description).toContain(`waits up to ${fillOperation.HUMAN_WAIT_MINUTES} minutes`);
     expect(ai?.description).toContain(`the ${fillOperation.AI_WAIT_MINUTES} minute wait`);
-    expect(ai?.aiMetadata?.description).toContain(`waits up to ${fillOperation.AI_WAIT_MINUTES} minutes`);
+    expect(ai?.usageHints?.description).toContain(`waits up to ${fillOperation.AI_WAIT_MINUTES} minutes`);
     expect(fillOperation.USUAL_TIME).toBe('1 to 4 minutes');
     expect(fillOperation.DENSE_TIME).toBe('5 to 8 minutes');
   });

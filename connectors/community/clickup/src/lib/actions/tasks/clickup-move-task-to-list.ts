@@ -11,7 +11,7 @@ export const clickupMoveTaskToListAi = createAction({
   classification: 'WRITE',
   description: "Move a task to a different list (the task's home list)",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Re-home a ClickUp task by moving it to a different list, changing the task's home (primary) list. Pick this to relocate a task; to instead make a task appear in an extra list without changing its home use Add Task To List, and to remove a task entirely use Delete Task. Provide the destination list ID (resolve via Get List). Moving a task to its current home list is a no-op, so it is idempotent.",
     idempotent: true,

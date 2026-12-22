@@ -14,7 +14,7 @@ export const zohoDeskListTaskActiveTimersAction = createAction({
 	description: "Lists the agents' running timers on a task.",
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists the timers agents currently have running or paused on one task.',
 		idempotent: true,
 	},

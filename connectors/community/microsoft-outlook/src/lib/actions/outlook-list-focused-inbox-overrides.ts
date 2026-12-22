@@ -12,7 +12,7 @@ export const outlookListFocusedInboxOverridesAction = createAction({
 	displayName: 'List Focused Inbox Overrides',
 	description: 'Lists the Focused Inbox sender overrides of the mailbox.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the Focused Inbox overrides that force mail from specific senders into the Focused or Other tab, with the override ID for each sender. Run this first: Update Focused Inbox Override and Delete Focused Inbox Override both need an ID that only this action returns. Read-only and safe to retry.',
 		idempotent: true,

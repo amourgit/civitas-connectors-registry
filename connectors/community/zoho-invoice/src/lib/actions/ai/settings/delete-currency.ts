@@ -13,7 +13,7 @@ export const deleteCurrencyAction = createAction({
 	description: 'Removes a currency from a Zoho Invoice organization.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently removes a currency from the organization; the base currency and currencies used on transactions cannot be deleted. Use List Currencies to find the ID. Needs the Admin role. Cannot be undone.',
 		idempotent: false,

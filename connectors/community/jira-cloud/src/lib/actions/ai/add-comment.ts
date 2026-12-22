@@ -13,7 +13,7 @@ export const addCommentAiAction = createAction({
 	displayName: 'Add Comment',
 	description: 'Adds a comment to an issue.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Post a new comment on an issue. The text is written in markdown and converted to Jira rich text automatically, so no separate conversion step is needed. Not idempotent: each call adds another comment, so check List Comments before retrying.',
 		idempotent: false,

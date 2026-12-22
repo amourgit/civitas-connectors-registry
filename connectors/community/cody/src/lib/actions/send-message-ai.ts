@@ -9,7 +9,7 @@ export const sendMessageAiAction = createAction({
     displayName: 'Send Message (AI)',
     description: 'Send a message to a Cody conversation and get the bot reply.',
     audience: 'ai',
-    aiMetadata: {
+    usageHints: {
         description:
             'Posts a message to an existing Cody conversation and returns the bot AI-generated reply. Use to query a bot within an already-created conversation thread; resolve or create the conversation ID first via List Conversations or Create Conversation. This is the non-streaming verb (returns the full reply as a single object). Requires the conversation ID and message text (max 2000 characters); each call appends a new message, so it is not idempotent.',
         idempotent: false,

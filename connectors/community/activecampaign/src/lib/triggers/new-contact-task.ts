@@ -12,7 +12,7 @@ export const newContactTaskTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Contact Task',
 	description: 'Triggers when a task is added to a contact.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a task is created on a contact. The payload includes the task (type, title, due date) and the associated contact.',
 	},
 	outputSchema: contactTaskTriggerOutputSchema,

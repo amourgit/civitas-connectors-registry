@@ -12,7 +12,7 @@ export const addFormQuestion = createAction({
   displayName: 'Add Form Question',
   description: 'Add one or more questions to a form.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one or more questions to an existing form, each a Jotform question object, e.g. {"type":"control_textbox","text":"Name"}. Not idempotent — each call adds new questions.',
     idempotent: false,

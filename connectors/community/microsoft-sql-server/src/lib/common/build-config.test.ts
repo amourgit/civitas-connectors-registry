@@ -1,10 +1,10 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { describe, expect, it } from 'vitest';
 import { mssqlCommon, MssqlAuth } from '.';
 
 function auth(props: Partial<MssqlAuth['props']>): MssqlAuth {
   return {
-    type: AppConnectionType.CUSTOM_AUTH,
+    type: CredentialType.CUSTOM_AUTH,
     props: {
       encrypt: true,
       trust_server_certificate: false,

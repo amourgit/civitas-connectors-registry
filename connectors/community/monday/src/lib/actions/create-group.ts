@@ -10,7 +10,7 @@ export const createGroupAction = createAction({
   displayName: 'Create Group',
   description: 'Adds a new group to a board.',
   audience: 'human',
-  aiMetadata: { description: 'Creates a new group (section that holds items) on a monday.com board. Use to organize items under a named section before adding them. Not idempotent: each call creates a separate group even with the same name.', idempotent: false },
+  usageHints: { description: 'Creates a new group (section that holds items) on a monday.com board. Use to organize items under a named section before adding them. Not idempotent: each call creates a separate group even with the same name.', idempotent: false },
   outputSchema: createGroupActionOutputSchema,
   props: {
     workspace_id: mondayCommon.workspace_id(true),

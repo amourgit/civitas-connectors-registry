@@ -1,7 +1,7 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { ConnectorAuth, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
-const fathomOAuth2Auth = PieceAuth.OAuth2({
+const fathomOAuth2Auth = ConnectorAuth.OAuth2({
   displayName: 'Sign in with Fathom',
   description: 'Connect your Fathom account using OAuth2. Under OAuth, List Meetings cannot embed summaries or transcripts; use Get Recording Summary and Get Recording Transcript instead.',
   authUrl: 'https://fathom.video/external/v1/oauth2/authorize',
@@ -10,7 +10,7 @@ const fathomOAuth2Auth = PieceAuth.OAuth2({
   scope: ['public_api'],
 });
 
-const fathomApiKeyAuth = PieceAuth.SecretText({
+const fathomApiKeyAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `To get your Fathom API key:
 1. Sign in to Fathom and open **Settings**.
@@ -50,4 +50,4 @@ function statusOf(error: unknown): number | undefined {
 
 export const fathomAuth = [fathomOAuth2Auth, fathomApiKeyAuth];
 
-export type FathomAuthValue = AppConnectionValueForAuthProperty<typeof fathomAuth>;
+export type FathomAuthValue = CredentialValueForAuthProperty<typeof fathomAuth>;

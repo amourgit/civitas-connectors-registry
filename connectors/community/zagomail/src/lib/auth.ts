@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { zagoMailApiService } from './common/request';
 
-export const zagomailAuth = PieceAuth.SecretText({
+export const zagomailAuth = ConnectorAuth.SecretText({
 	displayName: 'Application Public Key',
 	required: true,
 	description:

@@ -11,7 +11,7 @@ export const getConversationAction = createAction({
 	displayName: 'Get Conversation',
 	description: 'Gets a conversation.',
 	audience: 'human',
-	aiMetadata: { description: 'Fetch a single Intercom conversation by its conversation ID. Use when you already have the exact ID and need its full details (messages, parts, assignee, state); read-only and repeatable. To locate a conversation by subject, body, author, assignee, or tag instead, use Find Conversation.', idempotent: true },
+	usageHints: { description: 'Fetch a single Intercom conversation by its conversation ID. Use when you already have the exact ID and need its full details (messages, parts, assignee, state); read-only and repeatable. To locate a conversation by subject, body, author, assignee, or tag instead, use Find Conversation.', idempotent: true },
 	props: {
 		conversationId: conversationIdProp('Conversation', true),
 	},

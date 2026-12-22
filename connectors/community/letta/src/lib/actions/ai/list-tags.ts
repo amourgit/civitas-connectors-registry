@@ -12,7 +12,7 @@ export const lettaListTags = createAction({
   classification: 'SEARCH',
   audience: 'ai',
   outputSchema: lettaSchemas.tagList,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the distinct tags used on Letta agents, alphabetically, optionally filtered by a search text. Use the tags with List Agents. Returns one page plus next_cursor (the last tag). Read-only.',
     idempotent: true,

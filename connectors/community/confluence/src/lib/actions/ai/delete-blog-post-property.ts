@@ -13,7 +13,7 @@ export const deleteBlogPostPropertyAction = createAction({
 	description: 'Deletes a content property from a blog post.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a content property from a Confluence blog post. Get the property ID from List Blog Post Properties. Not idempotent: deleting again returns an error.',
 		idempotent: false,

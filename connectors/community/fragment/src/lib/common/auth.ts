@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
-export const fragmentAuth = PieceAuth.SecretText({
+export const fragmentAuth = ConnectorAuth.SecretText({
   displayName: 'API Token',
   description: `You can obtain your API token by navigating to [Developer Settings](https://app.onfragment.com/settings/account/developers).`,
   required: true,

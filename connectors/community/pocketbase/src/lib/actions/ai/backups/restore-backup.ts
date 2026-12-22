@@ -12,7 +12,7 @@ export const restoreBackupAction = createAction({
   description: 'Replaces the current data with a stored backup and restarts the instance.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Replaces the whole database and uploaded files with a stored backup, then restarts the instance; everything written since that backup is lost. Run Create Backup first to keep the current state. The key comes from List Backups.',
     idempotent: false,
   },

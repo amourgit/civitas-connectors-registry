@@ -13,7 +13,7 @@ export const updateCollectionAction = createAction({
 	description: "Updates a CMS collection's name, singular name, slug or field groups.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Changes a CMS collection's name, singular name, slug or field groups; only the values given are changed. Field Groups replaces all existing groups. To change fields use Update Collection Field. Get the collection id from List Collections and field ids from Get Collection.",
 		idempotent: true,

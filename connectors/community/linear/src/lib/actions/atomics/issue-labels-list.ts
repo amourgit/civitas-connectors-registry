@@ -13,7 +13,7 @@ export const linearIssueLabelsListAtomic = createAction({
   displayName: 'List Issue Labels (AI)',
   description: 'List issue labels, optionally only one team (team labels plus workspace labels) or matching a name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Linear issue labels with their IDs: every label, or with a team ID that team\'s labels plus the workspace labels every team can use, optionally narrowed by a name fragment. Use to resolve a label name to the ID that Create Issue, Update Issue and Add Label to Issue need. Read-only and idempotent.',
     idempotent: true,

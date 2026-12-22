@@ -14,7 +14,7 @@ export const listSiteColumnsAction = createAction({
   description: 'Lists the columns of a SharePoint site.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the columns defined in a SharePoint site with their IDs, names and types, one page at a time. List List Columns returns the columns of one list.',
     idempotent: true,

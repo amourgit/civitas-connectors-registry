@@ -11,7 +11,7 @@ export const clickupGetTimeEntry = createAction({
   displayName: 'Get Time Entry',
   description: 'Retrieve a single time entry by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieve one tracked time entry by its time entry (timer) ID within a workspace. Pick this when you already know the entry ID; use List Time Entries to find entries by date or scope, or Get Running Time Entry for the timer currently in progress. Read-only and idempotent.',
     idempotent: true,

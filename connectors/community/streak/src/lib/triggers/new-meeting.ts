@@ -6,7 +6,7 @@ export const newMeetingTrigger = createPipelineWebhookTrigger({
   displayName: 'New Meeting or Call Log',
   description:
     'Triggers when a meeting note or call log is created on a box in the selected pipeline.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new meeting note or call log is created on a box in the selected pipeline, representing a logged interaction (such as a discovery call) on a CRM record.',
   },

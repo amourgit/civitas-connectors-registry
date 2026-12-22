@@ -14,7 +14,7 @@ export const biginUpdateEventAi = createAction({
   description: 'Update an existing event in Bigin.',
   audience: 'ai',
   outputSchema: biginOutputSchemas.aiUpdateResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing Bigin event by id (e.g. reschedule). Only the fields you provide are changed. Idempotent. Returns the saved record.',
     idempotent: true,

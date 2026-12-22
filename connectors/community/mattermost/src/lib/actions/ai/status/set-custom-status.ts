@@ -12,7 +12,7 @@ export const setCustomStatusAction = createAction({
   description: 'Sets the connected user\'s custom status message.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the connected user\'s custom status (emoji and text, e.g. "In a meeting") and how long it lasts; it also joins their recent custom statuses. Only works for the connected account. Duration "date_and_time" needs Expires At. To remove it use Clear Custom Status.',
     idempotent: true,

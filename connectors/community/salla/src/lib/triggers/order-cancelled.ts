@@ -10,7 +10,7 @@ export const orderCancelledTrigger = createTrigger({
   displayName: 'Order Cancelled',
   description: 'Triggers when an order is cancelled in the Salla store.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once when an order in the connected Salla store is cancelled (Salla event order.cancelled; the order status slug becomes canceled). One payload is the cancelled order.',
   },
   type: TriggerStrategy.WEBHOOK,

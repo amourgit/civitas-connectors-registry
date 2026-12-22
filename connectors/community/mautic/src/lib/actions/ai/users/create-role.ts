@@ -13,7 +13,7 @@ export const mauticCreateRoleAction = createAction({
 	description: 'Creates a Mautic role.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a role. Name is required; give Administrator or Permissions. Needs an administrator account.',
 		idempotent: false,

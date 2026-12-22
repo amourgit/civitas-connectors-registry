@@ -13,7 +13,7 @@ export const ghostDeleteMember = createAction({
   displayName: 'Delete Member',
   description: 'Permanently delete a member.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a member and their history; it cannot be restored. A paid member keeps being billed by Stripe unless Cancel Stripe Subscriptions is on. A retry fails with not found.',
     idempotent: false,

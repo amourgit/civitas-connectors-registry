@@ -15,7 +15,7 @@ export const copyFileToDefaultContentLocationAction = createAction({
   description: "Copies a file into a content type's document template location.",
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Copies one file from a document library into the default content location of a site content type, where its document template lives, for example to set the template. List Content Types returns the content type IDs and List Folder Children or Find File the file's drive and item IDs.",
     idempotent: false,

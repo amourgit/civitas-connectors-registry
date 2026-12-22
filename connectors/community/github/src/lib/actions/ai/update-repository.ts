@@ -18,7 +18,7 @@ export const githubUpdateRepositoryAction = createAction({
   displayName: 'Update Repository (Agent)',
   description: 'Updates settings on a repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a repository (PATCH /repos/{owner}/{repo}), setting only the fields you provide — name, description, private, default_branch, has_issues, or archived. private, has_issues and archived take yes, no or unchanged; leave them out or pass unchanged to keep the current visibility, Issues setting and archive state. Idempotent: applying the same values again leaves the repo in the same state. Archiving is reversible by setting archived to no.',
     idempotent: true,

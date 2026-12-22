@@ -13,7 +13,7 @@ export const deletePageAction = createAction({
 	description: 'Moves a page to the trash, or purges it.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes a Confluence page by ID. By default it moves the page to the trash (recoverable); Purge permanently removes a page that is already in the trash, and Draft deletes an unpublished draft. Not idempotent: deleting again returns an error.',
 		idempotent: false,

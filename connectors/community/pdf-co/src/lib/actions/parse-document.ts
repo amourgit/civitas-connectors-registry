@@ -13,7 +13,7 @@ export const parseDocument = createAction({
 	description: 'Extract the fields and tables a Document Parser template defines from a PDF or scan.',
 	audience: 'both',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Extracts every field and table defined by a PDF.co Document Parser template from a PDF or scan (public URL or file), e.g. invoices, statements or orders, returning fields as name/value pairs plus tables. Requires a template; use Parse Invoice with AI for invoice layouts without one. Costs 42 credits per page. Read-only and idempotent.',
 		idempotent: true,

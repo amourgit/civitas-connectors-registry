@@ -18,7 +18,7 @@ export const createBoard = createAction({
   description: 'Create a new Trello board.',
   audience: 'ai',
   outputSchema: createBoardActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Trello board with a name and optional description, optionally inside a workspace (organization). Returns the new board id. Obtain org_id (if used) from List Boards / Get My Member. Each call creates a distinct board, so it is not idempotent.',
     idempotent: false,

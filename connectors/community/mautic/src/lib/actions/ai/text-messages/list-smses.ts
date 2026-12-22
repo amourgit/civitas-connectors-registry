@@ -13,7 +13,7 @@ export const mauticListSmsesAction = createAction({
 	description: 'Lists Mautic text messages.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists text messages (SMS templates) with their sent counts. Page with Start and Limit; the response has the total count.',
 		idempotent: true,

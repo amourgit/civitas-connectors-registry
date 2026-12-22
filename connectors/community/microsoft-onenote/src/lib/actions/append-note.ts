@@ -12,7 +12,7 @@ export const appendNoteAction = createAction({
 	displayName: 'Append Note',
 	description: 'Adds content to the end of an existing page.',
 	audience: 'human',
-	aiMetadata: { description: 'Appends content to the body of an existing OneNote page (note), identified by notebook, section, and page. Use to add to a note rather than replace it; the content type can be a paragraph, list item, heading, or raw HTML. Not idempotent: each call appends again, so repeating duplicates the content.', idempotent: false },
+	usageHints: { description: 'Appends content to the body of an existing OneNote page (note), identified by notebook, section, and page. Use to add to a note rather than replace it; the content type can be a paragraph, list item, heading, or raw HTML. Not idempotent: each call appends again, so repeating duplicates the content.', idempotent: false },
 	propertyGroups: [
 		{ key: 'location', display: 'section', label: 'Location', icon: 'location', props: ['notebook_id', 'section_id', 'page_id'] },
 		{ key: 'addition', display: 'section', label: 'What to Add', icon: 'text', props: ['content_type', 'heading_level', 'content'] },

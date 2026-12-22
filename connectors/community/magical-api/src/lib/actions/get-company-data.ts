@@ -10,7 +10,7 @@ export const getCompanyData = createAction({
   displayName: 'Get Company Data',
   description: 'Get public LinkedIn data about a company.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches public LinkedIn company data (name, tagline, about, website, industry, size, headquarters, founded year, followers, locations, funding, recent posts) from any one of: a company name (e.g. "Microsoft"), its LinkedIn username (the slug after /company/, e.g. "microsoft"), or its website URL. Use to enrich a company record. Each new lookup costs about 150 MagicalAPI credits. At least one identifier is required, or pass the Request ID from a prior timed-out run to fetch that result; the call polls up to 60 seconds. Idempotent: a read-only lookup (but every new lookup spends credits).',
     idempotent: true,

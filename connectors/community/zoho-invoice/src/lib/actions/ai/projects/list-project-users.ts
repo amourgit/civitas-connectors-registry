@@ -13,7 +13,7 @@ export const listProjectUsersAction = createAction({
 	description: 'Lists the users assigned to a project.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the users assigned to one project with user_id, name, role, rate and logged hours. Use List Projects to find the project ID; use List Users for every user of the organization.',
 		idempotent: true,

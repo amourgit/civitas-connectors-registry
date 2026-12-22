@@ -13,7 +13,7 @@ export const listCreditNoteInvoicesAction = createAction({
 	description: 'Lists the invoices a credit note was applied to.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists the invoices a credit note's credit was applied to, with the amount applied and the creditnote_invoice_id that Remove Credit Note From Invoice needs. Use List Credit Notes to find the ID.",
 		idempotent: true,

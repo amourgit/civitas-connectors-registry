@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   MarkdownVariant,
   Property,
   StaticPropsValue,
@@ -76,7 +76,7 @@ const triggerProps = {
 
 type QuoteProps = StaticPropsValue<typeof triggerProps>;
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof xeroAuth>, QuoteProps> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof xeroAuth>, QuoteProps> = {
   strategy: DedupeStrategy.TIMEBASED,
   async items({ auth, propsValue, lastFetchEpochMS }) {
     const { request, matches } = quoteRequest({ accessToken: auth.access_token, propsValue });
@@ -95,7 +95,7 @@ export const xeroNewQuote = createTrigger({
   classification: 'READ',
   displayName: 'New Quote',
   description: 'Fires once for each new quote, or an existing quote the first time it changes.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per quote the first time it is seen after the trigger is enabled, optionally filtered by status, contact, quote number, or date and expiry ranges. Xero records have no creation time, so a quote created before enabling but edited afterwards also fires once. Each item is one full quote; use Updated Quote to fire on every edit.',
   },
@@ -122,7 +122,7 @@ export const xeroNewQuote = createTrigger({
   outputSchema: xeroOutputSchemas.quote,
   sampleData: xeroSamples.quote,
   async onEnable(context) {
-    await xeroPolling.keepStateOnRepublish({ store: context.store, isRepublish: context.isRepublish, propsValue: context.propsValue });
+    await xeroPolling.keepStateOnRepublish({ store: context.store, isResubscribe: context.isResubscribe, propsValue: context.propsValue });
     await pollingHelper.onEnable(polling, context);
   },
   async onDisable(context) {

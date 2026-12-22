@@ -12,7 +12,7 @@ export const createOrUpdateRecurrenceAction = createAction({
   description: 'Makes an object, such as a task, repeat weekly, monthly or yearly.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the repeat schedule of one Podio object, such as a task, replacing any schedule already there: weekly on given weekdays, monthly on the same weekday or day of month, or yearly, every Step periods until an optional end date. Use Get Recurrence to read the current schedule and Delete Recurrence to stop it.',
     idempotent: true,

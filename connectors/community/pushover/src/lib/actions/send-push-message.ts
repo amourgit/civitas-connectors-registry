@@ -11,7 +11,7 @@ export const sendPushMessage = createAction({
   displayName: 'Send Push Message',
   description: 'Send a push message through Pushover with the full parameter set',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Send a push notification to the user or group key on the connection, exposing every Pushover message parameter (sound, ttl, tags, attachment, monospace, callback). Emergency priority 2 requires both retry (>= 30 seconds) and expire (<= 10800 seconds), is capped at 50 total retries regardless of expire (retry=30 with expire=10800 therefore stops after about 25 minutes), ignores ttl, and is the only priority that returns a receipt for Get Emergency Receipt Status and the cancel actions. Not idempotent: every call delivers a new notification.',
     idempotent: false,

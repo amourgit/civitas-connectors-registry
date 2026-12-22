@@ -24,7 +24,7 @@ export const zohoBookingsListAppointmentsAction = createAction({
 	description: 'List appointments in a time range, with optional filters.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List appointments between two times, optionally filtered by service, staff, resource, status or customer (name, email and phone match on "contains"). With no times it returns today\'s appointments; with only a start time, one day from it. Returns one page; when next_page_available is true, call again with the next page and the same filters.',
 		idempotent: true,

@@ -14,7 +14,7 @@ export const mailjetListTemplatesAction = createAction({
 	description: 'Lists email templates.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists email templates with their IDs, names and ExternalID (the ID used as Template ID in Send Email once the template is published). Filter by name, publish state or label. Page with Limit and Offset.',
 		idempotent: true,

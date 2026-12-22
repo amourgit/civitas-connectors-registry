@@ -13,7 +13,7 @@ export const listLeadsAction = createAction({
 	description: 'Lists the leads captured by a chatflow.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every lead (name, email, phone) captured by one chatflow, with the chat each came from.',
 		idempotent: true,

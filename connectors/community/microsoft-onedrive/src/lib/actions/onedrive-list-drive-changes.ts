@@ -13,7 +13,7 @@ export const onedriveListDriveChanges = createAction({
   audience: 'ai',
   outputSchema: onedriveListDriveChangesOutputSchema,
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Track changes across the whole drive, one page per call: with no token it enumerates every item, with a token it returns only items created, changed or deleted since then (deleted items have deleted = true). Keep calling with nextPageToken until it is null, then save deltaToken and pass it on a later call to get the next changes; set Start From Now to skip the full enumeration and get a deltaToken only. If a token has expired, the action fails and you must start again without a token.',
     idempotent: true,

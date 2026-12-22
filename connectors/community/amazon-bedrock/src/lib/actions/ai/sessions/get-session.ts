@@ -12,7 +12,7 @@ export const amazonBedrockGetSession = createAction({
   description: 'Gets the details of one Bedrock session.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one Amazon Bedrock session by the sessionId or sessionArn from Create Session or List Sessions: its status (ACTIVE, ENDED or EXPIRED), metadata, encryption key and timestamps. Use List Session Invocations to read what the session stored.',
     idempotent: true,

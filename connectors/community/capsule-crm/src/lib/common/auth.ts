@@ -1,4 +1,4 @@
-import { OAuth2PropertyValue, PieceAuth } from '@civitas/connector-sdk';
+import { OAuth2PropertyValue, ConnectorAuth } from '@civitas/connector-sdk';
 import {
   httpClient,
   HttpError,
@@ -20,7 +20,7 @@ function describeBody(body: unknown): string {
   return '';
 }
 
-export const capsuleCrmAuth = PieceAuth.OAuth2({
+export const capsuleCrmAuth = ConnectorAuth.OAuth2({
   description: `
 To connect Capsule CRM:
 1. Open https://developer.capsulecrm.com/clients/new and sign in with GitHub.

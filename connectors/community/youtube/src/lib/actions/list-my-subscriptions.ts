@@ -12,7 +12,7 @@ export const youtubeListMySubscriptionsAction = createAction({
   displayName: 'List My Subscriptions',
   description: 'List the channels the connected account is subscribed to.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the channels the authenticated account subscribes to via subscriptions.list, returning each subscribed channel title and ID. Use it to answer "who do I follow" or to feed channel IDs into List Channel Videos. Set For Channel ID to check whether one specific channel is subscribed. Read-only and idempotent.',
     idempotent: true,

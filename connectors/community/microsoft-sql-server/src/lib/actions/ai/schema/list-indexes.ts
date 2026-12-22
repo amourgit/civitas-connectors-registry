@@ -12,7 +12,7 @@ export const listIndexes = createAction({
   description: 'Lists the indexes of a table with their key and included columns.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the indexes of a table or indexed view: name, type (CLUSTERED, NONCLUSTERED, ...), whether it is the primary key, unique or a unique constraint, disabled, its filter, its key columns in order with direction, and its included columns. Use to find the unique keys Upsert Row can match on, or to see which filters are indexed. Read-only.',
     idempotent: true,
   },

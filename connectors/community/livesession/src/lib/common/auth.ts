@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const livesessionAuth = PieceAuth.SecretText({
+export const livesessionAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `r LiveSession API authentication.
 

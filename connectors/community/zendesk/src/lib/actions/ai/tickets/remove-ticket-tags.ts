@@ -13,7 +13,7 @@ export const zendeskRemoveTicketTags = createAction({
   description: 'Remove tags from a ticket.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the given tags from one ticket and keeps the rest; tags not on the ticket are ignored. Returns the remaining tag list.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const forgetContact = createAction({
   description: 'Permanently erase a contact and all its data',
   audience: 'both',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'IRREVERSIBLE GDPR erase: hard-deletes a Freshsales contact by numeric ID together with all its associated data (notes, activities, emails); it cannot be restored. Use only when the person asked to be forgotten; for a normal removal use Delete Contact instead. A second call for the same ID fails with a not-found error.',
     idempotent: true,

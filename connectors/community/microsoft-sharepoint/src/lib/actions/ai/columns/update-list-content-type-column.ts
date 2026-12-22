@@ -15,7 +15,7 @@ export const updateListContentTypeColumnAction = createAction({
   description: 'Updates a column of a list content type.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes whether a column of a list content type is required or hidden, sending only the fields given; other column settings can only be changed on the site or list column. List List Content Type Columns returns the column IDs.',
     idempotent: true,

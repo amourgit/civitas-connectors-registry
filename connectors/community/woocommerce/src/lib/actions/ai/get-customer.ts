@@ -9,7 +9,7 @@ export const wooAiGetCustomer = createAction({
   displayName: 'Get Customer',
   description: 'Get a customer by their ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one customer by numeric id, with role, billing and shipping addresses and whether they have paid for an order. To find a customer by email or name use list_customers first. Read-only and safe to retry.',
     idempotent: true,

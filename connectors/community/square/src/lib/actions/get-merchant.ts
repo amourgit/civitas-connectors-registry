@@ -12,7 +12,7 @@ export const getMerchantAction = createAction({
   displayName: 'Get Business Profile',
   description: 'Gets the connected Square business: name, country, currency and main location.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the connected Square seller profile (business name, country, default currency, main location ID). Use it to learn the currency before entering amounts, or which account a connection points at. Read-only and safe to retry.',
     idempotent: true,

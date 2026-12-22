@@ -1,9 +1,9 @@
 import {
-  PieceAuth,
+  ConnectorAuth,
   Property,
-  createPiece,
+  createConnector,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { TwitterApi } from 'twitter-api-v2';
 import { createTweet } from './lib/actions/create-tweet';
 import { createReply } from './lib/actions/create-reply';
@@ -17,7 +17,7 @@ const markdownDescription = `To connect, create keys for your app in the X Devel
 
 Do step 2 before step 3: an Access Token generated earlier keeps the old permission level.`;
 
-export const twitterAuth = PieceAuth.CustomAuth({
+export const twitterAuth = ConnectorAuth.CustomAuth({
   description: markdownDescription,
   props: {
     consumerKey: Property.ShortText({
@@ -66,12 +66,11 @@ export const twitterAuth = PieceAuth.CustomAuth({
   required: true,
 });
 
-export const twitter = createPiece({
+export const twitter = createConnector({
   displayName: 'Twitter',
   description: 'Post tweets and replies on X, formerly Twitter.',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/twitter.png',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   authors: ["Abdallah-Alwarawreh","Salem-Alaa","kishanprmr","AbdulTheActivePiecer","khaledmashaly","abuaboud"],
   auth: twitterAuth,
   actions: [createTweet, createReply, xGetAuthenticatedUser],

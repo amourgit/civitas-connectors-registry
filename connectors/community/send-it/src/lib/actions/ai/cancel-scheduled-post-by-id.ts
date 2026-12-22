@@ -12,7 +12,7 @@ export const cancelScheduledPostById = createAction({
   displayName: 'Cancel Scheduled Post by ID',
   description: 'Cancels a pending scheduled post by schedule ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Cancels one pending scheduled post by its schedule ID (from Schedule Post or List Scheduled Posts) so it will not be published. Not idempotent: an ID that is already cancelled, published or unknown fails with SendIt 404 "Scheduled post not found".',
     idempotent: false,

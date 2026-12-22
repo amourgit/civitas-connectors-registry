@@ -11,7 +11,7 @@ export const posthogCreateEvent = createAction({
   displayName: 'Capture Event',
   description: 'Capture a custom event in PostHog',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Sends a custom analytics event to PostHog for a user identified by distinct_id (the same ID your app uses, e.g. user ID or email), with optional event properties (keys starting with $set update the person). Returns the event uuid and timestamp. Ingestion is asynchronous: the event shows up in queries after a few seconds. Each call records a new event unless you pass the same uuid and timestamp again, which PostHog deduplicates.',
     idempotent: false,
   },

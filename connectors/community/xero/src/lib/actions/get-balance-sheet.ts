@@ -12,7 +12,7 @@ export const xeroGetBalanceSheet = createAction({
   displayName: 'Get Balance Sheet',
   description: 'Runs the Balance Sheet as at a date, with optional comparisons.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs the Balance Sheet report as at a date (defaults to the end of the current month) and returns flat rows with a section, a label and one value per column, optionally compared with earlier periods. Read-only and idempotent.',
     idempotent: true,

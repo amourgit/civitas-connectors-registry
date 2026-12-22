@@ -11,7 +11,7 @@ export const listAccounts = createAction({
   displayName: 'List Accounts',
   description: 'Lists accounts with their current balance.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the budget's accounts with id, name, offbudget, closed and current balance (balance = integer cents, balance_decimal = currency units). Use it to find the account ID other tools need. Closed accounts are left out unless include_closed is true. Read-only and idempotent.",
     idempotent: true,

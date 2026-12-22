@@ -12,7 +12,7 @@ export const createTimelineAction = createAction({
   description: 'Create an event timeline in a collection.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates an event timeline in a collection; add events with Create Timeline Event. Each call creates a new timeline.',
     idempotent: false,

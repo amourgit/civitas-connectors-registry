@@ -12,7 +12,7 @@ export const snoozeAlertAction = createAction({
     displayName: 'Snooze Alert',
     description: 'Pause notifications for an alert until a set time. Not on JSM Free.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Snoozes a JSM Operations alert until the given end time, pausing its notifications; the alert reopens after that. Needs an Atlassian account connection and a paid JSM plan (the Free plan rejects snoozing). Snoozing again to the same time has the same result, so it is safe to retry.',
         idempotent: true,

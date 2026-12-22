@@ -13,7 +13,7 @@ export const linkIssuesAction = createAction({
   displayName: 'Link Issues',
   description: 'Creates a link between two issues.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a directional link of a chosen type (e.g. blocks, relates to, duplicates) between two existing Jira issues, given both issue IDs/keys. Use to express dependencies or relationships; direction matters, with the first issue taking the outward role. Not idempotent: re-running can add a duplicate link.',
     idempotent: false,

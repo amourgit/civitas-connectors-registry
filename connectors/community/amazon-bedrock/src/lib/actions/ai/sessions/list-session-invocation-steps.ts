@@ -12,7 +12,7 @@ export const amazonBedrockListSessionInvocationSteps = createAction({
   description: 'Lists the steps stored in a Bedrock session, optionally for one invocation.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the invocation steps of an Amazon Bedrock session (sessionId from Create Session or List Sessions) one page at a time, optionally only those of one invocationId from Create Session Invocation or List Session Invocations. Returns step summaries without payloads; read a step\'s content with Get Session Invocation Step and pass nextToken to continue.',
     idempotent: true,

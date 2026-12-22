@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   Property,
   createTrigger,
 } from '@civitas/connector-sdk';
@@ -16,7 +16,7 @@ import { isNil } from '@civitas/connector-sdk';
 import { excelAuth } from '../auth';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof excelAuth>,
+  CredentialValueForAuthProperty<typeof excelAuth>,
   {
     storageSource: string;
     siteId?: string;
@@ -71,7 +71,7 @@ export const readNewRows = createTrigger({
   classification: 'READ',
   displayName: 'New Row',
   description: 'Fires when a row is added below the last used row.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new row is added to the selected worksheet, and may also surface existing rows on the first run. Each event represents one row and returns its 1-based row number and cell values keyed by column letters (A, B, C...). Use this to react to rows appended to a worksheet.',
   },
   propertyGroups: [

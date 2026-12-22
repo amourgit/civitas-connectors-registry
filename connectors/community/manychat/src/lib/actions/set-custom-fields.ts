@@ -11,7 +11,7 @@ export const setCustomFieldAction = createAction({
 	displayName: 'Set Custom Field',
 	description: 'Sets a custom field on a subscriber and returns the subscriber.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets one custom field value on a ManyChat subscriber, then returns the updated subscriber. Date fields are sent as YYYY-MM-DD and date-time fields with an explicit UTC offset. Setting the same value again leaves the same state.',
 		idempotent: true,

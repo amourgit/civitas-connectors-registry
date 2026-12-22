@@ -15,7 +15,7 @@ export const raindropDeleteBookmarksAction = createAction({
   description: 'Moves many bookmarks in a collection to Trash at once.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves every bookmark in a collection that matches the given IDs and/or search to Trash, or the whole collection when All Bookmarks is true (an empty ID list never means all). With collection -99 (Trash) they are deleted permanently. Collection 0 covers every collection except Trash; use Delete Bookmark for a single bookmark.',
     idempotent: false,

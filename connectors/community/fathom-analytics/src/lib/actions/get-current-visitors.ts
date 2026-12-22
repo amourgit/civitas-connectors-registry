@@ -11,7 +11,7 @@ export const getCurrentVisitors = createAction({
   description: 'Get the number of people on a site right now, and optionally the top pages and referrers.',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get how many visitors are on a Fathom Analytics site right now, by site ID. With detailed on, also returns the top pages and referrers (up to 150 each) with their visitor counts. Read-only and safe to repeat; the numbers change from moment to moment.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const zohoDeskGetEventAction = createAction({
 	description: 'Gets an event by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one event by ID with its subject, start time, duration, contact and ticket.',
 		idempotent: true,
 	},

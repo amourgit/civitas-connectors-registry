@@ -1,6 +1,6 @@
 import {
   createAction,
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
   Property,
 } from '@civitas/connector-sdk';
 import { wordpressCommon, WordPressMedia } from '../common';
@@ -19,7 +19,7 @@ export const createWordPressPost = createAction({
   classification: 'WRITE',
   description: 'Add a new post to your WordPress site',
   audience: 'human',
-  aiMetadata: { description: 'Publishes a new blog post on a WordPress site via the REST API, with optional status (draft/publish/etc.), categories, tags, excerpt, featured image, and custom ACF fields. Choose this to add fresh content; for editing an existing post use Update Post. Requires a title and HTML content; not idempotent — each call creates a separate post.', idempotent: false },
+  usageHints: { description: 'Publishes a new blog post on a WordPress site via the REST API, with optional status (draft/publish/etc.), categories, tags, excerpt, featured image, and custom ACF fields. Choose this to add fresh content; for editing an existing post use Update Post. Requires a title and HTML content; not idempotent — each call creates a separate post.', idempotent: false },
   displayName: 'Create Post',
   outputSchema: createPostActionOutputSchema,
   propertyGroups: [

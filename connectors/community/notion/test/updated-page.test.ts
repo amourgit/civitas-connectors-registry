@@ -10,10 +10,10 @@ vi.mock('@notionhq/client', () => ({
 
 import { updatedPage } from '../src/lib/triggers/updated-page';
 import { getPages } from '../src/lib/common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 const customAuth = {
-  type: AppConnectionType.CUSTOM_AUTH,
+  type: CredentialType.CUSTOM_AUTH,
   props: { accessToken: 'tok' },
 } as const;
 

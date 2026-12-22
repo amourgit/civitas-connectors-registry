@@ -11,7 +11,7 @@ export const findSalesQuoteAction = createAction({
   displayName: 'Find Sales Quote',
   description: 'Searches for sales quotes in Sage Accounting by customer, quote number, status, or date range.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Sage Accounting sales quotes by customer, quote number (partial match), status, or quote date range. Returns zero or more matches. Read-only, safe to retry.',
     idempotent: true,

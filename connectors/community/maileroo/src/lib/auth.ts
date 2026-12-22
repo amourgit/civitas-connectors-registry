@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { HttpError, HttpMethod, httpClient } from '@civitas/connector-common';
 
 const markdown = `
@@ -16,7 +16,7 @@ For Verification API key, follow these steps:
 2. Copy the key under the **Verification API** section.
 `;
 
-export const mailerooAuth = PieceAuth.CustomAuth({
+export const mailerooAuth = ConnectorAuth.CustomAuth({
   required: true,
   description: markdown,
   props: {
@@ -41,7 +41,7 @@ export const mailerooAuth = PieceAuth.CustomAuth({
       },
       required: true,
     }),
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       required: true,
     }),

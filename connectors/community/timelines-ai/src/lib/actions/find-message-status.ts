@@ -8,7 +8,7 @@ export const findMessageStatus = createAction({
   displayName: 'Find Message Status',
   description: 'Gets the delivery status of a message.',
   audience: 'both',
-  aiMetadata: { description: 'Returns the delivery status of a TimelinesAI WhatsApp message identified by its message UID. Use to check whether a previously sent message was delivered or read. Requires the exact message_uid. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Returns the delivery status of a TimelinesAI WhatsApp message identified by its message UID. Use to check whether a previously sent message was delivered or read. Requires the exact message_uid. Read-only and idempotent.', idempotent: true },
   props: {
     message_uid: Property.ShortText({
       displayName: 'Message UID',

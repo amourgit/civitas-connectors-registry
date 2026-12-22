@@ -11,7 +11,7 @@ export const moveEmailToFolderAction = createAction({
 	displayName: 'Move Email to Folder',
 	description: 'Move an email into another folder.',
 	audience: 'human',
-	aiMetadata: { description: 'Moves a specific Outlook message into a chosen mail folder. Use this to organize, archive, or route an email after processing it. Note: the move assigns a new message ID, so re-running with the original ID will fail once moved.', idempotent: false },
+	usageHints: { description: 'Moves a specific Outlook message into a chosen mail folder. Use this to organize, archive, or route an email after processing it. Note: the move assigns a new message ID, so re-running with the original ID will fail once moved.', idempotent: false },
 	outputSchema: messageActionOutputSchema,
 	propertyGroups: [
 		{

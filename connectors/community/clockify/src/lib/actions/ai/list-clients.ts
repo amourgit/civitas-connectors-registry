@@ -14,7 +14,7 @@ export const listClientsAction = createAction({
 	description: 'Lists or searches the clients of a workspace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the clients of a Clockify workspace, optionally filtered by name or archived state. Use it to find a client ID. Returns one page.',
 		idempotent: true,

@@ -9,7 +9,7 @@ export const searchChannels = createAction({
   description: 'Search Twitch channels by name or description.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Twitch channels whose name or description matches a query. Set live_only to "yes" to return only channels that are live now. Returns channels[] with id (the broadcaster ID), broadcaster_login, display_name, broadcaster_language, game_id, game_name, title, is_live, started_at (empty when offline), tags and thumbnail_url, plus count and next_cursor. Twitch stops paginating search results after a few pages.',
     idempotent: true,

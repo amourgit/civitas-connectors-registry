@@ -14,7 +14,7 @@ export const listCampaigns = createAction({
   displayName: 'List Campaigns',
   description: 'List campaigns, optionally filtered by status, type, audience or creation date.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists campaigns one page at a time, newest first, optionally filtered by status (save = draft, paused, schedule, sending, sent), type, audience (list_id) and "created since". Returns ID, title, subject, status, audience and send time. Check has_more and raise offset for more. Use the IDs with Get Campaign Content, Send Test Email, Replicate, Delete, Schedule or Get Campaign Stats. Read-only.',
     idempotent: true,
   },

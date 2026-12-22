@@ -12,7 +12,7 @@ export const applyLeadAssignmentRules = createAction({
 	displayName: 'Apply Lead Assignment Rules',
 	description: "Re-run the org's active lead assignment rule on a lead.",
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Runs the org's active lead assignment rule on an existing Lead so it gets routed to the right owner or queue, and reports the owner before and after. Use it after Create Lead or Update Lead when ownership should follow the org's routing; to set an owner directly use Update Lead with Owner ID. Needs an active lead assignment rule in the org, otherwise the owner does not change. Safe to retry.",
 		idempotent: true,

@@ -1,7 +1,7 @@
 
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod, httpClient } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { formitableTriggers } from './lib/triggers';
 
 const markdown = `
@@ -13,7 +13,7 @@ To obtain your API key:
 4. Copy and paste the key here
 `;
 
-export const formitableAuth = PieceAuth.SecretText({
+export const formitableAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: markdown,
   required: true,
@@ -37,14 +37,13 @@ export const formitableAuth = PieceAuth.SecretText({
   },
 });
 
-export const formitable = createPiece({
+export const formitable = createConnector({
   displayName: 'Formitable',
   description: 'Restaurant reservation and guest management platform',
   auth: formitableAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/formitable.png',
   authors: ['onyedikachi-david'],
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   actions: [],
   triggers: formitableTriggers,
 });

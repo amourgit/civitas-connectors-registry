@@ -11,7 +11,7 @@ export const pauseLeadFromAllOrSpecificCampaigns = createAction({
   displayName: 'Pause Lead From All or Specific Campaigns',
   description: 'Pause a lead’s outreach across all or specific campaigns.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pauses outreach for a lead, identified by email, in one campaign or, with no campaign, in all campaigns. Reversible with Resume. Idempotent.',
     idempotent: true,

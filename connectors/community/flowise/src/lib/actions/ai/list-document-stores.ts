@@ -12,7 +12,7 @@ export const listDocumentStoresAction = createAction({
 	description: 'Lists the document stores in the workspace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the document stores (knowledge bases) in the workspace with their ids, names, status and loaders. Returns the Document Store ID the other document store actions take.',
 		idempotent: true,

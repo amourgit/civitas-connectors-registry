@@ -12,7 +12,7 @@ export const zendeskGetManyTickets = createAction({
   description: 'Get up to 100 tickets by their IDs in one call.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches up to 100 tickets by numeric ID in a single request. Prefer it over repeated Get Ticket calls. IDs that do not exist or are deleted are silently left out, so compare count with the number of IDs requested.',
     idempotent: true,

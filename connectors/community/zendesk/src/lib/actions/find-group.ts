@@ -27,7 +27,7 @@ export const findGroupAction = createAction({
   displayName: 'Find Group',
   description: 'Find a group by name.',
   audience: 'human',
-  aiMetadata: { description: 'Finds a support group in Zendesk by name. Returns the first matching group with its profile details. Useful for assigning tickets or routing work to specific support teams.', idempotent: true },
+  usageHints: { description: 'Finds a support group in Zendesk by name. Returns the first matching group with its profile details. Useful for assigning tickets or routing work to specific support teams.', idempotent: true },
   props: {
     group_name: Property.ShortText({
       displayName: 'Group Name',

@@ -12,7 +12,7 @@ export const updatePost = createAction({
   displayName: 'Update Post',
   description: 'Change the text, photo, button or details of a post.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing local post on a Google Business Profile location, identified by its full resource name. Only the fields you set are sent, and Google replaces each of those fields wholesale. Leave a field empty to keep it as it is. Idempotent: sending the same values again leaves the post in the same state.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const getIssueVotesAiAction = createAction({
 	displayName: 'Get Issue Votes',
 	description: 'Gets the vote count and voters of an issue.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Return the number of votes on an issue, whether the connected user has voted, and the voters when the user may see them. Voting must be enabled on the site. Read-only.',
 		idempotent: true,

@@ -1,9 +1,9 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod, httpClient } from '@civitas/connector-common';
 
 import { SALESLOFT_API_BASE } from './common/client';
 
-export const salesloftAuth = PieceAuth.SecretText({
+export const salesloftAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `
 To obtain your Salesloft API key:

@@ -16,7 +16,7 @@ export const xeroGetInvoiceHistory = createAction({
   displayName: 'Get Invoice History',
   description: 'Lists the history and notes of an invoice.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieve the history and notes for a Xero invoice by its InvoiceID. Read-only and idempotent; returns HistoryRecords describing changes, the acting user, timestamps, and details.',
     idempotent: true,

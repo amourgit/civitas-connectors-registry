@@ -1,4 +1,4 @@
-import { AppConnectionType, PieceAuth, Property } from '@civitas/connector-sdk';
+import { CredentialType, ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 import { googleDocumentAiApi } from './common/api';
 import { googleDocumentAiClient } from './common/client';
@@ -26,12 +26,12 @@ Sign in with a Google account that can use Document AI in **your own** Google Cl
 
 export const googleDocumentAiScopes = [googleDocumentAiClient.DOCUMENT_AI_SCOPE, 'email'];
 
-export const googleDocumentAiServiceAccount = PieceAuth.CustomAuth({
+export const googleDocumentAiServiceAccount = ConnectorAuth.CustomAuth({
 	displayName: 'Service Account (Recommended)',
 	description: serviceAccountInstructions,
 	required: true,
 	props: {
-		keyFile: PieceAuth.SecretText({
+		keyFile: ConnectorAuth.SecretText({
 			displayName: 'Service Account Key (JSON)',
 			description:
 				'The full content of the key file downloaded from Google Cloud (starts with `{ "type": "service_account", …`).',
@@ -53,7 +53,7 @@ export const googleDocumentAiServiceAccount = PieceAuth.CustomAuth({
 	validate: async ({ auth }) => {
 		try {
 			const resolved = await googleDocumentAiApi.resolveAuth({
-				auth: { type: AppConnectionType.CUSTOM_AUTH, props: auth },
+				auth: { type: CredentialType.CUSTOM_AUTH, props: auth },
 			});
 			const processors = await googleDocumentAiApi.listProcessors({ auth: resolved });
 			if (processors.length === 0) {
@@ -69,7 +69,7 @@ export const googleDocumentAiServiceAccount = PieceAuth.CustomAuth({
 	},
 });
 
-export const googleDocumentAiOAuth2 = PieceAuth.OAuth2({
+export const googleDocumentAiOAuth2 = ConnectorAuth.OAuth2({
 	displayName: 'Google Account (OAuth2)',
 	description: oauthInstructions,
 	authUrl: 'https://accounts.google.com/o/oauth2/auth',

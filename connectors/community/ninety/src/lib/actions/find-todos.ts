@@ -16,7 +16,7 @@ export const findTodos = createAction({
   displayName: 'Find To-Dos',
   description: 'Search Ninety to-dos by team, owner, status, text or due date',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Ninety to-dos and returns the matching page. A single call returns either team to-dos or personal ones, never both, so set Scope accordingly. Read-only and safe to retry.',
     idempotent: true,

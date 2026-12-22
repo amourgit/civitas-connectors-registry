@@ -11,7 +11,7 @@ export const createPagePostAction = createAction({
   displayName: 'Create Page Post',
   description: 'Publishes or schedules a text or link post on a Facebook Page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Publish a text or link post to the feed of a Facebook Page, now or at a scheduled time at least 10 minutes ahead. Returns the post ID in PageID_PostID format for Get Post, Update Post and Delete Post. Use Create Page Photo Post, Create Page Video Post or Create Multi-Photo Post for media. Not idempotent: each call creates a new post.',
     idempotent: false,

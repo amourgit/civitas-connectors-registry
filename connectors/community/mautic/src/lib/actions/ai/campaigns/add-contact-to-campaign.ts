@@ -13,7 +13,7 @@ export const mauticAddContactToCampaignAction = createAction({
 	description: 'Adds a contact to a Mautic campaign.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a contact to a campaign manually, so it starts receiving the campaign events. Repeating it leaves the contact in the campaign.',
 		idempotent: true,

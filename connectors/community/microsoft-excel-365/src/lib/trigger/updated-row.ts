@@ -1,5 +1,5 @@
 import {
-    AppConnectionValueForAuthProperty,
+    CredentialValueForAuthProperty,
     Property,
     Store,
     createTrigger,
@@ -96,7 +96,7 @@ export const updatedRowTrigger = createTrigger({
     classification: 'READ',
     displayName: 'Updated Row',
     description: 'Fires when a worksheet row is added or changed.',
-    aiMetadata: {
+    usageHints: {
         description: 'Fires when a row in the selected worksheet is added or its cell values change, detected by comparing row content hashes between polls. Each event represents one changed row and returns its 1-based row index, the cell values (keyed by header names when headers are enabled, otherwise by column letters), and a changeType of "added" or "updated". Use this to react to edits or new entries in worksheet rows.',
     },
     propertyGroups: [
@@ -141,7 +141,7 @@ export const updatedRowTrigger = createTrigger({
             throw new Error('please select SharePoint site and document library.');
         }
         await pollingHelper.onEnable(polling, context);
-        const storedHashes = context.isRepublish
+        const storedHashes = context.isResubscribe
             ? await context.store.get<Record<number, string>>('row_hashes')
             : null;
         if (storedHashes === null || storedHashes === undefined) {
@@ -163,7 +163,7 @@ export const updatedRowTrigger = createTrigger({
     },
 });
 
-type ExcelAuthValue = AppConnectionValueForAuthProperty<typeof excelAuth>;
+type ExcelAuthValue = CredentialValueForAuthProperty<typeof excelAuth>;
 
 type UpdatedRowProps = {
     storageSource: string;

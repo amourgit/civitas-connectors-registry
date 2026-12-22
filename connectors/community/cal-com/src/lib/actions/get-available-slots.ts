@@ -12,7 +12,7 @@ export const calcomGetAvailableSlots = createAction({
   description: 'Find bookable time slots for a Cal.com event type within a time range.',
   audience: 'ai',
   outputSchema: availableSlotsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns available start times for an event type between Start and End, accounting for existing bookings and availability. Use before Create Booking to pick a valid start time.',
     idempotent: true,

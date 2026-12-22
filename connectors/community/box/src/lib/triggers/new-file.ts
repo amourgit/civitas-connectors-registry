@@ -13,7 +13,7 @@ export const newFile = createTrigger({
   classification: 'READ',
   displayName: 'New File',
   description: 'Triggers when a file is uploaded',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new file is uploaded into the specified Box folder. Each event represents one uploaded file, including its name, ID, size, version, and parent folder.',
   },

@@ -13,7 +13,7 @@ export const deleteInvoiceCommentAction = createAction({
 	description: 'Deletes a comment from an invoice.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a comment from an invoice. Use List Invoices for the invoice ID and List Invoice Comments for the comment ID. Cannot be undone.',
 		idempotent: false,

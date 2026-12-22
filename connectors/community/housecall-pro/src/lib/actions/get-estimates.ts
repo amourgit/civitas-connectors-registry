@@ -9,7 +9,7 @@ export const getEstimates = createAction({
   displayName: "Get estimates",
   description: "Get a list of estimates with filtering and pagination",
   audience: 'both',
-  aiMetadata: { description: "List Housecall Pro estimates with filtering (customer, employees, locations, work status, scheduled-time ranges), sorting, and pagination. Read-only and idempotent. Use this to search or browse estimates; use get-estimate-by-id when you already know the estimate's ID.", idempotent: true },
+  usageHints: { description: "List Housecall Pro estimates with filtering (customer, employees, locations, work status, scheduled-time ranges), sorting, and pagination. Read-only and idempotent. Use this to search or browse estimates; use get-estimate-by-id when you already know the estimate's ID.", idempotent: true },
   props: {
     customer_id: Property.ShortText({
       displayName: "Customer ID",

@@ -9,7 +9,7 @@ export const pdfToImageAction = createAction({
   description: 'Render PDF pages as images. Several pages come back as one ZIP file.',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renders the pages of a PDF file to images (PNG, JPG or WebP) with Pdfcrowd. Optionally limit to some pages ("1", "2-4", "1,3") and set the resolution in DPI (default 144; 72-96 for screen, 300 for print). If one page is rendered the output is a single image file; if several pages are rendered the output is a ZIP file with one image per page (the file name ends in .zip). Returns a file reference plus the page count. Each call consumes Pdfcrowd credits.',
     idempotent: false,

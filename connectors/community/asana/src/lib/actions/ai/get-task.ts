@@ -11,7 +11,7 @@ export const asanaGetTaskAction = createAction({
   displayName: 'Get Task',
   description: 'Get the details of an Asana task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one task by gid with its name, description, completion, dates, assignee, parent, projects and sections, tags, followers and link. Use it to read the current state before Update Task, or to inspect a task found by a list or search action. Read-only and safe to retry.',
     idempotent: true,

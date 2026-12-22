@@ -13,7 +13,7 @@ export const zohoBookingsListStaffAction = createAction({
 	description: 'List staff members, with optional filters.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List staff members with their IDs, emails and roles, optionally filtered by workspace, by a service they offer, by staff ID, or by email ("contains" match). Staff IDs are needed by Book Appointment, Get Available Slots and List Appointments.',
 		idempotent: true,

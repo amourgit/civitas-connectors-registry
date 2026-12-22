@@ -15,7 +15,7 @@ export const listEngines = createAction({
   displayName: 'List Engines',
   description: 'List the legacy v1 engines available to the connected account, for use as the Engine ID in Text to Image.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the legacy REST v1 engines (ID, name, description, type) the connected Stability AI API key can use, for example to check whether a legacy engine ID is still available. To create images use Generate Image, which picks its model directly. Free and safe to repeat.',
     idempotent: true,

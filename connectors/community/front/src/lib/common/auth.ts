@@ -1,11 +1,11 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import {
   httpClient,
   HttpMethod,
   AuthenticationType,
 } from '@civitas/connector-common';
 
-export const frontAuth = PieceAuth.SecretText({
+export const frontAuth = ConnectorAuth.SecretText({
   displayName: 'Front API Token',
   description:
     'Your Front API token. You can create one from your Front settings under "Developers". Ensure the token has the necessary scopes.',

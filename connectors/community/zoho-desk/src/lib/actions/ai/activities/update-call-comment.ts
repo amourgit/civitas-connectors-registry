@@ -13,7 +13,7 @@ export const zohoDeskUpdateCallCommentAction = createAction({
 	description: 'Edits a comment on a call.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: { description: 'Replaces the text of one comment on a call.', idempotent: true },
+	usageHints: { description: 'Replaces the text of one comment on a call.', idempotent: true },
 	props: {
 		orgId: zohoDeskProps.orgId({
 			required: true,

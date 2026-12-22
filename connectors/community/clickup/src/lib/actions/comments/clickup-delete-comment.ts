@@ -9,7 +9,7 @@ export const clickupDeleteComment = createAction({
   classification: 'DESTRUCTIVE',
   description: 'Delete a comment in ClickUp',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete a ClickUp comment identified by its comment ID. Obtain the comment ID from Get Task Comments or Get Threaded Comments. Removing an already-deleted comment is treated as a no-op, so this is safe to retry.',
     idempotent: true,

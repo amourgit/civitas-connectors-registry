@@ -11,7 +11,7 @@ export const insertImageInTableCell = createAction({
   displayName: 'Insert Image in Table Cell',
   description: 'Insert an inline image into a specific table cell in a Google Docs document',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Inserts an inline image at the start of a specific table cell in a Google Docs document. The action reads the document to resolve the correct character index for the target cell, then inserts the image from the given URI. Optionally accepts width and height in points. Requires the table start index (from Read Document — cannot be guessed). Not idempotent: each call inserts another image.',
     idempotent: false,

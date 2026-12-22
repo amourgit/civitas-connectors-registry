@@ -14,7 +14,7 @@ export const getMailboxAction = createAction({
   description: 'Gets one mailbox with its settings, fields and webhooks.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one Parseur mailbox by ID: its settings, email_prefix (its address is "<email_prefix>@in.parseur.com"), its fields (parser_object_set), tables and webhooks. Read it before Update Mailbox to see the current fields.',
     idempotent: true,

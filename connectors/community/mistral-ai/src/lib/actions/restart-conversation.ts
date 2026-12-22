@@ -12,7 +12,7 @@ export const restartConversation = createAction({
 	displayName: 'Restart Conversation',
 	description: 'Branch a conversation from an earlier entry with a new message (Beta).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new conversation branch (Beta) that keeps the original history up to a chosen entry, then sends a new message from that point and returns the reply and the new conversation id; the original conversation is left unchanged. The entry id is required; get it from Get Conversation History. Use Append to Conversation to simply continue. Not idempotent: each call creates a new branch.',
 		idempotent: false,

@@ -12,7 +12,7 @@ export const cloudinaryGetUploadPreset = createAction({
   audience: 'ai',
   outputSchema: cloudinaryGetUploadPresetOutputSchema,
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one upload preset\'s name, unsigned flag and settings (folder, tags, transformations, moderation, etc.). Names come from List Upload Presets.',
     idempotent: true,

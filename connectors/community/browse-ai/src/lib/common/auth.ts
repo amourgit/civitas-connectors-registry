@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { browseAiApiCall } from './client';
 
-export const browseAiAuth = PieceAuth.SecretText({
+export const browseAiAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'You can find your Browse AI API key on the dashboard under Settings → API Key.',
   required: true,

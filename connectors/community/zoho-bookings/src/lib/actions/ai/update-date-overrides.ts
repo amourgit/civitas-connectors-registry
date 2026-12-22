@@ -12,7 +12,7 @@ export const zohoBookingsUpdateDateOverridesAction = createAction({
 	description: 'Update existing date overrides.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Replace 1-10 existing date overrides by ID. Each override is sent in full (id, type and mode are required), so read it with List Date Overrides first and change only what you need.',
 		idempotent: true,

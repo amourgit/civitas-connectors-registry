@@ -13,7 +13,7 @@ export const listPageAncestorsAction = createAction({
 	description: 'Lists the ancestors of a page, from the top of the tree down.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the ancestors (parent, grandparent and up) of a Confluence page, ordered from the top of the tree down to the direct parent. Use it to show where a page sits in its space.',
 		idempotent: true,

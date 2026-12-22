@@ -14,7 +14,7 @@ export const getPostLikes = createAction({
   description: 'List the accounts that liked a post',
   audience: 'both',
   outputSchema: likeListOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the accounts that liked a Bluesky post, given its bsky.app link or AT-URI, newest first with cursor pagination. Use Get Post Reposts or Get Post Quotes for other engagement. Read-only and idempotent.',
     idempotent: true,

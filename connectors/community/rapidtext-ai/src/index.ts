@@ -1,14 +1,13 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { generateArticleAction } from './lib/actions/generate-article';
 import { sendPromptAction } from './lib/actions/send-prompt';
 import { rapidTextAiAuth } from './lib/common/auth';
 
-export const rapidtextAi = createPiece({
+export const rapidtextAi = createConnector({
   displayName: 'RapidText AI',
   auth: rapidTextAiAuth,
-  minimumSupportedRelease: '0.36.1',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   logoUrl: 'https://cdn.activepieces.com/pieces/rapidtext-ai.png',
   authors: ['kishanprmr'],
   actions: [generateArticleAction, sendPromptAction],

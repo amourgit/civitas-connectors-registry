@@ -14,7 +14,7 @@ export const updateTaskAction = createAction({
 	description: 'Updates, completes or reopens a task.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates a task name, status (mark Done or reopen as Active), assignees, user groups, estimate or billable flag. Only the fields you set change: the action reads the task and sends the rest back unchanged. Assignee and group lists you set replace the current ones.',
 		idempotent: true,

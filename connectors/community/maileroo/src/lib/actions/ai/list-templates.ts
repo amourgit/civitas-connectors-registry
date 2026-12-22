@@ -13,7 +13,7 @@ export const mailerooListTemplates = createAction({
   description: 'Lists email templates.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the account\'s email templates with ID, name, type and preview URL, optionally filtered by name. The template ID is used by maileroo_send_bulk_emails and the template send action. Requires an Account Key connection.',
     idempotent: true,
   },

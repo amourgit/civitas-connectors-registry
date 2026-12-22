@@ -12,7 +12,7 @@ export const listCountdownsAction = createAction({
 	description: 'Lists the countdowns of the connected account.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the account\'s countdowns (named dates counting down to or up from an event). Read-only.',
 		idempotent: true,

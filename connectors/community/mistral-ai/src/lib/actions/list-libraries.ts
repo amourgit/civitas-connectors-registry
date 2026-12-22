@@ -12,7 +12,7 @@ export const listLibraries = createAction({
 	displayName: 'List Libraries',
 	description: 'List document libraries you can access (Beta).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists Mistral document libraries (Beta) with their UUIDs, names, document counts and sizes, optionally filtered by a name search, one page at a time. Use it to find a library id for the document actions or for an agent’s document library tool. Pass the returned next page token to get the next page. Read-only; safe to retry.',
 		idempotent: true,

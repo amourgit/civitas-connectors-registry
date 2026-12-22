@@ -11,7 +11,7 @@ export const verifyDomainAction = createAction({
   description: 'Re-check a sending domain\'s DNS records now and update its verification status.',
   audience: 'human',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Makes Emailit look up a sending domain\'s DNS records now and save the result, then returns the domain with fresh statuses. The domain becomes verified when SPF, DKIM and return-path are ok; any failing record shows in dns_records with its error. It changes no DNS; repeating it only re-checks. Needs a Full Access key.',
     idempotent: true,
@@ -30,7 +30,7 @@ export const verifyDomainByIdAction = createAction({
   description: 'Re-check a sending domain given by ID or name.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Makes Emailit look up a sending domain\'s DNS records now and save the result, then returns the domain with fresh statuses. The domain becomes verified when SPF, DKIM and return-path are ok; any failing record shows in dns_records with its error. It changes no DNS; repeating it only re-checks. Needs a Full Access key. Takes the domain ID (dom_…) or name; List Sending Domains finds them.',
     idempotent: true,

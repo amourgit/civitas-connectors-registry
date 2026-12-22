@@ -87,7 +87,7 @@ describe.each([
   it('keeps the saved cursor on republish', async () => {
     const mem = memoryStore();
     mem.data.set('snowflake_row_cursor', { cursor: '7' });
-    await hookOf({ trigger: trigger, hook: 'onEnable' })({ ...context({ propsValue: props, store: mem.store }), isRepublish: true });
+    await hookOf({ trigger: trigger, hook: 'onEnable' })({ ...context({ propsValue: props, store: mem.store }), isResubscribe: true });
     expect(userCalls()).toHaveLength(0);
     expect(mem.data.get('snowflake_row_cursor')).toEqual({ cursor: '7' });
   });
@@ -119,7 +119,7 @@ describe.each([
     const mem = memoryStore();
     mem.data.set('snowflake_row_cursor', { cursor: '5' });
     await hookOf({ trigger: trigger, hook: 'onDisable' })(context({ propsValue: props, store: mem.store }));
-    await hookOf({ trigger: trigger, hook: 'onEnable' })({ ...context({ propsValue: props, store: mem.store }), isRepublish: true });
+    await hookOf({ trigger: trigger, hook: 'onEnable' })({ ...context({ propsValue: props, store: mem.store }), isResubscribe: true });
     expect(userCalls()).toHaveLength(0);
     expect(mem.data.get('snowflake_row_cursor')).toEqual({ cursor: '5' });
   });

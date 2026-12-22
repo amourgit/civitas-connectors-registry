@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 import { cannyRequest } from './common/client';
 
-export const cannyAuth = PieceAuth.SecretText({
+export const cannyAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description:
     'Your Canny secret API key. Find it at Settings → API in your Canny admin dashboard.',

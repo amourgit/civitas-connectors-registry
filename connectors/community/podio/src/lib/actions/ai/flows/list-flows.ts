@@ -13,7 +13,7 @@ export const listFlowsAction = createAction({
   description: 'Lists the flows on an app.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every Podio flow on an app, with the flow ids that Get Flow, Update Flow and Delete Flow take. The app id comes from List Apps or Get App.',
     idempotent: true,
   },

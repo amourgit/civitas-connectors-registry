@@ -15,7 +15,7 @@ export const getInvoicePackingSlipsAction = createAction({
   description: 'Gets the packing slips of several Zoho Books invoices as one PDF file.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Generates the packing slips of several invoices as one PDF file and returns the file. Use Print Invoice Packing Slip for a single invoice.',
     idempotent: true,

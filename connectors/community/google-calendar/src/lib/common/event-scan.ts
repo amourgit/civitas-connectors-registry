@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   isNil,
   Store,
   tryCatch,
@@ -33,7 +33,7 @@ async function scanUpdatedEvents({
   deadlineMs,
   triggerName,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof googleCalendarAuth>;
+  auth: CredentialValueForAuthProperty<typeof googleCalendarAuth>;
   calendarId: string;
   query: Record<string, string>;
   eventTypes?: string[];
@@ -226,7 +226,7 @@ async function pollUpdatedEvents({
   triggerName,
   skippedItems,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof googleCalendarAuth>;
+  auth: CredentialValueForAuthProperty<typeof googleCalendarAuth>;
   store: Store;
   storeKey: string;
   watchKey: string;
@@ -275,7 +275,7 @@ async function sampleUpdatedEvents({
   lookbackMs,
   triggerName,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof googleCalendarAuth>;
+  auth: CredentialValueForAuthProperty<typeof googleCalendarAuth>;
   calendarId: string;
   query: Record<string, string>;
   eventTypes?: string[];
@@ -304,16 +304,16 @@ async function restoreOrBaseline({
   store,
   storeKey,
   watchKey,
-  isRepublish,
+  isResubscribe,
   triggerName,
 }: {
   store: Store;
   storeKey: string;
   watchKey: string;
-  isRepublish: boolean | undefined;
+  isResubscribe: boolean | undefined;
   triggerName: string;
 }): Promise<void> {
-  if (isRepublish) {
+  if (isResubscribe) {
     const existing = await readCheckpoint({
       store,
       storeKey,

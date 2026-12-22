@@ -12,7 +12,7 @@ export const shareMeetingAction = createAction({
   displayName: 'Share Meeting',
   description: 'Shares a meeting with people by email.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Shares one Fireflies meeting with up to 50 email addresses, who get an email invite. Needs the meeting owner or a team admin; limited to 60 shares per hour. Fails if Fireflies refuses, for example when an address already has access. Undo with Revoke Meeting Access.',
     idempotent: false,

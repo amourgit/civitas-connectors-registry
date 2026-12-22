@@ -10,7 +10,7 @@ export const callCompletionReport = createTrigger({
   classification: 'READ',
   displayName: 'Call Completion Report',
   description: 'Triggers when  Bolna call report  it is completed',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a Bolna AI voice call finishes and its execution report is pushed to the configured webhook, emitting only calls with a completed status. Use to act on call outcomes such as transcript, duration, cost, and recording once a conversation has ended. Requires manually configuring the Bolna agent to push execution data to the webhook URL.',
   },

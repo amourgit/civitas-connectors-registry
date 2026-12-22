@@ -11,7 +11,7 @@ export const exaGetContentsAction = createAction({
   displayName: 'Get Page Contents',
   description: 'Fetches clean content for known URLs and reports which URLs failed.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches clean page text, and optionally highlights, a question-guided summary, outgoing links and matching subpages, for URLs you already have, and reports a per-URL status so failed fetches are visible (the call still succeeds when some URLs fail). Use after exa_search or when given URLs; use exa_search to discover pages. Billed $0.001 per page per content type. Read-only and idempotent.',
     idempotent: true,

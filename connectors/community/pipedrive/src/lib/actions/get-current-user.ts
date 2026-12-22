@@ -12,7 +12,7 @@ export const getCurrentUserAction = createAction({
 	displayName: 'Get Current User',
 	description: 'Retrieves the connected Pipedrive user.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the user this connection acts as, with user ID, email, timezone, default currency and company details. Use it for "me" or "my deals" requests to get your own Owner ID; use List Users for teammates. Read-only and safe to retry.',
 		idempotent: true,

@@ -15,7 +15,7 @@ export const findRocks = createAction({
   displayName: 'Find Rocks',
   description: 'Search Ninety rocks by team, owner, status or quarter horizon',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Ninety rocks and returns the matching page. Ninety cannot sort rocks by creation date, so this orders by due date by default. Non-archived rocks only unless you ask otherwise. Read-only and safe to retry.',
     idempotent: true,

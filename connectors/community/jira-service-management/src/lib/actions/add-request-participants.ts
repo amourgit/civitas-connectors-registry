@@ -13,7 +13,7 @@ export const addRequestParticipantsAction = createAction({
 	displayName: 'Add Request Participants',
 	description: 'Shares a request with more people so they can follow and comment.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Add people as participants of a Jira Service Management request, so they see it and get its updates. Returns the full participant list after the change. Adding someone who already participates changes nothing, so it is safe to retry.',
 		idempotent: true,

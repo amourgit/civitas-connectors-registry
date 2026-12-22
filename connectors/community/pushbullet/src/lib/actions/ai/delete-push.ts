@@ -12,7 +12,7 @@ export const aiDeletePush = createAction({
   audience: 'ai',
   classification: 'DESTRUCTIVE',
   outputSchema: pushbulletOutputSchemas.deletePush,
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Pushbullet push from history on every device. This cannot be undone; to only clear the notification use Dismiss Push. Needs the push iden from List Pushes. Deleting a push that is already gone returns an error, so it is not idempotent.',
     idempotent: false,

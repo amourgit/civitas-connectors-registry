@@ -11,7 +11,7 @@ export const aiUpdateParty = createAction({
   displayName: 'Update Contact',
   description: 'Updates a person or organisation.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates an existing Capsule CRM person or organisation by Party ID and returns the updated party. Only the fields you give are changed; empty fields are left as they are. First/Last Name and Job Title apply to people, Name to organisations. Add Email and Add Phone append a new entry each call and tags are added, never removed, so repeating a call with Add Email or Add Phone creates duplicate entries.',
     idempotent: false,
   },

@@ -14,7 +14,7 @@ export const listCreatedEntitiesAction = createAction({
 	description: 'Lists records of one type created in a period.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists records of one type (for example TIME_ENTRY or PROJECTS) created in a workspace within a period: a change feed for syncing Clockify to another system. Set From and To to the period you need; without them Clockify only looks at a short recent window. Experimental Clockify endpoint. Returns one page.',
 		idempotent: true,

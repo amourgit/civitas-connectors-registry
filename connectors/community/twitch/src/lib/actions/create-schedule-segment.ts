@@ -10,7 +10,7 @@ export const createScheduleSegment = createAction({
   description: 'Add a broadcast to your channel\'s streaming schedule.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Add a scheduled broadcast to the connected account\'s own Twitch schedule. Requires channel:manage:schedule. start_time (ISO 8601) and timezone (IANA, for example America/New_York) are required; duration 30 to 1380 minutes (default 240); title max 140 characters; category_id from Search Categories. is_recurring "yes" repeats weekly; non-recurring segments need Affiliate or Partner. Returns the schedule with segments[] containing the new segment id. Not idempotent: each call adds a segment.',
     idempotent: false,

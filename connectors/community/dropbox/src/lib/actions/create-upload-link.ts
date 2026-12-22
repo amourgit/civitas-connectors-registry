@@ -10,7 +10,7 @@ export const dropboxCreateUploadLink = createAction({
   displayName: 'Create Upload Link',
   description: 'Create a temporary link for uploading a file',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a temporary URL that accepts a file upload to a fixed Dropbox path without further authentication. Use to hand an upload destination to an external system; use Upload File instead when the flow already holds the file. Not idempotent: each call mints a new link with its own expiry.',
     idempotent: false,

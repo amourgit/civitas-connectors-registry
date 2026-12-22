@@ -1,6 +1,6 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
-export const stableDiffusionAuth = PieceAuth.CustomAuth({
+export const stableDiffusionAuth = ConnectorAuth.CustomAuth({
   required: true,
   props: {
     baseUrl: Property.ShortText({

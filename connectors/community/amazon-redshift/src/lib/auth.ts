@@ -1,4 +1,4 @@
-import { AppConnectionType, isPieceServerContextError, PieceAuth, Property } from '@civitas/connector-sdk';
+import { CredentialType, isHostContextError, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { redshiftClient } from './common/client';
 
 const AWS_REGIONS = [
@@ -78,7 +78,7 @@ Activepieces acts as an OIDC identity provider. AWS trusts it and issues tempora
 For Serverless, the role signs in to the database as \`IAMR:<role name>\`. Grant that user access to your tables, for example \`GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO "IAMR:MyRole";\`.
 `;
 
-export const redshiftPasswordAuth = PieceAuth.CustomAuth({
+export const redshiftPasswordAuth = ConnectorAuth.CustomAuth({
   displayName: 'Username & Password',
   description: passwordDescription,
   required: true,
@@ -106,7 +106,7 @@ export const redshiftPasswordAuth = PieceAuth.CustomAuth({
       description: 'The database user to sign in as.',
       required: true,
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       description: 'The password for that user.',
       required: true,
@@ -120,7 +120,7 @@ export const redshiftPasswordAuth = PieceAuth.CustomAuth({
   },
   validate: async ({ auth, server }) => {
     try {
-      await redshiftClient.runSql({ auth: { type: AppConnectionType.CUSTOM_AUTH, props: auth }, server, sql: 'SELECT 1' });
+      await redshiftClient.runSql({ auth: { type: CredentialType.CUSTOM_AUTH, props: auth }, server, sql: 'SELECT 1' });
       return { valid: true };
     } catch (error) {
       return { valid: false, error: error instanceof Error ? error.message : String(error) };
@@ -128,7 +128,7 @@ export const redshiftPasswordAuth = PieceAuth.CustomAuth({
   },
 });
 
-export const redshiftIamAuth = PieceAuth.OIDC({
+export const redshiftIamAuth = ConnectorAuth.OIDC({
   displayName: 'IAM Role (OIDC)',
   description: iamDescription,
   required: true,
@@ -182,10 +182,10 @@ export const redshiftIamAuth = PieceAuth.OIDC({
       return { valid: false, error: 'Fill exactly one of Workgroup Name (Serverless) or Cluster Identifier (provisioned).' };
     }
     try {
-      await redshiftClient.runSql({ auth: { type: AppConnectionType.OIDC, props: auth }, server, sql: 'SELECT 1' });
+      await redshiftClient.runSql({ auth: { type: CredentialType.OIDC, props: auth }, server, sql: 'SELECT 1' });
       return { valid: true };
     } catch (error) {
-      if (isPieceServerContextError(error)) {
+      if (isHostContextError(error)) {
         throw error;
       }
       return { valid: false, error: error instanceof Error ? error.message : String(error) };

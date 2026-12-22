@@ -10,7 +10,7 @@ export const createAJournalEntry = createAction({
   displayName: 'Create a journal entry',
   description: 'Creates a new journal entry in Bokio',
   audience: 'both',
-  aiMetadata: { description: 'Records a new bookkeeping journal entry in a Bokio company, posting debit/credit amounts against account numbers. Use for manual double-entry transactions; the entry date is required and items carry the per-account debit/credit lines. Not idempotent — each call posts a separate journal entry.', idempotent: false },
+  usageHints: { description: 'Records a new bookkeeping journal entry in a Bokio company, posting debit/credit amounts against account numbers. Use for manual double-entry transactions; the entry date is required and items carry the per-account debit/credit lines. Not idempotent — each call posts a separate journal entry.', idempotent: false },
   props: {
     title: Property.ShortText({
       displayName: 'Title',

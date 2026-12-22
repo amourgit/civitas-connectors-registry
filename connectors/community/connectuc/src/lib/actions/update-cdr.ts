@@ -10,7 +10,7 @@ export const updateCdrAction = createAction({
     displayName: 'Update Call Record',
     description: 'Set the note, disposition and reason on a call record.',
     audience: 'both',
-    aiMetadata: { description: 'Updates the notes on an existing Call Detail Record (CDR) for the authenticated user, setting a required note plus optional disposition and reason. Use when an agent needs to annotate a known call with an outcome or comment; requires the CDR ID. Idempotent: it overwrites the same fields on the identified CDR, so repeating the call with the same input yields the same final state.', idempotent: true },
+    usageHints: { description: 'Updates the notes on an existing Call Detail Record (CDR) for the authenticated user, setting a required note plus optional disposition and reason. Use when an agent needs to annotate a known call with an outcome or comment; requires the CDR ID. Idempotent: it overwrites the same fields on the identified CDR, so repeating the call with the same input yields the same final state.', idempotent: true },
     propertyGroups: [
         { key: 'call', display: 'section', label: 'Call Record', icon: 'text', props: ['cdrId', 'note'] },
         { key: 'outcome', display: 'section', label: 'Outcome', icon: 'sliders', props: ['outcome_info', 'disposition', 'reason'] },

@@ -12,7 +12,7 @@ export const createResponseAction = createAction({
 	description: 'Gets a reply from a text model in the OpenAI Responses format.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a plain-text input, or a JSON array of OpenAI Responses input items (for images or multi-turn input), to the chosen ImageRouter text model and returns the response: output items (the reply text is in output[].content[].text), status, token usage and the credits charged. Pass exactly one of input or inputItems. Text models are paid; check Get Credits first. Use Create Chat Completion for a classic messages list. Not idempotent: each call runs and bills a new response.',
 		idempotent: false,

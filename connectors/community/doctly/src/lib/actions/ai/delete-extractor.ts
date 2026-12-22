@@ -13,7 +13,7 @@ export const deleteExtractorAction = createAction({
 	description: 'Deletes an extractor from the account.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Removes an extractor from the account so it no longer appears or runs (Doctly deactivates it). Only extractors marked deletable by the user can be deleted. Get the id from List Extractors.',
 		idempotent: false,
 	},

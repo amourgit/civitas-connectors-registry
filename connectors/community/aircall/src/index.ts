@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { aircallAuth } from './lib/common/auth';
 import { commentACall } from './lib/actions/comment-a-call';
 import { createAContact } from './lib/actions/create-a-contact';
@@ -12,15 +12,14 @@ import { newContact } from './lib/triggers/new-contact';
 import { newNote } from './lib/triggers/new-note';
 import { newNumberCreated } from './lib/triggers/new-number-created';
 import { newSms } from './lib/triggers/new-sms';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { BASE_URL } from './lib/common/client';
 
-export const aircall = createPiece({
+export const aircall = createConnector({
   displayName: 'Aircall',
   auth: aircallAuth,
-  minimumSupportedRelease: '0.36.1',
-  categories:[PieceCategory.BUSINESS_INTELLIGENCE,PieceCategory.COMMUNICATION],
+  categories:[ConnectorCategory.BUSINESS_INTELLIGENCE,ConnectorCategory.COMMUNICATION],
   logoUrl: 'https://cdn.activepieces.com/pieces/aircall.png',
   authors: ['Sanket6652'],
   actions: [

@@ -12,7 +12,7 @@ export const updateNote = createAction({
   description: 'Change the text of an existing note',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces the text of an existing Freshsales note by numeric note ID (the ID returned by Add Note). Idempotent: repeating the call with the same text gives the same result.',
     idempotent: true,

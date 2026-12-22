@@ -30,7 +30,7 @@ export const listCampaignLeadsAction = createAction({
   displayName: 'List Campaign Leads',
   description: 'Lists the leads of a campaign, optionally by state.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists leads of one campaign (lead ID, contact ID, state), optionally only those in a state such as scanned, contacted, interested or notInterested. Returns at most Limit leads (1-500, default 100); Page with Offset (default 0); has_more=true means another page may exist, so call again with offset + limit. Read-only.',
     idempotent: true,
@@ -66,7 +66,7 @@ export const createLeadInCampaignAction = createAction({
   displayName: 'Create Lead in Campaign',
   description: 'Creates a lead in a campaign. Runs no paid enrichment.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new lead (email plus optional name, company, job title, LinkedIn, phone, icebreaker) in one campaign and returns its lead ID (lea_...). If the campaign is running, the lead enters the sequence and may be emailed. Uses no enrichment credits (see Enrich Lead). With Deduplicate on, it is refused when the contact is already in another campaign. Not idempotent: a second run fails or creates a duplicate.',
     idempotent: false,
@@ -105,7 +105,7 @@ export const getLeadByEmailAction = createAction({
   displayName: 'Get Lead by Email',
   description: 'Finds the leads of one email across campaigns.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns every lead with this email (one per campaign) with lead ID, state, variables and campaign; optional Campaign ID keeps only that campaign. found=false when there is none. Read-only.',
     idempotent: true,
@@ -136,7 +136,7 @@ export const updateCampaignLeadAction = createAction({
   displayName: 'Update Campaign Lead',
   description: 'Updates fields of a lead in a campaign.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a lead in one campaign, found by lead ID (lea_...) or email. Only the fields you pass are changed; at least one is required. Changing company fields also changes the shared company record. Idempotent.',
     idempotent: true,
@@ -174,7 +174,7 @@ export const deleteLeadFromCampaignAction = createAction({
   displayName: 'Delete Lead from Campaign',
   description: 'Deletes a lead from a campaign.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a lead (lead ID or email) from one campaign; its progress in that campaign is lost and cannot be restored. The contact itself is kept. Returns alreadyRemoved=true when the lead was not in the campaign, so a retry is safe.',
     idempotent: true,
@@ -209,7 +209,7 @@ export const unsubscribeLeadFromCampaignAction = createAction({
   displayName: 'Unsubscribe Lead from Campaign',
   description: 'Unsubscribes a lead from one campaign.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Unsubscribes a lead (lead ID or email) from one campaign: it gets no more messages from that campaign and this cannot be undone here. Other campaigns are not affected; use Add Unsubscribe to block an email everywhere.',
     idempotent: true,
@@ -235,7 +235,7 @@ export const pauseLeadInCampaignAction = createAction({
   displayName: 'Pause Lead in Campaign',
   description: 'Pauses a lead in one campaign.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pauses a lead (lead ID or email) in one campaign so it gets no more messages there until resumed. Returns the paused leads. Idempotent.',
     idempotent: true,
@@ -260,7 +260,7 @@ export const pauseLeadEverywhereAction = createAction({
   displayName: 'Pause Lead in All Campaigns',
   description: 'Pauses a lead in every campaign.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Pauses a lead (lead ID or email) in every campaign it belongs to. Returns the paused leads. Idempotent.',
     idempotent: true,
   },
@@ -283,7 +283,7 @@ export const resumeLeadInCampaignAction = createAction({
   displayName: 'Resume Lead in Campaign',
   description: 'Resumes a paused lead in one campaign. It can be emailed right away.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Resumes a paused lead (lead ID or email) in one campaign. If the campaign is running the lead can receive real messages right away. Idempotent.',
     idempotent: true,
@@ -308,7 +308,7 @@ export const resumeLeadEverywhereAction = createAction({
   displayName: 'Resume Lead in All Campaigns',
   description: 'Resumes a paused lead in every campaign. It can be emailed right away.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Resumes a paused lead (lead ID or email) in every campaign it belongs to; running campaigns can message it right away. Idempotent.',
     idempotent: true,
@@ -332,7 +332,7 @@ export const launchLeadAction = createAction({
   displayName: 'Launch Lead',
   description: 'Launches a lead waiting for review. Its campaign can then email it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Launches one lead (lea_...) that is waiting for review, so its campaign starts sending it real messages. Fails if the campaign has step errors or no sender. Needs an emailPro plan or higher. Only call when the user asked to launch this lead. Idempotent: an already launched lead stays launched.',
     idempotent: true,
@@ -355,7 +355,7 @@ export const markLeadInterestedInCampaignAction = createAction({
   displayName: 'Mark Lead Interested in Campaign',
   description: 'Marks a lead as interested in one campaign.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Marks a lead (lead ID or email) as interested in one campaign. Returns the updated lead. Idempotent.',
     idempotent: true,
   },
@@ -377,7 +377,7 @@ export const markLeadNotInterestedInCampaignAction = createAction({
   displayName: 'Mark Lead Not Interested in Campaign',
   description: 'Marks a lead as not interested in one campaign.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Marks a lead (lead ID or email) as not interested in one campaign. Returns the updated lead. Idempotent.',
     idempotent: true,
   },
@@ -399,7 +399,7 @@ export const updateLeadVariablesAction = createAction({
   displayName: 'Update Lead Variables',
   description: 'Updates values of existing custom variables on a lead.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets new values for custom variables that already exist on a lead (lea_...). Pass name/value pairs; values are sent in the request body. Use Add Custom Variables on Lead to create new names. company-prefixed names change the shared company record. Idempotent.',
     idempotent: true,
@@ -430,7 +430,7 @@ export const eraseLeadVariablesAction = createAction({
   displayName: 'Erase Lead Variables',
   description: 'Erases the values of custom variables on a lead.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Erases the values of the named custom variables on a lead (lea_...); the variable names stay. Erased values cannot be recovered. companyDomain cannot be erased. Idempotent.',
     idempotent: true,

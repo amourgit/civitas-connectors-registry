@@ -12,7 +12,7 @@ export const moderateText = createAction({
 	displayName: 'Moderate Text',
 	description: 'Check one or more texts for harmful content.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Classifies one or more plain texts against Mistral’s moderation categories (sexual, hate, violence, self-harm, PII and more) and returns per-text flags and scores plus the list of flagged categories. Use this for standalone text; use Moderate Chat when the content is a conversation so the assistant turn is judged in context. Read-only; safe to retry.',
 		idempotent: true,

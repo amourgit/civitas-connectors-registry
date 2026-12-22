@@ -13,7 +13,7 @@ export const updateCollectionFieldAction = createAction({
 	description: "Updates a collection field's name, help text or required flag.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Changes a custom field's name, help text or required flag; only the values given are changed and the type cannot change. Get the collection id from List Collections and the field id from Get Collection.",
 		idempotent: true,

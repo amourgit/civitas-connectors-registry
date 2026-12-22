@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { ActualBudgetError, withBudget } from './client';
 
-export const actualBudgetAuth = PieceAuth.CustomAuth({
+export const actualBudgetAuth = ConnectorAuth.CustomAuth({
   description: `Connect to your self-hosted Actual Budget server (version 26.x recommended; the piece uses the official @actual-app/api 26.10.0, and very old servers may refuse it).
 1. **Server URL**: the address you open Actual on, e.g. \`https://actual.example.com\` or \`http://localhost:5006\`.
 2. **Password**: the server password you log in to Actual with.
@@ -14,17 +14,17 @@ export const actualBudgetAuth = PieceAuth.CustomAuth({
         'The URL of your Actual server, e.g. https://actual.example.com',
       required: true,
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       description: 'The password you use to log in to the server',
       required: true,
     }),
-    sync_id: PieceAuth.SecretText({
+    sync_id: ConnectorAuth.SecretText({
       displayName: 'Sync ID',
       description: 'Settings → Show advanced settings → Sync ID',
       required: true,
     }),
-    encryption_password: PieceAuth.SecretText({
+    encryption_password: ConnectorAuth.SecretText({
       displayName: 'End-to-end encryption password',
       description: 'Only if end-to-end encryption is turned on for this budget',
       required: false,

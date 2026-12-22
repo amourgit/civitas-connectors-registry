@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const productboardAuth = PieceAuth.SecretText({
+export const productboardAuth = ConnectorAuth.SecretText({
     displayName: 'API Key',
     description: `Your Productboard API Key.
 

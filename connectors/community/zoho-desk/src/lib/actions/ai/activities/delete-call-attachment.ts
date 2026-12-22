@@ -13,7 +13,7 @@ export const zohoDeskDeleteCallAttachmentAction = createAction({
 	description: 'Deletes a file attached to a call.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one file attached to a call (attachment ID from Upload Call Attachment or Get Call).',
 		idempotent: false,

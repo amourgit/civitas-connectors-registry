@@ -10,7 +10,7 @@ export const addEmail = createAction({
   displayName: 'Add Sending Account to Campaign',
   description: 'Lets a campaign send from one of your connected email accounts.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Attaches a sending email address to a specific ReachInbox campaign so that account is used for outreach. Use to assign which connected mailbox a campaign sends from. Requires both a campaign id and the email address.',
     idempotent: false,

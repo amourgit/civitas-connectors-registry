@@ -11,7 +11,7 @@ export const archiveGroupAction = createAction({
   displayName: 'Archive Group',
   description: 'Archives a group and its items.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Archive a monday.com group, hiding it and its items from the board while keeping them restorable from the board archive in the monday.com UI. Prefer this over Delete Group when the items may be needed later. Archiving an already-archived group has no further effect.',
     idempotent: true,

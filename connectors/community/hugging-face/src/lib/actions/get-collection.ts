@@ -11,7 +11,7 @@ export const getCollection = createAction({
   displayName: 'Get Collection',
   description: 'Get one Hugging Face collection with all of its items.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns one Hugging Face collection by its slug: title, description, owner, visibility, upvotes and every item (models, datasets, Spaces, papers or nested collections) with its type, ID and note. Get the slug from List Collections or the collection URL. Read-only and safe to retry.",
     idempotent: true,

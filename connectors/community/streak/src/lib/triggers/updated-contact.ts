@@ -5,7 +5,7 @@ export const updatedContactTrigger = createTeamWebhookTrigger({
   name: 'updated_contact',
   displayName: 'Updated Contact',
   description: 'Triggers when a contact in the selected team is updated.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an existing person contact in the selected team is updated, representing a change to that individual\'s details in the team\'s shared CRM.',
   },

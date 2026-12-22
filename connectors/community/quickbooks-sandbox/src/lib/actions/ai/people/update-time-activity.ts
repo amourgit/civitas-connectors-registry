@@ -13,7 +13,7 @@ export const updateTimeActivityAction = createAction({
 	description: 'Changes fields of an existing time activity.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes the fields you set on one time activity: reads it, applies your changes and sends the whole record back, so unset fields keep their values. Get the id from List Time Activities.',
 		idempotent: true,

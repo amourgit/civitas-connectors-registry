@@ -16,7 +16,7 @@ export const stripeSearchPrices = createAction({
   displayName: 'Search Prices (Agent)',
   description: 'Search prices with a Stripe search query.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Searches prices using the Stripe Search Query Language (e.g. \"active:'true' AND currency:'usd'\"). Use for metadata/attribute matching; use List Prices for simple paging or Get Price when you have the price_ ID. Read-only and idempotent.",
     idempotent: true,

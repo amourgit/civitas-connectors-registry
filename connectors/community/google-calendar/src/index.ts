@@ -1,8 +1,8 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import {
-  createPiece,
+  createConnector,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createEvent } from './lib/actions/create-event';
 import { createQuickCalendarEvent } from './lib/actions/create-quick-event';
 import { deleteEventAction } from './lib/actions/delete-event.action';
@@ -38,10 +38,9 @@ import { newCalendar } from './lib/triggers/new-calendar';
 
 export { googleCalendarAuth, getAccessToken, GoogleCalendarAuthValue, createGoogleClient } from './lib/common';
 
-export const googleCalendar = createPiece({
-  minimumSupportedRelease: '0.88.2',
+export const googleCalendar = createConnector({
   logoUrl: 'https://cdn.activepieces.com/pieces/google-calendar.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   displayName: 'Google Calendar',
   description: 'Get organized and stay on schedule',
 

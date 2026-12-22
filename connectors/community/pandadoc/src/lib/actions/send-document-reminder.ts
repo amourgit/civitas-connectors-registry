@@ -12,7 +12,7 @@ export const sendDocumentReminder = createAction({
   displayName: 'Send Document Reminder',
   description: 'Emails a reminder to recipients who have not yet completed a sent document.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Send a manual reminder email for a sent PandaDoc document. With no recipient IDs it reminds every recipient who has not finished; otherwise only the listed recipient IDs (from Get Document). Per-recipient results tell you who was reminded. Not idempotent: each call emails again.',
     idempotent: false,

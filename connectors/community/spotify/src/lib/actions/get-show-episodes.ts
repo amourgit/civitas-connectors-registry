@@ -10,7 +10,7 @@ export default createAction({
   displayName: 'Get Show Episodes',
   description: 'Lists the episodes of a podcast show',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the episodes of one podcast show (ID, spotify:show: URI or open.spotify.com link), newest first. By default returns one page (limit up to 50, offset); enable All to page through every episode (up to 5,000). Read-only and repeatable.',
     idempotent: true,
   },

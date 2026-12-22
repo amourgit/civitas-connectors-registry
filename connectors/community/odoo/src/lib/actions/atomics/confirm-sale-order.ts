@@ -14,7 +14,7 @@ export const odooConfirmSaleOrder = createAction({
   displayName: 'Confirm Quotation',
   description: 'Confirm an Odoo quotation into a sales order.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Confirms one Odoo quotation into a sales order (action_confirm), which can create deliveries and lock pricing. Only draft or sent quotations can be confirmed. Needs the Sales app. Not idempotent: a second call fails because the order is no longer a quotation.',
     idempotent: false,

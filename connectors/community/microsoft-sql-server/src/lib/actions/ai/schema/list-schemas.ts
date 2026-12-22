@@ -11,7 +11,7 @@ export const listSchemas = createAction({
   description: 'Lists the schemas in the connection database.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the user schemas in the connection database with their owner and how many tables and views each holds, and flags the connection user\'s default schema (used when an action\'s Schema is left empty). System and fixed-role schemas are left out. Read-only.',
     idempotent: true,
   },

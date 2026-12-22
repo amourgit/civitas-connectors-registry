@@ -12,7 +12,7 @@ export const updateMeetingTitleAction = createAction({
   displayName: 'Update Meeting Title',
   description: 'Renames a meeting.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames one Fireflies meeting. The title must be 5 to 256 characters. Fireflies only allows team admins to do this. Setting the same title again changes nothing, so it is safe to retry.',
     idempotent: true,

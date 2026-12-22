@@ -15,7 +15,7 @@ export default createAction({
   displayName: 'Update Playlist Details',
   description: 'Changes the name, description, visibility or collaboration setting of a playlist',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: "Changes a playlist's name, description, public or collaborative setting. Only the fields you pass are changed (an empty description clears it); leave public and collaborative out to keep their current values (pass 'yes' or 'no' to change them). A collaborative playlist must be private. Get the playlist id from Get Playlists. Idempotent: the same values leave the playlist in the same state. Spotify's own reads may still report public: true for a playlist that was set private, so do not use a follow-up read to confirm visibility.",
     idempotent: true,
   },

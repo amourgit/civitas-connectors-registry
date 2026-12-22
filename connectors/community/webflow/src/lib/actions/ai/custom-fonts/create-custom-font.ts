@@ -14,7 +14,7 @@ export const createCustomFontAction = createAction({
 	description: 'Uploads a font file as a custom font on a site.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a custom font on a site from a font file (woff2, woff, ttf or otf): creates the font record, then uploads the file to Webflow storage. If the upload fails the font record still exists; the error gives its id so it can be removed with Delete Custom Font. Get the site id from List Sites.',
 		idempotent: false,

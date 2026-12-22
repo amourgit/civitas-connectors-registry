@@ -15,7 +15,7 @@ export const partnerReadAction = createAction({
   displayName: 'Resources - Partners - Read',
   description: 'Get a partner.',
   audience: 'both',
-  aiMetadata: { description: 'Fetch a single AMPECO partner by its numeric ID. Read-only and idempotent; use when you already have the partner ID. To discover IDs or look up by country, regNo, or externalId, use the partners listing action.', idempotent: true },
+  usageHints: { description: 'Fetch a single AMPECO partner by its numeric ID. Read-only and idempotent; use when you already have the partner ID. To discover IDs or look up by country, regNo, or externalId, use the partners listing action.', idempotent: true },
   props: {
         
   partner: Property.Number({

@@ -13,7 +13,7 @@ export const updateInlineCommentAction = createAction({
 	description: 'Changes the body of an inline comment, or resolves or reopens it.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes the body of a Confluence inline comment and/or resolves or reopens it, keeping whatever you leave unset. Resolving applies to top-level inline comments, not replies. Idempotent: repeating the same change leaves the comment in the same state.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const getLinkedAccountContactAction = createAction({
   description: 'Gets one contact from a linked external account by its external id.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one contact from an external account linked to Podio (such as Google), by the provider\'s contact id. Needs a linked account with the "contacts" capability; its id comes from Get Linked Accounts, and the external contact id from Get Linked Account Contacts.',
     idempotent: true,

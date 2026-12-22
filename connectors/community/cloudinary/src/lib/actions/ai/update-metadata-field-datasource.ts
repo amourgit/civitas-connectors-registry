@@ -12,7 +12,7 @@ export const cloudinaryUpdateMetadataFieldDatasource = createAction({
   description: 'Adds or renames allowed values of an enum or set metadata field.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Upserts allowed values of an enum or set metadata field: a value with an existing external_id is renamed, a value with a new external_id is added; an empty external_id defaults to the value itself, so repeating the call does not create duplicates. Existing values not listed are kept. Returns the full value list.',
     idempotent: true,

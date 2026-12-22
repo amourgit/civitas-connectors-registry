@@ -17,7 +17,7 @@ export const shopifyAiUpdateProductVariants = createAction({
   displayName: 'Update Product Variants',
   description: 'Change the price, SKU, barcode, stock policy or option values of one or more variants of a product.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes one or many variants of the same product in one call; fields left empty are not sent and keep their values. All-or-nothing: if any variant is invalid, nothing is changed. Stock quantities are not changed here; use set_inventory_quantities or adjust_inventory_quantities. Variant ids come from list_product_variants. Re-running with the same values is safe.',
     idempotent: true,

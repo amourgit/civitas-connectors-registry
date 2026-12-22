@@ -15,7 +15,7 @@ export const createIssue = createAction({
   displayName: 'Create Issue',
   description: 'Raise an issue on a Ninety team issues list',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one Ninety issue on a team. A team is required, unlike a to-do, and short term issues go to the weekly list while long term ones go to the parking lot. Each call creates a new issue, so retries duplicate.',
     idempotent: false,

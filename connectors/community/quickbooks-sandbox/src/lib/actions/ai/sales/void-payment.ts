@@ -12,7 +12,7 @@ export const voidPaymentAction = createAction({
 	description: 'Voids a payment, keeping it on record with zero amounts.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Voids one payment: its amount becomes zero, it is unapplied from its invoices and stays on record marked Voided, unlike Delete Payment which removes it. Cannot be undone. Get the id from List Payments.',
 		idempotent: false,

@@ -1,14 +1,14 @@
-import { createAction, PieceAuth, Property } from '@civitas/connector-sdk';
+import { createAction, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { MEMPOOL_API_BASE_URL } from '../../common';
 
 export const getTransactionOutspends = createAction({
- auth:PieceAuth.None(),
+ auth:ConnectorAuth.None(),
   name: 'get_transaction_outspends',
   displayName: 'Get All Transaction Output Spend Statuses',
   description: 'Get the spending status of all outputs in a transaction',
   audience: 'both',
-  aiMetadata: { description: 'Check the spent/unspent status of every output of a transaction at once, by its transaction ID. Pick this to survey all outputs; use Get Transaction Output Spend Status to check a single output by index. Read-only.', idempotent: true },
+  usageHints: { description: 'Check the spent/unspent status of every output of a transaction at once, by its transaction ID. Pick this to survey all outputs; use Get Transaction Output Spend Status to check a single output by index. Read-only.', idempotent: true },
   // category: 'Transactions',
   props: {
     txid: Property.ShortText({

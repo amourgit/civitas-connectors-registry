@@ -13,7 +13,7 @@ export const getCustomObjectsAction = createAction({
 	description:
 		'Retrieves a custom object record by its record ID or, for single-instance objects, by the parent record ID.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Retrieves one record of a tenant-defined Workday custom object, addressed by the definition alias plus either the record ID or, for a single-instance object, the ID of the record it is attached to (e.g. the worker WID). Call List Custom Object Definitions (Batch) first to discover the alias, and use Get Business Object Details (Batch) for standard objects such as workers or job requisitions. Read-only and idempotent.',
 		idempotent: true,

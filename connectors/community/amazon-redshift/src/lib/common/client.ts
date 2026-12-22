@@ -1,4 +1,4 @@
-import { AppConnectionType, AuthValidationServerContext, ServerContext, tryCatch } from '@civitas/connector-sdk';
+import { CredentialType, ServerContext, tryCatch } from '@civitas/connector-sdk';
 import {
   CancelStatementCommand,
   DescribeStatementCommand,
@@ -17,7 +17,7 @@ async function runSql({ auth, server, sql, params = [] }: RunSqlParams & { auth:
   if (hasMultipleStatements({ sql })) {
     throw new Error('Run one SQL statement per step. Split the statements over several steps.');
   }
-  if (auth.type === AppConnectionType.OIDC) {
+  if (auth.type === CredentialType.OIDC) {
     return await runWithDataApi({ props: auth.props, server, sql, params });
   }
   return await runWithPg({ props: auth.props, sql, params });
@@ -199,11 +199,6 @@ function nonEmpty(value: string | undefined): string | undefined {
 }
 
 async function getTemporaryCredentials({ props, server }: { props: RedshiftIamProps; server: AnyServerContext }): Promise<TemporaryCredentials> {
-  const cacheKey = 'token' in server ? `${server.token}:${props.roleArn}:${props.region}` : undefined;
-  const cached = cacheKey ? credentialsCache.get(cacheKey) : undefined;
-  if (cached && cached.expiresAtMS - Date.now() > CREDENTIALS_EXPIRY_MARGIN_MS) {
-    return cached.credentials;
-  }
   const token = await resolveOidcToken({ server });
   const sts = new STSClient({
     region: props.region,
@@ -213,7 +208,7 @@ async function getTemporaryCredentials({ props, server }: { props: RedshiftIamPr
   const { Credentials } = await sts.send(
     new AssumeRoleWithWebIdentityCommand({
       RoleArn: props.roleArn.trim(),
-      RoleSessionName: 'activepieces-execution',
+      RoleSessionName: 'connector-execution',
       WebIdentityToken: token,
       DurationSeconds: STS_DURATION_SECONDS,
     }),
@@ -226,40 +221,14 @@ async function getTemporaryCredentials({ props, server }: { props: RedshiftIamPr
     secretAccessKey: Credentials.SecretAccessKey,
     sessionToken: Credentials.SessionToken,
   };
-  if (cacheKey) {
-    sweepExpiredCredentials();
-    credentialsCache.set(cacheKey, { credentials, expiresAtMS: Credentials.Expiration?.getTime() ?? Date.now() + STS_DURATION_SECONDS * 1000 });
-  }
   return credentials;
 }
 
 async function resolveOidcToken({ server }: { server: AnyServerContext }): Promise<string> {
-  if ('mintOidcToken' in server) {
+  if (server.mintOidcToken) {
     return await server.mintOidcToken({ audience: AWS_STS_AUDIENCE });
   }
-  const baseUrl = server.apiUrl.endsWith('/') ? server.apiUrl : `${server.apiUrl}/`;
-  const response = await fetch(`${baseUrl}v1/worker/oidc-token`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${server.token}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ audience: AWS_STS_AUDIENCE }),
-  });
-  if (!response.ok) {
-    throw new Error(`Failed to get an OIDC token: ${response.statusText}`);
-  }
-  const body: { token?: string } = await response.json();
-  if (!body.token) {
-    throw new Error('Failed to get an OIDC token: empty response.');
-  }
-  return body.token;
-}
-
-function sweepExpiredCredentials(): void {
-  const now = Date.now();
-  credentialsCache.forEach((value, key) => {
-    if (value.expiresAtMS <= now) {
-      credentialsCache.delete(key);
-    }
-  });
+  throw new Error("L'authentification OIDC est indisponible : l'hôte ne fournit pas de jeton d'identité (capacité identity:oidc).");
 }
 
 export const redshiftClient = { runSql };
@@ -278,10 +247,8 @@ const AWS_STS_AUDIENCE = 'sts.amazonaws.com';
 const STS_DURATION_SECONDS = 3600;
 const STS_REQUEST_TIMEOUT_MS = 10_000;
 const STS_CONNECT_TIMEOUT_MS = 5_000;
-const CREDENTIALS_EXPIRY_MARGIN_MS = 5 * 60 * 1000;
-const credentialsCache = new Map<string, CachedCredentials>();
 
-type AnyServerContext = ServerContext | AuthValidationServerContext;
+type AnyServerContext = ServerContext;
 
 type RunSqlParams = { sql: string; params?: unknown[] };
 
@@ -293,7 +260,3 @@ type TemporaryCredentials = {
   sessionToken: string | undefined;
 };
 
-type CachedCredentials = {
-  credentials: TemporaryCredentials;
-  expiresAtMS: number;
-};

@@ -1,19 +1,18 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createEvent } from './lib/actions/create_event';
 import { newReportingEvent } from './lib/trigger/new-reporting-event';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { customerIOCommon } from './lib/common';
 import { Buffer } from 'buffer';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { customerIOAuth } from './lib/auth';
 
-export const customerIo: any = createPiece({
+export const customerIo: any = createConnector({
   displayName: 'Customer.io',
   auth: customerIOAuth,
   description:
     'Create personalized journeys across all channels with our customer engagement platform.',
-  categories: [PieceCategory.MARKETING],
-  minimumSupportedRelease: '0.88.2',
+  categories: [ConnectorCategory.MARKETING],
   logoUrl: 'https://cdn.activepieces.com/pieces/customerio.png',
   authors: ['hamedsh', 'AbuAboud', 'AdamSelene'],
   actions: [

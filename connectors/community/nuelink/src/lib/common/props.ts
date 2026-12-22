@@ -1,4 +1,4 @@
-import { AppConnectionType, Property } from '@civitas/connector-sdk';
+import { CredentialType, Property } from '@civitas/connector-sdk';
 import { NuelinkAuthValue, nuelinkAuths } from '../auth';
 import { NuelinkApiError, nuelinkClient } from './client';
 
@@ -159,7 +159,7 @@ async function dropdownOptions({
   if (auth === undefined) {
     return { disabled: true, options: [], placeholder: 'Connect your Nuelink account first.' };
   }
-  if (auth.type !== AppConnectionType.CUSTOM_AUTH) {
+  if (auth.type !== CredentialType.CUSTOM_AUTH) {
     return { disabled: true, options: [], placeholder: 'This needs a Nuelink API Key connection. Automation tokens only work with Create Post.' };
   }
   const brandId = needsBrand ? brandIdOf({ value: brand }) : '';

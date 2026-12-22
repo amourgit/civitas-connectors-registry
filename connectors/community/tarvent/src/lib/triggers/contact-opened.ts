@@ -10,7 +10,7 @@ export const contactOpenedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Campaign Or Transactional Email Opened',
   description: 'Triggers when a campaign or transactional email is opened by a recipient.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a recipient opens a campaign or transactional email. Can be scoped by entity (campaign vs. transactional), by which campaign(s) qualify (any/all of the last 5, any within a recent window, or a specific campaign), and optionally by audience, group, or tag. Retried deliveries with the same event ID are ignored. Represents an open engagement event.',
   },
   type: TriggerStrategy.WEBHOOK,

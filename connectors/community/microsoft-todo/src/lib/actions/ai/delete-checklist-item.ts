@@ -13,7 +13,7 @@ export const microsoftTodoDeleteChecklistItemAction = createAction({
   description: 'Permanently delete a checklist item from a task.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently remove one checklist item (step) from a Microsoft To Do task; this cannot be undone. Get the ID from List Checklist Items; to just tick it off, use Update Checklist Item instead. A retry after success fails with not found.',
     idempotent: false,

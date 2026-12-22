@@ -11,7 +11,7 @@ export const listMailingLists = createAction({
   description: 'Lists the mailing lists in your Loops account.',
   audience: 'both',
   outputSchema: loopsSchemas.mailingLists,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Loops mailing lists with their ID, name, description and whether they are public. Use the IDs as keys of mailingLists in create_contact, update_contact or send_event. Loops returns every list at once; offset and limit page through that result. Read-only.',
     idempotent: true,

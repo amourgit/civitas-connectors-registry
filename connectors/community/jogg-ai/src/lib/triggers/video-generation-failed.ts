@@ -11,7 +11,7 @@ export const videoGenerationFailed = createTrigger({
   classification: 'READ',
   displayName: 'Video Generation Failed',
   description: 'Fires when video generation fails',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a JoggAI video generation job fails, delivering the affected project_id and an error message. Use to detect and handle failed avatar or template video generations.',
   },

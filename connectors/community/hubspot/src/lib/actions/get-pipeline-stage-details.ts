@@ -10,7 +10,7 @@ export const getPipelineStageDetailsAction = createAction({
 	displayName: 'Get Pipeline Stage Details',
 	description: 'Gets the details of a deal or ticket pipeline stage.',
 	audience: 'both',
-	aiMetadata: { description: 'Retrieves the configuration of a single pipeline stage (label, order, metadata) for a ticket or deal pipeline, given the object type, pipeline ID, and stage ID. Use to resolve or validate a stage ID before setting a deal or ticket stage. Read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'Retrieves the configuration of a single pipeline stage (label, order, metadata) for a ticket or deal pipeline, given the object type, pipeline ID, and stage ID. Use to resolve or validate a stage ID before setting a deal or ticket stage. Read-only and idempotent.', idempotent: true },
 	outputSchema: pipelineStageDetailsOutputSchema,
 	propertyGroups: [
 		{

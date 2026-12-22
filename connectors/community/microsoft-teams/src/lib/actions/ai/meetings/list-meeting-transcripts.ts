@@ -13,7 +13,7 @@ export const listMeetingTranscripts = createAction({
   audience: 'ai',
   outputSchema: microsoftTeamsListMeetingTranscriptsOutputSchema,
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the transcripts of one online meeting organized by the signed-in user, with each transcript ID and creation time. Takes the online meeting ID, not a join URL; read the text with Get Meeting Transcript Content.',
     idempotent: true,

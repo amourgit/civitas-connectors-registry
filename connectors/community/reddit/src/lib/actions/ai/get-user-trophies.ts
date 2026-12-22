@@ -13,7 +13,7 @@ export const redditGetUserTrophies = createAction({
   description: 'Lists the trophies shown on a user\'s profile.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists a user\'s profile trophies (e.g. account-age milestones, Verified Email), with name, description and grant time. Works for your own username too.',
     idempotent: true,

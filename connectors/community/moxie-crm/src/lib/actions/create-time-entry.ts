@@ -14,7 +14,7 @@ export const moxieCreateTimeEntryAction = createAction({
   displayName: 'Log Time',
   description: 'Log a time entry against a client, project and task.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Logs a Moxie time entry with client, project, task and user picked from lists. For agents use moxie_time_entry_create. Not idempotent: each run logs another entry.',
     idempotent: false,

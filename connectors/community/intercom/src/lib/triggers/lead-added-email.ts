@@ -9,7 +9,7 @@ export const leadAddedEmailTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Lead Added Email',
 	description: 'Triggers when a lead enters an email address.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a lead provides an email address in Intercom for the first time, capturing the moment an anonymous or partially identified lead becomes contactable by email. Outputs the lead contact object including the newly added email.',
 	},
 	props: {},

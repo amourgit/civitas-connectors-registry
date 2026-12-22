@@ -13,7 +13,7 @@ export const deleteCrawlAction = createAction({
 	description: 'Permanently deletes a crawl job and its stored pages.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a crawl job\'s stored pages; this cannot be undone. Get Crawl then returns the job with status "deleted" and no pages. Use Stop Crawl instead to only halt it.',
 		idempotent: false,

@@ -13,7 +13,7 @@ export const sendEphemeralPostAction = createAction({
   description: 'Shows a temporary message in a channel to one user only.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Shows a temporary message in a channel that only the target user sees; it is not stored and disappears on reload. Use Create Post for a normal message. Needs system admin permission. Not idempotent: each call shows another message.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const winOpportunityAction = createAction({
   displayName: 'Win Opportunity',
   description: 'Closes an opportunity as won and records the actual revenue.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Closes an open Dynamics 365 opportunity as won. Not idempotent: a closed opportunity cannot be closed again.',
     idempotent: false,

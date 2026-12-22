@@ -14,7 +14,7 @@ export const zohoDeskGetTicketCommentAction = createAction({
 	description: 'Gets one comment on a ticket.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one comment on a ticket, with its author, visibility and attachments.',
 		idempotent: true,
 	},

@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createTask } from './lib/actions/create-task';
 import { updateTask } from './lib/actions/update-task';
 import { completeTask } from './lib/actions/complete-task';
@@ -27,13 +27,12 @@ import { newProject } from './lib/triggers/new-project';
 import { niftyAuth } from './lib/auth';
 import { niftyClient } from './lib/common/client';
 
-export const nifty = createPiece({
+export const nifty = createConnector({
   displayName: 'Nifty',
   description: 'Project management made simple',
   auth: niftyAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/nifty.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ['kishanprmr', 'MoShizzle', 'abuaboud'],
   actions: [
     createTask,

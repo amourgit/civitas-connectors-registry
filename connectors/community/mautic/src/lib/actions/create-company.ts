@@ -8,7 +8,7 @@ export const createCompanyAction = createAction({
   auth: mauticAuth,
   description: 'Create a company in Mautic.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new company in Mautic from the provided field values (company name, address, custom fields, etc.). Use when adding an organization to Mautic; to modify an existing company use Update Company, and check Search Company first to avoid duplicates. Not idempotent: each call inserts a new company record.',
     idempotent: false,

@@ -14,7 +14,7 @@ export const zohoDeskListUsersAction = createAction({
 	description: 'Lists help-center users.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the end users of the help center (customer portal), optionally by status or a search term. Page with From and Limit.',
 		idempotent: true,

@@ -11,7 +11,7 @@ export const todoistListArchivedProjectsAction = createAction({
   displayName: 'List Archived Projects',
   description: 'List archived Todoist projects.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the archived (personal) Todoist projects with id and name. Use to find an archived project so you can restore it with Unarchive Project; for active projects use List Projects instead. Read-only and idempotent.',
     idempotent: true,

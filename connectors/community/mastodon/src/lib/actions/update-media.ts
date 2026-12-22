@@ -11,7 +11,7 @@ export const updateMedia = createAction({
   displayName: 'Update Media',
   description: 'Change the alt text or focal point of an uploaded media file.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates the alt text and/or focal point of an uploaded media attachment before it is posted; only the fields you set are sent. Only works for media not yet attached to a status; to change media on a published post use Edit Status. Setting the same values again converges, so it is safe to retry.',
     idempotent: true,

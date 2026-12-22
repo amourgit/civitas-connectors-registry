@@ -14,7 +14,7 @@ export const discordGetUser = createAction({
   displayName: 'Get User',
   description: 'Fetch a global Discord user object by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a global Discord user by user ID (GET /users/{user_id}), returning username, global name, and avatar. This is the account-wide user object, distinct from the guild-scoped Get Member. Read-only and idempotent.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const deleteContact = createAction({
 	displayName: 'Delete Contact',
 	description: 'Permanently delete a contact from Brevo.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a Brevo contact identified by email, phone number, contact id, external id, WhatsApp id or landline number. This removes the contact record entirely and cannot be undone; prefer unsubscribe_contact when the intent is only to stop sending, not to erase the record. Not idempotent — retrying after a successful delete returns a 404 for the now-missing contact.',
 		idempotent: false,

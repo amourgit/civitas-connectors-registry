@@ -18,7 +18,7 @@ export function describeRecordTriggerBehaviour({ name, hooks, tableName, isNewTr
 
     async function enable() {
         const store = memoryStore()
-        await hooks.onEnable({ store, isRepublish: false })
+        await hooks.onEnable({ store, isResubscribe: false })
         advance({ ms: 1000 })
         return store
     }
@@ -46,7 +46,7 @@ export function describeRecordTriggerBehaviour({ name, hooks, tableName, isNewTr
             const first = addRow({})
             expect(await poll({ store })).toEqual([first])
             expect(await poll({ store })).toEqual([])
-            await hooks.onEnable({ store, isRepublish: true })
+            await hooks.onEnable({ store, isResubscribe: true })
             expect(await poll({ store })).toEqual([])
             const second = addRow({})
             expect(await poll({ store })).toEqual([second])
@@ -146,7 +146,7 @@ export function describeRecordTriggerBehaviour({ name, hooks, tableName, isNewTr
 }
 
 export type TriggerHooks = {
-    onEnable: (params: { store: Store, isRepublish: boolean }) => Promise<unknown>
+    onEnable: (params: { store: Store, isResubscribe: boolean }) => Promise<unknown>
     run: (params: { store: Store }) => Promise<unknown[]>
     test: (params: { store: Store }) => Promise<unknown[]>
 }

@@ -14,7 +14,7 @@ export const updateCreditNoteAction = createAction({
 	description: 'Changes the details or line items of a credit note.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes a credit note. Fields left empty keep their current value; Line Items, when given, replace all current lines (pass Line Item ID to keep an existing line). Use List Credit Notes to find the ID.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const markAllThreadsReadAction = createAction({
   description: 'Marks every thread a user follows in a team as read.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks every thread a user follows in a team as read; pass "me" for the connected account. Use Mark Thread Read for a single thread.',
     idempotent: true,

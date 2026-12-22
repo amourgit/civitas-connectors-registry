@@ -11,7 +11,7 @@ export const renameChannelAction = createAction({
   displayName: 'Rename Channel',
   description: 'Renames a channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Rename a channel to a new name. Idempotent: re-running with the same name leaves the channel in the same final state. Slack normalizes the name (lowercased, spaces become hyphens). The bot must have permission to manage the channel.',
     idempotent: true,

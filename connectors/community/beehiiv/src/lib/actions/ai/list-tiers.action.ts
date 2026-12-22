@@ -11,7 +11,7 @@ export const listTiersAiAction = createAction({
 	displayName: 'List Tiers',
 	description: 'Lists the subscription tiers of a publication.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the free and paid subscription tiers of a beehiiv publication, optionally with prices. Use the IDs as Premium Tier IDs in Create or Update Subscription (AI). Paid tiers exist only when the publication sells subscriptions. Read-only.',
 		idempotent: true,

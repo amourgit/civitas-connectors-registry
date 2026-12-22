@@ -19,7 +19,7 @@ export const deleteUserAction = createAction({
   displayName: 'Delete User',
   description: 'Delete a user from your Zendesk account.',
   audience: 'human',
-  aiMetadata: { description: 'Soft-deletes a user identified by user ID from the Zendesk account; deleted users are not recoverable in the UI (use a permanent/GDPR erasure endpoint for full removal). Use to offboard or remove an account. Requires the confirmation checkbox to be set, and the account owner or restricted users cannot be deleted. Idempotent in effect: once removed the user stays removed, though a repeat call on an already-deleted user returns a not-found error.', idempotent: true },
+  usageHints: { description: 'Soft-deletes a user identified by user ID from the Zendesk account; deleted users are not recoverable in the UI (use a permanent/GDPR erasure endpoint for full removal). Use to offboard or remove an account. Requires the confirmation checkbox to be set, and the account owner or restricted users cannot be deleted. Idempotent in effect: once removed the user stays removed, though a repeat call on an already-deleted user returns a not-found error.', idempotent: true },
   props: {
     user_id: userIdDropdown,
     confirmation: Property.Checkbox({

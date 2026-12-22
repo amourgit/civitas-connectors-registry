@@ -12,7 +12,7 @@ export const customerAddressUpdated = createTrigger({
   classification: 'READ',
   displayName: 'Customer Address Updated',
   description: 'Triggers when a new customer address is updated',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an existing customer address is updated in the BigCommerce store. The event identifies the affected customer.',
   },

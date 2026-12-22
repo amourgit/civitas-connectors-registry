@@ -13,7 +13,7 @@ export const getPostEditHistoryAction = createAction({
   description: 'Lists the previous versions of an edited post.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the past versions of a post the connected user wrote, each with its own ID to pass to Restore Post Version. Only the author can read it.',
     idempotent: true,

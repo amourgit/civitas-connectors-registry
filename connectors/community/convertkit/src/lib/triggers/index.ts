@@ -23,7 +23,7 @@ export const addTag = createTrigger({
   classification: 'READ',
   displayName: 'Tag Added To Subscriber',
   description: 'Fires when a tag is added to a subscriber.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when the selected tag is added to a subscriber in ConvertKit (Kit), via webhook. Returns the tagged subscriber record; use it to react to segmentation changes such as enrolling the subscriber elsewhere or syncing the tag to another system.',
   },
@@ -70,7 +70,7 @@ export const removeTag = createTrigger({
   classification: 'READ',
   displayName: 'Tag Removed From Subscriber',
   description: 'Fires when a tag is removed from a subscriber.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when the selected tag is removed from a subscriber in ConvertKit (Kit), via webhook. Returns the affected subscriber record; useful for reversing automations or updating external systems when a subscriber leaves a segment.',
   },
@@ -117,7 +117,7 @@ export const subscriberActivated = createTrigger({
   classification: 'READ',
   displayName: 'Subscriber Activated',
   description: 'Fires when a subscriber confirms their subscription.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a subscriber becomes active in ConvertKit (Kit), i.e. they confirm their subscription (double opt-in), via webhook. Returns the activated subscriber record; use it to welcome new confirmed subscribers or add them to downstream systems.',
   },
@@ -159,7 +159,7 @@ export const subscriberUnsubscribed = createTrigger({
   classification: 'READ',
   displayName: 'Subscriber Unsubscribed',
   description: 'Fires when a subscriber unsubscribes.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a subscriber unsubscribes from the ConvertKit (Kit) account, via webhook. Returns the unsubscribed subscriber record; use it to suppress the contact in other tools or record the opt-out.',
   },
@@ -201,7 +201,7 @@ export const subscriberBounced = createTrigger({
   classification: 'READ',
   displayName: 'Subscriber Bounced',
   description: 'Fires when an email to a subscriber bounces.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fires when an email sent to a subscriber bounces in ConvertKit (Kit), marking the subscriber as bounced, via webhook. Returns the bounced subscriber record; use it to clean lists or flag invalid email addresses.",
   },
@@ -246,7 +246,7 @@ export const subscriberComplained = createTrigger({
   classification: 'READ',
   displayName: 'Subscriber Complained',
   description: 'Fires when a subscriber marks an email as spam.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a subscriber marks an email as spam, putting them in the complained state in ConvertKit (Kit), via webhook. Returns the complaining subscriber record; use it to suppress the contact and protect sender reputation.',
   },
@@ -288,7 +288,7 @@ export const formSubscribed = createTrigger({
   classification: 'READ',
   displayName: 'New Form Subscriber',
   description: 'Fires when someone subscribes through a form.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when someone subscribes through the selected ConvertKit (Kit) form, via webhook. Returns the new subscriber record; use it to start onboarding sequences or sync new sign-ups to a CRM.',
   },
@@ -335,7 +335,7 @@ export const sequenceSubscribed = createTrigger({
   classification: 'READ',
   displayName: 'New Sequence Subscriber',
   description: 'Fires when someone is added to a sequence.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a subscriber is added to the selected email sequence (course) in ConvertKit (Kit), via webhook. Returns the enrolled subscriber record; use it to track enrollments or mirror them in other systems.',
   },
@@ -382,7 +382,7 @@ export const sequenceCompleted = createTrigger({
   classification: 'READ',
   displayName: 'Sequence Completed',
   description: 'Fires when a subscriber finishes a sequence.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a subscriber finishes the last email of the selected sequence (course) in ConvertKit (Kit), via webhook. Returns the subscriber record; use it to follow up after a course ends, e.g. with an offer or a next sequence.',
   },
@@ -429,7 +429,7 @@ export const linkClicked = createTrigger({
   classification: 'READ',
   displayName: 'Link Clicked',
   description: 'Fires when a subscriber clicks a link in an email.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a subscriber clicks the specified link URL in a ConvertKit (Kit) email, via webhook. Returns the clicking subscriber record; use it to score engagement or trigger interest-based follow-ups.',
   },
@@ -477,7 +477,7 @@ export const productPurchased = createTrigger({
   classification: 'READ',
   displayName: 'Product Purchased',
   description: 'Fires when a subscriber buys a specific product.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a subscriber purchases the selected ConvertKit (Kit) Commerce product, via webhook. Returns the purchasing subscriber record; use it to deliver the product, tag buyers, or record the sale elsewhere.',
   },
@@ -523,7 +523,7 @@ export const purchaseCreated = createTrigger({
   classification: 'READ',
   displayName: 'New Purchase',
   description: 'Fires on any new purchase.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when any new purchase record is created in the ConvertKit (Kit) account (across all products), via webhook. Returns the subscriber associated with the purchase; use it for account-wide sales notifications or bookkeeping.',
   },

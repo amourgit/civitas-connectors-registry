@@ -12,7 +12,7 @@ export const deletePurchaseAction = createAction({
 	description: 'Permanently deletes a purchase.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one purchase; it cannot be restored. Reads the latest SyncToken first. Get the id from List Purchases.',
 		idempotent: false,

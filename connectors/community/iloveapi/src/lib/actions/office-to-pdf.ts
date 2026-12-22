@@ -13,7 +13,7 @@ export const officeToPdfAction = createAction({
     'Convert Office documents (DOCX, XLSX, PPTX, ODT, etc.) to PDF.',
   audience: 'both',
   outputSchema: iloveSchemas.toolResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Convert a single Office document (DOCX, XLSX, PPTX, ODT, ODS, ODP, RTF, or TXT) into a PDF. Use this when the source is an Office/text file; for images use JPG to PDF and for web pages use HTML to PDF. Each run produces a new converted file.',
     idempotent: false,

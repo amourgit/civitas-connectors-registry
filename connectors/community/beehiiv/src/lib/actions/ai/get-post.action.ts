@@ -11,7 +11,7 @@ export const getPostAiAction = createAction({
 	displayName: 'Get Post',
 	description: 'Gets one post, optionally with stats and rendered content.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one beehiiv post by Post ID (from "List Posts"), optionally with email/web stats and the rendered HTML (free web, email or RSS; premium web or email). Rendered content can be large; request only what you need. Read-only.',
 		idempotent: true,

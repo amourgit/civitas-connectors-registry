@@ -13,7 +13,7 @@ export const mauticListPointGroupsAction = createAction({
 	description: 'Lists Mautic point groups.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists point groups, which keep separate scores per contact. Needs Mautic 5.1 or later. Page with Start and Limit; the response has the total count.',
 		idempotent: true,

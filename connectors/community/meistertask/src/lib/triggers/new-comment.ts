@@ -1,8 +1,8 @@
 import {
   createTrigger,
   TriggerStrategy,
-  PiecePropValueSchema,
-  AppConnectionValueForAuthProperty,
+  ConnectorPropValueSchema,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -19,7 +19,7 @@ const getToken = (auth: any): string => {
 };
 
 const newCommentPolling: Polling<
-  AppConnectionValueForAuthProperty<typeof meistertaskAuth>,
+  CredentialValueForAuthProperty<typeof meistertaskAuth>,
   { task_id: unknown }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -46,7 +46,7 @@ export const newComment = createTrigger({
   classification: 'READ',
   displayName: 'New Comment',
   description: 'Triggers when a new comment is created on a task.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new comment is posted on the selected MeisterTask task. Represents a discussion message added to that specific task.',
   },
   props: {

@@ -12,7 +12,7 @@ export const cancelAgentRunAction = createAction({
   description:
     'Cancels a queued or running Exa Agent run right away. The run returns no results, and usage so far is still billed.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Cancels a queued or running Exa Agent run immediately, discarding its results; usage accrued before the cancel is still billed. Use to stop spend on a run that is no longer needed; to read a finished run use exa_get_agent_run instead. Safe to retry: a run that already finished is returned unchanged.',
     idempotent: true,

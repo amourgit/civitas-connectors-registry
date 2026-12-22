@@ -12,7 +12,7 @@ export const getDubbedFile = createAction({
   description: 'Download the dubbed audio or video',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Downloads the finished dub for one language as a file. Only works once Get Dubbing reports status dubbed.',
     idempotent: true,
   },

@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { sendMessage } from './lib/actions/send-message';
 import { createContact } from './lib/actions/create-contact';
 import { updateContact } from './lib/actions/update-contact';
@@ -10,10 +10,9 @@ import { incomingCallCompleted } from './lib/triggers/incoming-call-completed';
 import { incomingMessageReceived } from './lib/triggers/incoming-message-received';
 import { openPhoneAuth } from './lib/auth';
 
-export const openPhone = createPiece({
+export const openPhone = createConnector({
   displayName: 'OpenPhone',
   auth: openPhoneAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/open-phone.png',
   authors: ['Ani-4x', 'onyedikachi-david'],
   actions: [sendMessage, createContact, updateContact, getCallSummary],

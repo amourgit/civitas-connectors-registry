@@ -21,7 +21,7 @@ export const createCouponAction = createAction({
   description:
     'Creates a discount coupon customers type at checkout. The expiry date must be at least one day after today in store time. The Salla app needs the Marketing scope.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one Salla coupon with a code, a percentage or fixed discount and an expiry date, plus optional limits and the products, categories, customer groups and payment methods it applies to. Use Find Coupons first to check the code is not taken. The expiry must be at least one day after today (Asia/Riyadh); each call creates a coupon, so a retry fails on the taken code or duplicates it.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const addContactsToListAiAction = createAction({
   displayName: 'Add Contacts to Lists',
   description: 'Adds contacts to lists.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds up to 500 existing Constant Contact contacts to up to 50 lists in one background activity, waits up to about 12 seconds and returns its state (use Get Activity Status if still processing). Does not change email permission. Fails when the activity reports errors. status.items_total_count 0 means nothing changed: the contacts were already in that state, or the IDs do not exist; check with Get Contact.',
     idempotent: true,

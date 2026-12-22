@@ -16,7 +16,7 @@ export const calendarEventChanged = createTrigger({
   classification: 'READ',
   displayName: 'New or Updated Event',
   description: 'Triggers when an event is added or updated',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an event in the selected calendar is created or modified, checked by polling the last-updated time. Each fired item is the affected event; every saved change fires once. Deleted or cancelled events do not fire (use Event Cancelled for those). Can optionally expand recurring events so every occurrence fires separately.',
   },
@@ -92,7 +92,7 @@ export const calendarEventChanged = createTrigger({
       store: context.store,
       storeKey: CHECKPOINT_STORE_KEY,
       watchKey: buildWatchKey({ propsValue: context.propsValue }),
-      isRepublish: context.isRepublish,
+      isResubscribe: context.isResubscribe,
       triggerName: TRIGGER_NAME,
     });
   },

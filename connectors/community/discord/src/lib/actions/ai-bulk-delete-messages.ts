@@ -14,7 +14,7 @@ export const discordBulkDeleteMessages = createAction({
   displayName: 'Bulk Delete Messages',
   description: 'Delete 2-100 recent messages from a channel in one call.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes 2-100 messages in one batch by channel ID (POST /channels/{channel_id}/messages/bulk-delete). All target messages must be newer than 14 days. Not idempotent: a re-run with the same IDs fails because the messages are already gone. Requires the bot to have Manage Messages permission.',
     idempotent: false,

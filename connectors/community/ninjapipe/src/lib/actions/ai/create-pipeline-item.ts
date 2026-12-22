@@ -14,7 +14,7 @@ export const aiCreatePipelineItem = createAction({
   displayName: 'Create Pipeline Item',
   description: 'Adds an item (card) to a pipeline stage.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Add an item (card) to a NinjaPipe pipeline: pipeline_id and stage_id come from ai_list_pipelines. Optional value, priority (low, medium, high), assigned_to (account_id), due_date (YYYY-MM-DD), email, phone and company name. Not idempotent: each call adds another card.',
     idempotent: false,

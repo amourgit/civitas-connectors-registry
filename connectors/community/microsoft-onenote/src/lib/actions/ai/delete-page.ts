@@ -13,7 +13,7 @@ export const deletePageAction = createAction({
   description: 'Deletes a OneNote page.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Permanently deletes a OneNote page (ID from List Pages). It goes to the notebook's recycle bin in the OneNote apps but can't be restored through this connection. A second call for the same page fails with not found.",
     idempotent: false,

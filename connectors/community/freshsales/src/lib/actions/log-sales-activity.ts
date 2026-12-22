@@ -13,7 +13,7 @@ export const logSalesActivity = createAction({
   description: 'Log a call, meeting or other sales activity',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Logs a Freshsales sales activity (type from List Field Options with sales_activity_types) on a contact, account or deal, with start and end time and owner. Returns the activity with its ID. Not idempotent: each call logs another activity.',
     idempotent: false,

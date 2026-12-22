@@ -11,7 +11,7 @@ export const createSite = createAction({
   description: 'Create a new site in Fathom. Needs an API token with full (Admin) access.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new Fathom Analytics site with a name and optional sharing setting (none, private with a password, or public), timezone and multi-domain mode. Returns the new site with its site ID, which the tracking script and other actions use. Needs a full-access token; fails at the account\'s site limit. Not idempotent: every call creates another site, even with the same name.',
     idempotent: false,

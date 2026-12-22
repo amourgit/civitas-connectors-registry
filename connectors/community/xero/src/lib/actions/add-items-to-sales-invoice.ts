@@ -16,7 +16,7 @@ export const xeroAddItemsToSalesInvoice = createAction({
   displayName: 'Add Items to Sales Invoice',
   description: 'Adds line items to an existing sales invoice.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Append new line items to an existing ACCREC sales invoice, preserving its current lines (the action fetches the invoice and merges). Pick this to add charges to an invoice without touching existing lines; to edit or replace existing lines use Update Sales Invoice instead. Not idempotent: re-running appends the same items again. AUTHORISED invoices require the allow-authorised flag.',
     idempotent: false,

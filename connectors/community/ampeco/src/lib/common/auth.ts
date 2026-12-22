@@ -1,6 +1,6 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
-export const ampecoAuth = PieceAuth.CustomAuth({
+export const ampecoAuth = ConnectorAuth.CustomAuth({
     description: 'Ampeco Platform',
     required: true,
     props: {
@@ -8,7 +8,7 @@ export const ampecoAuth = PieceAuth.CustomAuth({
             displayName: 'Base URL',
             required: true,
         }),
-        token: PieceAuth.SecretText({
+        token: ConnectorAuth.SecretText({
             displayName: 'API Token',
             required: true,
             description:`Navigate to the API Access Tokens menu within your account.Click the Create API Access Token button to initiate the token creation process.`

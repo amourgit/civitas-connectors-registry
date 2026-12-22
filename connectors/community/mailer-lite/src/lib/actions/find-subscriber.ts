@@ -10,7 +10,7 @@ export const findSubscriberAction = createAction({
 	displayName: 'Find Subscriber',
 	description: 'Find a subscriber by email or ID.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Look up a single MailerLite subscriber by their email address or subscriber ID. Use this to resolve a contact to their record (status, fields, groups) before updating or segmenting them. Read-only and idempotent.',
 		idempotent: true,

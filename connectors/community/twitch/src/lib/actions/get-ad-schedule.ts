@@ -10,7 +10,7 @@ export const getAdSchedule = createAction({
   description: 'Get the ad schedule of your channel.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get the ad schedule of the connected account\'s own Twitch channel. Requires channel:read:ads. Works on any channel, but only Affiliates and Partners have real ad data. Returns next_ad_at, last_ad_at and snooze_refresh_at as ISO 8601 strings, or null when there is none (Twitch sends 0), duration (seconds), preroll_free_time (seconds), snooze_count (snoozes left) and snooze_refresh_at.',
     idempotent: true,

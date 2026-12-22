@@ -13,7 +13,7 @@ export const zohoBookingsListResourcesAction = createAction({
 	description: 'List bookable resources, such as rooms or equipment.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List bookable resources (rooms, equipment) with their IDs and names, optionally narrowed to one resource or to those assigned to a service. Resource IDs are needed by Book Appointment and Get Available Slots.',
 		idempotent: true,

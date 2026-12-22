@@ -16,7 +16,7 @@ export const subscriberUnsubscribedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Subscriber Unsubscribed',
   description: 'Triggered when a subscriber unsubscribes from a list',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a contact unsubscribes from the specified Campaign Monitor list under a client, via a Deactivate webhook event with an Unsubscribed state, and reports the affected subscriber and their details.',
   },

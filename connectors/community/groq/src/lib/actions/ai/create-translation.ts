@@ -14,7 +14,7 @@ export const createTranslationAction = createAction({
   description: 'Turn speech in any language into English text.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Translates the speech in an audio file or URL into English text, with Whisper (whisper-large-v3; the turbo model cannot translate). Use Create Transcription to keep the spoken language. Give exactly one of Audio File and Audio URL; verbose_json adds language, duration and segment timings.',
     idempotent: false,

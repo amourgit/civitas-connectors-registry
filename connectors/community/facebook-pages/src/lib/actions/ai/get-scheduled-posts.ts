@@ -11,7 +11,7 @@ export const getScheduledPostsAction = createAction({
   displayName: 'Get Scheduled Posts',
   description: 'Lists the scheduled, not yet published posts of a Facebook Page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the posts on a Facebook Page that are scheduled but not yet published, with each post ID, message, created time and scheduled publish time. Use the IDs with Publish Scheduled Post, Reschedule Post or Delete Post. Paginated with After Cursor. Read-only.',
     idempotent: true,

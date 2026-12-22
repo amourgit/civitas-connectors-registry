@@ -11,7 +11,7 @@ export const getCustomerAction = createAction({
   displayName: 'Get Customer',
   description: 'Gets one customer by ID, with their order count, total spent, wallet balance and loyalty points if you want them.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Salla customer by numeric customer ID (for example 1227534533), with name, mobile, email, city and groups, plus order count, total spent, wallet balance and loyalty points when Include Stats is on. Use Find Customers or List Customers to look a customer up by name, mobile or email first. Read-only and safe to retry.',
     idempotent: true,

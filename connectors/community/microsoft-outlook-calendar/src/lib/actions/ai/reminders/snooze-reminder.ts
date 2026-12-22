@@ -13,7 +13,7 @@ export const outlookCalendarSnoozeReminderAction = createAction({
   description: 'Postpones the reminder of an event to a new time.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Postpones the reminder of an event in the signed-in user's calendar until the given time. The new time must be later than the current reminder time; an earlier one is accepted but ignored. Takes the event ID from List Reminders, List Events or Get Calendar View; use Dismiss Reminder to stop it instead.",
     idempotent: true,

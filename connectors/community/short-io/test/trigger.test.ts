@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { newLinkCreatedTrigger } from '../src/lib/triggers/new-link-created';
 import { DOMAIN_PROP, link, memoryStore, stubFetch } from './helpers';
-import { AppConnectionType, Store } from '@civitas/connector-sdk';
+import { CredentialType, Store } from '@civitas/connector-sdk';
 
 const OLD = '2026-09-01T00:00:00.000Z';
 
 function context(store: ReturnType<typeof memoryStore>): TriggerContext {
-  return { auth: { type: AppConnectionType.CUSTOM_AUTH, props: { apiKey: 'k' } }, propsValue: { domain: DOMAIN_PROP }, store };
+  return { auth: { type: CredentialType.CUSTOM_AUTH, props: { apiKey: 'k' } }, propsValue: { domain: DOMAIN_PROP }, store };
 }
 
 function events(value: unknown): Record<string, unknown>[] {
@@ -161,7 +161,7 @@ describe('new_link_created', () => {
 });
 
 type TriggerContext = {
-  auth: { type: AppConnectionType.CUSTOM_AUTH; props: { apiKey: string } };
+  auth: { type: CredentialType.CUSTOM_AUTH; props: { apiKey: string } };
   propsValue: { domain: string };
   store: Store;
 };

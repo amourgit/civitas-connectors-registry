@@ -10,7 +10,7 @@ export const aiListAbandonedCartsAction = createAction({
   displayName: 'List Abandoned Carts',
   description: 'Lists carts customers left without checking out.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Salla abandoned carts, optionally only one customer\'s or filtered by Salla\'s offset in minutes ("carts created within or before an offset time", exact direction unconfirmed), returning each cart with its id, total, checkout link, customer contact and product IDs. Use it to find carts to follow up on; call Get Abandoned Cart for one cart by id. Read only, so it sends no reminder; returns at most max_results carts (cap 200) and truncated=true when more exist.',
     idempotent: true,

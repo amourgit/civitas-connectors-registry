@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy, Property, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, Property, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { teamworkAuth } from '../common/auth';
 import { teamworkRequest } from '../common/client';
 import { HttpMethod } from '@civitas/connector-common';
@@ -8,7 +8,7 @@ export const newMessage = createTrigger({
 	classification: 'READ',
 	displayName: 'New Message',
 	description: 'Fires when a new message is posted (in project messages or discussions).',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a message is posted in Teamwork project messages or discussions (MESSAGE.CREATED webhook), optionally filtered to a single project. Each event represents one newly posted message.',
 	},
 	auth: teamworkAuth,

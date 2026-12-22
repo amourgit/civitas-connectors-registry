@@ -10,7 +10,7 @@ export const getGlobalChatBadges = createAction({
   description: 'List the chat badges available on every channel.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List Twitch global chat badges (staff, moderator, VIP, prime and so on). Returns badges[] where each item is a badge set with set_id and versions[] (id, title, description, image_url_1x/2x/4x, click_action, click_url).',
     idempotent: true,

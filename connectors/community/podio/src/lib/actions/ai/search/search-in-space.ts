@@ -14,7 +14,7 @@ export const searchInSpaceAction = createAction({
   description: 'Searches the items, statuses, files, profiles, apps and tasks of a workspace.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the items, statuses, files, profiles, apps and tasks of one Podio workspace, most recently updated first, up to 20 per call. Use Search In Space With Statuses to search only statuses. The space id comes from List Org Spaces or Get Space.',
     idempotent: true,

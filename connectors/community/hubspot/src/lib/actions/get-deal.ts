@@ -14,7 +14,7 @@ export const getDealAction = createAction({
 	displayName: 'Get Deal',
 	description: 'Gets a deal by its ID.',
 	audience: 'both',
-	aiMetadata: { description: 'Fetches a single deal by its HubSpot deal ID, returning default and any requested additional properties such as amount, stage, and close date. Use when you already have the deal ID. Read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'Fetches a single deal by its HubSpot deal ID, returning default and any requested additional properties such as amount, stage, and close date. Use when you already have the deal ID. Read-only and idempotent.', idempotent: true },
 	outputSchema: crmObjectOutputSchema,
 	propertyGroups: [
 		{

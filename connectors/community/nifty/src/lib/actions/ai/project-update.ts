@@ -10,7 +10,7 @@ export const niftyProjectUpdate = createAction({
   description: 'Updates a project by ID. Built for AI agents.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Updates a Nifty project's name, description, access level or default task view, or archives/unarchives it; only the fields you pass change. Archiving hides the project but keeps its tasks and is undone with unarchive. Nifty cannot blank a project description. Requires project_id and at least one change. Idempotent.",
     idempotent: true,

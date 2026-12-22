@@ -10,7 +10,7 @@ export const createWorkbook = createAction({
   displayName: 'Create Workbook',
   description: 'Create a new workbook in the root of the drive.',
   audience: 'both',
-  aiMetadata: { description: 'Create a new, empty .xlsx workbook file in OneDrive or a SharePoint document library. Use to provision a fresh spreadsheet before adding worksheets or data. Not idempotent — name conflicts are auto-renamed, so re-running produces an additional file rather than reusing an existing one.', idempotent: false },
+  usageHints: { description: 'Create a new, empty .xlsx workbook file in OneDrive or a SharePoint document library. Use to provision a fresh spreadsheet before adding worksheets or data. Not idempotent — name conflicts are auto-renamed, so re-running produces an additional file rather than reusing an existing one.', idempotent: false },
   propertyGroups: [
     {
       key: 'drive',

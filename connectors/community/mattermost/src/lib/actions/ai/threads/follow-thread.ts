@@ -13,7 +13,7 @@ export const followThreadAction = createAction({
   description: 'Starts following a thread for a user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Makes a user follow a thread so its replies show in their threads list and notify them; pass "me" for the connected account. Following an already followed thread changes nothing. Undo with Unfollow Thread.',
     idempotent: true,

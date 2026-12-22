@@ -3,9 +3,9 @@ import {
   httpClient,
   HttpMethod,
 } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
-export const localaiAuth = PieceAuth.CustomAuth({
+export const localaiAuth = ConnectorAuth.CustomAuth({
   props: {
     base_url: Property.ShortText({
       displayName: 'Server URL',

@@ -1,5 +1,5 @@
 import { HttpError, HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType, Store } from '@civitas/connector-sdk';
+import { CredentialType, Store } from '@civitas/connector-sdk';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { calendarEventChanged as trigger } from '../src/lib/triggers/calendar-event';
 
@@ -49,8 +49,8 @@ describe('New or Updated Event behaviour', () => {
     expect(await poll({ store })).toEqual(['added', 'to-edit']);
     expect(await poll({ store })).toEqual([]);
 
-    await trigger.onDisable(hookContext({ store, isRepublish: true }));
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onDisable(hookContext({ store, isResubscribe: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
     expect(await poll({ store })).toEqual([]);
   });
 
@@ -155,7 +155,7 @@ describe('New or Updated Event behaviour', () => {
     data.set('lastPoll', JSON.stringify(Date.parse(eventById({ id: 'already-fired' }).updated)));
     createEvent({ id: 'missed' });
 
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
 
     expect(await poll({ store })).toEqual(['missed']);
     expect(await poll({ store })).toEqual([]);
@@ -170,7 +170,7 @@ describe('New or Updated Event behaviour', () => {
     expect(await poll({ store })).toEqual([]);
 
     createEvent({ id: 'before-switch' });
-    await trigger.onEnable(hookContext({ store, isRepublish: true, expand: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true, expand: true }));
     expect(await poll({ store, expand: true })).toEqual([]);
     createEvent({ id: 'after-switch' });
     expect(await poll({ store, expand: true })).toEqual(['after-switch']);
@@ -184,7 +184,7 @@ describe('New or Updated Event behaviour', () => {
     expect(vendor.requests[0]['singleEvents']).toBe('false');
     expect(vendor.requests[0]['orderBy']).toBe('updated');
 
-    await trigger.onEnable(hookContext({ store, isRepublish: true, expand: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true, expand: true }));
     await poll({ store, expand: true });
     expect(vendor.requests[1]['singleEvents']).toBe('true');
   });
@@ -322,15 +322,15 @@ function memoryStore(): { store: Store; data: Map<string, string> } {
   return { store, data };
 }
 
-function hookContext({ store, isRepublish, expand }: { store: Store; isRepublish?: boolean; expand?: boolean }): Parameters<typeof trigger.run>[0] {
-  return Reflect.apply(fakeContext, undefined, [{ store, isRepublish, expand }]);
+function hookContext({ store, isResubscribe, expand }: { store: Store; isResubscribe?: boolean; expand?: boolean }): Parameters<typeof trigger.run>[0] {
+  return Reflect.apply(fakeContext, undefined, [{ store, isResubscribe, expand }]);
 }
 
-function fakeContext({ store, isRepublish, expand }: { store: Store; isRepublish?: boolean; expand?: boolean }) {
+function fakeContext({ store, isResubscribe, expand }: { store: Store; isResubscribe?: boolean; expand?: boolean }) {
   return {
     store,
-    isRepublish,
-    auth: { type: AppConnectionType.OAUTH2, access_token: 'token-123', data: {} },
+    isResubscribe,
+    auth: { type: CredentialType.OAUTH2, access_token: 'token-123', data: {} },
     propsValue: { calendar_id: 'primary', expandRecurringEvent: expand ?? false },
     files: {},
   };

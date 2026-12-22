@@ -65,7 +65,7 @@ export const newUser = createTrigger({
   classification: 'READ',
   displayName: 'New User',
   description: 'Fires when a user is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new user is created in Zendesk. Represents a newly added account; can optionally be scoped to a single role (end-user, agent, or admin), otherwise fires for all roles. Uses a Zendesk event-type webhook registered automatically, so no manual Zendesk Trigger setup is needed.',
   },
   auth: zendeskAuth,

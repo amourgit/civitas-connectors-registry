@@ -12,7 +12,7 @@ export const addUsersToBoardAction = createAction({
   displayName: 'Add Users to Board',
   description: 'Adds users to a board as subscribers or owners.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Give users access to a monday.com board as subscribers or owners. Use to share a board with specific people; to share with a whole team use Add Teams to Board. Requires board-owner rights. It sets each user role to the chosen kind, so adding an existing owner as a subscriber demotes them; repeating the same call is safe to retry.',
     idempotent: true,

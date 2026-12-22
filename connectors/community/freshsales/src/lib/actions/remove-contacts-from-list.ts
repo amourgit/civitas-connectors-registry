@@ -12,7 +12,7 @@ export const removeContactsFromList = createAction({
   description: 'Remove contacts from a marketing list',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one or more Freshsales contacts (numeric IDs) from a marketing list picked from the Marketing List options. The contacts themselves are not deleted. Repeating the call is safe.',
     idempotent: true,

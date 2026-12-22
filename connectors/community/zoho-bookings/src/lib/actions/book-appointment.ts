@@ -14,7 +14,7 @@ export const bookAppointmentAction = createAction({
   displayName: 'Book Appointment',
   description: 'Book an appointment for a customer for a desired service',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new appointment in a Zoho Bookings workspace for a given service, customer (name/email/phone), and start time. Assign the booking to exactly one of staff, resource, or group (the call fails if none is supplied). Not idempotent: each call books a separate appointment.',
     idempotent: false,

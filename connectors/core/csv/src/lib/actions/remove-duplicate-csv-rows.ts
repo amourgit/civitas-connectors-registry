@@ -9,7 +9,7 @@ export const removeDuplicateCsvRowsAction = createAction({
   classification: 'READ',
   displayName: 'Remove Duplicate Rows',
   description: 'Removes repeated rows from CSV text, comparing whole rows or chosen columns.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes duplicate rows from CSV text, treating rows as duplicates when every value matches or, if key columns are given, when just those columns match (for example the same email), keeping the first or the last occurrence and reporting how many were removed. Pick this to clean a list before importing or emailing it; comparison ignores surrounding spaces and is case-sensitive unless turned off. The CSV must have a header row and key columns must exist; read-only and idempotent.',
     idempotent: true,

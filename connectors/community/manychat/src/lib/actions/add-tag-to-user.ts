@@ -11,7 +11,7 @@ export const addTagToUserAction = createAction({
 	displayName: 'Add Tag to Subscriber',
 	description: 'Adds a tag to a subscriber and returns the updated subscriber.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Assigns an existing tag to a ManyChat subscriber by subscriber ID and tag ID, then returns the updated subscriber. Use to label or segment a known contact; get tag IDs from "List Tags" and create new ones with "Create Tag". Re-adding a tag the subscriber already has leaves the same state.',
 		idempotent: true,

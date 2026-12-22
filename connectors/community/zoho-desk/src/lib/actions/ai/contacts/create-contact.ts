@@ -14,7 +14,7 @@ export const zohoDeskCreateContactAction = createAction({
 	description: 'Creates a contact.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a contact; Last Name is required. Search Contacts first to avoid duplicates: this always creates a new contact.',
 		idempotent: false,

@@ -12,7 +12,7 @@ export const sendFile = createAction({
   displayName: 'Send File',
   description: 'Send a notification with a file from your flow attached.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a file from the flow to the ntfy server and publishes it as a notification attachment, with an optional message, title, priority, tags and click URL. Agents attaching a file by URL should use Publish Message with an attachment URL instead. Not idempotent: each call uploads the file again and sends a new notification.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const listCustomerPaymentRefundsAction = createAction({
 	description: 'Lists the refunds of a customer payment.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the refunds of one customer payment with payment_refund_id, date, mode and amount, one page at a time. Use List Customer Payments to find the ID.',
 		idempotent: true,

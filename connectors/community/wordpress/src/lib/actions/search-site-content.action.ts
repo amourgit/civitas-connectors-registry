@@ -18,7 +18,7 @@ export const searchSiteContentAction = createAction({
   displayName: 'Search Site Content',
   description: 'Searches published posts and pages, or categories and tags, by keyword.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Keyword search across the WordPress site, returning only ID, title, URL and type for each match. By default it searches published posts and pages together; set Type to "term" to search categories and tags. Use list_posts or list_pages instead when you need drafts, full fields or filters. Read-only and safe to retry.',
     idempotent: true,

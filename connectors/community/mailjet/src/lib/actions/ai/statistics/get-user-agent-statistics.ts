@@ -14,7 +14,7 @@ export const mailjetGetUserAgentStatisticsAction = createAction({
 	description: 'Gets open or click counts per email client and platform.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets open or click counts per user agent (email client, browser, platform) for the account, a campaign or a list.',
 		idempotent: true,

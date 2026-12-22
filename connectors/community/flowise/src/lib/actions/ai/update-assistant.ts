@@ -12,7 +12,7 @@ export const updateAssistantAction = createAction({
 	description: 'Updates an assistant.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates an assistant by ID. `details` replaces the whole settings object, so pass every setting to keep (read them with Get Assistant first). OPENAI and AZURE assistants need both `details` and the Credential ID on every update.',
 		idempotent: true,

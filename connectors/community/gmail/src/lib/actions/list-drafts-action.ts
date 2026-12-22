@@ -10,7 +10,7 @@ export const gmailListDraftsAction = createAction({
   displayName: 'List Drafts',
   description: 'List draft emails in the mailbox.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists draft emails in the connected mailbox, returning each draft ID and its associated message. This is the resolver for obtaining draft IDs used by Get Draft, Update Draft, Send Draft, and Delete Draft. Optionally narrow with a Gmail search query and bound with Max Results. Idempotent: a read-only listing that does not modify the mailbox.',
     idempotent: true,

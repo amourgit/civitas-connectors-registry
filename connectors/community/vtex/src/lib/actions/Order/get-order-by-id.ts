@@ -8,7 +8,7 @@ export const getOrderById = createAction({
   displayName: 'Get Order By ID',
   description: 'Find a Order by Id',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieve a single order from the VTEX store order management system (OMS) by its order ID. Use when you already know the order ID and need its details. Read-only and idempotent.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const getSpaceStreamAction = createAction({
   description: 'Gets the activity stream of a workspace.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the activity stream of one Podio workspace with its activity grouped, newest first, paged with limit and offset. Each entry is an object (such as an item or status) with its latest activity grouped; its type and id feed Get Stream Object and Get Object Event Groups. List Space Stream Events returns the older ungrouped format. The space id comes from List Org Spaces or Get Space.',
     idempotent: true,

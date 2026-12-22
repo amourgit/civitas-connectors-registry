@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { mongodbAuth } from './lib/auth';
 import { findDocumentsAction } from './lib/actions/find-documents';
 import { insertDocumentsAction } from './lib/actions/insert-documents';
@@ -9,11 +9,10 @@ import { findAndReplaceDocumentsAction } from './lib/actions/find-and-replace-do
 import { aggregateDocumentsAction } from './lib/actions/aggregate-documents';
 import { mongodbAiActions } from './lib/actions/ai';
 
-export const mongodb = createPiece({
+export const mongodb = createConnector({
   displayName: 'MongoDB',
   auth: mongodbAuth,
-  minimumSupportedRelease: '0.88.2',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   logoUrl: 'https://cdn.activepieces.com/pieces/mongodb.png',
   authors: ['denieler'],
   actions: [

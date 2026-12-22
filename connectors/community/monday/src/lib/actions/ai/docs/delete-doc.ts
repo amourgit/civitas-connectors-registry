@@ -12,7 +12,7 @@ export const deleteDocAction = createAction({
   displayName: 'Delete Doc',
   description: 'Deletes a monday doc.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete a monday.com doc by its internal doc ID, removing all of its content. Only use when the user explicitly asks to delete the doc. Not idempotent: a retry on an already-deleted doc errors.',
     idempotent: false,

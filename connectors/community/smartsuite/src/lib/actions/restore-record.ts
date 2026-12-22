@@ -23,7 +23,7 @@ export const restoreRecord = createAction({
 	displayName: 'Restore Record',
 	description: 'Brings a deleted record back from the trash.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Builder version that picks the record from the table trash; agents should use Restore Record (by ID). Restores one deleted SmartSuite record from the solution trash and returns it keyed by field slug. Idempotent: restoring a record that is not deleted leaves it as it is.',
 		idempotent: true,
 	},
@@ -45,7 +45,7 @@ export const restoreRecordById = createAction({
 	displayName: 'Restore Record (by ID)',
 	description: 'Brings a deleted record back from the trash, by table ID and record ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Restores one deleted SmartSuite record from the solution trash and returns it keyed by field slug. Idempotent: restoring a record that is not deleted leaves it as it is. Get the Record ID and its Table ID (application_id) from List Deleted Records (by ID). Next: Get Record (by ID) or Update Record Fields.',
 		idempotent: true,
 	},

@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { newDealAddedOrUpdatedTrigger } from './lib/triggers/new-deal-added-or-updated';
 import { createAccountAction } from './lib/actions/accounts/create-account';
 import { updateAccountAction } from './lib/actions/accounts/update-account';
@@ -29,14 +29,13 @@ import { newContactSubscribedTrigger } from './lib/triggers/new-contact-subscrib
 import { contactUnsubscribedTrigger } from './lib/triggers/contact-unsubscribed';
 import { activeCampaignAuth } from './lib/auth';
 
-export const activecampaign = createPiece({
+export const activecampaign = createConnector({
   displayName: 'ActiveCampaign',
   description:
     'Email marketing, marketing automation, and CRM tools you need to create incredible customer experiences.',
   auth: activeCampaignAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/activecampaign.png',
-  categories: [PieceCategory.MARKETING, PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.MARKETING, ConnectorCategory.SALES_AND_CRM],
   authors: ["kishanprmr","abuaboud","OdaiAhmed99"],
   actions: [
     addContactToAccountAction,

@@ -11,7 +11,7 @@ export const listLinkTypesAction = createAction({
   displayName: 'List Link Types',
   description: 'Lists the issue link types (relates to, depends on, duplicates, subtask of, ...).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the issue link types configured in YouTrack, with each type\'s name, outward phrase (sourceToTarget, e.g. "is required for") and inward phrase (targetToSource, e.g. "depends on"). Either phrase can be passed as the link type phrase to Link Issues. Read-only and idempotent.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const aiUploadFile = createAction({
   displayName: 'Upload Media File',
   description: 'Uploads one image, video or PDF to the brand\'s Nuelink media library and returns its media ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads one JPG, PNG, BMP, MP4, MOV or PDF file (up to 100 MB) to the brand media library and returns a media ID for nuelink_create_post. Not needed when the file has a public URL (nuelink_create_post takes URLs) or is already in the library (nuelink_list_media). Each call stores a new copy that cannot be deleted through the API; after a timeout check nuelink_list_media before retrying.',
     idempotent: false,

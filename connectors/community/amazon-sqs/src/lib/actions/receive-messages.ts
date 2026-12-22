@@ -17,7 +17,7 @@ export const receiveMessages = createAction({
   description:
     'Receives up to 10 messages from a queue. Received messages are hidden from other consumers until the visibility timeout ends; delete them after processing.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Receives up to 10 messages from an Amazon SQS queue and returns each with its body, message ID, receipt handle and attributes. Receiving hides the messages from other consumers for the visibility timeout and increments their receive count; it does not delete them, so call Delete Message with the receipt handle once processed. Not idempotent: a second call returns different messages or none.',
     idempotent: false,

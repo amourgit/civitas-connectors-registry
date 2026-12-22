@@ -11,7 +11,7 @@ export const getPagePhotosAction = createAction({
   displayName: 'Get Page Photos',
   description: 'Lists the photos uploaded by a Facebook Page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the photos a Facebook Page has uploaded, newest first, with each photo ID, caption, created time, link, album and image sizes. Image URLs are temporary CDN links that expire. A photo ID is not a post ID. Paginated with After Cursor. Read-only.',
     idempotent: true,

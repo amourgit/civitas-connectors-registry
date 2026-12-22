@@ -13,7 +13,7 @@ export const getProjectComponentsAiAction = createAction({
 	displayName: 'Get Project Components',
 	description: 'Lists the components of a project.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the components of one project, optionally filtered by name or description text, with their IDs, leads and issue counts. Use it to find component IDs for the components field of Create Issue with Fields or Edit Issue. Read-only.',
 		idempotent: true,

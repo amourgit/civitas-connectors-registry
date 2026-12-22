@@ -13,7 +13,7 @@ export const getInvoiceEmailContentAction = createAction({
 	description: 'Gets the default email Zoho would send for an invoice.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the default subject, body, recipients and sender Zoho Invoice would use to email this invoice, without sending anything. Use it to prepare Email Invoice. Use List Invoices to find the ID.',
 		idempotent: true,

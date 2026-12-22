@@ -20,7 +20,7 @@ export const shopifyAiListCustomerOrders = createAction({
   displayName: 'List Customer Orders',
   description: 'List the orders of one customer, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the orders placed by one customer as order summaries (no line items), newest last unless reversed, optionally filtered with order search syntax such as "financial_status:paid". Use get_order for the full order. Paged: pass end_cursor back as the cursor while has_next_page is true. Without the read_all_orders scope only the last 60 days are visible.',
     idempotent: true,

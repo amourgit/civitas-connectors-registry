@@ -15,7 +15,7 @@ export const newReleaseTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Release',
   description: 'Triggers when a release or draft release is created.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a release is created in the chosen repository (release event filtered to the created action). Represents a newly created release.',
   },

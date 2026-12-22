@@ -13,7 +13,7 @@ export const attioCreateStatusAction = createAction({
 	description: 'Adds a status to a status attribute.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Adds a new status, e.g. a deal stage, to a status attribute. Statuses cannot be deleted, only archived with Update Status. Not idempotent.',
 		idempotent: false,
 	},

@@ -10,7 +10,7 @@ export const archiveChannelAction = createAction({
   displayName: 'Archive Channel',
   description: 'Archives a channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Archive a channel, closing it to new activity while preserving its history. Not idempotent: archiving an already-archived channel returns an "already_archived" error rather than a silent no-op, so do not retry blindly. Use Unarchive Channel to reverse this. The bot must be a member with permission to archive.',
     idempotent: false,

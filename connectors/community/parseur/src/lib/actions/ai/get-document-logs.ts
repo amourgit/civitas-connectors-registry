@@ -15,7 +15,7 @@ export const getDocumentLogsAction = createAction({
   description: 'Lists the processing log of a document.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the processing log of one Parseur document: each parse, skip, export or webhook attempt with its status and message. Use it to find out why a document failed to parse or export.',
     idempotent: true,

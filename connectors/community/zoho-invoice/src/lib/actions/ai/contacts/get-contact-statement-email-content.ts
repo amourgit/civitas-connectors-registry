@@ -13,7 +13,7 @@ export const getContactStatementEmailContentAction = createAction({
 	description: 'Gets the default email content for a customer statement.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Returns the default subject, body, sender options and recipients Zoho would use to email a contact's statement for a date range, without sending anything. Use it before Email Contact Statement. Use List Contacts to find the contact ID.",
 		idempotent: true,

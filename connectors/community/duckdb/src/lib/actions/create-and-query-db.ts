@@ -2,7 +2,7 @@ import {
   ApFile,
   createAction,
   InputPropertyMap,
-  PieceAuth,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 
@@ -96,7 +96,7 @@ More information on data types and accepted values:
     formatOptions: Property.DynamicProperties({
       displayName: 'File Options',
       required: false,
-      auth: PieceAuth.None(),
+      auth: ConnectorAuth.None(),
       refreshers: ['outputFormat'],
       props: async (propsValue): Promise<InputPropertyMap> => {
         const format = propsValue['outputFormat'];

@@ -16,7 +16,7 @@ export const chargePointVendorReadAction = createAction({
   displayName: 'Resources - Charge Point Vendors - Read',
   description: 'Get a Charge Point Vendor.',
   audience: 'both',
-  aiMetadata: { description: 'Fetch a single AMPECO charge-point vendor (manufacturer) by its numeric vendor ID. Use when you already know the vendor ID. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Fetch a single AMPECO charge-point vendor (manufacturer) by its numeric vendor ID. Use when you already know the vendor ID. Read-only and idempotent.', idempotent: true },
   props: {
         
   vendorId: Property.Number({

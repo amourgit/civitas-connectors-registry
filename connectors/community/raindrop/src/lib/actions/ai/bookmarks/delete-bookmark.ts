@@ -14,7 +14,7 @@ export const raindropDeleteBookmarkAction = createAction({
   description: 'Moves a bookmark to Trash, or deletes it permanently if already in Trash.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one bookmark by ID (from List Bookmarks). The first call moves it to Trash (recoverable); calling it on a bookmark already in Trash deletes it permanently, so do not repeat it. Use Delete Bookmarks for many at once.',
     idempotent: false,

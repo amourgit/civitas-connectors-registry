@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import {
   bigQueryAuth,
   BigQueryAuthValue,
@@ -28,13 +28,12 @@ import { newJobCompletedTrigger } from './lib/triggers/new-job-completed';
 export { bigQueryAuth };
 export type { BigQueryAuthValue };
 
-export const googleBigQuery = createPiece({
+export const googleBigQuery = createConnector({
   displayName: 'Google BigQuery',
   description:
     'Query, analyze, and stream data into Google BigQuery — the fully managed, serverless data warehouse',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/google-bigquery.png',
-  categories: [PieceCategory.BUSINESS_INTELLIGENCE],
+  categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   authors: ['AhmadTash', 'Talaljaber'],
   auth: bigQueryAuth,
   actions: [

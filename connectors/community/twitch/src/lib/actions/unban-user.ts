@@ -10,7 +10,7 @@ export const unbanUser = createAction({
   description: 'Remove a ban or timeout from a user.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Remove a ban or an active timeout from a user in a Twitch channel\'s chat (default channel: the connected account). Requires moderator:manage:banned_users; the connected account acts as the moderator and must have moderator rights. Twitch answers 400 if the user is not banned, so a repeat call fails. Returns success, broadcaster_id, moderator_id and user_id.',
     idempotent: false,

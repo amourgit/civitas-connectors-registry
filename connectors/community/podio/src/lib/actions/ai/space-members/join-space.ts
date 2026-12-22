@@ -11,7 +11,7 @@ export const joinSpaceAction = createAction({
   description: 'Makes the connected user a member of an open space.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Joins an open space in the connected user\'s organization directly; closed spaces cannot be joined this way. The space id comes from Get Available Spaces or List Org Spaces.',
     idempotent: true,

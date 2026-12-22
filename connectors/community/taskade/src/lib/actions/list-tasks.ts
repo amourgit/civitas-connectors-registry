@@ -14,7 +14,7 @@ export const listTasksAction = createAction({
 	description: 'Lists the tasks of a project in outline order, one page at a time.',
 	classification: 'SEARCH',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists tasks of one Taskade project in outline order, one page at a time, with ID, text, parent task ID and completion. Use to get task IDs before updating, completing, moving or deleting; pass nextCursor as Cursor to continue. The first item of the first page is the project root (isRoot=true), not a real task. Read-only and idempotent.',
 		idempotent: true,

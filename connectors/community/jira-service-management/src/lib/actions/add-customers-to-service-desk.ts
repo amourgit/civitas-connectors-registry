@@ -13,7 +13,7 @@ export const addCustomersToServiceDeskAction = createAction({
 	displayName: 'Add Customers to Service Desk',
 	description: 'Lets existing customers raise requests in a service desk.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Add one or more existing customers to a Jira Service Management service desk so they can raise requests there. The customers must already exist; create them with Create Customer first. Adding someone who is already a customer of the desk changes nothing, so it is safe to retry.',
 		idempotent: true,

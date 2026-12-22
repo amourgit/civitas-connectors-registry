@@ -13,7 +13,7 @@ export const listCreditNoteCommentsAction = createAction({
 	description: 'Lists the comments and history of a credit note.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists a credit note's comments and activity history with comment_id, text, author and time. Use List Credit Notes to find the ID.",
 		idempotent: true,

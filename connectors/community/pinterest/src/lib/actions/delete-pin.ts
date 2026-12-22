@@ -13,7 +13,7 @@ export const deletePin = createAction({
   displayName: 'Delete Pin',
   description: 'Permanently delete a specific Pin.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a single Pin identified by its pin_id. Use to remove published content from Pinterest; this is destructive and cannot be undone. Repeating the call after the Pin is gone returns an error rather than re-deleting, so treat it as not idempotent.',
     idempotent: false,

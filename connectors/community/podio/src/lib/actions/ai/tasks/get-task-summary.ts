@@ -14,7 +14,7 @@ export const getTaskSummaryAction = createAction({
   description: 'Summarizes the open tasks of the connected user by due date.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Summarizes the tasks of the connected user across all workspaces: returns the open tasks grouped into overdue, due today and other, each group with its total and up to Limit tasks. Use List Tasks for a full filtered list.',
     idempotent: true,

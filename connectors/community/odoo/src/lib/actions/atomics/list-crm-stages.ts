@@ -14,7 +14,7 @@ export const odooListCrmStages = createAction({
   displayName: 'List CRM Stages',
   description: 'List the pipeline stages of Odoo CRM.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Odoo CRM pipeline stages (crm.stage) in pipeline order, with whether each is the won stage and which sales teams use it; optionally only the stages available to one team. Use to get a stage ID for creating or moving leads. Needs the CRM app. Read-only and idempotent.',
     idempotent: true,

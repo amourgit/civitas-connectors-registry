@@ -16,7 +16,7 @@ export const shopifyAiUpdateUrlRedirect = createAction({
   displayName: 'Update URL Redirect',
   description: 'Change the old path or the target of a URL redirect.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes one URL redirect and returns it. Send a new path, a new target, or both; what you leave empty keeps its value. The change is live immediately. Repeating the same update leaves the same state. Needs the write_online_store_navigation access scope.',
     idempotent: true,

@@ -16,7 +16,7 @@ export const getPageContent = createAction({
 		{ key: 'source', display: 'section', label: 'Page to Read', icon: 'file', props: ['pageId'] },
 		{ key: 'children', display: 'section', label: 'Child Pages', icon: 'inbox', props: ['includeDescendants', 'dynamic'] },
 	],
-	aiMetadata: { description: 'Fetches a single Confluence page (title and storage-format body) by its page ID; when "include descendants" is enabled it additionally walks the page tree and returns child pages recursively up to a configurable max depth. Use to read the full content of a known page, optionally including its sub-pages. Requires the numeric page ID (from the page URL); read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'Fetches a single Confluence page (title and storage-format body) by its page ID; when "include descendants" is enabled it additionally walks the page tree and returns child pages recursively up to a configurable max depth. Use to read the full content of a known page, optionally including its sub-pages. Requires the numeric page ID (from the page URL); read-only and idempotent.', idempotent: true },
 	auth: confluenceAuth,
 	props: {
 		pageId: Property.ShortText({

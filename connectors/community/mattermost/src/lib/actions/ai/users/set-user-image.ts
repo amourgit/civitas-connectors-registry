@@ -13,7 +13,7 @@ export const setUserImageAction = createAction({
   description: 'Uploads a new profile picture for a user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces a user\'s profile picture with the given image (PNG, JPEG, GIF or BMP). Setting another user\'s picture needs permission to edit other users. To go back to the generated default use Reset User Image.',
     idempotent: true,

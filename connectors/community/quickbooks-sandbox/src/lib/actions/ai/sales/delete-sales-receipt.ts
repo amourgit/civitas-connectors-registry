@@ -12,7 +12,7 @@ export const deleteSalesReceiptAction = createAction({
 	description: 'Permanently deletes a sales receipt.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one sales receipt; it cannot be restored. Use Void Sales Receipt instead to keep the record with zero amounts. Get the id from List Sales Receipts.',
 		idempotent: false,

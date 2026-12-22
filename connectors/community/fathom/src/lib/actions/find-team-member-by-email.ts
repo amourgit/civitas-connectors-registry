@@ -10,7 +10,7 @@ export const findTeamMemberByEmail = createAction({
   displayName: 'Find Team Member by Email',
   description: 'Look up one Fathom team member by their exact email address.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up one Fathom team member by exact email (case-insensitive), optionally within a team, and returns their name, email and join date, or found=false. Use to check whether someone is on the Fathom account before filtering meetings by recorder. Read-only and idempotent.',
     idempotent: true,

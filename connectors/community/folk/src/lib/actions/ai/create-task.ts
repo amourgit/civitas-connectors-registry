@@ -15,7 +15,7 @@ export const createTask = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: folkOutputSchemas.task,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Folk task linked to a person (per_...), company (com_...) or object (obj_...), with a title and due date (YYYY-MM-DD), plus optional description, due time, repeat, assignees and visibility. Without assignees it goes to the API key owner. Each call adds a task; pass an Idempotency Key so a retry returns the first one. Returns the task with its ID.',
     idempotent: false,

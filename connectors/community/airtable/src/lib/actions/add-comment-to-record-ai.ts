@@ -11,7 +11,7 @@ export const airtableAddCommentToRecordAiAction = createAction({
   description: 'Post a comment on an Airtable record.',
   audience: 'ai',
   outputSchema: addCommentToRecordAiActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a text comment on an existing record, optionally as a threaded reply to a parent comment ID. Mention users with @[userId] or @[userEmail] in the text. Requires a token with the data.recordComments:write scope. Not idempotent — each call adds a new comment.',
     idempotent: false,

@@ -14,7 +14,7 @@ export const countContactsAction = createAction({
 	description: 'Counts the contacts of a mailing list, optionally by status.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Counts the contacts of a mailing list (key from List Mailing Lists), optionally only those that are active, unsubscribed, bounced or marked as spam.',
 		idempotent: true,

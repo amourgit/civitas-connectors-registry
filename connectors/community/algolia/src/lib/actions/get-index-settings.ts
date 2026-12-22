@@ -13,7 +13,7 @@ export const getIndexSettingsAction = createAction({
   displayName: 'Get Index Settings',
   description: 'Gets the settings of an Algolia index.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the settings of one Algolia index, including searchableAttributes, attributesForFaceting (the attributes usable in filters), customRanking and replicas. Call this before using filters in Search Records or Delete Records by Filter. Read-only and idempotent.',
     idempotent: true,
   },

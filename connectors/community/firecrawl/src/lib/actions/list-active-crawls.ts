@@ -12,7 +12,7 @@ export const listActiveCrawls = createAction({
   description: 'List the account\'s in-flight crawl jobs.',
   audience: 'ai',
   outputSchema: listActiveCrawlsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the in-flight crawl jobs for the account, with their IDs and status. Pick this to discover a crawl ID you did not store so you can then poll it with Get Crawl Results, inspect Get Crawl Errors, or stop it with Cancel Crawl. Takes no input. Read-only, so repeating the call is safe.',
     idempotent: true,

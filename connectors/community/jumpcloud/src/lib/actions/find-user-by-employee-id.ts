@@ -11,7 +11,7 @@ export const findUserByEmployeeIdAction = createAction({
     displayName: 'Search User by Employee ID',
     description: 'Find the JumpCloud user with an exact employee ID, for example one sent by your HR system.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Looks up the JumpCloud user whose employeeIdentifier exactly matches the given value (case-sensitive) and returns found plus the user fields, or found=false with empty fields. Use Search Objects for partial or other-field matches. Safe to retry.',
         idempotent: true,

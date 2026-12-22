@@ -1,6 +1,6 @@
 import http from 'http'
 import { AddressInfo } from 'net'
-import { AppConnectionType, AppConnectionValueForAuthProperty, TriggerStrategy } from '@civitas/connector-sdk'
+import { CredentialType, CredentialValueForAuthProperty, TriggerStrategy } from '@civitas/connector-sdk'
 import { createMockActionContext, createMockPollingTriggerContext } from '@civitas/connector-sdk'
 import { APITableAuth } from '../src/lib/auth'
 import { newRecordTrigger } from '../src/lib/triggers/new-record'
@@ -59,7 +59,7 @@ function pollingTrigger() {
 }
 
 function testContext({ auth, propsValue }: {
-    auth: AppConnectionValueForAuthProperty<typeof APITableAuth>
+    auth: CredentialValueForAuthProperty<typeof APITableAuth>
     propsValue: { space_id: string, datasheet_id: string }
 }) {
     const base = createMockActionContext({ propsValue: {} })
@@ -81,7 +81,7 @@ function recordIdOf({ event }: { event: unknown }): string {
 describe('PIE-989 (C1139) testing a polling trigger on a populated but quiet source', () => {
     it('APITable New Record test returns sample rows when the last record was created 3 days ago', async () => {
         const out = await apitableNewRecordTrigger.test(testContext({
-            auth: { type: AppConnectionType.CUSTOM_AUTH, props: { token: 'tok', apiTableUrl: baseUrl } },
+            auth: { type: CredentialType.CUSTOM_AUTH, props: { token: 'tok', apiTableUrl: baseUrl } },
             propsValue: { space_id: 'spc1', datasheet_id: 'dst1' },
         }))
         expect(out.length).toBeGreaterThan(0)

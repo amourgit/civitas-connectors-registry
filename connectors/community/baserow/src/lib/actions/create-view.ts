@@ -12,7 +12,7 @@ export const createViewAction = createAction({
   displayName: 'Create View',
   description: 'Creates a grid, gallery or form view on a table.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new grid, gallery or form view on a Baserow table and returns its ID. Use when a separate saved view is needed, for example a grid view to aggregate over. Requires an Email & Password connection. Not idempotent — each call creates another view.',
     idempotent: false,

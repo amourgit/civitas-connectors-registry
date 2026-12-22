@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { BexioClient } from './common/client';
 
-export const bexioAuth = PieceAuth.OAuth2({
+export const bexioAuth = ConnectorAuth.OAuth2({
   authUrl: 'https://auth.bexio.com/realms/bexio/protocol/openid-connect/auth',
   tokenUrl: 'https://auth.bexio.com/realms/bexio/protocol/openid-connect/token',
   required: true,

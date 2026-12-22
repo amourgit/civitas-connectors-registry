@@ -1,5 +1,5 @@
 import { httpClient, HttpMethod, HttpMessageBody } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { fragmentAuth } from './auth';
 
 export const BASE_URL = 'https://api.onfragment.com/api/v1';
@@ -23,7 +23,7 @@ export const fragmentClient = {
   async makeRequest<T extends HttpMessageBody = any>(
     method: HttpMethod,
     path: string,
-    apiKey: AppConnectionValueForAuthProperty<typeof fragmentAuth>,
+    apiKey: CredentialValueForAuthProperty<typeof fragmentAuth>,
     body?: any,
     queryParams?: Record<string, string>
   ): Promise<T> {

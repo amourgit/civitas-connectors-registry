@@ -10,7 +10,7 @@ export const asanaListTaskStoriesAction = createAction({
   displayName: 'List Task Stories',
   description: 'List the comments and activity of an Asana task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the stories of a task, oldest first: comments (resource_subtype comment_added) plus system activity such as assignments and due-date changes. Use it to read the comment thread or to find a comment gid for Update Comment or Delete Comment. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

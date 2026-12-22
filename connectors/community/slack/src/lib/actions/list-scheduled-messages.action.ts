@@ -11,7 +11,7 @@ export const slackListScheduledMessagesAction = createAction({
   displayName: 'List Scheduled Messages',
   description: 'List pending scheduled messages.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List messages that have been scheduled but not yet sent, optionally filtered by channel and a time window; read-only and repeatable. Use this to obtain a scheduled_message_id before cancelling one with Delete Scheduled Message.',
     idempotent: true,

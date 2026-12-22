@@ -11,7 +11,7 @@ export const deleteContact = createAction({
   displayName: 'Delete Contact',
   description: 'Permanently deletes a contact.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently delete one NinjaPipe contact by ID (contactId; get it from a list or search step). Cannot be undone. A second call fails with 404 because the contact is gone.',
     idempotent: false,
   },

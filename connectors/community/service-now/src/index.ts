@@ -1,6 +1,6 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { servicenowAuth } from './lib/common/props';
 import { createRecordAction } from './lib/actions/create-record';
 import { updateRecordAction } from './lib/actions/update-record';
@@ -22,15 +22,14 @@ import { newRecordTrigger } from './lib/triggers/new-record';
 import { updatedRecordTrigger } from './lib/triggers/updated-record';
 import { newCommentTrigger } from './lib/triggers/new-comment';
 
-export const serviceNow = createPiece({
+export const serviceNow = createConnector({
   displayName: 'ServiceNow',
   description:
     'Enterprise IT service management platform for incident, change, and service request management',
   auth: servicenowAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/service-now.png',
   authors: ['sparkybug'],
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   actions: [
     createRecordAction,
     updateRecordAction,

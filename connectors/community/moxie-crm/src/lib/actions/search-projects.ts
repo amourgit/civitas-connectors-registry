@@ -11,7 +11,7 @@ export const moxieSearchProjectsAction = createAction({
   displayName: 'Search Projects',
   description: "List a client's projects, look up one project by id, or list every project.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the projects of the client whose exact name is given in Query (fails with a not-found error when no client has that name), the one project with an exact Project ID, or every project when both are empty. Use to resolve a project id or exact project name before creating tasks, logging time or invoicing. Read-only and idempotent.',
     idempotent: true,

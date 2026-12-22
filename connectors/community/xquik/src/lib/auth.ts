@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { xquikCommon } from './common';
 
-export const xquikAuth = PieceAuth.SecretText({
+export const xquikAuth = ConnectorAuth.SecretText({
   displayName: 'Xquik API Key',
   description:
     'Create an API key in Xquik, then paste it here. API docs: https://docs.xquik.com/api-reference/overview',

@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const klipyAuth = PieceAuth.SecretText({
+export const klipyAuth = ConnectorAuth.SecretText({
   displayName: 'App Key',
   description: `To get your App Key:
 1. Sign in to your KLIPY account at https://klipy.com

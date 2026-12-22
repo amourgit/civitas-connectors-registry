@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 export interface BirdAuthValue {
   apiKey: string;
@@ -6,19 +6,19 @@ export interface BirdAuthValue {
   channelId: string;
 }
 
-export const birdAuth = PieceAuth.CustomAuth({
+export const birdAuth = ConnectorAuth.CustomAuth({
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Bird API Access Key from Settings > Security > Access Keys',
       required: true,
     }),
-    workspaceId: PieceAuth.SecretText({
+    workspaceId: ConnectorAuth.SecretText({
       displayName: 'Workspace ID',
       description: 'Bird Workspace ID found in your workspace URL',
       required: true,
     }),
-    channelId: PieceAuth.SecretText({
+    channelId: ConnectorAuth.SecretText({
       displayName: 'Channel ID',
       description: 'Your SMS channel ID from Bird dashboard',
       required: true,

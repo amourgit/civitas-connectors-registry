@@ -11,7 +11,7 @@ export const resumeLeadFromAllOrSpecificCampaigns = createAction({
   displayName: 'Resume Lead From All or Specific Campaigns',
   description: 'Resume a lead’s outreach across all or specific campaigns. Resumed leads can receive emails right away.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Resumes outreach for a paused lead, identified by email, in one campaign or, with no campaign, in all campaigns. Resumed leads can receive real emails from running campaigns. Idempotent.',
     idempotent: true,

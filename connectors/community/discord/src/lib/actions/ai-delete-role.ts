@@ -14,7 +14,7 @@ export const discordDeleteRoleAi = createAction({
   displayName: 'Delete Role',
   description: 'Permanently delete a role from a guild.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a role from a guild by guild ID and role ID (DELETE /guilds/{guild_id}/roles/{role_id}); the role is removed from all members. Resolve role IDs with List Roles. Idempotent: deleting an already-removed role returns success (alreadyAbsent). Requires Manage Roles permission.',
     idempotent: true,

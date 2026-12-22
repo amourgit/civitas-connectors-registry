@@ -1,14 +1,13 @@
 import * as z from 'zod/mini'
 
 export const convertFileSchema = z.object({
-  import_method: z.enum(['upload', 'url', 'stored_file']),
+  import_method: z.enum(['upload', 'url']),
   file: z.optional(z.nullable(z.object({
     base64: z.string(),
     filename: z.optional(z.string()),
     extension: z.optional(z.string()),
   }))),
   url: z.optional(z.nullable(z.string().check(z.url()))),
-  stored_file_id: z.optional(z.nullable(z.string())),
   input_format: z.optional(z.nullable(z.string())).check(z.refine((val) => !val || val === 'auto' || val.length > 0, {
     message: "Input format must be either 'auto' or a valid format"
   })),
@@ -24,12 +23,10 @@ export const convertFileSchema = z.object({
     return data.file && data.file.base64;
   } else if (data.import_method === 'url') {
     return data.url;
-  } else if (data.import_method === 'stored_file') {
-    return data.stored_file_id;
   }
   return false;
 }, {
-  message: "File is required for upload method, URL is required for URL method, Stored File ID is required for stored file method",
+  message: "File is required for upload method, URL is required for URL method",
   path: ["file"]
 }));
 
@@ -63,7 +60,7 @@ export const captureWebsiteSchema = z.object({
 });
 
 export const mergePdfSchema = z.object({
-  import_method: z.enum(['upload', 'url', 'stored_file']),
+  import_method: z.enum(['upload', 'url']),
   files: z.array(z.object({
     url: z.optional(z.nullable(z.string())),
     file: z.optional(z.nullable(z.object({
@@ -71,7 +68,6 @@ export const mergePdfSchema = z.object({
       filename: z.optional(z.string()),
       extension: z.optional(z.string()),
     }))),
-    stored_file_id: z.optional(z.nullable(z.string())),
     filename: z.optional(z.nullable(z.string())),
   })).check(z.minLength(2, 'At least 2 files are required for merging')),
   filename: z.optional(z.nullable(z.string())),
@@ -86,8 +82,6 @@ export const mergePdfSchema = z.object({
       return fileItem.file && fileItem.file.base64;
     } else if (data.import_method === 'url') {
       return fileItem.url;
-    } else if (data.import_method === 'stored_file') {
-      return fileItem.stored_file_id;
     }
     return false;
   });
@@ -103,7 +97,7 @@ export const downloadFileSchema = z.object({
 });
 
 export const archiveFileSchema = z.object({
-  import_method: z.enum(['upload', 'url', 'stored_file']),
+  import_method: z.enum(['upload', 'url']),
   files: z.array(z.object({
     url: z.optional(z.nullable(z.string())),
     file: z.optional(z.nullable(z.object({
@@ -111,7 +105,6 @@ export const archiveFileSchema = z.object({
       filename: z.optional(z.string()),
       extension: z.optional(z.string()),
     }))),
-    stored_file_id: z.optional(z.nullable(z.string())),
     filename: z.optional(z.nullable(z.string())),
   })).check(z.minLength(1, 'At least one file is required to create an archive')),
   output_format: z.string().check(z.minLength(1, 'Output format is required')),
@@ -127,8 +120,6 @@ export const archiveFileSchema = z.object({
       return fileItem.file && fileItem.file.base64;
     } else if (data.import_method === 'url') {
       return fileItem.url;
-    } else if (data.import_method === 'stored_file') {
-      return fileItem.stored_file_id;
     }
     return false;
   });
@@ -138,14 +129,13 @@ export const archiveFileSchema = z.object({
 }));
 
 export const optimizeFileSchema = z.object({
-  import_method: z.enum(['upload', 'url', 'stored_file']),
+  import_method: z.enum(['upload', 'url']),
   file: z.optional(z.nullable(z.object({
     base64: z.string(),
     filename: z.optional(z.string()),
     extension: z.optional(z.string()),
   }))),
   url: z.optional(z.nullable(z.string().check(z.url()))),
-  stored_file_id: z.optional(z.nullable(z.string())),
   input_format: z.optional(z.nullable(z.string())),
   profile: z.optional(z.nullable(z.string())),
   flatten_signatures: z.optional(z.nullable(z.boolean())),
@@ -161,11 +151,9 @@ export const optimizeFileSchema = z.object({
     return data.file && data.file.base64;
   } else if (data.import_method === 'url') {
     return data.url;
-  } else if (data.import_method === 'stored_file') {
-    return data.stored_file_id;
   }
   return false;
 }, {
-  message: "File is required for upload method, URL is required for URL method, Stored File ID is required for stored file method",
+  message: "File is required for upload method, URL is required for URL method",
   path: ["file"]
 }));

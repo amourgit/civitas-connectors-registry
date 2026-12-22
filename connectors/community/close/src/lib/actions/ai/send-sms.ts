@@ -12,7 +12,7 @@ const sendSms = createAction({
   displayName: 'Send SMS',
   description: 'Send a real text message (not just a log entry) to a lead from a Close phone number.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Sends a real SMS right away (Close status outbox) from one of your Close phone numbers to a lead or contact, and records it on lead leadId (lead_...). The message reaches the recipient and costs Close SMS credit; it cannot be recalled. localPhone must be an internal Close number in E.164 (e.g. +16505551234); remotePhone is the recipient in E.164; text is the message. Optional contactId (cont_...). Each call sends another SMS. Returns the SMS activity (status outbox until delivered).',
     idempotent: false,
   },

@@ -15,7 +15,7 @@ export const notionCreatePage = createAction({
   description:
     'Creates a new sub-page under an existing Notion page, with a title and optional markdown body.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new sub-page under an existing Notion page, with a title and optional markdown body. Use to add a free-form document page; to add a row to a database use notion_create_database_item instead. Resolve parent_page_id via notion_search. Each call creates a new page even with the same title.',
     idempotent: false,

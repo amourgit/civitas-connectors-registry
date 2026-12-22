@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from "@civitas/connector-common";
 import { getDatasetItems } from './lib/actions/get-dataset-items';
 import { runActor } from './lib/actions/run-actor';
@@ -43,10 +43,10 @@ import { apifyCreateTask } from './lib/actions/create-task';
 import { apifyGetAccount } from './lib/actions/get-account';
 import { apifyGetAccountLimits } from './lib/actions/get-account-limits';
 
-export const apifyAuth = PieceAuth.CustomAuth({
+export const apifyAuth = ConnectorAuth.CustomAuth({
   description: 'Enter API key authentication details',
   props: {
-    apikey: PieceAuth.SecretText({
+    apikey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       required: true,
       description:
@@ -75,13 +75,12 @@ export const apifyAuth = PieceAuth.CustomAuth({
   required: true,
 });
 
-export const apify = createPiece({
+export const apify = createConnector({
   displayName: 'Apify',
   description: 'Access Apify tools for web scraping, data extraction, and automation.',
   auth: apifyAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/apify.png',
-  categories: [PieceCategory.BUSINESS_INTELLIGENCE],
+  categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   authors: ['buttonsbond'],
   actions: [getDatasetItems, runActor, runTask, getKeyValueStoreRecord, scrapeSingleUrl,
     // audience:'ai' atomics

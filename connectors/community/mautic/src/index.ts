@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCompanyAction } from './lib/actions/create-company';
 import { createContactAction } from './lib/actions/create-contact';
 import { searchCompanyAction } from './lib/actions/search-company';
@@ -14,14 +14,13 @@ import { contactCompanyChangedTrigger } from './lib/triggers/contact-company-cha
 import { contactUpdatedTrigger } from './lib/triggers/contact-updated';
 import { newContactTrigger } from './lib/triggers/new-contact';
 
-export const mautic = createPiece({
+export const mautic = createConnector({
   displayName: 'Mautic',
   description: 'Open-source marketing automation software',
 
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/mautic.png',
   authors: ["bibhuty-did-this","kanarelo","kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   auth: mauticAuth,
   actions: [
     createContactAction,

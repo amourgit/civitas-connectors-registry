@@ -13,7 +13,7 @@ export const kitDeleteBroadcast = createAction({
   displayName: 'Delete Broadcast',
   description: 'Permanently delete a broadcast.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a draft or scheduled broadcast by ID; a scheduled one will not be sent. It cannot be undone, and a repeat call fails once the broadcast is gone. Confirm the ID with Get Broadcast first.',
     idempotent: false,

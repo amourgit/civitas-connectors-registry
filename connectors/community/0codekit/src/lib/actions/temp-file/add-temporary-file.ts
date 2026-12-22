@@ -11,7 +11,7 @@ export const addTemporaryFileAction = createAction({
     displayName: 'Add a Temporary File and Recieve a URL',
     description: 'Upload a file and get a public download link that expires after 24 hours.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Upload a file to 0CodeKit temporary storage and return a public download URL. Anyone with the URL can download the file, and it is deleted automatically after 24 hours. Each call uploads a new copy and returns a new URL, so it is not idempotent.',
         idempotent: false,

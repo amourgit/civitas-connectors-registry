@@ -10,7 +10,7 @@ export const sheetsDeleteWorksheet = createAction({
 	displayName: 'Delete Worksheet',
 	description: 'Permanently delete a specific worksheet.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently removes one worksheet (tab) and all its data, identified by its numeric sheet id (resolve via sheets_get_spreadsheet). Destructive and not undoable. Use only when a whole tab should be dropped; to clear a tab\'s data but keep it use sheets_clear_values. A repeat call fails because the tab is gone.',
 		idempotent: false,

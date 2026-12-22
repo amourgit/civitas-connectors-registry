@@ -12,7 +12,7 @@ export const deletePost = createAction({
   displayName: 'Delete Post',
   description: 'Permanently deletes a post from Nuelink. Anything already published on a social network stays there. Needs "Allow AI to perform sensitive actions" turned on in Nuelink Settings → API.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a post from Nuelink; anything already published on a social network stays there. Nuelink refuses this (403) unless the account owner enabled "Allow AI to perform sensitive actions" in Settings → API. Prefer Update Post with publishMode DRAFT to stop a post. Cannot be undone, and a repeat call fails with 404.',
     idempotent: false,

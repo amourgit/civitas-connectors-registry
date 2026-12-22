@@ -9,7 +9,7 @@ export const uploadAgentFileAction = createAction({
     displayName: 'Upload Agent File',
     description: 'Upload file to a Raia Agent.',
     audience: 'both',
-    aiMetadata: { description: 'Upload a file to the connected Raia AI agent so it can reference that content in subsequent prompts. Use when the agent needs a document as context. Requires the file binary; not idempotent, as each call uploads a new file to the agent.', idempotent: false },
+    usageHints: { description: 'Upload a file to the connected Raia AI agent so it can reference that content in subsequent prompts. Use when the agent needs a document as context. Requires the file binary; not idempotent, as each call uploads a new file to the agent.', idempotent: false },
     auth: raiaAiAuth,
     props: {
         file: Property.File({

@@ -19,7 +19,7 @@ export const convertDocumentToPdf = createAction({
 	description: 'Convert a Word document, spreadsheet or images to PDF.',
 	audience: 'both',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Converts a Word/RTF/TXT/XPS document, a CSV/XLS/XLSX spreadsheet, or one or more images (combined into one PDF) to a PDF, given as public URLs or a file; choose the source type. Costs 21 credits per page for documents and spreadsheets, 9 for images. Not idempotent: each call runs a new job and creates a new output.',
 		idempotent: false,

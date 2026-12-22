@@ -12,7 +12,7 @@ export const aiListGroups = createAction({
   audience: 'ai',
   classification: 'SEARCH',
   outputSchema: freshserviceSchemas.groupList,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Freshservice groups one page at a time. Use it to discover group ids for ticket, change and task assignment. Continue with page while has_more is true. Read-only and idempotent.',
     idempotent: true,

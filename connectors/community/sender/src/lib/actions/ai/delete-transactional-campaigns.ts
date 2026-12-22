@@ -13,7 +13,7 @@ export const senderDeleteTransactionalCampaignsAction = createAction({
 	description: 'Deletes one or more transactional campaigns.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes the listed transactional campaigns. Integrations that still send them will fail. Cannot be undone.',
 		idempotent: false,

@@ -9,7 +9,7 @@ export const enrichPerson = createAction({
   description:
     'Gets the full LinkedIn profile of a person from their profile URL. Costs 1 credit, or 2 credits with Full Enrichment.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the LinkedIn profile of one person from li_profile_url (/in/, /pub/, /sales/people/ or /sales/lead/ URLs): identity, headline/summary, location, current company, education, languages and open-to-work status. full_enrich=true adds a preview of up to 5 experiences and 2 skills (no licenses or certifications) in experiences and skills, with has_more_experiences/has_more_skills; those fields are absent without full_enrich. Any field may be null or missing when LinkedIn has no value. Costs 1 credit, 2 with full_enrich=true. Get li_profile_url from Find Person or Search People.',
     idempotent: true,

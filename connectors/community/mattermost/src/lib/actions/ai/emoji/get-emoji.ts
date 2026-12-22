@@ -12,7 +12,7 @@ export const getEmojiAction = createAction({
   description: 'Gets a custom emoji by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one custom emoji (ID, name, creator) by its ID. Use Get Custom Emoji By Name when only the name is known.',
     idempotent: true,

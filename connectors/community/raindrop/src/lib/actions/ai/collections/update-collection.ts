@@ -15,7 +15,7 @@ export const raindropUpdateCollectionAction = createAction({
   description: 'Updates an existing collection.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you set on an existing collection: title, parent, visibility, view, cover or expanded state. Get the collection ID from List Collections or List Child Collections. To upload a cover image file use Upload Collection Cover instead.',
     idempotent: true,

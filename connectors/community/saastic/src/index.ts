@@ -4,12 +4,12 @@ import {
   httpClient,
   HttpMethod,
 } from '@civitas/connector-common';
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCharge } from './lib/actions/create-charge';
 import { createCustomer } from './lib/actions/create-customer';
 
-export const saasticAuth = PieceAuth.SecretText({
+export const saasticAuth = ConnectorAuth.SecretText({
   description:
     ' You can find your project’s API key here: https://saastic.com/settings/developers',
   displayName: 'Api Key',
@@ -38,14 +38,13 @@ export const saasticAuth = PieceAuth.SecretText({
   },
 });
 
-export const saastic = createPiece({
+export const saastic = createConnector({
   displayName: 'Saastic',
   description: 'Revenue and churn analytics for Stripe',
 
   auth: saasticAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/saastic.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ["joselupianez","kishanprmr","MoShizzle","abuaboud"],
   actions: [
     createCustomer,

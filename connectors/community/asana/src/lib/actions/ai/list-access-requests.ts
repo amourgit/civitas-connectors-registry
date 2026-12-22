@@ -11,7 +11,7 @@ export const asanaListAccessRequestsAction = createAction({
   displayName: 'List Access Requests',
   description: 'List pending requests to access a private Asana project or portfolio.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the pending access requests on one project or portfolio, optionally from one requester, with each request\'s message and status. Use the returned gids with Approve Access Request or Reject Access Request. Returns every pending request in one response (Asana does not paginate this list). Read-only and safe to retry.',
     idempotent: true,

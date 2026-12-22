@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -33,7 +33,7 @@ type ContactListResponse = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof useinboxAuth>,
+  CredentialValueForAuthProperty<typeof useinboxAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -73,7 +73,7 @@ export const newContactTrigger = createTrigger({
   displayName: 'New Contact',
   description:
     'Triggers when a new contact is added to your INBOX account (through a form, manual entry, import, or API).',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new contact appears in the INBOX account, regardless of how it was added (signup form, manual entry, import, or API). Represents a newly created contact record and emits its details.',
   },

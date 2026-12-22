@@ -12,7 +12,7 @@ export const retrieveRedditPost = createAction({
   displayName: 'Get Subreddit Posts',
   description: 'Get posts from a subreddit, sorted the way you choose.',
   audience: 'human',
-  aiMetadata: { description: 'Lists posts from a given subreddit, choosing the listing via a category (hot, new, top, rising, or controversial). Use it to read or monitor a subreddit\'s feed rather than to look up one known post. Requires the subreddit name; an optional size caps how many posts are returned (max 100). Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Lists posts from a given subreddit, choosing the listing via a category (hot, new, top, rising, or controversial). Use it to read or monitor a subreddit\'s feed rather than to look up one known post. Requires the subreddit name; an optional size caps how many posts are returned (max 100). Read-only and idempotent.', idempotent: true },
   props: {
     subreddit: Property.ShortText({
       displayName: 'Subreddit',

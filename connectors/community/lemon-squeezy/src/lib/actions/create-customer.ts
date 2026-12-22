@@ -12,7 +12,7 @@ export const createCustomer = createAction({
   description: 'Create a customer in a store.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a customer record in a Lemon Squeezy store with a name and email, and optionally city, region and 2-letter country code. Not idempotent: Lemon Squeezy rejects a second customer with the same email in the same store, so look the email up first with Find Customer by Email.',
     idempotent: false,

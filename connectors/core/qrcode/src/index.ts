@@ -1,15 +1,14 @@
 
-    import { createPiece, PieceAuth } from "@civitas/connector-sdk";
-    import { PieceCategory } from '@civitas/connector-sdk';
+    import { createConnector, ConnectorAuth } from "@civitas/connector-sdk";
+    import { ConnectorCategory } from '@civitas/connector-sdk';
     import { outputQrcodeAction } from './lib/actions/output-qrcode-action'
     
-    export const qrcode = createPiece({
+    export const qrcode = createConnector({
       displayName: 'QR Code',
       description: 'Make QR code images from text or links.',
-      auth: PieceAuth.None(),
-      minimumSupportedRelease: '0.30.0',
+      auth: ConnectorAuth.None(),
       logoUrl: "https://cdn.activepieces.com/pieces/new-core/qrcode.svg",
-      categories: [PieceCategory.CORE],
+      categories: [ConnectorCategory.CORE],
       authors: ['Meng-Yuan Huang'],
       actions: [
         outputQrcodeAction,

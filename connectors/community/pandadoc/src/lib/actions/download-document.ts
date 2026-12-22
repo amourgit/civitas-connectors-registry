@@ -12,7 +12,7 @@ export const downloadDocument = createAction({
   displayName: 'Download Document',
   description: 'Downloads a document as PDF (or a zip of PDFs, one per section).',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Download a PandaDoc document as a PDF file, optionally watermarked, as separate files, or as the protected (certified) copy of a completed document. Read-only.',
     idempotent: true,
   },

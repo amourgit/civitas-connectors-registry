@@ -11,7 +11,7 @@ export const unarchiveLinkAction = createAction({
   description: 'Restore an archived short link to the active list.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Restores an archived short link (by link ID) to the active link list. Idempotent: unarchiving an active link changes nothing.',
     idempotent: true,
   },

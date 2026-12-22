@@ -13,7 +13,7 @@ export const addUserToGroupAction = createAction({
 	description: 'Adds a workspace member to a user group.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds one workspace member to a user group and returns the group with its member IDs. Needs workspace admin.',
 		idempotent: true,

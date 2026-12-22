@@ -10,7 +10,7 @@ export const aiGetLeadMessageHistoryAction = createAction({
   displayName: 'Get Lead Message History',
   description: 'Get the emails sent to and received from a lead in a campaign.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the email thread between a SmartLead campaign and one lead, by numeric campaign_id and lead_id: each message has type (SENT or REPLY), time, from, to, subject and HTML body. Use it to read a lead reply. Read-only.',
     idempotent: true,

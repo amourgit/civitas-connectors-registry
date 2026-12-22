@@ -20,7 +20,7 @@ export const createWebhook = createAction({
   displayName: 'Add Webhook',
   description: 'Send a Kit event to a URL of your choice.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Registers a webhook automation that POSTs to a target URL whenever the chosen ConvertKit event fires (e.g. subscriber activated, tag added); some events also need an event parameter such as a tag or form ID. Not idempotent — each call registers another webhook, so keep the returned rule ID for later deletion.',
     idempotent: false,
@@ -52,7 +52,7 @@ export const deleteWebhook = createAction({
   displayName: 'Delete Webhook',
   description: 'Delete a webhook so Kit stops sending its event.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a previously registered webhook automation by its webhook rule ID (returned when the webhook was created). Not retry-safe — a repeat call fails once the webhook is gone.',
     idempotent: false,

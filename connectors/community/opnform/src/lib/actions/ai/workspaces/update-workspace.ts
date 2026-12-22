@@ -13,7 +13,7 @@ export const opnformUpdateWorkspaceAction = createAction({
 	description: 'Renames a workspace or changes its icon.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Renames a workspace or changes its emoji icon. Fields left empty keep their current value. Requires workspace admin.',
 		idempotent: true,

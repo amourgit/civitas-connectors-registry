@@ -9,7 +9,7 @@ export const deleteFile = createAction({
     displayName: 'Delete Files',
     description: 'Permanently deletes one or more files from a Storage bucket.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description: 'Permanently deletes one or more files from a Storage bucket, given their full paths. Use only once you have confirmed the paths (List Files in Bucket first). Idempotent: re-running on paths that no longer exist deletes nothing further.',
         idempotent: true,
     },

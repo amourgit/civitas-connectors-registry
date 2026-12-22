@@ -1,4 +1,4 @@
-import { createAction, Property, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { createAction, Property, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { teamworkAuth } from '../common/auth';
 import { teamworkRequest } from '../common/client';
 import { HttpMethod } from '@civitas/connector-common';
@@ -9,7 +9,7 @@ export const markTaskComplete = createAction({
 	displayName: 'Mark Task Complete',
 	description: 'Set a task’s status to complete.',
 	audience: 'both',
-	aiMetadata: { description: 'Marks an existing Teamwork task as complete by its task ID. Use to close out a task once its work is done. Idempotent — re-running on an already-completed task leaves it completed with no additional effect.', idempotent: true },
+	usageHints: { description: 'Marks an existing Teamwork task as complete by its task ID. Use to close out a task once its work is done. Idempotent — re-running on an already-completed task leaves it completed with no additional effect.', idempotent: true },
 	auth: teamworkAuth,
 	props: {
 		taskId: Property.Dropdown({

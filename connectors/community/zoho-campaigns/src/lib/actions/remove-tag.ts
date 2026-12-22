@@ -14,7 +14,7 @@ export const removeTagAction = createAction({
   displayName: 'Remove Tag',
   description: 'Remove a tag from a contact.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a tag from a contact. Use to unlabel or de-segment a subscriber. Idempotent: once the tag is gone, repeating the call leaves the contact in the same untagged state.',
     idempotent: true,

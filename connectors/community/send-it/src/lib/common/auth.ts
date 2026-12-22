@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { SendItApiError, apiKeyOf, sendItApi } from './client';
 
-export const sendItAuth = PieceAuth.SecretText({
+export const sendItAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `To get your SendIt API key:
 1. Log in to your [SendIt dashboard](https://sendit.infiniteappsai.com/dashboard)

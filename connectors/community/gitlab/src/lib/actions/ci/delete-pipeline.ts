@@ -12,7 +12,7 @@ export const deletePipelineAction = createAction({
   description: 'Permanently deletes a pipeline with its jobs, logs and artifacts.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a GitLab pipeline together with its jobs, job logs and artifacts; it cannot be restored. Requires the Owner role. A second call fails with not found. Use Cancel Pipeline to only stop it.',
     idempotent: false,
   },

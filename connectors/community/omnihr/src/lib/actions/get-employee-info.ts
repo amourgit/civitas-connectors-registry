@@ -8,7 +8,7 @@ export const getEmployeeInfo = createAction({
   displayName: 'Get Employee Details by System ID',
   description: 'Retrieves detailed employee information using their system ID',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fetches the full profile record for a single OmniHR employee identified by their numeric system ID. Use when you already have the employee's system ID (e.g. resolved via the email lookup action) and need their detailed details. Read-only and idempotent.",
     idempotent: true,

@@ -12,7 +12,7 @@ export const addTagsToRecordAction = createAction({
   displayName: 'Add Tags to Record',
   description: 'Adds existing or new tags to a record. New tag names are created first.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds tags to one Zoho CRM record, creating any tag name that does not exist yet in the module. Existing tags on the record are kept. Idempotent: adding a tag the record already has changes nothing.',
     idempotent: true,

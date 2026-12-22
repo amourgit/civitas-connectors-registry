@@ -12,7 +12,7 @@ export const createCustomFieldAction = createAction({
 	displayName: 'Create Custom Field',
 	description: 'Creates a new subscriber custom field in the ManyChat account.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new subscriber custom field (text, number, date, datetime or boolean) and returns its ID, name and type. Check "List Custom Fields" first, since the field may already exist; then write values with "Set Subscriber Custom Fields". Each call tries to create another field.',
 		idempotent: false,

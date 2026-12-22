@@ -14,7 +14,7 @@ export const createRepo = createAction({
   displayName: 'Create Repository',
   description: 'Create a model, dataset or Space repository on the Hugging Face Hub, or return it if it already exists.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Creates a model, dataset or Space repository under the connected user or an organization, private by default; if a repository with that name already exists it is returned unchanged with created:false, so retries are safe. Only set Visibility to Public when the user explicitly asks, because a public repository is visible to everyone. Spaces need an SDK: 'static' is free for everyone, while 'gradio' and 'docker' need a PRO/Team subscription or billing on the account; no paid hardware is ever requested. Add files afterwards with Commit Files. Requires a write-role token (and write rights in the organization).",
     idempotent: true,

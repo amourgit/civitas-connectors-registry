@@ -1,23 +1,21 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import type { slackAuth } from '../auth';
 
-export type SlackAuthValue = AppConnectionValueForAuthProperty<
+export type SlackAuthValue = CredentialValueForAuthProperty<
   typeof slackAuth
 >;
 
 type SlackOAuth2Auth = {
   type:
-    | AppConnectionType.OAUTH2
-    | AppConnectionType.CLOUD_OAUTH2
-    | AppConnectionType.PLATFORM_OAUTH2;
+    | CredentialType.OAUTH2;
   access_token: string;
   data: Record<string, unknown>;
 };
 
 type SlackCustomAuth = {
-  type: AppConnectionType.CUSTOM_AUTH;
+  type: CredentialType.CUSTOM_AUTH;
   props: {
     botToken: string;
     userToken?: string;
@@ -27,7 +25,7 @@ type SlackCustomAuth = {
 type SlackAuth = SlackOAuth2Auth | SlackCustomAuth;
 
 function isCustomAuth(auth: SlackAuth): auth is SlackCustomAuth {
-  return auth.type === AppConnectionType.CUSTOM_AUTH;
+  return auth.type === CredentialType.CUSTOM_AUTH;
 }
 
 export function getBotToken(auth: SlackAuthValue): string {

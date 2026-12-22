@@ -9,7 +9,7 @@ export const newCdr = createTrigger({
     classification: 'READ',
     displayName: 'New Call Record',
     description: 'Triggers when a new call detail record is created.',
-    aiMetadata: {
+    usageHints: {
         description: 'Fires when a new Call Detail Record (CDR) is created for the selected ConnectUC domain and users. Represents a logged call (incoming or outgoing) with its metadata such as direction, duration, from/to numbers, and disposition.',
     },
     props: {

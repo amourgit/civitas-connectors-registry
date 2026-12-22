@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 const mycaseAuthDescription = `
 ## MyCase OAuth 2.0 Setup
@@ -28,7 +28,7 @@ MyCase uses OAuth 2.0 Authorization Code Grant flow with the following endpoints
 For detailed API documentation, visit: [https://mycaseapi.stoplight.io/docs/mycase-api-documentation/k5xpc4jyhkom7-getting-started](https://mycaseapi.stoplight.io/docs/mycase-api-documentation/k5xpc4jyhkom7-getting-started)
 `;
 
-export const mycaseAuth = PieceAuth.OAuth2({
+export const mycaseAuth = ConnectorAuth.OAuth2({
   description: mycaseAuthDescription,
   authUrl: 'https://auth.mycase.com/login_sessions/new',
   tokenUrl: 'https://auth.mycase.com/tokens',

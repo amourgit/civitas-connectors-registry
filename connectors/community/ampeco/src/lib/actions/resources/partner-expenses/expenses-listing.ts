@@ -16,7 +16,7 @@ export const expensesListingAction = createAction({
   displayName: 'Resources - Partner Expenses - Expenses Listing',
   description: 'Get all expenses.',
   audience: 'both',
-  aiMetadata: { description: 'List partner expense records in AMPECO, optionally filtered by partner, settlement report, date range, origin, or currency code, and optionally with a per-record breakdown. Read-only and idempotent. Enable Paginate Results to walk every page up to the Per page cap. For the income side use Partner Revenues Listing instead.', idempotent: true },
+  usageHints: { description: 'List partner expense records in AMPECO, optionally filtered by partner, settlement report, date range, origin, or currency code, and optionally with a per-record breakdown. Read-only and idempotent. Enable Paginate Results to walk every page up to the Per page cap. For the income side use Partner Revenues Listing instead.', idempotent: true },
   props: {
         
   filter__partnerId: Property.Number({

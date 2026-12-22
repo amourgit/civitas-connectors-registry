@@ -13,7 +13,7 @@ export const deleteDashboardPublicLinkAction = createAction({
   description: 'Turn off the public link of a dashboard.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Disables a dashboard's public link so it no longer opens without login. A new link from Create Dashboard Public Link gets a different UUID. Needs an admin key.",
     idempotent: false,

@@ -15,7 +15,7 @@ export const discordListPinnedMessages = createAction({
   displayName: 'List Pinned Messages',
   description: 'List the pinned messages in a channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the pinned messages in a channel by channel ID (GET /channels/{channel_id}/pins). Read-only and idempotent. Requires Read Message History access to the channel.',
     idempotent: true,

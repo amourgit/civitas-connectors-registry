@@ -13,7 +13,7 @@ export const gristUpdateTableAction = createAction({
   description: 'Changes table settings such as its ID.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates table-level settings (for example renaming via `{"tableId": "NewName"}` or `{"onDemand": true}`). Only the fields supplied change. Setting the same values again is a no-op.',
     idempotent: true,

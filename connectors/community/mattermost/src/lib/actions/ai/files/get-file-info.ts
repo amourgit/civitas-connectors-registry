@@ -12,7 +12,7 @@ export const getFileInfoAction = createAction({
   description: 'Gets a file\'s name, size, type and post.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a file\'s stored metadata (name, extension, size, MIME type, uploader, post and channel) without downloading it. Use Download File for the contents. Needs read access to the file\'s channel.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const listPagesForLabelAction = createAction({
 	description: 'Lists the pages that carry a label.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the Confluence pages that carry a label, optionally limited to a space. Get the numeric label ID from Get Label or List Labels. Pass nextCursor back as Cursor for the next page.',
 		idempotent: true,

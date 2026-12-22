@@ -1,7 +1,7 @@
 import {
   TriggerStrategy,
   createTrigger,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { quickbooksAuth } from '../auth';
 import {
@@ -15,7 +15,7 @@ import type { QuickbooksEntityResponse, QuickbooksCustomer } from '../common/typ
 import { newCustomerOutputSchema } from '../output-schemas';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof quickbooksAuth>,
+  CredentialValueForAuthProperty<typeof quickbooksAuth>,
   Record<string, unknown>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -49,7 +49,7 @@ export const newCustomer = createTrigger({
   outputSchema: newCustomerOutputSchema,
   displayName: 'New Customer',
   description: 'Triggers when a new customer is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new customer is created in the connected QuickBooks company, emitting the newly created customer record. Use to react to a new customer being added to the books.',
   },
   props: {},

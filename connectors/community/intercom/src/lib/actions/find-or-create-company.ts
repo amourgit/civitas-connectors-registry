@@ -12,7 +12,7 @@ export const findOrCreateCompanyAction = createAction({
 	displayName: 'Find or Create Company',
 	description: 'Finds a company by Company ID or name, creating it if none is found.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Resolve a company to a single record: looks it up by your Company ID (preferred) or exact name and returns the match, or creates a new company when none exists. Returns the company plus a "created" flag. With a Company ID a retry finds the same company; with only a name, a company that has no contact yet is not found by name, so a duplicate can be created.',
 		idempotent: false,

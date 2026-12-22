@@ -12,7 +12,7 @@ export const checkWhatsappAction = createAction({
   displayName: 'Check WhatsApp Number',
   description: 'Check if a phone number has WhatsApp',
   audience: 'both',
-  aiMetadata: { description: 'Checks whether a given phone number is registered on WhatsApp for the selected session. Use to validate or filter recipients before attempting to send any message; accepts the number in nearly any format with or without a country-code prefix. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Checks whether a given phone number is registered on WhatsApp for the selected session. Use to validate or filter recipients before attempting to send any message; accepts the number in nearly any format with or without a country-code prefix. Read-only and idempotent.', idempotent: true },
   outputSchema: checkWhatsappOutputSchema,
   props: {
     session: whatsscaleProps.session,

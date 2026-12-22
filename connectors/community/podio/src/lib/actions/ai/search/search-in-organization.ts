@@ -14,7 +14,7 @@ export const searchInOrganizationAction = createAction({
   description: 'Searches the items, statuses, files, profiles, apps and tasks of an organization.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the items, statuses, files, profiles, apps and non-private tasks of one Podio organization, most recently updated first, up to 20 per call. Use Search In Organization With Statuses to search only statuses. The organization id comes from List Organizations.',
     idempotent: true,

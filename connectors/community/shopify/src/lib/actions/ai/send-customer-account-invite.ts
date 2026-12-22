@@ -10,7 +10,7 @@ export const shopifyAiSendCustomerAccountInvite = createAction({
   displayName: 'Send Customer Account Invite',
   description: 'Email a customer an invitation to create their store account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Emails one customer an invitation to activate their classic store account, optionally with a custom subject and message. Use generate_customer_activation_url to get a link without sending an email. Each call sends another email, so do not repeat it.',
     idempotent: false,

@@ -10,7 +10,7 @@ export const outlookPermanentlyDeleteMessageAction = createAction({
 	displayName: 'Permanently Delete Message',
 	description: 'Permanently deletes a message so it cannot be recovered.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently removes one message from the mailbox with no way to recover it, bypassing Deleted Items. Prefer Delete Message (to Deleted Items) in every case where recovery might be wanted; only use this when the caller explicitly asked for unrecoverable deletion. Unavailable on US Government DoD and 21Vianet clouds. Not idempotent: a retry with the same ID fails.',
 		idempotent: false,

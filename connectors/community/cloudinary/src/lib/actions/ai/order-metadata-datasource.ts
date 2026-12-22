@@ -12,7 +12,7 @@ export const cloudinaryOrderMetadataDatasource = createAction({
   description: 'Sorts the allowed values of an enum or set metadata field.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Sorts the allowed values of an enum or set metadata field alphabetically by value, ascending or descending. Returns the reordered values.',
     idempotent: true,
   },

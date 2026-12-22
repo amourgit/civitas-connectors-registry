@@ -13,7 +13,7 @@ export const getTagAction = createAction({
 	description: 'Gets a tag by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns one Clockify tag by ID: name and archived state.',
 		idempotent: true,
 	},

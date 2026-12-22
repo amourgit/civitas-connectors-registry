@@ -1,4 +1,4 @@
-import { AppConnectionType, PieceAuth, Property } from '@civitas/connector-sdk';
+import { CredentialType, ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 import { workdayApi } from './common/api';
 
@@ -15,7 +15,7 @@ const wwsVersionProperty = Property.ShortText({
 	defaultValue: 'v47.0',
 });
 
-export const workdayOAuth2Auth = PieceAuth.OAuth2({
+export const workdayOAuth2Auth = ConnectorAuth.OAuth2({
 	props: {
 		authHost: Property.ShortText({
 			displayName: 'Authorization Host',
@@ -41,7 +41,7 @@ export const workdayOAuth2Auth = PieceAuth.OAuth2({
 				'Integration System User username for SOAP API write operations (create, update, hire). Format: username@tenant',
 			required: false,
 		}),
-		isuPassword: PieceAuth.SecretText({
+		isuPassword: ConnectorAuth.SecretText({
 			displayName: 'ISU Password (for write operations)',
 			description: 'Integration System User password for SOAP API write operations.',
 			required: false,
@@ -55,7 +55,7 @@ export const workdayOAuth2Auth = PieceAuth.OAuth2({
 	scope: ['staffing', 'expenses', 'timeTracking', 'resourceManagement'],
 });
 
-export const workdayIsuAuth = PieceAuth.CustomAuth({
+export const workdayIsuAuth = ConnectorAuth.CustomAuth({
 	displayName: 'Integration System User',
 	description: `Connect with a Workday Integration System User (ISU) instead of OAuth 2.0.
 
@@ -80,7 +80,7 @@ The ISU needs a security group with access to the domains and business processes
 				'The ISU username, e.g. `isu_activepieces` (`@<tenant>` is added for SOAP when missing).',
 			required: true,
 		}),
-		password: PieceAuth.SecretText({
+		password: ConnectorAuth.SecretText({
 			displayName: 'Password',
 			required: true,
 		}),
@@ -89,7 +89,7 @@ The ISU needs a security group with access to the domains and business processes
 	validate: async ({ auth }) => {
 		try {
 			await workdayApi.getServerTimestamp({
-				auth: { type: AppConnectionType.CUSTOM_AUTH, props: auth },
+				auth: { type: CredentialType.CUSTOM_AUTH, props: auth },
 			});
 			return { valid: true };
 		} catch (e) {

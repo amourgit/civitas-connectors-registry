@@ -11,7 +11,7 @@ export const deleteAGlobalVariableAction = createAction({
     displayName: 'Delete a Global Variable',
     description: 'Permanently remove a global variable from 0CodeKit.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Permanently delete a global variable, identified by its name, from the connected 0CodeKit account. The value cannot be recovered. Only variables created with this account can be deleted. Fails if the variable no longer exists.',
         idempotent: false,

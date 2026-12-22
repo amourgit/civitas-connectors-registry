@@ -13,7 +13,7 @@ export const cloudinaryDeleteDerivedResources = createAction({
   description: 'Deletes generated (derived) versions of assets by their derived resource IDs.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes up to 100 derived versions (transformed copies) by derived resource ID, keeping the originals. The IDs are the "id" values in the derived array returned by Get Resource. Cloudinary regenerates a derived version on its next request.',
     idempotent: false,

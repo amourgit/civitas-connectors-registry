@@ -14,7 +14,7 @@ export const getDocumentSetVersionAction = createAction({
   description: 'Gets one captured version of a document set.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one captured version of a document set with its comment, creator and the item versions it holds. List Document Set Versions returns the version IDs.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const getTeamMemberAction = createAction({
   description: 'Gets one user\'s membership in a team.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a user\'s membership in a team (roles, admin flag); pass "me" for the connected account. Fails if the user was never a member; a removed member is still returned, with delete_at set to the removal time.',
     idempotent: true,

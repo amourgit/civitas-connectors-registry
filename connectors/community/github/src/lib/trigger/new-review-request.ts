@@ -15,7 +15,7 @@ export const newReviewRequestTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Review Request',
   description: 'Triggers when anyone is asked to review a pull request.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a review is requested on a pull request in the chosen repository (pull_request event with action review_requested). Represents a reviewer being asked to review a PR.',
   },

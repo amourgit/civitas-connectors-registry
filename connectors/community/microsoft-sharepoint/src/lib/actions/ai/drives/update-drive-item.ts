@@ -14,7 +14,7 @@ export const updateDriveItemAction = createAction({
   description: 'Renames, moves or describes a file or folder in a document library.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames a file or folder, moves it to another folder of the same drive, or sets its description, changing only the fields you provide; the item keeps its ID. Moving between drives is not supported; use Copy Item for that. List Folder Children, Find File and Search return item and folder IDs.',
     idempotent: true,

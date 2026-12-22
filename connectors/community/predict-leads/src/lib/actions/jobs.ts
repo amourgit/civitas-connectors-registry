@@ -1,5 +1,5 @@
 import {
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
   Property,
   createAction,
 } from '@civitas/connector-sdk';
@@ -43,7 +43,7 @@ export const getCompanyJobOpeningsActions = createAction({
   displayName: "List Company's Job Openings",
   description: 'Retrieves job openings by company domain.',
   audience: 'both',
-  aiMetadata: { description: "Lists a specific company's job openings in PredictLeads, keyed by its domain. Optional filters narrow results to active or not-yet-closed postings, date windows, openings that have a description or location, and job categories. Use to gauge a known company's hiring activity as a buying or growth signal; requires the company domain. Read-only and idempotent; supports pagination.", idempotent: true },
+  usageHints: { description: "Lists a specific company's job openings in PredictLeads, keyed by its domain. Optional filters narrow results to active or not-yet-closed postings, date windows, openings that have a description or location, and job categories. Use to gauge a known company's hiring activity as a buying or growth signal; requires the company domain. Read-only and idempotent; supports pagination.", idempotent: true },
   props: {
     domain: Property.ShortText({
       displayName: "Domain",
@@ -133,7 +133,7 @@ export const getAJobOpeningByIdAction = createAction({
   displayName: 'Get Job Opening',
   description: 'Retrieves a single job opening by ID.',
   audience: 'both',
-  aiMetadata: { description: 'Retrieves the full details of one job opening in PredictLeads by its job opening ID. Use when you already have an opening ID (e.g. from a list/discover call) and want its complete record. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Retrieves the full details of one job opening in PredictLeads by its job opening ID. Use when you already have an opening ID (e.g. from a list/discover call) and want its complete record. Read-only and idempotent.', idempotent: true },
   props: {
     jobOpeningId: Property.ShortText({
       displayName: "Job Opening ID",
@@ -163,7 +163,7 @@ export const findJobOpeningsAction = createAction({
   displayName: 'List Job Openings',
   description: 'Retrieves a list of job openings',
   audience: 'both',
-  aiMetadata: { description: 'Discovers job openings across all companies in PredictLeads, optionally filtered by O*NET occupation codes (e.g. "15-1254.00" for Web Developers). Use to find hiring activity for specific roles without targeting a particular company; for one known company\'s postings use the company job-openings action instead. Read-only and idempotent; supports pagination.', idempotent: true },
+  usageHints: { description: 'Discovers job openings across all companies in PredictLeads, optionally filtered by O*NET occupation codes (e.g. "15-1254.00" for Web Developers). Use to find hiring activity for specific roles without targeting a particular company; for one known company\'s postings use the company job-openings action instead. Read-only and idempotent; supports pagination.', idempotent: true },
   props: {
     onet_codes: Property.Array({
       displayName: 'onet_codes',

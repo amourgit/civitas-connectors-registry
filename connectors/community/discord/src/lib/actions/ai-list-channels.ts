@@ -23,7 +23,7 @@ export const discordListChannels = createAction({
   displayName: 'List Channels',
   description: 'Enumerate the channels in a guild that the bot can view.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all channels in a guild by guild ID (GET /guilds/{guild_id}/channels), returning IDs, names, and types. Use to enumerate channels or to resolve a name to an ID (use Find Channel for a single exact-name lookup). Only channels the bot has View Channel permission on are returned; others are omitted by Discord. Read-only and idempotent.',
     idempotent: true,

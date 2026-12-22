@@ -11,7 +11,7 @@ export const listItemUpdatesAction = createAction({
   displayName: 'List Item Updates',
   description: 'Lists the updates on an item, including their replies.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the updates (comments) posted on one monday.com item, newest first, each with its replies. Use to read an item\'s conversation or to find an Update ID for Edit, Delete, Like, Pin or reply. For updates across a whole board use List Board Updates. Read-only and safe to retry.',
     idempotent: true,

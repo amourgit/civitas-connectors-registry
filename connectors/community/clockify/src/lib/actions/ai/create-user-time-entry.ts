@@ -13,7 +13,7 @@ export const createUserTimeEntryAction = createAction({
 	description: 'Logs time for another workspace member.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Logs a time entry for another workspace member from Start to End (omit End to start a running timer for them), optionally on a project, task and tags. Needs workspace admin. Not idempotent: each call adds an entry.',
 		idempotent: false,

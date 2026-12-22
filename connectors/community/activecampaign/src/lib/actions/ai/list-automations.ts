@@ -11,7 +11,7 @@ export const listAutomationsAction = createAction({
 	displayName: 'List Automations',
 	description: 'Lists the automations.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists automations with their ID, name, status and entry counts, one page at a time. Use it to find the automation ID for Add Contact to Automation and Remove Contact from Automation. Read-only and safe to repeat.',
 		idempotent: true,

@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, Property } from '@civitas/connector-sdk';
 import { Connection } from 'promise-mysql';
 import { mysqlAuth } from '../..';
 import { mysqlConnect, sanitizeColumnName } from '.';
@@ -300,7 +300,7 @@ export const mysqlAiProps = {
     }),
 };
 
-type MysqlAuthValue = AppConnectionValueForAuthProperty<typeof mysqlAuth>;
+type MysqlAuthValue = CredentialValueForAuthProperty<typeof mysqlAuth>;
 
 type FilterOperator = (typeof FILTER_OPERATORS)[number];
 

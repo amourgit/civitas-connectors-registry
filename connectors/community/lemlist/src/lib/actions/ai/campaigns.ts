@@ -19,7 +19,7 @@ export const listCampaignsAction = createAction({
   displayName: 'List Campaigns',
   description: 'Lists lemlist campaigns, newest first.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists lemlist campaigns newest first with ID, name, status and errors. Optional status filter (running, draft, paused, ended, archived, errors). Paged: Limit 1-100 (default 100) and Offset; has_more=true means call again with Offset + Limit. Read-only.',
     idempotent: true,
@@ -67,7 +67,7 @@ export const getCampaignAction = createAction({
   displayName: 'Get Campaign',
   description: 'Returns one lemlist campaign.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one lemlist campaign by campaign ID (cam_...): name, status, creator and senders. Read-only.',
     idempotent: true,
   },
@@ -89,7 +89,7 @@ export const getCampaignStatsAction = createAction({
   displayName: 'Get Campaign Stats',
   description: 'Returns performance statistics of a campaign for a date range.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns counters for one campaign between Start Date and End Date (ISO 8601): leads launched/reached/opened/answered/interested, messages sent/bounced, opens, clicks, replies, meetings and per-step numbers. Read-only.',
     idempotent: true,
@@ -122,7 +122,7 @@ export const getCampaignSequencesAction = createAction({
   displayName: 'Get Campaign Sequences',
   description: 'Returns the sequences and steps of a campaign.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns every sequence of one campaign with its steps (step ID, index, type, delay in days, subject, message). Read-only; this piece does not edit sequences.',
     idempotent: true,
@@ -151,7 +151,7 @@ export const listCampaignSchedulesAction = createAction({
   displayName: 'List Campaign Schedules',
   description: 'Lists the sending schedules of a campaign.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the sending schedules attached to one campaign (timezone, start/end time, weekdays, seconds between emails). Read-only.',
     idempotent: true,
@@ -176,7 +176,7 @@ export const listSchedulesAction = createAction({
   displayName: 'List Schedules',
   description: 'Lists the sending schedules of the team.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the team sending schedules (name, timezone, hours, weekdays), newest first. Limit 1-100 (default 100) and Offset for paging. Read-only.',
     idempotent: true,
@@ -207,7 +207,7 @@ export const createCampaignAction = createAction({
   displayName: 'Create Campaign',
   description: 'Creates a draft lemlist campaign. It is not started.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new draft lemlist campaign with an empty auto-generated sequence and default schedule. The campaign is never started by this action, so no email is sent. Returns the campaign ID (cam_...). Not idempotent: each run creates another campaign with the same name.',
     idempotent: false,
@@ -241,7 +241,7 @@ export const updateCampaignAction = createAction({
   displayName: 'Update Campaign',
   description: 'Updates the name and stop/tracking settings of a campaign.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates one campaign: name, stop-on-reply / meeting-booked / link-clicked rules and open/click/reply tracking switches. Each switch takes yes, no or unchanged; only the name and switches set to yes/no are sent, everything else keeps its current value. Idempotent.',
     idempotent: true,
@@ -286,7 +286,7 @@ export const startCampaignAction = createAction({
   displayName: 'Start Campaign',
   description: 'Starts or resumes a campaign. This sends real emails and messages to its leads.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts or resumes one campaign. Running campaigns send real emails, LinkedIn and other messages to their leads on schedule, which cannot be recalled. Only call when the user explicitly asked to launch or resume this campaign. Idempotent: starting a running campaign leaves it running.',
     idempotent: true,
@@ -309,7 +309,7 @@ export const pauseCampaignAction = createAction({
   displayName: 'Pause Campaign',
   description: 'Pauses a running campaign.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pauses one running campaign so no more messages are sent; leads keep their place and Start Campaign resumes it. Idempotent.',
     idempotent: true,

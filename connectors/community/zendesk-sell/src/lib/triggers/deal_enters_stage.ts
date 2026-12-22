@@ -1,8 +1,8 @@
 import {
     createTrigger,
     TriggerStrategy,
-    PiecePropValueSchema,
-    AppConnectionValueForAuthProperty,
+    ConnectorPropValueSchema,
+    CredentialValueForAuthProperty,
     isNil
 } from '@civitas/connector-sdk';
 import { HttpMethod, DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
@@ -32,7 +32,7 @@ type TriggerPropsValue = {
 
 type PreviousDealStagesMap = Record<string, number>;
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof zendeskSellAuth>, TriggerPropsValue> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof zendeskSellAuth>, TriggerPropsValue> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, lastFetchEpochMS }) {
 		const response = await callZendeskApi<{ items: ZendeskDealItem[] }>(
@@ -58,7 +58,7 @@ export const dealEntersStage = createTrigger({
     name: 'deal_enters_stage',
     displayName: 'Deal Enters New Stage',
     description: 'Fires when a deal transitions into a specified pipeline stage by polling for updates.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a deal moves into a specific pipeline stage configured on the trigger, detecting the transition by comparing each deal\'s current stage against its previously observed stage. Each event represents one deal that just entered the target stage; deals already in the stage do not re-fire.',
     },
     props: {
@@ -86,7 +86,7 @@ export const dealEntersStage = createTrigger({
 
     async onEnable(context) {
         await pollingHelper.onEnable(polling, context);
-        if (context.isRepublish && !isNil(await context.store.get(PREVIOUS_DEAL_STAGES_STORE_KEY))) {
+        if (context.isResubscribe && !isNil(await context.store.get(PREVIOUS_DEAL_STAGES_STORE_KEY))) {
             return;
         }
         // Initialize custom state for stage tracking
@@ -95,7 +95,7 @@ export const dealEntersStage = createTrigger({
     },
 
     async onDisable(context) {
-        if (context.isRepublish) {
+        if (context.isResubscribe) {
             return;
         }
         await pollingHelper.onDisable(polling, context);

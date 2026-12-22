@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { parseurAiActions } from './lib/actions/ai';
 import { createDocumentAction } from './lib/actions/create-document';
 import { createDocumentFromFileAction } from './lib/actions/create-document-from-file';
@@ -14,12 +14,11 @@ import { newDocumentProcessedTrigger } from './lib/triggers/new-document-process
 import { newMailboxTrigger } from './lib/triggers/new-mailbox';
 import { newTableFieldProcessedTrigger } from './lib/triggers/new-table-field-processed';
 
-export const parseur = createPiece({
+export const parseur = createConnector({
   displayName: 'Parseur',
   description:
     'Parseur is a document/email parsing tool that extracts structured data from emails, attachments, PDFs, invoices, forms, etc. It supports dynamic templates and table fields, and delivers parsed output to integrations (e.g. via webhook or API). This integration enables reactive workflows based on new processed documents, failed processing, mailbox changes, and more.',
   auth: parseurAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/parseur.png',
   authors: ['LuizDMM'],
   actions: [

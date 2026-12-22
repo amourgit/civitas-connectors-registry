@@ -13,7 +13,7 @@ export const getChannelMessageById = createAction({
   description: 'Gets one channel message, or one reply in its thread.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one top-level channel message by ID, or one reply in its thread when Reply ID is set. Message IDs come from List Channel Messages and reply IDs from List Channel Message Replies; team IDs from List Joined Teams and channel IDs from List Channels.',
     idempotent: true,

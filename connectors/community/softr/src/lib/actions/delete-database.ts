@@ -12,7 +12,7 @@ export const deleteDatabase = createAction({
 	displayName: 'Delete Database',
 	description: 'Permanently deletes a Softr database.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a Softr database. With Force Delete it also deletes all its tables and records; without it, Softr refuses while the database still has tables. Only use when the user clearly asked for it: this cannot be undone.',
 		idempotent: false,

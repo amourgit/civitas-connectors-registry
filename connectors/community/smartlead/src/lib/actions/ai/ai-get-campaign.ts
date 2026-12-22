@@ -10,7 +10,7 @@ export const aiGetCampaignAction = createAction({
   displayName: 'Get Campaign',
   description: 'Get one SmartLead campaign with its settings.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one SmartLead campaign by numeric campaign_id: name, status, schedule, tracking (track_settings lists what is NOT tracked), stop condition, follow-up percentage and sending options. Read-only.',
     idempotent: true,

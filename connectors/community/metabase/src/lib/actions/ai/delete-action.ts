@@ -12,7 +12,7 @@ export const deleteActionAction = createAction({
   description: 'Permanently delete a Metabase action.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Metabase action. To hide it instead (recoverable), use Update Action with Archived = Yes.',
     idempotent: false,

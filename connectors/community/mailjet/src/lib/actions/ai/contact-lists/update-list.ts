@@ -13,7 +13,7 @@ export const mailjetUpdateListAction = createAction({
 	description: 'Renames a contact list or changes its deleted state.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates the name and/or deleted state of a contact list. Only the fields you set change. Marking a list deleted can be reverted by setting Deleted to No.',
 		idempotent: true,

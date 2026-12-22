@@ -13,7 +13,7 @@ export const zendeskGetTicketMetrics = createAction({
   description: 'Get response and resolution metrics for a ticket.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches the metrics of one ticket: reply, reopen and assignee counts, first reply time, first and full resolution time, agent wait and requester wait time, in calendar and business minutes. Use List Ticket SLA Metrics for SLA targets and breaches.',
     idempotent: true,

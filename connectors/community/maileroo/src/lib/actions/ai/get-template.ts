@@ -13,7 +13,7 @@ export const mailerooGetTemplate = createAction({
   description: 'Gets a template with its HTML and plain text.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one template including its HTML and plain-text content. Get the template ID from maileroo_list_templates. Requires an Account Key connection.',
     idempotent: true,
   },

@@ -13,7 +13,7 @@ export const outlookCalendarDeleteCalendarPermissionAction = createAction({
   description: 'Stops sharing a calendar with someone or removes a delegate.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Removes a share recipient or delegate from a calendar, revoking their access at once; it can't be undone except by sharing again with Create Calendar Permission. Calendar ID comes from List Calendars or Get Calendar; Permission ID from List Calendar Permissions (permissions with isRemovable false, such as My Organization, can't be removed).",
     idempotent: false,

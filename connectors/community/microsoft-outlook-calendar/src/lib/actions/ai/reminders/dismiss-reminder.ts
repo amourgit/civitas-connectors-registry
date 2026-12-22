@@ -13,7 +13,7 @@ export const outlookCalendarDismissReminderAction = createAction({
   description: 'Dismisses the reminder of an event.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Dismisses the reminder of an event in the signed-in user's calendar so it stops firing. Takes the event ID from List Reminders, List Events or Get Calendar View; use Snooze Reminder to postpone it instead.",
     idempotent: true,

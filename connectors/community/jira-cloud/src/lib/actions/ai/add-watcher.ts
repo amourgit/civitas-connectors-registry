@@ -12,7 +12,7 @@ export const addWatcherAiAction = createAction({
 	displayName: 'Add Watcher',
 	description: 'Adds a user to the watchers of an issue.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Add one user, by account ID, to the watcher list of an issue so they get its notifications. Adding someone other than yourself needs the Manage watcher list permission. Idempotent: adding an existing watcher changes nothing.',
 		idempotent: true,

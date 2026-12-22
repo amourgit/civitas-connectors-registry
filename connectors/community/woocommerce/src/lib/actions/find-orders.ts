@@ -15,7 +15,7 @@ export const wooFindOrders = createAction({
   displayName: 'Find Orders',
   description: 'Search orders by status, customer or creation date',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches orders in a WooCommerce store, optionally narrowed by status, customer ID, or a created-after date, and returns a list of full order records. Use when an agent needs to process a batch of orders rather than one known order. Read-only and idempotent. Returns an array, newest first.',
     idempotent: true,

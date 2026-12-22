@@ -13,7 +13,7 @@ export const generateVideoAction = createAction({
 	description: 'Generates a video from a prompt and an optional start image, and returns its URL.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Generates a video with the chosen ImageRouter video model from a text prompt and/or one start image (http(s) URL or data URI), waits for it to finish, and returns the hosted video URL (kept 30 days) plus the credits charged. Pick a model whose output_modalities include video from List Models and check its allowed sizes and seconds with Get Model; "ir/test-video" is free. Not idempotent: each call runs and bills a new generation.',
 		idempotent: false,

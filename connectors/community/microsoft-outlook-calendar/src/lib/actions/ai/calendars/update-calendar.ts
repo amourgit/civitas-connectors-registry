@@ -15,7 +15,7 @@ export const outlookCalendarUpdateCalendarAction = createAction({
   description: 'Renames or recolors a calendar, or makes it the default.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you set on a calendar (name, color, default flag) and returns the updated calendar. Calendar IDs come from List Calendars or List Calendars in Group. At least one field must be set.',
     idempotent: true,

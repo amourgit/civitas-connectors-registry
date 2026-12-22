@@ -15,7 +15,7 @@ export const newBill = createTrigger({
 	classification: 'READ',
 	displayName: 'New Bill',
 	description: 'Triggers when a new vendor bill is created.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new vendor bill is created in the connected QuickBooks company, emitting the bill record. Use to react to new accounts-payable obligations, e.g. to route bills for approval.',
 	},
 	props: {},

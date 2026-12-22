@@ -10,7 +10,7 @@ export const deleteEmailTemplate = createAction({
 	displayName: 'Delete Email Template',
 	description: 'Delete an email template from your Brevo account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a Brevo email template by id. Brevo only allows deleting an inactive template — if this fails, deactivate the template first via Create or Update Email Template with is_active unchecked. Not idempotent — a retry after success errors because the template no longer exists.',
 		idempotent: false,

@@ -13,7 +13,7 @@ export const linearProjectStatusUpdatesListAtomic = createAction({
   displayName: 'List Project Status Updates (AI)',
   description: 'List project status updates, usually of one project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Linear project status updates (progress reports with health), normally for one project, one page at a time. Use to read how a project has been reported over time or to find an update ID to edit or archive. Read-only and idempotent.',
     idempotent: true,

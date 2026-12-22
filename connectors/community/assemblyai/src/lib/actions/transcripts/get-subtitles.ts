@@ -12,7 +12,7 @@ export const getSubtitles = createAction({
   displayName: 'Get Transcript Subtitles',
   description: 'Export the transcript as SRT or VTT subtitles.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Exports an existing transcript, identified by its ID, as a subtitle file in either SRT or VTT format (selectable). Use this to produce captions from a completed transcript, optionally capping characters per caption. Requires a valid transcript ID; read-only and idempotent.',
     idempotent: true,

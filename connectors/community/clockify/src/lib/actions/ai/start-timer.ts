@@ -13,7 +13,7 @@ export const startTimerAiAction = createAction({
 	description: 'Starts a running timer for yourself.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Starts a running timer for the connected user from now, optionally on a project, task and tags. Clockify allows one running timer per user, so any timer already running is stopped first. End it with Stop Timer. Not idempotent.',
 		idempotent: false,

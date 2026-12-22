@@ -11,7 +11,7 @@ export const airtableGetBaseSchemaAiAction = createAction({
   description: 'Get every table and field in a base.',
   audience: 'ai',
   outputSchema: getBaseSchemaAiActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the full schema of a base — every table with its id, name, and the names and types of all its fields. This is the key resolver: call it to turn a base ID into table IDs and exact field names before reading or writing records. Read-only and idempotent.',
     idempotent: true,

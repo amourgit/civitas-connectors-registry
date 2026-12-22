@@ -14,7 +14,7 @@ export const repostPost = createAction({
   description: 'Share someone else\'s post to your timeline',
   audience: 'human',
   outputSchema: repostOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Reposts an existing Bluesky post to the authenticated account\'s timeline, identified by an AT-URI / bsky.app post URL or selected from the recent timeline. Use to amplify another user\'s post. Not idempotent: each call creates a separate repost record.',
     idempotent: false,

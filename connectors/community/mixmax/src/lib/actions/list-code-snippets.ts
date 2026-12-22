@@ -10,7 +10,7 @@ export const listCodeSnippets = createAction({
   description:
     'List all code snippets in Mixmax. [See the documentation](https://developer.mixmax.com/reference/codesnippets)',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves all code snippets in the Mixmax account. Takes no input. Use to enumerate available snippets or to find a snippet id before reusing it. Read-only and idempotent.',
     idempotent: true,

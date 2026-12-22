@@ -172,7 +172,7 @@ export const findFreeSlots = createAction({
   description:
     'Computes open time slots shared across one or more calendars within a window, by inverting their busy blocks.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Return the OPEN time slots common to the selected calendars within a window — the inverse of their combined busy blocks, optionally filtered to a minimum duration and to working hours. Use this instead of Find Busy/Free Periods (which returns only busy blocks and forces you to invert and reconcile them yourself) when you need the actual free intervals to answer "when can everyone meet". Idempotent because it performs no writes, but the result depends entirely on the window: pass absolute start/end times, since a window relative to "now" yields a shifting set of slots.',
     idempotent: true,

@@ -1,4 +1,4 @@
-import { isPieceServerContextError, PieceAuth, Property } from '@civitas/connector-sdk';
+import { isHostContextError, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { BedrockClient, ListFoundationModelsCommand } from '@aws-sdk/client-bedrock';
 import { getTemporaryCredentials } from './common';
 
@@ -59,7 +59,7 @@ const BEDROCK_AWS_REGIONS = [
   { label: 'South America (São Paulo) [sa-east-1]', value: 'sa-east-1' },
 ];
 
-export const awsBedrockAuth = PieceAuth.CustomAuth({
+export const awsBedrockAuth = ConnectorAuth.CustomAuth({
   description: `Connect your AWS account to use Amazon Bedrock AI models.
 
 **How to get your credentials:**
@@ -75,7 +75,7 @@ export const awsBedrockAuth = PieceAuth.CustomAuth({
       description: 'Your AWS access key ID. Found in AWS IAM Console → Users → Security credentials.',
       required: true,
     }),
-    secretAccessKey: PieceAuth.SecretText({
+    secretAccessKey: ConnectorAuth.SecretText({
       displayName: 'Secret Access Key',
       description: 'Your AWS secret access key. Only shown once when you create the access key — store it safely.',
       required: true,
@@ -106,7 +106,7 @@ export const awsBedrockAuth = PieceAuth.CustomAuth({
   required: true,
 });
 
-export const awsBedrockOidcAuth = PieceAuth.OIDC({
+export const awsBedrockOidcAuth = ConnectorAuth.OIDC({
   displayName: 'AWS Bedrock (IAM Role / OIDC)',
   description: bedrockOidcDescription,
   props: {
@@ -133,7 +133,7 @@ export const awsBedrockOidcAuth = PieceAuth.OIDC({
       await getTemporaryCredentials({ auth: { roleArn: auth.roleArn, region: auth.region }, server });
       return { valid: true };
     } catch (error) {
-      if (isPieceServerContextError(error)) throw error;
+      if (isHostContextError(error)) throw error;
       return { valid: false, error: formatAssumeRoleError(error) };
     }
   },

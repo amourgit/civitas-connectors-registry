@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { bitlyApiCall } from './client';
 import { HttpMethod } from '@civitas/connector-common';
 
-export const bitlyAuth = PieceAuth.CustomAuth({
+export const bitlyAuth = ConnectorAuth.CustomAuth({
   description: `
   To get your Access Token:
   1. Log in to your Bitly account.
@@ -13,7 +13,7 @@ export const bitlyAuth = PieceAuth.CustomAuth({
   6. Click the **Generate token** button and enter your password to get your access token.
   `,
   props: {
-    accessToken: PieceAuth.SecretText({
+    accessToken: ConnectorAuth.SecretText({
       displayName: 'Access Token',
       required: true,
     }),

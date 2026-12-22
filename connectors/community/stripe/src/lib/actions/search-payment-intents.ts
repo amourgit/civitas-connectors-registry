@@ -16,7 +16,7 @@ export const stripeSearchPaymentIntents = createAction({
   displayName: 'Search Payment Intents (Agent)',
   description: 'Search PaymentIntents with a Stripe search query.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Searches PaymentIntents using the Stripe Search Query Language (e.g. \"status:'succeeded' AND customer:'cus_...'\"). Use for ad-hoc filtered lookups; use List Payment Intents for simple paging or Get Payment Intent when you have the pi_ ID. Read-only and idempotent.",
     idempotent: true,

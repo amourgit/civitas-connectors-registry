@@ -11,7 +11,7 @@ export const refreshDatasetAction = createAction({
   displayName: 'Refresh Dataset',
   description: 'Triggers a refresh of a Power BI dataset so its data reflects the latest changes from the underlying source.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Starts an asynchronous refresh of a Power BI dataset in a workspace. Use this after loading new data into the dataset\'s source, or on a schedule, to update the dataset without waiting inside the flow (the refresh continues in the background). Not idempotent: each call queues another refresh, and Shared-capacity workspaces are limited to 8 refreshes per day.',
     idempotent: false,
   },

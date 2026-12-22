@@ -13,7 +13,7 @@ export const attioListCallRecordingsAction = createAction({
 	description: 'Lists the call recordings of a meeting.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists call recordings of a meeting with their status. Use Get Call Recording for the transcript.',
 		idempotent: true,
 	},

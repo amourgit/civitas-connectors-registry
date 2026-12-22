@@ -13,7 +13,7 @@ export const upsertRecordsBatch = createAction({
 	displayName: 'Upsert Records Batch',
 	description: 'Create or update up to 200 records matched on an external id field.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates or updates up to 200 records of one Salesforce object in a single call, matching each on an external id field, and returns a per-record result with a created flag in input order. Use it to sync many records from another system; for one record use Upsert Record by External ID. Every record must include the external id field. Idempotent on the external id: rerunning updates rather than duplicates.',
 		idempotent: true,

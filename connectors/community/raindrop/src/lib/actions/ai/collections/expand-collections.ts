@@ -15,7 +15,7 @@ export const raindropExpandCollectionsAction = createAction({
   description: 'Expands or collapses all collections.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Expands or collapses the sub-collections of every collection at once. To change a single collection use Update Collection with Expanded.',
     idempotent: true,

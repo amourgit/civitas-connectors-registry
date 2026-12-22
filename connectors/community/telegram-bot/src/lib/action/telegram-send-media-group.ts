@@ -21,7 +21,7 @@ export const telegramSendMediaGroup = createAction({
   description:
     'Send a group of 2–10 photos, videos, documents or audios as an album to a chat.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends 2–10 media items (each a public URL or a Telegram file_id) as one grouped album to a chat addressed by chat_id (a numeric id or @channelusername the bot can reach). Use to post several photos/videos together; photo and video may be mixed, but audio-only and document-only groups cannot be combined with other types. Item captions default to plain text. For a single item use telegram_send_photo_or_video. Not idempotent: each call posts a new album.',
     idempotent: false,

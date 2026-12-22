@@ -3,7 +3,7 @@
 import { HttpRequest, HttpResponse, httpClient } from '@civitas/connector-common';
 import {
   ActionContext,
-  AppConnectionType,
+  CredentialType,
   InputPropertyMap,
   StaticPropsValue,
 } from '@civitas/connector-sdk';
@@ -47,7 +47,7 @@ export function memoryStore({ initial }: { initial?: Record<string, unknown> } =
 export function runAction<Props extends InputPropertyMap>({ action, propsValue }: RunActionParams<Props>) {
   const context: ActionContext<GhostAuth, Props> = {
     ...createMockActionContext<Props>({ propsValue }),
-    auth: { type: AppConnectionType.CUSTOM_AUTH, props: FIXTURE_AUTH.props },
+    auth: { type: CredentialType.CUSTOM_AUTH, props: FIXTURE_AUTH.props },
   };
   return action.run(context);
 }

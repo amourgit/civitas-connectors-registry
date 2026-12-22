@@ -12,7 +12,7 @@ export const searchMeetingsAction = createAction({
   displayName: 'Find Meetings',
   description: 'Searches Fireflies meetings and returns one page of short results.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Fireflies meetings by keyword, date range, organizer, participant, owner or channel and returns one page of short rows (ID, title, date, short summary), newest meeting date first. Use at most one owner filter (mine or user_id), and do not combine it with organizers or participants. Use the IDs with Get Meeting, Get Meeting Summary or Get Meeting Transcript. Page with skip/next_skip. Read-only and safe to retry.',
     idempotent: true,

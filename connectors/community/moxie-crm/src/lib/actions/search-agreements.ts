@@ -13,7 +13,7 @@ export const moxieSearchAgreementsAction = createAction({
   displayName: 'Search Agreements',
   description: 'List agreements (contracts), for one client or by id.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Moxie agreements (contracts) with their status and signatures: every one, those of a client id, or the one agreement with an exact Agreement ID. Use to check whether a client has signed before starting work or invoicing. Read-only and idempotent.',
     idempotent: true,

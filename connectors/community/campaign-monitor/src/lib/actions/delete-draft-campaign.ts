@@ -12,7 +12,7 @@ export const deleteDraftCampaignAction = createAction({
   displayName: 'Delete Draft Campaign',
   description: 'Permanently deletes a draft campaign.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Campaign Monitor draft campaign and its content; it cannot be restored. Sent campaigns are not affected. Not idempotent: deleting the same campaign again fails because it no longer exists.',
     idempotent: false,

@@ -11,7 +11,7 @@ export const getCurrentUser = createAction({
 	displayName: 'Get Current User',
 	description: 'Get the connected Salesforce user and org.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the Salesforce user behind this connection (user id, username, name, email, locale, time zone, user type) and the org id. Use it to resolve "me" or "my" in a request, e.g. to filter by OwnerId in Run SOQL Query or to assign records to the current user. Read-only; safe to retry.',
 		idempotent: true,

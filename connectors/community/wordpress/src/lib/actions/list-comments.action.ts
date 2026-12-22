@@ -12,7 +12,7 @@ export const listCommentsAction = createAction({
   displayName: 'List Comments',
   description: 'Lists comments, optionally filtered by post, status, author or keyword.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists WordPress comments filtered by post, moderation status, author or keyword. Defaults to approved comments; pick status "hold" to find comments awaiting moderation for moderate_comment. Read-only and safe to retry.',
     idempotent: true,

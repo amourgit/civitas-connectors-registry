@@ -13,7 +13,7 @@ export const getAgentByIdAction = createAction({
   displayName: 'Get Agent by ID',
   description: 'Returns one voice agent.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Retell voice agent: name, voice, language, webhook URL, response engine (LLM or conversation flow ID) and publish state, for the latest or a given version. Use Get Chat Agent for chat agents. Read-only.',
     idempotent: true,

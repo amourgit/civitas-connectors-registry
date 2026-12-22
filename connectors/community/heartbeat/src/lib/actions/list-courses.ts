@@ -11,7 +11,7 @@ export const listCoursesAction = createAction({
   displayName: 'List Courses',
   description: 'Lists courses with their cohorts, modules and lessons.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every course with its cohorts, modules and lessons (IDs and names). Use to find lesson IDs for Get Lesson or Mark Lessons Completed. Read-only and idempotent.',
     idempotent: true,
   },

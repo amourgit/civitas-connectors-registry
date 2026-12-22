@@ -13,7 +13,7 @@ export const moxieListTaskStagesAction = createAction({
   displayName: 'List Task Stages',
   description: 'List the task stages of a project type.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the task stages (kanban columns) of a project type, or of the default project type when no id is given, with their id, label and completion and approval flags. Use to get a stage label for Create Task or a stage id for Update Task and List Tasks. Read-only and idempotent.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const createTableAction = createAction({
   displayName: 'Create Table',
   description: 'Creates a table in a database, optionally seeded with rows.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new table in a Baserow database. Pass Data as rows of cell values; with First Row Is Header the first row becomes the field names and all fields are created as text. Without Data the table gets a single "Name" field and no rows. Add typed fields afterwards with Create Field. Requires an Email & Password connection. Not idempotent — each call creates another table.',
     idempotent: false,

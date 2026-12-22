@@ -13,7 +13,7 @@ export const listUserActionsAction = createAction({
   displayName: 'List User Activity',
   description: 'Lists the recent activity of a Discourse user.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the activity feed of a Discourse user by username (topics created, replies, likes given or received, mentions), newest first, 30 per call; pass next_offset as Offset for more. Read-only.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const updateBlogPostAction = createAction({
 	description: 'Updates the title, body or status of a blog post.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates a Confluence blog post by ID, changing only the title, body or status you set; everything else is kept. It reads the current version and saves the next one, so a concurrent edit between the read and the save is overwritten.',
 		idempotent: true,

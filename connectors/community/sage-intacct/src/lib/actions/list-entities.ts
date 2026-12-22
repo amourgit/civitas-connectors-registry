@@ -9,7 +9,7 @@ export const listEntitiesAction = createAction({
   description: 'List the entities of a multi-entity Sage Intacct company.',
   classification: 'READ',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the entities (locations set up as entities) of the connected Sage Intacct company, up to 1000, with key, id, name and status. Use it to discover entity IDs. A single-entity company returns an empty list. Read-only.',
     idempotent: true,

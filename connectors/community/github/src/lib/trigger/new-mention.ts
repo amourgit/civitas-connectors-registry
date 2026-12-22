@@ -39,7 +39,7 @@ export const newMentionTrigger = createTrigger({
   displayName: 'New Mention',
   description:
     'Triggers when your account is @mentioned in an issue or PR comment.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when the authenticated user is @-mentioned in a newly created or edited issue or pull-request review comment in the chosen repository. Represents someone tagging you in a comment.',
   },

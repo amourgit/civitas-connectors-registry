@@ -13,7 +13,7 @@ export const searchSpaces = createAction({
   displayName: 'Search Spaces',
   description: 'Search and filter Spaces (hosted ML apps) on the Hugging Face Hub.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Searches Hugging Face Spaces (hosted Gradio, Docker or static ML apps) by free text, author and tag filters, returning one page of Space summaries plus a next_cursor. Use Get Space for one Space's SDK, hardware and runtime stage; use Search Models or Search Datasets for other repo types. Read-only and safe to retry.",
     idempotent: true,

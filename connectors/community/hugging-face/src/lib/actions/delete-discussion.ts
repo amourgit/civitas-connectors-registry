@@ -12,7 +12,7 @@ export const deleteDiscussion = createAction({
   displayName: 'Delete Discussion',
   description: 'Permanently delete a discussion or pull request from a Hub repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Permanently deletes a discussion or pull request, with all its comments, from a model, dataset or Space repository; it cannot be undone. Prefer Open or Close Discussion (closed) unless the user explicitly asks to delete. A retry after success fails because the thread is gone. Requires a write-role token with admin rights on the repository.",
     idempotent: false,

@@ -13,7 +13,7 @@ export const createChatCompletionAction = createAction({
   description: 'Send a conversation to a Groq model and get its reply.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a list of chat messages to a Groq-hosted model and returns the completion, including tool calls when tools are given and structured JSON when a JSON schema is set. Stateless: pass the whole conversation each time. Use Create Response for the Responses API, and Create Transcription for audio input; model IDs come from List Models.',
     idempotent: false,

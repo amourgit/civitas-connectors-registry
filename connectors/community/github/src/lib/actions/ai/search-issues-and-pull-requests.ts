@@ -12,7 +12,7 @@ export const githubSearchIssuesAndPullRequestsAction = createAction({
   displayName: 'Search Issues and Pull Requests (Agent)',
   description: 'Searches issues and PRs across repositories with a query.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches issues and pull requests (GET /search/issues?q=) using qualifiers like "repo:owner/name", "is:issue", "is:pr", "state:open", "author:", "label:", "assignee:". The primary cross-repo issue/PR finder. Returns a search result (total_count + items) capped at 1000. Read-only and idempotent.',
     idempotent: true,

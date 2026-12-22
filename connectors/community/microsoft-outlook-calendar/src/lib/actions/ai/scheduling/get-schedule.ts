@@ -14,7 +14,7 @@ export const outlookCalendarGetScheduleAction = createAction({
   description: 'Gets the free/busy availability of people, rooms or resources.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the free/busy schedule of one or more users, distribution lists or rooms for a time window, with their busy items, availability view and working hours. Use it to check availability before Create Event. Works only for work or school accounts, not personal Microsoft accounts.',
     idempotent: true,

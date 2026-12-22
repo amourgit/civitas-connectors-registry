@@ -1,5 +1,5 @@
 import {
-  createPiece,
+  createConnector,
   OAuth2PropertyValue,
 } from '@civitas/connector-sdk';
 import { microsoft365CopilotAuth } from './lib/common/auth';
@@ -8,10 +8,9 @@ import { searchCopilot } from './lib/actions/search-copilot';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { getGraphBaseUrl, getMicrosoftCloudFromAuth } from './lib/common/microsoft-cloud';
 
-export const microsoft365Copilot = createPiece({
+export const microsoft365Copilot = createConnector({
   displayName: 'Microsoft 365 Copilot',
   auth: microsoft365CopilotAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-copilot.png',
   authors: ['sanket-a11y'],
   actions: [

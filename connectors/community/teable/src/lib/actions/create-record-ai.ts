@@ -12,7 +12,7 @@ export const createRecordAi = createAction({
   displayName: 'Create Record (Agent)',
   description: 'Adds a record to a Teable table using field names.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one new record to a Teable table. Agents: use this instead of Create Record. Needs the base ID, the table name or ID, and a JSON object of values keyed by field name (case-insensitive) or field ID — see Get Base Schema (Agent). Values are typecast, so select options, links, and users accept names. Returns the new record with values keyed by field name. Each call adds a new record, so a retry makes a duplicate; use Upsert Record (Agent) to avoid that.',
     idempotent: false,

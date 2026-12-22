@@ -12,7 +12,7 @@ export const listPhoneNumbers = createAction({
   description: 'List agent phone numbers',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists imported phone numbers with the agent each is assigned to. The phone_number_id feeds Make Outbound Call and Submit Batch Call.',
     idempotent: true,
   },

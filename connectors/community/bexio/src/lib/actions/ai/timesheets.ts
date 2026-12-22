@@ -11,7 +11,7 @@ export const bexioCreateTimesheet = createAction({
   displayName: 'Create Timesheet',
   description: 'Record time worked.',
   audience: 'ai',
-  aiMetadata: { description: 'Records a timesheet entry, either as a duration on a date or as a start/end range, optionally against a customer, project, work package or milestone. Each call records another entry.', idempotent: false },
+  usageHints: { description: 'Records a timesheet entry, either as a duration on a date or as a start/end range, optionally against a customer, project, work package or milestone. Each call records another entry.', idempotent: false },
   outputSchema: bexioOutputSchemas.timesheetOutputSchema,
   props: {
     user_id: bexioAi.idProp({ displayName: 'User ID', description: 'Bexio user who worked the time. Get it from bexio_get_current_user.', required: true }),
@@ -44,7 +44,7 @@ export const bexioUpdateTimesheet = createAction({
   displayName: 'Update Timesheet',
   description: 'Overwrite an existing timesheet entry.',
   audience: 'ai',
-  aiMetadata: { description: 'Overwrites a timesheet entry with the given values. User, business activity, billable flag and tracked time are required every time because the connection cannot read timesheets back. Safe to retry.', idempotent: true },
+  usageHints: { description: 'Overwrites a timesheet entry with the given values. User, business activity, billable flag and tracked time are required every time because the connection cannot read timesheets back. Safe to retry.', idempotent: true },
   outputSchema: bexioOutputSchemas.timesheetOutputSchema,
   props: {
     timesheet_id: bexioAi.idProp({ displayName: 'Timesheet ID', description: 'Numeric timesheet ID, as returned by bexio_create_timesheet.', required: true }),
@@ -78,7 +78,7 @@ export const bexioDeleteTimesheet = createAction({
   displayName: 'Delete Timesheet',
   description: 'Delete a timesheet entry.',
   audience: 'ai',
-  aiMetadata: { description: 'Permanently deletes a timesheet entry. A second call fails.', idempotent: false },
+  usageHints: { description: 'Permanently deletes a timesheet entry. A second call fails.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     timesheet_id: bexioAi.idProp({ displayName: 'Timesheet ID', description: 'Numeric timesheet ID, as returned by bexio_create_timesheet.', required: true }),
@@ -95,7 +95,7 @@ export const bexioListTimesheetStatuses = createAction({
   displayName: 'List Timesheet Statuses',
   description: 'List timesheet statuses in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists timesheet statuses in Bexio; pass order_by=id_desc for newest first. Use the IDs as status_id. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists timesheet statuses in Bexio; pass order_by=id_desc for newest first. Use the IDs as status_id. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.namedListOutputSchema,
   props: {
     ...bexioAi.listProps({ orderByHint: 'Sort field with optional _asc/_desc suffix, e.g. id_desc or updated_at_desc.' }),
@@ -112,7 +112,7 @@ export const bexioListBusinessActivities = createAction({
   displayName: 'List Business Activities',
   description: 'List business activities (services billed on timesheets) in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists business activities (services billed on timesheets) in Bexio; pass order_by=id_desc for newest first. Use the IDs as client_service_id on timesheets. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists business activities (services billed on timesheets) in Bexio; pass order_by=id_desc for newest first. Use the IDs as client_service_id on timesheets. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.businessActivityListOutputSchema,
   props: {
     ...bexioAi.listProps({ orderByHint: 'Sort field with optional _asc/_desc suffix, e.g. id_desc or updated_at_desc.' }),

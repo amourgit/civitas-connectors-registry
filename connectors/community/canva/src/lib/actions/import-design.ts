@@ -18,7 +18,7 @@ export const importDesign = createAction({
   displayName: 'Import Design',
   description: 'Import a file (PDF, PPTX, DOCX, PSD, AI and more) into Canva as a new design and wait for the result.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Imports a file as a new Canva design. Human step; agents use canva_import_design_from_url. Not idempotent: each run creates new designs.',
     idempotent: false,
   },

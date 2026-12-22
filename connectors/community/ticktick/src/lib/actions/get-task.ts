@@ -13,7 +13,7 @@ export const getTaskAction = createAction({
 	displayName: 'Get Task',
 	description: 'Gets the details of a task.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetches the full details of a single TickTick task by its list (project) ID and task ID. Use when you already know both IDs and need the task data; to discover a task ID by title, use Find Task first. Read-only and idempotent.',
 		idempotent: true,

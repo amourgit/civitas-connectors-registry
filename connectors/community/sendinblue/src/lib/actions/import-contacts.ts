@@ -13,7 +13,7 @@ export const importContacts = createAction({
 	displayName: 'Import Contacts',
 	description: 'Bulk import contacts into Brevo from a file URL or an inline list of rows.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Submits a bulk contact import job to Brevo, from a public file URL or an inline list of email/attribute rows, optionally into an existing or newly created list. Poll the returned process id with Get Import Process, or track completion via the Notify URL webhook. Not idempotent — each call submits a new background import job, even with identical input.',
 		idempotent: false,

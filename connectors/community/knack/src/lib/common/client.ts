@@ -6,7 +6,7 @@ import {
   HttpMessageBody,
   QueryParams,
 } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { knackAuth } from './auth';
 
 export async function knackApiCall<T extends HttpMessageBody>({
@@ -177,7 +177,7 @@ const STATUS_HINTS: Record<number, string> = {
   429: 'Knack rate limit or daily API quota reached. Wait before retrying.',
 };
 
-export type KnackAuthValue = AppConnectionValueForAuthProperty<typeof knackAuth>;
+export type KnackAuthValue = CredentialValueForAuthProperty<typeof knackAuth>;
 
 export type KnackApiCallParams = {
   method: HttpMethod;

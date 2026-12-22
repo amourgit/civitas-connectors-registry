@@ -13,7 +13,7 @@ export const mauticListReportsAction = createAction({
 	description: 'Lists Mautic reports.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists saved reports with their source, columns and filters. Page with Start and Limit; the response has the total count.',
 		idempotent: true,

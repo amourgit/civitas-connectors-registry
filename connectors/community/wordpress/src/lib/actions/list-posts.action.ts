@@ -12,7 +12,7 @@ export const listPostsAction = createAction({
   displayName: 'List Posts',
   description: 'Lists blog posts, optionally filtered by keyword, status, category, tag, author or date.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists WordPress blog posts with full post fields, filtered by keyword, status, category IDs, tag IDs, author or date range. Use it to find post IDs for get_post_by_id, update_blog_post or trash_post; use search_site_content for a quick keyword lookup across posts and pages together. Read-only and safe to retry.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const redditListMySubreddits = createAction({
   description: 'Lists the subreddits you subscribe to, moderate or contribute to.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists subreddits tied to your account: the ones you joined (subscriber), moderate, or are an approved contributor in. Pages with the returned `after` cursor. Needs the `mysubreddits` scope: older connections must reconnect.',
     idempotent: true,

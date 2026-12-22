@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { makeClient } from './common';
 
-export const PredictLeadsAuth = PieceAuth.CustomAuth({
+export const PredictLeadsAuth = ConnectorAuth.CustomAuth({
   required: true,
   description: `
     To obtain your PredictLeads tokens, follow these steps:
@@ -12,12 +12,12 @@ export const PredictLeadsAuth = PieceAuth.CustomAuth({
     3. In the subscription page, locate the API Key and Tokens section where you can also find the usage.
     `,
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'The key of the Predict Leads account.',
       required: true,
     }),
-    apiToken: PieceAuth.SecretText({
+    apiToken: ConnectorAuth.SecretText({
       displayName: 'API Token',
       description: 'The token of the Predict Leads account.',
       required: true,
@@ -27,7 +27,7 @@ export const PredictLeadsAuth = PieceAuth.CustomAuth({
     try {
       const client = makeClient(
         {
-          type: AppConnectionType.CUSTOM_AUTH,
+          type: CredentialType.CUSTOM_AUTH,
           props: auth,
         }
       );

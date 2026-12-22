@@ -13,7 +13,7 @@ export const getContact = createAction({
   outputSchema: getContactOutputSchema,
   description: 'Retrieve a single contact by ID or email, across all audiences',
   audience: 'ai',
-  aiMetadata: { description: "Looks up a single contact account-wide by Resend contact ID or email address, without needing to know which audience they belong to. Use this to check a contact's subscription status or custom properties before sending or updating. Read-only and idempotent.", idempotent: true },
+  usageHints: { description: "Looks up a single contact account-wide by Resend contact ID or email address, without needing to know which audience they belong to. Use this to check a contact's subscription status or custom properties before sending or updating. Read-only and idempotent.", idempotent: true },
   props: {
     contact_identifier: resendProps.contactIdentifier,
   },

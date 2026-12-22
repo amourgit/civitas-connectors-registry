@@ -9,7 +9,7 @@ export const getDeliveryStats = createAction({
   displayName: 'Get Delivery Stats',
   description: 'Retrieve delivery statistics for the current Postmark server.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves aggregate delivery statistics for the Postmark server, including bounce-rate breakdowns by type. Use to report on overall email health for the server; it takes no inputs and is scoped to the authenticated server token. Read-only and idempotent.',
     idempotent: true,

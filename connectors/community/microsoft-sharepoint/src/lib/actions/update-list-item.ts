@@ -13,7 +13,7 @@ export const updateListItemAction = createAction({
   displayName: 'Update List Item',
   description: 'Updates an existing item in a list.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates the column field values of an existing item in a SharePoint list, identified by its list item ID on a given site. Use to edit a known row rather than create one. Requires a valid item ID; idempotent, since re-applying the same field values leaves the item in the same final state.',
     idempotent: true,
   },

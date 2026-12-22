@@ -43,7 +43,7 @@ export const getStudentListing = createAction({
   audience: 'both',
   classification: 'SEARCH',
   outputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       "List students/alumni of a school from its professional-network school URL, filterable by status (current/past/all), major (boolean keyword), and country, and sortable by matriculation or graduation. Read-only and safe to retry. Use for school rosters; the company equivalent is List Company Employees. Boolean major search, sorting, and profile enrichment add credits.",
     idempotent: true,

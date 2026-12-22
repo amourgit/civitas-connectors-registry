@@ -13,7 +13,7 @@ export const listTasks = createAction({
   displayName: 'List Tasks',
   description: 'Lists every task of a project as a flat list. Use parent_id on each task to build a tree.',
   audience: 'human',
-  aiMetadata: { description: 'List all tasks of a NinjaPipe project, with optional status, priority, parent and root-only filters. Read-only.', idempotent: true },
+  usageHints: { description: 'List all tasks of a NinjaPipe project, with optional status, priority, parent and root-only filters. Read-only.', idempotent: true },
   outputSchema: ninjapipeSchemas.taskList,
   props: {
     projectId: ninjapipeProps.projectRequired(),

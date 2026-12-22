@@ -12,7 +12,7 @@ export const canvaGetExportFormatsAi = createAction({
   audience: 'ai',
   classification: 'READ',
   outputSchema: canvaOutputSchemas.aiExportFormats,
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns which export formats a design supports (for example pdf, jpg, png, gif, pptx, mp4, svg). For each format, all_pages is true when every page supports it, otherwise page_numbers lists the pages that do. Call this before canva_export_design when unsure; canva_export_design accepts pdf, jpg, png, gif, pptx and mp4.',
     idempotent: true,

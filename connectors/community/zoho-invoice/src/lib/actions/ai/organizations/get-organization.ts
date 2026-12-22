@@ -13,7 +13,7 @@ export const getOrganizationAction = createAction({
 	description: 'Gets the details of one Zoho Invoice organization.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one organization by ID: name, contact details, address, base currency, time zone, fiscal year and date format. Use List Organizations to find the ID.',
 		idempotent: true,

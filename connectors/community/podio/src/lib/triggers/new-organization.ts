@@ -9,7 +9,7 @@ export const newOrganizationTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New App',
   description: 'Fires when a new app is created in a workspace',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new app is created in the selected Podio workspace (space), via an app.create webhook on that space. Represents a newly added app.',
   },
   props: {

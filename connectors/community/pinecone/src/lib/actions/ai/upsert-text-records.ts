@@ -14,7 +14,7 @@ export const pineconeUpsertTextRecordsAction = createAction({
 	description: "Writes text records that Pinecone embeds with the index's hosted model.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Writes up to 96 records into a namespace of an index made by Create Index for Embedding Model; Pinecone embeds the index\'s text field for you. Each record is {"_id": "...", <text field>: "...", <other metadata fields>}; a record with an existing ID is overwritten.',
 		idempotent: true,

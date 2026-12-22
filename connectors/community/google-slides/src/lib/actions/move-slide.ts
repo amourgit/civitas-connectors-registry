@@ -13,7 +13,7 @@ export const moveSlide = createAction({
   displayName: 'Move Slide',
   description: 'Move a slide to a new position in the presentation.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Move one slide (by number or object ID) so it ends up at the given 1-based position. Use it to reorder a deck. Not idempotent when the slide is chosen by number (after the first move that number points at another slide); by object ID a repeat to the same position changes nothing, so prefer the object ID.',
     idempotent: false,

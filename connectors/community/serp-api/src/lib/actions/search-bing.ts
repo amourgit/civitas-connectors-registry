@@ -11,7 +11,7 @@ export const searchBing = createAction({
   displayName: 'Search Bing',
   description: 'Run a Bing web search for a query.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search the web with Bing and get ranked organic results for a query. Use as an alternative web search engine to cross-check or supplement Google web results. Paginate with Count (results per page) and First (offset of the first result).',
     idempotent: true,

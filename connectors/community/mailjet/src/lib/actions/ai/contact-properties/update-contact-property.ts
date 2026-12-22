@@ -13,7 +13,7 @@ export const mailjetUpdateContactPropertyAction = createAction({
 	description: 'Renames a contact property or changes its data type.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates the name and/or data type of a contact property. Only the fields you set change.',
 		idempotent: true,

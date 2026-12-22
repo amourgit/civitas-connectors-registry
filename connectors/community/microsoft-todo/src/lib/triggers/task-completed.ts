@@ -21,7 +21,7 @@ export const taskCompletedTrigger = createTrigger({
     classification: 'READ',
     displayName: 'Task Completed',
     description: 'Triggers when a task in the list is marked completed.',
-    aiMetadata: {
+    usageHints: {
         description: 'Fires when a task in the selected Microsoft To Do task list is marked completed. Backed by a Microsoft Graph change-notification webhook on the list; each event represents one task whose status became completed.',
     },
     props: {

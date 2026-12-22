@@ -14,7 +14,7 @@ export const outlookCalendarTentativelyAcceptEventAction = createAction({
   description: "Tentatively accepts a meeting invitation in the signed-in user's calendar.",
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Tentatively accepts a meeting the signed-in user was invited to, optionally with a comment and a proposed new time, and by default notifies the organizer; Send Response must stay on when a Comment is given. Takes the event ID from List Events or Get Calendar View; use Accept Event or Decline Event for the other answers. Proposed New Start and End go together, only work when the organizer allows new time proposals, and need Send Response left on; repeating the call re-sends the response.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const mailjetSendCampaignDraftAction = createAction({
 	description: 'Sends a campaign draft to its contact list now.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends the campaign draft immediately to every subscribed contact of its list (or segment). Cannot be undone. The draft needs a list, a validated sender and content.',
 		idempotent: false,

@@ -13,7 +13,7 @@ export const addUserToList = createAction({
   description: 'Add an account to one of your lists',
   audience: 'both',
   outputSchema: addListMemberOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a Bluesky account (handle, DID or profile link) to a list owned by the connected account, given the list\'s link or AT-URI. Use Remove User from List to undo. Not idempotent: calling it twice adds a second membership record for the same account.',
     idempotent: false,

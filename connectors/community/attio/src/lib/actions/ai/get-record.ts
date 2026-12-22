@@ -14,7 +14,7 @@ export const attioGetRecordAction = createAction({
 	description: 'Gets a record by its ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one record by object and record ID, with its attribute values flattened. Use Query Records or Search Records to find the ID first.',
 		idempotent: true,
 	},

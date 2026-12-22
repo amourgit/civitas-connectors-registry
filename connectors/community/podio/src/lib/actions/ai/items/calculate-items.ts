@@ -16,7 +16,7 @@ export const calculateItemsAction = createAction({
   description: 'Sums, averages, counts or finds the minimum or maximum over an app\'s items, optionally grouped.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Aggregates an app\'s items (sum, average, count, minimum or maximum) over a formula of number, money, duration, progress or calculation fields, optionally grouped by a field or a revision property and narrowed by filters. Every aggregation but count needs a formula. Field ids come from Get App; the app id from List Apps in Space.',
     idempotent: true,

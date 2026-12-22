@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const logrocketAuth = PieceAuth.SecretText({
+export const logrocketAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `
 To get your LogRocket API key:

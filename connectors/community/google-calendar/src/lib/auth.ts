@@ -1,5 +1,5 @@
-import { AppConnectionValueForAuthProperty, PieceAuth, Property } from '@civitas/connector-sdk';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, ConnectorAuth, Property } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { JWT, OAuth2Client } from 'google-auth-library';
 
 export const googleCalendarScopes = [
@@ -10,14 +10,14 @@ export const googleCalendarScopes = [
   'email',
 ];
 
-export const googleCalendarAuth = [PieceAuth.OAuth2({
+export const googleCalendarAuth = [ConnectorAuth.OAuth2({
   description: '',
   authUrl: 'https://accounts.google.com/o/oauth2/auth',
   tokenUrl: 'https://oauth2.googleapis.com/token',
   required: true,
   pkce: true,
   scope: googleCalendarScopes,
-}), PieceAuth.CustomAuth({
+}), ConnectorAuth.CustomAuth({
   displayName: 'Service Account (Advanced)',
   description: 'Create a key under [Service Accounts](https://console.cloud.google.com/iam-admin/serviceaccounts): **Keys** > **Add key** > **JSON**.\n\nShare each calendar with the service account email, or set up [domain-wide delegation](https://support.google.com/a/answer/162106) and fill **User Email** to act as that user.',
   required: true,
@@ -36,7 +36,7 @@ export const googleCalendarAuth = [PieceAuth.OAuth2({
   validate: async ({ auth }) => {
     try {
       await getAccessToken({
-        type: AppConnectionType.CUSTOM_AUTH,
+        type: CredentialType.CUSTOM_AUTH,
         props: { ...auth },
       });
     } catch (e) {
@@ -51,10 +51,10 @@ export const googleCalendarAuth = [PieceAuth.OAuth2({
   },
 })];
 
-export type GoogleCalendarAuthValue = AppConnectionValueForAuthProperty<typeof googleCalendarAuth>;
+export type GoogleCalendarAuthValue = CredentialValueForAuthProperty<typeof googleCalendarAuth>;
 
 export async function createGoogleClient(auth: GoogleCalendarAuthValue): Promise<OAuth2Client> {
-  if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+  if (auth.type === CredentialType.CUSTOM_AUTH) {
     const serviceAccount = JSON.parse(auth.props.serviceAccount);
     return new JWT({
       email: serviceAccount.client_email,
@@ -69,7 +69,7 @@ export async function createGoogleClient(auth: GoogleCalendarAuthValue): Promise
 }
 
 export const getAccessToken = async (auth: GoogleCalendarAuthValue): Promise<string> => {
-  if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+  if (auth.type === CredentialType.CUSTOM_AUTH) {
     const googleClient = await createGoogleClient(auth);
     const response = await googleClient.getAccessToken();
     if (response.token) {

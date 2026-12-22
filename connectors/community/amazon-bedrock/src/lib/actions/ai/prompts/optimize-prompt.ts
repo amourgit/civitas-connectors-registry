@@ -12,7 +12,7 @@ export const amazonBedrockOptimizePrompt = createAction({
   description: 'Rewrites a prompt to work better with a chosen model.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Has Amazon Bedrock analyze a prompt and rewrite it for a target model, returning the optimized prompt text and the analysis behind it. The target is a modelId from List Foundation Models that supports prompt optimization; the result can be saved with Create Prompt or Update Prompt. Not idempotent: each call bills a new, non-deterministic rewrite.',
     idempotent: false,

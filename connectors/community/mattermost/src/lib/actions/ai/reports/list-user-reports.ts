@@ -12,7 +12,7 @@ export const listUserReportsAction = createAction({
   description: 'Lists users with activity stats for admin reporting.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a sorted page of users with their activity stats (last login, last post, post counts) for admin reporting. Needs permission to read users in the System Console. To page, pass the last row\'s sort-column value and ID as From Column Value and From ID.',
     idempotent: true,

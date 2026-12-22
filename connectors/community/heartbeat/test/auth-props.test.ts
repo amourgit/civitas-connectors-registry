@@ -66,14 +66,13 @@ describe('dropdowns', () => {
 describe('piece metadata', () => {
 	test('description, version floor and every action tagged', () => {
 		expect(Heartbeat.description).not.toContain('Monitoring');
-		expect(Heartbeat.minimumSupportedRelease).toBe('0.88.2');
 		const actions = Object.values(Heartbeat.actions());
 		expect(actions).toHaveLength(46);
 		for (const action of actions) {
 			expect(action.audience, action.name).toBeDefined();
 			if (action.name !== 'custom_api_call') {
 				expect(action.classification, action.name).toBeDefined();
-				expect(action.aiMetadata?.description, action.name).toBeTruthy();
+				expect(action.usageHints?.description, action.name).toBeTruthy();
 				expect(action.name.startsWith('heartbeat_'), action.name).toBe(true);
 			}
 		}
@@ -81,7 +80,7 @@ describe('piece metadata', () => {
 		expect(triggers).toHaveLength(5);
 		for (const trigger of triggers) {
 			expect(trigger.classification).toBe('READ');
-			expect(trigger.aiMetadata?.description).toBeTruthy();
+			expect(trigger.usageHints?.description).toBeTruthy();
 			expect(trigger.sampleData).toBeTruthy();
 		}
 	});

@@ -13,7 +13,7 @@ export const getCreditsAction = createAction({
   description: 'Returns the account\'s remaining verification credits.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the account\'s remaining verification credits. Check it before Upload Emails for Bulk Verification, which spends one credit per unique email.',
     idempotent: true,
   },

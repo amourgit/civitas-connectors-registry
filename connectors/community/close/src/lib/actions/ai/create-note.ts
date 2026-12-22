@@ -12,7 +12,7 @@ const createNote = createAction({
   displayName: 'Create Note',
   description: 'Add a note to a lead in Close.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Adds a plain-text note activity to one Close lead (leadId, lead_...). Optional contactId (cont_...) ties it to a contact on that lead; optional activityAt (ISO 8601) backdates it. Creates a new note on every call. Returns the note activity.',
     idempotent: false,
   },

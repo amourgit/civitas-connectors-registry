@@ -11,7 +11,7 @@ export const googleContactsGetContactAction = createAction({
   displayName: 'Get Contact',
   description: 'Read a single contact by its resource name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Google Contacts person by its opaque resourceName (people/{id}) and returns names, emails, phone numbers, organizations, memberships and the current etag. Obtain the resourceName from List Contacts or Search Contacts; do not construct or parse it. Use Batch Get Contacts for more than one contact. Read-only and safe to retry.',
     idempotent: true,

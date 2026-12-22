@@ -20,7 +20,7 @@ export const shopifyAiListInventoryLevels = createAction({
   displayName: 'List Inventory Levels',
   description: 'List stock quantities of one item across locations, or of all items at one location.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists inventory levels with their quantities (available, on hand, committed, incoming, reserved, damaged, safety stock, quality control). Give exactly one of inventory_item_id (where is this item stocked, and how much) or location_id (what is stocked at this location). Paged: pass end_cursor back as the cursor while has_next_page is true. Needs the read_inventory access scope. Read-only.',
     idempotent: true,

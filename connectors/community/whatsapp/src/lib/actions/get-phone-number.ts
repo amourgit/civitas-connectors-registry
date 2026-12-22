@@ -13,7 +13,7 @@ export const getPhoneNumber = createAction({
 	displayName: 'Get Phone Number',
 	description: 'Returns the details and health of one business phone number.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one WhatsApp business phone number with its verified name, quality rating, messaging throughput level, verification status and name status. Use it to check the sender health before a campaign; use List Phone Numbers to enumerate them. Idempotent — a pure read.',
 		idempotent: true,

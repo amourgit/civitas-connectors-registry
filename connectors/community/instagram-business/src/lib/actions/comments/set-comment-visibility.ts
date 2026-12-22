@@ -12,7 +12,7 @@ export const setCommentVisibility = createAction({
   displayName: 'Hide or Unhide Comment',
   description: 'Hide a comment from public view, or unhide it again.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Hides an Instagram comment from everyone except its author, or unhides a previously hidden one, controlled by the Hide Comment toggle. Unlike Delete Comment this is reversible and the comment is not destroyed. Idempotent — setting the same state twice leaves the comment unchanged.',
     idempotent: true,

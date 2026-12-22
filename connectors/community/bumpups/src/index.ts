@@ -1,5 +1,5 @@
 
-import { createPiece, PieceAuth } from "@civitas/connector-sdk";
+import { createConnector, ConnectorAuth } from "@civitas/connector-sdk";
 import { BumpupsAuth } from "./lib/common/auth";
 import { generateCreatorDescription } from "./lib/actions/generate-creator-description";
 import { generateCreatorHashtags } from "./lib/actions/generate-creator-hashtags";
@@ -10,10 +10,9 @@ import { generateTimestamps } from "./lib/actions/generate-timestamps";
 import { createCustomApiCallAction } from "@civitas/connector-common";
 import { BASE_URL } from "./lib/common/client";
 
-export const bumpups = createPiece({
+export const bumpups = createConnector({
   displayName: 'Bumpups',
   auth: BumpupsAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/bumpups.png',
   authors: ['Niket2035','sanket-a11y'],
   actions: [

@@ -12,7 +12,7 @@ export const newContactNoteTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Contact Note',
 	description: 'Triggers when a note is added to a contact.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a note is added to a contact. The payload includes the note text and the associated contact.',
 	},
 	outputSchema: contactNoteTriggerOutputSchema,

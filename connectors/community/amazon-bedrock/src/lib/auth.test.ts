@@ -7,7 +7,7 @@ vi.mock('@aws-sdk/client-sts', () => ({
   AssumeRoleWithWebIdentityCommand: vi.fn(function (input: unknown) { return { input } }),
 }));
 
-import { PieceServerContextError } from '@civitas/connector-sdk';
+import { HostContextError } from '@civitas/connector-sdk';
 import { awsBedrockOidcAuth } from './auth';
 
 const mintOidcToken = vi.fn();
@@ -61,15 +61,15 @@ describe('awsBedrockOidcAuth.validate', () => {
     });
   });
 
-  it('re-throws PieceServerContextError so an engine failure surfaces as ENGINE, not INVALID_APP_CONNECTION', async () => {
-    mintOidcToken.mockRejectedValue(new PieceServerContextError('Failed to get OIDC token: Forbidden'));
+  it('re-throws HostContextError so an engine failure surfaces as ENGINE, not INVALID_APP_CONNECTION', async () => {
+    mintOidcToken.mockRejectedValue(new HostContextError('Failed to get OIDC token: Forbidden'));
 
     await expect(
       awsBedrockOidcAuth.validate?.({
         auth: { roleArn: 'arn:aws:iam::123456789012:role/token-endpoint-down', region: 'us-east-1' },
         server,
       }),
-    ).rejects.toBeInstanceOf(PieceServerContextError);
+    ).rejects.toBeInstanceOf(HostContextError);
     expect(sendMock).not.toHaveBeenCalled();
   });
 

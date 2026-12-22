@@ -12,7 +12,7 @@ export const completeTaskAiAction = createAction({
 	description: 'Marks a TickTick task as completed.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Marks one task completed by projectId and taskId. Use ticktick_complete_tasks for several tasks in one project. Setting an already-completed task again is harmless.',
 		idempotent: true,

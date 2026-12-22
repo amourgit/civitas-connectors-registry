@@ -14,7 +14,7 @@ export const updateItemAction = createAction({
   description: 'Updates an existing Podio item; only the fields given change.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a Podio item: only the fields in the fields map change, and a field set to [] is cleared. Pass the revision from Get Item to fail with a conflict instead of overwriting someone else\'s newer change. The item id comes from Filter Items or Get Item; field ids from Get App.',
     idempotent: true,

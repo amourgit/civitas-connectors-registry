@@ -13,7 +13,7 @@ export const createDepartmentAction = createAction({
 	description: 'Creates a department (a location in QuickBooks).',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a department, shown as a location in QuickBooks, for tagging whole transactions via DepartmentRef. Needs QuickBooks Online Plus or Advanced with location tracking on; for a sub-department pass the parent id from List Departments. Not idempotent: each call creates a new department, and a duplicate name is rejected.',
 		idempotent: false,

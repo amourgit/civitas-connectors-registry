@@ -11,7 +11,7 @@ export const deleteEntryAiAction = createAction({
   displayName: 'Delete Entry (by IDs)',
   description: 'Permanently deletes an entry from a form ID and an entry ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes one Cognito Forms entry by form ID and entry number or ID. Cannot be undone. Idempotent: if the entry is already gone the call succeeds with already_deleted true.',
     idempotent: true,
   },

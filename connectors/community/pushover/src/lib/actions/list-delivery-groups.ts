@@ -11,7 +11,7 @@ export const listDeliveryGroups = createAction({
   displayName: 'List Delivery Groups',
   description: 'List the delivery groups owned by the Pushover account',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List every delivery group on the account with its group key and name. This is the id resolver for every other group action: call it first to turn a group name into the group key that Get Delivery Group, Add User to Delivery Group and the rest require. Only groups owned by the same account as the application token are visible. Takes no input. Safe to retry.',
     idempotent: true,

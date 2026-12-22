@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   StaticPropsValue,
 } from '@civitas/connector-sdk';
 import {
@@ -26,7 +26,7 @@ const props = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof teamhoodAuth>,
+  CredentialValueForAuthProperty<typeof teamhoodAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -58,7 +58,7 @@ export const newItemTrigger = createTrigger({
   name: 'new_item',
   displayName: 'New Item',
   description: 'Fires when a new item (task) is created in Teamhood.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new item (task) is created in Teamhood, optionally scoped to a specific workspace and board. Each event represents one newly created item.',
   },

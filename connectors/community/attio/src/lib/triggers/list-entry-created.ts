@@ -15,7 +15,7 @@ export const listEntryCreatedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'List Entry Created',
 	description: 'Triggers when a record is added to the chosen list.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new entry is added to the selected Attio list (i.e. a record is added to that list). Represents a record entering a list; scoped to one list chosen per trigger.',
 	},
 	auth: attioAuth,

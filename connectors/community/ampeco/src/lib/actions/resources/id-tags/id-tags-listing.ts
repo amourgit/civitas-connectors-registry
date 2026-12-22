@@ -16,7 +16,7 @@ export const idTagsListingAction = createAction({
   displayName: 'Resources - Id Tags - Listing',
   description: 'Get all id tags.',
   audience: 'both',
-  aiMetadata: { description: 'List id tags with optional filters (UID, label, user, status, type, partner, expiry, last-updated window) and optional auto-pagination to retrieve all matching results. Read-only lookup, safe to repeat.', idempotent: true },
+  usageHints: { description: 'List id tags with optional filters (UID, label, user, status, type, partner, expiry, last-updated window) and optional auto-pagination to retrieve all matching results. Read-only lookup, safe to repeat.', idempotent: true },
   props: {
         
   filter__idTagUid: Property.Number({

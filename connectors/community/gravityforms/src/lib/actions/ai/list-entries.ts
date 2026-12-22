@@ -18,7 +18,7 @@ export const listEntriesAction = createAction({
   description: 'Searches form entries with filters, sorting and paging.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches entries across all forms, or one form when Form ID is set, newest first by default. Returns total_count for the whole search and one page of entries; use Page to read further. Field values are keyed by field id; use Get Form for labels and List Field Filters for filter keys.',
     idempotent: true,

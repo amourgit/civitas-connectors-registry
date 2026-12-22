@@ -9,7 +9,7 @@ export const getOrderAction = createAction({
   displayName: 'Get Order',
   description: 'Get an order from Cartloom',
   audience: 'both',
-  aiMetadata: { description: 'Retrieves a single Cartloom order by its invoice ID. Use when you already know the exact invoice ID and want that one order; to find orders without an invoice ID, use the date- or email-based order search instead. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Retrieves a single Cartloom order by its invoice ID. Use when you already know the exact invoice ID and want that one order; to find orders without an invoice ID, use the date- or email-based order search instead. Read-only and idempotent.', idempotent: true },
   props: {
     invoice: Property.ShortText({
       displayName: 'Invoice ID',

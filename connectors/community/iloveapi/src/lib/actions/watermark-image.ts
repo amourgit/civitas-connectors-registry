@@ -26,7 +26,7 @@ export const watermarkImageAction = createAction({
   description: 'Stamp a logo or picture as a watermark on an image.',
   audience: 'both',
   outputSchema: iloveSchemas.toolResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Stamp a watermark picture (for example a logo, JPG or PNG) on an image with iLoveIMG. Position is a gravity such as Center or SouthEast; size is a percent of the base image. Text watermarks are not supported on images; use Watermark PDF for text. Each run creates a new file and spends credits.',
     idempotent: false,

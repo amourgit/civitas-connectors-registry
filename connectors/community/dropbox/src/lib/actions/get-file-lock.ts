@@ -10,7 +10,7 @@ export const dropboxGetFileLock = createAction({
   displayName: 'Get File Lock',
   description: 'Check whether a file is locked',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reports whether a Dropbox file is currently locked, who holds the lock and when it was taken. Use to check before editing a shared file rather than attempting a write and handling the failure. Read-only.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const clickupUpdateFolder = createAction({
   classification: 'WRITE',
   description: 'Rename an existing ClickUp folder',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Rename an existing ClickUp folder by folder ID. Pick this to change a folder you already have the ID for; use Create Folder to make a new one. Re-running with the same name yields the same end state.',
     idempotent: true,

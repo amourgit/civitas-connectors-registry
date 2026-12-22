@@ -11,7 +11,7 @@ export const declareRegistrationFolderTerminated = createAction({
   displayName: 'Passer à « Sorti de formation » le dossier de formation',
   description: 'Enregistre la sortie de formation, avec son motif et sa date.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Transitions a training registration folder into the 'terminated' (exited training) state, recording an exit date, a required exit reason code, and any absence duration. Not idempotent: it advances the folder's lifecycle and should be called once when training ends. To then declare the service done, use the service-done action instead.",
     idempotent: false,

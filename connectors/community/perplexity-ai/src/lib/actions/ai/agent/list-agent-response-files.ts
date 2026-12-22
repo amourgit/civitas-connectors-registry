@@ -13,7 +13,7 @@ export const listAgentResponseFilesAction = createAction({
   description: 'List the files an Agent API response produced.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the files an Agent API response delivered from its sandbox with the share_file tool, with each file id, name and size. Use the file id with Download Agent Response File. Responses that used no sandbox have none.',
     idempotent: true,

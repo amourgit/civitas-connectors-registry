@@ -14,7 +14,7 @@ export const zohoDeskCountContractsAction = createAction({
 	description: 'Counts the contracts in a view.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns the number of contracts in one contract view and department.',
 		idempotent: true,
 	},

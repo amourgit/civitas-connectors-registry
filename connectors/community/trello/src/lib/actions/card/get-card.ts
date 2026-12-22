@@ -17,7 +17,7 @@ export const getCard = createAction({
   description: 'Gets a card by ID.',
   audience: 'human',
   outputSchema: getCardActionOutputSchema,
-  aiMetadata: { description: 'Retrieves the full details of a single Trello card by its card ID. Use to look up the current name, description, due date, labels, list, and other fields of a card before acting on it. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Retrieves the full details of a single Trello card by its card ID. Use to look up the current name, description, due date, labels, list, and other fields of a card before acting on it. Read-only and idempotent.', idempotent: true },
   props: {
     cardId: Property.ShortText({
       description: "From an earlier step, or the code after /c/ in the card's URL.",

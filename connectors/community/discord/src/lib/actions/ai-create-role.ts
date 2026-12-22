@@ -14,7 +14,7 @@ export const discordCreateRoleAi = createAction({
   displayName: 'Create Role',
   description: 'Create a new role in a guild.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new role in a guild by guild ID (POST /guilds/{guild_id}/roles) with name and optional color, hoist, and mentionable settings. Each call creates a separate role even with the same name, so it is not idempotent. Requires the bot to have Manage Roles permission.',
     idempotent: false,

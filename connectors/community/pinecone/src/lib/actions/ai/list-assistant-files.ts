@@ -12,7 +12,7 @@ export const pineconeListAssistantFilesAction = createAction({
 	description: 'Lists the files of an assistant.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the files uploaded to an assistant with their IDs, status and metadata, optionally only files whose metadata matches a filter.',
 		idempotent: true,

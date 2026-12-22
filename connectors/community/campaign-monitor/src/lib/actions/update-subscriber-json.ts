@@ -17,7 +17,7 @@ export const updateSubscriberJsonAction = createAction({
   description: 'Updates a subscriber in a list, with custom fields as JSON.',
   outputSchema: subscriptionResultOutputSchema,
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing subscriber, identified by their current email, in a Campaign Monitor list given its list ID: change email (New Email Address), name, phone, tracking/SMS consent and custom fields passed as a JSON object keyed by field name (spaces are ignored, so "Favorite Color" maps to [FavoriteColor]), e.g. {"Company":"Acme","Age":30}; use an array value for multi-select fields and YYYY-MM-DD for dates. Fields left out or empty keep their stored values. The output emailAddress is the address after the update. Idempotent when the email is not changed: repeating with identical input leaves the subscriber in the same state.',
     idempotent: true,

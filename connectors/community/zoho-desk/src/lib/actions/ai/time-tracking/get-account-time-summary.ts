@@ -14,7 +14,7 @@ export const zohoDeskGetAccountTimeSummaryAction = createAction({
 	description: 'Get Account Time Summary.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: "Returns the total time and cost logged on one account's records.",
 		idempotent: true,
 	},

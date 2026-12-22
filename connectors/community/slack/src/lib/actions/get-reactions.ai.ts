@@ -12,7 +12,7 @@ export const slackGetReactions = createAction({
   displayName: 'Get Reactions',
   description: 'Get the reactions on a message or file.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches all emoji reactions on a single message (by channel and message timestamp) or file (by file ID). Use this to inspect who reacted with what to one specific item; use List User Reactions to enumerate everything a user reacted to. Pass a channel ID, or resolve a #name first with Find Channel; obtain the message timestamp from a posted message, search, or channel history. Read-only and idempotent.',
     idempotent: true,

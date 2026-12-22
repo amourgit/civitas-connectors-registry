@@ -11,7 +11,7 @@ export const posthogListPersons = createAction({
   displayName: 'List Persons',
   description: 'Get a list of identified users in your PostHog project',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists persons (identified users) in the connected PostHog project, newest first, up to limit (1-100, default 100). search filters by email, name or distinct ID (partial match). Returns id (numeric), uuid, distinct_ids (comma separated), name, email, created_at. To look up one known distinct ID exactly, use Get Person instead. Read-only.',
     idempotent: true,
   },

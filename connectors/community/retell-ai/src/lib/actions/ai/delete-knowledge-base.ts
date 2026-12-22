@@ -12,7 +12,7 @@ export const deleteKnowledgeBaseAction = createAction({
   displayName: 'Delete Knowledge Base',
   description: 'Deletes a knowledge base.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one Retell knowledge base with all its sources; agents using it lose that knowledge. Cannot be undone. A knowledge base that is already gone returns already_deleted=true.',
     idempotent: false,

@@ -11,7 +11,7 @@ export const asanaDeleteAttachmentAction = createAction({
   displayName: 'Delete Attachment',
   description: 'Permanently delete an attachment from Asana.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one attachment from its task, project or project brief; the file cannot be restored through the API. Confirm the gid with Get Attachment or List Attachments first. Not idempotent: repeating the call on the same attachment fails.',
     idempotent: false,

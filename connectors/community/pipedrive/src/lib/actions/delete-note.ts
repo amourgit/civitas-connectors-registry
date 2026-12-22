@@ -12,7 +12,7 @@ export const deleteNoteAction = createAction({
 	displayName: 'Delete Note',
 	description: 'Deletes a note.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes one note by numeric ID; it cannot be restored via this piece. To change a note\'s text or pins instead, use Update Note. Not safe to retry blindly.',
 		idempotent: false,

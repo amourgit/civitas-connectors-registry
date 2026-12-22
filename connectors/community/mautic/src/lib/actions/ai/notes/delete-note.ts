@@ -13,7 +13,7 @@ export const mauticDeleteNoteAction = createAction({
 	description: 'Permanently deletes a Mautic note.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a note. Cannot be undone.',
 		idempotent: false,
 	},

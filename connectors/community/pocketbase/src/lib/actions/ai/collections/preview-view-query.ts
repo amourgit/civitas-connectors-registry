@@ -12,7 +12,7 @@ export const previewViewQueryAction = createAction({
   description: 'Checks a view collection query and returns the fields and a sample row it would produce.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Validates a SQL SELECT for a view collection without saving anything, and returns the fields it would produce plus a sample row. Use it before Create Collection with type view.',
     idempotent: true,
   },

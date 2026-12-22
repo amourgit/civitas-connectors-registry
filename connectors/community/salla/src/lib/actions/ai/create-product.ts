@@ -25,7 +25,7 @@ export const aiCreateProductAction = createAction({
   displayName: 'Create Product',
   description: 'Creates a new product in the store.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Salla product from a name, product_type and price, with optional pricing, stock, shipping, category, brand, image URL and SEO fields. Use Update Product to change an existing product and Add Product Image to add one image; get category_ids from List Categories and brand_id from List Brands. Each call creates a separate product, so a retry creates a duplicate.',
     idempotent: false,

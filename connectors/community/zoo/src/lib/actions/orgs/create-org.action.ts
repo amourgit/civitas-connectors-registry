@@ -8,7 +8,7 @@ export const createOrgAction = createAction({
   displayName: 'Create Organization',
   description: 'Create a new organization',
   audience: 'both',
-  aiMetadata: { description: 'Create a brand-new organization with the given name. Use only to provision a new org; to rename an existing one use update-org. Not idempotent: each call creates another organization, so do not retry blindly.', idempotent: false },
+  usageHints: { description: 'Create a brand-new organization with the given name. Use only to provision a new org; to rename an existing one use update-org. Not idempotent: each call creates another organization, so do not retry blindly.', idempotent: false },
   auth: zooAuth,
   // category: 'Organizations',
   props: {

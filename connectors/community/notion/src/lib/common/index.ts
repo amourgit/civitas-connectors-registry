@@ -1,21 +1,21 @@
 import { getAccessTokenOrThrow } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   Property,
   DynamicPropsValue,
   isNil,
 } from '@civitas/connector-sdk';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { Client } from '@notionhq/client';
 import { NotionFieldMapping } from './models';
 import { notionAuth } from '../auth';
 
-export type NotionAuthValue = AppConnectionValueForAuthProperty<
+export type NotionAuthValue = CredentialValueForAuthProperty<
   typeof notionAuth
 >;
 
 export function getNotionToken(auth: NotionAuthValue): string {
-  if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+  if (auth.type === CredentialType.CUSTOM_AUTH) {
     return auth.props.accessToken;
   }
   return getAccessTokenOrThrow(auth);

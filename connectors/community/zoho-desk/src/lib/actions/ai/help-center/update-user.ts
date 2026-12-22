@@ -11,7 +11,7 @@ export const zohoDeskUpdateUserAction = createAction({
 	description: 'Activates or disables a help-center user.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: "Sets one help-center user's status to Active or Disabled.",
 		idempotent: true,
 	},

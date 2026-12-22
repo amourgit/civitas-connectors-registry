@@ -15,7 +15,7 @@ export const updateRowAction = createAction({
   displayName: 'Update Row',
   description: 'Update the rows that match a WHERE condition.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs an UPDATE with a hand-written WHERE condition on a table picked from dropdowns. Human-only; agents use Update Row by Key or Update Rows by Filter. Setting the same values again leaves the rows unchanged.',
     idempotent: true,

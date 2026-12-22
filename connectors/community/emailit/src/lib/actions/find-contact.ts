@@ -12,7 +12,7 @@ export const findContactAction = createAction({
   description: 'Look up a contact by email address or contact ID.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up one Emailit contact by email address or contact ID (con_…) and returns {found, contact} with names, custom fields, unsubscribed flag and audience memberships. found=false when no contact matches. Read-only; needs a Full Access key.',
     idempotent: true,

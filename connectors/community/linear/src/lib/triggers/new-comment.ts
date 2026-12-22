@@ -11,7 +11,7 @@ export const linearNewComment = createTrigger({
   classification: 'READ',
   displayName: 'New Comment',
   description: 'Triggers when someone comments on an issue in a public team.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new comment is posted on a Linear issue, optionally filtered to specific teams or comment authors. Represents the created comment and its parent issue. Only public teams are covered: events in private teams do not fire it.',
   },
   props: {

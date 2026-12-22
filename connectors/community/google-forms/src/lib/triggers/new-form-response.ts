@@ -18,7 +18,7 @@ export const newResponse = createTrigger({
   classification: 'READ',
   displayName: 'New Response',
   description: 'Triggers when someone submits a response to the form. Can also trigger when a respondent edits their response.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a respondent submits a response to the specified Google Form. With run_on "new_only" each response fires exactly once, at its first submission, and edits never fire. With run_on "new_and_edited" (also used when run_on is empty) it fires at the first submission and again every time the respondent edits and resubmits; the repeat event has the same responseId and a later lastSubmittedTime. Each event is one response with its responseId, createTime (first submission), lastSubmittedTime (latest submission) and answers keyed by question ID.',
   },
@@ -104,7 +104,7 @@ export const newResponse = createTrigger({
   async onEnable(context) {
     const formId = context.propsValue.form_id;
     const runOn = resolveRunOn(context.propsValue.run_on);
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       const existing = await loadState(context.store);
       if (existing.state !== null && stateMatches({ state: existing.state, formId, runOn })) {
         await saveState({

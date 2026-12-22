@@ -11,7 +11,7 @@ export const findContacts = createAction({
   displayName: 'Find Contacts',
   description: 'Search contacts by email, tags, sign-up date or status',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Systeme.io contacts matching optional filters: email (exact, case-insensitive), tag ids (contacts must have all of them), a registration date range, and unsubscribed/bounced/needs-confirmation status; with no filters it lists every contact, newest first (Systeme.io ignores any other order). Use to build a segment or check who matches before tagging or enrolling; use Find Contact by Email for a single lookup. Pages automatically up to Max Results and returns a cursor to continue. Read-only and idempotent.',
     idempotent: true,

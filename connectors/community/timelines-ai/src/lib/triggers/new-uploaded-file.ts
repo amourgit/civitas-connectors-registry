@@ -5,14 +5,14 @@ import {
 } from '@civitas/connector-common';
 import {
     createTrigger,
-    AppConnectionValueForAuthProperty,
+    CredentialValueForAuthProperty,
     TriggerStrategy,
 } from '@civitas/connector-sdk';
 import dayjs from 'dayjs';
 import { timelinesAiAuth, timelinesAiCommon } from '../common';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof timelinesAiAuth>,
+  CredentialValueForAuthProperty<typeof timelinesAiAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -34,7 +34,7 @@ export const newUploadedFile = createTrigger({
   classification: 'READ',
   displayName: 'New Uploaded File',
   description: 'Fires when a file is uploaded to TimelinesAI.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new file is uploaded to TimelinesAI. Polls the uploaded-files list and emits each newly added file as it appears.',
   },
   props: {},

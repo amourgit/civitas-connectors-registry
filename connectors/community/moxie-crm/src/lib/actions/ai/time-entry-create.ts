@@ -13,7 +13,7 @@ export const moxieTimeEntryCreateAction = createAction({
   displayName: 'Log Time',
   description: 'Logs a time entry in Moxie.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Logs a time entry between two ISO 8601 timestamps, optionally against a client, project and task matched by exact name and for a given workspace user. The Create options make Moxie create a missing client, project or task instead of failing. Use to sync time from another tracker. Not idempotent: each call logs another entry.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const zendeskListCustomObjects = createAction({
   description: 'List the custom object types in the account.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the custom object types defined in the account, with the key every custom object record action needs. Custom objects require Zendesk Suite or Support Professional and above.',
     idempotent: true,

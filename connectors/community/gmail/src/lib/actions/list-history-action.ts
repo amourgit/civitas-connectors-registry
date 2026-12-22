@@ -10,7 +10,7 @@ export const gmailListHistoryAction = createAction({
   displayName: 'List History',
   description: 'List mailbox changes since a given history ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the incremental change log (messages added, deleted, or relabeled) since a given starting history ID. Use this to detect what changed in the mailbox since a previous checkpoint; obtain the starting history ID from Get Profile (or a prior run). Idempotent: a read-only listing that does not modify the mailbox.',
     idempotent: true,

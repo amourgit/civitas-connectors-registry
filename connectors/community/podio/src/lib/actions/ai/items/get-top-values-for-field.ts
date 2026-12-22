@@ -14,7 +14,7 @@ export const getTopValuesForFieldAction = createAction({
   description: 'Lists the items most likely to be picked for an app-reference field.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the top suggested items for an app-reference field (only "app" fields are supported), with their item ids, titles and apps. Use Find Referenceable Items to search by text. The field id comes from Get App.',
     idempotent: true,

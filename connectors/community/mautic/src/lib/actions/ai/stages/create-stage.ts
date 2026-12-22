@@ -13,7 +13,7 @@ export const mauticCreateStageAction = createAction({
 	description: 'Creates a Mautic stage.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a lifecycle stage. Name is required.',
 		idempotent: false,
 	},

@@ -13,7 +13,7 @@ export const attioSearchRecordsAction = createAction({
 	description: 'Fuzzy-searches records across objects by name, domain, email or phone.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fuzzy-searches records by text (names, domains, emails, phone numbers) across the given objects. Results are eventually consistent and may miss very recent changes; use Query Records for exact filters. Returns record IDs for Get Record.',
 		idempotent: true,
 	},

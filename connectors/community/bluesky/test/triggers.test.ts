@@ -50,7 +50,7 @@ describe('New Timeline Posts', () => {
     const store = new Map<string, string>();
     await newTimelinePosts.onEnable(triggerContext({ propsValue: {}, store }));
     feed = [{ post: postView({ rkey: '3b', indexedAt: minutesAgo(9) }) }, ...feed];
-    await newTimelinePosts.onEnable(triggerContext({ propsValue: {}, store, isRepublish: true }));
+    await newTimelinePosts.onEnable(triggerContext({ propsValue: {}, store, isResubscribe: true }));
     expect(await newTimelinePosts.run(triggerContext({ propsValue: {}, store }))).toHaveLength(1);
   });
 });
@@ -199,13 +199,13 @@ describe('piece metadata', () => {
       }
       expect(action.classification, action.name).toBeDefined();
       expect(action.audience, action.name).toBeDefined();
-      expect(action.aiMetadata?.description, action.name).toBeTruthy();
-      expect(typeof action.aiMetadata?.idempotent, action.name).toBe('boolean');
+      expect(action.usageHints?.description, action.name).toBeTruthy();
+      expect(typeof action.usageHints?.idempotent, action.name).toBe('boolean');
       expect(action.outputSchema, action.name).toBeDefined();
     }
     for (const trigger of Object.values(metadata.triggers)) {
       expect(trigger.classification, trigger.name).toBe('READ');
-      expect(trigger.aiMetadata?.description, trigger.name).toBeTruthy();
+      expect(trigger.usageHints?.description, trigger.name).toBeTruthy();
       expect(trigger.outputSchema, trigger.name).toBeDefined();
     }
     expect(actions.filter((a) => a.audience === 'ai').map((a) => a.name).sort()).toEqual([

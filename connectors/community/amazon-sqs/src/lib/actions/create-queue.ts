@@ -11,7 +11,7 @@ export const createQueue = createAction({
   auth: amazonSqsAuth,
   description: 'Creates a standard or FIFO queue in the connection region.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates an Amazon SQS queue in the connection region and returns its URL. Set fifo to create a FIFO queue (".fifo" is added to the name if missing); content-based deduplication applies only to FIFO. Optional settings: visibility timeout, retention, delivery delay, max message size, receive wait time, a dead-letter queue (ARN plus max receive count) and tags. Idempotent when repeated with the same name and identical settings (returns the existing URL); fails with QueueNameExists if a queue with that name has different settings. A name of a queue deleted less than 60 seconds ago cannot be reused yet.',
     idempotent: true,

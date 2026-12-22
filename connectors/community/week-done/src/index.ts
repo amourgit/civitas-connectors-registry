@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, OAuth2PropertyValue, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, OAuth2PropertyValue, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createItemAction } from './lib/actions/items/create-item';
 import { deleteItemAction } from './lib/actions/items/delete-item';
 import { searchItemsAction } from './lib/actions/items/search-items';
@@ -16,13 +16,12 @@ import { sortItemsAction } from './lib/actions/items/sort-items';
 import { getCompanyInfoAction } from './lib/actions/company';
 import { weekdoneAuth } from './lib/auth';
 
-export const weekdone = createPiece({
+export const weekdone = createConnector({
   displayName: 'Weekdone',
   description:
     'Goal-setting and progress tracking software that helps teams align their objectives and key results (OKRs).',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/week-done.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ['onyedikachi-david'],
   auth: weekdoneAuth,
   actions: [

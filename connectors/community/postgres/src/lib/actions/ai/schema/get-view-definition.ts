@@ -11,7 +11,7 @@ export const getViewDefinition = createAction({
   description: 'Returns the SQL that defines a view or materialized view.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the SELECT statement behind a view or materialized view, to learn what it computes and which tables it reads. View names come from List Views. Read-only.',
     idempotent: true,
   },

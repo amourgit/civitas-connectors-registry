@@ -12,7 +12,7 @@ export const listCohorts = createAction({
   displayName: 'List Cohorts',
   description: 'List cohorts (saved groups of persons).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists cohorts (saved groups of persons) in the PostHog project, optionally filtered by name with search. Returns id, name, description, count (persons, null until calculated), isStatic and isCalculating, plus hasMore/nextOffset for paging (limit 1-100). Read-only.',
     idempotent: true,
   },

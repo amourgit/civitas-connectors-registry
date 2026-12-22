@@ -11,7 +11,7 @@ export const deletePerson = createAction({
   displayName: 'Delete Person',
   description: 'Permanently delete a person (and optionally their events).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a PostHog person by person UUID (the id from Get Person, not a distinct ID). deleteEvents=true also queues deletion of all their events (GDPR erasure; runs in the background, cannot be undone). New events with the same distinct ID will create a new person. Cannot be undone. Deleting an already-deleted person returns a not-found error.',
     idempotent: false,
   },

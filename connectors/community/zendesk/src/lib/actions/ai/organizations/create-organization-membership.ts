@@ -13,7 +13,7 @@ export const zendeskCreateOrganizationMembership = createAction({
   description: 'Add a user to an organization.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a user to an organization. Users can belong to several organizations only when the account allows it; otherwise use Update User with Organization ID. Fails with 422 when the membership already exists. Remove it with Delete Organization Membership.',
     idempotent: false,

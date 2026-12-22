@@ -15,7 +15,7 @@ export const createCollectionItemAction = createAction({
 	displayName: 'Create Collection Item',
 	description: 'Adds a new item to a CMS collection.',
 	audience: 'human',
-	aiMetadata: { description: 'Creates a new item in a Webflow CMS collection. Provide the collection ID and the field values (keyed by field slug); optionally mark the item as archived or draft. Use to add CMS content like blog posts or products. Each call creates a distinct item, so it is not idempotent.', idempotent: false },
+	usageHints: { description: 'Creates a new item in a Webflow CMS collection. Provide the collection ID and the field values (keyed by field slug); optionally mark the item as archived or draft. Use to add CMS content like blog posts or products. Each call creates a distinct item, so it is not idempotent.', idempotent: false },
 	propertyGroups: [
 		{ key: 'destination', display: 'section', label: 'Add To', icon: 'inbox', props: ['site_id', 'collection_id'] },
 		{ key: 'item', display: 'section', label: 'Item', icon: 'text', props: ['collection_fields'] },

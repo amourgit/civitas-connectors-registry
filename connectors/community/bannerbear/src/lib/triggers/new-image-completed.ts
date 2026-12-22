@@ -14,7 +14,7 @@ export const newImageCompletedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Image Completed',
   description: 'Triggers when an image finishes rendering.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per Bannerbear image that reaches status "completed", including images that were still pending on an earlier check.',
   },
@@ -36,7 +36,7 @@ export const newImageCompletedTrigger = createTrigger({
     completed_at: null,
   },
   async onEnable(context) {
-    if (context.isRepublish && (await context.store.get(STORE_KEY))) return;
+    if (context.isResubscribe && (await context.store.get(STORE_KEY))) return;
     const { images } = await scanPages({
       apiKey: context.auth.secret_text,
       startPage: 1,

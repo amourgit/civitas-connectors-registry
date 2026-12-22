@@ -14,7 +14,7 @@ export const zohoDeskListHelpCenterGroupsAction = createAction({
 	description: 'Lists the user groups of a help center.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the help-center user groups with their IDs and names. Use it to get the group IDs for Add User Groups and Remove User Groups.',
 		idempotent: true,

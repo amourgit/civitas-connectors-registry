@@ -12,7 +12,7 @@ export const clickupListWorkspaceMembers = createAction({
   displayName: 'List Workspace Members',
   description: 'List all members of a ClickUp workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List every member of a ClickUp workspace, returning each member ID, username, and email. Pick this to resolve a person name or email to the numeric member ID needed for assigning tasks anywhere in the workspace; use Get List Members or Get Task Members to scope the result to a single list or task. Read-only and idempotent.',
     idempotent: true,

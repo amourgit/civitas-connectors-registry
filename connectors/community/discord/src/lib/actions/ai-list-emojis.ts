@@ -20,7 +20,7 @@ export const discordListEmojis = createAction({
   displayName: 'List Emojis',
   description: 'List a guild\'s custom emojis.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists a guild's custom emojis by guild ID (GET /guilds/{guild_id}/emojis), returning each emoji's id and name. Use this to build the name:id string required by Add Reaction / Remove Reaction for custom emojis. Read-only and idempotent.",
     idempotent: true,

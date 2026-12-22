@@ -17,7 +17,7 @@ export const listDatastoresAction = createAction({
   description: 'Lists the datastores in your account.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every Chaindesk (Askli) datastore in the account with its ID, name, description and type. Use to find the datastore ID needed by Query Datastore, Upload File, Add Text to Datastore or Add Web Page to Datastore. Read-only and idempotent.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const getFileVersionAction = createAction({
   description: 'Gets the details of one version of a file in a document library.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the size and modification details of one version of a file in a document library, without its content. Use Download File Version for the content; List File Versions returns the version IDs.',
     idempotent: true,

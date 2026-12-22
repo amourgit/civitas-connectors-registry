@@ -12,7 +12,7 @@ export const createIntegrationToken = createAction({
   description: 'Create an embed token for viewing or editing a presentation.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a scoped integration token and frontend URL for embedding one presentation. Get the presentation id from presentation_list_presentations. Each call issues a new token.',
     idempotent: false,

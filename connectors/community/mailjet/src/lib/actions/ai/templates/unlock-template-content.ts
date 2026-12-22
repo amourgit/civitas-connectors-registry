@@ -13,7 +13,7 @@ export const mailjetUnlockTemplateContentAction = createAction({
 	description: 'Unlocks the content of a template.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Unlocks template content locked with Lock Template Content.',
 		idempotent: true,
 	},

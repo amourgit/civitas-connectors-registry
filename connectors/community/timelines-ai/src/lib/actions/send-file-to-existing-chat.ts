@@ -9,7 +9,7 @@ export const sendFileToExistingChat = createAction({
   displayName: 'Send File to Existing Chat',
   description: 'Uploads a file and sends it to an existing chat.',
   audience: 'both',
-  aiMetadata: { description: 'Uploads a file and sends it as an attachment into an existing TimelinesAI WhatsApp chat identified by its numeric chat_id. Use when you have raw file data to deliver into a known chat. Not idempotent: each call uploads the file and posts a new message.', idempotent: false },
+  usageHints: { description: 'Uploads a file and sends it as an attachment into an existing TimelinesAI WhatsApp chat identified by its numeric chat_id. Use when you have raw file data to deliver into a known chat. Not idempotent: each call uploads the file and posts a new message.', idempotent: false },
   propertyGroups: [
     {
       key: 'destination',

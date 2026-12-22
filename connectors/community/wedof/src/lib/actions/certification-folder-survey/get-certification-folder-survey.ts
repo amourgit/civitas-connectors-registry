@@ -13,7 +13,7 @@ import { HttpMethod, httpClient } from '@civitas/connector-common';
     displayName: 'Récupérer une enquête',
     description: "Récupère l'enquête d'insertion d'un dossier de certification.",
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
       description:
         'Retrieves the survey associated with a single certification folder, identified by the certification folder number (externalId). Read-only and safe to repeat. Use when you know the folder; to list surveys by criteria use the list-surveys action instead.',
       idempotent: true,

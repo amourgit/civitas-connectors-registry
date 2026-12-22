@@ -14,7 +14,7 @@ export const zohoDeskDeleteContactAttachmentAction = createAction({
 	description: 'Deletes a file attached to a contact.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes one file attached to a contact.',
 		idempotent: false,
 	},

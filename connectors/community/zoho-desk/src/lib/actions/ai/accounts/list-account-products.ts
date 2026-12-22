@@ -14,7 +14,7 @@ export const zohoDeskListAccountProductsAction = createAction({
 	description: 'Lists the products linked to an account.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: { description: 'Lists the products linked to one account.', idempotent: true },
+	usageHints: { description: 'Lists the products linked to one account.', idempotent: true },
 	props: {
 		orgId: zohoDeskProps.orgId({
 			required: true,

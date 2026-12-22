@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   StaticPropsValue,
   Store,
   TriggerStrategy,
@@ -141,7 +141,7 @@ export const airtableNewRecordTrigger = createTrigger({
   displayName: 'New Record',
   description: 'Triggers when a new record is added to the selected table.',
   outputSchema: newRecordTriggerOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       "Fires once for each record created after the trigger was turned on in the selected base and table. With a view selected, a record fires when it first appears in that view, even if it was created earlier (after the trigger was turned on) and only matched the view's filter later. Represents a newly added row.",
   },
@@ -167,7 +167,7 @@ export const airtableNewRecordTrigger = createTrigger({
     return [];
   },
   async onEnable(context) {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       const existing = await loadState(context.store);
       if (!isNil(existing)) {
         await saveState({ store: context.store, state: existing });
@@ -225,6 +225,6 @@ export const airtableNewRecordTrigger = createTrigger({
 });
 
 type NewRecordProps = StaticPropsValue<typeof props>;
-type AirtableAuthValue = AppConnectionValueForAuthProperty<typeof airtableAuth>;
+type AirtableAuthValue = CredentialValueForAuthProperty<typeof airtableAuth>;
 type SeenRecord = [string, number];
 type NewRecordState = { floor: number; seen: SeenRecord[] };

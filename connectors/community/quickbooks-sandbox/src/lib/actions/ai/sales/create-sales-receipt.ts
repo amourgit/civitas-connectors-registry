@@ -13,7 +13,7 @@ export const createSalesReceiptAction = createAction({
 	description: 'Creates a sales receipt.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a sales receipt, a sale paid in full on the spot (use Create Invoice when the customer pays later). Needs at least one line; item ids come from List Items and the optional customer id from List Customers. Not idempotent: each call records a new sale.',
 		idempotent: false,

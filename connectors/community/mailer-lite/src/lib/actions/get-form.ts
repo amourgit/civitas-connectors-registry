@@ -11,7 +11,7 @@ export const getFormAction = createAction({
 	displayName: 'Get Form',
 	description: 'Get a form by ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Get one MailerLite signup form (popup, embedded or promotion) by ID, including conversions and settings. Get the ID from list_forms. Read-only; returns a 404 error if the ID does not exist.',
 		idempotent: true,

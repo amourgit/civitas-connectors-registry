@@ -2,7 +2,7 @@ import {
 	createTrigger,
 	DropdownOption,
 	DynamicPropsValue,
-	PiecePropValueSchema,
+	ConnectorPropValueSchema,
 	Property,
 	TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -99,7 +99,7 @@ export const updatedDeal = createTrigger({
 	classification: 'READ',
 	displayName: 'Updated Deal',
 	description: 'Triggers when a deal is updated.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when any field of an existing deal changes in Pipedrive, such as its value, status, owner, stage, or custom fields. Can optionally be scoped to changes on a specific deal, pipeline, or stage. Use to react to edits on sales opportunities in the CRM.',
 	},
@@ -130,7 +130,7 @@ export const updatedDeal = createTrigger({
 				if (!auth || !filter_by) return {};
 
 				const props: DynamicPropsValue = {};
-				const authValue = auth as PiecePropValueSchema<typeof pipedriveAuth>;
+				const authValue = auth as ConnectorPropValueSchema<typeof pipedriveAuth>;
 				const filterBy = filter_by as unknown as string;
 
 				if (filterBy === 'status') {	
@@ -190,7 +190,7 @@ export const updatedDeal = createTrigger({
 					};
 				}
 
-				const authValue = auth as PiecePropValueSchema<typeof pipedriveAuth>;
+				const authValue = auth as ConnectorPropValueSchema<typeof pipedriveAuth>;
 				const response = await httpClient.sendRequest<FieldsResponse>({
 					method: HttpMethod.GET,
 					url: `${authValue.data['api_domain']}/api/v1/dealFields`,

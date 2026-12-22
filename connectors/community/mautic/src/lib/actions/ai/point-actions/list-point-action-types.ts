@@ -12,7 +12,7 @@ export const mauticListPointActionTypesAction = createAction({
 	description: 'Lists the Mautic point action types.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists the action type keys and labels that Create Point Action takes as Type.',
 		idempotent: true,
 	},

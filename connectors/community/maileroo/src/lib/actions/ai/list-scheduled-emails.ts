@@ -13,7 +13,7 @@ export const mailerooListScheduledEmails = createAction({
   description: 'Lists emails scheduled for future delivery.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists emails still waiting to be delivered with their reference ID, sender, recipients, subject, tags and scheduled time. Use the reference ID with maileroo_delete_scheduled_email to cancel one. Domain is optional for domain-scoped sending keys but required for application-scoped keys. Requires a Sending Key connection.',
     idempotent: true,
   },

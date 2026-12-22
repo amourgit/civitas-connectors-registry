@@ -13,7 +13,7 @@ export const updateGroupAction = createAction({
   displayName: 'Update Group',
   description: 'Changes a group. Fields left empty stay as they are.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Changes a group's name, description, isolated or joinable setting; omitted fields (and 'unchanged') stay as they are, and a call with nothing to change is refused. Use after List Groups. Applying the same values again changes nothing, so it is idempotent.",
     idempotent: true,
   },

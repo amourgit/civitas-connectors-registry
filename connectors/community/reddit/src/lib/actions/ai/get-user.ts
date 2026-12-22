@@ -13,7 +13,7 @@ export const redditGetUser = createAction({
   description: 'Gets a Reddit user\'s public profile and karma.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a user\'s public profile: id, karma (post, comment, total), account creation time, and premium, moderator and verified flags. Fails with 404 for deleted or suspended accounts. Use List User Content for their posts and comments.',
     idempotent: true,

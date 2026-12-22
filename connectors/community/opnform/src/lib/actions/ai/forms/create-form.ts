@@ -32,7 +32,7 @@ export const opnformCreateFormAction = createAction({
 	description: 'Creates a new form in a workspace.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new form in a workspace with the given fields, and returns the full form with its id and slug. Not idempotent: each call creates another form.',
 		idempotent: false,

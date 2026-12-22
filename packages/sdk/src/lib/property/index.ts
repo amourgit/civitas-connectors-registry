@@ -1,5 +1,5 @@
 import { InputProperty } from './input';
-import { PieceAuthProperty } from './authentication';
+import { ConnectorAuthProperty } from './authentication';
 import * as z from "zod/mini";
 import { PropertyType } from './input/property-type';
 import { DropdownState } from './input/dropdown/common';
@@ -11,12 +11,12 @@ export { DropdownProperty, MultiSelectDropdownProperty } from './input/dropdown/
 export { DynamicProperties, DynamicProp } from './input/dynamic-prop';
 export { PropertyType } from './input/property-type';
 export { Property } from './input';
-export { PieceAuth,getAuthPropertyForValue } from './authentication';
-export type { ExtractPieceAuthPropertyTypeForMethods } from './authentication';
+export { ConnectorAuth,getAuthPropertyForValue } from './authentication';
+export type { ExtractConnectorAuthPropertyTypeForMethods } from './authentication';
 export { DynamicPropsValue } from './input/dynamic-prop';
 export { DropdownOption,DropdownState } from './input/dropdown/common';
 export { OAuth2PropertyValue } from './authentication/oauth2-prop';
-export { PieceAuthProperty, DEFAULT_CONNECTION_DISPLAY_NAME} from './authentication';
+export { ConnectorAuthProperty, DEFAULT_CONNECTION_DISPLAY_NAME} from './authentication';
 export { ShortTextProperty } from './input/text-property';
 export { RichTextProperty } from './input/rich-text-property';
 export { ArrayProperty, ArraySubProps } from './input/array-property';
@@ -42,30 +42,30 @@ export { SecretTextProperty } from './authentication/secret-text-property'
 export { CustomAuthProperty } from './authentication/custom-auth-prop';
 
 export { JsonProperty } from './input/json-property'
-export const PieceProperty = z.union([InputProperty, PieceAuthProperty])
-export type PieceProperty = InputProperty | PieceAuthProperty;
+export const ConnectorProperty = z.union([InputProperty, ConnectorAuthProperty])
+export type ConnectorProperty = InputProperty | ConnectorAuthProperty;
 export {CustomProperty} from './input/custom-property'
 export type {CustomPropertyCodeFunctionParams} from './input/custom-property'
-export const PiecePropertyMap = z.record(z.string(), PieceProperty)
-export interface PiecePropertyMap {
-  [name: string]: PieceProperty;
+export const ConnectorPropertyMap = z.record(z.string(), ConnectorProperty)
+export interface ConnectorPropertyMap {
+  [name: string]: ConnectorProperty;
 }
 export type { InputProperty } from './input';
 export const InputPropertyMap = z.record(z.string(), InputProperty)
 export interface InputPropertyMap {
   [name: string]: InputProperty;
 }
-export { piecePropertiesUtils } from './util';
+export { connectorPropertiesUtils } from './util';
 
-export type PiecePropValueSchema<T extends PieceProperty> =
+export type ConnectorPropValueSchema<T extends ConnectorProperty> =
   T extends undefined
   ? undefined
   : T extends { required: true }
   ? T['valueSchema']
   : T['valueSchema'] | undefined;
 
-export type StaticPropsValue<T extends PiecePropertyMap> = {
-  [P in keyof T]: PiecePropValueSchema<T[P]>;
+export type StaticPropsValue<T extends ConnectorPropertyMap> = {
+  [P in keyof T]: ConnectorPropValueSchema<T[P]>;
 };
 
 

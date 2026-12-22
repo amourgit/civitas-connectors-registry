@@ -14,7 +14,7 @@ export const ghostArchiveTier = createAction({
   displayName: 'Archive Tier',
   description: 'Archive a paid tier so new members can no longer buy it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Archives a paid membership tier: it disappears from the pricing page and cannot be bought, while existing subscribers keep it. Staff can reactivate it in Ghost Admin. Archiving an archived tier is a no-op.',
     idempotent: true,

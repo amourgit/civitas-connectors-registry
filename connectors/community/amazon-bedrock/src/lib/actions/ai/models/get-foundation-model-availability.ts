@@ -12,7 +12,7 @@ export const amazonBedrockGetFoundationModelAvailability = createAction({
   description: 'Checks whether the account can use a foundation model in the connected region.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reports whether the connected AWS account can invoke a foundation model in the connection\'s region: its region availability, whether the account is authorized and entitled, and whether a marketplace agreement is in place. Call it before Converse or Invoke Model when a model call fails with access denied. Takes a modelId from List Foundation Models.',
     idempotent: true,

@@ -1,7 +1,7 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { getGraphBaseUrl } from './lib/common/microsoft-cloud';
-import { createPiece, OAuth2PropertyValue } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, OAuth2PropertyValue } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { addLabelToEmailAction } from './lib/actions/add-label-to-email';
 import { createDraftEmailAction } from './lib/actions/create-draft-email';
 import { downloadAttachmentAction } from './lib/actions/download-email-attachment';
@@ -16,7 +16,6 @@ import { microsoftOutlookAuth } from './lib/common/auth';
 import { newAttachmentTrigger } from './lib/triggers/new-attachment';
 import { newEmailInFolderTrigger } from './lib/triggers/new-email-in-folder';
 import { newEmailTrigger } from './lib/triggers/new-email';
-import { requestApprovalInMail } from './lib/actions/request-approval-send-email';
 import { outlookAddMessageAttachmentAction } from './lib/actions/outlook-add-message-attachment';
 import { outlookAddMessageCategoriesAction } from './lib/actions/outlook-add-message-categories';
 import { outlookBatchMoveMessagesAction } from './lib/actions/outlook-batch-move-messages';
@@ -63,12 +62,11 @@ import { outlookUpdateFocusedInboxOverrideAction } from './lib/actions/outlook-u
 import { outlookUpdateMailFolderAction } from './lib/actions/outlook-update-mail-folder';
 import { outlookUpdateMessageAction } from './lib/actions/outlook-update-message';
 
-export const microsoftOutlook = createPiece({
+export const microsoftOutlook = createConnector({
 	displayName: 'Microsoft Outlook',
 	auth: microsoftOutlookAuth,
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-outlook.png',
-	categories: [PieceCategory.PRODUCTIVITY],
+	categories: [ConnectorCategory.PRODUCTIVITY],
 	authors: ['lucaslimasouza', 'kishanprmr', 'sanket-a11y'],
 	actions: [
 		sendEmailAction,
@@ -77,7 +75,6 @@ export const microsoftOutlook = createPiece({
 		createDraftEmailAction,
 		addLabelToEmailAction,
 		removeLabelFromEmailAction,
-		requestApprovalInMail,
 		moveEmailToFolderAction,
 		sendDraftEmailAction,
 		forwardEmailAction,

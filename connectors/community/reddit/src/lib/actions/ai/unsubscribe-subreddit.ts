@@ -13,7 +13,7 @@ export const redditUnsubscribeSubreddit = createAction({
   description: 'Unsubscribes your account from a subreddit.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Unsubscribes (leaves) your account from a subreddit; harmless when not subscribed. Rejoin with Join Subreddit. Needs the `subscribe` scope: older connections must reconnect.',
     idempotent: true,

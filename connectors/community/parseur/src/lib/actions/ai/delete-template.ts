@@ -13,7 +13,7 @@ export const deleteTemplateAction = createAction({
   description: 'Permanently deletes a template.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Parseur template; documents it matched are kept. It cannot be restored. Get the ID from List Templates.',
     idempotent: false,

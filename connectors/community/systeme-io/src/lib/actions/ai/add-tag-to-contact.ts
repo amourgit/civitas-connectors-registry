@@ -12,7 +12,7 @@ export const systemeAddTagToContact = createAction({
   displayName: 'Add Tag to Contact (AI)',
   description: 'Assign an existing tag to a contact by id',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Assigns an existing Systeme.io tag to a contact, both given by numeric id; tagging often starts automations in systeme.io. Get the tag id from systeme_list_tags or create_tag (which also creates a missing tag). Idempotent: assigning a tag the contact already has succeeds again and changes nothing.',
     idempotent: true,

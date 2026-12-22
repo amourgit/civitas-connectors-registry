@@ -11,7 +11,7 @@ export const updateViewColumnAction = createAction({
 	displayName: 'Update View Column',
 	description: 'Shows, hides, or reorders a column within a view.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates a column\'s visibility and/or order within a specific view, identified by the view-scoped column ID from List View Columns (not the table column ID). Use to curate what an agent or user sees in a view. Idempotent: re-applying the same show/order state yields the same result.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const getPlanDetailsAction = createAction({
   description: 'Gets a plan’s category labels and sharing.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the details of a Planner plan (Plan ID from List Plans): the names of its label categories (category1 to category25, used by a task’s applied categories) and who it is shared with.',
     idempotent: true,

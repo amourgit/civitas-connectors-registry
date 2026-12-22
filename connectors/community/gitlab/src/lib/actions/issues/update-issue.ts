@@ -21,7 +21,7 @@ export const updateIssueAction = createAction({
     'Updates the fields of an issue. Fields left empty are not changed.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes an existing GitLab issue: title, description, close or reopen, add or remove labels, assignees, milestone, due date, confidential, discussion lock. Only the fields you set are sent; use the Clear options to blank a field. Use Move Issue to change its project.',
     idempotent: true,

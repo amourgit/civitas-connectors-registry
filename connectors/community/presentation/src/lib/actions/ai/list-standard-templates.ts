@@ -14,7 +14,7 @@ export const listStandardTemplates = createAction({
   description: 'List standard presentation templates.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists standard templates with their ids and names, one page at a time. Use the id as standard_template in presentation_generate_presentation or presentation_create_presentation_from_json, or in presentation_get_standard_template.',
     idempotent: true,

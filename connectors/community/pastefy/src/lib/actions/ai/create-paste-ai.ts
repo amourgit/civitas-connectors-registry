@@ -12,7 +12,7 @@ export default createAction({
   displayName: 'Create Paste (by Folder ID)',
   description: 'Creates a paste, with the folder given by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a new paste (code or text snippet) and returns it with its ID and raw_url. Optional: title, folder_id (from List Folders; the step fails if Pastefy did not file it there), visibility PUBLIC/UNLISTED/PRIVATE (default UNLISTED), expiry as an ISO 8601 date-time in the future, tags, and an encryption password that AES-encrypts content and title before upload. Creates a new paste on every call, so it is not idempotent. Works without an API key (anonymous paste); folder_id needs a key.',
     idempotent: false,
   },

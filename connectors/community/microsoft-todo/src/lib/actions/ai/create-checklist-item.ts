@@ -14,7 +14,7 @@ export const microsoftTodoCreateChecklistItemAction = createAction({
   description: 'Add a checklist item (step) to a task.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Add a checklist item (a "step" or subtask) to a Microsoft To Do task, identified by list ID and task ID from List Tasks, optionally already checked. Not idempotent: every call adds another item, even with the same text.',
     idempotent: false,

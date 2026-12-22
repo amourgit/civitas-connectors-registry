@@ -11,7 +11,7 @@ export const addFileToRecord = createAction({
     displayName: 'Add File to Record',
     description: 'Uploads a file and attaches it to an existing record.',
     audience: 'human',
-    aiMetadata: { description: 'Upload a file and attach it to an existing Salesforce record by creating a ContentVersion linked to the target record Id. Use when you need to attach a document, image, or other binary to a record. Not idempotent: each call creates a new file version, so re-running attaches a duplicate file.', idempotent: false },
+    usageHints: { description: 'Upload a file and attach it to an existing Salesforce record by creating a ContentVersion linked to the target record Id. Use when you need to attach a document, image, or other binary to a record. Not idempotent: each call creates a new file version, so re-running attaches a duplicate file.', idempotent: false },
     outputSchema: sobjectCreateResponseOutputSchema,
     propertyGroups: [
         { key: 'record', display: 'section', label: 'Record', icon: 'file', props: ['object', 'record_id'] },

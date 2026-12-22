@@ -1,12 +1,12 @@
 import {
-  PieceAuth,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { getProducts } from './api';
 
 export type CartloomAuthType = { apiKey: string; domain: string };
 
-export const cartloomAuth = PieceAuth.CustomAuth({
+export const cartloomAuth = ConnectorAuth.CustomAuth({
   description: 'Cartloom Authentication',
   props: {
     domain: Property.ShortText({
@@ -15,7 +15,7 @@ export const cartloomAuth = PieceAuth.CustomAuth({
         'Your cartloom domain will be the subdomain part of your Cartloom URL. Example: https://<strong>mycompany</strong>.cartloom.com',
       required: true,
     }),
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'The API key for your Cartloom account',
       required: true

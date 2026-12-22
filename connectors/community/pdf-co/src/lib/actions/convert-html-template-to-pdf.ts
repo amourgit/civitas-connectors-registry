@@ -13,7 +13,7 @@ export const convertHtmlTemplateToPdf = createAction({
 	description: 'Create a PDF from one of your PDF.co HTML templates.',
 	audience: 'both',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fills a saved PDF.co HTML template (Mustache/Handlebars macros) with JSON data and renders it to a PDF, e.g. invoices or certificates; requires a template ID (see List HTML Templates). Costs 9 credits per page. Not idempotent: each call runs a new job and creates a new output.',
 		idempotent: false,

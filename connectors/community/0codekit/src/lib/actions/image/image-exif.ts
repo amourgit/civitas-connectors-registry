@@ -11,7 +11,7 @@ export const imageExifAction = createAction({
     displayName: 'Image Exif',
     description: 'Read the EXIF details of a photo, such as camera, date taken and GPS location.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Extract the EXIF metadata embedded in an image (camera make and model, capture date, exposure, GPS coordinates, and so on). Provide the image as a file from an earlier step or as a public image URL; if both are given the file is used. Returns the EXIF tags as an object, empty when the image has none. Read-only and safe to retry.',
         idempotent: true,

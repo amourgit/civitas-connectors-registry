@@ -20,7 +20,7 @@ export const shopifyAiListCustomerAccountPages = createAction({
   displayName: 'List Customer Account Pages',
   description: 'List the pages of the store\'s customer account area.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the pages of the store\'s customer accounts area: built-in pages (orders, profile, settings; page_kind CustomerAccountNativePage with a page_type) and pages added by app extensions (page_kind CustomerAccountAppExtensionPage), each with id, handle, title and default cursor. This belongs to the new customer accounts; a store still on classic accounts may return nothing. Paged: pass end_cursor back as the cursor while has_next_page is true. The required access scope is not documented. Read-only.',
     idempotent: true,

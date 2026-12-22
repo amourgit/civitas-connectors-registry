@@ -12,7 +12,7 @@ export const insertRowJsonAction = createAction({
   displayName: 'Insert Row (JSON)',
   description: 'Insert one row given as a column-to-value object.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Inserts one row into a table from an object of column names to values; object or array values are stored as JSON (VARIANT). Use Insert Rows (JSON) for several rows and Upsert Row by Key to avoid duplicates. Each call adds a new row, so a retry duplicates it.',
     idempotent: false,

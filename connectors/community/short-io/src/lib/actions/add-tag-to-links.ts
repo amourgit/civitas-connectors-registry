@@ -14,7 +14,7 @@ export const addTagToLinksAction = createAction({
   description: 'Append one tag to one or more short links.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Appends a single tag to one or more short links given their link IDs; existing tags are kept. Idempotent: tagging a link that already has the tag changes nothing.',
     idempotent: true,

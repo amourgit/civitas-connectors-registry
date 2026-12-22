@@ -10,7 +10,7 @@ export const getCertificationFolder = createAction({
   displayName: 'Récupérer un dossier de certification',
   description: 'Récupère un dossier de certification à partir de son numéro.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Retrieve a single Wedof certification folder by its externalId. Pick this when you already know the folder number and need its full details; use search-certification-folder to find folders by criteria. Read-only and idempotent.",
     idempotent: true,

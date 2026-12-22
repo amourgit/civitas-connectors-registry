@@ -11,7 +11,7 @@ export const trashPostAction = createAction({
   displayName: 'Move Post to Trash',
   description: 'Moves a blog post to the trash, where it can still be restored.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves a WordPress blog post to the trash; it can be restored from the WordPress admin until the trash is emptied. Prefer this over delete_post_permanently unless the post must be gone for good. Calling it on a post that is already trashed returns the post unchanged, so it is safe to retry.',
     idempotent: true,

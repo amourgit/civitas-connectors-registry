@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod, httpClient } from '@civitas/connector-common';
 
-export const pendoAuth = PieceAuth.SecretText({
+export const pendoAuth = ConnectorAuth.SecretText({
   displayName: 'Integration Key',
   description:
     'Your Pendo integration key. Found in **Settings → Integrations → Integration Keys**.',

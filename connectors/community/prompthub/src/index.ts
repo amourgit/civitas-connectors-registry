@@ -4,13 +4,13 @@ import {
   createCustomApiCallAction,
   httpClient,
 } from '@civitas/connector-common';
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
 import { listProjects } from './lib/actions/list-projects';
 import { getProjectHead } from './lib/actions/get-project-head';
 import { runPrompt } from './lib/actions/run-prompt';
 import { getCurrentAccount } from './lib/actions/get-current-account';
 
-export const prompthubAuth = PieceAuth.SecretText({
+export const prompthubAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'PromptHub API token',
   required: true,
@@ -35,12 +35,11 @@ export const prompthubAuth = PieceAuth.SecretText({
   },
 });
 
-export const prompthub = createPiece({
+export const prompthub = createConnector({
   displayName: 'PromptHub',
   description:
     'Integrate with PromptHub projects, retrieve heads, and run prompts.',
   auth: prompthubAuth,
-  minimumSupportedRelease: '0.87.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/prompthub.png',
   authors: ['sparkybug'],
   actions: [

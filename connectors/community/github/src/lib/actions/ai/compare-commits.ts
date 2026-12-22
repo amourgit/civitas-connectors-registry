@@ -12,7 +12,7 @@ export const githubCompareCommitsAction = createAction({
   displayName: 'Compare Commits (Agent)',
   description: 'Compares two commits, branches, or tags.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Compares two refs (GET /repos/{owner}/{repo}/compare/{base}...{head}) and returns how far ahead/behind head is plus the changed files. Base and head can each be a branch, tag, or commit SHA. Resolve refs via List Branches or List Commits. Read-only and idempotent.',
     idempotent: true,

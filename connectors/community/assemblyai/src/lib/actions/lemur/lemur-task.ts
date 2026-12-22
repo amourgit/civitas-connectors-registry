@@ -15,7 +15,7 @@ export const lemurTask = createAction({
   displayName: 'Run a Task Using LeMUR',
   description: 'Ask an AI model about your transcripts or text.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs a custom LLM prompt over one or more existing transcripts using AssemblyAI LeMUR, returning the model-generated response. Use this to summarize, answer questions about, or otherwise reason over transcript content with your own prompt. Requires transcript IDs and a prompt; each call invokes the LLM and produces a new request, so it is not idempotent.',
     idempotent: false,

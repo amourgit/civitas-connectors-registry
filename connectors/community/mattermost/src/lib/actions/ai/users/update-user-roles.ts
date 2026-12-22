@@ -13,7 +13,7 @@ export const updateUserRolesAction = createAction({
   description: 'Sets a user\'s system roles.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces a user\'s system roles: "system_user" for a regular member or "system_user system_admin" to make them a system admin. Needs a connection allowed to manage roles. Team and channel roles are not changed.',
     idempotent: true,

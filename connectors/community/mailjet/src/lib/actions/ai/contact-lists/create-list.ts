@@ -12,7 +12,7 @@ export const mailjetCreateListAction = createAction({
 	description: 'Creates a contact list.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a contact list. The name must be unique in the account.',
 		idempotent: false,
 	},

@@ -11,7 +11,7 @@ export const deleteSite = createAction({
   description: 'Permanently delete a site and all of its data. Needs an API token with full (Admin) access.',
   audience: 'both',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently delete a Fathom Analytics site and all its analytics data, by site ID. This cannot be undone. Needs a full-access token. Not idempotent: a second call for the same site fails with not found.',
     idempotent: false,

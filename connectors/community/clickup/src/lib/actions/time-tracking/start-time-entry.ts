@@ -11,7 +11,7 @@ export const clickupStartTimeEntry = createAction({
   displayName: 'Start Time Entry',
   description: 'Start a running timer in a ClickUp workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Start a live running timer in a ClickUp workspace, optionally attached to a task. Pick this to begin tracking time now and later call Stop Time Entry; use Create Time Entry instead to log a completed block with a known duration. Starting a timer is stateful and fails if one is already running, so it is not idempotent.',
     idempotent: false,

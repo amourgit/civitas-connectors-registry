@@ -10,7 +10,7 @@ export const lookupNews = createAction({
   displayName: 'Lookup News',
   description: 'Look up detailed news information by news search ID',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch the full detail of one news item given a news_search_id (obtained from a prior news search). Read-only and repeatable. Use to expand a single news result into its complete record.',
     idempotent: true,

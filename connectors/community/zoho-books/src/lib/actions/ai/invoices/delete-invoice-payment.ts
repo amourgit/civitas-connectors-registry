@@ -15,7 +15,7 @@ export const deleteInvoicePaymentAction = createAction({
   description: 'Deletes a payment made to an invoice in Zoho Books.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one payment from an invoice, raising its balance again; it cannot be undone. The invoice_payment_id comes from List Invoice Payments.',
     idempotent: false,

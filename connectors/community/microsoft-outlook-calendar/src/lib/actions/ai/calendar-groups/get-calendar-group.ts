@@ -15,7 +15,7 @@ export const outlookCalendarGetCalendarGroupAction = createAction({
   description: 'Gets one calendar group.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Gets one calendar group's name, class ID and change key by its ID, from List Calendar Groups. Use List Calendars in Group for the calendars it holds.",
     idempotent: true,

@@ -13,7 +13,7 @@ export const followUser = createAction({
   description: 'Follow a Bluesky account',
   audience: 'both',
   outputSchema: followOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Follows a Bluesky account given its handle, DID or profile link, and returns the existing follow when the account is already followed. Use Unfollow User to undo. Idempotent: a repeat call does not create a second follow.',
     idempotent: true,

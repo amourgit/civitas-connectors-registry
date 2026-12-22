@@ -7,7 +7,7 @@ import {
     HttpMessageBody, 
 } from '@civitas/connector-common';
 import { zendeskSellAuth } from './auth';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 
 export const ZENDESK_SELL_API_URL = 'https://api.getbase.com';
@@ -15,7 +15,7 @@ export const ZENDESK_SELL_API_URL = 'https://api.getbase.com';
 export async function callZendeskApi<T>(
     method: HttpMethod,
     endpoint: string,
-    auth: AppConnectionValueForAuthProperty<typeof zendeskSellAuth>,
+    auth: CredentialValueForAuthProperty<typeof zendeskSellAuth>,
     body?: HttpMessageBody, 
     query?: Record<string, string> 
 ): Promise<HttpResponse<T>> {

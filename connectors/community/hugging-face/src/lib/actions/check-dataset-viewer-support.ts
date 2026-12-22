@@ -10,7 +10,7 @@ export const checkDatasetViewerSupport = createAction({
   displayName: 'Check Dataset Viewer Support',
   description: 'Check which dataset viewer features (preview, rows, search, filter, statistics) a dataset supports.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Capability gate for every dataset viewer action: returns five booleans, preview (Preview Dataset Rows), viewer (Get Dataset Rows, parquet, size, info), search (Search Dataset Rows), filter (Filter Dataset Rows) and statistics (Get Column Statistics), optionally narrowed to one subset or split. Call it first whenever you are unsure whether a dataset is served. Private datasets are only served for PRO or Enterprise owners, gated ones only after access is granted. Read-only and safe to retry.",
     idempotent: true,

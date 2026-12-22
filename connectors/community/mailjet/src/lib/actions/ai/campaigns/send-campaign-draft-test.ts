@@ -13,7 +13,7 @@ export const mailjetSendCampaignDraftTestAction = createAction({
 	description: 'Sends a test of a campaign draft to chosen addresses.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a test copy of a campaign draft to the given recipients without sending the campaign. The draft needs content and a validated sender.',
 		idempotent: false,

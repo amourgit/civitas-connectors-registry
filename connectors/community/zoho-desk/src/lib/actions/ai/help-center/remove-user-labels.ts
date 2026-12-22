@@ -12,7 +12,7 @@ export const zohoDeskRemoveUserLabelsAction = createAction({
 	description: 'Removes labels from a help-center user.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: { description: 'Removes labels from one help-center user.', idempotent: true },
+	usageHints: { description: 'Removes labels from one help-center user.', idempotent: true },
 	props: {
 		orgId: zohoDeskProps.orgId({
 			required: true,

@@ -17,7 +17,7 @@ export const shopifyAiAddProductMedia = createAction({
   displayName: 'Add Product Media',
   description: 'Add images, videos or 3D models to a product from public URLs.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds media to a product from publicly reachable URLs (images, videos, YouTube or Vimeo links, 3D models). New media is appended after the existing media and is processed in the background: status starts as UPLOADED or PROCESSING and becomes READY later (check with list_product_media). Returns the newly added media items (the last ones by position, one per URL sent) with their new ids, however many media the product already had. Each call adds new copies, so retries create duplicates.',
     idempotent: false,

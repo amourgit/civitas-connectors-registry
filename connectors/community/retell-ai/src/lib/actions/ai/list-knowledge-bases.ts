@@ -12,7 +12,7 @@ export const listKnowledgeBasesAction = createAction({
   displayName: 'List Knowledge Bases',
   description: 'Lists all knowledge bases.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every Retell knowledge base with status and its sources (texts, URLs, files), optionally only those whose name contains a search text. Use it to find a knowledge_base_id or source_id. Read-only.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const replyToComment = createAction({
   displayName: 'Reply to Comment',
   description: 'Reply to a comment on one of your Instagram posts.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replies to an existing Instagram comment, threading the response underneath it. Instagram supports only one level of threading, so replying to a reply attaches the response to the same parent. Not idempotent — each call posts another reply.',
     idempotent: false,

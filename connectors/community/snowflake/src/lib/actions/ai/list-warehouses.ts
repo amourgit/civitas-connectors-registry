@@ -17,7 +17,7 @@ export const listWarehousesAction = createAction({
   displayName: 'List Warehouses',
   description: 'List the virtual warehouses visible to the current role.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists virtual warehouses (SHOW WAREHOUSES) with state, size, auto-suspend and whether each is the current one; filter with a LIKE name pattern. Read-only: it does not start, stop or resize warehouses. Safe to retry.',
     idempotent: true,

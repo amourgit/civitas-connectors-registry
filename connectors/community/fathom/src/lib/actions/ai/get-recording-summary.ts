@@ -11,7 +11,7 @@ export const aiGetRecordingSummary = createAction({
   displayName: 'Get Recording Summary (AI)',
   description: 'Gets the AI summary of one recording by its recording ID. Built for AI agents.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Gets the Fathom AI summary of one recording as markdown, with the template name. Use after a trigger or List Meetings gives you a recording_id, when a recap is enough; use Get Recording Transcript for verbatim text. Counts against Fathom's heavy-request limit (30/min, sometimes 5/min). Read-only and idempotent.",
     idempotent: true,

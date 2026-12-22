@@ -1,6 +1,6 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { cyberarkAuth } from '../auth';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
   
 export interface CyberArkAuth {
   serverUrl: string;
@@ -13,7 +13,7 @@ export interface AuthToken {
   serverUrl: string;
 }
 
-export async function getAuthToken(auth: AppConnectionValueForAuthProperty<typeof cyberarkAuth>): Promise<AuthToken> {
+export async function getAuthToken(auth: CredentialValueForAuthProperty<typeof cyberarkAuth>): Promise<AuthToken> {
   const baseUrl = auth.props.serverUrl.replace(/\/$/, '');
   
   try {

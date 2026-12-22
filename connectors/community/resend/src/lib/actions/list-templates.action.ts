@@ -12,7 +12,7 @@ export const listTemplates = createAction({
   outputSchema: listTemplatesOutputSchema,
   description: 'Retrieve all email templates in your Resend account',
   audience: 'ai',
-  aiMetadata: { description: "Retrieves every email template defined on the account, including each one's status (draft or published) and alias. Use this to discover a template ID or check whether a suitable template already exists. Read-only and idempotent.", idempotent: true },
+  usageHints: { description: "Retrieves every email template defined on the account, including each one's status (draft or published) and alias. Use this to discover a template ID or check whether a suitable template already exists. Read-only and idempotent.", idempotent: true },
   props: {},
   async run({ auth }) {
     const response = await resendClient.sendRequest<{

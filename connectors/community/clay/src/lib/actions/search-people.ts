@@ -10,7 +10,7 @@ export const searchPeopleAction = createAction({
     displayName: 'Search People',
     description: 'Searches Clay\'s people database using structured filters.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Search Clay\'s proprietary GTM database for people matching structured filters (job title, seniority, employer, location, keyword). Use Search Companies instead when looking up companies rather than individuals. Safe to retry; results may change between calls.',
         idempotent: true,

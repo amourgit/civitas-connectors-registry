@@ -12,7 +12,7 @@ export const listTagsAction = createAction({
   displayName: 'List Tags',
   description: 'Lists post tags, optionally filtered by name or post.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists WordPress post tags with their IDs, names, slugs and post counts. Use it to turn a tag name into the ID that create_blog_post, update_blog_post and list_posts need; use create_tag to add a missing one. Read-only and safe to retry.',
     idempotent: true,

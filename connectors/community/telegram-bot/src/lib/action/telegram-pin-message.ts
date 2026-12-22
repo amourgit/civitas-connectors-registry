@@ -11,7 +11,7 @@ export const telegramPinMessage = createAction({
   displayName: 'Pin Message',
   description: 'Pin a message in a Telegram chat.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pins an existing message in a chat, targeted by chat_id (a numeric id or @channelusername the bot can reach) and message_id (from a prior send action or the New Message trigger); the bot must be an administrator with pin rights. Use to highlight an announcement or important message; to remove the pin use telegram_unpin_message. Idempotent: pinning an already-pinned message leaves it pinned.',
     idempotent: true,

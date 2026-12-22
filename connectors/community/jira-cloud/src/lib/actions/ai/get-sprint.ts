@@ -11,7 +11,7 @@ export const getSprintAiAction = createAction({
 	displayName: 'Get Sprint',
 	description: 'Gets the details of a sprint.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetch one sprint by its numeric ID, including name, state, start, end and completion dates, goal and board. Use List Sprints to find sprint IDs. Read-only.',
 		idempotent: true,

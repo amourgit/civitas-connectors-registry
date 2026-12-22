@@ -14,7 +14,7 @@ export const newButtonClickTrigger = createTrigger({
     classification: 'READ',
     displayName: 'New Button Click',
     description: 'Triggers when a user clicks a button in a Slack message.',
-    aiMetadata: {
+    usageHints: {
         description:
             'Fires when a user clicks a button in a Slack Block Kit message posted by the app (a block_actions interaction), without requiring a paused run waiting for the click. Can be filtered by exact action IDs, an action ID prefix, or specific channels. Buttons created by the Request Action / Request Approval actions are handled by those actions and never fire this trigger. The event payload is the Slack interaction payload (with the verification token stripped), including the clicked actions (action_id, block_id, value), the acting user, the channel, the original message and a response_url.',
     },

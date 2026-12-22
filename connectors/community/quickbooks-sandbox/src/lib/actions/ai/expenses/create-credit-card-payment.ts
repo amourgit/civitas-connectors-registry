@@ -13,7 +13,7 @@ export const createCreditCardPaymentAction = createAction({
 	description: 'Records a payment toward a credit card balance.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Records a payment from a bank account toward a credit card account\'s balance; for a charge on the card use Create Purchase instead. Both account ids come from List Accounts. Not idempotent: each call records a new payment.',
 		idempotent: false,

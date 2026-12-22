@@ -69,7 +69,7 @@ describe('Event Cancelled (Target Specific Event) after an upgrade', () => {
     const { store } = memoryStore();
     await store.put('lastPoll', Date.parse('2026-10-01T09:00:00.000Z'));
     setNow({ iso: '2026-10-01T10:00:00Z' });
-    await eventCancelled.onEnable(cancelledContext({ store, isRepublish: true }));
+    await eventCancelled.onEnable(cancelledContext({ store, isResubscribe: true }));
     expect(await eventCancelled.run(cancelledContext({ store }))).toEqual([]);
     expect(await eventCancelled.run(cancelledContext({ store }))).toEqual([]);
   });
@@ -85,7 +85,7 @@ describe('Event Cancelled (Target Specific Event) after an upgrade', () => {
     const { store } = memoryStore();
     await store.put('lastPoll', Date.parse('2026-10-01T09:00:00.000Z'));
     setNow({ iso: '2026-10-01T10:00:00Z' });
-    await eventCancelled.onEnable(cancelledContext({ store, isRepublish: true }));
+    await eventCancelled.onEnable(cancelledContext({ store, isResubscribe: true }));
     expect(idsOf(await eventCancelled.run(cancelledContext({ store })))).toEqual(['pinned']);
     expect(await eventCancelled.run(cancelledContext({ store }))).toEqual([]);
   });
@@ -96,7 +96,7 @@ describe('Event Start (Time Before) and Event Ends upgrade marker', () => {
     const { store } = memoryStore();
     await store.put('lastPoll', Date.parse('2026-10-01T23:45:00Z'));
     setNow({ iso: '2026-10-01T13:02:00Z' });
-    await eventStartTimeBefore.onEnable(reminderContext({ store, propsValue: TIME_BEFORE_PROPS, isRepublish: true }));
+    await eventStartTimeBefore.onEnable(reminderContext({ store, propsValue: TIME_BEFORE_PROPS, isResubscribe: true }));
     addTimedEvent({ id: 'late-booking', start: '2026-10-01T13:20:00Z', end: '2026-10-01T13:50:00Z', created: '2026-10-01T13:10:00.000Z' });
     setNow({ iso: '2026-10-01T13:12:00Z' });
     expect(idsOf(await eventStartTimeBefore.run(reminderContext({ store, propsValue: TIME_BEFORE_PROPS })))).toEqual(['late-booking']);
@@ -109,7 +109,7 @@ describe('Event Start (Time Before) and Event Ends upgrade marker', () => {
     const { store } = memoryStore();
     await store.put('lastPoll', Date.parse('2026-10-01T10:00:00Z'));
     setNow({ iso: '2026-10-01T10:07:00Z' });
-    await eventStartTimeBefore.onEnable(reminderContext({ store, propsValue: TIME_BEFORE_PROPS, isRepublish: true }));
+    await eventStartTimeBefore.onEnable(reminderContext({ store, propsValue: TIME_BEFORE_PROPS, isResubscribe: true }));
     setNow({ iso: '2026-10-01T10:10:00Z' });
     expect(idsOf(await eventStartTimeBefore.run(reminderContext({ store, propsValue: TIME_BEFORE_PROPS })))).toEqual(['skipped-by-previous']);
     setNow({ iso: '2026-10-01T10:15:00Z' });
@@ -120,7 +120,7 @@ describe('Event Start (Time Before) and Event Ends upgrade marker', () => {
     const { store, data } = memoryStore();
     await store.put('lastPoll', Date.parse('2026-10-01T10:00:00Z'));
     setNow({ iso: '2026-10-01T10:30:00Z' });
-    await eventEnds.onEnable(reminderContext({ store, propsValue: ENDS_PROPS, isRepublish: true }));
+    await eventEnds.onEnable(reminderContext({ store, propsValue: ENDS_PROPS, isResubscribe: true }));
     setNow({ iso: '2026-10-01T10:35:00Z' });
     await eventEnds.run(reminderContext({ store, propsValue: ENDS_PROPS }));
     expect(hasLegacyMarker({ data, key: 'event_ends_checkpoint' })).toBe(true);
@@ -233,22 +233,22 @@ function savedDueThrough({ data, key }: { data: Map<string, string>; key: string
   throw new Error(`no checkpoint under ${key}`);
 }
 
-function reminderContext({ store, propsValue, isRepublish }: { store: Store; propsValue: Record<string, unknown>; isRepublish?: boolean }): Parameters<typeof eventStartTimeBefore.run>[0] {
-  return Reflect.apply(buildContext, undefined, [{ store, propsValue, isRepublish: isRepublish === true }]);
+function reminderContext({ store, propsValue, isResubscribe }: { store: Store; propsValue: Record<string, unknown>; isResubscribe?: boolean }): Parameters<typeof eventStartTimeBefore.run>[0] {
+  return Reflect.apply(buildContext, undefined, [{ store, propsValue, isResubscribe: isResubscribe === true }]);
 }
 
-function cancelledContext({ store, isRepublish }: { store: Store; isRepublish?: boolean }): Parameters<typeof eventCancelled.run>[0] {
+function cancelledContext({ store, isResubscribe }: { store: Store; isResubscribe?: boolean }): Parameters<typeof eventCancelled.run>[0] {
   return Reflect.apply(buildContext, undefined, [
     {
       store,
-      isRepublish: isRepublish === true,
+      isResubscribe: isResubscribe === true,
       propsValue: { calendar_id: 'primary', specific_event: true, event_id: 'pinned', cancellation_reason: undefined },
     },
   ]);
 }
 
-function buildContext({ store, propsValue, isRepublish }: { store: Store; propsValue: Record<string, unknown>; isRepublish: boolean }) {
-  return { auth: fakeAuth, store, isRepublish, propsValue, files: {} };
+function buildContext({ store, propsValue, isResubscribe }: { store: Store; propsValue: Record<string, unknown>; isResubscribe: boolean }) {
+  return { auth: fakeAuth, store, isResubscribe, propsValue, files: {} };
 }
 
 const TIME_BEFORE_PROPS = {

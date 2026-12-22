@@ -52,7 +52,7 @@ export const conversationUpdated = createTrigger({
   description:
     'Triggers when a conversation on your Denser.ai chatbot gets a new message or another update. The same conversation fires again on each later update. Checks on the polling interval.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires each time a conversation on the connected Denser.ai chatbot is updated (a new message or another change), checked on the polling interval; the same conversation fires again on each later update. Optional status filter and an option to include the full message history. Each run gets one conversation with its updatedAt and last message.',
   },

@@ -11,7 +11,7 @@ export const generateVideoFromImage = createAction({
 	displayName: 'Generate Video From Image',
 	description: 'Start a video generation from an image and an optional prompt.',
 	audience: 'both',
-	aiMetadata: { description: 'Submits an image-to-video generation job to Runway from a starting frame and optional prompt, returning the created task ID; the video is produced asynchronously, so poll Get Task Details with that ID for the result. Provide the starting frame as exactly one of an uploaded file or an HTTPS image URL (not both). Choose when an agent needs to animate an image into a clip. Each call starts a new billable generation, so it is not idempotent.', idempotent: false },
+	usageHints: { description: 'Submits an image-to-video generation job to Runway from a starting frame and optional prompt, returning the created task ID; the video is produced asynchronously, so poll Get Task Details with that ID for the result. Provide the starting frame as exactly one of an uploaded file or an HTTPS image URL (not both). Choose when an agent needs to animate an image into a clip. Each call starts a new billable generation, so it is not idempotent.', idempotent: false },
 	propertyGroups: [
 		{ key: 'model', display: 'section', label: 'Model', icon: 'sliders', props: ['model', 'ratio', 'duration'] },
 		{ key: 'image', display: 'section', label: 'Starting Image', icon: 'file', props: ['imageSourceInfo', 'promptImageFile', 'promptImageUrl', 'imagePosition'] },

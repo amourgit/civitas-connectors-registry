@@ -227,7 +227,7 @@ export const orderCreatedTrigger = createTrigger({
   displayName: 'Order Created/Updated',
   description:
     'Triggers when a new order is created or a order status is changed in store.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a Quickzu store order is created or its status changes, delivering the order details, the originating shop, and a human-readable overview. Use to react to new orders or order-lifecycle updates in real time.',
   },

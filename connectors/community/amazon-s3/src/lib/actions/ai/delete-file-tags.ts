@@ -13,7 +13,7 @@ export const amazonS3DeleteFileTags = createAction({
 	description: 'Removes all tags from a file.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes every tag from a file in the connected S3 bucket; the file itself is not changed. To remove only some tags, use Set File Tags with the tags to keep. Running it on a file with no tags succeeds.',
 		idempotent: true,

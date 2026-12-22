@@ -13,7 +13,7 @@ export const newPostSentTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Post Sent',
 	description: 'Triggers when a post is sent or published in the selected publication. Requires a paid beehiiv plan (Lite allows 3 webhooks in total).',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires once per post when beehiiv sends or publishes it (post.sent event) in the selected publication, emitting the post with its title, slug, audience, status and URLs. Retried deliveries of the same event are ignored.',
 	},
 	props: {

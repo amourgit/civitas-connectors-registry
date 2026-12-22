@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { addSubscriberToListAction } from './lib/actions/add-subscriber-to-list';
 import { updateSubscriberDetailsAction } from './lib/actions/update-subscriber-details';
 import { unsubscribeSubscriberAction } from './lib/actions/unsubscribe-subscriber';
@@ -29,13 +29,12 @@ import { subscriberUnsubscribedTrigger } from './lib/triggers/subscriber-unsubsc
 import { newClientTrigger } from './lib/triggers/new-client';
 import { campaignMonitorAuth } from './lib/auth';
 
-export const campaignMonitor = createPiece({
+export const campaignMonitor = createConnector({
   displayName: 'Campaign Monitor',
   description:
     'Email marketing platform for delivering exceptional email campaigns.',
   logoUrl: 'https://cdn.activepieces.com/pieces/campaign-monitor.png',
   authors: ['AnkitSharmaOnGithub', 'kishanprmr', 'OdaiAhmed99'],
-  minimumSupportedRelease: '0.88.2',
   auth: campaignMonitorAuth,
   actions: [
     addSubscriberToListAction,
@@ -68,5 +67,5 @@ export const campaignMonitor = createPiece({
     newClientTrigger,
     newCampaignSentTrigger,
   ],
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
 });

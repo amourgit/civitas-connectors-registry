@@ -14,7 +14,7 @@ export const createCustomerPaymentAction = createAction({
 	description: 'Records a payment received from a customer.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Records a payment received from a customer and applies it to that customer's invoices; any amount not applied stays as excess credit. Use List Contacts for the customer ID and List Invoices for the invoice IDs. Not idempotent: each call records another payment.",
 		idempotent: false,

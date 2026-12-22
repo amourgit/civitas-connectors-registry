@@ -12,7 +12,7 @@ export const getDocumentDetails = createAction({
   displayName: 'Get Document',
   description: 'Retrieves comprehensive document data.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Get the full details of one PandaDoc document: status, recipients, fields, tokens and metadata. Read-only.',
     idempotent: true,
   },

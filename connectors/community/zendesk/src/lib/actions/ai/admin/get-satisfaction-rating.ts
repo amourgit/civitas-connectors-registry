@@ -13,7 +13,7 @@ export const zendeskGetSatisfactionRating = createAction({
   description: 'Get a satisfaction rating by its ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one customer satisfaction rating with score, comment, reason and ticket ID. Requires an admin.',
     idempotent: true,

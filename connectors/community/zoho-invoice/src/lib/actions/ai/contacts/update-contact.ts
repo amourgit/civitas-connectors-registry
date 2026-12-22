@@ -14,7 +14,7 @@ export const updateContactAction = createAction({
 	description: "Changes a customer contact's details.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes the fields you set on a contact; fields left empty keep their current value. Use List Contacts to find the ID. To change contact persons use Update Contact Person, and for extra addresses use Update Contact Address.',
 		idempotent: true,

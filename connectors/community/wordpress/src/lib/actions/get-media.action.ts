@@ -12,7 +12,7 @@ export const getMediaAction = createAction({
   displayName: 'Get Media',
   description: 'Gets one media library file by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one WordPress media library item by ID, with its file URL, MIME type, alt text, caption and image sizes. Get the ID from list_media or upload_media. Read-only and safe to retry.',
     idempotent: true,

@@ -22,7 +22,7 @@ export const getLinkOpenGraphAction = createAction({
   description: 'Get the social preview title, description and image of a link.',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the custom OpenGraph properties (og title, description, image, twitter card…) set on a short link, i.e. what social networks show when the link is shared. Use to check or report a link’s social preview. Empty when none are set (custom OpenGraph needs a Short.io Pro plan). Read-only.',
     idempotent: true,

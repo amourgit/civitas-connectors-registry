@@ -17,8 +17,8 @@ function makeStore({ initial }: { initial: Record<string, unknown> }) {
   };
 }
 
-function callTrigger({ method, store, isRepublish }: { method: 'onEnable'; store: ReturnType<typeof makeStore>; isRepublish: boolean }) {
-  const context = { auth: { secret_text: 'key' }, store, propsValue: {}, isRepublish };
+function callTrigger({ method, store, isResubscribe }: { method: 'onEnable'; store: ReturnType<typeof makeStore>; isResubscribe: boolean }) {
+  const context = { auth: { secret_text: 'key' }, store, propsValue: {}, isResubscribe };
   return Reflect.apply(newAltTextGeneratedTrigger[method], undefined, [context]);
 }
 
@@ -297,7 +297,7 @@ describe('new-alt-text-generated', () => {
     const existing = { cursorMs: 123, seenIds: ['a'] };
     const store = makeStore({ initial: { [KEY]: existing } });
     const send = vi.spyOn(httpClient, 'sendRequest');
-    await callTrigger({ method: 'onEnable', store, isRepublish: true });
+    await callTrigger({ method: 'onEnable', store, isResubscribe: true });
     expect(send).not.toHaveBeenCalled();
     expect(store.data[KEY]).toEqual(existing);
   });
@@ -315,7 +315,7 @@ describe('new-alt-text-generated', () => {
           { asset_id: 'older', alt_text: ['x'], created_at: T1 },
         ],
       });
-    await callTrigger({ method: 'onEnable', store, isRepublish: false });
+    await callTrigger({ method: 'onEnable', store, isResubscribe: false });
     const state = store.data[KEY];
     expect(state).toMatchObject({ cursorMs: Date.parse(T2) });
     expect(state.seenIds).toHaveLength(101);

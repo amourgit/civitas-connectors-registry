@@ -12,7 +12,7 @@ export const unlockHostAction = createAction({
   displayName: 'Unlock Host',
   description: 'Unlocks a locked host (Fleet Premium). For macOS hosts it returns the PIN to type on the device.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Unlock one locked Fleet host (Fleet Premium). Windows/Linux get an unlock command; macOS returns the unlock PIN to enter on the device. Pass the host as a serial number, UUID or hostname, or as id:<n> with the numeric id from List or Search Hosts or List Hosts by Policy Result (for example id:42). Fails if the host is already unlocked or a lock/wipe is still pending.',
     idempotent: false,

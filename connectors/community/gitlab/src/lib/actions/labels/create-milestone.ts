@@ -12,7 +12,7 @@ export const createMilestoneAction = createAction({
   description: 'Creates a milestone in a project.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a GitLab project milestone with a title and optional description, start date and due date. A title already used in the project fails with 400; check List Milestones first. The result id (not iid) is what Update Issue and the other milestone actions take.',
     idempotent: false,
   },

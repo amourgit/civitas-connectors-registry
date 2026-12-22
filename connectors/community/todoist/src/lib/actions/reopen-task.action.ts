@@ -10,7 +10,7 @@ export const todoistReopenTaskAction = createAction({
   displayName: 'Reopen Task',
   description: 'Uncomplete a previously completed task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reopens a completed Todoist task by task_id, restoring it to the active list (the inverse of Complete Task). Use to undo a completion. Idempotent: reopening an already-active task is a no-op.',
     idempotent: true,

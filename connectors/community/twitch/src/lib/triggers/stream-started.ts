@@ -19,7 +19,7 @@ export const streamStarted = createTrigger({
   classification: 'READ',
   displayName: 'Streamer(s) Go Live',
   description: 'Triggers when a stream from a list of streamers has started',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when any of the monitored Twitch streamers goes live (transitions from offline to broadcasting). Polls the Twitch Helix streams API for the given user logins and emits one event per newly started stream. Each event represents an active live stream and includes the streamer (user_id, user_login, user_name), the game/category (game_id, game_name), stream title, current viewer_count, language, started_at timestamp, thumbnail_url, tags, and is_mature flag.',
   },
@@ -49,15 +49,15 @@ export const streamStarted = createTrigger({
     return live.slice(0, 5).map(toEvent);
   },
 
-  async onEnable({ auth, propsValue, store, isRepublish }) {
-    if (isRepublish && !isNil(await store.get<SeenStreams>(SEEN_KEY))) {
+  async onEnable({ auth, propsValue, store, isResubscribe }) {
+    if (isResubscribe && !isNil(await store.get<SeenStreams>(SEEN_KEY))) {
       return;
     }
     await seedSeenStreams({ store, auth, streamers: propsValue.streamers });
   },
 
-  async onDisable({ store, isRepublish }) {
-    if (isRepublish) {
+  async onDisable({ store, isResubscribe }) {
+    if (isResubscribe) {
       return;
     }
     await store.delete(SEEN_KEY);

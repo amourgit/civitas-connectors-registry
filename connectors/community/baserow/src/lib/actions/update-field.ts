@@ -12,7 +12,7 @@ export const updateFieldAction = createAction({
   displayName: 'Update Field',
   description: 'Renames a field or changes its settings or type.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a Baserow field: rename it, change type-specific settings such as select options, or convert its type. Only the given properties change. Converting the type can lose cell data that does not fit the new type. Requires an Email & Password connection. Idempotent — the same update converges on the same field.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const pineconeDeleteVectorsAction = createAction({
 	description: 'Deletes records by ID, by metadata filter, or all records in a namespace.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes records from a namespace: the listed IDs, every record matching a metadata filter, or every record in the namespace. Set exactly one of Vector IDs, Filter or Delete All. Cannot be undone.',
 		idempotent: false,

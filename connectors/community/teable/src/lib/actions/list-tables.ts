@@ -11,7 +11,7 @@ export const listTablesAction = createAction({
   displayName: 'List Tables',
   description: 'Lists all tables in a base.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns every table in a Teable base, with its ID, name, and description. Needs the base ID from List Bases. Read-only.',
     idempotent: true,

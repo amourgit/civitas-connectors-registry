@@ -7,7 +7,7 @@ import {
   pollingHelper,
 } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   Property,
   TriggerStrategy,
@@ -19,7 +19,7 @@ import { discordMessageOutputSchema } from '../output-schemas';
 
 import { Message } from '../common/models';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof discordAuth>, { channel: string | undefined; limit: number }> =
+const polling: Polling<CredentialValueForAuthProperty<typeof discordAuth>, { channel: string | undefined; limit: number }> =
   {
     strategy: DedupeStrategy.TIMEBASED,
     items: async ({ auth, propsValue: { channel, limit } }) => {
@@ -53,7 +53,7 @@ export const newMessage = createTrigger({
   classification: 'READ',
   displayName: 'New Message',
   description: 'Fires when a message is posted in a channel.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new message is posted in the selected Discord channel, emitting one event per message. Polls the channel periodically, so detection is near-real-time rather than instant.',
   },
   type: TriggerStrategy.POLLING,

@@ -15,7 +15,7 @@ export const linearUpdatedIssue = createTrigger({
   classification: 'READ',
   displayName: 'Updated Issue',
   description: 'Triggers when an issue changes. Pick a team to include a private one.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an existing Linear issue is modified, optionally scoped to a specific team. Represents the updated issue along with the fields that changed. Without a team selected only public teams are covered; pick the team to include a private one.',
   },

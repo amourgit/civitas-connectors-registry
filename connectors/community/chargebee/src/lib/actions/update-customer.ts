@@ -13,7 +13,7 @@ export const updateCustomer = createAction({
   description:
     'Update a Chargebee customer. Only the fields you fill in are changed.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update contact and billing-preference fields of an existing Chargebee customer by customer ID. Only fields given a non-empty value are sent; blank or omitted fields are left unchanged (this action cannot clear a field). Metadata, when given, replaces the customer metadata as a whole. Does not change the billing address or VAT number. Idempotent: repeating the same update leaves the customer in the same state.',
     idempotent: true,

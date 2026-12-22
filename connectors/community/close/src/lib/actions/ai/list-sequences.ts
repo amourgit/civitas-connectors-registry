@@ -34,7 +34,7 @@ export const listSequences = createAction({
   displayName: 'List Sequences',
   description: 'List email/call sequences (workflows).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Close sequences (workflows) with id (seq_...), name, status (active/paused), timezone and their steps (type email/call, delay in seconds, email template id). Use the id with Subscribe Contact to Sequence. Paged with limit (1-100) and skip (use nextSkip). Read-only.',
     idempotent: true,
   },

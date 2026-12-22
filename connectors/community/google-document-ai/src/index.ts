@@ -1,18 +1,17 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 
 import { processDocumentAction } from './lib/actions/process-document';
 import { googleDocumentAiAuth } from './lib/auth';
 import { googleDocumentAiClient } from './lib/common/client';
 
-export const googleDocumentAi = createPiece({
+export const googleDocumentAi = createConnector({
 	displayName: 'Google Document AI',
 	description:
 		'Extract text, entities, form fields and tables from documents with Google Document AI processors.',
 	auth: googleDocumentAiAuth,
-	minimumSupportedRelease: '0.88.0',
 	logoUrl: 'https://cdn.activepieces.com/pieces/google-document-ai.png',
-	categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE, PieceCategory.CONTENT_AND_FILES],
+	categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE, ConnectorCategory.CONTENT_AND_FILES],
 	authors: ['fabio-kozlowski'],
 	actions: [
 		processDocumentAction,

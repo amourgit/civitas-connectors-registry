@@ -46,12 +46,12 @@ describe('metadata', () => {
     expect(actions.filter((a) => a.audience === 'both').length).toBe(0);
     expect(Object.keys(smartlead.triggers())).toEqual(['new_campaign_event']);
   });
-  it('ai actions have aiMetadata, classification, outputSchema and no dropdowns', () => {
+  it('ai actions have usageHints, classification, outputSchema and no dropdowns', () => {
     for (const a of Object.values(smartlead.actions())) {
       if (a.name !== 'custom_api_call') expect(a.outputSchema, a.name).toBeDefined();
       if (a.audience !== 'ai') continue;
-      expect(a.aiMetadata?.description, a.name).toBeTruthy();
-      expect(typeof a.aiMetadata?.idempotent, a.name).toBe('boolean');
+      expect(a.usageHints?.description, a.name).toBeTruthy();
+      expect(typeof a.usageHints?.idempotent, a.name).toBe('boolean');
       expect(a.classification, a.name).toBeTruthy();
       for (const p of Object.values(a.props)) {
         expect(['DROPDOWN', 'STATIC_DROPDOWN', 'MULTI_SELECT_DROPDOWN', 'DYNAMIC']).not.toContain(Reflect.get(p, 'type'));
@@ -125,7 +125,7 @@ describe('campaigns', () => {
     expect(call({ spy }).body).toEqual({ status: 'START' });
     expect(await run({ name: 'update_lead_status_in_campaign', propsValue: { campaign_id: 3, lead_id: 8, action: 'resume' } })).toEqual({ ok: true, campaign_id: 3, lead_id: 8, action: 'resume' });
     expect(call({ spy, index: 1 }).url).toContain('/campaigns/3/leads/8/resume');
-    expect(smartlead.actions()['update_campaign_status'].aiMetadata?.idempotent).toBe(true);
+    expect(smartlead.actions()['update_campaign_status'].usageHints?.idempotent).toBe(true);
   });
 
   it('delete campaign sends DELETE', async () => {

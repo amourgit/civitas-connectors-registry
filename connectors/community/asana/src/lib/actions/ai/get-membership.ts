@@ -11,7 +11,7 @@ export const asanaGetMembershipAction = createAction({
   displayName: 'Get Membership',
   description: 'Get one membership of a project, goal or portfolio.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one membership by gid: the member (user or team), the parent (project, goal, portfolio or custom field) and the access level. Read-only and safe to retry.',
     idempotent: true,

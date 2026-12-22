@@ -13,7 +13,7 @@ export const unlinkRecordsAction = createAction({
   description: 'Removes a record from a related list of another record. Both records stay.',
   classification: 'WRITE',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the link between two records (e.g. takes a Contact off an Account) without deleting either record; Link Records restores it. Unlinking a pair that is not linked succeeds and changes nothing.',
     idempotent: true,

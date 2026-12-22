@@ -11,7 +11,7 @@ export const wooAiCreateProductTag = createAction({
   displayName: 'Create Product Tag',
   description: 'Create a product tag.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new product tag. Look it up with list_product_tags first: a tag with the same name is rejected, and the error message then gives the existing tag id to use instead.',
     idempotent: false,

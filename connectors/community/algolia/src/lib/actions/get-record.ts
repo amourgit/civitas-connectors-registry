@@ -13,7 +13,7 @@ export const getRecordAction = createAction({
   displayName: 'Get Record',
   description: 'Gets one record from an Algolia index by objectID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Fetches a single record from an Algolia index by its exact objectID and returns it with all (or the requested) attributes. Fails with a not-found error if the objectID or index does not exist. Read-only and idempotent.',
     idempotent: true,
   },

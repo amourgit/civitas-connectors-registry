@@ -12,7 +12,7 @@ export const attioListObjectsAction = createAction({
 	description: 'Lists all objects in the workspace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists every object (people, companies, deals, users, workspaces and custom objects) with its ID and slug. Use it to find the object slug other actions need.',
 		idempotent: true,
 	},

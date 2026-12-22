@@ -31,7 +31,7 @@ export const aiListSettings = createAction({
   description:
     'List the user\'s Google Calendar account settings (time zone, week start, date/time format, and more).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List all of the user\'s Google Calendar account settings as id/value pairs — including the account "timezone", "weekStart", and "format24HourTime". Use this to read the account time zone to anchor relative-date reasoning before building event windows, or to read a single setting (just pick its id from the returned list). Read-only and idempotent.',
     idempotent: true,

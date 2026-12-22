@@ -1,9 +1,9 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { makeRequest } from './client';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
-export const guideliteAuth = PieceAuth.SecretText({
+export const guideliteAuth = ConnectorAuth.SecretText({
   displayName: 'Guidelite API Key',
   description: `
 To get your API key:
@@ -19,7 +19,7 @@ For more information, visit: https://docs.guidelite.ai/reference/quickstart
   validate: async ({ auth }) => {
     if (auth) {
       try {
-        await makeRequest({secret_text: auth, type: AppConnectionType.SECRET_TEXT}, HttpMethod.GET, '/assistant/list');
+        await makeRequest({secret_text: auth, type: CredentialType.SECRET_TEXT}, HttpMethod.GET, '/assistant/list');
         return {
           valid: true,
         };

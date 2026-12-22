@@ -24,7 +24,7 @@ export const sheetsFindOrCreateRow = createAction({
 	description:
 		'Look up a row by column value; if no match is found, create a new row with the provided values.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Looks up a row by a column value; if none matches, appends a new row with the provided values (returns created:true/false). Use to avoid duplicating a row keyed on a stable value. Idempotent — the wrapper returns the existing row instead of inserting a duplicate when the key already exists.',
 		idempotent: true,

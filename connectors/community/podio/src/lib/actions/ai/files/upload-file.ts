@@ -12,7 +12,7 @@ export const uploadFileAction = createAction({
   description: 'Uploads a file to Podio so it can be attached to an object.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a file to Podio and returns its file id. The file is not attached to anything yet: pass the id to Attach File, to Replace File, or as a file id when creating an item, task, status or comment. Each call uploads another file.',
     idempotent: false,

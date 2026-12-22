@@ -1,5 +1,5 @@
 
-import { createPiece } from "@civitas/connector-sdk";
+import { createConnector } from "@civitas/connector-sdk";
 import { productboardAuth } from "./lib/common/auth";
 import { createFeature } from "./lib/actions/create-feature";
 import { createNote } from "./lib/actions/create-note";
@@ -8,14 +8,13 @@ import { getFeature } from "./lib/actions/get-feature";
 import { newFeature } from "./lib/triggers/new-feature";
 import { newNote } from "./lib/triggers/new-note";
 import { updatedFeature } from "./lib/triggers/updated-feature";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const productboard = createPiece({
+export const productboard = createConnector({
     displayName: "Productboard",
     auth: productboardAuth,
     description: "Productboard is a product management tool that helps you manage your product roadmap and features.",
-    categories: [PieceCategory.PRODUCTIVITY],
-    minimumSupportedRelease: '0.36.1',
+    categories: [ConnectorCategory.PRODUCTIVITY],
     logoUrl: "https://cdn.activepieces.com/pieces/productboard.png",
     authors: ["owuzo", "onyedikachi-david"],
     actions: [

@@ -10,7 +10,7 @@ export const publishMessage = createAction({
   description: 'Publishes one message to a Kafka topic and returns its partition and offset.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Publish one message to an Apache Kafka topic. Call it once per record. The call waits for all in-sync replicas and returns the partition and offset. A retry publishes another message.',
     idempotent: false,
   },

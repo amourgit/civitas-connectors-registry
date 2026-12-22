@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { pandadocAuth } from './lib/common/auth';
 import { createDocumentFromTemplate } from './lib/actions/create-document-from-template';
@@ -38,13 +38,12 @@ import { recipientCompleted } from './lib/triggers/recipient-completed';
 import { documentDeleted } from './lib/triggers/document-deleted';
 import { documentCreationFailed } from './lib/triggers/document-creation-failed';
 
-export const pandadoc = createPiece({
+export const pandadoc = createConnector({
   displayName: 'PandaDoc',
   description: 'Create, send and track documents, proposals and e-signatures.',
   auth: pandadocAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/pandadoc.png',
-  categories: [PieceCategory.CONTENT_AND_FILES, PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.CONTENT_AND_FILES, ConnectorCategory.PRODUCTIVITY],
   authors: ['onyedikachi-david', 'OdaiAhmed99'],
   actions: [
     createDocumentFromTemplate,

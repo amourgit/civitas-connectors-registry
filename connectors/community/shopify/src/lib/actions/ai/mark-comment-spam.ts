@@ -15,7 +15,7 @@ export const shopifyAiMarkCommentSpam = createAction({
   displayName: 'Mark Blog Comment as Spam',
   description: 'Mark a blog comment as spam so it is hidden.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks one blog comment as spam, which hides it from the article, and returns the comment with its new status. Reversible with mark_comment_not_spam. Marking a comment that is already spam leaves it as spam, so repeating is safe. Author details may be null without protected customer data access. Needs the write_content access scope.',
     idempotent: true,

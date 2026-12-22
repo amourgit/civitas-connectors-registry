@@ -20,7 +20,7 @@ export const shopifyAiSearchOrders = createAction({
   displayName: 'Search Orders',
   description: 'Search orders with Shopify search syntax, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches orders with Shopify search syntax (for example "financial_status:paid created_at:>=2026-01-01" or "email:jane@example.com" or "name:#1001") and returns one page of order summaries without line items; use get_order for the full order. Paged: pass end_cursor back as the cursor while has_next_page is true. Without the read_all_orders scope only the last 60 days are visible.',
     idempotent: true,

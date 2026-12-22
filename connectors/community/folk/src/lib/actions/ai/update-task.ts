@@ -15,7 +15,7 @@ export const updateTask = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: folkOutputSchemas.task,
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a Folk task by ID. Only fields you give change. Status "done" marks it completed now (or at Completed At); "todo" reopens it. Assignees replace the current assignees. Clear Due Time and Clear Description empty those fields. Returns the task after all changes.',
     idempotent: false,

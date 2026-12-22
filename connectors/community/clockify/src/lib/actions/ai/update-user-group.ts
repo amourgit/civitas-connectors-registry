@@ -13,7 +13,7 @@ export const updateUserGroupAction = createAction({
 	description: 'Renames a user group.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Renames a user group (the name is its only editable field; members are changed with Add User to Group and Remove User from Group). Needs workspace admin.',
 		idempotent: true,

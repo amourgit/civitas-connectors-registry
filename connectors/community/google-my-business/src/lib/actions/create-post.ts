@@ -12,7 +12,7 @@ export const createPost = createAction({
   displayName: 'Create Post',
   description: 'Publish an update, event, offer or alert on a location.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Publishes a local post to a Google Business Profile location, so it appears on the business listing in Search and Maps. Choose the Post Type: Standard is a plain update, Event and Offer both require a title and a start and end date, and Alert requires an alert type. A call to action button is optional, and needs a URL for every action except Call. Not idempotent: each call publishes a separate post.',
     idempotent: false,

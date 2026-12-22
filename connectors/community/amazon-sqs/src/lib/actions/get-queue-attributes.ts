@@ -11,7 +11,7 @@ export const getQueueAttributes = createAction({
   auth: amazonSqsAuth,
   description: 'Gets message counts and settings of a queue.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the attributes of one Amazon SQS queue: approximate number of visible, in-flight and delayed messages, ARN, whether it is FIFO, visibility timeout, retention, delay, max message size, created and modified times, and redrive policy. Use to check queue depth or settings. Read-only; counts are approximate.',
     idempotent: true,

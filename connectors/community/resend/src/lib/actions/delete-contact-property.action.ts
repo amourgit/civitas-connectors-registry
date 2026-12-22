@@ -13,7 +13,7 @@ export const deleteContactProperty = createAction({
   outputSchema: deleteContactPropertyOutputSchema,
   description: 'Permanently remove a custom contact field',
   audience: 'ai',
-  aiMetadata: { description: 'Permanently deletes a custom contact property, identified by ID. Removing it clears its value from every contact that had it set. Effectively idempotent — once deleted, repeating the call has no further effect.', idempotent: true },
+  usageHints: { description: 'Permanently deletes a custom contact property, identified by ID. Removing it clears its value from every contact that had it set. Effectively idempotent — once deleted, repeating the call has no further effect.', idempotent: true },
   props: {
     contact_property_id: resendProps.contactPropertyId,
   },

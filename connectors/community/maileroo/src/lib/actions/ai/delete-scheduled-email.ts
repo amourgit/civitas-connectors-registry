@@ -13,7 +13,7 @@ export const mailerooDeleteScheduledEmail = createAction({
   description: 'Cancels a scheduled email.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Cancels an email that has not been delivered yet, permanently. Get the reference ID from maileroo_send_email (when scheduled) or maileroo_list_scheduled_emails. Requires a Sending Key connection. Hard delete: the email cannot be restored.',
     idempotent: true,
   },

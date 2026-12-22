@@ -1,5 +1,5 @@
 import { httpClient, HttpMethod, HttpRequest } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 import { GetResponseAuthValue } from './auth';
 
@@ -238,7 +238,7 @@ function createHeaders(auth: GetResponseAuthValue): Record<string, string> {
     'Content-Type': 'application/json',
   };
 
-  if (auth.type === AppConnectionType.OAUTH2) {
+  if (auth.type === CredentialType.OAUTH2) {
     headers['Authorization'] = `Bearer ${auth.access_token}`;
   } else {
     headers['X-Auth-Token'] = `api-key ${auth.props.apiKey}`;

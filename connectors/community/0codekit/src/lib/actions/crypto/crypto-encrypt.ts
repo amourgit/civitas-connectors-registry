@@ -11,7 +11,7 @@ export const cryptoEncryptAction = createAction({
     displayName: 'Crypto Encrypt',
     description: 'Encrypt text with a secret key using AES, DES, Triple DES, Rabbit or RC4.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Encrypt plaintext with a symmetric cipher (AES by default) and a secret key, returning the ciphertext as text. Pair with Crypto Decrypt using the same algorithm and key; for one-way fingerprints use Crypto Hash instead. Pure transform with no side effects, safe to retry.',
         idempotent: true,

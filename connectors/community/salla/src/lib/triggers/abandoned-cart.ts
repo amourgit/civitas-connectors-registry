@@ -18,7 +18,7 @@ export const abandonedCartTrigger = createTrigger({
   description:
     'Triggers when a shopper leaves items in a cart without paying (also when that cart changes later), or when an abandoned cart is recovered and paid.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires for the one cart event picked in Event. "Cart abandoned or changed" (Salla event abandoned.cart) fires when an abandoned cart is created and again each time it is updated, so the same cart can arrive more than once; its payload is the full cart: totals, checkout link, customer, coupon and items. "Cart recovered (purchased)" (Salla event abandoned.cart.purchased) fires once when the shopper completes the purchase; its payload is short: cart ID, status, currency, total, subtotal and discount only.',
   },

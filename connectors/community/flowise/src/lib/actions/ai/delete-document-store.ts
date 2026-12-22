@@ -13,7 +13,7 @@ export const deleteDocumentStoreAction = createAction({
 	description: 'Permanently deletes a document store.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a document store with its loaders and chunks. This cannot be undone.',
 		idempotent: false,

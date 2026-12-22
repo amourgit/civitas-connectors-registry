@@ -10,7 +10,7 @@ export const getVideos = createAction({
   description: 'List videos (past broadcasts, highlights, uploads) of a user, or get videos by ID.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List Twitch videos. Give exactly one of: user_id (a broadcaster\'s numeric ID) or video_ids (up to 100 IDs). type filters by all, archive (past broadcasts), highlight or upload; sort is time, trending or views. Returns videos[] with id, stream_id, user_id, user_login, user_name, title, description, created_at, published_at, url, thumbnail_url, viewable, view_count, language, type, duration (for example 3h8m33s) and muted_segments (offset/duration in seconds, or null); thumbnail_url is a size template with %{width}x%{height} placeholders, plus count and next_cursor.',
     idempotent: true,

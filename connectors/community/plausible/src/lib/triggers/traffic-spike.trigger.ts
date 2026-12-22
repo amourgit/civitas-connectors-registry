@@ -15,7 +15,7 @@ export const trafficSpike = createTrigger({
   displayName: 'Traffic Spike',
   description:
     'Triggers once when current visitors exceed a threshold, then resets when they drop below it',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once when a site\'s real-time visitor count crosses above a configured threshold, representing the onset of a traffic spike. It does not fire again until the count drops back below the threshold and then rises above it once more, so each sustained spike yields a single event.',
   },
   type: TriggerStrategy.POLLING,
@@ -28,20 +28,20 @@ export const trafficSpike = createTrigger({
       defaultValue: 100,
     }),
   },
-  async onEnable({ store, isRepublish }) {
+  async onEnable({ store, isResubscribe }) {
     if (
-      isRepublish &&
-      !isNil(await store.get('wasAboveThreshold', StoreScope.FLOW))
+      isResubscribe &&
+      !isNil(await store.get('wasAboveThreshold', StoreScope.SUBSCRIPTION))
     ) {
       return;
     }
-    await store.put('wasAboveThreshold', false, StoreScope.FLOW);
+    await store.put('wasAboveThreshold', false, StoreScope.SUBSCRIPTION);
   },
-  async onDisable({ store, isRepublish }) {
-    if (isRepublish) {
+  async onDisable({ store, isResubscribe }) {
+    if (isResubscribe) {
       return;
     }
-    await store.delete('wasAboveThreshold', StoreScope.FLOW);
+    await store.delete('wasAboveThreshold', StoreScope.SUBSCRIPTION);
   },
   async run({ auth, propsValue, store }) {
     const visitors = await plausibleApiCall<number>({
@@ -53,9 +53,9 @@ export const trafficSpike = createTrigger({
 
     const threshold = propsValue.threshold ?? 100;
     const isAbove = visitors >= threshold;
-    const wasAbove = await store.get<boolean>('wasAboveThreshold', StoreScope.FLOW);
+    const wasAbove = await store.get<boolean>('wasAboveThreshold', StoreScope.SUBSCRIPTION);
 
-    await store.put('wasAboveThreshold', isAbove, StoreScope.FLOW);
+    await store.put('wasAboveThreshold', isAbove, StoreScope.SUBSCRIPTION);
 
     if (isAbove && !wasAbove) {
       return [

@@ -9,23 +9,23 @@ import { rssFeedClient } from './feed-client';
 async function enable({
 	store,
 	urls,
-	isRepublish,
+	isResubscribe,
 }: {
 	store: Store;
 	urls: unknown[];
-	isRepublish: boolean;
+	isResubscribe: boolean;
 }): Promise<void> {
 	const feedUrls = normalizeUrls({ urls });
 	const existing = await loadCursors({ store, urls: feedUrls });
-	const missing = isRepublish ? feedUrls.filter((url) => existing.get(url) === null) : feedUrls;
+	const missing = isResubscribe ? feedUrls.filter((url) => existing.get(url) === null) : feedUrls;
 	if (missing.length > 0) {
 		const fetched = await fetchFeeds({ urls: missing });
 		const failed = fetched.filter((feed) => feed.error !== null);
-		if (!isRepublish && failed.length === fetched.length) {
+		if (!isResubscribe && failed.length === fetched.length) {
 			throw new Error(describeFailures({ failed }));
 		}
 		logFailures({ failed });
-		const legacyMarks = isRepublish ? await readLegacyMarks({ store, fetched }) : new Map<string, number | null>();
+		const legacyMarks = isResubscribe ? await readLegacyMarks({ store, fetched }) : new Map<string, number | null>();
 		const now = currentSecond();
 		await Promise.all(
 			fetched.map((feed) => {

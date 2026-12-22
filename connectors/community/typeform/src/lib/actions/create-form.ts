@@ -11,7 +11,7 @@ export const createFormAction = createAction({
   displayName: 'Create Form',
   description: 'Creates a new form, empty or with questions.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new Typeform form with a title, optionally in a workspace, with a theme and with questions. Questions are a JSON array of Typeform field objects, for example [{"title":"Your email?","type":"email","validations":{"required":true}}]; leave empty for an empty form. Returns the new form with its ID and share link. Each call creates another form.',
     idempotent: false,

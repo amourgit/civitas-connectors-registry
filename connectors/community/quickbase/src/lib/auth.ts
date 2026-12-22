@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 const markdown = `
 ## Quickbase Authentication Setup
@@ -19,7 +19,7 @@ Your user token needs access to:
 **Security Note:** Keep your user token secure - it provides access to your Quickbase data.
 `;
 
-export const quickbaseAuth = PieceAuth.CustomAuth({
+export const quickbaseAuth = ConnectorAuth.CustomAuth({
   description: markdown,
   required: true,
   props: {

@@ -11,7 +11,7 @@ export const getFormDropOffAnalyticsAction = createAction({
 	displayName: 'Get Form Drop-off Analytics',
 	description: 'Get per-question drop-off rates for a form',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns per-question view/answer/drop counts and drop-off rates for a form over the given period, so you can identify which question loses the most respondents. Read-only, safe to retry.',
 		idempotent: true,

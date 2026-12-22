@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createRecordByIdAction } from './lib/actions/ai/create-record-by-id';
 import { deleteRecordByIdAction } from './lib/actions/ai/delete-record-by-id';
 import { findRecordsByIdAction } from './lib/actions/ai/find-records-by-id';
@@ -16,13 +16,12 @@ import { updateRecordAction } from './lib/actions/update-record';
 import { BikaAuth } from './lib/auth';
 import { BIKA_API_BASE } from './lib/common/client';
 
-export const bika = createPiece({
+export const bika = createConnector({
   displayName: 'Bika.ai',
   auth: BikaAuth,
   description: 'Interactive spreadsheets with collaboration',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/bika.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ['codegino'],
   actions: [
     createRecordAction,

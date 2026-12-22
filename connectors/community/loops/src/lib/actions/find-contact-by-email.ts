@@ -10,7 +10,7 @@ export const findContactByEmail = createAction({
   description: 'Looks up a Loops contact by email address.',
   audience: 'ai',
   outputSchema: loopsSchemas.singleContact,
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up one Loops contact by exact email address. Returns found=false and contact=null when no contact has that email. Returns the contact ID, names, user ID, subscription status, user group, source, mailing-list memberships and custom properties. Read-only.',
     idempotent: true,

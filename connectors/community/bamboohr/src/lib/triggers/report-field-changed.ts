@@ -41,7 +41,7 @@ export const reportFieldChanged = createTrigger({
   displayName: 'Report Field Changed',
   description:
     'Triggers when a specific field in a BambooHR report changes for any employee.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fires when the value of a monitored field (e.g. department, job title, or status) changes for any employee within a specified BambooHR report. The trigger polls the report on a schedule and compares each employee's current field value against the previously stored value, emitting one event per detected change with the employee identity, the field name, and the old and new values.",
   },
@@ -178,7 +178,7 @@ export const reportFieldChanged = createTrigger({
     }
 
     if (
-      context.isRepublish &&
+      context.isResubscribe &&
       !isNil(await context.store.get('lastReportState'))
     ) {
       return;
@@ -199,7 +199,7 @@ export const reportFieldChanged = createTrigger({
   },
 
   async onDisable(context) {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       return;
     }
     await context.store.delete('lastReportState');

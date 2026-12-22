@@ -10,7 +10,7 @@ export const driveGetReply = createAction({
   displayName: 'Get Reply',
   description: 'Fetch a single reply on a Drive comment by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single reply by ID, including its author, content, and action. Use when you already have a replyId (resolve it via drive_list_replies) and need that one reply\'s details. Read-only.',
     idempotent: true,

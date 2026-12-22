@@ -2,7 +2,7 @@ import { microsoftTeamsAuth } from '../auth';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import {
 	createTrigger,
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	TriggerStrategy,
 } from '@civitas/connector-sdk';
 import { isNil } from '@civitas/connector-sdk';
@@ -20,7 +20,7 @@ export const newChatTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Chat',
 	description: 'Triggers when a new chat is created.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new chat (one-on-one or group) involving the authenticated user is created in Microsoft Teams. Each event represents the newly created chat and its metadata. Polls periodically by creation time, so events appear with a short delay rather than instantly.',
 	},
 	props: {},
@@ -47,7 +47,7 @@ export const newChatTrigger = createTrigger({
 	},
 });
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof microsoftTeamsAuth>, Props> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof microsoftTeamsAuth>, Props> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, lastFetchEpochMS }) {
 		const client = microsoftTeamsClient.create({ auth });

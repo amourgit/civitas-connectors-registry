@@ -12,7 +12,7 @@ export const addEmailsToInvitationAction = createAction({
   displayName: 'Invite Emails to Invitation Link',
   description: 'Lets these emails join through an invitation link.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Adds emails to an invitation link so those people can sign up with its role and groups; when Send Invitation Email is Yes, Heartbeat emails each of them an invitation. Get the ID from List Invitation Links. Not idempotent when emails are sent: repeating sends them again.',
     idempotent: false,
   },

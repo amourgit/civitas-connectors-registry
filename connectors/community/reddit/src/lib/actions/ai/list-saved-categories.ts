@@ -12,7 +12,7 @@ export const redditListSavedCategories = createAction({
   description: 'Lists the categories you use for saved items.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists your saved-item categories, for the Category input of Save Post or Comment. Categories are a Reddit Premium feature, so the list is empty for other accounts. Needs the `save` scope: older connections must reconnect.',
     idempotent: true,

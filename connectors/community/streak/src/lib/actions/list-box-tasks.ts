@@ -13,7 +13,7 @@ export const listBoxTasksAction = createAction({
   displayName: 'List Box Tasks',
   description: 'List the tasks on a box.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the tasks (to-do items) attached to one Streak box, with text, status (NOT_DONE or DONE), due date and assignees. Use to check open follow-ups on a record before creating a new task; requires a box_key from Find Boxes or List Boxes. Read-only and idempotent.',
     idempotent: true,

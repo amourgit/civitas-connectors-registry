@@ -1,11 +1,11 @@
 import {
-  AppConnectionValueForAuthProperty,
-  PieceAuth,
+  CredentialValueForAuthProperty,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { tenzoApiCall } from './client';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 const TENZO_SCOPES = [
   'tenzo/area:read',
@@ -37,7 +37,7 @@ const TENZO_SCOPES = [
 ] as const;
 
 export const tenzoAuth = [
-  PieceAuth.OAuth2({
+  ConnectorAuth.OAuth2({
     description: 'Connect your Tenzo account using OAuth2. Supports both Authorization Code and Client Credentials flows.',
     authUrl: 'https://auth.gotenzo.com/o/authorize/',
     tokenUrl: 'https://auth.gotenzo.com/o/token/',
@@ -50,7 +50,7 @@ export const tenzoAuth = [
           method: HttpMethod.GET,
           path: '/areas/',
           auth: {
-            type: AppConnectionType.OAUTH2,
+            type: CredentialType.OAUTH2,
             access_token: auth.access_token,
           },
         });
@@ -63,7 +63,7 @@ export const tenzoAuth = [
       }
     },
   }),
-  PieceAuth.SecretText({
+  ConnectorAuth.SecretText({
     displayName: 'API Key',
     required: true,
     description: 'API Key for Tenzo. Use "Token" prefix authentication method.',
@@ -73,7 +73,7 @@ export const tenzoAuth = [
           method: HttpMethod.GET,
           path: '/areas/',
           auth: {
-            type: AppConnectionType.SECRET_TEXT,
+            type: CredentialType.SECRET_TEXT,
             secret_text: auth,
           },
         });
@@ -86,7 +86,7 @@ export const tenzoAuth = [
       }
     },
   }),
-  PieceAuth.CustomAuth({
+  ConnectorAuth.CustomAuth({
     displayName: 'App Credentials',
     description: 'Use Application ID and API Secret Key for authentication.',
     required: true,
@@ -95,7 +95,7 @@ export const tenzoAuth = [
         displayName: 'Application ID',
         required: true,
       }),
-      apiSecret: PieceAuth.SecretText({
+      apiSecret: ConnectorAuth.SecretText({
         displayName: 'API Secret Key',
         required: true,
       }),
@@ -106,7 +106,7 @@ export const tenzoAuth = [
           method: HttpMethod.GET,
           path: '/areas/',
           auth: {
-            type: AppConnectionType.CUSTOM_AUTH,
+            type: CredentialType.CUSTOM_AUTH,
             props: {
               appId: auth.appId,
               apiSecret: auth.apiSecret,
@@ -124,6 +124,6 @@ export const tenzoAuth = [
   }),
 ];
 
-export type TenzoAuthValue = AppConnectionValueForAuthProperty<
+export type TenzoAuthValue = CredentialValueForAuthProperty<
   typeof tenzoAuth
 >;

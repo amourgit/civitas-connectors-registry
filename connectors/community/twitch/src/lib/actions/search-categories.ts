@@ -9,7 +9,7 @@ export const searchCategories = createAction({
   description: 'Search Twitch categories (games) by name.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Twitch categories (games) whose name matches a query. Use it to find the category ID that Get Live Streams, Get Clips and Update Channel Info take as game_id. Returns categories[] with id, name and box_art_url, plus count and next_cursor.',
     idempotent: true,

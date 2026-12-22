@@ -8,7 +8,7 @@ export const subscriptionCancelledTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Subscription Cancelled',
   description: 'Triggers when a subscription is cancelled',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a recurring subscription is cancelled in Pinch Payments, ending future scheduled billing. Use to react to churn or to clean up access when a customer cancels.',
   },
   type: TriggerStrategy.WEBHOOK,

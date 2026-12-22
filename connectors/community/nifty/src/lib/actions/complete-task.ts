@@ -11,7 +11,7 @@ export const completeTask = createAction({
   description: 'Mark a task as complete, or reopen a completed task.',
   audience: 'human',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks a Nifty task complete or reopens it, picked from cascading project and task dropdowns (agents: use nifty_task_update with completion). Idempotent: completing an already completed task leaves it completed.',
     idempotent: true,

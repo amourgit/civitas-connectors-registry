@@ -12,7 +12,7 @@ export const slackGetMessagePermalinkAction = createAction({
   displayName: 'Get Message Permalink',
   description: 'Get a shareable permalink URL for a specific message.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Return a stable, shareable permalink URL for one message identified by channel ID and message timestamp (ts); read-only and repeatable. Obtain the ts from Post Message, Search Messages, or Get Channel History. Use this when you need a link to reference a message elsewhere.',
     idempotent: true,

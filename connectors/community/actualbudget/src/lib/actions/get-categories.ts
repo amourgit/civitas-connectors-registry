@@ -10,7 +10,7 @@ export const getCategories = createAction({
   displayName: 'Get Categories',
   description: 'Gets every budget category as a flat list.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Builder version of List Categories: returns the raw flat array of all categories (id, name, group_id, is_income, hidden). Read-only and idempotent.',
     idempotent: true,

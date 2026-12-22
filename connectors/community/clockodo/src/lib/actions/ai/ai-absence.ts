@@ -13,7 +13,7 @@ export const aiCreateAbsence = createAction({
   description: 'Creates an absence in Clockodo',
   audience: 'ai',
   outputSchema: clockodoOutputSchemas.absence,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Clockodo absence (vacation, sick day, home office...) between two ISO dates YYYY-MM-DD for a user id (defaults to the connection user). Type is a code string "1"-"15". approved "yes" records it as approved (needs absence-manager rights), otherwise it is a request. Not idempotent.',
     idempotent: false,
@@ -52,7 +52,7 @@ export const aiUpdateAbsence = createAction({
   description: 'Updates an absence in Clockodo',
   audience: 'ai',
   outputSchema: clockodoOutputSchemas.absence,
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you give on a Clockodo absence identified by numeric absence id: ISO dates YYYY-MM-DD, type code "1"-"15", status (requested, approved, declined, approval_cancelled, request_cancelled), half day, note or sick note. Use status approved/declined to answer a request; Clockodo allows only some transitions (approved can become approval_cancelled, not declined). Idempotent.',
     idempotent: true,
@@ -94,7 +94,7 @@ export const aiListAbsences = createAction({
   description: 'Fetches absences from Clockodo',
   audience: 'ai',
   outputSchema: clockodoOutputSchemas.absences,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Clockodo absences of one calendar year (four-digit year string like "2026"), optionally of one numeric user id, following every page. Read-only and idempotent.',
     idempotent: true,

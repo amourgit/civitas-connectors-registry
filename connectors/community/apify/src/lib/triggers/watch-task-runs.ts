@@ -20,7 +20,7 @@ export const watchTaskRunsTrigger = createTrigger({
   displayName: 'Watch Task Runs',
   description: 'Fires when a run of the task ends with a chosen status.',
   outputSchema: watchRunsTriggerOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a run of the selected Apify Actor task reaches one of the chosen statuses (e.g. succeeded, failed, aborted). Use to react to a configured task finishing, delivering the run event payload via webhook.',
   },
   type: TriggerStrategy.WEBHOOK,

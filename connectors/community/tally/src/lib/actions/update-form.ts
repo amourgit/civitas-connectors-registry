@@ -13,7 +13,7 @@ export const updateFormAction = createAction({
 	description: 'Update a form\'s name, status, blocks, or settings',
 	audience: 'ai',
 	outputSchema: updateFormActionOutputSchema,
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Partially updates a form: only the fields you provide are changed, everything else is left as-is. Passing blocks or settings replaces that whole field, so fetch the current form with Get Form first if you need to preserve unrelated blocks/settings. Repeating the same call converges on the same state, so it is idempotent.',
 		idempotent: true,

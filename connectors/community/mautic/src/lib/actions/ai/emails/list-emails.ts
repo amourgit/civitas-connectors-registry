@@ -13,7 +13,7 @@ export const mauticListEmailsAction = createAction({
 	description: 'Lists Mautic emails.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists emails with their type, subject and sent counts. Use Search for free text or Where for exact column conditions. Page with Start and Limit; the response has the total count.',
 		idempotent: true,

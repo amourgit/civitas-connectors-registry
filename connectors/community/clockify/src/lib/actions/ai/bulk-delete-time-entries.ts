@@ -13,7 +13,7 @@ export const bulkDeleteTimeEntriesAction = createAction({
 	description: "Deletes several of a user's time entries.",
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes several time entries of one user in one call and returns the deleted entries. All IDs must belong to that user. Defaults to the connected user.',
 		idempotent: false,

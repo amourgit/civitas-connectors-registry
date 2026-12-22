@@ -14,7 +14,7 @@ export const kitGetBroadcast = createAction({
   displayName: 'Get Broadcast',
   description: 'Get the content and settings of one broadcast.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one broadcast by ID: subject, content, sender, schedule and public-post settings. Use Get Broadcast Stats for opens and clicks instead. Get the ID from List Broadcasts.',
     idempotent: true,

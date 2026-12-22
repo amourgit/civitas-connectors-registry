@@ -12,7 +12,7 @@ export const updateSurveyStatusAction = createAction({
   displayName: 'Update Survey Status',
   description: 'Pauses, resumes or completes a survey.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Set a Formbricks survey picked from a dropdown to inProgress, paused or completed. Safe to retry.',
     idempotent: true,
   },

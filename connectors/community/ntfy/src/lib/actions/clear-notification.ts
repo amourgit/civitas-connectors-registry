@@ -12,7 +12,7 @@ export const clearNotification = createAction({
   displayName: 'Clear Notification',
   description: 'Mark a notification read and dismiss it everywhere. Needs ntfy v2.16+.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks a delivered notification as read and dismisses it from the notification drawer on subscribed clients, keeping it in their history. Use Delete Notification to remove it entirely or cancel a scheduled one. Needs ntfy server v2.16.0+; ntfy accepts any valid sequence ID, so a wrong ID is not reported. Idempotent: repeating it leaves the notification cleared.',
     idempotent: true,

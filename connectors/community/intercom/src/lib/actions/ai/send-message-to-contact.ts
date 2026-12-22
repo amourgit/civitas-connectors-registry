@@ -13,7 +13,7 @@ export const sendMessageToContactAction = createAction({
 	displayName: 'Send Message to Contact',
 	description: 'Sends a new email or in-app message from an admin to one contact.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a new outbound email or in-app message from an admin to one contact (by contact ID or a unique email); it reaches a real person. Use Reply to Conversation (by ID) to answer inside an existing conversation. Each call sends again, so retries duplicate.',
 		idempotent: false,

@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { mindeeAuth } from './lib/auth';
 import { mindeeCustomApiCall } from './lib/actions/custom-api-call';
 import { getJobStatusAction, getResultAction } from './lib/actions/jobs';
@@ -18,12 +18,11 @@ import {
   uploadRagDocumentAiAction,
 } from './lib/actions/rag-documents';
 
-export const mindee = createPiece({
+export const mindee = createConnector({
   displayName: 'Mindee',
   description: 'Document automation API',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/mindee.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE, PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE, ConnectorCategory.PRODUCTIVITY],
   authors: ['kanarelo', 'kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'OdaiAhmed99'],
   auth: mindeeAuth,
   actions: [

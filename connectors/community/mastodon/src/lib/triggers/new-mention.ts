@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   MarkdownVariant,
   Property,
@@ -21,7 +21,7 @@ const props = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof mastodonAuth>,
+  CredentialValueForAuthProperty<typeof mastodonAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.LAST_ITEM,
@@ -42,7 +42,7 @@ export const newMention = createTrigger({
   classification: 'READ',
   displayName: 'New Mention',
   description: 'Triggers when someone mentions your account, including replies and direct messages.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per new mention notification of the connected account (a post, reply or direct message that @mentions it); the payload is the notification with the mentioning account and the full status. Mentions filtered by the account\'s notification policy (by default, private mentions from accounts it does not follow on Mastodon 4.3+) do not fire until accepted.',
   },

@@ -14,7 +14,7 @@ export const newsArticlesSearch = createAction({
   displayName: 'News Articles Search',
   description: 'Find news about companies, such as hires and funding.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Search the Apollo database for news articles about specific companies, filterable by news category and a published-date range. Use to surface recent events (hires, funding, contracts) for given organizations. Requires Apollo organization IDs (obtained from Organization Search). Read-only and idempotent.',
     idempotent: true,
   },
@@ -98,7 +98,7 @@ export const newsArticlesSearch = createAction({
     const cacheKey = `_apollo_news_${queryParams.toString()}`;
 
     if (propsValue.cacheResponse) {
-      const cachedResult = await store.get(cacheKey, StoreScope.PROJECT);
+      const cachedResult = await store.get(cacheKey, StoreScope.SHARED);
       if (cachedResult) {
         return cachedResult;
       }
@@ -123,7 +123,7 @@ export const newsArticlesSearch = createAction({
     };
 
     if (propsValue.cacheResponse) {
-      await store.put(cacheKey, response, StoreScope.PROJECT);
+      await store.put(cacheKey, response, StoreScope.SHARED);
     }
 
     return response;

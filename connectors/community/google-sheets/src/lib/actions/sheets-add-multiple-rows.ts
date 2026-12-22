@@ -23,7 +23,7 @@ export const sheetsAddMultipleRows = createAction({
 	displayName: 'Add Multiple Rows',
 	description: 'Add multiple rows of data at once to a worksheet.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Bulk-appends many rows in one call from CSV, JSON, or per-column values, with optional overwrite or duplicate-skip keyed on a column. Use for batch inserts instead of repeated sheets_add_row; in default append mode it is not idempotent. Overwrite mode replaces the existing data block (assuming a header at row 1). JSON mode adds any missing columns to the header row. Duplicate matching is case-insensitive.',
 		idempotent: false,

@@ -11,7 +11,7 @@ export const getSharedViewGroupedDataAction = createAction({
 	displayName: 'Get Shared View Grouped Data',
 	description: 'Returns the records of a public shared view, grouped by the given column.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads a public shared-view link\'s records grouped by a column, without requiring an authenticated connection to the base. Needs the shared view\'s UUID (from the view\'s share link) and the column ID to group by; pass the share password if the link is password-protected. Idempotent read-only query.',
 		idempotent: true,

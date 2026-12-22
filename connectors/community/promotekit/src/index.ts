@@ -3,8 +3,8 @@ import {
   httpClient,
   HttpMethod,
 } from '@civitas/connector-common';
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { listAffiliates } from './lib/actions/list-affiliates';
 import { findAffiliate } from './lib/actions/find-affiliate';
 import { createAffiliate } from './lib/actions/create-affiliate';
@@ -22,7 +22,7 @@ import { newAffiliateEvent } from './lib/triggers/new-affiliate-event';
 import { newReferralEvent } from './lib/triggers/new-referral-event';
 import { newCommissionEvent } from './lib/triggers/new-commission-event';
 
-export const promotekitAuth = PieceAuth.SecretText({
+export const promotekitAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `To get your API key:
 1. Log in to your PromoteKit dashboard.
@@ -46,12 +46,11 @@ export const promotekitAuth = PieceAuth.SecretText({
   },
 });
 
-export const promotekit = createPiece({
+export const promotekit = createConnector({
   displayName: 'PromoteKit',
   description: 'Affiliate marketing platform integrated with Stripe.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/promotekit.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   auth: promotekitAuth,
   authors: ['BasTech'],
   actions: [

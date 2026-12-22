@@ -12,7 +12,7 @@ export const createSpaceAction = createAction({
 	description: 'Creates a space, public or private.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a Confluence space with a name and optional key and description; Private makes it visible only to you. Needs the create-space permission. Not idempotent: a second call with the same key fails because keys are unique.',
 		idempotent: false,

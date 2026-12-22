@@ -1,5 +1,5 @@
 
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import {
   search,
   checkRedirect,
@@ -37,10 +37,10 @@ import {
   getTokenInstances
 } from './lib/actions';
 
-export const blockscout = createPiece({
+export const blockscout = createConnector({
   displayName: "Blockscout",
   description: "Blockscout is a tool for inspecting and analyzing EVM chains.",
-  auth: PieceAuth.None(),
+  auth: ConnectorAuth.None(),
   logoUrl: 'https://cdn.activepieces.com/pieces/blockscout.png',
   authors: ['reemayoush'],
   actions: [

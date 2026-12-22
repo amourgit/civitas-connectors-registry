@@ -1,5 +1,5 @@
 import {
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	createTrigger,
 	TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -14,7 +14,7 @@ const props = {
 };
 
 const polling: Polling<
-	AppConnectionValueForAuthProperty<typeof confluenceAuth>,  { spaceId?: string,pageId?: string }> = {
+	CredentialValueForAuthProperty<typeof confluenceAuth>,  { spaceId?: string,pageId?: string }> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, propsValue }) {
 		const results = await confluenceApi.listSpacePages({
@@ -36,7 +36,7 @@ export const newPageTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Page',
 	description: 'Triggers when a page is created in the selected space.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new page is created in the selected Confluence space. Polls for recently created pages; each event represents one newly created page with its metadata.',
 	},
 	auth: confluenceAuth,

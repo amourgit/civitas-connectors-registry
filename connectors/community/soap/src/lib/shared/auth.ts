@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 export function soapAuth() {
-  return PieceAuth.CustomAuth({
+  return ConnectorAuth.CustomAuth({
     required: true,
     props: {
       type: Property.StaticDropdown({

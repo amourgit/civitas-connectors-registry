@@ -12,7 +12,7 @@ export const validatePdfaAction = createAction({
   description: 'Check whether a PDF conforms to a PDF/A level.',
   audience: 'both',
   outputSchema: iloveSchemas.validatePdfa,
-  aiMetadata: {
+  usageHints: {
     description:
       'Check whether a PDF meets a PDF/A conformance level, returning a per-file validation result and an overall "conformant" flag. Does not change the file and creates no output file, but each run spends iLoveAPI credits. Use Convert PDF to PDF/A to fix a non-conformant file.',
     idempotent: true,

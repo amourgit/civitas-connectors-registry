@@ -9,7 +9,7 @@ export const cancelSms = createAction({
   displayName: 'Cancel SMS',
   description: 'Cancel a scheduled SMS message in Kudosity',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Cancel a previously scheduled (not-yet-sent) SMS in Kudosity by its numeric message ID. Use to stop a queued message before delivery. Requires the message ID returned when the SMS was scheduled. Safe to repeat — re-cancelling an already-cancelled message leaves the same end state.',
     idempotent: true,

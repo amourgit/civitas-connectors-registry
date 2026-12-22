@@ -20,7 +20,7 @@ export const clicksendUpdateContactAction = createAction({
   classification: 'WRITE',
   description: 'Updates an existing contact in a contact list.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates the details of an existing ClickSend contact, identified by its contact id within a given contact list, applying only the fields you supply (phone, email, name, company, address). Choose this to edit a known contact rather than create one. Idempotent: re-sending the same values leaves the contact in the same state.',
     idempotent: true,

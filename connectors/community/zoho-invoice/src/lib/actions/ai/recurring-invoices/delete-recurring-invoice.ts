@@ -13,7 +13,7 @@ export const deleteRecurringInvoiceAction = createAction({
 	description: 'Deletes a recurring invoice profile.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a recurring invoice profile so no more invoices are generated from it; invoices already created stay. Use Stop Recurring Invoice instead to pause it. Use List Recurring Invoices to find the ID. Cannot be undone.',
 		idempotent: false,

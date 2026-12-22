@@ -18,14 +18,14 @@ export const registerWebhooks = ({
   description,
   displayName,
   sampleData,
-  aiMetadata,
+  usageHints,
   outputSchema,
 }: {
   name: string;
   description: string;
   displayName: string;
   sampleData: Record<string, unknown>;
-  aiMetadata?: { description: string };
+  usageHints?: { description: string };
   outputSchema?: OutputSchema;
 }) =>
   createTrigger({
@@ -34,7 +34,7 @@ export const registerWebhooks = ({
     classification: 'READ',
     description,
     displayName,
-    aiMetadata,
+    usageHints,
     outputSchema,
     props: {
       webhook_info: Property.MarkDown({

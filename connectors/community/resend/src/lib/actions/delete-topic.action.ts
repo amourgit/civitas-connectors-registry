@@ -13,7 +13,7 @@ export const deleteTopic = createAction({
   outputSchema: deleteTopicOutputSchema,
   description: 'Permanently delete a topic',
   audience: 'ai',
-  aiMetadata: { description: "Permanently deletes a topic by its ID, removing every contact's subscription state for it. Effectively idempotent — once deleted, repeating the call has no further effect.", idempotent: true },
+  usageHints: { description: "Permanently deletes a topic by its ID, removing every contact's subscription state for it. Effectively idempotent — once deleted, repeating the call has no further effect.", idempotent: true },
   props: {
     topic_id: resendProps.topicId,
   },

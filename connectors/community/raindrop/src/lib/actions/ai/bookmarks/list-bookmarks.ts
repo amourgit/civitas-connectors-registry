@@ -15,7 +15,7 @@ export const raindropListBookmarksAction = createAction({
   description: 'Lists bookmarks in a collection, with optional search and sort.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists one page of bookmarks from a collection (0 = all except Trash), optionally filtered by a Raindrop search query and sorted. Use it to find bookmark IDs for Get Bookmark, Update Bookmark or Delete Bookmark. Returns at most 50 bookmarks per call; raise Page to read further. A bookmark created or bulk-updated seconds ago may not match a search yet.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const getServerStats = createAction({
   displayName: 'Get Server Stats',
   description: 'Get the total number of messages the ntfy server has published and its current message rate.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns server-wide statistics for the ntfy server on the connection: total messages published and the recent average messages per second. Use to gauge server load; use Get Account for this account\'s own quota. Read-only and idempotent.',
     idempotent: true,

@@ -12,7 +12,7 @@ export default createAction({
   displayName: 'Update Paste (by IDs)',
   description: 'Changes a paste you own, with paste and folder given by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates a paste you own by paste_id and returns the updated paste. Only the fields you give change: content, title, folder_id (from List Folders), visibility, expiry (ISO 8601, future), tags (replace all) or clear_tags. An encrypted paste stays encrypted; changing its content or title needs its password, and a password on a plain paste encrypts it (content required). Re-applying the same values gives the same result, so it is idempotent. Needs an API key in the Pastefy connection.',
     idempotent: true,
   },

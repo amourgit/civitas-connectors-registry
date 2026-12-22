@@ -13,7 +13,7 @@ export const createAudioNativeProject = createAction({
   description: 'Create an embeddable Audio Native player project',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates an Audio Native project (an embeddable audio player for an article) from an uploaded text or HTML file and returns the project_id and embed html_snippet. Set auto_convert to generate the audio right away. Not idempotent: each call creates a new project.',
     idempotent: false,
   },

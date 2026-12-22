@@ -15,7 +15,7 @@ export const zohoDeskSearchArticlesAction = createAction({
 	description: 'Searches knowledge-base articles.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches knowledge-base articles by free text (supports a trailing * wildcard), title, category or tag. Use Get Article for the full answer text.',
 		idempotent: true,

@@ -6,7 +6,7 @@ export const triggers = [
     eventType: 'responseCreated',
     displayName: 'Response Created',
     description: 'Triggers when someone starts answering a survey (a new response is created).',
-    aiMetadata: {
+    usageHints: {
       description:
         'Fires once per new Formbricks response, usually after the first answered question, so answers may be partial (finished false). Payload is {webhookId, event, data} where data is the response with answers keyed by question ID.',
     },
@@ -17,7 +17,7 @@ export const triggers = [
     eventType: 'responseUpdated',
     displayName: 'Response Updated',
     description: 'Triggers when an existing response gets new or changed answers.',
-    aiMetadata: {
+    usageHints: {
       description:
         'Fires each time a Formbricks response gets more answers or is edited, so one respondent can fire it several times. Payload is {webhookId, event, data} with the full response so far.',
     },
@@ -28,7 +28,7 @@ export const triggers = [
     eventType: 'responseFinished',
     displayName: 'Response Finished',
     description: 'Triggers when a respondent completes a survey.',
-    aiMetadata: {
+    usageHints: {
       description:
         'Fires once when a Formbricks response is completed (finished true). Payload is {webhookId, event, data} with every answer keyed by question ID. Use it when you only want complete submissions.',
     },

@@ -14,7 +14,7 @@ export const discordRemoveReaction = createAction({
   displayName: 'Remove Own Reaction',
   description: "Remove the bot's own reaction from a message.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Removes the bot's OWN reaction from a message by channel ID, message ID, and emoji (DELETE /channels/{channel_id}/messages/{message_id}/reactions/{emoji}/@me). Emoji format: unicode char for standard, name:id for custom (resolve via List Emojis). Idempotent: removing a reaction that is not present returns success (alreadyAbsent).",
     idempotent: true,

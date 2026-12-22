@@ -13,7 +13,7 @@ export const getThreadAction = createAction({
   description: 'Gets a thread a user follows, with its unread state.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one followed thread with its reply count, participants, last reply time and unread counts for the user; pass "me" for the connected account. Use Get Post Thread for the posts themselves.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const deleteMessage = createAction({
   displayName: 'Delete Message',
   description: 'Delete one message by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one Gotify message by its numeric id (from List Messages). Needs the Client Token. A repeat call on a message that no longer exists returns deleted=false, alreadyDeleted=true instead of failing.',
     idempotent: true,

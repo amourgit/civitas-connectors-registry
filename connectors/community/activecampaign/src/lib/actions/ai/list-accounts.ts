@@ -11,7 +11,7 @@ export const listAccountsAction = createAction({
 	displayName: 'List Accounts',
 	description: 'Lists or searches accounts (companies).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches accounts (CRM companies) by name, one page at a time, with their contact and deal counts. Use it to find the account ID for Update Account (AI), Associate Contact with Account (AI), Create Deal and Create Note. Read-only and safe to repeat.',
 		idempotent: true,

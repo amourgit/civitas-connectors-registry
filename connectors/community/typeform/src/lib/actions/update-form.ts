@@ -11,7 +11,7 @@ export const updateFormAction = createAction({
   displayName: 'Update Form',
   description: "Changes a form's title, public status, theme or workspace.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Change a Typeform form's title, public status (whether it accepts responses), theme or workspace. Only the fields you set change; questions are untouched. To change questions use Replace Form or Update Choice Options. Returns the updated form.",
     idempotent: true,

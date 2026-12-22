@@ -13,7 +13,7 @@ export const mailjetUpdateContactListMembershipsAction = createAction({
 	description: 'Adds, removes or unsubscribes one contact across several lists.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Applies one action per list to a single contact: addforce (add and subscribe), addnoforce (add, keep unsubscribed state), remove or unsub. For many contacts use Bulk Manage Contacts.',
 		idempotent: true,

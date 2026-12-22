@@ -12,7 +12,7 @@ export const updateSobjectRecord = createAction({
 	displayName: 'Update Record',
 	description: 'Update fields on one record of any object.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates a single record of any Salesforce object by id; only the field API names you send change, every other field stays untouched (send null to clear a field). Use it when you have the record id; to match on an external id instead use Upsert Record by External ID, and for many records use Upsert Records Batch. Idempotent: resending the same values leaves the record in the same state.',
 		idempotent: true,

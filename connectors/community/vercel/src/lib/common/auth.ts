@@ -1,16 +1,16 @@
 import { AuthenticationType, HttpMethod, httpClient } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
-  PieceAuth,
+  CredentialValueForAuthProperty,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 
-export const vercelAuth = PieceAuth.CustomAuth({
+export const vercelAuth = ConnectorAuth.CustomAuth({
   description:
     'Authenticate with a Vercel personal access token. Optionally provide a team ID or team slug to operate on team-owned resources.',
   required: true,
   props: {
-    token: PieceAuth.SecretText({
+    token: ConnectorAuth.SecretText({
       displayName: 'Vercel Access Token',
       description: 'Create a token in Vercel Settings → Tokens.',
       required: true,
@@ -60,4 +60,4 @@ export const vercelAuth = PieceAuth.CustomAuth({
   },
 });
 
-export type VercelAuthValue = AppConnectionValueForAuthProperty<typeof vercelAuth>;
+export type VercelAuthValue = CredentialValueForAuthProperty<typeof vercelAuth>;

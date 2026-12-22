@@ -13,7 +13,7 @@ export const requestTicketApproval = createAction({
   description: 'Requests approval on a Service Request ticket from a specified agent. Freshservice only supports approvals on Service Requests.',
   audience: 'human',
   outputSchema: freshserviceSchemas.approval,
-  aiMetadata: {
+  usageHints: {
     description: 'Sends an approval request on a Freshservice Service Request ticket (approvals are not supported on incidents) to a designated approver agent. Use when a ticket needs sign-off before proceeding; requires the numeric ticket id and the approver agent id (find agents with List Agents), and optionally sets whether all approvers or any one must approve. Not idempotent — each call raises a new approval request.',
     idempotent: false,
   },

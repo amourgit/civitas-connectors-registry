@@ -1,5 +1,5 @@
 import { httpClient } from '@civitas/connector-common';
-import { AppConnectionType, AppConnectionValueForAuthProperty, createMockActionContext } from '@civitas/connector-sdk';
+import { CredentialType, CredentialValueForAuthProperty, createMockActionContext } from '@civitas/connector-sdk';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { aiSegmentDocumentAction } from '../src/lib/actions/ai/segment-document';
 import { segmentDocumentAction } from '../src/lib/actions/segment-document';
@@ -17,8 +17,8 @@ function fakeTiming(): DatalabTiming {
   };
 }
 
-function authFor(secret: string): AppConnectionValueForAuthProperty<typeof datalabAuth> {
-  return { type: AppConnectionType.SECRET_TEXT, secret_text: secret };
+function authFor(secret: string): CredentialValueForAuthProperty<typeof datalabAuth> {
+  return { type: CredentialType.SECRET_TEXT, secret_text: secret };
 }
 
 function ok(body: unknown) {

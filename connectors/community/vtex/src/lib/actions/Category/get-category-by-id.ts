@@ -8,7 +8,7 @@ export const getCategoryById = createAction({
   displayName: 'Get Category',
   description: "Find a Category in your catalog by it's id",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieve a VTEX store catalog category. Pass a category ID to fetch that single category, or omit it to fetch all categories. Use to look up a category or resolve a category ID needed when creating products. Read-only and idempotent.',
     idempotent: true,

@@ -1,5 +1,5 @@
 import {
-  AppConnectionType,
+  CredentialType,
   createMockPollingTriggerContext,
   InputPropertyMap,
   StaticPropsValue,
@@ -17,11 +17,11 @@ function reply({ body }: { body: unknown }) {
   fetchMock.mockResolvedValueOnce(new Response(JSON.stringify(body), { status: 200 }));
 }
 
-function makeContext<Props extends InputPropertyMap>({ propsValue, data, isRepublish }: MakeContextParams<Props>): TriggerHookContext<typeof fathomAuth, Props, TriggerStrategy.POLLING> {
+function makeContext<Props extends InputPropertyMap>({ propsValue, data, isResubscribe }: MakeContextParams<Props>): TriggerHookContext<typeof fathomAuth, Props, TriggerStrategy.POLLING> {
   return {
     ...createMockPollingTriggerContext<Props>({ propsValue }),
-    auth: { type: AppConnectionType.SECRET_TEXT, secret_text: 'tok' },
-    isRepublish,
+    auth: { type: CredentialType.SECRET_TEXT, secret_text: 'tok' },
+    isResubscribe,
     store: {
       put: async <T>(key: string, value: T) => {
         data.set(key, value);
@@ -102,7 +102,7 @@ describe('new_site trigger', () => {
     const context = makeContext({ propsValue: {}, data });
     reply({ body: { has_more: false, data: [{ id: 'A' }] } });
     await newSite.onEnable(context);
-    const republish = makeContext({ propsValue: {}, data, isRepublish: true });
+    const republish = makeContext({ propsValue: {}, data, isResubscribe: true });
     await newSite.onDisable(republish);
     await newSite.onEnable(republish);
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -117,7 +117,7 @@ describe('new_site trigger', () => {
     await newSite.onEnable(context);
     await newSite.onDisable(context);
     reply({ body: { has_more: false, data: [{ id: 'A' }, { id: 'B' }] } });
-    await newSite.onEnable(makeContext({ propsValue: {}, data, isRepublish: true }));
+    await newSite.onEnable(makeContext({ propsValue: {}, data, isResubscribe: true }));
     reply({ body: { has_more: false, data: [] } });
     await expect(newSite.run(context)).resolves.toEqual([]);
   });
@@ -184,7 +184,7 @@ describe('new_event_name trigger', () => {
     const context = makeContext({ propsValue: { site_id: 'S' }, data });
     reply({ body: { has_more: false, data: [{ name: 'A' }] } });
     await newEventName.onEnable(context);
-    await newEventName.onEnable(makeContext({ propsValue: { site_id: 'S' }, data, isRepublish: true }));
+    await newEventName.onEnable(makeContext({ propsValue: { site_id: 'S' }, data, isResubscribe: true }));
     expect(fetchMock).toHaveBeenCalledTimes(1);
     reply({ body: { has_more: false, data: [{ name: 'A' }, { name: 'B' }] } });
     await expect(newEventName.run(context)).resolves.toEqual([{ name: 'B' }]);
@@ -229,5 +229,5 @@ describe('new_event_name trigger', () => {
 type MakeContextParams<Props extends InputPropertyMap> = {
   propsValue: StaticPropsValue<Props>;
   data: Map<string, unknown>;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
 };

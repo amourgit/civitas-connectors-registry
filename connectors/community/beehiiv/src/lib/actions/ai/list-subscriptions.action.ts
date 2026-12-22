@@ -11,7 +11,7 @@ export const listSubscriptionsAiAction = createAction({
 	displayName: 'List Subscriptions (AI)',
 	description: 'Lists one page of subscribers of a publication, with filters and a cursor.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists one page of subscribers of a beehiiv publication, filtered by status, tier, exact email or signup date, newest first by default. Use Cursor from the previous result to get the next page. To fetch one known subscriber use "Get Subscription" instead. Read-only.',
 		idempotent: true,

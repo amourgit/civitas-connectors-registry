@@ -9,7 +9,7 @@ export const wooAiUpdateCoupon = createAction({
   displayName: 'Update Coupon',
   description: 'Change the amount, type, expiry or limits of a coupon.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the amount, discount type, description, expiry date, usage limit or minimum spend of one coupon by id; fields left empty are kept. Find the id with list_coupons by code.',
     idempotent: true,

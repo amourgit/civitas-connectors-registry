@@ -13,7 +13,7 @@ export const mailjetUpdateTemplateAction = createAction({
 	description: 'Updates the settings of an email template.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates the name, description, purposes, labels or starred flag of a template. Only the fields you set change. Content is changed with Update Template Content.',
 		idempotent: true,

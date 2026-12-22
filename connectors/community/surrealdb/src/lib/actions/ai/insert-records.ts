@@ -13,7 +13,7 @@ export const insertRecordsAction = createAction({
   description: 'Inserts several records into a table in one statement.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Inserts an array of records into a table in one statement and returns them with their ids. A record may set "id" to the id part only (e.g. "tobie"); others get generated ids. The whole insert fails if any id already exists. Repeating it without ids creates duplicates.',
     idempotent: false,
   },

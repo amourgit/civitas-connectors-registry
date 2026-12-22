@@ -13,7 +13,7 @@ export const linearCreateIssue = createAction({
   displayName: 'Create Issue',
   description: 'Create an issue in a Linear team.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a new issue in a Linear team, with optional assignee, status, labels, priority, template, project, cycle, parent issue (its identifier such as ENG-123, its ID, or its exact title), due date (YYYY-MM-DD) and estimate (points). Use to file a task, bug, or work item. Requires a team ID and title; not idempotent, each call creates a distinct issue.',
     idempotent: false,
   },

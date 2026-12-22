@@ -13,7 +13,7 @@ export const getCollectionItemAiAction = createAction({
 	description: 'Gets the staged item from a CMS collection.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one staged item of a CMS collection by id, with its field data (keyed by field slug) and draft, archived and publish state, including unpublished changes. For the version on the live site use Get Live Collection Item. Get the collection id from List Collections and the item id from List Collection Items.',
 		idempotent: true,

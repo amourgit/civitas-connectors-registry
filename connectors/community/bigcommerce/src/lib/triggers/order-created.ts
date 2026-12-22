@@ -12,7 +12,7 @@ export const orderCreated = createTrigger({
   classification: 'READ',
   displayName: 'Order Created',
   description: 'Triggers when a new order is created',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new order is created in the BigCommerce store. The event identifies the new order; pair with Get Order to fetch its full details.',
   },

@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { addLeads } from './lib/actions/add-leads';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { campaignCompleted } from './lib/triggers/campaign-completed';
@@ -19,14 +19,14 @@ import { removeEmail } from './lib/actions/remove-email';
 import { setSchedule } from './lib/actions/set-schedule';
 import { startCampaign } from './lib/actions/start-campaign';
 import { updateLead } from './lib/actions/update-lead';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { reachinboxCommon } from './lib/common';
 
 /**
- * Define the API Key authentication using PieceAuth.SecretText
+ * Define the API Key authentication using ConnectorAuth.SecretText
  */
 
-export const ReachinboxAuth = PieceAuth.SecretText({
+export const ReachinboxAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description:
     'To get your API key:\n1. In ReachInbox, open **Settings** → **Integrations** → **API**.\n2. Copy the key for this workspace.\n\nIt looks like xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.',
@@ -46,12 +46,11 @@ export const ReachinboxAuth = PieceAuth.SecretText({
   },
 });
 
-export const reachinbox = createPiece({
+export const reachinbox = createConnector({
   displayName: 'ReachInbox',
   auth: ReachinboxAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/reachinbox.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ['support@reachinbox.ai', 'ManojKumard', 'Mitrajit'],
   actions: [
     addLeads,

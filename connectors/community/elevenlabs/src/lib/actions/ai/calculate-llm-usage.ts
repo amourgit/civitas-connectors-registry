@@ -12,7 +12,7 @@ export const calculateLlmUsage = createAction({
   description: 'Estimate the LLM cost for a prompt and knowledge base size',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Estimates the expected LLM price per minute for a prompt length and knowledge base size across the available LLMs. Read-only despite using POST.',
     idempotent: true,
   },

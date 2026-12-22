@@ -11,7 +11,7 @@ export const deleteAttachmentAiAction = createAction({
 	displayName: 'Delete Attachment',
 	description: 'Permanently deletes an attachment.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently delete an attachment from its issue by attachment ID. This cannot be undone, so confirm with the user first. Attachment IDs are in the attachment field of Fetch Issue. Not idempotent: a retry returns not found.',
 		idempotent: false,

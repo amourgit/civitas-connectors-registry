@@ -10,7 +10,7 @@ export const newCompanyTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Company',
 	description: 'Triggers when a new company is created.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new company record is created in Intercom. Companies group related contacts under a single organization. Outputs the newly created company object with its attributes.',
 	},
 	props: {},

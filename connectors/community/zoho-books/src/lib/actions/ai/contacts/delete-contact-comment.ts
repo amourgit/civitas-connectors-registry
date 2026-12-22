@@ -15,7 +15,7 @@ export const deleteContactCommentAction = createAction({
   description: 'Deletes a comment from a Zoho Books contact.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one comment from a contact. It cannot be undone. Comment IDs come from List Contact Comments or Add Contact Comment.',
     idempotent: false,

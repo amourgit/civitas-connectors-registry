@@ -10,7 +10,7 @@ export const getSubmissionPdf = createAction({
     displayName: 'Get Submission PDF',
     description: 'Generates a PDF download link for a specific form submission by its unique response UUID.',
     audience: 'both',
-    aiMetadata: { description: 'Get a downloadable PDF link for a single form submission, identified by its response UUID (obtainable from Get Form Responses). Use it when you need a printable or shareable copy of one response. Read-only and idempotent.', idempotent: true },
+    usageHints: { description: 'Get a downloadable PDF link for a single form submission, identified by its response UUID (obtainable from Get Form Responses). Use it when you need a printable or shareable copy of one response. Read-only and idempotent.', idempotent: true },
     props: {
         responseUuid: Property.ShortText({
             displayName: 'Response UUID',

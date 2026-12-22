@@ -12,7 +12,7 @@ export const getUserAction = createAction({
   description: 'Gets the connected user\'s account: id, login email, status, locale and timezone.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the connected user\'s account record: user id, login email, status, locale, timezone, flags and creation date. For profile, properties and unread counts in one call use Get User Status.',
     idempotent: true,

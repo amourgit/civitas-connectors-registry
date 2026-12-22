@@ -12,7 +12,7 @@ export const addTeamsToBoardAction = createAction({
   displayName: 'Add Teams to Board',
   description: 'Adds teams to a board as subscribers or owners.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Give whole teams access to a monday.com board as subscribers or owners. Use to share a board with a team; to share with individual people use Add Users to Board. Requires board-owner rights. Re-adding teams already on the board leaves them unchanged, so it is safe to retry.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const getExtractorAction = createAction({
 	description: 'Gets an extractor by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Reads one extractor by id: its name, slug, cost and whether it can be edited, remixed or deleted. Get the id from List Extractors.',
 		idempotent: true,
 	},

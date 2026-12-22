@@ -12,7 +12,7 @@ export const protectPdfAction = createAction({
   description: 'Add a password to a PDF document.',
   audience: 'both',
   outputSchema: iloveSchemas.toolResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Encrypt a PDF with a password so it cannot be opened without that password. Use Unlock PDF for the reverse operation of removing a known password. Each run produces a new protected file.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const updateTemplateAction = createAction({
 	description: "Updates a template's name and canvas settings.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Updates a template's name and canvas settings in the Robolly account, changing only the fields sent, and returns the template ID. Get the template ID from List Templates or Create Template.",
 		idempotent: true,

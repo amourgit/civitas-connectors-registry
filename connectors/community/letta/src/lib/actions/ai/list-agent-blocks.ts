@@ -12,7 +12,7 @@ export const lettaListAgentBlocks = createAction({
   classification: 'SEARCH',
   audience: 'ai',
   outputSchema: lettaSchemas.blockList,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the core memory blocks attached to a Letta agent (label, value, character limit). Use to read what the agent currently remembers before updating a block. Read-only.',
     idempotent: true,

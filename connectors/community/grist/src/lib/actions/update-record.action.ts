@@ -16,7 +16,7 @@ export const gristUpdateRecordAction = createAction({
   displayName: 'Update Record',
   description: 'Changes the values of an existing record.',
   audience: 'human',
-  aiMetadata: { description: 'Updates the fields of an existing Grist record identified by its numeric Record ID in a given document/table. Use it to modify a row you already know the ID of (typically from a search or trigger). Idempotent — re-running with the same ID and values leaves the record in the same state.', idempotent: true },
+  usageHints: { description: 'Updates the fields of an existing Grist record identified by its numeric Record ID in a given document/table. Use it to modify a row you already know the ID of (typically from a search or trigger). Idempotent — re-running with the same ID and values leaves the record in the same state.', idempotent: true },
   propertyGroups: [
     {
       key: 'location',

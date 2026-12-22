@@ -12,7 +12,7 @@ export const getLibrary = createAction({
 	displayName: 'Get Library',
 	description: 'Get the details of a document library (Beta).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one document library’s details (Beta) by UUID: name, description, owner, document count, total size and chunk size. Use List Library Documents to see its documents. Read-only; safe to retry.',
 		idempotent: true,

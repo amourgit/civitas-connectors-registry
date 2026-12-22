@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { createGraphClient, getAppOnlyToken, GRAPH_DEFAULT_SCOPE, withGraphRetry } from './common/graph';
 
 const authDesc = `
@@ -35,7 +35,7 @@ Then fill in:
 - **Bot App Secret**: the client secret **Value**
 - **Tenant ID**: your Directory (tenant) ID`;
 
-export const microsoftTeamsBotAuth = PieceAuth.CustomAuth({
+export const microsoftTeamsBotAuth = ConnectorAuth.CustomAuth({
   description: authDesc,
   required: true,
   props: {
@@ -43,7 +43,7 @@ export const microsoftTeamsBotAuth = PieceAuth.CustomAuth({
       displayName: 'Bot App ID',
       required: true,
     }),
-    appSecret: PieceAuth.SecretText({
+    appSecret: ConnectorAuth.SecretText({
       displayName: 'Bot App Secret',
       required: true,
     }),

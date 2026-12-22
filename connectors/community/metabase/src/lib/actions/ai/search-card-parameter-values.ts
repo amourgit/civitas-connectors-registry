@@ -13,7 +13,7 @@ export const searchCardParameterValuesAction = createAction({
   description: "Search the allowed values of a saved question's filter.",
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns a question's filter values that match a search text. Use it instead of List Card Parameter Values when the filter has many values.",
     idempotent: true,

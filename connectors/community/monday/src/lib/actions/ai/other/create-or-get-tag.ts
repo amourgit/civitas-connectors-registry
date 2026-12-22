@@ -10,7 +10,7 @@ export const createOrGetTagAction = createAction({
   displayName: 'Create or Get Tag',
   description: 'Creates a tag, or returns it if a tag with that name already exists.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Return the monday.com tag with the given name, creating it first if it does not exist, and give back its ID for use in a tags column value ({"tag_ids":[id]}). Pass a board ID only for private or shareable boards; omit it for a public tag. A new tag only shows in the UI once it is used. Safe to retry: the same name returns the same tag.',
     idempotent: true,

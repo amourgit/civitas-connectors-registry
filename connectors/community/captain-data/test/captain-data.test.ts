@@ -21,14 +21,14 @@ import { findCompanyEmployees } from '../src/lib/actions/find-company-employees'
 import { getQuotas } from '../src/lib/actions/get-quotas';
 import { captainData } from '../src';
 import {
-  AppConnectionType,
+  CredentialType,
   createMockActionContext,
 } from '@civitas/connector-sdk';
 
 const API_KEY = 'test-key-123';
 
 const AUTH = {
-  type: AppConnectionType.CUSTOM_AUTH,
+  type: CredentialType.CUSTOM_AUTH,
   props: { apiKey: API_KEY, projectId: '' },
 };
 

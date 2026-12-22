@@ -10,7 +10,7 @@ export const updateFormMessagesAction = createAction({
   displayName: 'Update Form Messages',
   description: 'Changes button labels, error messages and other texts of a form.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Change some of the interface texts of a Typeform form. Send only the keys to change, as a JSON object like {"label.button.submit":"Send"}; keys come from Get Form Messages and the other texts stay as they are. Plain text only, no HTML. Returns all messages after the change.',
     idempotent: true,

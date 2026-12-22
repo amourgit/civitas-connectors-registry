@@ -11,7 +11,7 @@ export const listCampaignsAction = createAction({
   description: 'Lists Email Series one page at a time.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Drip Email Series Campaigns (automated email sequences) one page at a time with ID, name, status (draft, active, paused), sender, email count and subscriber counts. Use to find a Campaign ID for Subscribe to Email Series or Remove Subscriber From Email Series; pass the next page while hasMore is true. Read-only and idempotent.',
     idempotent: true,

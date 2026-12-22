@@ -16,7 +16,7 @@ export const tariffSnapshotReadAction = createAction({
   displayName: 'Resources - Tariff Snapshots - Read Tariff Snapshot',
   description: 'Get a tariff snapshot by id.',
   audience: 'both',
-  aiMetadata: { description: 'Fetch a single tariff snapshot (a point-in-time record of tariff terms) by its numeric ID. Read-only and safe to repeat.', idempotent: true },
+  usageHints: { description: 'Fetch a single tariff snapshot (a point-in-time record of tariff terms) by its numeric ID. Read-only and safe to repeat.', idempotent: true },
   props: {
         
   tariffSnapshot: Property.Number({

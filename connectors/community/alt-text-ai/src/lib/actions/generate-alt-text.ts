@@ -19,7 +19,7 @@ export const generateAltTextAction = createAction({
   displayName: 'Generate Alt Text',
   description: 'Generates descriptive alt text for an image from a URL or an uploaded file.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends an image (public image URL, or an uploaded file) to AltText.ai and returns AI-generated alt text for accessibility and SEO, plus the asset ID of the stored image. Spends credits when a new image is described (one credit per language), when Overwrite Existing is Yes, or when an image URL already in the library lacks a requested language (that language is generated and costs a credit); otherwise an image URL already in the library returns its stored alt text at no cost, and then the note output explains that the asset ID, keywords and prompt were not applied. Optionally choose languages, bias the text with keywords, negative keywords, a keyword-source text, plain-English rewrite instructions (Custom Prompt), or e-commerce product/brand names. To read alt text that already exists, use Get Image or List Images instead. Not idempotent.',
     idempotent: false,

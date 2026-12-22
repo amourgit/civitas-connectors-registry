@@ -11,7 +11,7 @@ export const listEventInviteesAction = createAction({
   displayName: 'List Event Invitees',
   description: 'Lists the invitees of a booked meeting.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the invitees of one booked Calendly meeting with each invitee URI, name, email, status, timezone, answers to booking questions, no-show record and cancel/reschedule URLs. Filter by email or status. The invitee uri is what Mark Invitee as No Show needs. Paginated with Page Token. Read-only.',
     idempotent: true,

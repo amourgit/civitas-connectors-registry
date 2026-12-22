@@ -12,7 +12,7 @@ export const createBackupAction = createAction({
   description: 'Creates a new backup of the database and files.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a zip backup of the database and uploaded files. Only one backup or restore can run at a time. Without a Name the instance picks one; List Backups shows the new key.',
     idempotent: false,
   },

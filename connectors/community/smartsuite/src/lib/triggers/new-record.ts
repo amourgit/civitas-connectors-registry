@@ -12,7 +12,7 @@ export const newRecord = createTrigger({
 	classification: 'READ',
 	displayName: 'New Record',
 	description: 'Triggers when a new record is created in the specified table',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new record is created in the specified SmartSuite solution and table, delivering the created record keyed by field label. Use to start a flow whenever a row is added to that table.',
 	},
 	type: TriggerStrategy.WEBHOOK,

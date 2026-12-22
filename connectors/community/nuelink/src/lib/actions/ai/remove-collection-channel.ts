@@ -12,7 +12,7 @@ export const aiRemoveCollectionChannel = createAction({
   displayName: 'Remove Channel from Collection',
   description: 'Disconnects a channel from a collection. The channel stays connected to the brand.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a channel from a collection so the collection\'s posts stop going to it; the channel stays connected to the brand and nuelink_add_collection_channel restores it. Ask the user before removing, since queued posts will no longer reach that channel. A repeat call returns 404.',
     idempotent: false,

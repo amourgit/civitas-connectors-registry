@@ -1,13 +1,13 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { createSqsClient, loadSqs, isAccessDenied } from './common/client';
 
-export const amazonSqsAuth = PieceAuth.CustomAuth({
+export const amazonSqsAuth = ConnectorAuth.CustomAuth({
   props: {
     accessKeyId: Property.ShortText({
       displayName: 'Access Key ID',
       required: true,
     }),
-    secretAccessKey: PieceAuth.SecretText({
+    secretAccessKey: ConnectorAuth.SecretText({
       displayName: 'Secret Access Key',
       required: true,
     }),

@@ -12,7 +12,7 @@ export const findAccountAction = createAction({
   displayName: 'Find Account',
   description: 'Finds accounts by name, account number or email. Returns the most recently modified match first.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up Dynamics 365 accounts by name, account number or email (exact or contains). Read-only and safe to retry.',
     idempotent: true,

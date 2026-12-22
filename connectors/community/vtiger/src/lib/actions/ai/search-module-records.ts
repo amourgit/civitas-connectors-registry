@@ -54,7 +54,7 @@ export const searchModuleRecordsAction = createAction({
   description: 'Finds records in a Vtiger module whose fields match the given values.',
   classification: 'SEARCH',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds records in one module whose fields match all given values, filtered server-side. Exact match by default; contains does a substring match on text values. With no filters it lists records. Use Describe Module for field names and Query Records for OR conditions or sorting.',
     idempotent: true,

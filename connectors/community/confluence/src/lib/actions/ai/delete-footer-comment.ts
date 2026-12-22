@@ -13,7 +13,7 @@ export const deleteFooterCommentAction = createAction({
 	description: 'Permanently deletes a footer comment.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a Confluence footer comment by ID. Cannot be undone. Not idempotent: deleting again returns an error.',
 		idempotent: false,

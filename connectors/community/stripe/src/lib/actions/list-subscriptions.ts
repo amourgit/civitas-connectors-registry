@@ -16,7 +16,7 @@ export const stripeListSubscriptions = createAction({
   displayName: 'List Subscriptions (Agent)',
   description: 'List Stripe subscriptions.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Pages through subscriptions, newest first, optionally filtered by customer, status, or price. Use to enumerate or audit a customer's subscriptions; for rich filters/customer-hydration use Search Subscriptions, or Get Subscription when you have the sub_ ID. Read-only and idempotent.",
     idempotent: true,

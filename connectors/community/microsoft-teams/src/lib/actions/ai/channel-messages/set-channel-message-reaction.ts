@@ -13,7 +13,7 @@ export const setChannelMessageReaction = createAction({
   description: 'Adds a reaction from the signed-in user to a channel message or reply.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds the signed-in user\'s reaction, given as a unicode emoji, to a channel message, or to one reply when Reply ID is set; remove it with Unset Channel Message Reaction. Message IDs come from List Channel Messages and reply IDs from List Channel Message Replies.',
     idempotent: true,

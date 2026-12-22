@@ -11,7 +11,7 @@ export const paymentSucceeded = createTrigger({
   displayName: 'Payment Succeeded',
   description:
     'Triggers when a payment is successfully collected.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when Chargebee records a payment_succeeded event — a payment was successfully collected. The payload carries the transaction along with the related invoice, customer, and subscription. Only deliveries carrying the per-trigger basic-auth credentials created on enable are accepted; Chargebee allows at most 5 webhook endpoints per site, and each enabled trigger uses one.',
   },

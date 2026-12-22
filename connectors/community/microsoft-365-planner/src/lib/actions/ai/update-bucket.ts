@@ -13,7 +13,7 @@ export const updateBucketAiAction = createAction({
   description: 'Renames or reorders a Planner bucket.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes a Planner bucket’s name and/or order hint (Bucket ID from List Buckets) and returns the updated bucket. Only the fields you set change.',
     idempotent: true,

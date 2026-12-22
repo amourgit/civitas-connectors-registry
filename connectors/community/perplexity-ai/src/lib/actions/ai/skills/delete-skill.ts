@@ -13,7 +13,7 @@ export const deleteSkillAction = createAction({
   description: 'Permanently delete a skill.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a skill and all its revisions; it cannot be restored. Expected Revision must be the current revision (from Get Skill), else it fails with 409 so a newer update is never deleted by mistake.',
     idempotent: false,

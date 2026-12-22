@@ -20,7 +20,7 @@ export const sheetsUpdateRow = createAction({
 	displayName: 'Update Row',
 	description: 'Update the data in an existing row, identified by its row number.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Overwrites the cells of one existing row, identified by its row number, mapping values to columns positionally or by header name. Use when you already know the target row (e.g. from sheets_find_rows); empty values skip (do not clear) cells. Safe to retry — re-running with the same row and values converges.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const upscaleImageAction = createAction({
   description: 'Enlarge an image 2x or 4x with AI upscaling.',
   audience: 'both',
   outputSchema: iloveSchemas.toolResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Increase the resolution of an image by 2x or 4x with iLoveIMG upscaling and store the enlarged copy as a new file. Costs more credits than other image tools; each run creates a new file.',
     idempotent: false,

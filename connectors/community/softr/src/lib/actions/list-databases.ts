@@ -12,7 +12,7 @@ export const listDatabases = createAction({
 	displayName: 'List Databases',
 	description: 'Lists the Softr databases the API key can access.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every Softr database the API key can access, with ID, name and table count. Call this first to get the database ID that the other actions need. Read-only.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const mailjetCreateSenderAction = createAction({
 	description: 'Registers a sender address or domain.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Registers a sender address (or a whole domain as *@domain.com). Mailjet emails the address to confirm it; the sender stays Inactive until validated (see Validate Sender).',
 		idempotent: false,

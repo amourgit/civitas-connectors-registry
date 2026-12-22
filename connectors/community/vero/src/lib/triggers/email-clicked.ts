@@ -9,7 +9,7 @@ export const emailClicked = createTrigger({
   name: 'emailClicked',
   displayName: 'Email Clicked',
   description: 'Triggered when an email is clicked',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a recipient clicks a link inside an email sent through Vero, representing link engagement for a specific user and campaign.',
   },

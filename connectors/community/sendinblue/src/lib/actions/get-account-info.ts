@@ -12,7 +12,7 @@ export const getAccountInfo = createAction({
 	displayName: 'Get Account Info',
 	description: 'Fetch the Brevo account holder information, plan and credits.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Retrieves the Brevo account holder details, address, plan/credits and transactional-email and marketing-automation configuration for the connected account. Use this to check remaining email or SMS credits, or to verify which Brevo account/plan a connection points to, before running a bulk send. Read-only and idempotent.',
 		idempotent: true,

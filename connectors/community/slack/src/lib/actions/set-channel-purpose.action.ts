@@ -11,7 +11,7 @@ export const setChannelPurposeAction = createAction({
   displayName: 'Set Channel Purpose',
   description: 'Sets the purpose on a channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Set (overwrite) the purpose of a channel, the longer "what this channel is for" description. Idempotent: re-running with the same purpose leaves the channel in the same state. Use Set Channel Topic for the short topic shown in the channel header instead. The bot must be a member of the channel.',
     idempotent: true,

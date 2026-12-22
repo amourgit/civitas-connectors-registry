@@ -11,7 +11,7 @@ export const boostStatus = createAction({
   displayName: 'Boost Status',
   description: 'Share a status with your followers by boosting it.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Boosts (reblogs) a status so it appears to the connected account\'s followers and the author is notified. Visibility defaults to the account\'s default posting privacy, not public; set it explicitly to control reach. Boosting an already-boosted status returns the existing boost, so it is safe to retry. Use Unboost Status to undo.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const linearProjectMilestoneCreateAtomic = createAction({
   displayName: 'Create Project Milestone (AI)',
   description: 'Add a milestone to a project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a milestone (a named checkpoint with an optional target date) to a Linear project; issues can then be assigned to it with Create Issue or Update Issue. Check Get Project first, which lists existing milestones, to avoid a duplicate. Not idempotent: each call adds a milestone.',
     idempotent: false,

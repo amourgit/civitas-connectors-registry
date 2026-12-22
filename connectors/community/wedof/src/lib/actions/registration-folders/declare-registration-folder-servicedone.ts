@@ -12,7 +12,7 @@ export const declareRegistrationFolderServicedone = createAction({
   description:
     'Déclare le service fait ; passe d\'abord par Sortie de formation si besoin.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Transitions a training registration folder into the 'service done declared' state, recording exit reason, exit date, and absence details. Works from either the 'in training' or 'terminated' state; from 'in training' it auto-passes through 'terminated' first. Not idempotent: it advances the folder's lifecycle and should be called once after training is complete.",
     idempotent: false,

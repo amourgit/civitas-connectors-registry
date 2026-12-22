@@ -14,7 +14,7 @@ export const pineconeDeleteDocumentsAction = createAction({
 	description: 'Deletes documents by ID, by filter, or all documents in a namespace.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes documents from a namespace: the listed IDs, every document matching a metadata filter, or every document in the namespace. Set exactly one of Document IDs, Filter or Delete All. Cannot be undone. Works only on documents indexes (created by Create Index with Full-Text Fields).',
 		idempotent: false,

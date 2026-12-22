@@ -13,7 +13,7 @@ export const attioWriteListEntryAttributeValuesAction = createAction({
 	description: 'Replaces the full value history of one attribute on a list entry.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Replaces the entire value history of one list attribute on an entry, e.g. to backfill stage history. Existing history for that attribute is overwritten. Use Update List Entry to just set the current value.',
 		idempotent: true,
 	},

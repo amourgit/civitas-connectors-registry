@@ -11,7 +11,7 @@ export const listClients = createAction({
   displayName: 'List Clients',
   description: 'List the clients (devices) of the connected Gotify user.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Gotify clients (phones, browsers, integrations that receive messages) of the connected user with id, name and lastUsed. Client tokens are not returned. Needs the Client Token. Read-only.',
     idempotent: true,

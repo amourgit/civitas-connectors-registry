@@ -12,7 +12,7 @@ export const getRecordByIdAi = createAction({
 	displayName: 'Get Record (by ID)',
 	description: 'Gets one record by table ID and record ID, keyed by field slug.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns one SmartSuite record with values keyed by field slug (the same keys you pass to create or update). Needs the Table ID (List Tables (by ID)) and Record ID (List Records). Next: Update Record Fields to change it, List Comments (by ID) for its discussion, or Get File Download URL (by Handle) for file handles. Read-only and idempotent.',
 		idempotent: true,
 	},

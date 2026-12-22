@@ -12,7 +12,7 @@ export const linearProjectStatusUpdateUnarchiveAtomic = createAction({
   displayName: 'Unarchive Project Status Update (AI)',
   description: 'Restore an archived project status update.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Restores an archived Linear project status update so it shows in the project Updates tab again. Use to undo Archive Project Status Update. Idempotent: restoring a visible update keeps it visible.',
     idempotent: true,

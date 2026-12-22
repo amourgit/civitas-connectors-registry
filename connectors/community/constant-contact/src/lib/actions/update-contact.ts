@@ -12,7 +12,7 @@ export const updateContact = createAction({
   description:
     'Changes the details of an existing contact. Only the fields you fill in are changed; everything else, including email permission and current list memberships, is kept. Empty fields cannot be used to clear a value.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates the given fields of one existing Constant Contact contact, keeping all other fields, lists and email permission.',
     idempotent: true,
   },

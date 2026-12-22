@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, Property } from '@civitas/connector-sdk';
 import { quickzuAuth } from '../auth';
 import { QuickzuAPIClient } from './client';
 
@@ -30,7 +30,7 @@ async function fetchOrderOptions(client: QuickzuAPIClient) {
   return options;
 }
 
-export function makeClient(auth: AppConnectionValueForAuthProperty<typeof quickzuAuth>) {
+export function makeClient(auth: CredentialValueForAuthProperty<typeof quickzuAuth>) {
   return new QuickzuAPIClient(auth.secret_text);
 }
 

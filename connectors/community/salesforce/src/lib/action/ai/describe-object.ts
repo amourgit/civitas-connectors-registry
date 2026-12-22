@@ -12,7 +12,7 @@ export const describeObject = createAction({
 	displayName: 'Describe Object',
 	description: 'Get the fields, relationships and record types of one object.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the schema of one Salesforce object: every field (API name, label, type, required-ness, create/update permission, external id flag, lookup targets, active picklist values), its child relationships and its record types. Call it before writing SOQL or creating/updating records to get exact field API names and valid picklist values; to find the object API name first use List Objects. Read-only; safe to retry.',
 		idempotent: true,

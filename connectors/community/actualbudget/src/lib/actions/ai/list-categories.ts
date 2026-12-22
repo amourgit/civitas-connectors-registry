@@ -10,7 +10,7 @@ export const listCategories = createAction({
   displayName: 'List Categories',
   description: 'Lists category groups with their categories.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every category group (id, name, is_income, hidden) with its categories (id, name, hidden). Use it to find the category ID for Add Transaction, Update Transaction, Find Transactions or Set Budget Amount. Takes no input; read-only and idempotent.',
     idempotent: true,

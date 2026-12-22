@@ -12,7 +12,7 @@ export const onedriveSearchItems = createAction({
   audience: 'ai',
   outputSchema: onedriveListItemsOutputSchema,
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search the user\'s OneDrive for files and folders whose name, metadata or content matches a text query, one page per call; use it to find an item ID when you only know a name. Scope "my_files" searches only the user\'s own drive, while "include_shared" also returns items shared with the user, which come back as remote items whose remoteItemId and remoteDriveId belong to another drive that the other OneDrive actions cannot address. The search index lags, so very recently added files may be missing.',
     idempotent: true,

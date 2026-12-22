@@ -13,7 +13,7 @@ export const createBlogPostAction = createAction({
 	description: 'Creates a blog post in a space.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a Confluence blog post in a space, published or as a draft. Get the space ID from List Spaces. Not idempotent: each call creates another blog post.',
 		idempotent: false,

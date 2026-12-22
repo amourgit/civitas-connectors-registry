@@ -8,7 +8,7 @@ export default createAction({
   displayName: 'Skip to Next',
   description: 'Skips to the next item in the queue',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Skips playback to the next item on the active or a given Spotify device. Needs Spotify Premium and an open Spotify app. Not idempotent: each call skips once more.",
     idempotent: false,
   },

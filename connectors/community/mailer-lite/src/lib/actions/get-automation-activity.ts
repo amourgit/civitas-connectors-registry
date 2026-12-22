@@ -11,7 +11,7 @@ export const getAutomationActivityAction = createAction({
 	displayName: 'Get Automation Activity',
 	description: 'List subscriber activity in an automation.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the subscribers who went through a MailerLite automation, given the automation ID from list_automations. status is required: completed, active, canceled or failed. Date filters use YYYY-MM-DD: date_from/date_to apply to finished runs, scheduled_from/scheduled_to to active runs. Page-paginated. Read-only.',
 		idempotent: true,

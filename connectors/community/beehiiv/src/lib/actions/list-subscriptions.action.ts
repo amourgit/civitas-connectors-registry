@@ -13,7 +13,7 @@ export const listSubscriptionsAction = createAction({
 	description:
 		'Retrieves subscriptions for a Beehiiv publication. With Limit and Cursor empty it returns every match (up to 5,000); set Limit or Cursor to get one page with a next cursor.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists subscriptions for a beehiiv publication, optionally filtered by status. With no limit or cursor it returns every match up to 5,000 and fails if more remain; with a limit or cursor it returns one page plus next_cursor. Read-only.',
 		idempotent: true,

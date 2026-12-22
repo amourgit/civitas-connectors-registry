@@ -11,7 +11,7 @@ export const getOrder = createAction({
   displayName: 'Get Order',
   description: 'Gets one order by ID.',
   audience: 'both',
-  aiMetadata: { description: 'Fetch a single NinjaPipe order by ID. Read-only.', idempotent: true },
+  usageHints: { description: 'Fetch a single NinjaPipe order by ID. Read-only.', idempotent: true },
   outputSchema: ninjapipeSchemas.order,
   props: {
     orderId: ninjapipeProps.orderRequired(),

@@ -14,7 +14,7 @@ export const addedSubscriber = createTrigger({
   name: 'addedSubscriber',
   displayName: 'Subscriber Added',
   description: 'Triggers when subscriber is signed up or confirmed.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a subscriber is activated in Zagomail (signed up and confirmed), representing a new confirmed contact joining a list. The event payload includes the subscriber UID, list UID, email, status, and custom fields.',
   },
   props: {},

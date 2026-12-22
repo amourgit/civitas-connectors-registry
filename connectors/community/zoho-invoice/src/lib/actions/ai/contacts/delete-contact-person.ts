@@ -13,7 +13,7 @@ export const deleteContactPersonAction = createAction({
 	description: 'Deletes a contact person from a customer contact.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one contact person. Use List Contact Persons to find the ID. Cannot be undone.',
 		idempotent: false,

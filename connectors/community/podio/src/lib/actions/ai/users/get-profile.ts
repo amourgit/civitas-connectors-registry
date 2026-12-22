@@ -12,7 +12,7 @@ export const getProfileAction = createAction({
   description: 'Gets the contact profile of the connected user.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the connected user\'s own contact profile: profile id, user id and every filled profile field such as name, title, mail and phone. For one field use Get Profile Field.',
     idempotent: true,

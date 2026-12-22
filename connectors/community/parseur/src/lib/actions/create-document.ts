@@ -11,7 +11,7 @@ export const createDocumentAction = createAction({
   displayName: 'Create Document',
   description: 'Creates a new document.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Submits a new email-style document to Parseur for parsing by sending its subject, sender/recipient addresses, and HTML or plain-text body. Use to push raw email content into a Parseur mailbox so it can be parsed against templates. Each call creates a separate document, so it is not idempotent.',
     idempotent: false,

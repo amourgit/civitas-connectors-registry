@@ -17,7 +17,7 @@ export const getCardAi = createAction({
   description: 'Get the full details of a Trello card by ID.',
   audience: 'ai',
   outputSchema: getCardAiActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves the full details of a single Trello card by its card_id (name, description, due date, labels, list, members, and more). Obtain the card_id from Search Cards, List Cards In List, or List Cards In Board. Read-only and idempotent.',
     idempotent: true,

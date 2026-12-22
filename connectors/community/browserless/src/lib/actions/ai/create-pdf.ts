@@ -12,7 +12,7 @@ export const createPdf = createAction({
     displayName: 'Create PDF (File Only)',
     description: 'Render a web page or HTML to PDF and return only the stored file.',
     audience: 'ai',
-    aiMetadata: {
+    usageHints: {
         description:
             'Renders a URL or raw HTML in a headless browser and stores it as a PDF, returning only the file link plus name, size and MIME type (no base64 in the output). Use to produce a printable document, for example from HTML you wrote; give exactly one of url or html. Each call renders again and stores a new file.',
         idempotent: false,

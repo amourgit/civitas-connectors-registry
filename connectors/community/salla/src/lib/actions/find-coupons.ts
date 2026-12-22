@@ -10,7 +10,7 @@ export const findCouponsAction = createAction({
   displayName: 'Find Coupons',
   description: 'Searches the store coupons by code and dates; with no filters it returns the latest coupons. The Salla app needs the Marketing scope.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Salla coupons by code keyword, creation date and expiry date, and returns the matching coupons with discount, dates and limits. Use it to check a code is free before Create Coupon, or to find a coupon ID for Get Coupon. Read-only and safe to retry; Max Results caps the list (1 to 1000) and it needs the Marketing scope.',
     idempotent: true,

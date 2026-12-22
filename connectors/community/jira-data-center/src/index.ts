@@ -1,7 +1,7 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { jiraDataCenterAuth } from './auth';
 import { createIssueAction } from './lib/actions/create-issue';
 import { searchIssuesAction } from './lib/actions/search-issues';
@@ -23,14 +23,13 @@ import { getIssueAction } from './lib/actions/get-issue';
 import { transitionIssueAction } from './lib/actions/transition-issue';
 import { jiraBaseUrl, jiraToken } from './lib/common';
 
-export const jiraDataCenter = createPiece({
+export const jiraDataCenter = createConnector({
 	displayName: 'Jira Data Center',
 	description: 'Issue tracking and project management for Jira Data Center and Server',
 
 	auth: jiraDataCenterAuth,
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/jira.png',
-	categories: [PieceCategory.PRODUCTIVITY],
+	categories: [ConnectorCategory.PRODUCTIVITY],
 	authors: [],
 	actions: [
 		createIssueAction,

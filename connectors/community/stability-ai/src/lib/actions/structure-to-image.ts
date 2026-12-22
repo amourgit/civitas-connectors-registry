@@ -11,7 +11,7 @@ export const structureToImage = createAction({
   displayName: 'Structure to Image',
   description: 'Create a new image that keeps the structure of an input image, guided by a prompt (5 credits).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new image that keeps the layout and shapes of an input image (photo, render, sculpture) while following an English prompt; costs 5 credits. For rough drawings use Sketch to Image; to copy only the look of an image use Style Guide. Each call is charged.',
     idempotent: false,

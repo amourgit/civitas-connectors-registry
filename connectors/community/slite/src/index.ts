@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { sliteAuth } from './lib/auth';
 import { sliteApi } from './lib/common/client';
 import { sliteAskQuestionAction } from './lib/actions/ask-question';
@@ -12,14 +12,13 @@ import { sliteFetchDocAction } from './lib/actions/fetch-doc';
 import { sliteSearchDocsAction } from './lib/actions/search-docs';
 import { sliteUpdateDocAction } from './lib/actions/update-doc';
 
-export const slite = createPiece({
+export const slite = createConnector({
   displayName: 'Slite',
   description:
     'Slite is a modern knowledge base. Create, search, update, and ask questions about your team docs.',
   auth: sliteAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/slite.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ['onyedikachi-david'],
   actions: [
     sliteAskQuestionAction,

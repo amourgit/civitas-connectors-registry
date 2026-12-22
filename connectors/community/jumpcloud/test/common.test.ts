@@ -1,5 +1,5 @@
 import { HttpError, httpClient, HttpMethod } from '@civitas/connector-common';
-import { AppConnectionType, AppConnectionValueForAuthProperty, createMockActionContext, PropertyContext } from '@civitas/connector-sdk';
+import { CredentialType, CredentialValueForAuthProperty, createMockActionContext, PropertyContext } from '@civitas/connector-sdk';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { jumpcloudAuth } from '../src/lib/auth';
 import { jumpcloudApi } from '../src/lib/common/client';
@@ -379,7 +379,7 @@ function propertyContext(searchValue?: string): PropertyContext {
     return { server, project, flows, connections, searchValue };
 }
 
-const CONNECTION: AppConnectionValueForAuthProperty<typeof jumpcloudAuth> = {
-    type: AppConnectionType.CUSTOM_AUTH,
+const CONNECTION: CredentialValueForAuthProperty<typeof jumpcloudAuth> = {
+    type: CredentialType.CUSTOM_AUTH,
     props: { apiKey: 'key', region: 'us', orgId: undefined },
 };

@@ -11,7 +11,7 @@ export const getEmojiImageAction = createAction({
   description: 'Downloads the image of a custom emoji.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads a custom emoji\'s image (GIF, PNG or JPEG) and returns it as a file. Takes the emoji ID from List Custom Emojis, Search Custom Emojis or Get Custom Emoji By Name.',
     idempotent: true,

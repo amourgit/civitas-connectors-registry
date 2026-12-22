@@ -14,7 +14,7 @@ export const createProjectFromTemplateAction = createAction({
 	description: 'Creates a project from one of your Taskade project templates.',
 	classification: 'WRITE',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new Taskade project in a workspace or folder from a project template (get template IDs from List Project Templates). Returns the new project ID and link. Not idempotent: each call creates another project.',
 		idempotent: false,

@@ -52,7 +52,7 @@ export const updateEmailFlags = createAction({
   displayName: 'Update Email Flags',
   description: 'Marks emails read or unread, flagged or unflagged, answered, and adds or removes keywords.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes flags on one or more emails in a folder: read/unread, flagged/unflagged, answered, and custom keywords (labels). Only the options you set are changed; everything else is left untouched. Use trash_emails or delete_emails to remove messages instead. uid_validity is required and must come from the search_emails call that produced these UIDs; a mismatch fails the call so stale UIDs cannot re-flag the wrong emails. Sets a target state, so it is safe to retry.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const removeWatcherAiAction = createAction({
 	displayName: 'Remove Watcher',
 	description: 'Removes a user from the watchers of an issue.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Remove one user, by account ID, from the watcher list of an issue so they stop receiving its notifications. Removing another user needs the Manage watcher list permission. Not idempotent: a retry fails when the user is no longer watching.',
 		idempotent: false,

@@ -84,7 +84,7 @@ export function createRegistryServer(runtime: ConnectorRuntime, options: ServerO
           const common = { connector: name, auth: body['auth'], input: body['input'] as Record<string, unknown> | undefined }
           if (parts[2] === 'auth' && parts[3] === 'validate') return send(res, 200, await runtime.validateAuth(name, body['auth']))
           if (parts[2] === 'actions' && parts[4] === 'run') {
-            return send(res, 200, await runtime.executeAction({ ...common, action: parts[3] as string, resumePayload: body['resumePayload'] }))
+            return send(res, 200, await runtime.executeAction({ ...common, action: parts[3] as string, requestId: req.headers['x-request-id'] as string | undefined, idempotencyKey: req.headers['idempotency-key'] as string | undefined }))
           }
           if (parts[2] === 'actions' && parts[4] === 'options') {
             return send(res, 200, await runtime.options({ ...common, action: parts[3] as string, property: parts[5] as string, searchValue: body['searchValue'] as string | undefined }))
@@ -94,7 +94,7 @@ export function createRegistryServer(runtime: ConnectorRuntime, options: ServerO
           }
           if (parts[2] === 'triggers' && parts[3] && parts[4]) {
             return send(res, 200, await runtime.triggerOperation({
-              ...common, trigger: parts[3], operation: parts[4] as never, payload: body['payload'] as never, webhookUrl: body['webhookUrl'] as string | undefined,
+              ...common, trigger: parts[3], operation: parts[4] as never, payload: body['payload'] as never, webhookUrl: body['webhookUrl'] as string | undefined, subscriptionId: body['subscriptionId'] as string | undefined, isResubscribe: body['isResubscribe'] as boolean | undefined, requestId: req.headers['x-request-id'] as string | undefined,
             }))
           }
         }

@@ -13,7 +13,7 @@ export const updateTaskAiAction = createAction({
 	description: 'Updates fields of an existing TickTick task.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you supply on a task, identified by projectId and taskId (from ticktick_list_tasks or ticktick_search_tasks). Omitted fields are not sent. Empty values cannot clear a field. Use ticktick_complete_task to finish a task and ticktick_move_tasks to change its project. Sets state, so repeating it is safe.',
 		idempotent: true,

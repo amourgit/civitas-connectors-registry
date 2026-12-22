@@ -11,7 +11,7 @@ export const getCurrentUserAction = createAction({
   displayName: 'Get Current User',
   description: 'Gets the Fireflies user who owns the API key.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the Fireflies user who owns this connection: user ID, email, name, admin flag, transcript count and most recent meeting ID. Use its user_id to filter Find Meetings by owner. Read-only and safe to retry.',
     idempotent: true,

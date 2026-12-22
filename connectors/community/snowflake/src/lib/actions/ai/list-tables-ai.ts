@@ -13,7 +13,7 @@ export const listTablesAiAction = createAction({
   displayName: 'List Tables (by Name)',
   description: 'List tables in a schema or database by name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists tables (SHOW TABLES) in a schema, a whole database, or the connection default schema, with kind, row and byte counts and owner; filter with a LIKE name pattern. Use to find a table name for the row actions. Safe to retry.',
     idempotent: true,

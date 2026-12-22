@@ -13,7 +13,7 @@ export const updateDashboardAction = createAction({
   description: 'Update a dashboard, including its cards and tabs.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you set on a dashboard. Dashcards and Tabs each replace the whole list: cards or tabs you leave out are removed, so start from Get Dashboard; new dashcards need a negative id. Archive (recoverable) is preferred over Delete Dashboard; embedding fields need an admin key and embedding enabled.',
     idempotent: true,

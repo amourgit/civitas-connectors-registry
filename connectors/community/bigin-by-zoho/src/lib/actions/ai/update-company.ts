@@ -13,7 +13,7 @@ export const biginUpdateCompanyAi = createAction({
   description: 'Update an existing company in Bigin.',
   audience: 'ai',
   outputSchema: biginOutputSchemas.aiUpdateResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing Bigin company by id. Only the fields you provide are changed. Tags are added to the existing tags of the record (it reads the record first), never replacing them. Idempotent: repeating the same update leaves the company in the same state. Returns the saved record.',
     idempotent: true,

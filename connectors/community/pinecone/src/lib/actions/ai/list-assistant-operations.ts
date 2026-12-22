@@ -13,7 +13,7 @@ export const pineconeListAssistantOperationsAction = createAction({
 	description: 'Lists file processing operations of an assistant.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists an assistant's file operations (uploads, replacements, deletions) with status, one page at a time, optionally filtered by type or status. Pass the returned pagination token with the same filters for the next page.",
 		idempotent: true,

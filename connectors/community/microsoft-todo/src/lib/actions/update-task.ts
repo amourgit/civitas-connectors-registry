@@ -12,7 +12,7 @@ export const updateTaskAction = createAction({
 	displayName: 'Update Task',
 	description: 'Updates a task.',
 	audience: 'human',
-	aiMetadata: { description: 'Update fields of an existing Microsoft To Do task identified by its task list id and task id — title, body/notes, importance, status, due/reminder/start dates, or categories. Use to edit an already-created task; resolve the task id first via list/find actions. Idempotent in effect: re-sending the same field values converges the task to that state without additional side effects.', idempotent: true },
+	usageHints: { description: 'Update fields of an existing Microsoft To Do task identified by its task list id and task id — title, body/notes, importance, status, due/reminder/start dates, or categories. Use to edit an already-created task; resolve the task id first via list/find actions. Idempotent in effect: re-sending the same field values converges the task to that state without additional side effects.', idempotent: true },
 	props: {
 		task_list_id: Property.Dropdown({
 			auth: microsoftToDoAuth,

@@ -1,13 +1,13 @@
 import {
-  AppConnectionValueForAuthProperty,
-  PieceAuth,
+  CredentialValueForAuthProperty,
+  ConnectorAuth,
 } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { digitalOceanApiCall } from './client';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 export const digitalOceanAuth = [
-  PieceAuth.OAuth2({
+  ConnectorAuth.OAuth2({
     description: 'Connect your DigitalOcean account using OAuth2.',
     authUrl: 'https://cloud.digitalocean.com/v1/oauth/authorize',
     tokenUrl: 'https://cloud.digitalocean.com/v1/oauth/token',
@@ -19,7 +19,7 @@ export const digitalOceanAuth = [
           method: HttpMethod.GET,
           path: '/account',
           auth: {
-            type: AppConnectionType.OAUTH2,
+            type: CredentialType.OAUTH2,
             access_token: auth.access_token,
           },
         });
@@ -40,7 +40,7 @@ export const digitalOceanAuth = [
       return fetchAccountLabel(auth.access_token);
     },
   }),
-  PieceAuth.SecretText({
+  ConnectorAuth.SecretText({
     displayName: 'Personal Access Token',
     required: true,
     description:
@@ -51,7 +51,7 @@ export const digitalOceanAuth = [
           method: HttpMethod.GET,
           path: '/account',
           auth: {
-            type: AppConnectionType.SECRET_TEXT,
+            type: CredentialType.SECRET_TEXT,
             secret_text: auth,
           },
         });
@@ -67,7 +67,7 @@ export const digitalOceanAuth = [
   }),
 ];
 
-export type DigitalOceanAuthValue = AppConnectionValueForAuthProperty<
+export type DigitalOceanAuthValue = CredentialValueForAuthProperty<
   typeof digitalOceanAuth
 >;
 

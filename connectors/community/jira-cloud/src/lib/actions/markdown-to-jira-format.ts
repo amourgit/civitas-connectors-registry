@@ -11,7 +11,7 @@ export const markdownToJiraFormat = createAction({
   description:
     'Converts Markdown to Jira rich text (ADF) for comments and fields.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Convert markdown text into an Atlassian Document Format (ADF) JSON document, locally with no API call or auth needed. Use before Add/Update Issue Comment or rich-text issue fields whenever content is authored in markdown, since Jira Cloud rich text requires ADF. Pure transformation, fully idempotent.',
     idempotent: true,

@@ -258,8 +258,8 @@ describe('Event Start (Time Before) behaviour', () => {
     setNow({ iso: '2026-10-01T10:05:00Z' });
     expect(await trigger.run(hookContext({ store }))).toEqual([]);
     setNow({ iso: '2026-10-01T10:08:00Z' });
-    await trigger.onDisable(hookContext({ store, isRepublish: true }));
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onDisable(hookContext({ store, isResubscribe: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
     setNow({ iso: '2026-10-01T10:10:00Z' });
     expect(idsOf(await trigger.run(hookContext({ store })))).toEqual(['review']);
     setNow({ iso: '2026-10-01T10:15:00Z' });
@@ -274,7 +274,7 @@ describe('Event Start (Time Before) behaviour', () => {
     await trigger.onEnable(hookContext({ store }));
     const props = { ...WHOLE_CALENDAR, time_value: 30 };
     setNow({ iso: '2026-10-01T10:12:00Z' });
-    await trigger.onEnable(hookContext({ store, isRepublish: true, propsValue: props }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true, propsValue: props }));
     setNow({ iso: '2026-10-01T10:15:00Z' });
     expect(await trigger.run(hookContext({ store, propsValue: props }))).toEqual([]);
     setNow({ iso: '2026-10-01T10:30:00Z' });
@@ -299,7 +299,7 @@ describe('Event Start (Time Before) behaviour', () => {
     const { store } = memoryStore();
     await store.put('lastPoll', Date.parse('2026-10-01T10:03:00Z'));
     setNow({ iso: '2026-10-01T10:00:30Z' });
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
     const fired: string[] = [];
     for (const time of ['10:05', '10:10', '10:25', '10:30']) {
       setNow({ iso: `2026-10-01T${time}:00Z` });
@@ -356,18 +356,18 @@ async function pollAt({
 
 function hookContext({
   store,
-  isRepublish,
+  isResubscribe,
   propsValue,
 }: {
   store: Store;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
   propsValue?: Record<string, unknown>;
 }): Parameters<typeof trigger.run>[0] {
   return triggerContext({
     value: {
       auth: fakeAuth,
       store,
-      isRepublish,
+      isResubscribe,
       propsValue: propsValue ?? WHOLE_CALENDAR,
       files: {},
     },

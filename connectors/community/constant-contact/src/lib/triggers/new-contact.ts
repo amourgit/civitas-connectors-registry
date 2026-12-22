@@ -10,7 +10,7 @@ export const newContactTrigger = createTrigger({
   displayName: 'New Contact',
   description:
     'Triggers when a contact is added to Constant Contact. Checks every few minutes; each check uses at least one request of the 10,000-a-day Constant Contact API limit, shared with your other integrations.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per contact created in Constant Contact (any source: forms, imports, the API or this piece), with its lists, tags, phone numbers, addresses and custom fields. Contacts deleted before the next check are not reported.',
   },
@@ -24,7 +24,7 @@ export const newContactTrigger = createTrigger({
   outputSchema: contactOutputSchema,
   sampleData: SAMPLE_CONTACT,
   async onEnable(context) {
-    await contactPolling.onEnable({ store: context.store, isRepublish: context.isRepublish, config: CONFIG });
+    await contactPolling.onEnable({ store: context.store, isResubscribe: context.isResubscribe, config: CONFIG });
   },
   async onDisable() {
     await contactPolling.onDisable();

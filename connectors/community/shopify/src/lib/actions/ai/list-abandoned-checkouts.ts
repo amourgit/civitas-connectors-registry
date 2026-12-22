@@ -20,7 +20,7 @@ export const shopifyAiListAbandonedCheckouts = createAction({
   displayName: 'List Abandoned Checkouts',
   description: 'List checkouts that customers started but did not complete.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists abandoned checkouts with total, customer and the recovery URL to send to the shopper. Supports search syntax such as "created_at:>=2026-09-01". Use get_checkout_abandonment for the marketing-email state of one checkout. Paged: pass end_cursor back as the cursor while has_next_page is true. Customer name and email may be null on stores without protected customer data access (see redacted_fields).',
     idempotent: true,

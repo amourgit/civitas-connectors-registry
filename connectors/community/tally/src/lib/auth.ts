@@ -1,9 +1,9 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { tryCatch } from '@civitas/connector-sdk';
 
 import { tallyApiClient } from './common/client';
 
-export const tallyAuth = PieceAuth.SecretText({
+export const tallyAuth = ConnectorAuth.SecretText({
 	displayName: 'API Key',
 	description: `To get your API key:
 

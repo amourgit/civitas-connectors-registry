@@ -12,7 +12,7 @@ export const deleteLeadByIdAction = createAction({
   displayName: 'Delete Lead by ID',
   description: 'Permanently delete one lead by its numeric ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one lead by numeric lead ID (from Search Leads). Returns deleted=true when it was removed and deleted=false when the lead did not exist (already deleted), so a repeat call is safe. Cannot be undone.',
     idempotent: true,

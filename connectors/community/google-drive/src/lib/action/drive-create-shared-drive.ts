@@ -11,7 +11,7 @@ export const driveCreateSharedDrive = createAction({
   displayName: 'Create Shared Drive',
   description: 'Create a new shared drive (Team Drive).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new shared drive (Team Drive) with the given name; the action supplies the required idempotency requestId internally. Use to set up a shared workspace. Each call creates a distinct shared drive. Your Workspace admin must have shared-drive creation enabled (a 403 here is an admin-policy issue, not a scope issue).',
     idempotent: false,

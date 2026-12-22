@@ -11,7 +11,7 @@ export const getTag = createAction({
   displayName: 'Get Hashtag',
   description: 'Get information about a hashtag.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a hashtag with its recent usage history and whether the connected account follows it. Use Get Hashtag Timeline for posts using it. Requires Mastodon 4.0 or later. Read-only and safe to retry.',
     idempotent: true,

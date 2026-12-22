@@ -12,7 +12,7 @@ export const saveRecordsAction = createAction({
   displayName: 'Save Records',
   description: 'Adds records to an Algolia index. A record with an existing objectID replaces that whole record.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Adds or updates one or more records in an Algolia search index (creating the index if it does not yet exist). Pass an array of JSON objects; include an `objectID` on a record to fully replace the existing record with that ID (attributes not in the new object are removed), or omit it to have Algolia generate a new one. Not idempotent: records without an `objectID` create a fresh record on every call, so repeating the call appends duplicates. Arrays over 1,000 records are sent in several batches. Returns the taskID, objectIDs and status: published, or notPublished when Algolia was still applying the write after 30 seconds (the write is accepted and will still be applied, so do not retry).',
     idempotent: false,
   },

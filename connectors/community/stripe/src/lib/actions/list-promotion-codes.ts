@@ -16,7 +16,7 @@ export const stripeListPromotionCodes = createAction({
   displayName: 'List Promotion Codes (Agent)',
   description: 'List Stripe promotion codes.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pages through promotion codes, optionally filtered by coupon, active state, or the literal code string. Use to enumerate codes or resolve an ID; use Get Promotion Code when you have the promo_ ID. Read-only and idempotent.',
     idempotent: true,

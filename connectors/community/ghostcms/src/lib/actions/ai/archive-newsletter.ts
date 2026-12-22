@@ -13,7 +13,7 @@ export const ghostArchiveNewsletter = createAction({
   displayName: 'Archive Newsletter',
   description: 'Archive a newsletter so it can no longer be sent or subscribed to.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Archives a newsletter: members can no longer subscribe and posts can no longer be emailed to it. Staff can reactivate it in Ghost Admin. Archiving an archived newsletter is a no-op.',
     idempotent: true,

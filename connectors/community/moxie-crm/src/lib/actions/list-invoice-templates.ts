@@ -9,7 +9,7 @@ export const moxieListInvoiceTemplatesAction = createAction({
   displayName: 'List Invoice Templates',
   description: 'Retrieve the invoice template names of the workspace.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the names of the invoice templates configured in the Moxie workspace. Use to pick a valid template name before creating an invoice. Read-only and idempotent.',
     idempotent: true,

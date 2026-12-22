@@ -13,7 +13,7 @@ export const updateBillPaymentAction = createAction({
 	description: 'Changes fields of an existing bill payment.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you set on one bill payment (a sparse update); the latest SyncToken is read first. Setting Lines replaces every applied bill, so pass the full list (from Get Bill Payment) and keep Total Amount equal to their sum. Get the id from List Bill Payments; to cancel a payment use Void Bill Payment.',
 		idempotent: true,

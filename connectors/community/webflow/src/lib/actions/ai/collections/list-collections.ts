@@ -13,7 +13,7 @@ export const listCollectionsAiAction = createAction({
 	description: 'Lists the CMS collections of a site.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists the CMS collections of a site with each collection's id, name and slug. Use Get Collection for a collection's fields. Get the site id from List Sites.",
 		idempotent: true,

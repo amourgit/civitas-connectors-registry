@@ -12,7 +12,7 @@ export const searchLead = createAction({
   displayName: 'Search Lead',
   description: 'Look up a lead by email and campaign.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up the leads for one email across Lemlist campaigns, optionally filtered to one campaign. Returns found=false when nothing matches. Read-only.',
     idempotent: true,

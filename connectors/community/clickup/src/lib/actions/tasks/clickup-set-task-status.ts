@@ -11,7 +11,7 @@ export const clickupSetTaskStatusAi = createAction({
   classification: 'WRITE',
   description: 'Set the status of a ClickUp task',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Change only the status of an existing ClickUp task (e.g. to In Progress or Complete). Pick this for the common "move the task to status X" intent; use Update Task to change other fields too. The status must be a valid label for the task list (select it from the Status dropdown, which lists the list-specific statuses) — a free-text or unknown status is rejected. Setting a status it already has is a no-op, so it is idempotent.',
     idempotent: true,

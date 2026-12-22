@@ -13,7 +13,7 @@ export const getAttachmentAction = createAction({
 	description: 'Gets the details of an attachment.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets the metadata of one Confluence attachment: title, media type, size, version, the page or blog post it belongs to, and its download link. Use Download Attachment to get the file itself.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const setAgentAvatar = createAction({
   description: 'Upload an avatar image for an agent',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Uploads an image as the agent avatar and returns the avatar URL. Uploading the same image again gives the same result.',
     idempotent: true,
   },

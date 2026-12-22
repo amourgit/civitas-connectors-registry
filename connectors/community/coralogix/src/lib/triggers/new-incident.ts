@@ -17,7 +17,7 @@ export const newIncident = createTrigger({
   displayName: 'New Incident',
   description:
     'Triggers when a new incident appears in Coralogix. Polls on a schedule — ideal for paging on-call, creating Jira tickets, or posting to Slack.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires for each newly triggered Coralogix incident, discovered by polling on a schedule; can be narrowed to specific severities. Represents a freshly opened incident the flow has not seen before — use to drive paging, ticketing, or notifications.',
   },
   type: TriggerStrategy.POLLING,
@@ -47,7 +47,7 @@ export const newIncident = createTrigger({
     subsystemName: ['payments'],
   },
   async onEnable(context) {
-    if (context.isRepublish && !isNil(await context.store.get(STORE_KEY))) {
+    if (context.isResubscribe && !isNil(await context.store.get(STORE_KEY))) {
       return;
     }
     const response = (await makeRequest(

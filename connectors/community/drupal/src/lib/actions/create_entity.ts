@@ -17,7 +17,7 @@ export const drupalCreateEntityAction = createAction({
   displayName: 'Create Entity',
   description: 'Create a node, taxonomy term, user or other entity in Drupal.',
   audience: 'both',
-  aiMetadata: { description: 'Creates a new content entity (node, taxonomy term, user, etc.) of a chosen entity type and bundle in Drupal via JSON:API. Available fields are discovered from the selected entity type, and at least one field value must be supplied. Use when adding new content; each call creates a distinct entity, so it is not idempotent.', idempotent: false },
+  usageHints: { description: 'Creates a new content entity (node, taxonomy term, user, etc.) of a chosen entity type and bundle in Drupal via JSON:API. Available fields are discovered from the selected entity type, and at least one field value must be supplied. Use when adding new content; each call creates a distinct entity, so it is not idempotent.', idempotent: false },
   propertyGroups: [
     { key: 'item', display: 'section', label: 'Entity to Create', icon: 'tag', props: ['entity_type'] },
     { key: 'values', display: 'section', label: 'Field Values', icon: 'text', props: ['entity_fields'] },

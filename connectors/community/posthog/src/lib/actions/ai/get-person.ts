@@ -12,7 +12,7 @@ export const getPerson = createAction({
   displayName: 'Get Person',
   description: 'Look up one person by their exact distinct ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Looks up the PostHog person who owns an exact distinct_id (the user ID or email your app sends with events) and returns id (person UUID), name, email, all distinctIds and all person properties. found=false (not an error) when no person has that distinct ID. To search by partial email or name, use List Persons. Read-only.',
     idempotent: true,
   },

@@ -1,6 +1,6 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { teamhoodAuth, TeamhoodAuth } from './lib/common';
 import { createItemAction } from './lib/actions/create-item';
 import { updateItemAction } from './lib/actions/update-item';
@@ -15,14 +15,13 @@ import { completedItemTrigger } from './lib/triggers/completed-item';
 
 export { teamhoodAuth } from './lib/common';
 
-export const teamhood = createPiece({
+export const teamhood = createConnector({
   displayName: 'Teamhood',
   description:
     'Visual project management for boards, tasks, and timelogs in Teamhood.',
   auth: teamhoodAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/teamhood.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ['sanket-a11y'],
   actions: [
     createItemAction,

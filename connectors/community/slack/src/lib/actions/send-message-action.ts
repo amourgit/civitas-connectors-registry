@@ -1,6 +1,6 @@
 import { createAction, Property } from '@civitas/connector-sdk';
-import { profilePicture, slackChannel, onlyBotChannels, username, blocks, threadTs, singleSelectChannelInfo, mentionOriginFlow, iconEmoji, replyBroadcast, unfurlLinks } from '../common/props';
-import { buildFlowOriginContextBlock, processMessageTimestamp, slackSendMessage, textToSectionBlocks } from '../common/utils';
+import { profilePicture, slackChannel, onlyBotChannels, username, blocks, threadTs, singleSelectChannelInfo, iconEmoji, replyBroadcast, unfurlLinks } from '../common/props';
+import { processMessageTimestamp, slackSendMessage, textToSectionBlocks } from '../common/utils';
 import { slackAuth } from '../auth';
 import { Block,KnownBlock } from '@slack/web-api';
 import { getBotToken, requireUserToken, SlackAuthValue } from '../common/auth-helpers';
@@ -14,7 +14,7 @@ export const slackSendMessageAction = createAction({
   displayName: 'Send Message To A Channel',
   description: 'Send message to a channel',
   audience: 'human',
-  aiMetadata: { description: 'Post a message to a channel, with optional Block Kit blocks, file attachment, custom username/icon, and link unfurling; can post as the bot or as the authenticated user. Provide a thread timestamp to reply within a thread (and optionally broadcast that reply to the channel). Each call posts a new message, so it is not idempotent; requires either message text or blocks. Use Send Message To A User for a private DM.', idempotent: false },
+  usageHints: { description: 'Post a message to a channel, with optional Block Kit blocks, file attachment, custom username/icon, and link unfurling; can post as the bot or as the authenticated user. Provide a thread timestamp to reply within a thread (and optionally broadcast that reply to the channel). Each call posts a new message, so it is not idempotent; requires either message text or blocks. Use Send Message To A User for a private DM.', idempotent: false },
   outputSchema: chatPostMessageOutputSchema,
   propertyGroups: [
     {
@@ -57,12 +57,11 @@ export const slackSendMessageAction = createAction({
     profilePicture,
     iconEmoji,
     replyBroadcast,
-    mentionOriginFlow,
     unfurlLinks,
     blocks,
   },
   async run(context) {
-    const { text, channel,sendAsBot, username, profilePicture, iconEmoji, threadTs, file, mentionOriginFlow, blocks, replyBroadcast, unfurlLinks } =
+    const { text, channel,sendAsBot, username, profilePicture, iconEmoji, threadTs, file, blocks, replyBroadcast, unfurlLinks } =
       context.propsValue;
 
     const token = sendAsBot ? getBotToken(context.auth as SlackAuthValue) : requireUserToken(context.auth as SlackAuthValue);
@@ -82,9 +81,6 @@ export const slackSendMessageAction = createAction({
       blockList.push(...(blocks as unknown as (KnownBlock | Block)[]))
     }
 
-    if(mentionOriginFlow) {
-      blockList.push(buildFlowOriginContextBlock(context));
-    }
 
     return slackSendMessage({
       token,

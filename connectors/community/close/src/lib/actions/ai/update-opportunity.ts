@@ -34,7 +34,7 @@ const updateOpportunity = createAction({
   displayName: 'Update Opportunity',
   description: 'Change fields on an opportunity.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates a Close opportunity (oppo_...). Only the fields you pass change; an empty Note clears it. Value is a whole number of cents. Set Status ID to a won or lost status (from List Pipelines) to close the deal. Repeating the same update gives the same result.',
     idempotent: true,
   },

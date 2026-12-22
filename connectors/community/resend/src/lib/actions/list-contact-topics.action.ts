@@ -13,7 +13,7 @@ export const listContactTopics = createAction({
   outputSchema: listContactTopicsOutputSchema,
   description: "List a contact's topic subscriptions",
   audience: 'ai',
-  aiMetadata: { description: "Retrieves every topic a contact (identified by ID or email) is associated with, along with their opt-in/opt-out status for each. Use this to check a contact's topic preferences before sending topic-scoped broadcasts. Read-only and idempotent.", idempotent: true },
+  usageHints: { description: "Retrieves every topic a contact (identified by ID or email) is associated with, along with their opt-in/opt-out status for each. Use this to check a contact's topic preferences before sending topic-scoped broadcasts. Read-only and idempotent.", idempotent: true },
   props: {
     contact_identifier: resendProps.contactIdentifier,
   },

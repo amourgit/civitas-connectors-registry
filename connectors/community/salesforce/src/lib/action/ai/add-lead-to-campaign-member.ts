@@ -10,7 +10,7 @@ export const addLeadToCampaignMember = createAction({
 	displayName: 'Add Lead to Campaign',
 	description: 'Add an existing lead to a campaign as a member.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Enrolls an existing Lead in a Campaign by creating a CampaignMember, with an optional member status (e.g. Sent or Responded; defaults to the campaign default). Use Add Contact to Campaign for contacts and Remove Campaign Member to take it out. Not idempotent: Salesforce rejects the call if the lead is already a member of that campaign.',
 		idempotent: false,

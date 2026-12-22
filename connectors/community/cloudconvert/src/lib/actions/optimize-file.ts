@@ -12,7 +12,6 @@ const optimizeFileProps = () => ({
       options: [
         { label: 'File Upload', value: 'upload' },
         { label: 'File URL', value: 'url' },
-        { label: 'Stored File ID', value: 'stored_file' },
       ]
     },
     defaultValue: 'upload'
@@ -25,11 +24,6 @@ const optimizeFileProps = () => ({
   url: Property.ShortText({
     displayName: 'File URL',
     description: 'URL of the file to optimize',
-    required: false,
-  }),
-  stored_file_id: Property.ShortText({
-    displayName: 'Stored File ID',
-    description: 'ID of a previously stored file in Activepieces to optimize',
     required: false,
   }),
   input_format: Property.StaticDropdown({
@@ -124,13 +118,13 @@ export const optimizeFile = createAction({
   displayName: 'Optimize File',
   description: 'Creates a task to optimize and compress a file',
   audience: 'both',
-  aiMetadata: { description: 'Compresses and optimizes a PDF or image (PNG/JPG) to reduce file size via CloudConvert, targeting a profile such as web, print, archive, MRC, or max. Choose this to shrink a file without changing its format. Supply the input via one of three import methods — a public URL, an uploaded file, or a previously stored Activepieces file ID. Each call creates a new optimize job, so it is not idempotent.', idempotent: false },
+  usageHints: { description: 'Compresses and optimizes a PDF or image (PNG/JPG) to reduce file size via CloudConvert, targeting a profile such as web, print, archive, MRC, or max. Choose this to shrink a file without changing its format. Supply the input via one of three import methods — a public URL, an uploaded file, or a previously stored Activepieces file ID. Each call creates a new optimize job, so it is not idempotent.', idempotent: false },
   auth: cloudconvertAuth,
   requireAuth: true,
   props: optimizeFileProps(),
   async run(context) {
     await optimizeFileSchema.parseAsync(context.propsValue);
-        const { import_method, url, file, stored_file_id, input_format, profile, flatten_signatures, colorspace, filename, engine, engine_version, timeout, wait_for_completion, store_file } = context.propsValue;
+        const { import_method, url, file, input_format, profile, flatten_signatures, colorspace, filename, engine, engine_version, timeout, wait_for_completion, store_file } = context.propsValue;
 
         const client = new CloudConvertClient(context.auth);
 
@@ -145,26 +139,6 @@ export const optimizeFile = createAction({
                 jobTasks['import-file'] = {
                     operation: 'import/url',
                     url: url,
-                    ...(filename && { filename })
-                };
-            } else if (import_method === 'stored_file') {
-                if (!stored_file_id) {
-                    throw new Error('Stored File ID is required when using stored file import method');
-                }
-                if (!context.server?.apiUrl) {
-                    throw new Error('Server API URL is not available. Please check your Activepieces server configuration.');
-                }
-                const baseUrl = context.server.apiUrl.replace(/\/$/, '');
-                const fileUrl = `${baseUrl}/v1/step-files/${stored_file_id}`;
-
-                try {
-                    new URL(fileUrl);
-                } catch (urlError) {
-                    throw new Error(`Invalid file URL constructed: ${fileUrl}. URL Error: ${urlError instanceof Error ? urlError.message : String(urlError)}`);
-                }
-                jobTasks['import-file'] = {
-                    operation: 'import/url',
-                    url: fileUrl,
                     ...(filename && { filename })
                 };
             } else if (import_method === 'upload') {

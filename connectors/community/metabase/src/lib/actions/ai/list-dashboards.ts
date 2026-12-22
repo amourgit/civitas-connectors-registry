@@ -12,7 +12,7 @@ export const listDashboardsAction = createAction({
   description: 'List dashboards.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the dashboards the connection can see, optionally only your own or archived ones. Metabase returns the whole list in one call; use Search to find a dashboard by name.',
     idempotent: true,

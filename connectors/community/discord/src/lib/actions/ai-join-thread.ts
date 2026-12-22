@@ -14,7 +14,7 @@ export const discordJoinThread = createAction({
   displayName: 'Join Thread',
   description: 'Have the bot join a thread.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds the bot itself to a thread by channel (thread) ID (PUT /channels/{channel_id}/thread-members/@me). Idempotent: re-joining a thread the bot is already in is a no-op.',
     idempotent: true,

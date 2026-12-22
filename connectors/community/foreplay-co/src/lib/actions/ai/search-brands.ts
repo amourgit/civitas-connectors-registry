@@ -12,7 +12,7 @@ const searchBrands = createAction({
   displayName: 'Search Brands',
   description: 'Search Foreplay brands by name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Finds brands in the Foreplay index by name (exact phrase first, then starts-with, then contains, ranked by popularity). Each brand has its Foreplay brand ID (for List Brand Ads), Facebook page ID (pageId, for List Page Ads), websites and ad counts. Brands with no indexed ads are hidden unless includeEmpty is true. Costs 1 credit per call regardless of results.',
     idempotent: true,
   },

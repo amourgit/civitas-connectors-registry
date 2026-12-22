@@ -12,7 +12,7 @@ export const uploadAttachmentAction = createAction({
   displayName: 'Upload Attachment',
   description: 'Attaches a file to a record.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a file from the flow as an attachment on one Zoho CRM record in any module. Use when you hold file bytes from an earlier step. Not idempotent: each call adds another attachment.',
     idempotent: false,

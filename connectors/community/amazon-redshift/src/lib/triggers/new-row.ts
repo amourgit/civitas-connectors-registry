@@ -59,7 +59,7 @@ export const newRow = createTrigger({
   classification: 'READ',
   displayName: 'New Row',
   description: 'Triggers when a new row is added to a table.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once for each new row in an Amazon Redshift table, found by polling and ordering on a column that grows with every insert (an id or created timestamp). Each event carries one row.',
   },
   props,

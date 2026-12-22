@@ -11,7 +11,7 @@ export const entityDetectionAction = createAction({
     displayName: 'Entity Detection',
     description: 'Find people, places, organizations, dates and other named entities in a text.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Run named-entity recognition on a text and return every entity found (for example a person, location, organization, date, quantity, email or URL) with its category, optional sub-category, character offset, length and a confidence score between 0 and 1. Nothing is stored; safe to retry.',
         idempotent: true,

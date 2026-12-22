@@ -1,4 +1,4 @@
-import { OAuth2PropertyValue, PieceAuth, createPiece } from '@civitas/connector-sdk';
+import { OAuth2PropertyValue, ConnectorAuth, createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { trueLayerCommon } from './lib/common';
 
@@ -46,14 +46,13 @@ import { getPaymentRefund } from './lib/action/payments/get-payment-refund';
 
 import { searchPaymentProviders } from './lib/action/payments-providers/search-payment-providers';
 import { getPaymentProvider } from './lib/action/payments-providers/get-payment-provider';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const paymentsApiV3Payments = createPiece({
+export const paymentsApiV3Payments = createConnector({
   displayName: 'TrueLayer',
   description: `Connect with TrueLayer to leverage secure open banking services. This integration allows seamless interaction with TrueLayer's API to manage various financial processes.`,
   auth: trueLayerCommon.auth,
-  minimumSupportedRelease: '0.20.0',
-  categories: [PieceCategory.PAYMENT_PROCESSING],
+  categories: [ConnectorCategory.PAYMENT_PROCESSING],
   logoUrl: 'https://cdn.activepieces.com/pieces/truelayer.png',
   authors: ['ahmad-swanblocks'],
   actions: [

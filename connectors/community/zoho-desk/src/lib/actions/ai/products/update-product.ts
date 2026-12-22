@@ -15,7 +15,7 @@ export const zohoDeskUpdateProductAction = createAction({
 	description: 'Updates fields on a product.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates only the fields you set on one product; fields left empty are not changed.',
 		idempotent: true,

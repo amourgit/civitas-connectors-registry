@@ -13,7 +13,7 @@ export const mailjetGetMessageInformationAction = createAction({
 	description: 'Gets delivery details of one sent message.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets delivery details (size, spam score, queued time, ...) of one sent message.',
 		idempotent: true,
 	},

@@ -13,7 +13,7 @@ export const cloudinaryCreateMetadataField = createAction({
   description: 'Creates a structured metadata field.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a structured metadata field of type string, integer, date, enum (single choice) or set (multiple choice). Enum and set fields need Allowed Values. A mandatory field needs a Default Value. Fails if the external_id already exists. Returns the field definition, including its datasource values with their external_ids.',
     idempotent: false,

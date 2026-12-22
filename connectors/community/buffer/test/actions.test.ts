@@ -1,4 +1,4 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buffer } from '../src/index';
 import { createPost } from '../src/lib/actions/create-post';
@@ -24,7 +24,7 @@ vi.mock('@civitas/connector-common', async (importOriginal) => {
   };
 });
 
-const AUTH = { type: AppConnectionType.SECRET_TEXT, secret_text: 'key' };
+const AUTH = { type: CredentialType.SECRET_TEXT, secret_text: 'key' };
 const ORG = '6af2a971a3a2f050dcb3e258';
 
 function ok({ data }: { data: unknown }) {
@@ -96,7 +96,6 @@ afterEach(() => {
 
 describe('piece metadata', () => {
   it('sets the release floor and registers every action and trigger', () => {
-    expect(buffer.minimumSupportedRelease).toBe('0.88.2');
     expect(Object.keys(buffer.actions()).sort()).toEqual([
       'create_idea', 'create_post', 'create_post_ai', 'custom_api_call', 'delete_post', 'edit_post', 'get_channel',
       'get_post', 'get_post_metrics', 'list_channels', 'list_idea_groups', 'list_ideas', 'list_organizations',
@@ -125,7 +124,7 @@ describe('piece metadata', () => {
 
   it('names only registered display names in agent prose', () => {
     const names = new Set(Object.values(buffer.actions()).map((action) => action.displayName));
-    const prose = Object.values(buffer.actions()).map((action) => action.aiMetadata?.description ?? '').join(' ');
+    const prose = Object.values(buffer.actions()).map((action) => action.usageHints?.description ?? '').join(' ');
     const mentioned = ['List Organizations', 'List Channels', 'Get a Channel', 'List Posts', 'Get a Post', 'Create a Post', 'Edit a Post', 'Delete a Post', 'List Ideas', 'List Idea Groups', 'Get Post Metrics', 'List Tags', 'Create Idea'];
     for (const name of mentioned) {
       expect(names.has(name), name).toBe(true);

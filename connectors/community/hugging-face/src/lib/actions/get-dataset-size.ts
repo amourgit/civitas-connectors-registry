@@ -10,7 +10,7 @@ export const getDatasetSize = createAction({
   displayName: 'Get Dataset Size',
   description: 'Get the number of rows and bytes of a dataset, per subset and per split.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns row counts, column counts and byte sizes (original files, parquet, in memory) for the whole dataset, each subset (config) and each split, optionally narrowed to one subset. Use it to decide how many pages Get Dataset Rows would need or whether a download is practical. If unsure the viewer serves this dataset, call Check Dataset Viewer Support first. Read-only and safe to retry.",
     idempotent: true,

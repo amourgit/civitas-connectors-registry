@@ -14,7 +14,7 @@ export const listCollectionsAction = createAction({
   description: 'Lists the collections in the instance with their fields and rules.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists one page of collections, each with its name, ID, type (base, auth or view), fields and API rules. Use it to find a collection name before working with its records, and page with Page while page < totalPages.',
     idempotent: true,
   },

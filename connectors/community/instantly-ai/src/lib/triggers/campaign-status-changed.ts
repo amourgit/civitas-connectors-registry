@@ -7,7 +7,7 @@ export const campaignStatusChangedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Campaign Status Changed',
   description: 'Triggers when a campaign is completed.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an Instantly campaign changes status (for example completed or paused), delivering the campaign event details. Requires a webhook to be configured manually in Instantly settings pointing at the provided webhook URL.',
   },
   props: {

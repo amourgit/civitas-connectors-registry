@@ -25,7 +25,7 @@ export const listPagesAction = createAction({
   description: 'Lists OneNote pages.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists OneNote pages with their IDs, titles, dates and links, one page of results at a time (at most 100). Set Section ID (from List Sections) for one section's pages, otherwise lists pages across all sections. Title Contains filters by title, case-insensitively. Use Get Page Content for a page's body.",
     idempotent: true,

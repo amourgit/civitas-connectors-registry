@@ -12,7 +12,7 @@ export const redditEditText = createAction({
   description: 'Replaces the body text of one of your text posts or comments.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces the full markdown body of a text post (t3_) or comment (t1_) you authored. Titles and link posts cannot be edited. The id must carry its type prefix; the `name` field of a post or comment is its fullname.',
     idempotent: true,

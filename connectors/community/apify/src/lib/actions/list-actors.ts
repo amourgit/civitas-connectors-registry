@@ -12,7 +12,7 @@ export const apifyListActors = createAction({
   description: 'Lists the Actors owned by the authenticated account.',
   audience: 'ai',
   outputSchema: listActorsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'List the account\'s OWN Actors (id, name, username) so you can resolve an actor ID without a dropdown. Use this for actors the account owns; use Find Actor to search the PUBLIC Apify Store. Read-only and idempotent.',
     idempotent: true,

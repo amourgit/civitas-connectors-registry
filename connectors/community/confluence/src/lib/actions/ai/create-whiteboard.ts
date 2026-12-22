@@ -13,7 +13,7 @@ export const createWhiteboardAction = createAction({
 	description: 'Creates a whiteboard in a space.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a Confluence whiteboard in a space, optionally under a parent page or folder and from a built-in template key. Not idempotent: each call creates another whiteboard.',
 		idempotent: false,

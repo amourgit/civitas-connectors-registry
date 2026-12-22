@@ -23,7 +23,7 @@ export const pastefyCustomApiCallAction = createAction({
   propertyGroups: base.propertyGroups,
   classification: 'WRITE',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a raw request to the Pastefy API v2 of the connected instance (<instance>/api/v2), with the API key when the connection has one. Needs a method and a path relative to that base; absolute URLs outside it are refused. Returns the HTTP status, response headers and body.',
     idempotent: false,

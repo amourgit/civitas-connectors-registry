@@ -10,7 +10,7 @@ export const getUserByIdAction = createAction({
     displayName: 'Get User by ID',
     description: 'Retrieves an Azure AD user by object ID or user principal name.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Retrieves a single Azure AD user profile by object ID or user principal name. Read-only and idempotent; use it to verify a user exists or fetch their details before update, license, or delete operations. Use List Users when you only know a partial name or other attribute.',
         idempotent: true,

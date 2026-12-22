@@ -13,7 +13,7 @@ export const getRepoSecurityScan = createAction({
   displayName: 'Get Security Scan',
   description: 'Get the malware and pickle security-scan status of a repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the Hub's malware and pickle-import security scan status for a repository: whether scans are done and which files were flagged, each with a level such as safe, caution, suspicious or unsafe. Use it as a safety check before recommending that someone download or load a model's weights. Read-only and safe to retry.",
     idempotent: true,

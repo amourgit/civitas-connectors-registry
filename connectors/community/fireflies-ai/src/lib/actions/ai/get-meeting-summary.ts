@@ -12,7 +12,7 @@ export const getMeetingSummaryAction = createAction({
   displayName: 'Get Meeting Summary',
   description: 'Gets the AI summary of one meeting.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the Fireflies AI summary of one meeting by ID: overview, notes, action items, keywords, outline, topics and chapters. Check summary_status: while it is "processing" the summary may be empty, so try again later. Read-only and safe to retry.',
     idempotent: true,

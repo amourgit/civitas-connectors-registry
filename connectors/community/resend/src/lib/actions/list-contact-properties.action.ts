@@ -12,7 +12,7 @@ export const listContactProperties = createAction({
   outputSchema: listContactPropertiesOutputSchema,
   description: 'Retrieve all custom contact fields defined on the account',
   audience: 'ai',
-  aiMetadata: { description: 'Retrieves every custom contact property defined on the account, including each one\'s key, type, and fallback value. Use this to discover a property ID (e.g. for Update or Delete Contact Property) or to check what custom fields exist before creating a new one. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Retrieves every custom contact property defined on the account, including each one\'s key, type, and fallback value. Use this to discover a property ID (e.g. for Update or Delete Contact Property) or to check what custom fields exist before creating a new one. Read-only and idempotent.', idempotent: true },
   props: {},
   async run({ auth }) {
     const response = await resendClient.sendRequest<{

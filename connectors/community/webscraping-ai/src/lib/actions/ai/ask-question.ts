@@ -13,7 +13,7 @@ export const askQuestionAction = createAction({
 	description: 'Answers a question about a web page using an LLM.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetches a web page and has an LLM answer a natural-language question about its content, returned in result. Use it for one fact or a summary; use Extract Fields for several named values, or Get Page Text to read the page yourself. Read-only on the target site.',
 		idempotent: true,

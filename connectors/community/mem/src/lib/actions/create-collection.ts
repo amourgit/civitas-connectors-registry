@@ -10,7 +10,7 @@ export const createCollectionAction = createAction({
   displayName: 'Create Collection',
   description: 'Create a new collection to group notes.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a Mem collection with a title and optional description and returns its ID. Use Add Note to Collection to put notes in it. Not idempotent: each call creates another collection, even with the same title.',
     idempotent: false,
   },

@@ -15,7 +15,7 @@ export const getFileAnalyticsAction = createAction({
   description: 'Gets view counts for a file or folder in a SharePoint document library.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets how many times a file or folder was viewed and by how many people, for all time or the last seven days. Use Get File Activity Stats for a custom date range; List Folder Children, Find File or Search return the item ID.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const downloadSharedFileAction = createAction({
   description: 'Downloads a file from a SharePoint or OneDrive sharing link.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads the file behind a SharePoint or OneDrive sharing URL (or a share ID) and returns it as a file with the item metadata. Use Download File when you have the drive and item IDs; links to folders are rejected.',
     idempotent: true,

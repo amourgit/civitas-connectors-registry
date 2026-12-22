@@ -13,7 +13,7 @@ export const mailerooDeleteInboundRoute = createAction({
   description: 'Deletes an inbound route.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes an inbound route of a domain; mail it matched is no longer forwarded. Get the route ID from maileroo_list_inbound_routes. Hard delete. Requires an Account Key connection.',
     idempotent: true,
   },

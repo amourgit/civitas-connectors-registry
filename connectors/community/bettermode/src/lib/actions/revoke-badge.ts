@@ -13,7 +13,7 @@ export const revokeBadgeAction = createAction({
   displayName: 'Revoke Badge From Member',
   description: 'Revoke a badge from a member by email',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Removes a badge from the member whose email matches exactly. Agents should use Find Member by Email and Revoke Badge from Member instead. Fails when no member has that exact email.',
     idempotent: false,
   },

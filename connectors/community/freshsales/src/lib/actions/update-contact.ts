@@ -13,7 +13,7 @@ export const updateContact = createAction({
   description: 'Update fields of an existing contact',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing Freshsales contact by its numeric ID. Only the fields you provide are changed; empty fields are left as they are. Returns the updated contact. Idempotent: repeating the call with the same values gives the same result.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const aiUpdateAutomationStatus = createAction({
   displayName: 'Pause or Activate Feed Automation',
   description: 'Pauses a feed automation, or activates it again.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets a feed automation (id from nuelink_list_automations) to PAUSED, which stops importing, or ACTIVE, which resumes importing new feed items into its collection. Pausing is the only way to stop an automation through the API. The response may read INACTIVE for a paused automation. Setting the same status again changes nothing.',
     idempotent: true,

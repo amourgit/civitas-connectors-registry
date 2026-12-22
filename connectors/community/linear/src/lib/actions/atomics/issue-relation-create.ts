@@ -12,7 +12,7 @@ export const linearIssueRelationCreateAtomic = createAction({
   displayName: 'Create Issue Relation (AI)',
   description: 'Link two issues as blocking, duplicate or related.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Links two Linear issues: "blocks" means the first issue blocks the related issue, "duplicate" marks the first issue as a duplicate of the related one, "related" is a plain link. Use to record dependencies or duplicates; to nest an issue under another use Update Issue with a parent instead. Not idempotent: each call creates a relation record.',
     idempotent: false,

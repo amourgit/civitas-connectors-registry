@@ -23,7 +23,7 @@ export const newMessage = createTrigger({
   displayName: 'New Message Received',
   description:
     'Triggers when a new WhatsApp message is received.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when the connected WhatsApp Business number receives an inbound message from a user — text, media, location, contact, interactive reply, or any other message type. Represents a customer-initiated message and is the entry point for handling incoming conversations.',
   },
   props: {

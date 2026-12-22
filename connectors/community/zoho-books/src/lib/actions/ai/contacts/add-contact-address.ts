@@ -15,7 +15,7 @@ export const addContactAddressAction = createAction({
   description: 'Adds an additional address to a Zoho Books contact.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds an additional address to a contact and returns its address_id. Each call adds a new address, so check List Contact Addresses first; use Update Contact to change the billing or shipping address.',
     idempotent: false,

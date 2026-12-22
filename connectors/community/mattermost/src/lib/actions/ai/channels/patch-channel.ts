@@ -13,7 +13,7 @@ export const patchChannelAction = createAction({
   description: 'Updates a channel\'s name, display name, purpose or header.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes a channel\'s name, display name, purpose or header; fields left empty stay as they are, and Clear Fields empties purpose or header. Direct and group messages only accept a header. Set at least one field. To switch public/private use Update Channel Privacy.',
     idempotent: true,

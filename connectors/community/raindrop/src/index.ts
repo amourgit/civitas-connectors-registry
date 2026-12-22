@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { raindropAuth } from './lib/auth';
 import { raindropClient } from './lib/common/client';
 import { createRaindropAction } from './lib/actions/create-raindrop';
@@ -11,13 +11,12 @@ import { findRaindropsAction } from './lib/actions/find-raindrops';
 import { raindropAiActions } from './lib/actions/ai';
 export { raindropAuth };
 
-export const raindrop = createPiece({
+export const raindrop = createConnector({
   displayName: 'Raindrop',
   description:
     'Bookmark manager to save, search, and organize content from the web',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/raindrop.png',
-  categories: [PieceCategory.PRODUCTIVITY, PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.PRODUCTIVITY, ConnectorCategory.CONTENT_AND_FILES],
   auth: raindropAuth,
   authors: ['bs1tn'],
   actions: [

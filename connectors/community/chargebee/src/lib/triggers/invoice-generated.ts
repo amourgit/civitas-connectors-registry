@@ -11,7 +11,7 @@ export const invoiceGenerated = createTrigger({
   displayName: 'Invoice Generated',
   description:
     'Triggers when a new invoice is generated for a subscription.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when Chargebee records an invoice_generated event — a new invoice has been created (for a subscription or one-time charge). The payload carries the generated invoice. Only deliveries carrying the per-trigger basic-auth credentials created on enable are accepted; Chargebee allows at most 5 webhook endpoints per site, and each enabled trigger uses one.',
   },

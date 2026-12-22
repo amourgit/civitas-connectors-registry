@@ -13,7 +13,7 @@ export const deleteExchangeRateAction = createAction({
 	description: 'Removes an exchange rate from a currency in Zoho Invoice.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently removes an exchange rate from a currency. Use List Currencies for the currency ID and List Exchange Rates for the exchange rate ID. Needs the Admin role. Cannot be undone.',
 		idempotent: false,

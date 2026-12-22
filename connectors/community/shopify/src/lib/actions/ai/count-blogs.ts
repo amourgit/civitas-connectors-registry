@@ -15,7 +15,7 @@ export const shopifyAiCountBlogs = createAction({
   displayName: 'Count Blogs',
   description: 'Count the blogs of the online store, optionally filtered.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Counts the online store\'s blogs, optionally filtered with search syntax such as "title:News". Shopify stops counting at 10,000 by default; precision is AT_LEAST when it did. Use list_blogs to see them. Needs the read_content access scope. Read-only.',
     idempotent: true,

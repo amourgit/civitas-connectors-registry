@@ -1,7 +1,7 @@
-import { OAuth2PropertyValue, PieceAuth } from '@civitas/connector-sdk';
+import { OAuth2PropertyValue, ConnectorAuth } from '@civitas/connector-sdk';
 import { podioApi } from './common/api';
 
-export const podioAuth = PieceAuth.OAuth2({
+export const podioAuth = ConnectorAuth.OAuth2({
       description: "Connect your Podio account to automate workspace management and item operations.",
       authUrl: 'https://podio.com/oauth/authorize',
       tokenUrl: 'https://podio.com/oauth/token',

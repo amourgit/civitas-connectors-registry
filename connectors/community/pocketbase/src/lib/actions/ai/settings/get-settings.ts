@@ -12,7 +12,7 @@ export const getSettingsAction = createAction({
   description: 'Gets the instance settings.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the instance settings: app meta, SMTP, S3 storage, backups schedule, logs retention, batch API, rate limits and trusted proxy. Secrets such as the SMTP password come back masked.',
     idempotent: true,
   },

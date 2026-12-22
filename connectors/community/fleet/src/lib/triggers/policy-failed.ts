@@ -11,7 +11,7 @@ export const policyFailingHostTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Policy Failing on Host',
   description: 'Triggers when a host starts failing a Fleet policy (checked on a schedule). Hosts that pass again and later fail again trigger again. Watches up to 50,000 failing hosts; above that, new failures do not trigger until some hosts pass.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per host that newly fails the selected Fleet policy since the last check, polled from the policy\'s failing-host list (up to 2,000 hosts per check; larger lists are swept over several checks). Watches up to 50,000 failing hosts; above that, new failures do not fire until some hosts pass. A host fires once while it keeps failing; if it passes again and later fails again it fires again. Each payload is one host with the policy ID and name.',
   },
@@ -53,7 +53,7 @@ export const policyFailingHostTrigger = createTrigger({
   },
   async onEnable(context) {
     const policyId = readPolicyId(context.propsValue.policy);
-    await enableState({ auth: context.auth.props, store: context.store, policyId, isRepublish: context.isRepublish });
+    await enableState({ auth: context.auth.props, store: context.store, policyId, isResubscribe: context.isResubscribe });
   },
   async onDisable() {
     return;
@@ -113,8 +113,8 @@ async function sampleNewestFailing({ auth, policyId }: { auth: FleetCredentials;
   return page.hosts.map((host) => ({ policy_id: policyId, policy_name: policyName, host }));
 }
 
-async function enableState({ auth, store, policyId, isRepublish }: { auth: FleetCredentials; store: Store; policyId: number; isRepublish: boolean | undefined }): Promise<void> {
-  if (isRepublish === true && (await readState({ store, policyId })) !== null) {
+async function enableState({ auth, store, policyId, isResubscribe }: { auth: FleetCredentials; store: Store; policyId: number; isResubscribe: boolean | undefined }): Promise<void> {
+  if (isResubscribe === true && (await readState({ store, policyId })) !== null) {
     return;
   }
   await baselineState({ auth, store, policyId });

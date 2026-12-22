@@ -13,7 +13,7 @@ export const downloadAttachmentAction = createAction({
   displayName: 'Download Attachment',
   description: 'Downloads an attachment from an issue and returns it as a Base64-encoded string. Use this with the "Upload to Drive" or "Send Email" actions in your flow.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Download a single attachment from an issue and return its content as Base64 plus metadata, given the issue ID and attachment database ID (e.g. "134-31", found via List Attachments). The whole file is returned in the output, so prefer small files. Read-only and idempotent.',
     idempotent: true,

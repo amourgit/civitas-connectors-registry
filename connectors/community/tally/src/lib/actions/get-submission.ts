@@ -13,7 +13,7 @@ export const getSubmissionAction = createAction({
 	description: 'Get a single submission by id',
 	audience: 'ai',
 	outputSchema: getSubmissionActionOutputSchema,
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetches one submission by id with its full set of responses, plus the form\'s questions for label resolution. Use List Submissions or the New Submission trigger to obtain a submission id first. Read-only, safe to retry.',
 		idempotent: true,

@@ -14,7 +14,7 @@ export const getDriveAction = createAction({
   description: 'Gets a document library (drive) by its ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one document library (drive) by its ID, with its name, type, owner, quota and URL. List Site Drives and Get Site Default Drive return drive IDs.',
     idempotent: true,

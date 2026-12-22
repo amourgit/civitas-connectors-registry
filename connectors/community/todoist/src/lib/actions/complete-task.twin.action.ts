@@ -10,7 +10,7 @@ export const todoistCompleteTaskAiAction = createAction({
   displayName: 'Complete Task',
   description: 'Mark an active task as completed.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Closes (completes) an active Todoist task by its task_id. Use once you have the ID (e.g. from Find Task) and want to mark it done; to permanently remove a task instead use Delete Task, and to undo a completion use Reopen Task. Idempotent for non-recurring tasks (re-closing a completed task is a no-op), but each close of a RECURRING task advances it to its next due date, so do not call it twice for one occurrence.',
     idempotent: true,

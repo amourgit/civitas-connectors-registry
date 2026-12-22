@@ -12,7 +12,7 @@ export const getSystemPlan = createAction({
   displayName: 'Get System Plan',
   description: 'Get the feature and limit details of a Jotform plan.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up the public feature and limit details of a named Jotform plan (e.g. FREE, BRONZE, SILVER, GOLD), useful for comparing the account\'s plan against another tier.',
     idempotent: true,

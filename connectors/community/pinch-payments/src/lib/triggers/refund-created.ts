@@ -8,7 +8,7 @@ export const refundCreatedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Refund Created',
   description: 'Triggers when a refund is created',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a refund is created against a payment in Pinch Payments. Use to react when money is being returned to a customer (typically before the refund settles).',
   },
   type: TriggerStrategy.WEBHOOK,

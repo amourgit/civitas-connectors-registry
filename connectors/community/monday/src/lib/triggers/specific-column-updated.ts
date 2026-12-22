@@ -19,7 +19,7 @@ export const specificColumnValueUpdatedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Column Value Updated',
   description: 'Fires when a chosen column changes on a board.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when the value of one chosen column changes on the selected monday.com board. Represents a single-column update event, carrying both the new and previous values for that column.',
   },
   outputSchema: specificColumnUpdatedTriggerOutputSchema,

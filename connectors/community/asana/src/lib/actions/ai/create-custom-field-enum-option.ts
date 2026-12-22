@@ -10,7 +10,7 @@ export const asanaCreateCustomFieldEnumOptionAction = createAction({
   displayName: 'Create Custom Field Enum Option',
   description: 'Add a new option to an Asana single-select or multi-select custom field (paid Asana plans only).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a selectable option to a single-select or multi-select custom field and returns it (gid, name, color, enabled). New options go at the end unless Insert Before or Insert After names an existing option. A field holds at most 500 options, including disabled ones; options can never be deleted, only disabled with Update Custom Field Enum Option. Check Get Custom Field first to avoid a duplicate option. Needs a paid Asana plan. Not idempotent: each call adds another option.',
     idempotent: false,

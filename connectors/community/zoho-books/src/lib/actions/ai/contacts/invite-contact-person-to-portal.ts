@@ -15,7 +15,7 @@ export const inviteContactPersonToPortalAction = createAction({
   description: 'Sends a customer portal invitation to a Zoho Books contact person.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Emails a customer portal invitation to one contact person. Needs the customer portal enabled in Zoho Books settings. Each call sends an email; use Resend Contact Person Portal Invite for a person already invited.',
     idempotent: false,

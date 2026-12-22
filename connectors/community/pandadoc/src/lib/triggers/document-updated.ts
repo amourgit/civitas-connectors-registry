@@ -11,7 +11,7 @@ export const documentUpdated = createTrigger({
   classification: 'READ',
   displayName: 'Document Updated',
   description: 'Triggers when a sent document is moved back to draft so it can be edited.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when PandaDoc reports a document_updated event, which happens when a sent document is returned to draft for editing. Optionally limited to documents from specific templates or in specific folders. Delivers the document with recipients, fields and metadata.',
   },

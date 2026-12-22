@@ -13,7 +13,7 @@ export const createCustomerAction = createAction({
 	description: 'Creates a customer.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a customer. Display Name must be unique across all customers, vendors and employees, so check List Customers first; a sub-customer or job goes in Additional Fields with ParentRef and Job. Customer type ids come from List Customer Types. Not idempotent: each call creates a new customer.',
 		idempotent: false,

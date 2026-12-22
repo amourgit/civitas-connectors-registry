@@ -22,7 +22,7 @@ export const createList = createAction({
   displayName: 'Create List',
   description: 'Create a new list for grouping accounts you follow.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a private list owned by the connected account, used to group followed accounts into a separate timeline. Add members with Add Accounts to List (they must already be followed). Each call creates a new list, even with the same title; check List Lists first to avoid duplicates.',
     idempotent: false,

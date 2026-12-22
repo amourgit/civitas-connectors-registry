@@ -92,7 +92,7 @@ const ids = (events: unknown[]) => driveTestContext.driveEvents(events).map((eve
 
 function newFileHooks({ store, withContent }: { store: TriggerStore; withContent: boolean }) {
   const trigger = driveTestContext.asPolling(newFile);
-  const ctx = (isRepublish?: boolean) => driveTestContext.triggerContext({ trigger, propsValue: { parentFolder: undefined, include_team_drives: false, include_file_content: withContent }, store, isRepublish });
+  const ctx = (isResubscribe?: boolean) => driveTestContext.triggerContext({ trigger, propsValue: { parentFolder: undefined, include_team_drives: false, include_file_content: withContent }, store, isResubscribe });
   return { enable: () => trigger.onEnable(ctx()), run: () => trigger.run(ctx()) };
 }
 

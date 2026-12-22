@@ -9,7 +9,7 @@ export const deletePermission = createAction({
     classification: 'DESTRUCTIVE',
     description: "Remove a person's role from a file or folder.",
     audience: 'human',
-    aiMetadata: { description: 'Revokes a specific role from a user (matched by email and role) on a Drive file or folder. Use to unshare or downgrade access for someone. Requires the file/folder ID, the user email, and the role to remove. Idempotent: if no matching permission exists, the call is a no-op.', idempotent: true },
+    usageHints: { description: 'Revokes a specific role from a user (matched by email and role) on a Drive file or folder. Use to unshare or downgrade access for someone. Requires the file/folder ID, the user email, and the role to remove. Idempotent: if no matching permission exists, the call is a no-op.', idempotent: true },
     displayName: 'Remove Access',
     props: {
         fileId: Property.ShortText({

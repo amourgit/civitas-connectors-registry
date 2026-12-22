@@ -11,7 +11,7 @@ export const getMilestone = createAction({
   description: 'Get one milestone on a site by its ID.',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get one milestone of a Fathom Analytics site by site ID and milestone ID: its name, date and timestamps. Get the IDs from List Sites and List Milestones. Read-only and safe to repeat.',
     idempotent: true,

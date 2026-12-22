@@ -11,7 +11,7 @@ export const removeContactHandle = createAction({
   description:
     'Remove a handle (email, phone number, etc.) from an existing Contact.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Remove a specific handle (matched by value and source type) from an existing Front contact, the inverse of "Add Contact Handle". The Force option deletes the whole contact if this is their last handle, so use with care. Effectively idempotent: removing a handle that is already gone leaves the contact unchanged.',
     idempotent: true,

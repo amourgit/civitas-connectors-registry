@@ -23,7 +23,7 @@ export const createInvoiceAi = createAction({
   displayName: 'Create or Update Invoice',
   description: 'Create an invoice with one or more lines, or update the invoice with the same number.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates or updates one invoice in ChargeKeep/Sperse CRM for a contact (contactId or contactXref). invoiceNumber is the upsert key: reusing it overwrites that invoice. status is Draft (default), Final, Sent or Paid; setting it does not email the customer. lines is a JSON array of {productCode?, description?, quantity, rate?, total?, unitId?}; total defaults to quantity x rate, unitId to Unit, and grandTotal to the line sum plus shipping and tax minus discount. A payment is recorded only when paymentAmount is given, so retrying with a payment can record it twice. Dates are ISO 8601; date defaults to now. Returns the saved invoice with its lines.',
     idempotent: false,
   },

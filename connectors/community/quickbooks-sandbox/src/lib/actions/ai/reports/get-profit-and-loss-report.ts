@@ -12,7 +12,7 @@ export const getProfitAndLossReportAction = createAction({
 	description: 'Runs the Profit and Loss report.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs the Profit and Loss (income statement) report for a date range or a named period, optionally split into columns by month, quarter, customer and more. Returns QuickBooks\' report body: Header, Columns and nested Rows.',
 		idempotent: true,

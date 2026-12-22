@@ -11,7 +11,7 @@ export default createAction({
   description: 'Retrieves the running stopwatch entry of this connection user',
   audience: 'both',
   outputSchema: clockodoOutputSchemas.runningClock,
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the time entry currently being clocked by the connection user as running, or running = null when no clock is active. Use before Start Clock or Stop Clock. Read-only and idempotent; takes no input.',
     idempotent: true,

@@ -1,6 +1,6 @@
 import { HttpMethod } from '@civitas/connector-common';
 import { randomUUID } from 'node:crypto';
-import { AppConnectionType, createTrigger, MarkdownVariant, Property, Store, TriggerStrategy } from '@civitas/connector-sdk';
+import { CredentialType, createTrigger, MarkdownVariant, Property, Store, TriggerStrategy } from '@civitas/connector-sdk';
 import { fathomAuth, FathomAuthValue } from '../common/auth';
 import { FathomApiError, fathomClient } from '../common/client';
 import { fathomWebhook } from '../common/webhook';
@@ -12,7 +12,7 @@ export const newRecording = createTrigger({
   classification: 'READ',
   displayName: 'New Recording',
   description: 'Fires when Fathom finishes processing a new meeting recording.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when Fathom finishes processing a new meeting recording, delivering its metadata plus whichever of transcript, summary, action items and CRM matches are enabled (at least one must be). Scope is configurable: your own recordings, recordings shared with you externally, recordings you shared with teams, and team recordings you can access. Deliveries are signature-checked and retries de-duplicated.',
   },
@@ -165,7 +165,7 @@ export const newRecording = createTrigger({
   },
   async test(context) {
     const includes = includeFlags({ propsValue: context.propsValue });
-    const isOAuth = context.auth.type !== AppConnectionType.SECRET_TEXT;
+    const isOAuth = context.auth.type !== CredentialType.SECRET_TEXT;
     const page = await fathomClient.listPage({
       auth: context.auth,
       path: 'meetings',

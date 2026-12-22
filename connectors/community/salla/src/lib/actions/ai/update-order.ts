@@ -11,7 +11,7 @@ export const aiUpdateOrderAction = createAction({
   displayName: 'Update Order',
   description: 'Changes customer, receiver, shipping, payment, coupon or assigned employees on an order.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the details of an existing Salla order: customer, receiver, delivery and shipping address, payment, coupon or assigned employees. Only the fields you fill are sent; empty fields stay as they are. Use Update Order Status to change the status, Add Order Note to log a comment, and Update Customer to change a customer\'s name, mobile or email (this action only moves the order to another existing customer); Salla rejects receiver, shipping and coupon changes on completed orders and payment changes unless the order is pending.',
     idempotent: true,

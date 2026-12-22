@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { TarventApiError, tarventTransport } from './common/transport';
 
 const authGuide = `
@@ -12,7 +12,7 @@ To obtain your Tarvent Account ID and API Key, follow these steps:
 Note: the Transactional Email API (Send A Transactional Email) is a paid Tarvent add-on that uses email API credits.
 `;
 
-export const tarventAuth = PieceAuth.CustomAuth({
+export const tarventAuth = ConnectorAuth.CustomAuth({
   required: true,
   description: authGuide,
   props: {
@@ -20,7 +20,7 @@ export const tarventAuth = PieceAuth.CustomAuth({
       displayName: 'Account ID',
       required: true,
     }),
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       required: true,
     }),

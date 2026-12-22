@@ -11,7 +11,7 @@ export const unapproveMergeRequestAction = createAction({
   description: "Removes the connected user's approval from a merge request.",
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Withdraws the connected user's approval from a GitLab merge request. GitLab answers 404 if the user had not approved it, so a second call fails.",
     idempotent: false,

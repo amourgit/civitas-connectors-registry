@@ -12,7 +12,7 @@ const listBoardBrands = createAction({
   displayName: 'List Board Brands',
   description: 'List the brands saved in a board.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the brands whose ads are saved in one board (board ID from List Boards), up to 10 per page. When hasMore is true call again with offset set to nextOffset. Costs 1 credit per call.',
     idempotent: true,
   },

@@ -16,7 +16,7 @@ export const getParkingSpaceAction = createAction({
   displayName: 'Resources - Parking Spaces - Get',
   description: 'Get Parking Space.',
   audience: 'both',
-  aiMetadata: { description: 'Retrieve a single parking space by its numeric ID, optionally including its related EVSEs. Use when you already know the ID and need its details; read-only and safe to retry.', idempotent: true },
+  usageHints: { description: 'Retrieve a single parking space by its numeric ID, optionally including its related EVSEs. Use when you already know the ID and need its details; read-only and safe to retry.', idempotent: true },
   props: {
         
   parkingSpace: Property.Number({

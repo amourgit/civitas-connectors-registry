@@ -11,7 +11,7 @@ export const createTranslation = createAction({
   displayName: 'Create Translation',
   description: 'Translate input text into a target language.',
   audience: 'both',
-  aiMetadata: { description: 'Translate text into a chosen target language using TextCortex AI. Requires the source text and a target language; source language can be auto-detected, and formality can be controlled. Not idempotent: each call invokes the model fresh and consumes account credits.', idempotent: false },
+  usageHints: { description: 'Translate text into a chosen target language using TextCortex AI. Requires the source text and a target language; source language can be auto-detected, and formality can be controlled. Not idempotent: each call invokes the model fresh and consumes account credits.', idempotent: false },
   props: {
     text: Property.LongText({
       displayName: 'Text to Translate',

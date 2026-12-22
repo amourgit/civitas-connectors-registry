@@ -7,7 +7,7 @@ import { CheckboxProperty } from '../input/checkbox-property';
 import { StaticDropdownProperty, StaticMultiSelectDropdownProperty } from '../input/dropdown/static-dropdown';
 import { StaticPropsValue } from '..';
 import { SecretTextProperty } from './secret-text-property';
-import { BasePieceAuthSchema } from './common';
+import { BaseConnectorAuthSchema } from './common';
 import { MarkDownProperty } from '../input/markdown-property';
 import { ServerContext } from '../../context';
 
@@ -32,7 +32,7 @@ export type CustomAuthProps = Record<
 >;
 
 export const CustomAuthProperty = z.object({
-  ...BasePieceAuthSchema.shape,
+  ...BaseConnectorAuthSchema.shape,
   props: CustomAuthProps,
   ...TPropertyValue(z.unknown(), PropertyType.CUSTOM_AUTH).shape,
 })
@@ -54,7 +54,7 @@ export type CustomAuthRefresh<T extends CustomAuthProps> = {
 
 export type CustomAuthProperty<
   T extends CustomAuthProps
-> = BasePieceAuthSchema<StaticPropsValue<T>> & {
+> = BaseConnectorAuthSchema<StaticPropsValue<T>> & {
   props: T;
   refresh?: CustomAuthRefresh<T>;
 } &

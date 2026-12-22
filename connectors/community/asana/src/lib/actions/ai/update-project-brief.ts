@@ -11,7 +11,7 @@ export const asanaUpdateProjectBriefAction = createAction({
   displayName: 'Update Project Brief',
   description: 'Change the title or body of an Asana project brief.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates only the brief fields you set: the title, and/or the body in rich text (preferred) or plain text, not both. A new body replaces the whole current body. Setting the same values again converges, so it is safe to retry.',
     idempotent: true,

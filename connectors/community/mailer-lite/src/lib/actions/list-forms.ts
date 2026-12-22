@@ -11,7 +11,7 @@ export const listFormsAction = createAction({
 	displayName: 'List Forms',
 	description: 'List signup forms of one type.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List MailerLite signup forms of one type (popup, embedded or promotion) with their IDs and conversion stats. Forms cannot be created through the API. Page-paginated. Read-only.',
 		idempotent: true,

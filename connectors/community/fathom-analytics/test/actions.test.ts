@@ -1,7 +1,7 @@
 import {
   ActionContext,
-  AppConnectionType,
-  AuthValidationServerContext,
+  CredentialType,
+  ServerContext,
   createMockActionContext,
   InputPropertyMap,
   SecretTextProperty,
@@ -40,11 +40,11 @@ function sent({ index = 0 }: { index?: number } = {}) {
 
 function run({ action, propsValue }: RunParams): Promise<unknown> {
   const base = createMockActionContext<InputPropertyMap>({ propsValue });
-  const context: FathomActionContext = { ...base, auth: { type: AppConnectionType.SECRET_TEXT, secret_text: 'tok' } };
+  const context: FathomActionContext = { ...base, auth: { type: CredentialType.SECRET_TEXT, secret_text: 'tok' } };
   return action.run(context);
 }
 
-function validationServer(): AuthValidationServerContext {
+function validationServer(): ServerContext {
   return { apiUrl: 'http://localhost:3000', publicUrl: 'http://localhost:4200', mintOidcToken: async () => 'oidc' };
 }
 
@@ -91,7 +91,7 @@ describe('actions', () => {
   it('trims the API token before sending it', async () => {
     reply({ body: { id: 'S' } });
     const base = createMockActionContext<InputPropertyMap>({ propsValue: { site_id: 'S' } });
-    const context: FathomActionContext = { ...base, auth: { type: AppConnectionType.SECRET_TEXT, secret_text: ' tok\n' } };
+    const context: FathomActionContext = { ...base, auth: { type: CredentialType.SECRET_TEXT, secret_text: ' tok\n' } };
     await getSite.run(context);
     expect(sent().init.headers.Authorization).toBe('Bearer tok');
   });

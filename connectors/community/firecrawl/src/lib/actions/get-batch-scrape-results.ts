@@ -12,7 +12,7 @@ export const getBatchScrapeResults = createAction({
   description: 'Get the status and accumulated page results of a batch scrape job by its ID.',
   audience: 'ai',
   outputSchema: getBatchScrapeResultsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up the status and accumulated page results of a batch scrape job by its ID. Pick this to poll the job started by Batch Scrape until it completes; use Get Batch Scrape Errors to see which URLs failed, or Cancel Batch Scrape to stop it. Read-only, so repeating the call is safe.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const listImagesAction = createAction({
   displayName: 'List Images',
   description: 'List images, one page at a time.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List Bannerbear images page by page (1-100 per page). Use Get Image when you already have an ID. Check has_more and raise page to read further. Read-only.',
     idempotent: true,

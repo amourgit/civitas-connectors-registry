@@ -11,7 +11,7 @@ export const deleteGroupAction = createAction({
 	displayName: 'Delete Group',
 	description: 'Delete a subscriber group.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently delete a MailerLite group by ID. The group membership is removed but the subscribers themselves are kept. Cannot be undone. Get the ID from list_groups or find_groups_by_name. Not idempotent: deleting an already-deleted group returns a 404 error.',
 		idempotent: false,

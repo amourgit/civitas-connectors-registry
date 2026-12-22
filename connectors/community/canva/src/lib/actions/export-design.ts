@@ -22,7 +22,7 @@ export const exportDesign = createAction({
   displayName: 'Export Design',
   description: 'Export a design as PDF, JPG, PNG, GIF, PPTX or MP4 and wait for the download links (valid for 24 hours).',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Exports a Canva design to files. Human step; agents use canva_export_design. Not idempotent: each run starts a new export job.',
     idempotent: false,
   },

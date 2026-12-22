@@ -36,7 +36,7 @@ export const updateProfile = createAction({
   displayName: 'Update Profile',
   description: "Update an existing profile's details.",
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates an existing Klaviyo profile by its profile ID, overwriting only the supplied identity, location, and custom-property fields; blank fields keep their value and fields listed in Fields to Clear are erased. Does not change marketing consent. Idempotent: re-running with the same input leaves the profile in the same state.',
     idempotent: true,
   },

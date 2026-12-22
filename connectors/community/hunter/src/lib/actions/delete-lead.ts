@@ -12,7 +12,7 @@ export const deleteLeadAction = createAction({
   displayName: 'Delete Lead',
   description: 'Delete a specific lead record.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one lead picked from a dropdown. Fails with a clear message when the lead no longer exists (a second run on the same lead fails).',
     idempotent: false,

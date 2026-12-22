@@ -11,7 +11,7 @@ export const createTaskAction = createAction({
 	displayName: 'Create Task',
 	description: 'Creates a task on a contact or deal.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a task on a contact or deal. Each call creates a task.',
 		idempotent: false,
 	},

@@ -10,7 +10,7 @@ export const wooAiDeleteCustomer = createAction({
   displayName: 'Delete Customer',
   description: 'Permanently delete a customer account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one customer account (its WordPress user); customers have no trash, so it cannot be restored. Only accounts with the customer or subscriber role can be deleted here, so staff and administrators are refused. Their orders stay in the store; optionally reassign their posts to another user id.',
     idempotent: false,

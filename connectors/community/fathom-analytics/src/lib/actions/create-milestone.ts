@@ -11,7 +11,7 @@ export const createMilestone = createAction({
   description: 'Add a milestone (a named date marker) to a site\'s dashboard.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Add a milestone to a Fathom Analytics site: a name (up to 30 characters) shown on the dashboard graph at a date (YYYY-MM-DD), e.g. a launch or campaign start. Returns the new milestone ID. Not idempotent: each call adds another milestone, even with the same name and date.',
     idempotent: false,

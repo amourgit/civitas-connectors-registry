@@ -13,7 +13,7 @@ export const mailerooDeleteSuppression = createAction({
   description: 'Removes an address from the suppression list.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Removes a suppression so the address can receive email again. Pass either the numeric suppression ID from maileroo_list_suppressions or the email address itself. Requires an Account Key connection.',
     idempotent: true,
   },

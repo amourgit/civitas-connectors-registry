@@ -11,7 +11,7 @@ export const searchGoogleTrendsAi = createAction({
   displayName: 'Google Trends Search (Agent)',
   description: 'Query Google Trends for interest in a keyword over time and across regions.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Look up Google Trends data for how search interest in a keyword or topic changes over time and by region. Use to gauge a topic\'s popularity trajectory, compare geographic interest, or find related and rising queries. Choose the data type: "TIMESERIES" (interest over time), "GEO_MAP" (interest by region), "RELATED_TOPICS", or "RELATED_QUERIES".',
     idempotent: true,

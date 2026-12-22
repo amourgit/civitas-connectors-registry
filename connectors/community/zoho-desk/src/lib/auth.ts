@@ -1,6 +1,6 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
-export const zohoDeskAuth = PieceAuth.OAuth2({
+export const zohoDeskAuth = ConnectorAuth.OAuth2({
 	props: {
 		location: Property.StaticDropdown({
 			displayName: 'Location',

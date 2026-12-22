@@ -1,14 +1,14 @@
-import { createAction, PieceAuth, Property } from '@civitas/connector-sdk';
+import { createAction, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { MEMPOOL_API_BASE_URL } from '../../common';
 
 export const getAddressTransactions = createAction({
- auth:PieceAuth.None(),
+ auth:ConnectorAuth.None(),
     name: 'get_address_transactions',
     displayName: 'Get Address Transactions',
     description: 'Returns transaction history (up to 50 mempool + 25 confirmed transactions)',
     audience: 'both',
-    aiMetadata: { description: 'Returns the combined transaction history for a Bitcoin address (up to 50 unconfirmed mempool plus 25 confirmed transactions), with an optional after transaction ID to page through older entries. Read-only and idempotent. Use this for a single mixed view; choose the dedicated Chain or Mempool variants when you need only confirmed or only pending transactions.', idempotent: true },
+    usageHints: { description: 'Returns the combined transaction history for a Bitcoin address (up to 50 unconfirmed mempool plus 25 confirmed transactions), with an optional after transaction ID to page through older entries. Read-only and idempotent. Use this for a single mixed view; choose the dedicated Chain or Mempool variants when you need only confirmed or only pending transactions.', idempotent: true },
     // category: 'Addresses',
     props: {
         address: Property.ShortText({

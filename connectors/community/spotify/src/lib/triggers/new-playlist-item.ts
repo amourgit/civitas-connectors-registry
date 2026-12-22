@@ -76,7 +76,7 @@ export default createTrigger({
   classification: 'READ',
   displayName: 'New Playlist Item',
   description: 'Triggers when a track or episode is added to a playlist.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once for each track or episode added to the watched playlist since the last poll, emitting the playlist id with the item (added_at, added_by, item). Removals and reorders do not fire, and on playlists over 10,000 items only the last 10,000 positions are watched. Items already in the playlist when the trigger was turned on are skipped.',
   },
   auth: spotifyCommon.authentication,
@@ -112,24 +112,24 @@ export default createTrigger({
       type: 'track',
     },
   },
-  onEnable: async ({ store, auth, propsValue, isRepublish }) => {
+  onEnable: async ({ store, auth, propsValue, isResubscribe }) => {
     const playlistId = spotifyIds.parse({ kind: 'playlist', value: propsValue.playlist_id, label: 'Playlist' });
-    const existing = await store.get(CHECKPOINT_KEY, StoreScope.FLOW);
-    if (isRepublish && isStored(existing) && existing.playlistId === playlistId) {
+    const existing = await store.get(CHECKPOINT_KEY, StoreScope.SUBSCRIPTION);
+    if (isResubscribe && isStored(existing) && existing.playlistId === playlistId) {
       return;
     }
     const client = makeClient({ auth });
     const snapshotId = await client.getPlaylistSnapshotId({ playlistId });
     const items = await fetchWindow({ client, playlistId });
     const checkpoint = spotifyPolling.baseline({ entries: toEntries({ items, playlistId }) });
-    await store.put(CHECKPOINT_KEY, toStored({ checkpoint, playlistId, snapshotId }), StoreScope.FLOW);
+    await store.put(CHECKPOINT_KEY, toStored({ checkpoint, playlistId, snapshotId }), StoreScope.SUBSCRIPTION);
   },
   onDisable: async () => {
     return;
   },
   run: async ({ store, auth, propsValue }) => {
     const playlistId = spotifyIds.parse({ kind: 'playlist', value: propsValue.playlist_id, label: 'Playlist' });
-    const stored = await store.get<unknown>(CHECKPOINT_KEY, StoreScope.FLOW);
+    const stored = await store.get<unknown>(CHECKPOINT_KEY, StoreScope.SUBSCRIPTION);
     const current = isStored(stored) && stored.playlistId === playlistId ? stored : null;
     const client = makeClient({ auth });
     const snapshotId = await client.getPlaylistSnapshotId({ playlistId });
@@ -142,12 +142,12 @@ export default createTrigger({
     }
     const entries = toEntries({ items: read.items, playlistId });
     if (current === null) {
-      await store.put(CHECKPOINT_KEY, toStored({ checkpoint: spotifyPolling.baseline({ entries }), playlistId, snapshotId: read.snapshotId }), StoreScope.FLOW);
+      await store.put(CHECKPOINT_KEY, toStored({ checkpoint: spotifyPolling.baseline({ entries }), playlistId, snapshotId: read.snapshotId }), StoreScope.SUBSCRIPTION);
       return [];
     }
     const result = spotifyPolling.newSince({ entries, checkpoint: current });
     if (result.emitted.length > 0 || current.snapshotId !== read.snapshotId) {
-      await store.put(CHECKPOINT_KEY, toStored({ checkpoint: result.checkpoint, playlistId, snapshotId: read.snapshotId }), StoreScope.FLOW);
+      await store.put(CHECKPOINT_KEY, toStored({ checkpoint: result.checkpoint, playlistId, snapshotId: read.snapshotId }), StoreScope.SUBSCRIPTION);
     }
     return result.emitted;
   },

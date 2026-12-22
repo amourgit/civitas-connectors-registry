@@ -12,7 +12,7 @@ const updateLead = createAction({
   displayName: 'Update Lead',
   description: 'Change the name, status, website, description or custom fields of a lead.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates fields on an existing Close lead by lead id (lead_...). Only the fields you pass change; others are left as they are. An empty string clears Description or Website. Status takes a stat_ id from List Lead Statuses. Custom fields take cf_ ids from List Custom Fields; a null value clears that field. Contacts are not changed here; use Update Contact. Returns the updated lead.',
     idempotent: true,
   },

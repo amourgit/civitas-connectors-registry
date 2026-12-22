@@ -17,7 +17,7 @@ export const listPartnerStats = createAction({
   displayName: 'Lister les statistiques des partenaires',
   description: 'Récupère les statistiques des partenaires d\'une certification.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves statistics for the partners of a given certification (identified by certifInfo), filterable by partnership state, sync state, compliance, and connection issues, with paging and sort order. Read-only and safe to repeat. Use to report on or analyze certification partners rather than to modify them.',
     idempotent: true,

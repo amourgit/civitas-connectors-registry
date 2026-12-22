@@ -11,7 +11,7 @@ export const listDocsAction = createAction({
   displayName: 'List Docs',
   description: 'Lists monday docs, optionally filtered by workspace or ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List monday.com docs (workdocs) with their internal doc ID, object ID, name, workspace and URL, optionally filtered by workspace IDs, doc IDs or object IDs (the ID in the doc URL). Use to resolve a doc ID for the other doc atomics; to find a doc by keyword use Search. Read-only and safe to retry.',
     idempotent: true,

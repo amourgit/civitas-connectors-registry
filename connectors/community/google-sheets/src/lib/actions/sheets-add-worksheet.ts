@@ -10,7 +10,7 @@ export const sheetsAddWorksheet = createAction({
 	displayName: 'Add Worksheet',
 	description: 'Create a new blank worksheet with a title.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a new worksheet (tab) to a spreadsheet, optionally seeding a header row. Use when an agent needs another tab; to find-or-reuse a tab by title use sheets_find_or_create_worksheet. Not idempotent — each call adds a separate tab even if the title already exists.',
 		idempotent: false,

@@ -13,7 +13,7 @@ export const listDocumentsAction = createAction({
 	description: 'Lists processed documents, newest first, with optional filters.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the account\'s documents with their id, status and extractor, filtered by file name, extractor, uploader or date. Returns one page and the total count; pass skip to read the next page. Use Get Document to read one document\'s output.',
 		idempotent: true,

@@ -9,7 +9,7 @@ export const createNoteAction = createAction({
   displayName: 'Create Note',
   description: 'Create a note associated with a person or account in Salesloft.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a note attached to a Salesloft person or account, depending on the chosen associated record type. Use to log context against a contact or company. Requires note content plus the record type and the numeric ID of the target record. Not idempotent — each call appends a new note.',
     idempotent: false,

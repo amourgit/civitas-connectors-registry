@@ -12,7 +12,7 @@ export const getContact = createAction({
   description: 'Get a contact by its ID',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Freshsales contact by numeric ID, including its linked accounts. Fails with a not-found error if the ID does not exist. Use Find Contact by Email when you only know the email.',
     idempotent: true,

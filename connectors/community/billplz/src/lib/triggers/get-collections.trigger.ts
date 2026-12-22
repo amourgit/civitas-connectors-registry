@@ -2,14 +2,14 @@ import {
   createTrigger, 
   TriggerStrategy, 
   Property,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   StaticPropsValue
 } from '@civitas/connector-sdk';
 import { billplzApi } from '../common/api';
 import { billplzAuth } from '../common/auth';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 
-type BillplzAuth = AppConnectionValueForAuthProperty<typeof billplzAuth>;
+type BillplzAuth = CredentialValueForAuthProperty<typeof billplzAuth>;
 
 const polling: Polling<BillplzAuth, StaticPropsValue<Record<string, never>>> = {
   strategy: DedupeStrategy.LAST_ITEM,
@@ -34,7 +34,7 @@ export const getCollectionsTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Get Collections',
   description: 'Triggers when there are new collections',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new Billplz collection appears on the authenticated account. Polls the collections list and emits one event per newly detected collection, representing a container into which bills can be created.',
   },
   auth: billplzAuth,

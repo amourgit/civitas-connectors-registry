@@ -11,7 +11,7 @@ export const deactivateUserAction = createAction({
   displayName: 'Deactivate User',
   description: 'Deactivates a Discourse user account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deactivate a Discourse user account by numeric user ID so they cannot log in until they re-confirm their email or are activated again. Moderation action: needs an admin key and an explicit request. Reversible with Activate User; safe to retry.',
     idempotent: true,

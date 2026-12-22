@@ -12,7 +12,7 @@ export const syncTableSchemaAction = createAction({
   description: 'Start a schema sync for one table.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts a background sync of one table so Metabase picks up new or changed columns; returns before it finishes. Needs an admin key.',
     idempotent: true,

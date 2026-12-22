@@ -11,7 +11,7 @@ export const specificMonthAndYearAction = createAction({
     displayName: 'Specific Month and Year',
     description: 'Get the days, workdays, Saturdays and Sundays of a chosen month.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Return the number of days, first and last day, last workday, and the lists of workdays, Saturdays and Sundays for a given month and year. Use Current Month when you only need the month that is current now. Read-only and safe to retry.',
         idempotent: true,

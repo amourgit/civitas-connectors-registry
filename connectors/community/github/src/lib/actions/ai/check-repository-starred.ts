@@ -11,7 +11,7 @@ export const githubCheckRepositoryStarredAction = createAction({
   displayName: 'Check Repository Starred (Agent)',
   description: 'Checks whether the connected user has starred a repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Checks whether the connected user has starred a repository (GET /user/starred/{owner}/{repo}; 204 = starred, 404 = not starred). Returns { starred: boolean }. User-context — unavailable under GitHub App auth. Read-only and idempotent.',
     idempotent: true,

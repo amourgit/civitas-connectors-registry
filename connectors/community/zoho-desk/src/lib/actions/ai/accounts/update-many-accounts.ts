@@ -15,7 +15,7 @@ export const zohoDeskUpdateManyAccountsAction = createAction({
 	description: 'Sets one field to the same value on several accounts.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Sets one field (by API name) to the same value on several accounts at once.',
 		idempotent: true,
 	},

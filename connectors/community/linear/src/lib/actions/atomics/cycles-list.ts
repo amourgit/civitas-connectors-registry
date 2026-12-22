@@ -13,7 +13,7 @@ export const linearCyclesListAtomic = createAction({
   displayName: 'List Cycles (AI)',
   description: 'List cycles (sprints), optionally for one team and only the current, next or previous one.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Linear cycles (time-boxed sprints) with number, dates and progress, for one team or all teams, optionally only the current, next or previous cycle. Use to find the Cycle ID for Create Issue or Update Issue, for example "put this in the next cycle". Teams without cycles enabled return none. Read-only and idempotent.',
     idempotent: true,

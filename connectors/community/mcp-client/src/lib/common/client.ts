@@ -1,10 +1,7 @@
+import { buildAuthHeaders, McpAuthConfig, McpAuthType, McpProtocol } from './mcp-auth';
 import {
-  AppConnectionType,
-  AppConnectionValueForAuthProperty,
-  buildAuthHeaders,
-  McpAuthConfig,
-  McpAuthType,
-  McpProtocol,
+  CredentialType,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { SSEClientTransport } from '@modelcontextprotocol/sdk/client/sse.js';
@@ -39,7 +36,7 @@ async function listTools(auth: McpClientAuthValue): Promise<McpToolInfo[]> {
 }
 
 function toAuthConfig(auth: McpClientAuthValue): McpAuthConfig {
-  if (auth.type === AppConnectionType.OAUTH2) {
+  if (auth.type === CredentialType.OAUTH2) {
     return { type: McpAuthType.ACCESS_TOKEN, accessToken: auth.access_token };
   }
   switch (auth.props.authType) {
@@ -59,11 +56,11 @@ function toAuthConfig(auth: McpClientAuthValue): McpAuthConfig {
 }
 
 function resolveServerConfig(auth: McpClientAuthValue): { serverUrl: string; protocol: McpProtocol } {
-  if (auth.type !== AppConnectionType.OAUTH2) {
+  if (auth.type !== CredentialType.OAUTH2) {
     return { serverUrl: auth.props.serverUrl, protocol: auth.props.protocol };
   }
   // The OAuth2 connection value's own `props` is framework-typed as an untyped bag
-  // (`BaseOAuth2ConnectionValue.props?: Record<string, unknown>`), so narrow by hand.
+  // (`BaseOAuth2CredentialValue.props?: Record<string, unknown>`), so narrow by hand.
   const serverUrl = auth.props?.['serverUrl'];
   const protocol = auth.props?.['protocol'];
   if (typeof serverUrl !== 'string') {
@@ -95,5 +92,5 @@ function parseHeaders(raw: string | undefined): Record<string, string> {
 
 export const mcpClient = { connect, listTools };
 
-export type McpClientAuthValue = AppConnectionValueForAuthProperty<typeof mcpAuth>;
+export type McpClientAuthValue = CredentialValueForAuthProperty<typeof mcpAuth>;
 export type McpToolInfo = Awaited<ReturnType<Client['listTools']>>['tools'][number];

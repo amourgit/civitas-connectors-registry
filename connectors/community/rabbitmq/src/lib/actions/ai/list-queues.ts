@@ -28,7 +28,7 @@ export const listQueues = createAction({
       { key: 'count', label: 'Count', format: 'number' },
     ],
   },
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every queue in the connection\'s virtual host with its message and consumer counts. Use it to find the exact queue name before publishing or reading. Requires the Management API URL in the connection; without it the call fails with a message saying so.',
     idempotent: true,

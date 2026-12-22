@@ -22,7 +22,7 @@ export const listSessionsAction = createAction({
   displayName: 'List WhatsApp Sessions',
   description: 'List every WhatsApp session (device) connected to this account, and its status.',
   audience: 'both',
-  aiMetadata: { description: 'Lists every WhatsApp session on the account with its connection status and linked phone. Use to discover a session name to pass into other actions when you don\'t already have one; a "WORKING" status means the session is connected and ready to send. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Lists every WhatsApp session on the account with its connection status and linked phone. Use to discover a session name to pass into other actions when you don\'t already have one; a "WORKING" status means the session is connected and ready to send. Read-only and idempotent.', idempotent: true },
   outputSchema: listSessionsOutputSchema,
   props: {},
   async run(context) {

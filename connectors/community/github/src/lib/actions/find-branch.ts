@@ -11,7 +11,7 @@ export const githubFindBranchAction = createAction({
   displayName: 'Find Branch',
   description: 'Looks up a branch by its exact name.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up a branch in a repository by its exact name and reports whether it exists along with its details. Use to check for a branch or fetch its tip before acting on it; a missing branch is reported as not-found rather than raising an error. Read-only and idempotent.',
     idempotent: true,

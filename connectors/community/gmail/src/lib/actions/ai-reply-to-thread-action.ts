@@ -10,7 +10,7 @@ export const gmailAiReplyToThreadAction = createAction({
   displayName: 'Reply to Thread',
   description: 'Reply to an existing email thread.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a reply to an existing email, preserving the thread and subject and addressing the original sender (reply) or all participants (reply all). Use this to respond within a known conversation; requires the Gmail message ID of the email being answered (obtain it from Search Email or Get Thread). Not idempotent: each call sends a new reply into the thread.',
     idempotent: false,

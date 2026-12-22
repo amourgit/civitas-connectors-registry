@@ -13,7 +13,7 @@ export const getNotificationsAction = createAction({
   displayName: 'Get Notifications',
   description: 'Returns the notifications of the connection API user.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get the notifications (mentions, replies, likes, messages) of the connection API Username, newest first, with Offset paging. Does not mark them read. Read-only.',
     idempotent: true,

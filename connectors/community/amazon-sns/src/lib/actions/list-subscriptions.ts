@@ -47,7 +47,7 @@ export const listSubscriptionsAction = createAction({
   displayName: 'List Subscriptions',
   description: 'Lists subscriptions for one topic, or for all topics in the region. Fails when there are more than 1000 subscriptions.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists SNS subscriptions, either for one topic (pass its ARN) or for every topic in the region. Each item has the subscription ARN, topic ARN, protocol, endpoint, owner and a status: confirmed, pending_confirmation (waiting for the endpoint to confirm; cannot be unsubscribed) or deleted (being removed). Only confirmed items have a subscription ARN; the others have null. Returns up to 1000 and fails rather than returning a partial list if there are more. Read-only.',
     idempotent: true,

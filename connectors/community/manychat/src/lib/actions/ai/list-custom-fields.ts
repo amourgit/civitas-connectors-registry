@@ -12,7 +12,7 @@ export const listCustomFieldsAiAction = createAction({
 	displayName: 'List Custom Fields',
 	description: 'Lists every subscriber custom field in the ManyChat account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every subscriber custom field in the ManyChat account with its ID, name, type and description, optionally only one type. Use it to pick field IDs or names for "Set Subscriber Custom Fields" and "Find Subscriber by Custom Field", and to learn each field type before writing a value. Read-only.',
 		idempotent: true,

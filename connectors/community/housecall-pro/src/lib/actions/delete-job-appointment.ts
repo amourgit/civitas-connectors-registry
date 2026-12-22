@@ -9,7 +9,7 @@ export const deleteJobAppointment = createAction({
   displayName: "Delete appointment",
   description: "Delete a job appointment",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Permanently delete an appointment from a Housecall Pro job, identified by job ID and appointment ID. Idempotent on the target since the appointment ends up gone; a repeat call on an already-deleted appointment simply has no further effect. Destructive and not reversible.",
     idempotent: true,
   },

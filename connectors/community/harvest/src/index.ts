@@ -1,6 +1,6 @@
 
-    import { createPiece, PieceAuth, OAuth2PropertyValue } from "@civitas/connector-sdk";
-    import { OAuth2GrantType, PieceCategory } from '@civitas/connector-sdk';
+    import { createConnector, ConnectorAuth, OAuth2PropertyValue } from "@civitas/connector-sdk";
+    import { OAuth2GrantType, ConnectorCategory } from '@civitas/connector-sdk';
     import { getInvoices } from './lib/actions/get-invoices';
     import { getProjects } from './lib/actions/get-projects';
     import { getTasks } from './lib/actions/get-tasks';
@@ -13,7 +13,7 @@
     import { reportsUninvoiced } from './lib/actions/reports-uninvoiced';
     import { createCustomApiCallAction } from '@civitas/connector-common';
 
-    export const harvestAuth = PieceAuth.OAuth2({
+    export const harvestAuth = ConnectorAuth.OAuth2({
       required: true,
       grantType: OAuth2GrantType.AUTHORIZATION_CODE,
       authUrl: 'https://id.getharvest.com/oauth2/authorize',
@@ -21,12 +21,11 @@
       scope: ['harvest:all'],
     });
 
-    export const harvest = createPiece({
+    export const harvest = createConnector({
       displayName: "Harvest",
       auth: harvestAuth,
-      minimumSupportedRelease: '0.36.1',
       logoUrl: "https://cdn.activepieces.com/pieces/harvest.png",
-      categories:[PieceCategory.PRODUCTIVITY],
+      categories:[ConnectorCategory.PRODUCTIVITY],
       description:'Time Tracking Software with Invoicing',
       authors: ["D-Rowe-FS"],
       actions: [getClients, getEstimates, getExpenses, getInvoices, getProjects, getRoles, getTasks, getTime_entries, getUsers,

@@ -10,7 +10,7 @@ export const sheetsAppendDimension = createAction({
 	displayName: 'Append Rows/Columns',
 	description: 'Append blank rows or columns to the end of a worksheet\'s grid.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Appends N blank rows or columns to the end of a worksheet\'s grid (grows the grid, no shifting). Use to enlarge a sheet before a big write. Not idempotent — each call grows the grid further.',
 		idempotent: false,

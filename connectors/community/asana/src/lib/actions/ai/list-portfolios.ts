@@ -9,7 +9,7 @@ export const asanaListPortfoliosAction = createAction({
   displayName: 'List My Portfolios',
   description: 'List the Asana portfolios owned by the connected user in a workspace (Advanced Asana plans and up).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the portfolios in a workspace that the connected user owns, with owner, dates, privacy and color. Asana requires an owner filter and only returns the calling user\'s own portfolios to OAuth apps, so the action always sends owner=me. Use it to find a portfolio gid for Get Portfolio, List Portfolio Items or Add Portfolio Item. Portfolios need an Advanced or higher Asana plan; lower plans get a paid-plan error. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

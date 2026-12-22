@@ -13,7 +13,7 @@ export const convertLeadAction = createAction({
   displayName: 'Convert Lead',
   description: 'Converts a lead into a contact and account, and optionally a deal.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Converts one Zoho CRM lead into a contact plus an account (or links it to existing ones) and can create a deal in the same call. Use when a qualified lead should become a customer record. Not idempotent: a lead can be converted only once and a second call fails with ID_ALREADY_CONVERTED.',
     idempotent: false,

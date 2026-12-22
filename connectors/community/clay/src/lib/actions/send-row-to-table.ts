@@ -8,7 +8,7 @@ export const sendRowToTableAction = createAction({
     description: 'Sends a row to a Clay table through its webhook source.',
     classification: 'WRITE',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Sends one row of data into a Clay table through that table\'s webhook source, where it runs the table\'s enrichment columns. Requires the table\'s webhook URL, which is generated in Clay on the table itself and must be an https address on clay.com, plus that source\'s authentication token when it has one. Clay only acknowledges receipt, so a successful call means the row was accepted, not that enrichment has finished. Whether re-sending the same data updates the existing row or appends another one depends on the table\'s own configuration, so treat a retry as capable of adding a duplicate row.',
         idempotent: false,

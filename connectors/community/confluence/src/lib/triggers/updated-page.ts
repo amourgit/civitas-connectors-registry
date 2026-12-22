@@ -1,5 +1,5 @@
 import {
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	createTrigger,
 	TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -14,7 +14,7 @@ const props = {
 };
 
 const polling: Polling<
-	AppConnectionValueForAuthProperty<typeof confluenceAuth>,
+	CredentialValueForAuthProperty<typeof confluenceAuth>,
   { spaceId?: string }
 > = {
 	strategy: DedupeStrategy.TIMEBASED,
@@ -40,7 +40,7 @@ export const updatedPageTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Updated Page',
 	description: 'Triggers when a page in the selected space is edited.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when an existing page in the selected Confluence space is updated (i.e. its version advances beyond the first). Each event represents one edited page with its latest version metadata; brand-new pages (version 1) do not fire this.',
 	},
 	auth: confluenceAuth,

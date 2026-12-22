@@ -13,7 +13,7 @@ export const filteredSearch = createAction({
   description: 'Find contacts, accounts or deals matching field filters',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds contacts, accounts or deals whose fields match ALL given filters (exact value match, not free text). Each filter is attribute (API field name, e.g. first_name, job_title, contact_email.email, name, amount, created_at, or a cf_ custom field from Get Custom Fields), operator (is_in / is_not_in for values, is_after / is_before for dates) and value; comma-separate several values. An unknown attribute may be ignored by Freshsales, so check the names first. Use Search Records for a free-text name/email search and List Records in View for a saved view. Returns records, page, total and has_more; call again with Page + 1 while has_more is true.',
     idempotent: true,

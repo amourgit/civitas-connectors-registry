@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { checkVerificationAction } from './lib/actions/check-verification';
 import { createVerificationAction } from './lib/actions/create-verification';
 import { getEmailAction } from './lib/actions/get-email';
@@ -19,14 +19,13 @@ import { sendWhatsappTemplateAction } from './lib/actions/send-whatsapp-template
 import { birdAuth } from './lib/auth';
 import { birdClient } from './lib/common/client';
 
-export const bird = createPiece({
+export const bird = createConnector({
   displayName: 'Bird',
   description:
     'Send email, SMS and WhatsApp messages, check their delivery, and send and check verification codes with Bird.',
   auth: birdAuth,
-  minimumSupportedRelease: '0.92.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/bird.png',
-  categories: [PieceCategory.MARKETING, PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.MARKETING, ConnectorCategory.COMMUNICATION],
   authors: ['michsk', 'kishanprmr'],
   actions: [
     getEmailAction,

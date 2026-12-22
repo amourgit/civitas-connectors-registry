@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { scrape } from './lib/actions/scrape';
 import { extract } from './lib/actions/extract';
 import { crawl } from './lib/actions/crawl';
@@ -25,12 +25,11 @@ import { FIRECRAWL_API_BASE_URL } from './lib/common/common';
 import { firecrawlAuth } from './lib/auth';
 
 
-export const firecrawl = createPiece({
+export const firecrawl = createConnector({
   displayName: 'Firecrawl',
   description: 'The context API to search, scrape, and interact with the web at scale.',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/firecrawl.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ["geekyme-fsmk", "geekyme", "arinmakk"],
   auth: firecrawlAuth,
   actions: [

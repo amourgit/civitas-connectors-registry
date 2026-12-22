@@ -12,7 +12,7 @@ export const createInvitationLinkAction = createAction({
   displayName: 'Create Invitation Link',
   description: 'Creates an invitation link that gives new members a role and groups.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates an invitation link; people who join through it get the given role ID and group IDs. Returns the link ID and its 6-character code. No email is sent. Not idempotent: each call creates another link.',
     idempotent: false,
   },

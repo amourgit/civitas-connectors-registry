@@ -16,7 +16,7 @@ export const xeroCreateRepeatingSalesInvoice = createAction({
   displayName: 'Create Repeating Sales Invoice',
   description: 'Creates a sales invoice that Xero repeats on a schedule.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Set up a recurring accounts-receivable (ACCREC) sales invoice template in Xero that auto-generates invoices on a weekly or monthly schedule. Pick this for subscriptions or retainers that bill a contact on a repeating cadence, not for a single invoice (use Create Invoice for that). Not idempotent: each call creates another recurring template; the schedule unit constrains which due-date types are valid.',
     idempotent: false,

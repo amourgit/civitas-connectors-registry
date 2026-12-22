@@ -12,7 +12,7 @@ export const getEstimateAction = createAction({
 	description: 'Gets one estimate by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one estimate with its lines, totals, status (TxnStatus) and SyncToken. Get the id from List Estimates or Create Estimate.',
 		idempotent: true,

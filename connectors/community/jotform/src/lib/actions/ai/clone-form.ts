@@ -12,7 +12,7 @@ export const cloneForm = createAction({
   displayName: 'Clone Form',
   description: 'Duplicate an existing form.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a copy of an existing form, including its questions and properties, and returns the new form ID. Not idempotent — each call creates another copy.',
     idempotent: false,

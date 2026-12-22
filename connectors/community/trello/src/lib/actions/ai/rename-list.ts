@@ -17,7 +17,7 @@ export const renameList = createAction({
   description: 'Rename a Trello list.',
   audience: 'ai',
   outputSchema: renameListActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames a Trello list identified by list_id. Obtain list_id from List Lists. Setting the same name again converges to the same list, so it is idempotent.',
     idempotent: true,

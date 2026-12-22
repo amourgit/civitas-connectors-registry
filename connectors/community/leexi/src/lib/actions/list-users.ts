@@ -12,7 +12,7 @@ export const listUsersAction = createAction({
   displayName: 'List Users',
   description: 'List the users of the Leexi workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Leexi workspace users (uuid, name, email, active, license, roles, team) one page at a time. Use it to resolve a person to the user UUID needed by Query Calls (owner / participating user filters) or Create Meeting Event. Read-only.',
     idempotent: true,

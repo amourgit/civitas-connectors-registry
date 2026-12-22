@@ -13,7 +13,7 @@ export const addSpaceLabelsAction = createAction({
 	description: 'Adds labels to a space.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds one or more labels (space categories), all with the same prefix, to a Confluence space identified by its key. Idempotent: adding a label that is already there leaves the labels unchanged.',
 		idempotent: true,

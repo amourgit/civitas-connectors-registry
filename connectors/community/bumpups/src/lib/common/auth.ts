@@ -1,8 +1,8 @@
-import { PieceAuth } from "@civitas/connector-sdk";
+import { ConnectorAuth } from "@civitas/connector-sdk";
 import { makeRequest } from "./client";
 import { HttpMethod } from "@civitas/connector-common";
 
-export const BumpupsAuth = PieceAuth.SecretText({
+export const BumpupsAuth = ConnectorAuth.SecretText({
     displayName: 'Bumpups API Key',
     description: `**Enter your Bumpups API Key.**
 ---

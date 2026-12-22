@@ -15,7 +15,7 @@ export const listSlideElements = createAction({
   displayName: 'List Slide Elements',
   description: 'List the elements on one slide with their position, size and text, in points.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List every element on one slide (including those inside groups) with its object ID, type, position and size in points, rotation, text, table size and cell texts, and parent group, plus the slide size. Pick this before placing, moving, resizing or styling elements, so you know where things are and which object IDs to pass; Get Presentation Outline is enough when you only need text and IDs across the whole deck. Read-only and idempotent.',
     idempotent: true,

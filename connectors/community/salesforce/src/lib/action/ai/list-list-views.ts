@@ -12,7 +12,7 @@ export const listListViews = createAction({
 	displayName: 'List List Views',
 	description: 'List the list views defined for an object.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the list views of one object (e.g. "My Open Opportunities" on Opportunity) with their ids. Pass an id to Get List View Metadata to see its columns and SOQL, or to Get List View Records to read its rows. Read-only; safe to retry.',
 		idempotent: true,

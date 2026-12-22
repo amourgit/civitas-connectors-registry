@@ -1,5 +1,5 @@
-import { createPiece } from "@civitas/connector-sdk";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from "@civitas/connector-sdk";
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from "@civitas/connector-common";
 import { Buffer } from 'buffer'; 
 
@@ -30,14 +30,13 @@ import { updatedDeal } from "./lib/triggers/updated_deal";
 import { dealEntersStage } from "./lib/triggers/deal_enters_stage";
 import { newNote } from "./lib/triggers/new_note";
 
-export const zendeskSell = createPiece({
+export const zendeskSell = createConnector({
   displayName: "Zendesk-sell",
   description: "Sales CRM for pipeline management, lead tracking, and contact organization.",
   auth: zendeskSellAuth,
-  minimumSupportedRelease: '0.3.61',
   logoUrl: "https://cdn.activepieces.com/pieces/zendesk-sell.png",
   authors: ['Pranith124', 'onyedikachi-david'], 
-  categories: [PieceCategory.SALES_AND_CRM], 
+  categories: [ConnectorCategory.SALES_AND_CRM], 
   actions: [
     createContact,
     createLead,

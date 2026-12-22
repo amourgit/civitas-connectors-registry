@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { AppConnectionType, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { CredentialType, ConnectorCategory } from '@civitas/connector-sdk';
 
 import { createContactAction } from './lib/actions/create-contact';
 import { createNewsletterAction } from './lib/actions/create-newsletter';
@@ -9,13 +9,12 @@ import { findCampaignListAction } from './lib/actions/find-campaign-list';
 import { findContactAction } from './lib/actions/find-contact';
 import { getresponseAuth } from './lib/common/auth';
 
-export const getresponse = createPiece({
+export const getresponse = createConnector({
   displayName: 'GetResponse',
   description:
     'Email marketing and automation platform for contacts, campaigns, and newsletters.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/getresponse.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ['veri5ied'],
   auth: getresponseAuth,
   actions: [
@@ -28,7 +27,7 @@ export const getresponse = createPiece({
       auth: getresponseAuth,
       baseUrl: () => 'https://api.getresponse.com/v3',
       authMapping: async (auth) => {
-        if (auth.type === AppConnectionType.OAUTH2) {
+        if (auth.type === CredentialType.OAUTH2) {
           return { Authorization: `Bearer ${auth.access_token}` };
         }
         return { 'X-Auth-Token': `api-key ${auth.props.apiKey}` };

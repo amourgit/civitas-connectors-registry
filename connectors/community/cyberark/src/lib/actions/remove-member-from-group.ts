@@ -12,7 +12,7 @@ export const removeMemberFromGroup = createAction({
   displayName: 'Remove Member from Group',
   description: 'Removes a specific user from a user group in the Vault',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Removes a member from a Vault user group, identified by group ID and member ID. Use to revoke a user\'s group-based permissions. Effectively idempotent: once removed, repeating the call has no further effect on the membership.',
     idempotent: true,
   },

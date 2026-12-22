@@ -11,7 +11,7 @@ export const getTrendingLinks = createAction({
   displayName: 'Get Trending Links',
   description: 'Get news links that are trending on the server.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns links (news articles and pages) currently shared the most on the connected server, with preview card details. Servers can disable trends, in which case the list is empty. Use offset to page. Read-only and safe to retry.',
     idempotent: true,

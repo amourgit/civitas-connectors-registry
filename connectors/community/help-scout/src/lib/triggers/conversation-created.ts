@@ -11,7 +11,7 @@ export const conversationCreated = createTrigger({
   classification: 'READ',
   displayName: 'Conversation Created',
   description: 'Triggers when a new conversation is started in a mailbox.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fires when a new conversation is created in the selected Help Scout mailbox (convo.created webhook event), representing a freshly opened support thread. Can optionally be narrowed to conversations assigned to a specific user.",
   },

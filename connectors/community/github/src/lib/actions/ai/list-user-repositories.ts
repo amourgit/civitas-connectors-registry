@@ -12,7 +12,7 @@ export const githubListUserRepositoriesAction = createAction({
   displayName: 'List User Repositories (Agent)',
   description: "Lists a specific user's public repositories.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the public repositories owned by a specific user (GET /users/{username}/repos). For the connected account's own repos (including private) use List My Repositories. Returns all pages. Read-only and idempotent.",
     idempotent: true,

@@ -12,7 +12,7 @@ export const stopTimerAction = createAction({
 	displayName: 'Stop Timer',
 	description: 'Stops your running timer in a workspace.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Stops the authenticated user's currently running timer on the given workspace by setting its end time to now. Use after Start Timer to finalize tracked work. Not idempotent in effect: if no timer is running there is nothing to stop, and the stopped time depends on when it is called.",
 		idempotent: false,

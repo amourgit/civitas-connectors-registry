@@ -12,7 +12,7 @@ export const getPostsByIdsAction = createAction({
   description: 'Gets several posts at once by their IDs.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the posts with the given IDs in one call; IDs the connected user cannot read are left out. Use Get Post for a single post.',
     idempotent: true,

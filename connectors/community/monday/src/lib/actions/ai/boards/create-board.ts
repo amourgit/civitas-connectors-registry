@@ -11,7 +11,7 @@ export const createBoardAction = createAction({
   displayName: 'Create Board',
   description: 'Creates a new board.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new monday.com board, optionally inside a workspace and folder or from a template. Use to start a new board; to copy an existing board with its structure or items use Duplicate Board instead. Each call creates another board, so retries duplicate.',
     idempotent: false,

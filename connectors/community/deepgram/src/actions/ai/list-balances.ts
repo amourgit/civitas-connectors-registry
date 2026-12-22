@@ -13,7 +13,7 @@ export const listBalancesAiAction = createAction({
   displayName: 'List Credit Balances',
   description: 'Lists the prepaid credit balances of a Deepgram project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every prepaid credit balance of a Deepgram project with its ID, amount and units; amounts in different units are never added up. Use before large batches to avoid out-of-credit errors, or to get a balance ID for deepgram_get_balance. Needs an admin or owner key. Read-only.',
     idempotent: true,

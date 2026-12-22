@@ -11,7 +11,7 @@ export const aiDeleteChangeTask = createAction({
   audience: 'ai',
   classification: 'DESTRUCTIVE',
   outputSchema: freshserviceSchemas.deleted,
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a task from a Freshservice change request by numeric change id and task id. Not idempotent — a repeat call on an already-deleted task returns a 404 error.',
     idempotent: false,

@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { LoopsApiError, loopsClient, LOOPS_BASE_URL } from './common/client';
 
-export const loopsAuth = PieceAuth.SecretText({
+export const loopsAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description:
     'Your Loops API key. Generate one at [Settings → API](https://app.loops.so/settings?page=api) in your Loops dashboard.',

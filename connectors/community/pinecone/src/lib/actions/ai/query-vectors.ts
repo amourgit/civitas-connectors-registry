@@ -14,7 +14,7 @@ export const pineconeQueryVectorsAction = createAction({
 	description: 'Finds the records most similar to a query vector or to a stored record.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Similarity search in a namespace of a vectors index: returns the Top K nearest records with scores. Query by a dense vector (optionally plus sparse values for hybrid search) or by the ID of a stored record; set exactly one of Query Vector or Query Vector ID. Optional metadata filter narrows matches.',
 		idempotent: true,

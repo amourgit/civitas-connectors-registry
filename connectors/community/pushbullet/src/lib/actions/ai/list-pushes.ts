@@ -12,7 +12,7 @@ export const aiListPushes = createAction({
   audience: 'ai',
   classification: 'SEARCH',
   outputSchema: pushbulletOutputSchemas.listPushes,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists pushes on the Pushbullet account (sent and received), newest first by modification time, one page at a time. Use it to find a push iden for Dismiss Push or Delete Push, or to read incoming notes and links. Only non-deleted pushes are returned. Set modifiedAfter (Unix seconds) to get only pushes changed since then, and pass the returned cursor to fetch the next page; an empty cursor means no more pages.',
     idempotent: true,

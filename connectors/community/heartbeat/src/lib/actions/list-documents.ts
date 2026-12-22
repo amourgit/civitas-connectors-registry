@@ -12,7 +12,7 @@ export const listDocumentsAction = createAction({
   displayName: 'List Documents',
   description: 'Lists the community documents, one page at a time.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists community documents (wiki pages) with ID, title and link, one page at a time. Use to find a document ID for Get Document; pass nextCursor as Starting After for the next page. hasMore can be true on an exactly full last page. Read-only and idempotent.',
     idempotent: true,
   },

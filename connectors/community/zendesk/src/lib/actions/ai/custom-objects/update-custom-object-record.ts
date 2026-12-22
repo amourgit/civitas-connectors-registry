@@ -13,7 +13,7 @@ export const zendeskUpdateCustomObjectRecord = createAction({
   description: 'Change fields on a custom object record.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates one custom object record by ID; only the given fields change. Set a field to null in Field Values to clear it. Record IDs come from List or Search Custom Object Records.',
     idempotent: true,

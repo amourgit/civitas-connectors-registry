@@ -15,7 +15,7 @@ export const findCustomersAction = createAction({
   displayName: 'Find Customers',
   description: 'Searches customers by email, phone, reference ID or creation date.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the Square Customer Directory by email, phone, reference ID and/or creation date and returns one page of matching customers with their IDs. Use it before Create Customer to avoid duplicates, or to get a customer ID for orders and payments. Square cannot search by name, and a customer created seconds ago may not be searchable yet. Read-only and safe to retry.',
     idempotent: true,

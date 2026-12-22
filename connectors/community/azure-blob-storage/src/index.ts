@@ -1,6 +1,6 @@
 import {
-  createPiece,
-  PieceAuth,
+  createConnector,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { listContainers } from './lib/actions/list-containers';
@@ -15,10 +15,9 @@ import { deleteContainer } from './lib/actions/delete-container';
 import { BlobServiceClient } from '@azure/storage-blob';
 import { azureBlobStorageAuth } from './lib/auth';
 
-export const azureBlobStorage = createPiece({
+export const azureBlobStorage = createConnector({
   displayName: 'Azure Blob Storage',
   auth: azureBlobStorageAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/azure-blob-storage.png',
   authors: ['Daniel-Klippa'],
   actions: [

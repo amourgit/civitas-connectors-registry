@@ -14,7 +14,7 @@ export const transitionRequestAction = createAction({
 	displayName: 'Transition Request',
 	description: 'Moves a request to another status, such as resolving it.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Run a workflow transition on a Jira Service Management request (for example resolve, escalate or cancel) and return the request with its new status. The transition must be available from the current status, so running it a second time fails. Transitions that close the request need a resolution. An optional comment is posted to the customer after the move.',
 		idempotent: false,

@@ -9,7 +9,7 @@ export const twilioSendSms = createAction({
   classification: 'WRITE',
   description: 'Send an SMS from one of your Twilio numbers.',
   audience: 'both',
-  aiMetadata: { description: 'Sends an SMS text message from a Twilio phone number to a recipient. Use to notify or message a person by text. Requires the destination number, message body, and a Twilio-owned sender number; sending costs money and delivers a separate message on every call, so it is not idempotent.', idempotent: false },
+  usageHints: { description: 'Sends an SMS text message from a Twilio phone number to a recipient. Use to notify or message a person by text. Requires the destination number, message body, and a Twilio-owned sender number; sending costs money and delivers a separate message on every call, so it is not idempotent.', idempotent: false },
   displayName: 'Send SMS',
   props: {
     from: twilioCommon.phoneNumberDropdown({

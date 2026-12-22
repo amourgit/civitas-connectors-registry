@@ -39,7 +39,7 @@ export const listTags = createAction({
   displayName: 'List Tags',
   description: 'Get every tag in your account.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists every tag in the account with its ID and name. Use it to find a tag ID before tagging or untagging subscribers, or before listing a tag's subscriptions. Takes no inputs; read-only and idempotent.",
     idempotent: true,
@@ -58,7 +58,7 @@ export const createTag = createAction({
   displayName: 'Create Tag',
   description: 'Create a tag.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new tag with the given name. Not idempotent — calling it again can create a duplicate, so check List Tags for an existing tag first.',
     idempotent: false,
@@ -101,7 +101,7 @@ export const tagSubscriber = createAction({
   displayName: 'Tag Subscriber',
   description: 'Add tags to a subscriber, creating the subscriber if new.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Applies one or more existing tags to a subscriber by email address (subscribing the email to the first tag and attaching the rest), optionally setting first name and custom fields; at least one tag is required. Effectively idempotent — re-applying the same tags converges to the same state.',
     idempotent: true,
@@ -171,7 +171,7 @@ export const removeTagFromSubscriberByEmail = createAction({
   displayName: 'Remove Tag From Subscriber By Email',
   description: 'Remove a tag from a subscriber found by email.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a single tag from a subscriber identified by email address. Use the By Id variant when the numeric subscriber ID is already known. Treated as non-idempotent — a retry may error once the tag is already removed, though the end state is the same.',
     idempotent: false,
@@ -213,7 +213,7 @@ export const removeTagFromSubscriberById = createAction({
   displayName: 'Remove Tag From Subscriber By ID',
   description: 'Remove a tag from a subscriber found by ID.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a single tag from a subscriber identified by numeric subscriber ID. Use the By Email variant when only an address is known. Treated as non-idempotent — a retry may error once the tag is already removed.',
     idempotent: false,
@@ -250,7 +250,7 @@ export const listSubscriptionsToATag = createAction({
   displayName: 'List Subscriptions To Tag',
   description: 'Get one page of subscribers with a tag.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the subscribers subscribed to a specific tag, with paging, sort order, and subscriber-state filtering. Use List Tags first to find the tag ID. Read-only and idempotent.',
     idempotent: true,

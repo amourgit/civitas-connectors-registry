@@ -12,7 +12,7 @@ export const listReviews = createAction({
   displayName: 'List Reviews',
   description: 'Lists the customer reviews of a location.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists customer reviews of a Google Business Profile location with reviewer, star rating (ONE to FIVE), comment, timestamps and any existing owner reply, plus the location average rating and total review count. Each review has a reviewId to pass to Get Review, Reply to Review or Delete Review Reply. Read-only and safe to repeat.',
     idempotent: true,

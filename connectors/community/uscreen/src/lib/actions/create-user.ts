@@ -1,6 +1,6 @@
 
 
-import { createAction, Property, DynamicPropsValue, PieceAuth } from "@civitas/connector-sdk";
+import { createAction, Property, DynamicPropsValue, ConnectorAuth } from "@civitas/connector-sdk";
 import { httpClient, HttpMethod } from "@civitas/connector-common";
 import { uscreenAuth } from "../common/auth";
 import { uscreenApiUrl, UscreenClient } from "../common/client"; 
@@ -21,7 +21,7 @@ export const createUser = createAction({
     displayName: 'Create User',
     description: "Creates a new user and optionally sends them a welcome email to your storefront.",
     audience: 'both',
-    aiMetadata: { description: 'Creates a new customer account on the Uscreen storefront from an email and name, optionally setting a password (omit to send an invite email) and arbitrary storefront-defined custom fields. Use to onboard a viewer or subscriber. Not idempotent: each call creates another account, so guard against duplicate emails.', idempotent: false },
+    usageHints: { description: 'Creates a new customer account on the Uscreen storefront from an email and name, optionally setting a password (omit to send an invite email) and arbitrary storefront-defined custom fields. Use to onboard a viewer or subscriber. Not idempotent: each call creates another account, so guard against duplicate emails.', idempotent: false },
 
     props: {
         email: Property.ShortText({

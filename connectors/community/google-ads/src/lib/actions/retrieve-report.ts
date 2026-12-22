@@ -24,7 +24,7 @@ export const retrieveReport = createAction({
   displayName: 'Retrieve Advertising Report',
   description: 'Performance metrics per campaign, ad group, ad, keyword, search term or account, over a date range',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get performance metrics (impressions, clicks, cost, conversions and more) for one Google Ads account, broken down by account, campaign, ad group, ad, keyword or search term over a date range, as flat rows keyed by GAQL field name. Use for reporting; to list records without metrics use Search records. Cost values are in micros; read-only and safe to retry.',
     idempotent: true,

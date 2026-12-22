@@ -10,7 +10,7 @@ export const createDocAction = createAction({
   displayName: 'Create Doc',
   description: 'Creates an empty monday doc in a workspace or in an item doc column.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create an empty monday.com doc either in a workspace (needs workspace ID and name) or inside a doc column on an item (needs item ID and doc column ID). Add content afterwards with Append Markdown to Doc; to create a doc with content in one step from HTML use Import Doc from HTML. Each call creates a new doc.',
     idempotent: false,

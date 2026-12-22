@@ -12,7 +12,7 @@ export const getTaskAiAction = createAction({
 	description: 'Retrieves a TickTick task by its project and task IDs.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetches one task in full (dates, tags, reminders, subtasks, assignee) by projectId and taskId. Get the ids from ticktick_list_tasks, ticktick_search_tasks or ticktick_get_project_data. Read-only.',
 		idempotent: true,

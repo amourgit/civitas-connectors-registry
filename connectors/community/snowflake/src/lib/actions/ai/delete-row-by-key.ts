@@ -12,7 +12,7 @@ export const deleteRowByKeyAction = createAction({
   displayName: 'Delete Row by Key',
   description: 'Delete the one row whose key column equals a value.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes the single row whose key column equals Key Value. Returns alreadyDeleted=true when no row matches (so a retry is harmless) and rolls back with an error if more than one row matches.',
     idempotent: true,

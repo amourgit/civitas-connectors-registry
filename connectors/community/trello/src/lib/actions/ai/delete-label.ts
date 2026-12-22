@@ -17,7 +17,7 @@ export const deleteLabel = createAction({
   description: 'Permanently delete a label from its board.',
   audience: 'ai',
   outputSchema: deleteLabelActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a label from its board, which also strips it from every card that carried it. This affects the whole board rather than one card, so use Remove Label From Card when the intent is to untag a single card. Resolve the label_id with List Board Labels first; deleting an already-deleted label errors rather than succeeding, so it is not idempotent.',
     idempotent: false,

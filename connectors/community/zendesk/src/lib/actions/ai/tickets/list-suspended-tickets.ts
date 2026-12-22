@@ -13,7 +13,7 @@ export const zendeskListSuspendedTickets = createAction({
   description: 'List incoming messages held as suspended tickets.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists suspended tickets: incoming emails Zendesk held back (suspected spam, suspended sender, unverified address) with the cause of each. Recover them with Recover Suspended Tickets. Requires an unrestricted agent.',
     idempotent: true,

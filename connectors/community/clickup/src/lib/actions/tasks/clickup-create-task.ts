@@ -20,7 +20,7 @@ export const clickupCreateTaskAi = createAction({
   classification: 'WRITE',
   description: 'Create a new task in a ClickUp workspace and list',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new top-level task in a ClickUp list, with optional status, priority, assignees, description, dates, time estimate, and custom fields. Pick this for a standalone task; for setting only the status of an existing task use Set Task Status, and to modify other fields of an existing task use Update Task. Each call creates a new task, so retries duplicate it.',
     idempotent: false,

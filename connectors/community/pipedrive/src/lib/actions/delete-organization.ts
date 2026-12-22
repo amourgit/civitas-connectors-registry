@@ -12,7 +12,7 @@ export const deleteOrganizationAction = createAction({
 	displayName: 'Delete Organization',
 	description: 'Deletes an organization.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes one organization by numeric ID. The organization is soft-deleted; Pipedrive purges it after 30 days and it cannot be restored via this piece. Not safe to retry blindly.',
 		idempotent: false,

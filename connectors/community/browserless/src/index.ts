@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory, createPiece } from '@civitas/connector-sdk';
+import { ConnectorCategory, createConnector } from '@civitas/connector-sdk';
 import { auditPagePerformance } from './lib/actions/ai/audit-page-performance';
 import { createPdf } from './lib/actions/ai/create-pdf';
 import { takeScreenshot } from './lib/actions/ai/take-screenshot';
@@ -21,11 +21,10 @@ import { unblockPage } from './lib/actions/unblock-page';
 import { browserlessAuth } from './lib/common/auth';
 import { browserlessApi } from './lib/common/client';
 
-export const browserless = createPiece({
+export const browserless = createConnector({
     displayName: 'Browserless',
-    minimumSupportedRelease: '0.88.2',
     logoUrl: 'https://cdn.activepieces.com/pieces/browserless.png',
-    categories: [PieceCategory.DEVELOPER_TOOLS],
+    categories: [ConnectorCategory.DEVELOPER_TOOLS],
     description: 'Browserless is a headless browser automation tool that allows you to scrape websites, take screenshots, and more.',
     authors: ['owuzo', 'onyedikachi-david'],
     auth: browserlessAuth,

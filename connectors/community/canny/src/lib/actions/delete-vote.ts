@@ -10,7 +10,7 @@ export const deleteVoteAction = createAction({
   displayName: 'Delete Vote',
   description: 'Removes a vote from a post for a given user.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Removes a specific user's vote from a Canny post. Use to retract support previously registered for a post. Requires the post ID and the voter Canny user ID. Idempotent: removing an already-absent vote leaves the post in the same state.",
     idempotent: true,

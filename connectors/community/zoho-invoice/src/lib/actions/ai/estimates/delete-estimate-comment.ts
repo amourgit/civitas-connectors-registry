@@ -13,7 +13,7 @@ export const deleteEstimateCommentAction = createAction({
 	description: 'Deletes a comment from an estimate.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one comment from an estimate. Use List Estimates for the estimate ID and List Estimate Comments for the comment ID. Cannot be undone.',
 		idempotent: false,

@@ -11,7 +11,7 @@ export const getProjectLanguagesAction = createAction({
   description: 'Gets the programming languages of a project repository with their share.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the programming languages detected in a GitLab project repository with the percentage of code in each, largest first. Empty for an empty repository.',
     idempotent: true,
   },

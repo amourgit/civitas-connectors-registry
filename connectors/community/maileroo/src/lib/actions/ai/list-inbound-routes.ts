@@ -13,7 +13,7 @@ export const mailerooListInboundRoutes = createAction({
   description: 'Lists a domain\'s inbound routes.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the inbound routing rules of a domain sorted by priority, 10 per page, with their match type, forward targets and flags. Supports a text search over description, recipient, header and expression. Get the domain_id from maileroo_list_domains. Requires an Account Key connection.',
     idempotent: true,
   },

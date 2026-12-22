@@ -13,7 +13,7 @@ export const findClient = createAction({
   displayName: 'Find Client',
   description: 'Find a client by name or status in a workspace.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists clients in a workspace, optionally filtered by name and active/archived status. Returns an array of clients. Read-only.',
     idempotent: true,

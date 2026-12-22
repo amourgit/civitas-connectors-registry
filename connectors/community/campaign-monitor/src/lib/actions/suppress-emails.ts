@@ -12,7 +12,7 @@ export const suppressEmailsAction = createAction({
   displayName: 'Add Emails to Suppression List',
   description: 'Stops a client from sending to the given email addresses.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one or more email addresses to a Campaign Monitor client suppression list, so no campaign from that client is sent to them; their subscriber records stay in place. Reverse with Remove Email from Suppression List. Idempotent: suppressing an address that is already suppressed changes nothing.',
     idempotent: true,

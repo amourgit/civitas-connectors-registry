@@ -15,7 +15,7 @@ export const deleteInvoiceCommentAction = createAction({
   description: 'Deletes a comment from a Zoho Books invoice.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes an invoice comment. It cannot be undone. The comment_id comes from List Invoice Comments or Add Invoice Comment.',
     idempotent: false,

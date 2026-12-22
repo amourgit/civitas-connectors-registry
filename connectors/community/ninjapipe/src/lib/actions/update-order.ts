@@ -13,7 +13,7 @@ export const updateOrder = createAction({
   displayName: 'Update Order',
   description: 'Updates a order. Fields left blank keep their value; use Clear Fields to empty them.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Update a NinjaPipe order by ID. Only filled fields change and Clear Fields empties fields. Re-running with the same input gives the same result.',
     idempotent: true,
   },

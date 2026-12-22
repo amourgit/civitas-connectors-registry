@@ -14,7 +14,7 @@ export const listTasksAction = createAction({
 	displayName: 'List Tasks',
 	description: 'Lists the tasks in a list, with optional filters.',
 	audience: 'human',
-	aiMetadata: { description: 'List the tasks in a given Microsoft To Do task list, paging through all results. Optionally narrow by a title substring and/or a status filter (not started, in progress, completed, waiting on others, deferred); with no filters it returns every task in the list. Use to enumerate or browse a list\'s contents. Read-only and idempotent. Requires a task list id.', idempotent: true },
+	usageHints: { description: 'List the tasks in a given Microsoft To Do task list, paging through all results. Optionally narrow by a title substring and/or a status filter (not started, in progress, completed, waiting on others, deferred); with no filters it returns every task in the list. Use to enumerate or browse a list\'s contents. Read-only and idempotent. Requires a task list id.', idempotent: true },
 	props: {
 		task_list_id: Property.Dropdown({
 			auth: microsoftToDoAuth,

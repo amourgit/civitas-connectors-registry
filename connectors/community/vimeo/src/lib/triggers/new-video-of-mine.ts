@@ -1,10 +1,10 @@
-import { PiecePropValueSchema, createTrigger, TriggerStrategy, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { ConnectorPropValueSchema, createTrigger, TriggerStrategy, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { vimeoAuth } from '../auth';
 import { apiRequest } from '../common';
 import { DedupeStrategy, Polling, pollingHelper, HttpMethod } from '@civitas/connector-common';
 import dayjs from 'dayjs';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof vimeoAuth>, object> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof vimeoAuth>, object> = {
   strategy: DedupeStrategy.TIMEBASED,
   async items({ auth, lastFetchEpochMS }) {
     const response = await apiRequest({
@@ -49,7 +49,7 @@ export const newVideoOfMine = createTrigger({
   classification: 'READ',
   displayName: 'New Video of Mine',
   description: 'Triggers when you add/upload a new video',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when the authenticated user uploads or adds a new video to their own Vimeo account. Polls the user\'s videos sorted by date and emits each newly added one.',
   },
   auth: vimeoAuth,

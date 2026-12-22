@@ -9,7 +9,7 @@ export const listUsers = createAction({
     displayName: 'List Users',
     description: 'Lists the users registered in the project\'s Auth system. Requires the Service Role Key.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description: "Lists users registered in the connected Supabase project's Auth system, paginated. Requires the Service Role Key. Use to look up or browse accounts before acting on a specific user. Read-only and idempotent.",
         idempotent: true,
     },

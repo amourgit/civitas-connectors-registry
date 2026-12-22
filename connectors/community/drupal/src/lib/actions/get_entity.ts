@@ -1,5 +1,5 @@
 import {
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
   Property,
   createAction,
 } from '@civitas/connector-sdk';
@@ -14,7 +14,7 @@ export const drupalGetEntityAction = createAction({
   displayName: 'Get Entity',
   description: 'Get one Drupal entity by its UUID.',
   audience: 'both',
-  aiMetadata: { description: 'Retrieves a single Drupal entity by its entity type, bundle, and UUID via JSON:API. Use when the exact UUID is known; to find entities by criteria use List Entities instead. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Retrieves a single Drupal entity by its entity type, bundle, and UUID via JSON:API. Use when the exact UUID is known; to find entities by criteria use List Entities instead. Read-only and idempotent.', idempotent: true },
   propertyGroups: [
     { key: 'item', display: 'section', label: 'Entity to Get', icon: 'tag', props: ['entity_type', 'entity_uuid'] },
   ],

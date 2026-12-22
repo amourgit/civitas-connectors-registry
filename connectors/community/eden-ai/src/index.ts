@@ -1,5 +1,5 @@
 
-    import { createPiece, PieceAuth } from "@civitas/connector-sdk";
+    import { createConnector, ConnectorAuth } from "@civitas/connector-sdk";
     import { generateTextAction } from './lib/actions/generate-text';
     import { summarizeTextAction } from './lib/actions/summarize-text';
     import { extractKeywordsAction } from './lib/actions/extract-keywords';
@@ -14,9 +14,9 @@
     import { imageGenerationAction } from './lib/actions/image-generation';
     import { textToSpeechAction } from './lib/actions/text-to-speech';
     import { HttpMethod, httpClient } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-    export const edenAiAuth = PieceAuth.SecretText({
+    export const edenAiAuth = ConnectorAuth.SecretText({
       displayName: 'Eden AI API Key',
       description: `You can obtain your API key from your [Eden AI dashboard](https://app.edenai.run/admin/api-settings/features-preferences).`,
       required: true,
@@ -43,14 +43,13 @@ import { PieceCategory } from '@civitas/connector-sdk';
       },
     });
 
-    export const edenAi = createPiece({
+    export const edenAi = createConnector({
       displayName: "Eden AI",
       auth: edenAiAuth,
-      minimumSupportedRelease: '0.88.2',
       logoUrl: "https://cdn.activepieces.com/pieces/eden-ai.png",
       authors: ["sparkybug"],
       description: "Eden AI is a platform that provides a range of AI services, including text generation, summarization, translation, and more.",
-      categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+      categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
       actions: [
         generateTextAction,
         summarizeTextAction,

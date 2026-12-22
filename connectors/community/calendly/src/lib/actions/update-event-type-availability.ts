@@ -11,7 +11,7 @@ export const updateEventTypeAvailabilityAction = createAction({
   displayName: 'Update Event Type Availability',
   description: 'Replaces the availability schedule of an event type.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replace the availability schedule of one Calendly event type. Rules REPLACES every existing rule, so first call Get Event Type Availability, change the rules you need and send back the full list. Each rule is {"type":"wday","wday":"monday","intervals":[{"from":"09:00","to":"17:00"}]} or {"type":"date","date":"2026-12-24","intervals":[]} (empty intervals = unavailable that day).',
     idempotent: true,

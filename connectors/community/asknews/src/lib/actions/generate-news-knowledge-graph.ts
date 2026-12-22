@@ -11,7 +11,7 @@ export const generateNewsKnowledgeGraph = createAction({
   description:
     'Map the people, places and groups in matching news and how they relate.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Builds a news knowledge graph of disambiguated entities and their relationships from articles matching a natural-language query, via the AskNews API. Choose this when an agent needs structured entity/relationship extraction (optionally a visualization like mermaid/svg) rather than raw article text. Computes a fresh graph on each call from current matching news; safe to repeat.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const countUserReportsAction = createAction({
   description: 'Counts the users an admin user report would list.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns how many users match the same filters as List User Reports, for sizing a report before paging through it. Needs permission to read users in the System Console.',
     idempotent: true,

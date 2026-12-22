@@ -1,10 +1,10 @@
 import {
-  PieceAuth,
+  ConnectorAuth,
   Property,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { performImapOperation } from './imap';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 const description = `Enter your email provider's IMAP settings. Their help pages list them.
 
@@ -14,7 +14,7 @@ const description = `Enter your email provider's IMAP settings. Their help pages
 3. Use host \`imap.gmail.com\`, port \`993\`, and turn on **Use TLS**.
 `;
 
-export const imapAuth = PieceAuth.CustomAuth({
+export const imapAuth = ConnectorAuth.CustomAuth({
   description: description,
   props: {
     host: Property.ShortText({
@@ -27,7 +27,7 @@ export const imapAuth = PieceAuth.CustomAuth({
       description: 'Usually your full email address.',
       required: true,
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       description: 'Your email password, or an App Password for Gmail.',
       required: true,
@@ -56,7 +56,7 @@ export const imapAuth = PieceAuth.CustomAuth({
     auth,
   }): Promise<{ valid: true } | { valid: false; error: string }> {
     try {
-      await performImapOperation({ type: AppConnectionType.CUSTOM_AUTH, props: auth }, async (imapClient) => {
+      await performImapOperation({ type: CredentialType.CUSTOM_AUTH, props: auth }, async (imapClient) => {
         await imapClient.noop();
       });
       return { valid: true };
@@ -70,4 +70,4 @@ export const imapAuth = PieceAuth.CustomAuth({
   required: true,
 });
 
-export type ImapAuth = AppConnectionValueForAuthProperty<typeof imapAuth>;
+export type ImapAuth = CredentialValueForAuthProperty<typeof imapAuth>;

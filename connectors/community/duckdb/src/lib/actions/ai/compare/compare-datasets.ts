@@ -11,7 +11,7 @@ export const duckdbCompareDatasets = createAction({
     'Diff two JSON arrays of rows by key columns into added, removed and changed rows.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Matches rows of two JSON arrays (an older "before" and a newer "after" snapshot) on the key columns and returns rows only in after (added), rows only in before (removed), and matched rows whose other values differ (changed, with the changed column names). Use to find what changed between two exports or syncs without writing SQL. Fails if a key repeats within one side; run duckdb_deduplicate_rows on that side first.',
     idempotent: true,

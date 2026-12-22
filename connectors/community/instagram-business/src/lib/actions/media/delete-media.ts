@@ -12,7 +12,7 @@ export const deleteMedia = createAction({
   displayName: 'Delete Media',
   description: 'Permanently delete one of your Instagram posts.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one Instagram post, story, reel or whole carousel album belonging to the connected account. Individual items inside a carousel cannot be deleted, only the album as a whole, and the deletion cannot be undone. Not idempotent, since deleting an already deleted post fails.',
     idempotent: false,

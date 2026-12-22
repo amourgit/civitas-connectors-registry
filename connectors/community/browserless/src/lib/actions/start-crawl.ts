@@ -20,7 +20,7 @@ export const startCrawl = createAction({
         { key: 'output', display: 'section', label: 'Output', icon: 'file', props: ['formats', 'onlyMainContent'] },
     ],
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Starts an asynchronous crawl that follows links from a start URL and scrapes each page (markdown by default), returning a crawl ID right away. Use for many pages of one site; for a single page use Smart Scrape, for just the URL list use Map Website URLs. Poll Get Crawl Results with the ID until status is completed. Each call starts a new billed crawl, so do not retry blindly.',
         idempotent: false,

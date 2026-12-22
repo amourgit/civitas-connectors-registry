@@ -13,7 +13,7 @@ export const zendeskListOrganizationFields = createAction({
   description: 'List the custom organization fields.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists custom organization fields with their keys, types and options, for organization_fields on Create Organization and Update Organization.',
     idempotent: true,

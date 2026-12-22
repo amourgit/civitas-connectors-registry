@@ -1,8 +1,8 @@
 import {
-  createPiece,
+  createConnector,
   OAuth2PropertyValue,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { youtubeNewVideoTrigger } from './lib/triggers/new-video.trigger';
 import { youtubeAuth } from './lib/common/auth';
 import { createCustomApiCallAction } from '@civitas/connector-common';
@@ -41,13 +41,12 @@ import { youtubeDownloadCaptionTrackAction } from './lib/actions/download-captio
 
 const youtubeApiBaseUrl = 'https://www.googleapis.com/youtube/v3';
 
-export const youtube = createPiece({
+export const youtube = createConnector({
   displayName: 'YouTube',
   description:
     'Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/youtube.png',
-  categories: [PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.CONTENT_AND_FILES],
   auth: youtubeAuth,
   authors: [
     'abaza738',

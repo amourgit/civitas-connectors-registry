@@ -5,17 +5,17 @@ describe('piece metadata', () => {
   const actions = Object.values(hunter.actions());
   const triggers = Object.values(hunter.triggers());
 
-  test('every action except Custom API Call has an outputSchema and aiMetadata', () => {
+  test('every action except Custom API Call has an outputSchema and usageHints', () => {
     for (const action of actions.filter((a) => a.name !== 'custom_api_call')) {
       expect(action.outputSchema, action.name).toBeDefined();
-      expect(action.aiMetadata?.description, action.name).toBeTruthy();
+      expect(action.usageHints?.description, action.name).toBeTruthy();
     }
   });
 
-  test('every trigger has an outputSchema and aiMetadata', () => {
+  test('every trigger has an outputSchema and usageHints', () => {
     for (const trigger of triggers) {
       expect(trigger.outputSchema, trigger.name).toBeDefined();
-      expect(trigger.aiMetadata?.description, trigger.name).toBeTruthy();
+      expect(trigger.usageHints?.description, trigger.name).toBeTruthy();
     }
   });
 

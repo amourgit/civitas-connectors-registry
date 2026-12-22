@@ -15,7 +15,7 @@ export const stripeSendInvoice = createAction({
   displayName: 'Send Invoice (Agent)',
   description: 'Email a finalized invoice to the customer.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Emails a finalized Stripe invoice to the customer. The invoice must already be finalized (use Finalize Invoice first). Not idempotent: each call sends the invoice email again.',
     idempotent: false,

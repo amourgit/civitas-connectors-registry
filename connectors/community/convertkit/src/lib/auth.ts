@@ -1,9 +1,9 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { CONVERTKIT_API_URL } from './common/constants';
 import { kitErrorStatus, kitHttp } from './common/http';
 
-export const convertkitAuth = PieceAuth.SecretText({
+export const convertkitAuth = ConnectorAuth.SecretText({
   displayName: 'API Secret',
   description:
     'Enter your API Secret key. In Kit, go to Settings > Developer, open the V3 Key section and copy the API Secret.',

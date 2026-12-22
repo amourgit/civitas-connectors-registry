@@ -11,7 +11,7 @@ export const getStatusContext = createAction({
   displayName: 'Get Status Thread',
   description: 'Get the ancestors and replies of a status.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the conversation thread around a status: its ancestors (the posts it replies to) and descendants (replies). Use it to read a whole discussion before replying; use Get Status for just the one post. Read-only and safe to retry.',
     idempotent: true,

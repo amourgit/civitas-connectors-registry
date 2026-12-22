@@ -11,7 +11,7 @@ export const createPagePhotoPostAction = createAction({
   displayName: 'Create Page Photo Post',
   description: 'Publishes a photo post on a Facebook Page from an image URL.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Publish a single photo to a Facebook Page from a publicly reachable image URL, with an optional caption. Returns both the photo ID and the post_id (PageID_PostID); use post_id for Get Post, Update Post and Delete Post. Use Create Multi-Photo Post for several images in one post. Not idempotent: each call creates a new post.',
     idempotent: false,

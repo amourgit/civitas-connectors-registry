@@ -11,7 +11,7 @@ export const findFormByTitle = createAction({
   displayName: 'Find Form by Title',
   description: 'Finds forms whose title contains the given text.',
   audience: 'both',
-  aiMetadata: { description: 'Searches the account\'s Fillout forms for those whose title contains the given text (case-insensitive partial match) and returns the matches. Use to resolve a form name to its form ID before calling response-fetching actions. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Searches the account\'s Fillout forms for those whose title contains the given text (case-insensitive partial match) and returns the matches. Use to resolve a form name to its form ID before calling response-fetching actions. Read-only and idempotent.', idempotent: true },
   outputSchema: findFormByTitleActionOutputSchema,
   props: {
     title: Property.ShortText({

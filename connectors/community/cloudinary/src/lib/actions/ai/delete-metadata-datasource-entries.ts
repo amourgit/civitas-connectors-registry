@@ -13,7 +13,7 @@ export const cloudinaryDeleteMetadataDatasourceEntries = createAction({
   description: 'Disables allowed values of an enum or set metadata field.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Soft-deletes allowed values of an enum or set metadata field by value external_id; they disappear from the field and can be brought back with Restore Metadata Datasource Values. Returns the remaining values.',
     idempotent: false,

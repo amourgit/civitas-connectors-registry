@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
 export const DUB_API_BASE = 'https://api.dub.co';
@@ -14,7 +14,7 @@ To obtain your Dub API key:
 > **Required scopes:** \`links.read\`, \`links.write\`, \`webhooks.write\` (for triggers)
 `;
 
-export const dubAuth = PieceAuth.SecretText({
+export const dubAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: authDescription,
   required: true,

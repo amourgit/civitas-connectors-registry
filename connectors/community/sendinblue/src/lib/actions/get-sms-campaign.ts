@@ -12,7 +12,7 @@ export const getSmsCampaign = createAction({
 	displayName: 'Get SMS Campaign',
 	description: 'Get the details of a single Brevo SMS campaign by id.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetches a single Brevo SMS campaign by its numeric id, including its status, content, recipient targeting and statistics. Returns found:false instead of failing when the campaign id does not exist, so it is safe to branch on. Read-only and idempotent.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const rotatePdfPages = createAction({
 	description: 'Rotate all or some pages of a PDF by 90, 180 or 270 degrees.',
 	audience: 'both',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Rotates the selected pages of a PDF (public URL or file) clockwise by 90, 180 or 270 degrees into a new PDF; leave pages empty to rotate every page. Page numbers start at 0 here. Costs 7 credits per page. Not idempotent: each call runs a new job and creates a new output.',
 		idempotent: false,

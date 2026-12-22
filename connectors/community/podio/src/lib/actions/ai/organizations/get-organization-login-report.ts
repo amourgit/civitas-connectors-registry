@@ -14,7 +14,7 @@ export const getOrganizationLoginReportAction = createAction({
   description: 'Gets the weekly total and active user counts of an organization.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists, per week counting back from last week, the total number of users in an organization and how many logged in. Requires organization admin rights. The organization id comes from List Organizations.',
     idempotent: true,

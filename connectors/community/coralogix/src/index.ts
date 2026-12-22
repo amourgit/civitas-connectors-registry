@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { coralogixAuth } from './lib/common/auth';
 import { sendLogs } from './lib/actions/send-logs';
 import { listIncidents } from './lib/actions/list-incidents';
@@ -13,10 +13,9 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 import { newAlertEvent } from './lib/triggers/new-alert-event';
 import { newIncident } from './lib/triggers/new-incident';
 
-export const coralogix = createPiece({
+export const coralogix = createConnector({
   displayName: 'Coralogix',
   auth: coralogixAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/coralogix.png',
   authors: ['sanket-a11y'],
   actions: [

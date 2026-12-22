@@ -13,7 +13,7 @@ export const cloudinaryGetResource = createAction({
   description: 'Gets the full details of one asset by its public ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the full details of one asset (URLs, format, size, dimensions, tags, context, structured metadata, derived versions) by resource type, delivery type and public ID. Use Get Resource by Asset ID when you hold the immutable asset_id instead. Fails with Not found when the asset does not exist.',
     idempotent: true,

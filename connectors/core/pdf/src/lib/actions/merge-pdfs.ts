@@ -8,7 +8,7 @@ export const mergePdfs = createAction({
   classification: 'READ',
   displayName: 'Merge PDFs',
   description: 'Merge two or more PDF files into one document.',
-  aiMetadata: { description: 'Concatenates two or more PDF files into one new PDF, keeping the order in which the files are listed. Use it to join separate documents; use Extract PDF Pages to pull out or resequence pages inside a single document, and Image to PDF first if a source is an image rather than a PDF. Requires at least 2 files and each filename must end in .pdf; the source files are never modified and repeating the call produces the same merged content, so idempotent.', idempotent: true },
+  usageHints: { description: 'Concatenates two or more PDF files into one new PDF, keeping the order in which the files are listed. Use it to join separate documents; use Extract PDF Pages to pull out or resequence pages inside a single document, and Image to PDF first if a source is an image rather than a PDF. Requires at least 2 files and each filename must end in .pdf; the source files are never modified and repeating the call produces the same merged content, so idempotent.', idempotent: true },
   outputSchema: mergePdfsActionOutputSchema,
   props: {
     pdfFiles: Property.Array({

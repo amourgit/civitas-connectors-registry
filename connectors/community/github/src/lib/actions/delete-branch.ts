@@ -14,7 +14,7 @@ export const githubDeleteBranchAction = createAction({
   displayName: 'Delete Branch',
   description: 'Permanently deletes a branch.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a branch (git ref under heads/) from a repository. Use to clean up a merged or stale branch. Effectively idempotent for the end state (the branch ends up gone), but a repeat call on an already-deleted branch returns a not-found error.',
     idempotent: false,

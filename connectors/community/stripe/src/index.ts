@@ -3,8 +3,8 @@ import {
   httpClient,
   HttpMethod,
 } from '@civitas/connector-common';
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { stripeCreateCustomer } from './lib/actions/create-customer';
 import { stripeCreateInvoice } from './lib/actions/create-invoice';
 import { stripeRetrieveCustomer } from './lib/actions/retrieve-customer';
@@ -117,7 +117,7 @@ import { stripeUpdateDispute } from './lib/actions/update-dispute';
 import { stripeCloseDispute } from './lib/actions/close-dispute';
 import { stripeCommon } from './lib/common';
 
-export const stripeAuth = PieceAuth.SecretText({
+export const stripeAuth = ConnectorAuth.SecretText({
   displayName: 'Secret API Key',
   required: true,
   description:
@@ -143,11 +143,10 @@ export const stripeAuth = PieceAuth.SecretText({
   },
 });
 
-export const stripe = createPiece({
+export const stripe = createConnector({
   displayName: 'Stripe',
   description: 'Online payment processing for internet businesses',
 
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/stripe.png',
   authors: [
     'lldiegon',
@@ -161,7 +160,7 @@ export const stripe = createPiece({
     'sanket-a11y',
     'ibrahim-abuznaid',
   ],
-  categories: [PieceCategory.COMMERCE, PieceCategory.PAYMENT_PROCESSING],
+  categories: [ConnectorCategory.COMMERCE, ConnectorCategory.PAYMENT_PROCESSING],
   auth: stripeAuth,
   actions: [
     stripeCreateCustomer,

@@ -1,11 +1,11 @@
 import { HttpError } from '@civitas/connector-common';
-import { AppConnectionType, PieceAuth, Property, tryCatch } from '@civitas/connector-sdk';
+import { CredentialType, ConnectorAuth, Property, tryCatch } from '@civitas/connector-sdk';
 import { pocketbaseClient } from './common/client';
 import type { PocketbaseAuthValue } from './common/types';
 
 const markdown = '\nProvide your PocketBase **host URL** and **superuser credentials**.\n\nFind your admin panel at `https://your-host/_/`.\n';
 
-export const pocketbaseAuth = PieceAuth.CustomAuth({
+export const pocketbaseAuth = ConnectorAuth.CustomAuth({
   required: true,
   description: markdown,
   props: {
@@ -19,7 +19,7 @@ export const pocketbaseAuth = PieceAuth.CustomAuth({
       description: 'The email address of your Pocketbase superuser',
       required: true,
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Superuser Password',
       description: 'The password of your Pocketbase superuser',
       required: true,
@@ -27,7 +27,7 @@ export const pocketbaseAuth = PieceAuth.CustomAuth({
   },
   validate: async ({ auth }) => {
     try {
-      const connection: PocketbaseAuthValue = { type: AppConnectionType.CUSTOM_AUTH, props: auth };
+      const connection: PocketbaseAuthValue = { type: CredentialType.CUSTOM_AUTH, props: auth };
       const host = pocketbaseClient.baseUrl({ auth: connection });
 
       try {

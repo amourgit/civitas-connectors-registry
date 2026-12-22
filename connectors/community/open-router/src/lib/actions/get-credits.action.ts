@@ -17,7 +17,7 @@ export const getCreditsAction = createAction({
   auth: openRouterAuth,
   displayName: 'Get Credits',
   description: "Gets this account's current API credit balance and total usage.",
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the total credits purchased and total credits used on this OpenRouter account. Call it before a large or batched job to confirm there is enough balance left; a low or exhausted balance makes every paid model generation fail. Safe to retry: read-only.",
     idempotent: true,

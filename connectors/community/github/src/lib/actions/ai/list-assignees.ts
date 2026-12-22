@@ -12,7 +12,7 @@ export const githubListAssigneesAction = createAction({
   displayName: 'List Assignees (Agent)',
   description: 'Lists users who can be assigned to issues in a repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the users assignable to issues and pull requests in a repository (GET /repos/{owner}/{repo}/assignees). Use to resolve valid logins for Add Assignees to Issue. Returns all pages. Read-only and idempotent.',
     idempotent: true,

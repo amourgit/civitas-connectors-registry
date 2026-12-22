@@ -2,7 +2,7 @@ import dayjs from 'dayjs';
 
 import { DedupeStrategy, Polling, QueryParams, pollingHelper } from '@civitas/connector-common';
 import {
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	Property,
 	StaticPropsValue,
 	TriggerStrategy,
@@ -38,7 +38,7 @@ const props = {
 };
 
 const polling: Polling<
-	AppConnectionValueForAuthProperty<typeof workdayAuth>,
+	CredentialValueForAuthProperty<typeof workdayAuth>,
 	StaticPropsValue<typeof props>
 > = {
 	strategy: DedupeStrategy.TIMEBASED,
@@ -98,7 +98,7 @@ export const newOrUpdatedBusinessObjectTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New/Updated Business Object',
 	description: 'Triggers when a Workday business object is created or updated.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Fires once per Workday business object created or changed since the last poll. With the SOAP source (the default, needs ISU credentials) it uses Workday's transaction log for Worker, Job Profile, Position, Job Requisition, or Evergreen Requisition. With the REST source it polls a module's Worker, Case, or Time Entry collection or a custom REST path, judging recency by a configurable date field (default lastFunctionallyUpdated) with optional JSON filters. Use when downstream work should run per record; use the batch variant to handle all changed records in one run.",
 	},

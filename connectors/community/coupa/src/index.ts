@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { addFileAttachment } from './lib/actions/add-file-attachment';
 import { cancelPurchaseOrder } from './lib/actions/cancel-purchase-order';
 import { closePurchaseOrder } from './lib/actions/close-purchase-order';
@@ -18,13 +18,12 @@ import { CoupaClient } from './lib/common/client';
 import { normalizeInstanceUrl } from './lib/common/utils';
 import { newOrUpdatedObject } from './lib/triggers/new-or-updated-object';
 
-export const coupa = createPiece({
+export const coupa = createConnector({
   displayName: 'Coupa',
   description:
     'Business spend management — automate procurement, approvals, purchase orders, and ERP integrations with the Coupa Core API.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/coupa.png',
-  categories: [PieceCategory.ACCOUNTING],
+  categories: [ConnectorCategory.ACCOUNTING],
   authors: ['maurivan'],
   auth: coupaAuth,
   actions: [

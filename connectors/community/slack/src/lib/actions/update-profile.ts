@@ -11,7 +11,7 @@ export const updateProfileAction = createAction({
   displayName: 'Update Profile',
   description: 'Updates name, email or title. Needs a user token.',
   audience: 'human',
-  aiMetadata: { description: "Update basic profile fields (first name, last name, email) for the authenticated user, or for another user when an admin specifies a user ID; requires a user token. Setting the same values again is idempotent. Note that changing the email triggers Slack notification emails to both addresses, and editing another user is admin-only on paid teams.", idempotent: true },
+  usageHints: { description: "Update basic profile fields (first name, last name, email) for the authenticated user, or for another user when an admin specifies a user ID; requires a user token. Setting the same values again is idempotent. Note that changing the email triggers Slack notification emails to both addresses, and editing another user is admin-only on paid teams.", idempotent: true },
   outputSchema: updateProfileActionOutputSchema,
   propertyGroups: [
     {

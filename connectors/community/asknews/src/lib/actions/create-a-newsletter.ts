@@ -14,7 +14,7 @@ export const createANewsletter = createAction({
   displayName: 'Create Newsletter',
   description: 'Set up a newsletter that AI writes and emails on a schedule.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new automated AskNews newsletter that recurrently generates and emails AI-written news digests on a cron schedule, defined by a natural-language query. Choose this to set up a recurring news email; requires a name, query, cron expression, model, and sender, plus a Resend API key to actually send. Not idempotent — each call creates a separate newsletter.',
     idempotent: false,

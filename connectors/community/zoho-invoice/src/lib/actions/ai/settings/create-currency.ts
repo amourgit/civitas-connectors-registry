@@ -14,7 +14,7 @@ export const createCurrencyAction = createAction({
 	description: 'Adds a currency to a Zoho Invoice organization.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a foreign currency to the organization so it can be used on invoices and contacts. Needs the Admin role. Not idempotent: a currency code that already exists is rejected.',
 		idempotent: false,

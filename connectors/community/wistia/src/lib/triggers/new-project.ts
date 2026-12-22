@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -7,7 +7,7 @@ import { DedupeStrategy, HttpMethod, Polling, pollingHelper } from '@civitas/con
 import { wistiaAuth } from '../../';
 import { flattenProject, wistiaApiCall, WistiaProject } from '../common';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof wistiaAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof wistiaAuth>, Record<string, never>> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ auth }) => {
     const response = await wistiaApiCall<WistiaProject[]>({
@@ -32,7 +32,7 @@ export const newProjectTrigger = createTrigger({
   name: 'new_project',
   displayName: 'New Project',
   description: 'Triggers when a new project is created in your account.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new project is created in the Wistia account. Represents a newly added media container, detected by polling for recently created projects.',
   },

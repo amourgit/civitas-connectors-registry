@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { dripAddSubscriberToCampaign } from './lib/actions/add-subscriber-to-campaign.action';
 import { dripApplyTagToSubscriber } from './lib/actions/apply-tag-to-subscriber.action';
 import { batchUpsertSubscribersAction } from './lib/actions/batch-upsert-subscribers.action';
@@ -48,13 +48,12 @@ import { dripTagRemovedEvent } from './lib/trigger/tag-removed.trigger';
 import { dripAuth } from './lib/auth';
 import { dripApi } from './lib/common/client';
 
-export const drip = createPiece({
+export const drip = createConnector({
   displayName: 'Drip',
   description: 'Email and SMS marketing automation for e-commerce',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/drip.png',
   authors: ['kishanprmr', 'MoShizzle', 'AbdulTheActivePiecer', 'khaledmashaly', 'abuaboud'],
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   auth: dripAuth,
   actions: [
     dripApplyTagToSubscriber,

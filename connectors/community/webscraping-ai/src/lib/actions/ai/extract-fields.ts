@@ -13,7 +13,7 @@ export const extractFieldsAction = createAction({
 	description: 'Extracts named fields from a web page using an LLM.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetches a web page and has an LLM extract the requested fields, returned in result keyed by field name (null when the page lacks one). Use it for several structured values in one call; use Ask a Question for a single free-text answer. Read-only on the target site.',
 		idempotent: true,

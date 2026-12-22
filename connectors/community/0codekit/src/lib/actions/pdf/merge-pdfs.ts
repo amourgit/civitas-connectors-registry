@@ -11,7 +11,7 @@ export const mergePdfsAction = createAction({
     displayName: 'Merges multiple PDFs',
     description: 'Combine several PDF files into one, in the order you list them.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Combine two or more PDFs into a single PDF file, in list order. Each entry takes a PDF file or public URL and optional page ranges such as "1-3,5" (^1 means the last page). Creates a new file on every call.',
         idempotent: false,

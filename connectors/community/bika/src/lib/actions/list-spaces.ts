@@ -10,7 +10,7 @@ export const listSpacesAction = createAction({
   displayName: 'List Spaces',
   description: 'Lists the Bika spaces this account belongs to.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Bika.ai spaces the connected token can reach, with each space ID, name and plan. Start here to get the space ID that List Databases and every record action need. Read-only; costs one API request.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const createCollectionAction = createAction({
   description: 'Create a new collection in a database.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates an empty collection. On MongoDB 7.0 and later, creating a collection that already exists succeeds without changing it; older servers return an error. Inserting into a missing collection also creates it, so this is only needed for an empty one.',
     idempotent: true,
   },

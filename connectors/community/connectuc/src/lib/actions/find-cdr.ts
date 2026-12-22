@@ -10,7 +10,7 @@ export const findCdrAction = createAction({
     displayName: 'Find Call Record',
     description: "Find a call's detail record by its original call ID.",
     audience: 'both',
-    aiMetadata: { description: 'Looks up a single Call Detail Record (CDR) for the authenticated user by its original call ID (origCallid). Use when an agent has a call ID and needs that call\'s details, such as before updating its notes. Idempotent: it is a read-only lookup that does not modify anything.', idempotent: true },
+    usageHints: { description: 'Looks up a single Call Detail Record (CDR) for the authenticated user by its original call ID (origCallid). Use when an agent has a call ID and needs that call\'s details, such as before updating its notes. Idempotent: it is a read-only lookup that does not modify anything.', idempotent: true },
     props: {
         origCallid: Property.ShortText({
             displayName: 'Original Call ID',

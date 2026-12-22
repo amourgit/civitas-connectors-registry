@@ -14,7 +14,7 @@ export const listCompatibleHubContentTypesAction = createAction({
   description: 'Lists the Content Type Hub content types that can be added to a SharePoint site.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the content types published in the Content Type Hub that can be added to a site, one page at a time. Pass a returned ID to Add Hub Content Type to Site; use List Compatible Hub Content Types for List for a list.',
     idempotent: true,

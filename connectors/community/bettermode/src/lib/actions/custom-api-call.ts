@@ -96,7 +96,7 @@ export const bettermodeCustomApiCall = createAction({
   audience: 'human',
   classification: 'WRITE',
   outputSchema: customApiCallOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends any GraphQL request to the Bettermode API of the connection region (https://api.bettermode.com or https://api.bettermode.de) with a token from the connection sign-in, for operations the other actions do not cover. Returns the status, headers and body. Can change data depending on the query.',
     idempotent: false,

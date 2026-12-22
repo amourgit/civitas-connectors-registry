@@ -13,7 +13,7 @@ export const updateAttachableAction = createAction({
 	description: 'Changes the note, file name or linked record of an attachment or note.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes the fields you set on one attachable and keeps the rest: it reads the current attachable, merges your changes and sends the whole record back. Setting Linked Entity Type and ID replaces all existing links with that one record; pass AttachableRef in Additional Fields to keep several. The file content cannot be changed; upload a new one with Upload Attachable. Get the id from List Attachables.',
 		idempotent: true,

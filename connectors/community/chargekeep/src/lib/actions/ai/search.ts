@@ -20,7 +20,7 @@ export const searchContacts = createAction({
   displayName: 'Search Contacts',
   description: 'Find contacts by name, email or phone.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Searches ChargeKeep/Sperse CRM contacts by a phrase (name, email or phone fragment) and returns up to limit matches (default 20, max 100) with contactId, name, email and city. Not paginated: when mayHaveMore is true, use a more specific phrase. Use Get Contact Details with the contactId for the full record. Read-only.',
     idempotent: true,
   },
@@ -46,7 +46,7 @@ export const listProducts = createAction({
   displayName: 'Find Products',
   description: 'Find products by name or SKU.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists ChargeKeep/Sperse CRM products whose name or SKU matches an optional phrase, up to limit (default 20, max 100), with productId, SKU (code), type and payment options (priceOptionId, unit, price). Leave phrase empty to list products. Not paginated: when mayHaveMore is true, use a more specific phrase. Use the SKU as productCode in invoices and subscriptions. Read-only.',
     idempotent: true,
   },
@@ -70,7 +70,7 @@ export const listContactGroups = createAction({
   displayName: 'List Contact Groups',
   description: 'List the contact groups (Client, Partner, ...) of the account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the contact groups configured in ChargeKeep/Sperse CRM as {id, name} pairs (e.g. C Client, P Partner, V Vendor). Read-only.',
     idempotent: true,
   },

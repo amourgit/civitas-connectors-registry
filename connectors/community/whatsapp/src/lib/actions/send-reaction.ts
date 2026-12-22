@@ -13,7 +13,7 @@ export const sendReaction = createAction({
 	displayName: 'Send Reaction',
 	description: 'Reacts to a message with an emoji, or removes an existing reaction.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds an emoji reaction to a specific WhatsApp message, or removes the reaction when the emoji is left empty. Choose this over Send Message to acknowledge a message without sending a new bubble. The target must be a message from the last 30 days that is not itself a reaction. Idempotent — reacting again with the same emoji leaves the same single reaction in place.',
 		idempotent: true,

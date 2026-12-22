@@ -11,7 +11,7 @@ export const aiCreateOpportunity = createAction({
   displayName: 'Create Opportunity',
   description: 'Creates an opportunity.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a new Capsule CRM opportunity (deal) for a party and returns it with its id. Party ID comes from Search Contacts, Milestone ID from List Milestones. Amount and Currency must be given together. If Party ID is a person who belongs to an organisation, Capsule saves the organisation as the opportunity party (check party in the result). Capsule needs an owner and/or team; leave Owner User ID empty to let Capsule apply its default (assumed to be the connected user, unverified). Not idempotent: each call creates another opportunity.',
     idempotent: false,
   },

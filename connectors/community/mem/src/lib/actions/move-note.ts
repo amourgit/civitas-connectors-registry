@@ -11,7 +11,7 @@ export const moveNoteAction = createAction({
   displayName: 'Move Note',
   description: 'Move a note from one collection to another.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Moves a Mem note from a source collection to a target collection: adds it to the target, then removes it from the source. Note and collection content are unchanged.',
     idempotent: false,
   },

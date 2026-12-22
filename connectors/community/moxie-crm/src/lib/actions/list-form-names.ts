@@ -12,7 +12,7 @@ export const moxieListFormNamesAction = createAction({
   displayName: 'List Form Names',
   description: 'List the names of the lead and discovery forms.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the names of the lead and discovery forms in the Moxie workspace. Use to pick a valid form name before Submit Lead Form. Read-only and idempotent.',
     idempotent: true,

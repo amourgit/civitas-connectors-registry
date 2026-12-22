@@ -12,7 +12,7 @@ export const aiCloseOpportunityAction = createAction({
   displayName: 'Close Opportunity',
   description: 'Closes an opportunity as won or lost.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Closes an open Dynamics 365 opportunity as won or lost with a closing subject, optional actual revenue and status reason (won 3; lost 4 Canceled or 5 Out-Sold). Not idempotent: a closed opportunity cannot be closed again.',
     idempotent: false,

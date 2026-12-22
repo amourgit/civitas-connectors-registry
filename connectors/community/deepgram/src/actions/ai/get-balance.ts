@@ -14,7 +14,7 @@ export const getBalanceAction = createAction({
   displayName: 'Get Credit Balance by ID',
   description: 'Gets one prepaid credit balance of a Deepgram project by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one prepaid credit balance of a Deepgram project by its balance ID, with amount and units. Get the ID from deepgram_list_balances, which already returns every balance. Needs an admin or owner key. Read-only.',
     idempotent: true,

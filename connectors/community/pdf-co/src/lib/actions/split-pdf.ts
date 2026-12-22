@@ -13,7 +13,7 @@ export const splitPdf = createAction({
 	description: 'Split a PDF into several PDFs by page ranges.',
 	audience: 'both',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Splits a PDF (public URL or file) into several PDFs by page ranges and returns one temporary link per part, optionally saving each part as a file. Page numbers start at 1 here (e.g. "1-2,3-"); "*" makes one file per page. Costs 2 credits per page. Not idempotent: each call runs a new job and creates new outputs.',
 		idempotent: false,

@@ -13,7 +13,7 @@ export const deletePageCustomCodeAction = createAction({
 	description: 'Removes all scripts this app applied to a page.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes every script this app applied to a page. The scripts stay registered on the site and can be applied again with Upsert Page Custom Code; to remove only some scripts, use Upsert Page Custom Code without them. Get the page id from List Pages.',
 		idempotent: false,

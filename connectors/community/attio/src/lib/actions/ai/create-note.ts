@@ -13,7 +13,7 @@ export const attioCreateNoteAction = createAction({
 	description: 'Creates a note on a record.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a note on a record, in plain text or markdown, optionally linked to a meeting. Not idempotent: each call adds a new note.',
 		idempotent: false,
 	},

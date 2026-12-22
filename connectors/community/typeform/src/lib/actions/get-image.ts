@@ -11,7 +11,7 @@ export const getImageAction = createAction({
   displayName: 'Get Image',
   description: 'Gets an image with its link and details.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get one Typeform image by ID with its file name, media type, width, height and link (src). Read-only.',
     idempotent: true,

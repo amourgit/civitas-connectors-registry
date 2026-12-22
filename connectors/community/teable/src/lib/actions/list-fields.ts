@@ -11,7 +11,7 @@ export const listFieldsAction = createAction({
   displayName: 'List Fields',
   description: 'Lists all fields of a table.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns every field of a Teable table, with its ID, name, type, and select options. Read-only.',
     idempotent: true,

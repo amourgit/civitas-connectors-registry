@@ -13,7 +13,7 @@ export const listDisqualificationReasons = createAction({
   displayName: 'List Disqualification Reasons',
   description: 'Lists the disqualification reasons set up in the account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'List the disqualification reasons of the Workable account with ID and name. Use the ID as Reason ID in Disqualify Candidate. Read-only.',
     idempotent: true,
   },

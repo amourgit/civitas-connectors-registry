@@ -11,7 +11,7 @@ export const githubCreateIssueAction = createAction({
   displayName: 'Create Issue',
   description: 'Opens a new issue in a repository.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Opens a new issue in a GitHub repository with a title and optional body, labels, and assignees. Use to file a bug, task, or request in a specified repo. Not idempotent: each call creates a separate issue even with identical input.',
     idempotent: false,

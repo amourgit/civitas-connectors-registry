@@ -1,7 +1,7 @@
 import { HttpError } from '@civitas/connector-common';
-import { AppConnectionType, AuthValidationServerContext, createMockActionContext, InputPropertyMap, Store } from '@civitas/connector-sdk';
+import { CredentialType, ServerContext, createMockActionContext, InputPropertyMap, Store } from '@civitas/connector-sdk';
 
-export const TEST_AUTH = { type: AppConnectionType.SECRET_TEXT, secret_text: ' folk_key ' } as const;
+export const TEST_AUTH = { type: CredentialType.SECRET_TEXT, secret_text: ' folk_key ' } as const;
 
 export function runAction({ action, propsValue }: { action: { run: unknown }; propsValue: Record<string, unknown> }): Promise<unknown> {
   const base = createMockActionContext<InputPropertyMap>({ propsValue: {} });
@@ -12,7 +12,7 @@ export function runAction({ action, propsValue }: { action: { run: unknown }; pr
   return Reflect.apply(run, action, [{ ...base, propsValue, auth: TEST_AUTH }]);
 }
 
-export function serverContext(): AuthValidationServerContext {
+export function serverContext(): ServerContext {
   const { apiUrl, publicUrl } = createMockActionContext<InputPropertyMap>({ propsValue: {} }).server;
   return { apiUrl, publicUrl, mintOidcToken: async () => 'token' };
 }

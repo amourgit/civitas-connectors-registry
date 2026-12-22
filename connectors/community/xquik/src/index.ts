@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { getTrends } from './lib/actions/get-trends';
 import { getTweet } from './lib/actions/get-tweet';
 import { getUserTweets } from './lib/actions/get-user-tweets';
@@ -10,15 +10,14 @@ import { searchUsers } from './lib/actions/search-users';
 import { xquikAuth } from './lib/auth';
 import { xquikCommon } from './lib/common';
 
-export const xquik = createPiece({
+export const xquik = createConnector({
   displayName: 'Xquik',
   description:
     'Search public X/Twitter posts, users, timelines, and trends for automation workflows.',
   auth: xquikAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/xquik.png',
   authors: ['kriptoburak'],
-  categories: [PieceCategory.BUSINESS_INTELLIGENCE, PieceCategory.MARKETING],
+  categories: [ConnectorCategory.BUSINESS_INTELLIGENCE, ConnectorCategory.MARKETING],
   actions: [
     searchTweets,
     getTweet,

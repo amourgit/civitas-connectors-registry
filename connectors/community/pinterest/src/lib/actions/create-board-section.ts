@@ -12,7 +12,7 @@ export const createBoardSection = createAction({
   displayName: 'Create Board Section',
   description: 'Add a section to a board.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a named section inside an existing board and returns the new section id. Use it to group Pins within a board before creating Pins into that section. Check List Board Sections first: Pinterest allows two sections with the same name, so each call adds another section rather than reusing one, which makes this not idempotent.',
     idempotent: false,

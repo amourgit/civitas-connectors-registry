@@ -13,7 +13,7 @@ export const createBudgetExpense = createAction({
   displayName: 'Create Budget Expense',
   description: 'Records an expense against a budget.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Record one expense (description, amount, optional category and date) against a NinjaPipe budget by budget ID; the budget spent and remaining amounts update. Not idempotent: each call adds another expense.',
     idempotent: false,
   },

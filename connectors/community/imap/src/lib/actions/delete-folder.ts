@@ -15,7 +15,7 @@ export const deleteFolder = createAction({
   displayName: 'Delete Folder',
   description: 'Permanently deletes a folder and the emails in it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes an IMAP folder. On most servers every message inside is destroyed; on Gmail only the label is removed. Refuses INBOX, folders that have child folders, and any folder with a special-use role (Trash, Sent, Drafts, Junk, Archive, All), including roles guessed from the folder name. Not idempotent: a repeat call fails because the folder is gone.',
     idempotent: false,

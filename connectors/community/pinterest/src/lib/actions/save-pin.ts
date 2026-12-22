@@ -12,7 +12,7 @@ export const savePin = createAction({
   displayName: 'Save Pin',
   description: 'Save an existing Pin onto a board owned by the account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Saves an existing Pin, including any public Pin created by someone else, onto a board the connected account owns. Use this to repin curated content; use Create Pin instead to publish new media the account owns. Requires the source pin id and the destination board id, and optionally a section on that board. Saving the same Pin again creates another copy, so it is not idempotent.',
     idempotent: false,

@@ -62,7 +62,7 @@ export function context(propsValue: Record<string, unknown>) {
 }
 
 export function contextWithStore({ propsValue, store }: { propsValue: Record<string, unknown>; store: ReturnType<typeof memoryStore> }) {
-  return { auth: connection(), propsValue, store, files: {}, server: { apiUrl: '', publicUrl: '', token: '' }, isRepublish: false };
+  return { auth: connection(), propsValue, store, files: {}, server: { apiUrl: '', publicUrl: '', token: '' }, isResubscribe: false };
 }
 
 export type SeenRequest = {

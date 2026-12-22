@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { addCommentReactionAction, listCommentReactionsAction, removeCommentReactionAction } from './lib/actions/comment-reactions';
 import { deleteCommentAction } from './lib/actions/delete-comment';
 import { exportNodeImagesAction } from './lib/actions/export-node-images';
@@ -16,12 +16,11 @@ import { figmaAuth } from './lib/auth';
 import { figmaClient } from './lib/common/client';
 import { fileDeletedTrigger, fileUpdatedTrigger, libraryPublishedTrigger, newCommentTrigger, newFileVersionTrigger } from './lib/triggers/figma-triggers';
 
-export const figma = createPiece({
+export const figma = createConnector({
   displayName: 'Figma',
   description: 'Collaborative interface design tool',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/figma.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ['kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'OdaiAhmed99'],
   auth: figmaAuth,
   actions: [

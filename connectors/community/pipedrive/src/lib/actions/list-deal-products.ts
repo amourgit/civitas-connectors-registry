@@ -12,7 +12,7 @@ export const listDealProductsAction = createAction({
 	displayName: 'List Deal Products',
 	description: 'Lists the products attached to a deal.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one page of the product lines attached to a deal, with price, quantity and discount; pass next_cursor back as Cursor for the next page. Each row\'s id is the attachment ID that Remove Product From Deal needs, which differs from its product_id. Read-only and safe to retry.',
 		idempotent: true,

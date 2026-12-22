@@ -13,7 +13,7 @@ export const createRefundReceiptAction = createAction({
 	description: 'Creates a refund receipt.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a refund receipt, money paid back to a customer immediately (use Create Credit Memo for a credit against future invoices instead). Needs at least one line and the account the refund is paid from (from List Accounts); the customer id comes from List Customers. Not idempotent: each call records a new refund.',
 		idempotent: false,

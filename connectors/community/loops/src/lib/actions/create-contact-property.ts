@@ -11,7 +11,7 @@ export const createContactProperty = createAction({
   description: 'Creates a custom contact property in Loops.',
   audience: 'both',
   outputSchema: loopsSchemas.success,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a custom contact property in Loops with a camelCase name and a type of string, number, boolean or date. Check list_contact_properties first: creating a name that already exists fails. Not idempotent.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const attioUpdateNoteAction = createAction({
 	description: 'Updates the title or content of a note.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Updates only the supplied fields of a note. Content replaces the existing body.',
 		idempotent: true,
 	},

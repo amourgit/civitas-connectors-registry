@@ -13,7 +13,7 @@ export const pineconeRetrieveAssistantContextAction = createAction({
 	description: 'Gets the file snippets most relevant to a query, without generating an answer.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Returns the snippets from an assistant's files most relevant to a query (or to a conversation), with file references and scores, without asking a model to answer. Set exactly one of Query or Messages.",
 		idempotent: true,

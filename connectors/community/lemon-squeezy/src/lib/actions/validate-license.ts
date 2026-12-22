@@ -10,7 +10,7 @@ export const validateLicense = createAction({
   description: 'Check whether a license key is valid, without activating it.',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Checks a Lemon Squeezy license key string (and optionally one activation instance ID) with the License API and returns valid true/false, the reason when invalid, its status, activation limit and usage, expiry, and the product and customer it belongs to. Does not activate the key or use up an activation, and the key itself is not returned. Use when a customer sends a key and you need to confirm it before granting access or support. Idempotent.',
     idempotent: true,

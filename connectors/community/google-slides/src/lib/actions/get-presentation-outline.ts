@@ -14,7 +14,7 @@ export const getPresentationOutline = createAction({
   displayName: 'Get Presentation Outline',
   description: "Get each slide's number, object ID, title, text and speaker notes.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read a compact outline of a Google Slides presentation: for every slide its number, object ID, layout, title, all text (including grouped shapes and table cells), speaker notes, and the object IDs of its elements. Pick this to summarise a deck or to find the slide and element object IDs other Slides actions need; use List Slide Elements for positions and sizes, and Get Presentation only when you need raw element detail. Read-only and idempotent.',
     idempotent: true,

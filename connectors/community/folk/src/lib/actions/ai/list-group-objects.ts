@@ -14,7 +14,7 @@ export const listGroupObjects = createAction({
   audience: 'ai',
   classification: 'SEARCH',
   outputSchema: folkOutputSchemas.objects,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists objects of one type (for example Deals) in a Folk group, one page at a time with hasMore and nextCursor. Optional Name Contains and Extra Filters, e.g. {"field": "customFieldValues.Status", "operator": "in", "value": "Qualified"}. Read-only.',
     idempotent: true,

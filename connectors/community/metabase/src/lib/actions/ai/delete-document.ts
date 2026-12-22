@@ -12,7 +12,7 @@ export const deleteDocumentAction = createAction({
   description: 'Permanently delete a document.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a document (it is moved to the trash first, as Metabase requires). To only move it to the trash (recoverable), use Update Document with Archived = Yes.',
     idempotent: false,

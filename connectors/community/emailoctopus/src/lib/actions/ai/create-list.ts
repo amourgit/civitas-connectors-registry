@@ -12,7 +12,7 @@ export const createListAiAction = createAction({
 	description: 'Creates a new mailing list.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new EmailOctopus mailing list and returns it with its ID. Each call makes a new list, even when the name matches an existing one; check List Lists first to avoid duplicates.',
 		idempotent: false,

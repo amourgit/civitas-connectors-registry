@@ -13,7 +13,7 @@ export const deleteIssueAction = createAction({
   displayName: 'Delete Issue',
   description: 'Permanently deletes an issue. This cannot be undone.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently delete an issue (ID like "2-38" or "APT-5") with its comments, attachments and history; this cannot be undone. Prefer Update Issue or Apply Command to resolve an issue instead. Not idempotent: a second call fails because the issue no longer exists.',
     idempotent: false,

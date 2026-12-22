@@ -12,7 +12,7 @@ export const githubCreateLabelAction = createAction({
   displayName: 'Create Label (Agent)',
   description: 'Defines a new label in a repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new label in a repository (POST /repos/{owner}/{repo}/labels) with a name, hex color, and optional description. To change an existing label use Update Label. Not idempotent: a second call with the same name returns 422 (already exists).',
     idempotent: false,

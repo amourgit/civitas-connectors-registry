@@ -22,7 +22,7 @@ export const listConversationsAction = createAction({
   description: 'Lists conversations, optionally for one agent.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Chaindesk (Askli) conversations, optionally only those of one agent, one page at a time (up to 100). Returns each conversation ID with its details, plus a next_cursor to pass back as Cursor for the next page (empty when no more). Use to find a conversation ID for Get Conversation Messages or to continue a thread with Query Agent. Read-only and idempotent.',
     idempotent: true,

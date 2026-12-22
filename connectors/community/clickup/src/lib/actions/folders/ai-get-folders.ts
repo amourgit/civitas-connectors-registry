@@ -10,7 +10,7 @@ export const clickupGetFolders = createAction({
   classification: 'SEARCH',
   description: 'List all folders in a ClickUp space',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read-only: list every folder in a ClickUp space, returning their IDs and names. Use to discover folder IDs before acting on a folder or creating a list inside one. Safe to call repeatedly.',
     idempotent: true,

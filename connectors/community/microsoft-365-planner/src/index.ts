@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { microsoft365PlannerAiActions } from './lib/actions/ai';
 import { createBucketAction } from './lib/actions/create-bucket';
 import { createPlanAction } from './lib/actions/create-plan';
@@ -18,12 +18,11 @@ import { newPlanCreatedTrigger } from './lib/triggers/new-plan-created';
 import { newTaskAssignedToUserTrigger } from './lib/triggers/new-task-assigned-to-user';
 import { newTaskCreatedTrigger } from './lib/triggers/new-task-created';
 
-export const microsoft365Planner = createPiece({
+export const microsoft365Planner = createConnector({
   displayName: 'Microsoft 365 Planner',
   description:
     'Microsoft 365 Planner is part of the Microsoft 365 suite, offering lightweight task and bucket-based planning for teams. This integration supports creating plans, buckets, tasks, fetching them, deleting them, and custom API calls.',
   auth: microsoft365PlannerAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-365-planner.png',
   authors: ['LuizDMM', 'sanket-a11y'],
   actions: [

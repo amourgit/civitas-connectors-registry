@@ -14,7 +14,7 @@ export const kitUpdateBroadcast = createAction({
   displayName: 'Update Broadcast',
   description: 'Change fields on an existing broadcast. Fields left empty are not changed.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates only the fields you pass on an existing broadcast, such as subject or content; everything left empty keeps its current value. Setting Send At schedules a real send to subscribers, and Publish As Web Post changes its web visibility, so only set them when the user asked. Get the broadcast ID from List Broadcasts.',
     idempotent: true,

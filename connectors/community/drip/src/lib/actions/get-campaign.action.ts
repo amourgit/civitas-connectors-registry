@@ -12,7 +12,7 @@ export const getCampaignAction = createAction({
   description: 'Gets one Email Series by ID.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Drip Email Series Campaign by Campaign ID: name, status, sender, sending schedule, double opt-in setting, email count and subscriber counts. Use after List Email Series to inspect a sequence. Read-only and idempotent.',
     idempotent: true,

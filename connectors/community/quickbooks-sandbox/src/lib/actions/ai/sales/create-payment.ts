@@ -13,7 +13,7 @@ export const createPaymentAiAction = createAction({
 	description: 'Records a payment received from a customer.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Records a payment received from a customer, optionally applied to invoices (ids from List Invoices) through Lines; without Lines it stays as unapplied credit. Needs the customer id (from List Customers) and the total amount. Not idempotent: each call records a new payment.',
 		idempotent: false,

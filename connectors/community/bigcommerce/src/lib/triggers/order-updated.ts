@@ -12,7 +12,7 @@ export const orderUpdated = createTrigger({
   classification: 'READ',
   displayName: 'Order Updated',
   description: 'Triggers when an order is updated',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an existing order is updated in the BigCommerce store (any change to the order, not just its status). The event identifies the affected order; pair with Get Order for full details.',
   },

@@ -15,7 +15,7 @@ export const updateContactAction = createAction({
   description: 'Updates a Zoho Books contact (customer or vendor).',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a customer or vendor by contact_id; only the fields given are sent. A contact_persons list in Additional Fields replaces the existing persons, so persons left out of it are removed; use Update Contact Person to change one person instead.',
     idempotent: true,

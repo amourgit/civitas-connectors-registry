@@ -23,7 +23,7 @@ export const listMeetingEventsAction = createAction({
   displayName: 'List Meeting Events',
   description: 'List scheduled Leexi meeting events (calendar, manual or API).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Leexi meeting events (scheduled meetings the Leexi assistant may record) with title, organizer, attendees, meeting URL, start/end time, origin and recording flags, plus pagination. Filter by a start_time or end_time window and by origin (calendar, manual, api). Requires the read_meeting_events scope on the API key. Read-only.',
     idempotent: true,

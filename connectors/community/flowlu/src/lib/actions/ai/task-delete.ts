@@ -11,7 +11,7 @@ export const flowluTaskDelete = createAction({
   displayName: 'Delete Task',
   description: 'Deletes a Flowlu task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one Flowlu task by its numeric task_id. Use only when the task should be removed; to close it instead, set status 5 with flowlu_task_update. Not idempotent: a second call fails because the task no longer exists.',
     idempotent: false,

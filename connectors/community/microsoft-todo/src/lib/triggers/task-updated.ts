@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, OAuth2PropertyValue, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, OAuth2PropertyValue, Property } from '@civitas/connector-sdk';
 import { createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { getTaskListsDropdown, createTodoClient } from '../common';
@@ -8,7 +8,7 @@ import dayjs from 'dayjs';
 import { TodoTask } from '@microsoft/microsoft-graph-types';
 import { newOrUpdatedTaskOutputSchema } from '../output-schemas';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof microsoftToDoAuth>, { task_list_id: string }> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof microsoftToDoAuth>, { task_list_id: string }> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, propsValue, store, lastFetchEpochMS }) {
 		const taskListId = propsValue.task_list_id;
@@ -56,7 +56,7 @@ export const newOrUpdatedTaskTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New or Updated Task',
 	description: 'Triggers when a new task is created or an existing task is updated.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a task in the selected Microsoft To Do task list is created or modified in any way. Each event represents the current state of one task that was added or changed; polls on the task last-modified time, so the same task can fire again whenever it is edited.',
 	},
 	auth: microsoftToDoAuth,

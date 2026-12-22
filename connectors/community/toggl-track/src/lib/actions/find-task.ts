@@ -17,7 +17,7 @@ export const findTask = createAction({
   displayName: 'Find Task',
   description: 'Find tasks by name, project, status or date.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists tasks in a workspace, optionally filtered by name, project, status, and date range. Returns { total_count, page, per_page, data }. Read-only.',
     idempotent: true,

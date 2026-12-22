@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createAssociationAction } from './lib/actions/create-association';
 import { createObjectAction } from './lib/actions/create-object';
 import { deleteAssociationAction } from './lib/actions/delete-association';
@@ -19,12 +19,11 @@ import { jumpcloudAuth } from './lib/auth';
 import { jumpcloudApi } from './lib/common/client';
 import { newObjectTrigger } from './lib/triggers/new-object';
 
-export const jumpcloud = createPiece({
+export const jumpcloud = createConnector({
     displayName: 'JumpCloud',
     description: 'Manage JumpCloud users, devices, groups and applications.',
-    minimumSupportedRelease: '0.88.2',
     logoUrl: 'https://cdn.activepieces.com/pieces/jumpcloud.png',
-    categories: [PieceCategory.DEVELOPER_TOOLS],
+    categories: [ConnectorCategory.DEVELOPER_TOOLS],
     auth: jumpcloudAuth,
     authors: ['eliseukadesh67'],
     actions: [

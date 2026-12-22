@@ -13,7 +13,7 @@ export const zoomUpdateMeeting = createAction({
   displayName: 'Update Zoom Meeting',
   description: 'Update the details of an existing meeting.',
   audience: 'human',
-  aiMetadata: { description: 'Modifies an existing Zoom meeting identified by its meeting ID, applying only the fields you supply (topic, start time, duration, timezone, password, and audio/video/recording/waiting-room settings). Use to reschedule or reconfigure a meeting. Repeating the call with the same values produces the same end state, so it is idempotent.', idempotent: true },
+  usageHints: { description: 'Modifies an existing Zoom meeting identified by its meeting ID, applying only the fields you supply (topic, start time, duration, timezone, password, and audio/video/recording/waiting-room settings). Use to reschedule or reconfigure a meeting. Repeating the call with the same values produces the same end state, so it is idempotent.', idempotent: true },
   outputSchema: updateMeetingOutputSchema,
   props: {
     changes_info: Property.MarkDown({

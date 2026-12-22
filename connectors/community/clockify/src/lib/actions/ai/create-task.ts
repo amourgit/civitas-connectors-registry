@@ -13,7 +13,7 @@ export const createTaskAiAction = createAction({
 	description: 'Creates a task in a project.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a task in a Clockify project, optionally assigned to users or user groups with a time estimate, and returns it with its ID. Not idempotent: task names must be unique per project, so a repeat fails; use List Tasks with Exact Name Match to check first.',
 		idempotent: false,

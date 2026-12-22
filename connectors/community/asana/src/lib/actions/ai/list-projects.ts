@@ -10,7 +10,7 @@ export const asanaListProjectsAction = createAction({
   displayName: 'List Projects',
   description: 'List the projects in an Asana workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the projects in a workspace that the connected user can see, optionally only archived or only active ones. Use Search Workspace Objects to find a project by name, or List Memberships with a team to list a team\'s projects. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

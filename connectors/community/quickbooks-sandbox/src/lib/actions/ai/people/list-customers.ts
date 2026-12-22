@@ -12,7 +12,7 @@ export const listCustomersAiAction = createAction({
 	description: 'Lists customers, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists customers one page at a time, with an optional QuickBooks query filter (e.g. "DisplayName LIKE \'%Acme%\'" or "PrimaryEmailAddr = \'jo@example.com\'") and sort. Only active customers are returned unless the filter includes "Active = false". Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

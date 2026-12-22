@@ -14,7 +14,7 @@ export const getLinkedAccountsAction = createAction({
   description: 'Lists the external accounts (Google, Outlook and others) linked to the connected user.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the external accounts linked to the connected user, such as Google or Microsoft, with their status, provider and capabilities, optionally only those with one capability or from one provider. Use it to find the linked account id that the linked account contact, file and calendar actions take.',
     idempotent: true,

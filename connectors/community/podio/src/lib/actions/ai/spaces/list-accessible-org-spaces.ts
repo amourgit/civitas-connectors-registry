@@ -13,7 +13,7 @@ export const listAccessibleOrgSpacesAction = createAction({
   description: 'Lists the workspaces in an organization that you can access.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the workspaces in an organization that the connected user can access; use Get Available Spaces for open ones the user can still join. The organization id comes from List Organizations.',
     idempotent: true,

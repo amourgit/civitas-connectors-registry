@@ -12,7 +12,7 @@ export const moveDocumentToFolder = createAction({
   displayName: 'Move Document to Folder',
   description: 'Moves a document into a folder.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Move a PandaDoc document into a documents folder by folder ID (from List Document Folders or Create Document Folder). Idempotent: moving again to the same folder changes nothing.',
     idempotent: true,
   },

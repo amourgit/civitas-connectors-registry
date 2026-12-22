@@ -12,7 +12,7 @@ const logCall = createAction({
   displayName: 'Log Call',
   description: 'Record a call made outside Close on a lead.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Logs a phone call that already happened outside Close as a completed call activity on one lead (leadId, lead_...). It does not place a call. Optional: contactId (cont_...), direction (outbound or inbound), durationSeconds (whole seconds), phone (E.164, e.g. +16505551234), note, activityAt (ISO 8601). Creates a new call activity on every call. Returns the call activity.',
     idempotent: false,
   },

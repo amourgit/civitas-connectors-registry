@@ -17,7 +17,7 @@ export const createOrUpdateContact = createAction({
   displayName: 'Create or Update Contact',
   description: 'Add or update a contact, optionally adding them to a list',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Upserts a marketing contact in SendGrid by email, optionally adding them to one or more lists. Existing reserved and custom fields are merged, not replaced. SendGrid processes this asynchronously and returns a job_id. Idempotent — repeating the same input converges to the same contact.',
     idempotent: true,

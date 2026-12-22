@@ -11,7 +11,7 @@ export const asanaGetStatusUpdateAction = createAction({
   displayName: 'Get Status Update',
   description: 'Get one status update of an Asana project, portfolio or goal.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one status update by gid with its status type, title, text, author, parent and timestamps. Read-only and safe to retry.',
     idempotent: true,

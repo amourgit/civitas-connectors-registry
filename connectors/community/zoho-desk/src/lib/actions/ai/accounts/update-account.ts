@@ -14,7 +14,7 @@ export const zohoDeskUpdateAccountAction = createAction({
 	description: 'Updates fields on an account.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates only the fields you set on one account; fields left empty are not changed.',
 		idempotent: true,

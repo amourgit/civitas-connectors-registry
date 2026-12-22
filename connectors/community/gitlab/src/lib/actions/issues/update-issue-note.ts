@@ -15,7 +15,7 @@ export const updateIssueNoteAction = createAction({
   description: 'Replaces the text of an issue comment.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces the body of an existing comment on a GitLab issue. Only the author (or an admin) can edit a note. Re-sending the same text leaves the note unchanged.',
     idempotent: true,

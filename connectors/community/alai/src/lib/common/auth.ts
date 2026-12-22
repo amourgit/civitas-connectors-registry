@@ -1,5 +1,5 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { AlaiApiError, alaiClient } from './client';
 
 const markdownDescription = `
@@ -13,11 +13,11 @@ To get your Alai API key:
 API calls use the same AI credits as the Alai app.
 `;
 
-export const alaiAuth = PieceAuth.CustomAuth({
+export const alaiAuth = ConnectorAuth.CustomAuth({
   description: markdownDescription,
   required: true,
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Your Alai API key.',
       required: true,

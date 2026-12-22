@@ -1,5 +1,5 @@
 import {
-  AppConnectionType,
+  CredentialType,
   InputPropertyMap,
 } from '@civitas/connector-sdk';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -65,7 +65,7 @@ describe('bulk verification actions', () => {
 
     await bulkEmailVerification.run({
       ...base,
-      auth: { type: AppConnectionType.SECRET_TEXT, secret_text: API_KEY },
+      auth: { type: CredentialType.SECRET_TEXT, secret_text: API_KEY },
       propsValue,
     });
 
@@ -84,7 +84,7 @@ describe('bulk verification actions', () => {
 
     await createBulkEmailVerification.run({
       ...base,
-      auth: { type: AppConnectionType.SECRET_TEXT, secret_text: API_KEY },
+      auth: { type: CredentialType.SECRET_TEXT, secret_text: API_KEY },
       propsValue,
     });
 
@@ -108,7 +108,7 @@ describe('verifyEmail', () => {
 
     const result = await verifyEmail.run({
       ...base,
-      auth: { type: AppConnectionType.SECRET_TEXT, secret_text: API_KEY },
+      auth: { type: CredentialType.SECRET_TEXT, secret_text: API_KEY },
       propsValue,
     });
 

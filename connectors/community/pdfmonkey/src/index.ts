@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { pdfmonkeyAuth } from './lib/common/auth';
 import { pdfmonkeyCustomApiCall } from './lib/actions/custom-api-call';
 import { generateDocumentAction } from './lib/actions/generate-document';
@@ -15,14 +15,13 @@ import { getTemplateAction } from './lib/actions/get-template';
 import { getCurrentUserAction } from './lib/actions/get-current-user';
 import { documentGeneratedTrigger } from './lib/triggers/document-generated';
 
-export const pdfmonkey = createPiece({
+export const pdfmonkey = createConnector({
   displayName: 'PDFMonkey',
   description: 'Generate PDF documents from templates and JSON data.',
   auth: pdfmonkeyAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/pdfmonkey.png',
   authors: ['Sanket6652'],
-  categories: [PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.CONTENT_AND_FILES],
   actions: [
     generateDocumentAction,
     generateDocumentAiAction,

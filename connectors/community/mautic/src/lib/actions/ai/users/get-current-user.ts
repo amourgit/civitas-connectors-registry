@@ -12,7 +12,7 @@ export const mauticGetCurrentUserAction = createAction({
 	description: 'Gets the Mautic user the connection signs in as.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets the user this connection signs in as, with role and permissions. Use it to find your own user id.',
 		idempotent: true,

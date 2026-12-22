@@ -12,7 +12,7 @@ export const updateGroupAction = createAction({
   displayName: 'Update Group',
   description: 'Renames, recolors or repositions a group.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Change a monday.com group\'s title and/or color, or move it before or after another group. Only the fields you provide change. Resolve group IDs with List Groups. Re-applying the same values is safe.',
     idempotent: true,

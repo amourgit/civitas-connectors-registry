@@ -13,7 +13,7 @@ export const mailerooListDomains = createAction({
   description: 'Lists the account\'s domains with basic statistics.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists domains with their ID, name, DNS verification status and delivered, bounced, opened and clicked counts; this is the source of the domain_id used by every domain action. Supports search by name, sorting and paging. Requires an Account Key connection.',
     idempotent: true,
   },

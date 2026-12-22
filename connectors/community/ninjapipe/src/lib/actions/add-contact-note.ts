@@ -13,7 +13,7 @@ export const addContactNote = createAction({
   displayName: 'Add Note to Contact',
   description: "Adds a note to a contact's activity timeline.",
   audience: 'human',
-  aiMetadata: { description: "Add a note to a NinjaPipe contact's activity timeline. Not idempotent: each call adds another note.", idempotent: false },
+  usageHints: { description: "Add a note to a NinjaPipe contact's activity timeline. Not idempotent: each call adds another note.", idempotent: false },
   outputSchema: ninjapipeSchemas.activity,
   props: {
     contactId: ninjapipeProps.contactRequired(),

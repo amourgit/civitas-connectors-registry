@@ -13,7 +13,7 @@ export const batchUpdateVotingsAction = createAction({
   description: 'Replaces the full set of votings on an app in one call.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces all votings of a Podio app in one transaction: votings and answers without an id are created, those with an id are updated, any existing voting or answer left out is deleted, and list order becomes the display order. Read the current list with Get App Votings first; for a single change use Create Voting, Update Voting or the answer actions.',
     idempotent: false,

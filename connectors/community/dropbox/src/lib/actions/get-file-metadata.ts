@@ -10,7 +10,7 @@ export const dropboxGetFileMetadata = createAction({
   displayName: 'Get File Metadata',
   description: 'Get metadata for a file or folder',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns metadata for a single Dropbox file or folder: name, id, path, size, revision and modification times. Use to inspect one known entry, or to resolve a path into the id and rev that other actions require; use Search Dropbox instead when looking for entries by name. Read-only.',
     idempotent: true,

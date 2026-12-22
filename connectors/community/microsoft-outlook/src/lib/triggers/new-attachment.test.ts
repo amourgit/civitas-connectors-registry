@@ -340,7 +340,7 @@ describe('newAttachmentTrigger', () => {
 			epochMilliSeconds: Date.parse('2026-10-05T10:00:00Z'),
 			seenMessageIds: ['m1'],
 		};
-		const context = { ...buildContext({}, { pollCursor: existing }), isRepublish: true };
+		const context = { ...buildContext({}, { pollCursor: existing }), isResubscribe: true };
 
 		await newAttachmentTrigger.onEnable(context as never);
 
@@ -349,7 +349,7 @@ describe('newAttachmentTrigger', () => {
 
 	it('onEnable on republish keeps a cursor saved by the old version', async () => {
 		const legacyLastPoll = Date.parse('2026-10-05T10:00:00Z');
-		const context = { ...buildContext({}, { lastPoll: legacyLastPoll }), isRepublish: true };
+		const context = { ...buildContext({}, { lastPoll: legacyLastPoll }), isResubscribe: true };
 
 		await newAttachmentTrigger.onEnable(context as never);
 

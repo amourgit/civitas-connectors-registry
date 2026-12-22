@@ -13,7 +13,7 @@ export const deleteKnowledgeBaseSourceAction = createAction({
   displayName: 'Delete Knowledge Base Source',
   description: 'Removes one source from a knowledge base.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently removes one source (text, URL or file) from a Retell knowledge base and returns the updated knowledge base. Cannot be undone. Use Get Knowledge Base to find the source_id.',
     idempotent: false,

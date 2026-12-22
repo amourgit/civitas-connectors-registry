@@ -11,7 +11,7 @@ export const wooAiCreateCoupon = createAction({
   displayName: 'Create Coupon',
   description: 'Create a discount coupon.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a discount coupon with a code, discount type and amount; optional limits and restrictions are only applied when given. Coupon codes must be unique, and a code that already exists is rejected, so check list_coupons with the code first. Each call creates a new coupon.',
     idempotent: false,

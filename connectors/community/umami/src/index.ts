@@ -1,6 +1,6 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { umamiAuth, UmamiAuthValue, getAuthHeaders, getBaseUrl } from './lib/auth';
 import { getWebsiteStats } from './lib/actions/get-website-stats';
 import { getWebsiteMetrics } from './lib/actions/get-website-metrics';
@@ -11,12 +11,11 @@ import { listWebsites } from './lib/actions/list-websites';
 import { newEvent } from './lib/triggers/new-event';
 import { newSession } from './lib/triggers/new-session';
 
-export const umami = createPiece({
+export const umami = createConnector({
   displayName: 'Umami',
   description: 'Privacy-focused, open-source web analytics.',
-  minimumSupportedRelease: '0.86.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/umami.png',
-  categories: [PieceCategory.BUSINESS_INTELLIGENCE],
+  categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   auth: umamiAuth,
   authors: ['bst1n'],
   actions: [

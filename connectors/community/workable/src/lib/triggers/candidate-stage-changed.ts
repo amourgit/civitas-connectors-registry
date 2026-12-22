@@ -17,7 +17,7 @@ export const candidateStageChanged = createTrigger({
   classification: 'READ',
   displayName: 'Candidate Stage Changed',
   description: 'Triggers when a candidate is moved to another stage. Can be filtered by job and target stage.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once each time a Workable candidate is moved to another pipeline stage (candidate_moved event). The payload is the candidate as it is when Workable sends it, with the new stage. Can be limited to one job shortcode and/or one target stage slug. Deliveries are checked against the X-Workable-Signature HMAC.',
   },

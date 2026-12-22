@@ -12,7 +12,7 @@ export const getListViewMetadata = createAction({
 	displayName: 'Get List View Metadata',
 	description: 'Get the columns, filters and SOQL query behind a list view.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the columns, ordering, filter and underlying SOQL query of one list view (ids from List List Views). Use it to reuse or adapt the list view\'s query; to read its rows directly use Get List View Records. Read-only; safe to retry.',
 		idempotent: true,

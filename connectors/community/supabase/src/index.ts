@@ -1,8 +1,8 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import {
-  createPiece,
+  createConnector,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { uploadFile } from './lib/actions/upload-file';
 import { createRow } from './lib/actions/create-row';
 import { deleteRows } from './lib/actions/delete-rows';
@@ -27,13 +27,12 @@ import { inviteUser } from './lib/actions/invite-user';
 import { newRow } from './lib/triggers/new-row';
 import { supabaseAuth } from './lib/auth';
 
-export const supabase = createPiece({
+export const supabase = createConnector({
   displayName: 'Supabase',
   description: 'The open-source Firebase alternative',
   auth: supabaseAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/supabase.png',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   authors: ["kishanprmr","MoShizzle","abuaboud","fortunamide"],
   actions: [
     uploadFile,

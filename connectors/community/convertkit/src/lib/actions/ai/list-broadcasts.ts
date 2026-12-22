@@ -14,7 +14,7 @@ export const kitListBroadcasts = createAction({
   displayName: 'List Broadcasts',
   description: 'List broadcasts (one-off emails), 50 per page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists broadcasts with their ID, subject and creation time, 50 per page. Use it to find a broadcast ID for Get Broadcast, Get Broadcast Stats or Delete Broadcast. Increase Page until fewer than 50 are returned to see older ones.',
     idempotent: true,

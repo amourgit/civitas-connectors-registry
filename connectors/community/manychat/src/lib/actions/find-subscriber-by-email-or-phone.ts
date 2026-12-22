@@ -11,7 +11,7 @@ export const findSubscriberByEmailOrPhoneAction = createAction({
 	displayName: 'Find Subscriber by Email or Phone',
 	description: 'Finds the subscriber with a given email address (case-insensitive) or exact phone number.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Finds the one ManyChat subscriber whose email (case-insensitive) or phone (exact) matches; give exactly one of Email or Phone. Returns found false and an empty subscriber when nobody matches. Use before "Create Subscriber" to avoid duplicates, or to get a subscriber ID. Read-only.',
 		idempotent: true,

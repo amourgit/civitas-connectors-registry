@@ -26,7 +26,7 @@ export const generateQrCodeAction = createAction({
   description: 'Generate a QR code image (PNG or SVG) for a short link.',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Generates a QR code image for a short link (by link ID) and returns it as a file. Optional colors, size (1-99) and PNG or SVG format. Does not change the link.',
     idempotent: true,

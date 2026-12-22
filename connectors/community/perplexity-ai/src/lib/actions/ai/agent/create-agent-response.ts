@@ -16,7 +16,7 @@ export const createAgentResponseAction = createAction({
     'Generate a response with the Perplexity Agent API, optionally using web search and other tools.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs one Agent API request: a model (or fallback chain, or a preset effort level) answers the input, calling any tools given (web_search, fetch_url, finance_search and others) and returns the completed response with its id, output items and token usage. Set at least one of Model, Models or Effort; use List Models for model ids. Anthropic models need Max Output Tokens. With Background set, it returns at once with status "queued": poll it with Get Agent Response and stop it with Cancel Agent Response. Pass a completed response id as Previous Response ID to continue a conversation. Not idempotent: every call runs and bills a new response.',
     idempotent: false,

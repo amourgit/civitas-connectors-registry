@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   Property,
   createTrigger,
 } from '@civitas/connector-sdk';
@@ -24,7 +24,7 @@ export const newFile = createTrigger({
   displayName: 'New File',
   description:
     "Triggers when a file is created in Drive or the chosen folder. Uploads and copies count. A file moved in from another folder fires only if it is newer than the last file this trigger sent.",
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a file is created in Google Drive, optionally scoped to a specific parent folder, based on the file\'s creation time (polling). Uploads and copies fire; a file moved into the folder from elsewhere fires only if it was created after the last file the trigger sent. Each event represents one newly created file and its metadata, and can include the file content, falling back to a contentError field when a download fails.',
   },
   props: {
@@ -50,7 +50,7 @@ export const newFile = createTrigger({
     );
     await drivePoll.onEnable({
       store: context.store,
-      isRepublish: context.isRepublish,
+      isResubscribe: context.isResubscribe,
     });
   },
   onDisable: async (context) => {
@@ -125,7 +125,7 @@ function buildPolling({
   listingDeadline,
 }: {
   listingDeadline: number;
-}): Polling<AppConnectionValueForAuthProperty<typeof googleDriveAuth>, NewFileProps> {
+}): Polling<CredentialValueForAuthProperty<typeof googleDriveAuth>, NewFileProps> {
   return {
     strategy: DedupeStrategy.TIMEBASED,
     items: async ({ auth, propsValue, lastFetchEpochMS }) => {

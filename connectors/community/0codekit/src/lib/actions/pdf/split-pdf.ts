@@ -12,7 +12,7 @@ export const splitPdfAction = createAction({
     displayName: 'Splits a PDF',
     description: 'Break a PDF into several smaller PDF files.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Split one PDF into several PDF files, either every N pages or by explicit page ranges (one range per output file, such as "1-3" or "4,6"; ^1 means the last page). Returns a list of files, one per part. Creates new files on every call.',
         idempotent: false,

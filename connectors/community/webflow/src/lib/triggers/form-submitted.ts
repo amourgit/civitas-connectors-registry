@@ -15,7 +15,7 @@ export const formSubmittedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Submission',
 	description: 'Triggers when Webflow Site receives a new submission',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a form on the selected Webflow site receives a new submission, delivering the submitted form data. Optionally scoped to a single form by name; if no form name is given, it fires for submissions from any form on the site.',
 	},
 	props: {

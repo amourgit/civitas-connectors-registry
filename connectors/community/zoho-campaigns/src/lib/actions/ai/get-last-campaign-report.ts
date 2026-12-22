@@ -12,7 +12,7 @@ export const getLastCampaignReportAction = createAction({
 	description: 'Gets the report of the most recently sent campaign.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets the report of the most recently sent campaign in the account, with no key needed. Use Get Campaign Report for any other sent campaign.',
 		idempotent: true,

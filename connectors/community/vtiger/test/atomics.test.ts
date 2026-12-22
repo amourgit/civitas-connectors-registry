@@ -53,16 +53,16 @@ describe('piece surface', () => {
     expect([count('READ'), count('SEARCH'), count('WRITE'), count('DESTRUCTIVE')]).toEqual([7, 7, 9, 1]);
   });
 
-  test('every ai atomic has aiMetadata and an outputSchema', () => {
+  test('every ai atomic has usageHints and an outputSchema', () => {
     for (const a of ai) {
-      expect(a.aiMetadata?.description, a.name).toBeTruthy();
-      expect(typeof a.aiMetadata?.idempotent, a.name).toBe('boolean');
+      expect(a.usageHints?.description, a.name).toBeTruthy();
+      expect(typeof a.usageHints?.idempotent, a.name).toBe('boolean');
       expect(a.outputSchema, a.name).toBeDefined();
     }
   });
 
   test('non-idempotent set matches the reviewed map (D7/D8)', () => {
-    expect(ai.filter((a) => a.aiMetadata?.idempotent === false).map((a) => a.name).sort()).toEqual([
+    expect(ai.filter((a) => a.usageHints?.idempotent === false).map((a) => a.name).sort()).toEqual([
       'convert_lead',
       'create_module_record',
       'delete_record_by_id',
@@ -72,7 +72,6 @@ describe('piece surface', () => {
   });
 
   test('release floor and ai props are plain text (no dropdowns)', () => {
-    expect(vtiger.minimumSupportedRelease).toBe('0.88.2');
     for (const a of ai) {
       for (const [key, prop] of Object.entries(a.props)) {
         const type = typeof prop === 'object' && prop !== null && 'type' in prop ? prop.type : undefined;

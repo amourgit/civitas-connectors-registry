@@ -13,7 +13,7 @@ export const updateRecordAttributesAction = createAction({
   displayName: 'Update Record Attributes',
   description: 'Changes some attributes of one Algolia record, keeping the rest.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Sets the given attributes on one Algolia record identified by objectID; attributes not listed keep their values. Pass attributes as a JSON object of plain values (e.g. {"price": 12, "stock": 3}). By default a missing objectID is a silent no-op (no record is created); set createIfNotExists to \"yes\" to create it. Not idempotent in general: plain values are safe to repeat (the record ends in the same state), but Algolia built-in operations such as {"stock": {"_operation": "Increment", "value": 1}} (Increment, Decrement, Add, Remove, AddUnique) are applied again on every call. Returns status published, or notPublished if Algolia was still applying the change after 30 seconds (it will still be applied, do not retry).',
     idempotent: false,
   },

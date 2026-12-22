@@ -12,7 +12,7 @@ export const createNoteAction = createAction({
 	description: 'Logs a note on the timeline of a CRM record.',
 	audience: 'ai',
 	outputSchema: createNoteOutputSchema,
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Logs a note on the timeline of a contact, company, deal or ticket. Use it to record what happened, such as the summary of a call or an email thread, against the record it concerns. The note body accepts HTML, and the record it attaches to is given by its id and object type. When no timestamp is supplied the note is dated now; supply an ISO 8601 timestamp to backdate it. Each call creates another note, so it is not idempotent.',
 		idempotent: false,

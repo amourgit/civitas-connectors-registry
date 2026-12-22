@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { addCustomVariablesOnLead } from './lib/actions/add-custom-variables-on-lead';
 import { addLeadToACampaign } from './lib/actions/add-lead-to-a-campaign';
 import { listActivitiesAction } from './lib/actions/ai/activities';
@@ -76,10 +76,9 @@ import { lemlistAuth } from './lib/common/constants';
 import { newActivity } from './lib/triggers/new-activity';
 import { unsubscribedRecipient } from './lib/triggers/unsubscribed-recipient';
 
-export const lemlist = createPiece({
+export const lemlist = createConnector({
   displayName: 'Lemlist',
   auth: lemlistAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/lemlist.png',
   authors: ['gs03-dev'],
   actions: [

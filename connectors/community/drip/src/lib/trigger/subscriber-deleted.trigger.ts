@@ -14,7 +14,7 @@ export const dripSubscriberDeletedEvent = createTrigger({
   classification: 'READ',
   displayName: 'Subscriber Deleted',
   description: 'Triggers when a subscriber is deleted from your Drip account.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a subscriber is deleted from the selected Drip account (Drip event subscriber.deleted), with the last known subscriber profile.',
   },
   props: {

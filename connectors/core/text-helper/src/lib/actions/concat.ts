@@ -3,7 +3,7 @@ import { Property, createAction } from '@civitas/connector-sdk';
 export const concat = createAction({
   audience: 'both',
   description: 'Join a list of texts into one, with an optional separator.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Joins a list of text values into a single string, optionally inserting a separator between each item. Use it to assemble one string from many parts (lines, CSV cells, name fragments); use Split for the reverse. Requires a Texts array - with no separator supplied the values are joined with no gap; deterministic and idempotent.',
     idempotent: true,

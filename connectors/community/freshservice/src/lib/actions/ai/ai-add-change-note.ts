@@ -13,7 +13,7 @@ export const aiAddChangeNote = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: freshserviceSchemas.note,
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a note to a Freshservice change request by numeric change id (from List Changes). Notes are private (agents only) unless private is "no". Not idempotent — each call adds another note.',
     idempotent: false,

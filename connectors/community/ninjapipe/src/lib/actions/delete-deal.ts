@@ -11,7 +11,7 @@ export const deleteDeal = createAction({
   displayName: 'Delete Deal',
   description: 'Permanently deletes a deal.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently delete one NinjaPipe deal by ID (dealId; get it from a list or search step). Cannot be undone. A second call fails with 404 because the deal is gone.',
     idempotent: false,
   },

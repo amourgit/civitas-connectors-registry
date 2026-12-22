@@ -1,6 +1,6 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { letmepostAuth } from './lib/common/auth';
 import { letmepostClient } from './lib/common/client';
 import { publishPost } from './lib/actions/publish-post';
@@ -18,13 +18,12 @@ import { replyToPost } from './lib/actions/reply-to-post';
 import { newPublishedPost } from './lib/triggers/new-published-post';
 import { postEvent } from './lib/triggers/post-event';
 
-export const letmepost = createPiece({
+export const letmepost = createConnector({
   displayName: 'Letmepost',
   description:
     'Publish and schedule posts to Bluesky, X, LinkedIn, Instagram, Threads, Facebook, Pinterest, and TikTok through one API',
-  minimumSupportedRelease: '0.86.4',
   logoUrl: 'https://cdn.activepieces.com/pieces/letmepost.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   auth: letmepostAuth,
   authors: ['rosekamallove', 'sanket-a11y'],
   actions: [

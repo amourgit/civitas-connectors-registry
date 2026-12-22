@@ -8,7 +8,7 @@ export const newProject = createTrigger({
   classification: 'READ',
   displayName: 'New Project',
   description: 'Triggers when a new project is created',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new Jira project is created. Each event represents one newly created project with its full metadata (name, key, type, privacy setting, style). Polling-based; events arrive on the next poll, not instantly.',
   },
@@ -27,7 +27,7 @@ export const newProject = createTrigger({
     self: 'https://instance.atlassian.net/rest/api/3/project/10000',
   },
   async onEnable(context) {
-    if (context.isRepublish && !isNil(await context.store.get('projectIds'))) {
+    if (context.isResubscribe && !isNil(await context.store.get('projectIds'))) {
       return;
     }
     const projects = await getProjects(context.auth);
@@ -35,7 +35,7 @@ export const newProject = createTrigger({
     await context.store.put('projectIds', JSON.stringify(ids));
   },
   async onDisable(context) {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       return;
     }
     await context.store.delete('projectIds');

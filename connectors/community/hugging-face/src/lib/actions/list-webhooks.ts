@@ -11,7 +11,7 @@ export const listWebhooks = createAction({
   displayName: 'List Webhooks',
   description: 'List the webhooks configured on the connected Hugging Face account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists every webhook on the connected account's Hub settings: ID, target URL, whether it is enabled (or why it is disabled), the watched users, organizations and repositories, the event domains and whether a signing secret is set. The secret itself is never returned. Use it to find a webhook ID for Get, Update, Enable or Disable, or Delete Webhook. Needs a 'write' role token or a fine-grained token with webhook permission. Read-only and safe to retry.",
     idempotent: true,

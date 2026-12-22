@@ -1,5 +1,5 @@
 import {
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	createTrigger,
 	TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -15,7 +15,7 @@ const props = {
 };
 
 const polling: Polling<
-	AppConnectionValueForAuthProperty<typeof confluenceAuth>, { spaceId?: string; pageId?: string }> = {
+	CredentialValueForAuthProperty<typeof confluenceAuth>, { spaceId?: string; pageId?: string }> = {
   strategy: DedupeStrategy.TIMEBASED,
   async items({ auth, propsValue }) {
     const results = await confluenceApi.listPageAttachments({
@@ -39,7 +39,7 @@ export const newAttachmentTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Attachment',
   description: 'Triggers when a file is attached to the selected page.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new attachment is uploaded to the selected Confluence page. Each event represents one newly added attachment (first version); new versions of an existing attachment do not fire this.',
   },
   auth: confluenceAuth,

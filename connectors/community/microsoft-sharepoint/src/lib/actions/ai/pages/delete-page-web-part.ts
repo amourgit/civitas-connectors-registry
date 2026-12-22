@@ -14,7 +14,7 @@ export const deletePageWebPartAction = createAction({
   description: 'Deletes a web part from a SharePoint site page by its ID.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one web part from a SharePoint site page, found by its ID. List Page Web Parts returns the web part IDs.',
     idempotent: false,

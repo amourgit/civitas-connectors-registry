@@ -13,7 +13,7 @@ export const deleteWhiteboardPropertyAction = createAction({
 	description: 'Deletes a content property from a whiteboard.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a content property from a Confluence whiteboard. Get the property ID from List Whiteboard Properties. Not idempotent: deleting again returns an error.',
 		idempotent: false,

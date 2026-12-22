@@ -9,7 +9,7 @@ export const asanaListAllocationsAction = createAction({
   displayName: 'List Allocations',
   description: 'List Asana resource-management allocations for a project or a person (Advanced Asana plans and up).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists allocations (who is booked on which project, for which dates, with what effort) filtered to a project, a user or placeholder, or both. Set Project GID or Assignee GID. Use it to check existing bookings before Create Allocation, or to find the gid for Update Allocation or Delete Allocation. Allocations need an Advanced or higher Asana plan with resource management. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

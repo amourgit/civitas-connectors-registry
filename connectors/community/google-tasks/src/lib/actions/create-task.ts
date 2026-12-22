@@ -18,7 +18,7 @@ export const googleTasksCreateTaskAction = createAction({
   description:
     'Create a new task in a task list, optionally as a subtask and/or positioned after a sibling.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new task in a task list, optionally as a subtask of a parent task (parent_task_id) and/or positioned after a sibling (previous_task_id); resolve those ids via Find Tasks. Use to add a single to-do; for marking an existing task done use Mark Task Complete. Not idempotent — each call creates a separate task.',
     idempotent: false,

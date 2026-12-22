@@ -9,7 +9,7 @@ export const newTaskCreatedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Task Created',
   description: 'Triggers when a task is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new task is created in the Kommo CRM account, emitting the full new task record (including its linked entity and due date). Represents a follow-up or to-do being scheduled against a lead, contact, or company.',
   },
   type: TriggerStrategy.WEBHOOK,

@@ -189,7 +189,7 @@ export const getEvents = createAction({
   classification: 'SEARCH',
   description: 'Lists events in a calendar, with optional filters.',
   audience: 'human',
-  aiMetadata: { description: 'Lists events from a Google Calendar, optionally filtered by a date range, search term, and event types, and can expand recurring events into individual instances. Use to look up or browse multiple events when you do not already have a specific event ID; use Get Event by ID for a single known event. Returns up to 5,000 events (less if the output passes about 10 MB); when `truncated` is true, more events exist: narrow the date range to get the rest. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Lists events from a Google Calendar, optionally filtered by a date range, search term, and event types, and can expand recurring events into individual instances. Use to look up or browse multiple events when you do not already have a specific event ID; use Get Event by ID for a single known event. Returns up to 5,000 events (less if the output passes about 10 MB); when `truncated` is true, more events exist: narrow the date range to get the rest. Read-only and idempotent.', idempotent: true },
   displayName: 'Get Events',
   propertyGroups: [
     {

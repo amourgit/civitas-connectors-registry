@@ -12,7 +12,7 @@ export const deleteConversation = createAction({
 	displayName: 'Delete Conversation',
 	description: 'Permanently delete a stored conversation (Beta).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a stored conversation (Beta) and its history by conversation id; it can no longer be appended to or restarted. Confirm the id with List Conversations first. Not idempotent: a repeat call fails because the conversation is gone.',
 		idempotent: false,

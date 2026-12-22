@@ -10,7 +10,7 @@ export const dropboxGetFileThumbnail = createAction({
   displayName: 'Get File Thumbnail',
   description: 'Get a thumbnail image for a file',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a thumbnail image for a single Dropbox image file as a file object, with its metadata. Supports jpg, jpeg, png, tiff, tif, gif, webp, ppm and bmp under 20 MB; use Get Thumbnails (Batch) for many files at once. Read-only.',
     idempotent: true,

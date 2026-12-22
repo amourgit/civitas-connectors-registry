@@ -11,7 +11,7 @@ export const findPurchaseInvoiceAction = createAction({
   displayName: 'Find Purchase Invoice',
   description: 'Searches for purchase invoices (bills) in Sage Accounting by vendor, invoice number, status, or date range.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Sage Accounting purchase invoices by vendor, invoice number (partial match), status, or invoice date range. Returns zero or more matches. Read-only, safe to retry.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const zohoDeskListTaskCommentsAction = createAction({
 	description: 'Lists the comments on a task.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: { description: 'Lists the comments on one task (agent notes).', idempotent: true },
+	usageHints: { description: 'Lists the comments on one task (agent notes).', idempotent: true },
 	props: {
 		orgId: zohoDeskProps.orgId({
 			required: true,

@@ -20,7 +20,7 @@ export const createClickupTask = createAction({
   classification: 'WRITE',
   description: 'Create a task in a ClickUp list.',
   audience: 'human',
-  aiMetadata: { description: 'Create a new top-level task in a ClickUp list, with optional status, priority, assignees, description, dates, time estimate, and custom fields. Pick this for a standalone task; use Create Subtask to nest under a parent or Create Task From Template to inherit a template. Each call creates a new task, so it is not idempotent.', idempotent: false },
+  usageHints: { description: 'Create a new top-level task in a ClickUp list, with optional status, priority, assignees, description, dates, time estimate, and custom fields. Pick this for a standalone task; use Create Subtask to nest under a parent or Create Task From Template to inherit a template. Each call creates a new task, so it is not idempotent.', idempotent: false },
   displayName: 'Create Task',
   propertyGroups: [
     {

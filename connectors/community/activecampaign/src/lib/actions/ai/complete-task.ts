@@ -13,7 +13,7 @@ export const completeTaskAction = createAction({
 	displayName: 'Complete Task',
 	description: 'Marks a task as complete.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Marks a contact or deal task as complete by task ID (returned by Create Task or the task triggers). Safe to repeat: a completed task stays complete.',
 		idempotent: true,
 	},

@@ -12,7 +12,7 @@ export const githubDeleteFileAction = createAction({
   displayName: 'Delete File (Agent)',
   description: 'Deletes a file from a repository via a commit.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a file (DELETE /repos/{owner}/{repo}/contents/{path}) by committing the removal. COMPOSITE: you must first call Get File Content on the same path to obtain the file\'s current blob "sha" and pass it here — the API rejects a delete without the correct sha. Optionally target a branch (defaults to the default branch). Destructive. Not idempotent: re-deleting a removed file returns 404.',
     idempotent: false,

@@ -1,5 +1,5 @@
 import { HttpError, HttpMethod, httpClient } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty, isNil } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, isNil } from '@civitas/connector-sdk';
 
 import { mailerooAuth } from '../auth';
 
@@ -110,7 +110,7 @@ function assertKeyType({ auth, expected, label }: { auth: MailerooAuth; expected
 
 export const mailerooClient = { accountRequest, emailRequest, toQuery, optionalBoolean, toStrings, pickInboundRouteFields };
 
-export type MailerooAuth = AppConnectionValueForAuthProperty<typeof mailerooAuth>;
+export type MailerooAuth = CredentialValueForAuthProperty<typeof mailerooAuth>;
 export type EmailEnvelope<T> = { success: boolean; message: string; data: T };
 type AccountRequest = {
   auth: MailerooAuth;

@@ -1,6 +1,6 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { getEmployeeSystemId } from './lib/actions/get-employee-system-id';
 import { getEmployeeInfo } from './lib/actions/get-employee-info';
 import { getEmployeeOrganizationalChart } from './lib/actions/get-employee-organizational-chart';
@@ -8,15 +8,14 @@ import { getDirectReports } from './lib/actions/get-direct-reports';
 import { generateReport } from './lib/actions/generate-report';
 import { omnihrAuth } from './lib/auth';
 
-export const omnihr = createPiece({
+export const omnihr = createConnector({
   displayName: 'Omni HR',
   description:
     'Smart, all-in-one HR platform for managing employees, time tracking, and HR workflows',
   auth: omnihrAuth,
-  minimumSupportedRelease: '0.86.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/omnihr.png',
   authors: ['arinmak', 'danielpoonwj'],
-  categories: [PieceCategory.HUMAN_RESOURCES],
+  categories: [ConnectorCategory.HUMAN_RESOURCES],
   actions: [
     getEmployeeSystemId,
     getEmployeeInfo,

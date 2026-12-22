@@ -10,7 +10,7 @@ export const telegramAnswerCallbackQueryAction = createAction({
   displayName: 'Answer Callback Query',
   description: 'Answer a tap on an inline button with a short banner or alert.',
   audience: 'human',
-  aiMetadata: { description: 'Acknowledges a callback query raised when a user taps an inline keyboard button, identified by callback_query_id (from the trigger payload), optionally showing a toast or alert. Use to stop the button spinner and give feedback; a given query can only be answered once. Not idempotent: each call is a one-time response to that query.', idempotent: false },
+  usageHints: { description: 'Acknowledges a callback query raised when a user taps an inline keyboard button, identified by callback_query_id (from the trigger payload), optionally showing a toast or alert. Use to stop the button spinner and give feedback; a given query can only be answered once. Not idempotent: each call is a one-time response to that query.', idempotent: false },
   propertyGroups: [
     { key: 'callback', display: 'section', label: 'Button Tap', icon: 'reply', props: ['callback_query_id'] },
     { key: 'response', display: 'section', label: 'Response', icon: 'text', props: ['text', 'show_alert'] },

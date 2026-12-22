@@ -12,7 +12,7 @@ export const searchOrganizationsAction = createAction({
 	displayName: 'Search Organizations',
 	description: 'Searches organizations by name, address, notes or custom field text.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fuzzy text search over organization names, addresses, notes and custom fields, ranked by relevance; returns one page with next_cursor. Use this to find a company by name; Find Organization instead does an exact match on one chosen field. The term needs at least 2 characters (1 with Exact Match). Read-only and safe to retry.',
 		idempotent: true,

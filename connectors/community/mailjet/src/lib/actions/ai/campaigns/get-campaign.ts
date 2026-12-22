@@ -13,7 +13,7 @@ export const mailjetGetCampaignAction = createAction({
 	description: 'Gets one sent campaign.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a sent campaign by its numeric ID.',
 		idempotent: true,
 	},

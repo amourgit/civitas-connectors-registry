@@ -11,7 +11,7 @@ export const asanaUpdateTaskAction = createAction({
   displayName: 'Update Task',
   description: 'Change fields of an existing Asana task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates only the task fields you set (name, description, assignee, due date or due time, start date, completed); everything else is left unchanged. Use it to complete or reopen a task too. Projects, tags, followers and parent are changed with their own actions (Add Task to Project, Add Tag to Task, Add Task Followers, Set Task Parent). Setting the same values again converges, so it is safe to retry.',
     idempotent: true,

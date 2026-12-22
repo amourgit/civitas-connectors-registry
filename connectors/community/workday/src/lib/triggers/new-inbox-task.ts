@@ -1,6 +1,6 @@
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import {
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	TriggerStrategy,
 	createTrigger,
 } from '@civitas/connector-sdk';
@@ -9,7 +9,7 @@ import { workdayAuth } from '../auth';
 import { workdayApi } from '../common/api';
 
 const polling: Polling<
-	AppConnectionValueForAuthProperty<typeof workdayAuth>,
+	CredentialValueForAuthProperty<typeof workdayAuth>,
 	Record<string, never>
 > = {
 	strategy: DedupeStrategy.LAST_ITEM,
@@ -28,7 +28,7 @@ export const newInboxTaskTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Inbox Task',
 	description: 'Triggers when a new inbox task is assigned in Workday.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new business-process task awaiting the connected user’s action appears in their Workday inbox, detected by polling transactions awaiting action. Represents a pending approval/review assignment. Use to auto-handle or notify on incoming Workday tasks (pair with the Approve Task action).',
 	},

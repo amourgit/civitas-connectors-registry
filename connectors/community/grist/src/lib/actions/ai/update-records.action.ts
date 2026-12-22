@@ -13,7 +13,7 @@ export const gristUpdateRecordsAction = createAction({
   description: 'Updates fields of existing rows in a Grist table.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Partially updates existing rows by row ID: only the columns you list change, other cells keep their values. Row IDs come from **List Records** or **Add Records**. Setting the same values again is a no-op.',
     idempotent: true,

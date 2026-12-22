@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { heymarketSmsAuth } from './lib/common/auth';
 import { createOrUpdateContact } from './lib/actions/create-or-update-contact';
 import { sendCustomMessage } from './lib/actions/send-custom-message';
@@ -9,15 +9,14 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 import { chatStarted } from './lib/triggers/chat-started-';
 import { newOrUpdatedContact } from './lib/triggers/new-or-updated-contact';
 
-export const heymarketSms = createPiece({
+export const heymarketSms = createConnector({
   displayName: 'Heymarket SMS',
   auth: heymarketSmsAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/heymarket-sms.png',
   authors: ['sanket-a11y'],
   description:
     'Heymarket is a business texting platform that gives you the power to engage with people using shared inboxes. ',
-  categories: [PieceCategory.COMMERCE],
+  categories: [ConnectorCategory.COMMERCE],
   actions: [
     createOrUpdateContact,
     sendCustomMessage,

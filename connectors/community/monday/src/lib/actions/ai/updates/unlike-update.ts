@@ -11,7 +11,7 @@ export const unlikeUpdateAction = createAction({
   displayName: 'Unlike Update',
   description: 'Removes the connected user\'s like from an update.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Remove the connected user\'s like from a monday.com update, reversing Like Update. Unliking an update that is not liked leaves it unchanged, so it is safe to retry.',
     idempotent: true,

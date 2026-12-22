@@ -11,7 +11,7 @@ export const updateTableRowStyle = createAction({
   displayName: 'Update Table Row Style',
   description: 'Update style properties of one or more rows in a Google Docs table',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates the minimum height of one or more rows in a Google Docs table. Requires the table start index from Read Document — cannot be guessed. (Google Docs does not support toggling a header row via this request.) Idempotent: applying the same height again is a no-op.',
     idempotent: true,

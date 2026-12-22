@@ -14,7 +14,7 @@ export const downloadFileAction = createAction({
   description: 'Downloads a file stored in a record\'s file field.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Downloads one file from a record\'s file field and returns it as a file reference. The file name is the value stored in the record\'s file field (Get Record or Get List return it); protected files are supported. Optionally request an image thumbnail size the field allows.',
     idempotent: true,
   },

@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createAction, createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createAction, createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { addCandidateTags } from './lib/actions/add-candidate-tags';
 import { addComment } from './lib/actions/add-comment';
 import { createCandidateAi } from './lib/actions/ai/create-candidate-ai';
@@ -61,7 +61,7 @@ export const workableCustomApiCall = createAction({
   auth: workableAuth,
   audience: 'human',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Send a raw request to any Workable SPI v3 endpoint (relative path such as "jobs" or "candidates/{id}") on the selected account. The method can be DELETE. Returns the raw response.',
     idempotent: false,
@@ -70,12 +70,11 @@ export const workableCustomApiCall = createAction({
   test: runCustomApiCall,
 });
 
-export const workable = createPiece({
+export const workable = createConnector({
   displayName: 'Workable',
   auth: workableAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/workable.png',
-  categories: [PieceCategory.HUMAN_RESOURCES],
+  categories: [ConnectorCategory.HUMAN_RESOURCES],
   authors: ['Cloudieunnie', 'OdaiAhmed99'],
   actions: [
     getCandidate,

@@ -10,7 +10,7 @@ export const logCall = createAction({
 	displayName: 'Log Call',
 	description: 'Record a completed phone call as an activity.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Logs a phone call that already happened as a closed Call task on a Contact or Lead (Who ID) and/or an Account, Opportunity or other record (What ID), with duration, direction, outcome and notes; the date defaults to today (UTC). Use Create Task for a to-do that is still open. Not idempotent: each call logs another activity.",
 		idempotent: false,

@@ -26,7 +26,7 @@ export const shopifyAiCreateAnalyticsTarget = createAction({
   displayName: 'Create Analytics Target',
   description: 'Set a goal for an analytics metric over a date range, shown in Shopify Analytics.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates an analytics target: a merchant goal for one metric over a date range, for example total_sales of 50000 from 2026-01-01 to 2026-03-31, or 1000 orders in a month. Shopify Analytics then shows progress toward it. metric is a ShopifyQL metric identifier; Shopify documents total_sales and orders as examples and answers INVALID_METRIC for a metric that cannot have a target. expected_value must be greater than 0 and is in the shop currency for money metrics. filters is an optional ShopifyQL filter expression that narrows the data, for example shipping_country = \'US\'. A target is unique by metric + start_date + end_date + filters: if one already exists, this action returns that existing target unchanged with already_existed true (it does not change its name or expected_value; use update_analytics_target for that), so a retry never creates a duplicate. The returned id works with update_analytics_target and delete_analytics_targets; list_analytics_targets finds targets later. Needs the write_reports access scope (read_reports to look up an existing duplicate).',
     idempotent: false,

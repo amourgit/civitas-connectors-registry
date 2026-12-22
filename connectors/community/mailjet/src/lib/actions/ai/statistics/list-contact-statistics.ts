@@ -14,7 +14,7 @@ export const mailjetListContactStatisticsAction = createAction({
 	description: 'Lists per-contact sending and engagement counts.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists, per contact, how many messages were sent, opened, clicked, bounced or marked spam. Page with Limit and Offset.',
 		idempotent: true,

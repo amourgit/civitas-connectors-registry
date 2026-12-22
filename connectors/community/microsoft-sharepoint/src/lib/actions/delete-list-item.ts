@@ -11,7 +11,7 @@ export const deleteListItemAction = createAction({
   displayName: 'Delete List Item',
   description: 'Deletes an existing item from a list.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently removes an item from a SharePoint list, identified by its list item ID on a given site. Use to clean up or retract a specific row. Destructive but idempotent: once the item is gone, repeating the call with the same ID leaves the list unchanged.',
     idempotent: true,
   },

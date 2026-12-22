@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   MarkdownVariant,
   Property,
   StaticPropsValue,
@@ -62,7 +62,7 @@ const triggerProps = {
 
 type PurchaseOrderProps = StaticPropsValue<typeof triggerProps>;
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof xeroAuth>, PurchaseOrderProps> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof xeroAuth>, PurchaseOrderProps> = {
   strategy: DedupeStrategy.TIMEBASED,
   async items({ auth, propsValue, lastFetchEpochMS }) {
     const records = await xeroPolling.fetchUpdated({
@@ -80,7 +80,7 @@ export const xeroNewPurchaseOrder = createTrigger({
   classification: 'READ',
   displayName: 'New Purchase Order',
   description: 'Fires once for each new or changed purchase order, or one reaching a status.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per purchase order the first time it is seen after the trigger is enabled, and optionally again when it first enters a chosen status (for example AUTHORISED or BILLED); filters by status, contact or date range. Xero records have no creation time, so a purchase order created before enabling but edited afterwards also fires once. Each item is one full purchase order.',
   },
@@ -105,7 +105,7 @@ export const xeroNewPurchaseOrder = createTrigger({
   outputSchema: xeroOutputSchemas.purchaseOrder,
   sampleData: xeroSamples.purchaseOrder,
   async onEnable(context) {
-    await xeroPolling.keepStateOnRepublish({ store: context.store, isRepublish: context.isRepublish, propsValue: context.propsValue });
+    await xeroPolling.keepStateOnRepublish({ store: context.store, isResubscribe: context.isResubscribe, propsValue: context.propsValue });
     await pollingHelper.onEnable(polling, context);
   },
   async onDisable(context) {

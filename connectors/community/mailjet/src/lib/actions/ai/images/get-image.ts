@@ -13,7 +13,7 @@ export const mailjetGetImageAction = createAction({
 	description: 'Gets the metadata of one gallery image.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets an image by ID, including its URL and thumbnail URL.',
 		idempotent: true,
 	},

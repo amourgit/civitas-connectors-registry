@@ -13,7 +13,7 @@ export const updateContactProperty = createAction({
   outputSchema: updateContactPropertyOutputSchema,
   description: 'Update the fallback value of a custom contact field',
   audience: 'ai',
-  aiMetadata: { description: "Updates the fallback value of an existing custom contact property, identified by ID. The key and type cannot be changed after creation — create a new property instead if either needs to change. Idempotent — re-applying the same value leaves the property unchanged.", idempotent: true },
+  usageHints: { description: "Updates the fallback value of an existing custom contact property, identified by ID. The key and type cannot be changed after creation — create a new property instead if either needs to change. Idempotent — re-applying the same value leaves the property unchanged.", idempotent: true },
   props: {
     contact_property_id: resendProps.contactPropertyId,
     fallback_value: Property.ShortText({

@@ -26,7 +26,7 @@ export const createTable = createAction({
 	displayName: 'Create Table',
 	description: 'Creates a new table in a Softr database.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a table in a Softr database with the columns you list (name, type, optional JSON options). Primary Field Name picks the primary column; otherwise the first one is used. Returns the table with its field IDs. Each call creates another table.',
 		idempotent: false,

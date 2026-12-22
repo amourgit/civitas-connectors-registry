@@ -10,7 +10,7 @@ export const queryRecords = createAction({
   displayName: 'Query Records',
   description: 'Run a VTQL query, the SQL-like language Vtiger uses.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs a Vtiger VTQL read query (e.g. SELECT * FROM Contacts WHERE lastname = \'Smith\' LIMIT 0, 100;) and returns the matching rows or aggregates such as count(*). Choose this for custom conditions or columns that Search Module Records cannot express. Add LIMIT offset, count to page through large result sets. Read-only and idempotent.',
     idempotent: true,

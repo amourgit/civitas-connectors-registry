@@ -1,9 +1,9 @@
 import {
   createTrigger,
   TriggerStrategy,
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
   StaticPropsValue,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -25,7 +25,7 @@ const props = {
   app_ext_id: application_ext_idDropdown,
 };
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof appfollowAuth>, StaticPropsValue<typeof props>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof appfollowAuth>, StaticPropsValue<typeof props>> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ auth, propsValue, lastFetchEpochMS }) => {
     const { app_ext_id } = propsValue;
@@ -52,7 +52,7 @@ export const newReview = createTrigger({
   classification: 'READ',
   displayName: 'New Review',
   description: 'Triggered when a new review is added',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new app store review is posted for the selected application and collection. Each event represents a single newly created review.',
   },

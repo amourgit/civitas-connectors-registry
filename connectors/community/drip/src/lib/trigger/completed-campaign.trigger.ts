@@ -14,7 +14,7 @@ export const dripCompletedCampaignEvent = createTrigger({
   classification: 'READ',
   displayName: 'Completed Email Series',
   description: 'Triggers when a subscriber completes an Email Series.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a subscriber receives the last email of an Email Series Campaign in the selected Drip account (Drip event subscriber.completed_campaign), optionally only for one campaign; data.properties has campaign_id and campaign_name.',
   },
   props: {

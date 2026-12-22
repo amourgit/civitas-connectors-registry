@@ -17,7 +17,7 @@ export const pdfCoEditPdf = createAction({
 	description: 'Add texts, images and form-field values to a PDF in one call.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds any mix of text annotations, images and form-field values to a PDF at a public URL in one pass and returns a temporary link to the new PDF. Coordinates are points from the top-left corner; pages are 0-based. Costs 21 credits per page. Not idempotent: each call creates a new output and consumes credits.',
 		idempotent: false,

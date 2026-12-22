@@ -13,7 +13,7 @@ export const moveTaskAction = createAction({
   description: 'Moves a Planner task to another bucket.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves a Planner task to another bucket of the same plan (Bucket ID from List Buckets) and returns the updated task. Tasks cannot move between plans.',
     idempotent: true,

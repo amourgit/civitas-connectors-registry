@@ -10,7 +10,7 @@ export const uploadFile = createAction({
   description: 'Uploads a document to an existing extraction. Processing is asynchronous; use Get Extraction Results or a trigger to read the data.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: `Uploads one document (${SUPPORTED_FILE_TYPES.join(', ')}) to an existing Extracta.ai extraction (extractionId from Create Extraction or the user) so it is processed against that extraction's fields. Pass batchId to add it to an existing batch, otherwise a new batch is created. Returns extractionId, batchId and the uploaded files with their fileId. Processing is asynchronous and spends credits per page: wait a few seconds, then call Get Extraction Results with extractionId and batchId. Not idempotent: every call uploads and bills again.`,
     idempotent: false,
   },

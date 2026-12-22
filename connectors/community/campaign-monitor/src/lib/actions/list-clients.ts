@@ -11,7 +11,7 @@ export const listClientsAction = createAction({
   displayName: 'List Clients',
   description: 'Returns all clients in your Campaign Monitor account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns every client (ID and name) in the connected Campaign Monitor account. Choose this first to discover the client ID that List Lists, List Sent Campaigns, Send Smart Transactional Email and the subscriber actions need. Read-only and idempotent.',
     idempotent: true,

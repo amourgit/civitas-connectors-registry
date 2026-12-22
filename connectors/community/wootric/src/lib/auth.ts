@@ -1,11 +1,11 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { OAuth2GrantType } from '@civitas/connector-sdk';
 
 const WOOTRIC_API_URL = 'https://api.wootric.com';
 
 export { WOOTRIC_API_URL };
 
-export const wootricAuth = PieceAuth.OAuth2({
+export const wootricAuth = ConnectorAuth.OAuth2({
   required: true,
   grantType: OAuth2GrantType.CLIENT_CREDENTIALS,
   authUrl: '',

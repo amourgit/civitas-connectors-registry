@@ -16,7 +16,7 @@ export const scheduleCampaignAction = createAction({
 	description: 'Schedules a draft campaign to send at a set date and time.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Schedules a draft campaign (key from Create Campaign or List Campaigns) to send at a future date and time. Use Send Campaign to send now. Not idempotent; delete the campaign with Delete Campaign to cancel. Sending needs a sender domain with SPF and DKIM set up in Zoho; until then it fails with "Content not reviewed".',
 		idempotent: false,

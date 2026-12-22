@@ -14,7 +14,7 @@ export const findReferenceableItemsAction = createAction({
   description: 'Searches the items an app-reference field can link to.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the apps an app-reference field points to for items whose title contains the text (case-insensitive), returning item ids to set in that field with Create Item or Update Item. Use Get Top Values for Field for suggestions without text. The field id comes from Get App.',
     idempotent: true,

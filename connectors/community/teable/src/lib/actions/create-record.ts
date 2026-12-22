@@ -11,7 +11,7 @@ export const createRecordAction = createAction({
   displayName: 'Create Record',
   description: 'Creates a new record in a Teable table.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one new row to a Teable table. Each call appends another record, so a retry makes a duplicate.',
     idempotent: false,

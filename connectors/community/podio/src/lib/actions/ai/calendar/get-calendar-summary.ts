@@ -14,7 +14,7 @@ export const getCalendarSummaryAction = createAction({
   description: 'Gets the events of today and the next six days for the connected user.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a short calendar overview for the connected user across all workspaces: the events of today and of the next six days, each group with its total and its first events. Use Get Global Calendar for a full list over a chosen date range.',
     idempotent: true,

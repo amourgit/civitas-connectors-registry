@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { findMeetingByIdAction } from './lib/actions/find-meeting-by-id';
 import { findRecentMeetingAction } from './lib/actions/find-recent-meeting';
 import { findMeetingByQueryAction } from './lib/actions/find-meeting-by-query';
@@ -26,13 +26,12 @@ import { newTranscriptionCompletedTrigger } from './lib/triggers/new-transcripti
 import { meetingSummarizedTrigger } from './lib/triggers/meeting-summarized';
 import { firefliesAiAuth } from './lib/auth';
 
-export const firefliesAi = createPiece({
+export const firefliesAi = createConnector({
   displayName: 'Fireflies.ai',
   description: 'Meeting assistant that automatically records, transcribes, and analyzes conversations',
   logoUrl: 'https://cdn.activepieces.com/pieces/fireflies-ai.png',
   authors: ['AnkitSharmaOnGithub', 'OdaiAhmed99'],
   auth: firefliesAiAuth,
-  minimumSupportedRelease: '0.88.2',
   actions: [
     findMeetingByIdAction,
     findRecentMeetingAction,
@@ -59,5 +58,5 @@ export const firefliesAi = createPiece({
     firefliesCustomApiCall,
   ],
   triggers: [newTranscriptionCompletedTrigger, meetingSummarizedTrigger],
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
 });

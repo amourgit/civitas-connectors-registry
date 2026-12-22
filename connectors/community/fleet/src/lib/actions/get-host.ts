@@ -11,7 +11,7 @@ export const getHostAction = createAction({
   displayName: 'Get Host',
   description: 'Gets the details of one host by its ID, serial number, UUID or hostname.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get one Fleet host with its core details, MDM status, labels and policy results. Accepts a serial number, UUID or hostname, or id:<n> for a Fleet host ID: the lists return a numeric id, so pass it as id:42. A plain number is looked up as a hostname or serial. Use List or Search Hosts first when you only have a partial name. Read-only and safe to retry.',
     idempotent: true,

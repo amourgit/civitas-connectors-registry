@@ -15,7 +15,7 @@ export const submitInvoiceAction = createAction({
   description: 'Submits an invoice for approval in Zoho Books.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Submits a draft invoice for approval. Needs the invoice approval workflow enabled in Zoho Books; Approve Invoice then approves it.',
     idempotent: true,

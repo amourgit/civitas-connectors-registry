@@ -14,7 +14,7 @@ export const listProjectCustomFieldsAction = createAction({
 	description: 'Lists the custom fields of a project.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the custom fields that apply to one project, with their IDs, types, allowed values and project default values. Needs a Clockify plan with custom fields (Pro or higher).',
 		idempotent: true,

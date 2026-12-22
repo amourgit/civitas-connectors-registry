@@ -11,7 +11,7 @@ export const listInferenceEndpoints = createAction({
   displayName: 'List Inference Endpoints',
   description: 'List the dedicated Inference Endpoints of a Hugging Face user or organization.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the dedicated Inference Endpoints (paid, billing-enabled deployments) of a namespace, which defaults to the connected user: name, model repository, task, framework, state (for example 'running', 'paused' or 'scaledToZero'), public URL, access type, hardware, cloud vendor and region, and replica bounds. Pass an organization name to list its endpoints. A namespace without a payment method has no endpoints and may answer 401. Environment variables and secrets of the endpoints are never returned. For the serverless Inference Providers, use the inference actions instead. Read-only and safe to retry.",
     idempotent: true,

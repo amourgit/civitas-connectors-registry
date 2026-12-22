@@ -14,7 +14,7 @@ export const discordCreateThreadFromMessage = createAction({
   displayName: 'Create Thread from Message',
   description: 'Start a thread attached to an existing message.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a thread anchored to an existing message by channel ID and message ID (POST /channels/{channel_id}/messages/{message_id}/threads). Each call creates a new thread, so it is not idempotent. Requires Create Public Threads permission (usually a default).',
     idempotent: false,

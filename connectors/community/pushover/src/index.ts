@@ -1,5 +1,5 @@
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { sendNotification } from './lib/actions/send-notification';
 import { sendPushMessage } from './lib/actions/send-push-message';
 import { getReceiptStatus } from './lib/actions/get-receipt-status';
@@ -21,7 +21,7 @@ import { assignLicense } from './lib/actions/assign-license';
 import { listNotificationSounds } from './lib/actions/list-notification-sounds';
 import { migrateUserToSubscription } from './lib/actions/migrate-user-to-subscription';
 
-export const pushoverAuth = PieceAuth.CustomAuth({
+export const pushoverAuth = ConnectorAuth.CustomAuth({
   description: `To connect Pushover:
 
 1. Log in at [pushover.net](https://pushover.net).
@@ -30,12 +30,12 @@ export const pushoverAuth = PieceAuth.CustomAuth({
 
 To notify a group instead, paste its group key as the User Key.`,
   props: {
-    api_token: PieceAuth.SecretText({
+    api_token: ConnectorAuth.SecretText({
       displayName: 'API Token',
       description: 'The API Token/Key of your Pushover application.',
       required: true,
     }),
-    user_key: PieceAuth.SecretText({
+    user_key: ConnectorAuth.SecretText({
       displayName: 'User Key',
       description: 'Your user key, or a group key to notify a group.',
       required: true,
@@ -44,13 +44,12 @@ To notify a group instead, paste its group key as the User Key.`,
   required: true,
 });
 
-export const pushover = createPiece({
+export const pushover = createConnector({
   displayName: 'Pushover',
   description: 'Simple push notification service',
 
   logoUrl: 'https://cdn.activepieces.com/pieces/pushover.png',
-  categories: [PieceCategory.COMMUNICATION],
-  minimumSupportedRelease: '0.88.2',
+  categories: [ConnectorCategory.COMMUNICATION],
   authors: ["MyWay","Vitalini","kishanprmr","khaledmashaly","abuaboud"],
   auth: pushoverAuth,
   actions: [

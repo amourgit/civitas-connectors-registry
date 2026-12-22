@@ -13,7 +13,7 @@ export const zendeskDeleteOrganizationMembership = createAction({
   description: 'Remove a user from an organization.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a user from an organization by deleting the membership; the user and organization remain. The membership ID comes from List Organization Memberships.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const mauticListPointTriggersAction = createAction({
 	description: 'Lists Mautic point triggers.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists point triggers, which act when a contact reaches a score. Page with Start and Limit; the response has the total count.',
 		idempotent: true,

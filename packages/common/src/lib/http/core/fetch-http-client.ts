@@ -14,7 +14,7 @@ import { HttpResponse } from './http-response';
 // in-process dns.lookup / Socket.connect guards (see ssrf-guard.ts) when
 // AP_NETWORK_MODE=STRICT, which cover fetch via net.connect — so there is no egress
 // proxy wiring here. A caller may still pass options.dispatcher for a user-configured
-// per-request proxy (the HTTP piece's "Use Proxy" feature).
+// per-request proxy (the HTTP connector's "Use Proxy" feature).
 export class FetchHttpClient extends BaseHttpClient {
   constructor(
     baseUrl = '',

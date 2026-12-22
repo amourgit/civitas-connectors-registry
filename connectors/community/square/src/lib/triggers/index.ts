@@ -19,7 +19,7 @@ const triggerData: TriggerDefinition[] = [
     name: 'new_order',
     displayName: 'New Order',
     description: 'Triggered when a new order is created',
-    aiMetadata: {
+    usageHints: {
       description:
         'Fires when a new order is created in the Square seller account (order.created event). The payload is a summary (order id, location, state, version); turn on Include Full Order to also get line items and totals.',
     },
@@ -32,7 +32,7 @@ const triggerData: TriggerDefinition[] = [
     name: 'order_updated',
     displayName: 'Order Updated',
     description: 'Triggered when an order is updated',
-    aiMetadata: {
+    usageHints: {
       description:
         'Fires when an existing order is modified in the Square seller account (order.updated event), for example a state change or a version bump. The payload is a summary; turn on Include Full Order to also get line items and totals.',
     },
@@ -45,7 +45,7 @@ const triggerData: TriggerDefinition[] = [
     name: 'new_customer',
     displayName: 'New Customer',
     description: 'Triggered when a customer is created',
-    aiMetadata: {
+    usageHints: {
       description:
         'Fires when a new customer profile is added to the Square Customer Directory (customer.created event). Represents a newly created customer record including contact details, address, creation source, and identifiers.',
     },
@@ -58,7 +58,7 @@ const triggerData: TriggerDefinition[] = [
     name: 'customer_updated',
     displayName: 'Customer Updated',
     description: 'Triggered when a customer is updated',
-    aiMetadata: {
+    usageHints: {
       description:
         'Fires when an existing customer profile is changed in the Square Customer Directory (customer.updated event). Represents an update to a customer record such as contact details or preferences, including the customer id and incremented version.',
     },
@@ -72,7 +72,7 @@ const triggerData: TriggerDefinition[] = [
     name: 'new_payment',
     displayName: 'New Payment',
     description: 'Triggered when a new payment is created',
-    aiMetadata: {
+    usageHints: {
       description:
         'Fires when a new payment is created in the Square seller account (payment.created event). Represents a payment taken against an order, including amounts, currency, card details, status, and the associated order and location.',
     },
@@ -91,7 +91,7 @@ export const triggers = triggerData.map((trigger) =>
     classification: 'READ',
     displayName: trigger.displayName,
     description: trigger.description,
-    aiMetadata: trigger.aiMetadata,
+    usageHints: trigger.usageHints,
     props: trigger.orderSummary
       ? {
           location_id: squareProps.location({ required: false, description: 'Only fire for this location. Leave empty for all locations.' }),
@@ -275,7 +275,7 @@ type TriggerDefinition = {
   name: string;
   displayName: string;
   description: string;
-  aiMetadata: { description: string };
+  usageHints: { description: string };
   event: string;
   objectKey: string;
   sampleData: Record<string, unknown>;

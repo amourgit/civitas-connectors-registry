@@ -14,7 +14,7 @@ export const extractDataAction = createAction({
 		'Extracts structured data from a URL, HTML or markdown using a natural-language prompt.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Uses AI to extract the data described in a prompt from exactly one source: a public URL (fetched server-side), raw HTML or markdown you already have (max 2 MB). Pass a JSON Schema to force the output shape. Returns the result under `json`; use Scrape Page instead for whole-page content.',
 		idempotent: true,

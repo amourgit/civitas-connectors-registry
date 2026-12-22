@@ -25,7 +25,7 @@ export const getUserEventsAction = createAction({
   description: 'Get the most recent events recorded for a user. Needs an Admin API Key.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: { description: 'Returns the most recent events Dittofeed recorded for one user (identify, track, page, screen, group) with event name, type, time and payload. Use to see what a user did or which traits were last sent. Returns at most 100 events per call. Read-only and idempotent. Requires the Admin API Key on the connection.', idempotent: true },
+  usageHints: { description: 'Returns the most recent events Dittofeed recorded for one user (identify, track, page, screen, group) with event name, type, time and payload. Use to see what a user did or which traits were last sent. Returns at most 100 events per call. Read-only and idempotent. Requires the Admin API Key on the connection.', idempotent: true },
   props: {
     userId: Property.ShortText({
       displayName: 'User ID',

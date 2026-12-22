@@ -10,7 +10,7 @@ export const deleteSmsCampaign = createAction({
 	displayName: 'Delete SMS Campaign',
 	description: 'Permanently delete a Brevo SMS campaign.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a Brevo SMS campaign by id, whether it is a draft or already sent. This cannot be undone. Not idempotent — a retry after the first successful call 404s because the campaign no longer exists.',
 		idempotent: false,

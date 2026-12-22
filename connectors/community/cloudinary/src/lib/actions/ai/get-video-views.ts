@@ -13,7 +13,7 @@ export const cloudinaryGetVideoViews = createAction({
   description: 'Gets video view analytics from the Cloudinary Video Player.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns individual video view events tracked by the Cloudinary Video Player (public ID, watch time, duration, country, OS, app, end time), optionally filtered with an expression such as `video_public_id=my_video` or `view_ended_at>2026-01-01`. Empty when no views were tracked. Pages with next_cursor.',
     idempotent: true,

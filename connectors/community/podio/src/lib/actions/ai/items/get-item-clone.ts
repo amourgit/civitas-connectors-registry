@@ -13,7 +13,7 @@ export const getItemCloneAction = createAction({
   description: 'Gets the values a copy of an item would have, without creating it.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the field values a clone of the item would get, without saving anything; pass them to Create Item to make an edited copy, or use Clone Item to copy as-is. The item id comes from Filter Items or Get Item.',
     idempotent: true,

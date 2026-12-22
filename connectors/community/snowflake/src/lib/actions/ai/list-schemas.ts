@@ -18,7 +18,7 @@ export const listSchemasAction = createAction({
   displayName: 'List Schemas',
   description: 'List the schemas in a database.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists schemas in a database (SHOW SCHEMAS), with owner and comment; filter with a LIKE name pattern. Use to find a schema before listing tables. Safe to retry.',
     idempotent: true,

@@ -50,7 +50,7 @@ export const addComment = createAction({
 	displayName: 'Add Comment',
 	description: 'Adds a comment to a record.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Builder version with solution, table, record and member pickers; agents should use Add Comment (by ID). Posts a plain-text comment on one SmartSuite record (line breaks become paragraphs). Record followers are notified. Optionally assigns the comment to a member. Returns the comment with its ID. Not idempotent: each call posts another comment.',
 		idempotent: false,
 	},
@@ -78,7 +78,7 @@ export const addCommentById = createAction({
 	displayName: 'Add Comment (by ID)',
 	description: 'Adds a comment to a record, by table ID and record ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Posts a plain-text comment on one SmartSuite record (line breaks become paragraphs). Record followers are notified. Optionally assigns the comment to a member. Returns the comment with its ID. Not idempotent: each call posts another comment. Needs the Table ID (List Tables (by ID)) and Record ID (List Records). Assign To takes a member ID from List Members. Check List Comments (by ID) first if a retry could post a duplicate.',
 		idempotent: false,
 	},

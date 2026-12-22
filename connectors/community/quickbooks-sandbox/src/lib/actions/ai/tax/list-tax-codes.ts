@@ -12,7 +12,7 @@ export const listTaxCodesAction = createAction({
 	description: 'Lists tax codes, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists tax codes, the codes set on transaction lines to apply sales tax, with an optional QuickBooks query filter (e.g. "Active = true") and sort. Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

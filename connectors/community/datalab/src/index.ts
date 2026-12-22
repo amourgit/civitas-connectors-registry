@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { aiConvertDocumentAction } from './lib/actions/ai/convert-document';
 import { aiExtractStructuredDataAction } from './lib/actions/ai/extract-structured-data';
 import { aiFillFormAction } from './lib/actions/ai/fill-form';
@@ -15,13 +15,12 @@ import { segmentDocumentAction } from './lib/actions/segment-document';
 import { datalabAuth } from './lib/auth';
 import { datalabClient } from './lib/common/client';
 
-export const datalab = createPiece({
+export const datalab = createConnector({
   displayName: 'Datalab',
   description: 'Convert documents to Markdown, extract structured data, split files and fill forms.',
   auth: datalabAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/datalab.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE, PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE, ConnectorCategory.CONTENT_AND_FILES],
   authors: ['ibrahim-abuznaid'],
   actions: [
     convertDocumentAction,

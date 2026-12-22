@@ -12,7 +12,7 @@ export const listFormSubmissions = createAction({
   displayName: 'List Form Submissions',
   description: 'List submissions for a form.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists a form's submissions: submission ID, status, created date and answers keyed by question ID. Idempotent — a repeated call returns the same list.",
     idempotent: true,

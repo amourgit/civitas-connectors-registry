@@ -12,7 +12,7 @@ export const triggerScheduledPost = createAction({
   displayName: 'Trigger Scheduled Post Now',
   description: 'Immediately publish a scheduled post',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Publishes a pending scheduled post chosen from a dropdown right away instead of waiting for its scheduled time. Not idempotent: it performs a real publish.',
     idempotent: false,

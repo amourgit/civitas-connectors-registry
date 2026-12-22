@@ -13,7 +13,7 @@ export const mailerooListSuppressions = createAction({
   description: 'Lists suppressed email addresses.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists addresses that Maileroo will not send to, with ID and reason, searchable by address and paged. Use before a send to check whether a recipient is blocked. Requires an Account Key connection.',
     idempotent: true,
   },

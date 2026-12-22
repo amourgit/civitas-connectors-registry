@@ -11,7 +11,7 @@ export const findProjectsAction = createAction({
   displayName: 'Find Projects',
   description: 'Searches projects.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Flowlu projects by text and optional filters for manager and customer organization, skipping archived projects unless include_archived is set, and returns one page with has_more for paging. Use to find a project ID before reading or updating it or adding tasks to it. Read-only and idempotent.',
     idempotent: true,

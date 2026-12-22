@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { JungleGridApiError, jungleGridCommon } from './common';
 
-export const jungleGridAuth = PieceAuth.CustomAuth({
+export const jungleGridAuth = ConnectorAuth.CustomAuth({
   displayName: 'Connection',
   description:
     'Connect with a scoped Jungle Grid API key. Use the default API base URL unless your workspace provides a custom endpoint.',
@@ -15,7 +15,7 @@ export const jungleGridAuth = PieceAuth.CustomAuth({
       required: true,
       defaultValue: jungleGridCommon.defaultBaseUrl,
     }),
-    api_key: PieceAuth.SecretText({
+    api_key: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Paste a scoped Jungle Grid API key from the Jungle Grid portal.',
       required: true,

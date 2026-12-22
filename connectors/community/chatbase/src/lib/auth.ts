@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 const markdownDescription = `To get your API key:
 1. Open your [Chatbase dashboard](https://www.chatbase.co/dashboard).
@@ -7,7 +7,7 @@ const markdownDescription = `To get your API key:
 
 API access needs a Chatbase Basic plan or higher.`;
 
-export const chatbaseAuth = PieceAuth.SecretText({
+export const chatbaseAuth = ConnectorAuth.SecretText({
 	displayName: 'API Key',
 	description: markdownDescription,
 	required: true,

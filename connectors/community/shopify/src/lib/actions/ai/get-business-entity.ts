@@ -16,7 +16,7 @@ export const shopifyAiGetBusinessEntity = createAction({
   displayName: 'Get Business Entity',
   description: 'Get one business entity, or the primary one when no id is given.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one business entity (a legal entity the merchant trades through): names, primary and archived flags, legal entity id and address. Leave business_entity_id empty to get the store\'s primary entity. Pass the id exactly as list_business_entities returned it; non-numeric ids are sent unchanged. The required access scope is not documented; availability on every plan is to be confirmed. Read-only.',
     idempotent: true,

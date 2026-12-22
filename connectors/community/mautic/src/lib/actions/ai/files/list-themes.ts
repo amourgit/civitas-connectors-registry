@@ -12,7 +12,7 @@ export const mauticListThemesAction = createAction({
 	description: 'Lists the installed Mautic themes.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the installed themes for emails, landing pages and forms, keyed by theme folder name.',
 		idempotent: true,

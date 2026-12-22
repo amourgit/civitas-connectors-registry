@@ -13,7 +13,7 @@ export const updateShapeProperties = createAction({
   displayName: 'Update Shape Properties',
   description: 'Change the fill, outline and vertical text alignment of a shape or text box.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Change how one shape or text box looks: fill colour (or "transparent"), outline colour (or "none"), outline weight in pt and dash style, and vertical alignment of its text (TOP, MIDDLE, BOTTOM). Only the properties you set change. Use Update Text Style for the text itself and Move or Resize Element for position and size; it does not work on images, tables or groups. The objectId comes from List Slide Elements or Create Shape. Idempotent.',
     idempotent: true,

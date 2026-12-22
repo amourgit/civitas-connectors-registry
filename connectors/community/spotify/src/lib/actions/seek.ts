@@ -8,7 +8,7 @@ export default createAction({
   displayName: 'Seek to Position',
   description: 'Jumps to a position in the currently playing item',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Moves playback of the current track or episode to the given position in milliseconds (past the end skips to the next item). Needs Spotify Premium and an active device. Not idempotent: repeating a position past the end can skip another item.',
     idempotent: false,
   },

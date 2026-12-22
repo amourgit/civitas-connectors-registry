@@ -1,6 +1,6 @@
-import { AppConnectionValueForAuthProperty, PieceAuth, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, ConnectorAuth, Property } from '@civitas/connector-sdk';
 
-export const vertexAiAuth = PieceAuth.CustomAuth({
+export const vertexAiAuth = ConnectorAuth.CustomAuth({
   description: `
   To authenticate with Google Vertex AI using a Service Account:
   1. Go to [Google Cloud Console](https://console.cloud.google.com).
@@ -61,4 +61,4 @@ export const vertexAiAuth = PieceAuth.CustomAuth({
   },
 });
 
-export type GoogleVertexAIAuthValue = AppConnectionValueForAuthProperty<typeof vertexAiAuth>;
+export type GoogleVertexAIAuthValue = CredentialValueForAuthProperty<typeof vertexAiAuth>;

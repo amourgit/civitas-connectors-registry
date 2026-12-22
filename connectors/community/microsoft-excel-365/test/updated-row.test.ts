@@ -1,4 +1,4 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createMockPollingTriggerContext } from '@civitas/connector-sdk';
 import { excelCommon } from '../src/lib/common/common';
@@ -18,7 +18,7 @@ describe('Updated Row startup', () => {
     const store = new Map<string, string>();
     const sheet = fakeSheet({ rows: [['Ada', 1], ['Linus', 2]] });
 
-    await updatedRowTrigger.onEnable(triggerContext({ store, isRepublish: false }));
+    await updatedRowTrigger.onEnable(triggerContext({ store, isResubscribe: false }));
     expect(await runAfterTick({ store })).toEqual([]);
 
     sheet.set({ rows: [['Ada', 1], ['Linus', 3]] });
@@ -30,10 +30,10 @@ describe('Updated Row startup', () => {
   it('keeps saved row hashes on a republish, so a change made before it is still reported', async () => {
     const store = new Map<string, string>();
     const sheet = fakeSheet({ rows: [['Ada', 1], ['Linus', 2]] });
-    await updatedRowTrigger.onEnable(triggerContext({ store, isRepublish: false }));
+    await updatedRowTrigger.onEnable(triggerContext({ store, isResubscribe: false }));
 
     sheet.set({ rows: [['Ada', 1], ['Linus', 3]] });
-    await updatedRowTrigger.onEnable(triggerContext({ store, isRepublish: true }));
+    await updatedRowTrigger.onEnable(triggerContext({ store, isResubscribe: true }));
 
     expect(await runAfterTick({ store })).toEqual([
       { rowIndex: 2, values: { A: 'Linus', B: 3 }, changeType: 'updated' },
@@ -48,7 +48,7 @@ describe('Updated Row startup', () => {
     const store = new Map<string, string>();
     const sheet = fakeSheet({ rows: [['Ada', 1], ['Linus', 2]] });
 
-    await updatedRowTrigger.onEnable(triggerContext({ store, isRepublish: true }));
+    await updatedRowTrigger.onEnable(triggerContext({ store, isResubscribe: true }));
     expect(await runAfterTick({ store })).toEqual([]);
 
     sheet.set({ rows: [['Ada', 5], ['Linus', 2]] });
@@ -66,7 +66,7 @@ describe('Updated Row sample data', () => {
   it('offers the newest rows, bottom row first', async () => {
     fakeSheet({ rows: Array.from({ length: 8 }, (_, i) => [`Person ${i + 1}`, i + 1]) });
 
-    const samples = await updatedRowTrigger.test(triggerContext({ store: new Map(), isRepublish: false }));
+    const samples = await updatedRowTrigger.test(triggerContext({ store: new Map(), isResubscribe: false }));
 
     expect(samples).toEqual([8, 7, 6, 5, 4].map((n) => ({ rowIndex: n, values: { A: `Person ${n}`, B: n }, changeType: 'added' })));
   });
@@ -74,7 +74,7 @@ describe('Updated Row sample data', () => {
   it('offers every row when the sheet has fewer than five', async () => {
     fakeSheet({ rows: [['Ada', 1], ['Linus', 2]] });
 
-    const samples = await updatedRowTrigger.test(triggerContext({ store: new Map(), isRepublish: false }));
+    const samples = await updatedRowTrigger.test(triggerContext({ store: new Map(), isResubscribe: false }));
 
     expect(samples).toEqual([
       { rowIndex: 2, values: { A: 'Linus', B: 2 }, changeType: 'added' },
@@ -95,14 +95,14 @@ function fakeSheet({ rows }: { rows: (string | number | boolean)[][] }) {
 
 async function runAfterTick({ store }: { store: Map<string, string> }) {
   vi.setSystemTime(Date.now() + 1_000);
-  return updatedRowTrigger.run(triggerContext({ store, isRepublish: false }));
+  return updatedRowTrigger.run(triggerContext({ store, isResubscribe: false }));
 }
 
-function triggerContext({ store, isRepublish }: { store: Map<string, string>; isRepublish: boolean }) {
+function triggerContext({ store, isResubscribe }: { store: Map<string, string>; isResubscribe: boolean }) {
   return {
     ...createMockPollingTriggerContext({ propsValue: PROPS }),
     auth: AUTH,
-    isRepublish,
+    isResubscribe,
     store: {
       put: async <T>(key: string, value: T) => {
         store.set(key, JSON.stringify(value));
@@ -129,7 +129,7 @@ const PROPS = {
 };
 
 const AUTH = {
-  type: AppConnectionType.OAUTH2 as const,
+  type: CredentialType.OAUTH2 as const,
   access_token: 'token',
   client_id: 'client',
   client_secret: 'secret',

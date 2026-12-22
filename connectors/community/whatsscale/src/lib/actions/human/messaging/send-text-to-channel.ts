@@ -14,7 +14,7 @@ export const sendTextToChannelAction = createAction({
   displayName: 'Send a Text to a Channel',
   description: 'Send a text message to a WhatsApp Channel',
   audience: 'human',
-  aiMetadata: { description: 'Broadcasts a text message to a WhatsApp Channel whose ID is chosen from the session channel list. Pick this for one-to-many channel posts rather than the contact/group/CRM text variants used for direct chats. Not idempotent: each call posts another message to the channel.', idempotent: false },
+  usageHints: { description: 'Broadcasts a text message to a WhatsApp Channel whose ID is chosen from the session channel list. Pick this for one-to-many channel posts rather than the contact/group/CRM text variants used for direct chats. Not idempotent: each call posts another message to the channel.', idempotent: false },
   outputSchema: sendMessageResultOutputSchema,
   props: {
     session: whatsscaleProps.session,

@@ -13,7 +13,7 @@ export const zendeskMergeTickets = createAction({
   description: 'Merge up to 5 tickets into a target ticket.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Queues a job that merges up to 5 source tickets into the target ticket: sources are closed and their comments are linked into the target. Irreversible. Returns the job status; poll Get Job Status with its id. Closed tickets cannot be merged in either direction.',
     idempotent: false,

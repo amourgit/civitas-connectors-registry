@@ -13,7 +13,7 @@ export const mailjetScheduleCampaignDraftAction = createAction({
 	description: 'Schedules a campaign draft to be sent later.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Schedules a campaign draft for sending at the given time. The draft needs a list, a validated sender and content. Cancel with Cancel Campaign Draft Schedule.',
 		idempotent: false,

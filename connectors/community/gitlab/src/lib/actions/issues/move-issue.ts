@@ -11,7 +11,7 @@ export const moveIssueAction = createAction({
   description: 'Moves an issue to another project.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves a GitLab issue to another project; the returned issue has a new IID in the target project and the original is closed. Not idempotent: a second call on the original IID fails because it was already moved.',
     idempotent: false,

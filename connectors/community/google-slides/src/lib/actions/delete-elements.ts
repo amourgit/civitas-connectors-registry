@@ -13,7 +13,7 @@ export const deleteElements = createAction({
   displayName: 'Delete Elements',
   description: 'Delete one or more elements (shapes, images, tables, groups…) from slides.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently delete one or more page elements (shapes, text boxes, images, tables, videos, lines, groups) by object ID, all in one atomic change: if any ID is wrong nothing is deleted. Deleting a group deletes its children. Use Delete Slide to remove a whole slide and Set Element Text with Clear Text to only empty a box. Get IDs from List Slide Elements or Get Presentation Outline. Not idempotent: a repeat fails because the elements are gone.',
     idempotent: false,

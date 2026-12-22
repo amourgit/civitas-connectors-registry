@@ -13,7 +13,7 @@ export const listCollectionAliasesAction = createAction({
 	description: 'Lists the aliases of a collection.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'List the aliases that point to one collection.',
 		idempotent: true,
 	},

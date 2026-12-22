@@ -12,7 +12,7 @@ export const unsuppressEmailAction = createAction({
   displayName: 'Remove Email from Suppression List',
   description: 'Lets a client send to a suppressed email address again.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes an email address from a Campaign Monitor client suppression list so campaigns from that client can reach it again. It does not resubscribe the contact to any list. Idempotent: removing an address that is not suppressed succeeds with no change and wasSuppressed false.',
     idempotent: true,

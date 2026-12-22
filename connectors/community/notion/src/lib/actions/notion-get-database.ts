@@ -17,7 +17,7 @@ export const notionGetDatabase = createAction({
   description:
     "Retrieves a Notion database's schema: its property names, field types, and select/status/relation options.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Retrieves a Notion database's schema: its property names, field types, and select/status/relation options. Use to discover what fields exist and their valid values before creating, updating, or filtering rows. Resolve database_id via notion_search. Read-only and safe to retry.",
     idempotent: true,

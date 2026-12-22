@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { DenserAiError, denserAiClient } from './client';
 
-export const denserAiAuth = PieceAuth.CustomAuth({
+export const denserAiAuth = ConnectorAuth.CustomAuth({
   description: `Connect one Denser.ai agent (formerly called a chatbot). Each agent has its own API key.
 
 1. Open the agent in Denser.ai and go to **Channels → API**. Make sure the API channel is **On**.
@@ -14,7 +14,7 @@ export const denserAiAuth = PieceAuth.CustomAuth({
         'The Chatbot ID is available on the [main dashboard of Denser Chatbot](https://denser.ai/u/chatbots). Simply choose the ID of the chatbot you want',
       required: true,
     }),
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API key',
       description: "The agent's API key, from the agent's Settings in Denser.ai.",
       required: true,

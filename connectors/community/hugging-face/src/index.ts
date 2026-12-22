@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { documentQuestionAnswering } from './lib/actions/document-question-answering';
 import { languageTranslation } from './lib/actions/language-translation';
 import { textClassification } from './lib/actions/text-classification';
@@ -86,14 +86,13 @@ import { getOrganizationSocials } from './lib/actions/get-organization-socials';
 import { searchHfDocs } from './lib/actions/search-hf-docs';
 import { huggingFaceAuth } from './lib/auth';
 
-export const huggingface = createPiece({
+export const huggingface = createConnector({
   displayName: 'Hugging Face',
   description:
     'Run inference on 100,000+ open ML models for NLP, vision, and audio tasks',
   auth: huggingFaceAuth,
-  minimumSupportedRelease: '0.87.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/huggingface.svg',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['Ani-4x'],
   actions: [
     documentQuestionAnswering,

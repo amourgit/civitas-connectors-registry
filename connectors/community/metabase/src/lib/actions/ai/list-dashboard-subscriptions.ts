@@ -12,7 +12,7 @@ export const listDashboardSubscriptionsAction = createAction({
   description: 'List dashboard subscriptions.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists scheduled dashboard subscriptions (emails or Slack messages of a dashboard), optionally for one dashboard, with their schedule and recipients.',
     idempotent: true,

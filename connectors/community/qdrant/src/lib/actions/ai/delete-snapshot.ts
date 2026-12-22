@@ -13,7 +13,7 @@ export const deleteSnapshotAction = createAction({
 	description: 'Deletes a snapshot of a collection.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently delete one snapshot file of a collection. The collection itself is not affected.',
 		idempotent: false,

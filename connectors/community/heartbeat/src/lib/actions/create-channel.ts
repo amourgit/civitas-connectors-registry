@@ -13,7 +13,7 @@ export const createChannelAction = createAction({
   displayName: 'Create Channel',
   description: 'Creates a posts or chat channel in a category.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a posts (threads) or chat channel in a channel category, public or private (private: only the invited emails and group IDs can see it), and returns its ID. Get the category ID from List Channel Categories. Not idempotent: each call creates another channel.',
     idempotent: false,
   },

@@ -11,7 +11,7 @@ export const batchRedeemContacts = createAction({
   description:
     'Reveal email or phone numbers for multiple people at once (uses credits)',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reveal contact details (work/personal email or phone) for a batch of people identified by their search IDs. Not idempotent: each call consumes account credits per reveal, so avoid retrying the same IDs unnecessarily.',
     idempotent: false,

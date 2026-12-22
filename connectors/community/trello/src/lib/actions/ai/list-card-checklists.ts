@@ -17,7 +17,7 @@ export const listCardChecklists = createAction({
   description: "List a card's checklists and their items.",
   audience: 'ai',
   outputSchema: listCardChecklistsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the checklists on a Trello card, each with its idChecklist and its check items (idCheckItem, name, state). This is the source for the ids needed by Set Checklist Item State, Add Checklist Item, Delete Checklist, and Delete Checklist Item. Obtain card_id from Search Cards. Read-only and idempotent.",
     idempotent: true,

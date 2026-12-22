@@ -1,6 +1,6 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
-export const bambooHrAuth = PieceAuth.CustomAuth({
+export const bambooHrAuth = ConnectorAuth.CustomAuth({
   required: true,
   description:
     'Follow [these instructions](https://documentation.bamboohr.com/docs/getting-started#authentication) to get your API key',
@@ -11,7 +11,7 @@ export const bambooHrAuth = PieceAuth.CustomAuth({
         'The subdomain used to access BambooHR. If you access BambooHR at https://mycompany.bamboohr.com, then the companyDomain is "mycompany"',
       required: true,
     }),
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API key',
       required: true,
     }),

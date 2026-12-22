@@ -13,7 +13,7 @@ export const getSubscriptionByReferenceAction = createAction({
   description: 'Gets your subscription to an object such as an item, task, app or workspace.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the connected user\'s Podio subscription to one object, such as an item, task, status, app or workspace, and fails with Not found when the user does not follow it. Use it to check whether the user gets notifications about the object.',
     idempotent: true,

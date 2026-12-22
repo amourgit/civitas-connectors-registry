@@ -12,7 +12,7 @@ export const listContactLists = createAction({
 	displayName: 'List Contact Lists',
 	description: 'List the contact lists in the Brevo account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists Brevo contact lists with their id, name, folder id and subscriber counts. This is the way to resolve a list name to the numeric list id that other actions such as Create Contact List, Get Contact List or contact management actions require. Read-only and idempotent.',
 		idempotent: true,

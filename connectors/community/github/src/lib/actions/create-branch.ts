@@ -11,7 +11,7 @@ export const githubCreateBranchAction = createAction({
   displayName: 'Create Branch',
   description: 'Creates a branch from an existing one.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new branch in a repository pointing at the tip of a chosen source branch. Use to start a feature or working branch from an existing one. Not idempotent: a second call with the same branch name fails because the ref already exists.',
     idempotent: false,

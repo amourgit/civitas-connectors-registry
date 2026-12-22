@@ -13,7 +13,7 @@ export const updateRecordAction = createAction({
   displayName: 'Update Record',
   description: 'Updates fields of a record in any module. Fields left empty are not changed.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates selected fields of one existing Zoho CRM record by module and id; fields left empty keep their current value, and "Clear Fields" blanks named fields. Multi-select picklists are replaced, not merged. Not idempotent: every call counts as an edit and runs the module\'s on-edit workflows unless automation is skipped.',
     idempotent: false,

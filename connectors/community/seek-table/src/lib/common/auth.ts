@@ -3,7 +3,7 @@ import {
 	HttpMethod,
 	AuthenticationType,
 } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { BASE_URL } from './client';
 
 async function testEndpoint(auth: string): Promise<boolean> {
@@ -22,7 +22,7 @@ async function testEndpoint(auth: string): Promise<boolean> {
 	}
 }
 
-export const seekTableAuth = PieceAuth.SecretText({
+export const seekTableAuth = ConnectorAuth.SecretText({
 	displayName: 'API Key',
 	description: 'Get your API key from Manage Account → Get API Key dialog in your SeekTable dashboard.',
 	required: true,

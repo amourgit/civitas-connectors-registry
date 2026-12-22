@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { convertApi } from './common/client';
 
-export const convertApiAuth = PieceAuth.SecretText({
+export const convertApiAuth = ConnectorAuth.SecretText({
     displayName: 'API Token',
     description: `To get your API token:
 1. Sign in to [ConvertAPI](https://www.convertapi.com/a).

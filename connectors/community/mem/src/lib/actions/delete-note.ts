@@ -11,7 +11,7 @@ export const deleteNoteAction = createAction({
   displayName: 'Delete Note',
   description: 'Permanently delete a note. It cannot be restored; use Trash Note for a recoverable removal.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a single Mem note by ID; a hard-deleted note cannot be restored. Prefer Trash Note when the removal might need to be undone. Destructive and not idempotent: a repeat call with the same ID fails because the note no longer exists.',
     idempotent: false,
   },

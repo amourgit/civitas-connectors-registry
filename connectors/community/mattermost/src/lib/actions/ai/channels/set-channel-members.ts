@@ -13,7 +13,7 @@ export const setChannelMembersAction = createAction({
   description: 'Replaces a channel\'s whole member list; everyone not listed is removed.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces the full member list of a public or private channel: listed users are added and EVERYONE NOT LISTED IS REMOVED. To add or remove one person use Add Channel Member or Remove Channel Member instead. Channel Admins, when given, become the only channel admins. Needs the manage_system permission and server 11.7+; direct and group messages are rejected.',
     idempotent: true,

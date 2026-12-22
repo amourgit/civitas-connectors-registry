@@ -14,7 +14,7 @@ export const revertDisqualification = createAction({
   displayName: 'Revert Disqualification',
   description: 'Brings a disqualified candidate back into the pipeline.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Undo the disqualification of a Workable candidate on behalf of a hiring-team member (member ID from Get Members). The candidate returns to the stage they were in.',
     idempotent: true,

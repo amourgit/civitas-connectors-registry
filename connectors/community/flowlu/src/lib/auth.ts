@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { FlowluApiError, FlowluClient } from './common/client';
 
-export const flowluAuth = PieceAuth.CustomAuth({
+export const flowluAuth = ConnectorAuth.CustomAuth({
   required: true,
   description: `
 1. In Flowlu, open **Portal Settings → API Settings**.
@@ -18,7 +18,7 @@ export const flowluAuth = PieceAuth.CustomAuth({
       placeholder: 'example',
       required: true,
     }),
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'From Portal Settings → API Settings in Flowlu.',
       required: true,

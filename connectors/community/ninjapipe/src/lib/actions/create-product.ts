@@ -12,7 +12,7 @@ export const createProduct = createAction({
   displayName: 'Create Product',
   description: 'Creates a product.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Create a NinjaPipe product. Required: name. Not idempotent: each call creates another product.',
     idempotent: false,
   },

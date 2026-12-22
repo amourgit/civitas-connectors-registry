@@ -16,7 +16,7 @@ export const xeroUpdateSalesInvoice = createAction({
   displayName: 'Update Sales Invoice',
   description: 'Updates details of an existing sales invoice (ACCREC).',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update an existing ACCREC sales invoice identified by its ID, changing fields like reference, due date, status, contact, or line items. By default line-item changes merge into the existing lines (matching by LineItemID, appending new ones); enable Replace All Line Items to overwrite the full set instead. AUTHORISED invoices can only be edited when the allow-authorised flag is set. Not idempotent when line items without a LineItemID are passed in merge mode, because each run appends them again; field-only changes converge.',
     idempotent: false,

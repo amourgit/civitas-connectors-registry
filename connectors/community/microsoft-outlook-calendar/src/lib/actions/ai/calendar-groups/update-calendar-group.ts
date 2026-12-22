@@ -15,7 +15,7 @@ export const outlookCalendarUpdateCalendarGroupAction = createAction({
   description: 'Renames a calendar group.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames a calendar group, whose ID comes from List Calendar Groups, and returns the updated group. The name is the only writable field.',
     idempotent: true,

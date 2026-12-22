@@ -26,7 +26,7 @@ export const newSalesOrderTrigger = createTrigger({
   displayName: 'New Sales Order',
   description: 'Triggers when a sales order is confirmed in Odoo, or when a new quotation is created.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per Odoo sales order (sale.order). Default mode: once when an order is confirmed after the trigger was turned on (the enable time is taken from the Activepieces server clock). Confirming with the Confirm button or action_confirm sets the order date to the confirmation time, so a quotation with an old order date still fires. An order set to confirmed by a direct state write or an import keeps its old order date and does not fire. Orders confirmed before the trigger was turned on never fire, even when edited later. Later edits of a fired order do not fire again (it remembers the last 2,000 fired orders). Other mode: once per new quotation by creation date, even if it was already sent or confirmed before the poll. Each poll looks back 5 minutes, so orders saved up to 5 minutes late are still caught. Needs the Sales app. Delivery is exactly once while the 5-minute window holds up to 5,000 separate ID ranges; beyond that, a record whose save commits late, with a timestamp at or before the newest entry it had to forget, can be missed.',
   },
@@ -72,16 +72,16 @@ export const newSalesOrderTrigger = createTrigger({
     write_date: '2026-09-29 10:15:00',
   },
   async onEnable(context) {
-    const enabledAt = await odooPolling.enabledAt({ store: context.store, reset: !context.isRepublish });
+    const enabledAt = await odooPolling.enabledAt({ store: context.store, reset: !context.isResubscribe });
     await odooPolling.onEnable({
       client: OdooClient.fromAuth({ auth: context.auth.props }),
       source: sourceOf({ propsValue: context.propsValue, enabledAt }),
       store: context.store,
-      isRepublish: context.isRepublish,
+      isResubscribe: context.isResubscribe,
     });
   },
   async onDisable(context) {
-    await odooPolling.onDisable({ store: context.store, isRepublish: context.isRepublish });
+    await odooPolling.onDisable({ store: context.store, isResubscribe: context.isResubscribe });
   },
   async run(context) {
     const enabledAt = await odooPolling.enabledAt({ store: context.store });

@@ -10,7 +10,7 @@ export const getScriptResultAction = createAction({
   displayName: 'Get Script Result',
   description: 'Gets the status, exit code and output of a script run by its execution ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get the result of a Fleet script run by execution ID (from Run Script on Host or a ran_script activity). Status is pending until the host reports back. Read-only and safe to retry; call again later while pending.',
     idempotent: true,

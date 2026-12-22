@@ -13,7 +13,7 @@ export const deleteCommentAction = createAction({
   displayName: 'Delete Comment',
   description: 'Deletes a comment from an issue.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete one comment from an issue, given the issue ID and the comment ID from List Comments. Not idempotent: a second call may fail because the comment no longer exists.',
     idempotent: false,

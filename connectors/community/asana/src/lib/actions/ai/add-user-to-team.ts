@@ -11,7 +11,7 @@ export const asanaAddUserToTeamAction = createAction({
   displayName: 'Add User to Team',
   description: 'Add a user to an Asana team.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a user to a team and returns the team membership. The connected user must already be a member of the team, and the added user must belong to the same organization (use Add User to Workspace first if needed). Adding an existing member leaves them in place, so it is safe to retry.',
     idempotent: true,

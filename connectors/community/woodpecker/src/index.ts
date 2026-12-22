@@ -1,7 +1,7 @@
 
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction, httpClient, HttpMethod } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { addProspectToCampaign } from './lib/actions/add-prospect-to-campaign';
 import { addProspectToList } from './lib/actions/add-prospect-to-list';
 import { blacklistDomain } from './lib/actions/blacklist-domain';
@@ -28,7 +28,7 @@ import { taskCreated } from './lib/triggers/task-created';
 import { taskDone } from './lib/triggers/task-done';
 import { taskIgnored } from './lib/triggers/task-ignored';
 
-export const woodpeckerAuth = PieceAuth.SecretText({
+export const woodpeckerAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `
 To obtain your API key:
@@ -59,14 +59,13 @@ To obtain your API key:
   },
 });
 
-export const woodpecker = createPiece({
+export const woodpecker = createConnector({
   displayName: 'Woodpecker',
   description: 'Cold email automation tool for sales teams to send personalized outreach campaigns',
   auth: woodpeckerAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/woodpecker.png',
   authors: ['onyedikachi-david'],
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   actions: [
     addProspectToCampaign,
     addProspectToList,

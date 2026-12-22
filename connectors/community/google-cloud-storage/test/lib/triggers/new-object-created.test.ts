@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { HttpError } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 const { gcsCommon } = await import('../../../src/lib/common/client');
 const { newObjectCreated } = await import('../../../src/lib/triggers/new-object-created');
@@ -10,7 +10,7 @@ const makeGCSRequest = vi.spyOn(gcsCommon, 'makeGCSRequest');
 
 const ctx = () =>
   ({
-    auth: { type: AppConnectionType.OAUTH2, access_token: 'oauth-token' },
+    auth: { type: CredentialType.OAUTH2, access_token: 'oauth-token' },
     server: { apiUrl: 'http://api.local/', publicUrl: 'http://public.local/', token: 'engine-token' },
     propsValue: { projectId: 'my-project', bucket: 'my-bucket' },
     webhookUrl: 'https://automations.example.com/api/v1/webhooks/flow-id',

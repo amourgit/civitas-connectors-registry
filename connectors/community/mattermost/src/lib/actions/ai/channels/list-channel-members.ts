@@ -14,7 +14,7 @@ export const listChannelMembersAction = createAction({
   description: 'Lists the members of a channel.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a page of a channel\'s memberships: user ID, channel roles, and notification settings. Use Get User for each member\'s profile; for specific users use Get Channel Members By IDs.',
     idempotent: true,

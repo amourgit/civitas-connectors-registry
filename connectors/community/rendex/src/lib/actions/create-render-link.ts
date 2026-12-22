@@ -13,7 +13,7 @@ export const createRenderLink = createAction({
   displayName: 'Create Render Link',
   description: 'Create a signed, cached image URL that renders a URL, HTML or Markdown when it is opened, for emails, og:image tags or embeds.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a signed link that renders exactly one source (URL, HTML or Markdown) when opened and serves it from cache afterwards; use it to embed an image in an email, web page or og:image tag. Fill exactly one of URL, HTML or Markdown. Use Render Screenshot when you need the file itself. One credit is charged when the link renders (cache misses only), not when it is created. Each call signs a new link, so retries create another link.',
     idempotent: false,

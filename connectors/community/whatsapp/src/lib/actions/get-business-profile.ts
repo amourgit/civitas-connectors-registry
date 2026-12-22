@@ -13,7 +13,7 @@ export const getBusinessProfile = createAction({
 	displayName: 'Get Business Profile',
 	description: 'Returns the public business profile shown for a phone number.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the WhatsApp business profile attached to a phone number: about text, address, description, email, websites, vertical and profile picture URL. Use it to read the current values before Update Business Profile. Idempotent — a pure read.',
 		idempotent: true,

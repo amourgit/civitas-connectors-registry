@@ -11,7 +11,7 @@ export const listEmbeddingModelsAction = createAction({
   auth: openRouterAuth,
   displayName: 'List Embedding Models',
   description: 'Lists the embedding models available through OpenRouter.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists only the models in the OpenRouter catalog whose output is an embedding vector, for use as the model id in a raw call to the embeddings endpoint. Pick List Models instead when the target is a text or chat generation model. Safe to retry: read-only.',
     idempotent: true,

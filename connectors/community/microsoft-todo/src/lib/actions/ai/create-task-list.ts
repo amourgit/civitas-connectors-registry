@@ -13,7 +13,7 @@ export const microsoftTodoCreateTaskListAction = createAction({
   description: 'Create a new task list.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new Microsoft To Do task list and return its ID. To Do allows several lists with the same name, so check List Task Lists first if a duplicate would be a problem. Not idempotent: every call creates another list.',
     idempotent: false,

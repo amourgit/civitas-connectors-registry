@@ -20,7 +20,7 @@ export const trashEmails = createAction({
   displayName: 'Move Emails to Trash',
   description: 'Moves emails to the Trash folder.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves one or more emails by UID to the mailbox Trash folder, found automatically. This is the recoverable way to remove mail; prefer it over delete_emails. When special_use_source is "name", the Trash folder was guessed from its name. Fails, naming move_emails, if no Trash folder exists; use delete_emails for mail already in Trash. uid_validity is required and must come from the search_emails call that produced these UIDs; a mismatch fails the call so stale UIDs cannot trash the wrong emails. Not idempotent: trashed UIDs are gone from the source.',
     idempotent: false,

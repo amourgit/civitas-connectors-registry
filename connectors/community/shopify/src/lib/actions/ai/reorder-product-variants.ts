@@ -17,7 +17,7 @@ export const shopifyAiReorderProductVariants = createAction({
   displayName: 'Reorder Product Variants',
   description: 'Move variants of a product to new positions.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves variants of one product to absolute positions (1 is first). Variants not listed shift around the moved ones. Returns the product\'s first 100 variants in their new order. Sending the same positions again is safe.',
     idempotent: true,

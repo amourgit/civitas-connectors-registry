@@ -11,14 +11,14 @@ export const formitableRegisterTrigger = ({
   name,
   displayName,
   description,
-  aiMetadata,
+  usageHints,
   event,
   sampleData,
 }: {
   name: string;
   displayName: string;
   description: string;
-  aiMetadata?: { description: string };
+  usageHints?: { description: string };
   event: string;
   sampleData: unknown;
 }) =>
@@ -27,7 +27,7 @@ export const formitableRegisterTrigger = ({
     name: `formitable_${name}`,
     displayName,
     description,
-    aiMetadata,
+    usageHints,
     props: {
       restaurant: formitableCommon.restaurant,
     },

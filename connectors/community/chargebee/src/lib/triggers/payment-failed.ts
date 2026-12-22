@@ -11,7 +11,7 @@ export const paymentFailed = createTrigger({
   displayName: 'Payment Failed',
   description:
     'Triggers when a payment attempt fails. Useful for dunning and retry workflows.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when Chargebee records a payment_failed event — an attempt to collect a payment failed. Useful for driving dunning and retry workflows. The payload carries the failed transaction with the related invoice, customer, and subscription. Only deliveries carrying the per-trigger basic-auth credentials created on enable are accepted; Chargebee allows at most 5 webhook endpoints per site, and each enabled trigger uses one.',
   },

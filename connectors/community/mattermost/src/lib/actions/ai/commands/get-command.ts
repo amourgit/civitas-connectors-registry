@@ -12,7 +12,7 @@ export const getCommandAction = createAction({
   description: 'Gets a custom slash command by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one custom slash command with its trigger, request URL, method and token. Takes the ID from List Slash Commands or Create Slash Command. Needs the manage_slash_commands permission in the command\'s team.',
     idempotent: true,

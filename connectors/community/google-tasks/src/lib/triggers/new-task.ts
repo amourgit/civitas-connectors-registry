@@ -37,7 +37,7 @@ export const newTaskTrigger = createTrigger({
   displayName: 'New Task',
   description:
     'Triggers when a task is added to a list, or also when one is edited if you choose New and edited tasks.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a task is added to the selected Google Tasks list, emitting that task once (Run on = New tasks only, the default for new flows; edits, renames, moves within the list and completions do not fire it again). With Run on = New and edited tasks it also fires each time an existing task is edited, or completed through the API (tasks completed in the Google Tasks apps are hidden and do not fire), so the same task can be emitted several times. Use to react to new tasks in a specific list.',
   },
@@ -107,14 +107,14 @@ export const newTaskTrigger = createTrigger({
   async onEnable(context) {
     const mode = resolveRunOn({ value: context.propsValue.run_on });
     const list = context.propsValue.tasks_list;
-    const existing = context.isRepublish
+    const existing = context.isResubscribe
       ? parseState({ raw: await context.store.get(STATE_KEY) })
       : null;
     if (existing && existing.mode === mode && existing.list === list) {
       return;
     }
     const lastPollMs =
-      context.isRepublish && !existing
+      context.isResubscribe && !existing
         ? legacyCursorMs({ raw: await context.store.get(LEGACY_CURSOR_KEY) })
         : null;
     if (lastPollMs !== null && mode === RUN_ON_NEW_AND_EDITED) {

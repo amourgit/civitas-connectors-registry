@@ -15,7 +15,7 @@ export const listIssueNotesAction = createAction({
   description: 'Lists the comments (notes) of an issue, one page at a time.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists comments on a GitLab issue, including system notes such as label or state changes. Returns one page plus nextPage/hasMore. Use to read a discussion or find a note ID for Update or Delete Issue Comment.',
     idempotent: true,

@@ -15,7 +15,7 @@ export const airtableCleanRecordAction = createAction({
   description: 'Updates a record and empties every field you leave blank.',
   audience: 'both',
   outputSchema: cleanRecordActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Clears (empties) the specified fields on an existing record identified by its record ID, leaving unspecified fields untouched. Use to blank out field values rather than set them. Idempotent: re-running with the same input leaves the same cleared state.',
     idempotent: true,

@@ -1,5 +1,5 @@
 import { httpClient, HttpMethod, HttpResponse } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { FathomAuthValue } from './auth';
 
 const FATHOM_BASE_URL = 'https://api.fathom.ai/external/v1';
@@ -70,7 +70,7 @@ function fathomErrorMessage({ status, responseBody }: { status: number; response
 }
 
 function authHeaders(auth: FathomAuthValue): Record<string, string> {
-  if (auth.type === AppConnectionType.SECRET_TEXT) {
+  if (auth.type === CredentialType.SECRET_TEXT) {
     return { 'X-Api-Key': auth.secret_text.trim() };
   }
   return { Authorization: `Bearer ${auth.access_token}` };

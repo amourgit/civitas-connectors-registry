@@ -11,7 +11,7 @@ export const languageDetectionAction = createAction({
     displayName: 'Language Detection',
     description: 'Detect which language a text is written in.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Detect the main language of a text and return its English name, its two-letter ISO 639-1 code (for example `en`, `de`) and a confidence score between 0 and 1. Nothing is stored; safe to retry.',
         idempotent: true,

@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { fleetClient } from './common/client';
 
-export const fleetAuth = PieceAuth.CustomAuth({
+export const fleetAuth = ConnectorAuth.CustomAuth({
   displayName: 'Fleet Connection',
   description: `Connect to your Fleet server (fleetdm.com, self-hosted or Fleet-hosted).
 
@@ -15,7 +15,7 @@ export const fleetAuth = PieceAuth.CustomAuth({
       placeholder: 'https://fleet.example.com',
       required: true,
     }),
-    apiToken: PieceAuth.SecretText({
+    apiToken: ConnectorAuth.SecretText({
       displayName: 'API Token',
       description: 'Token of a Fleet user, ideally an API-only global admin.',
       required: true,

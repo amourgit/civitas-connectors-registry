@@ -21,7 +21,7 @@ export const senderUpdateSubscriberAction = createAction({
 	description: "Updates a subscriber's details, groups or statuses.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Updates an existing subscriber, found by email, phone or ID: name, phone, groups, custom fields, and the email, SMS and transactional-email statuses. Set Email Status to Unsubscribed to unsubscribe someone without deleting them. Only the fields you set change: it reads the subscriber first and re-sends the current first and last name, which Sender would otherwise clear. Not safe against a concurrent edit of the same subscriber. Groups replaces the subscriber's group list; to add or remove single memberships use Add Subscribers to Group or Remove Subscribers from Group.",
 		idempotent: true,

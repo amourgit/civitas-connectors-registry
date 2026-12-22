@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { datastoreSearch } from './lib/actions/datastore-search';
 
 const markdownDescription = `
@@ -11,7 +11,7 @@ Follow these instructions to get your LLMRails API Key:
 3. Once you have created a key, copy it and use it for the Api key field on the site.
 `;
 
-export const llmrailsAuth = PieceAuth.SecretText({
+export const llmrailsAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: markdownDescription,
   required: true,
@@ -28,13 +28,12 @@ export const llmrailsAuth = PieceAuth.SecretText({
   },
 });
 
-export const llmrails = createPiece({
+export const llmrails = createConnector({
   displayName: 'LLMRails',
   description: 'LLM Rails Platform',
 
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/llmrails.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ["w95","kishanprmr","MoShizzle","abuaboud"],
   auth: llmrailsAuth,
   actions: [

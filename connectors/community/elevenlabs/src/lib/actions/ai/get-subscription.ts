@@ -12,7 +12,7 @@ export const getSubscription = createAction({
   description: 'Get the account subscription and usage',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the subscription tier and usage: characters used and remaining, voice slots, and the reset date. Use to check remaining credits before large generations.',
     idempotent: true,
   },

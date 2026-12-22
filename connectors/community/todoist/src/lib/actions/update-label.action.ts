@@ -12,7 +12,7 @@ export const todoistUpdateLabelAction = createAction({
   displayName: 'Update Label',
   description: 'Updates an existing personal label in Todoist.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates fields (name, color, order, favorite flag) on an existing personal Todoist label identified by label_id; only the fields you pass are changed. Resolve label_id first via List Labels or Search Labels. To rename a shared (workspace) label across all tasks use Rename Shared Label instead. Idempotent: re-sending the same values yields the same end state.',
     idempotent: true,

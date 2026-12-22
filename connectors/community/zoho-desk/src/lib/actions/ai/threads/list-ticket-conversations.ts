@@ -14,7 +14,7 @@ export const zohoDeskListTicketConversationsAction = createAction({
 	description: 'Lists the threads and comments on a ticket in one timeline.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists one ticket's threads and comments together in time order, the whole conversation in one call.",
 		idempotent: true,

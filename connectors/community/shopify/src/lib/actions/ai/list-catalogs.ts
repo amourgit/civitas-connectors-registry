@@ -20,7 +20,7 @@ export const shopifyAiListCatalogs = createAction({
   displayName: 'List Catalogs',
   description: 'List the store\'s catalogs (market, B2B company-location and app catalogs).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists catalogs, which control which products are published and at what prices in a given context: market catalogs (per Markets market), company-location catalogs (B2B) and app catalogs. Each item has its type, title, status, price list (id, name, currency), publication id and, for market or company-location catalogs, how many markets or locations use it. Plan requirement: B2B company-location catalogs exist only on Shopify Plus stores, so on other plans expect only market catalogs or an empty list. Filter by type, or with Shopify search syntax such as "title:wholesale", "status:ACTIVE" or "market_id:123". Paged: pass end_cursor back as the cursor while has_next_page is true. The required access scope is not documented (read_products or read_markets expected). Read-only.',
     idempotent: true,

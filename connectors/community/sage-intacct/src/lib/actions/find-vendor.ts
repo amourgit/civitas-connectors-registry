@@ -10,7 +10,7 @@ export const findVendorAction = createAction({
   description: 'Search Sage Intacct vendors by ID, name or email.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Sage Intacct vendors. search_by is "id" (exact vendor ID), "name" (name contains the text) or "email" (exact default-contact email). Returns found, count and up to 100 records with key, id, name, status, contact and address fields and created/modified timestamps. The key is the vendor record number. Read-only.',
     idempotent: true,

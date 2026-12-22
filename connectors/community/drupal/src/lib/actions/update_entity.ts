@@ -18,7 +18,7 @@ export const drupalUpdateEntityAction = createAction({
   displayName: 'Update Entity',
   description: 'Change fields on an existing Drupal entity.',
   audience: 'both',
-  aiMetadata: { description: 'Updates an existing Drupal entity identified by its entity type, bundle, and UUID via a JSON:API PATCH, changing only the fields you provide (empty fields are left untouched); at least one field value is required. Use to modify known content. Idempotent: re-applying the same field values to the same UUID yields the same end state.', idempotent: true },
+  usageHints: { description: 'Updates an existing Drupal entity identified by its entity type, bundle, and UUID via a JSON:API PATCH, changing only the fields you provide (empty fields are left untouched); at least one field value is required. Use to modify known content. Idempotent: re-applying the same field values to the same UUID yields the same end state.', idempotent: true },
   propertyGroups: [
     { key: 'item', display: 'section', label: 'Entity to Update', icon: 'tag', props: ['entity_type', 'entity_uuid'] },
     { key: 'changes', display: 'section', label: 'Changes', icon: 'sliders', props: ['changes_info', 'entity_fields'] },

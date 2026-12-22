@@ -1,11 +1,11 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
 export const DATAFORB2B_API_BASE_URL = 'https://api.dataforb2b.ai';
 
 // ─── Authentication ──────────────────────────────────────────────────────────
 
-export const dataforb2bAuth = PieceAuth.SecretText({
+export const dataforb2bAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: 'Your DataForB2B API key. Get it from https://app.dataforb2b.ai',

@@ -12,7 +12,7 @@ export const getWhiteboardAction = createAction({
 	description: 'Gets a whiteboard by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one Confluence whiteboard by ID, with its title, space, parent, owner and version.',
 		idempotent: true,

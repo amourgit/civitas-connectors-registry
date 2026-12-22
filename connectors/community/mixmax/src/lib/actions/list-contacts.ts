@@ -10,7 +10,7 @@ export const listContacts = createAction({
   description:
     'List contacts in Mixmax. [See the documentation](https://developer.mixmax.com/reference/contacts)',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Mixmax contacts, optionally filtering by a name/email search term and sorting by name, email, last used, or used count. With no search term it returns all contacts; provide a term to narrow to matches. Use to enumerate or browse contacts rather than to look up a single one. Read-only and idempotent.',
     idempotent: true,

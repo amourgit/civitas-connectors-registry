@@ -11,7 +11,7 @@ export const listPublicationsAiAction = createAction({
 	displayName: 'List Publications',
 	description: 'Lists the publications in the connected beehiiv workspace.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the beehiiv publications (newsletters) the API key can access, with their IDs and optional subscriber and engagement stats. Call this first to get the Publication ID every other beehiiv tool needs. Read-only.',
 		idempotent: true,

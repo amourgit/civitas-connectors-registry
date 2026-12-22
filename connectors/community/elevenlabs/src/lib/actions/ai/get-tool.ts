@@ -12,7 +12,7 @@ export const getTool = createAction({
   description: 'Get an agent tool',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one tool with its configuration and usage stats.',
     idempotent: true,
   },

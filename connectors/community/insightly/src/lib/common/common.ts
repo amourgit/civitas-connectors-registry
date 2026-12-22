@@ -1,7 +1,7 @@
 import { httpClient, HttpMethod, AuthenticationType } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty, PieceAuth } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, ConnectorAuth } from '@civitas/connector-sdk';
 
-export const insightlyAuth = PieceAuth.SecretText({
+export const insightlyAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Enter your Insightly API key. You can find this in your Insightly account under User Settings > API Keys.',
   required: true,
@@ -21,7 +21,7 @@ export const INSIGHTLY_OBJECTS = [
 ];
 
 export async function makeInsightlyRequest(
-  auth: AppConnectionValueForAuthProperty<typeof insightlyAuth>, 
+  auth: CredentialValueForAuthProperty<typeof insightlyAuth>, 
   endpoint: string, 
   pod = 'na1',
   method: HttpMethod = HttpMethod.GET,

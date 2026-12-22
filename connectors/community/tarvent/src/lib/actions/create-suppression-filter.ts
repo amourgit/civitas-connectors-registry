@@ -11,7 +11,7 @@ export const createSuppressionFilter = createAction({
   displayName: 'Add Contact To Suppression List',
   description: 'Creates a suppression filter in your account so an email address receives no more email.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one email address to the Tarvent account-level suppression list (with an optional reason up to 255 characters) so no campaign or transactional email is sent to it from any audience. Reversible with Remove From Suppression List. Returns the filter ID. Not idempotent: each call creates another suppression filter record.',
     idempotent: false,

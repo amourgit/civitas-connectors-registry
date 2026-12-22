@@ -13,7 +13,7 @@ export const raindropListBackupsAction = createAction({
   description: 'Lists the account backups, newest first.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the account's backups with their IDs and creation dates, newest first. Use it to get the Backup ID for Download Backup, or to check whether a backup started with Create Backup is ready.",
     idempotent: true,

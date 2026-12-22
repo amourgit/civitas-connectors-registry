@@ -14,7 +14,7 @@ export const addCandidateTags = createAction({
   displayName: 'Add Candidate Tags',
   description: 'Adds tags to a candidate and keeps the tags they already have.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Add one or more tags to a Workable candidate. Reads the candidate's current tags and saves the union, so existing tags stay and a second run changes nothing.",
     idempotent: true,

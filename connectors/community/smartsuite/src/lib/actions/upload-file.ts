@@ -11,7 +11,7 @@ export const uploadFile = createAction({
 	displayName: 'Upload File',
 	description: 'Uploads a file and attaches it to a record.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Uploads a file to a Files & Images field picked from the table schema, then returns the files now in that field. Agents should use Attach File to Record (by ID). Not idempotent: each call adds another attachment.',
 		idempotent: false,
 	},

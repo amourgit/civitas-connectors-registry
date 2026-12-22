@@ -12,7 +12,7 @@ export const createAnnotation = createAction({
   displayName: 'Create Annotation',
   description: 'Add an annotation (e.g. a release note) to PostHog charts.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Adds an annotation to the PostHog project, shown as a marker on every chart at dateMarker (ISO 8601, default now), e.g. "Deployed v2.3" or "Marketing campaign started". scope project (default) shows it on all charts in the project, organization on all projects. Each call adds another annotation. Returns the annotation id.',
     idempotent: false,
   },

@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { softrClient } from './client';
 
-export const SoftrAuth = PieceAuth.SecretText({
+export const SoftrAuth = ConnectorAuth.SecretText({
 	displayName: 'API Key',
 	description: `Create a personal access token in Softr under **Workspace settings → API tokens** (see [Softr API setup](https://docs.softr.io/softr-api/softr-database-api/authorisation)). The token needs access to the workspace whose databases and apps you want to use.`,
 	required: true,

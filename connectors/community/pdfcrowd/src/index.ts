@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { pdfcrowdAuth } from './lib/common/auth';
 import { urlToPdfAction } from './lib/actions/url-to-pdf';
 import { htmlToPdfAction } from './lib/actions/html-to-pdf';
@@ -11,15 +11,14 @@ import { pdfToTextAction } from './lib/actions/pdf-to-text';
 import { pdfToHtmlAction } from './lib/actions/pdf-to-html';
 import { imageToPdfAction } from './lib/actions/image-to-pdf';
 import { pdfcrowdCustomApiCall } from './lib/actions/custom-api-call';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const pdfcrowd = createPiece({
+export const pdfcrowd = createConnector({
   displayName: 'Pdfcrowd',
   auth: pdfcrowdAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/pdfcrowd.png',
   authors: ['pdfcrowd', 'sanket-a11y'],
-  categories: [PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.CONTENT_AND_FILES],
   description:
     'Convert web pages and HTML to PDF with advanced formatting options',
   actions: [

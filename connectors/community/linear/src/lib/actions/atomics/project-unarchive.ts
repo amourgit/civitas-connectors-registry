@@ -12,7 +12,7 @@ export const linearProjectUnarchiveAtomic = createAction({
   displayName: 'Restore Project (AI)',
   description: 'Restore a trashed or archived project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Restores a Linear project that was deleted (trashed) or archived, bringing it back to active views. Use to undo Delete Project. Idempotent: restoring an active project leaves it active.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const updateTemplateAction = createAction({
 	description: 'Renames a timesheet template.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Renames a timesheet template (the name is the only field Clockify lets you change).',
 		idempotent: true,

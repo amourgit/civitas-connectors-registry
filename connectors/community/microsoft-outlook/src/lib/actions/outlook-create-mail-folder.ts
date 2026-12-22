@@ -13,7 +13,7 @@ export const outlookCreateMailFolderAction = createAction({
 	displayName: 'Create Mail Folder',
 	description: 'Creates a mail folder, or returns the existing one with the same name.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a mail folder at the top level or under a parent folder. It first queries the sibling folders by exact display name and returns the existing folder with created set to false when one already carries the same display name, so no duplicate folder is ever created. Idempotent: repeat calls return the same folder.',
 		idempotent: true,

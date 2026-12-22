@@ -10,7 +10,7 @@ export const listSubscribersAction = createAction({
 	displayName: 'List Subscribers',
 	description: 'List subscribers, optionally filtered by status.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List MailerLite subscribers, optionally filtered by status (active, unsubscribed, unconfirmed, bounced, junk). Use this to enumerate contacts for reporting or bulk processing. Returns a page of subscriber records with cursor pagination: pass meta.next_cursor back as cursor to get the next page. Read-only and idempotent.',
 		idempotent: true,

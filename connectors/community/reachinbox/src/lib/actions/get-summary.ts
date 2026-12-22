@@ -33,7 +33,7 @@ export const getSummary = createAction({
   displayName: 'Get Analytics Summary',
   description: 'Gets totals for all campaigns over a date range.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves account-wide outreach analytics (totals and rates for sent, opens, clicks, and replies) aggregated across all campaigns for a date range. Use for an overall performance summary rather than a single campaign. Requires start/end dates in YYYY-MM-DD format; read-only and idempotent.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const pineconeUpdateAssistantAction = createAction({
 	description: "Changes an assistant's instructions or metadata.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates only what you set on an assistant: instructions, and metadata (replaces the whole metadata object). Settings left empty stay as they are.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const assignTaskAction = createAction({
 	description: 'Assigns a task to a member of its project.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Assigns a task to a project member by username (from ticktick_list_project_members). The assignee must be a member of the task\'s project. Sets state, so repeating it is safe. Use ticktick_unassign_task to remove the assignee.',
 		idempotent: true,

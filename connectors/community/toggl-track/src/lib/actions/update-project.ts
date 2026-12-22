@@ -17,7 +17,7 @@ export const updateProject = createAction({
   displayName: 'Update Project',
   description: 'Update the settings of a project.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a project by ID; omitted fields keep their value, and Active = No archives it. Hourly rate is Classic only. Returns the updated project. Safe to retry.',
     idempotent: true,

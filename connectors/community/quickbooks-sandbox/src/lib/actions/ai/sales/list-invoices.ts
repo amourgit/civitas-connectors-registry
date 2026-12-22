@@ -12,7 +12,7 @@ export const listInvoicesAiAction = createAction({
 	description: 'Lists invoices, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists invoices one page at a time, with an optional QuickBooks query filter (e.g. "CustomerRef = \'58\'", "Balance > \'0\'" for unpaid invoices, or "DueDate < \'2025-01-01\'") and sort. Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

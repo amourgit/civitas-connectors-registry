@@ -14,7 +14,7 @@ export const createProjectAction = createAction({
 	description: 'Creates a project for a customer in Zoho Invoice.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a project for a customer, with its billing method, budget, tasks and the first assigned user. Use List Contacts for the customer ID and List Users for the user ID. Not idempotent: each call creates a new project. May need the Projects module enabled in Preferences.',
 		idempotent: false,

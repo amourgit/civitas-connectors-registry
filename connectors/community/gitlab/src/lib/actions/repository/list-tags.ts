@@ -11,7 +11,7 @@ export const listTagsAction = createAction({
   description: 'Lists or searches the tags of the repository.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists tags of a GitLab repository with their commit and release notes, optionally filtered by a search term (^term or term$ match the start or end). Returns one page plus nextPage/hasMore.',
     idempotent: true,

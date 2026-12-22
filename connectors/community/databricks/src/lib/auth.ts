@@ -1,12 +1,12 @@
 import {
-  AppConnectionType,
-  PieceAuth,
+  CredentialType,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 
 import { databricksApi } from './common/api';
 
-export const databricksAuth = PieceAuth.CustomAuth({
+export const databricksAuth = ConnectorAuth.CustomAuth({
   displayName: 'Service Principal',
   description: `Connect with a Databricks service principal (OAuth machine-to-machine). Activepieces exchanges the client ID and secret for short-lived access tokens automatically.
 
@@ -28,7 +28,7 @@ export const databricksAuth = PieceAuth.CustomAuth({
         "The service principal's client ID (also called application ID), e.g. 6b1d5c2e-0a4f-4c3b-9f1e-2d7a8b9c0d1e.",
       required: true,
     }),
-    clientSecret: PieceAuth.SecretText({
+    clientSecret: ConnectorAuth.SecretText({
       displayName: 'Client Secret',
       description:
         "The OAuth secret generated on the service principal's Secrets tab.",
@@ -40,7 +40,7 @@ export const databricksAuth = PieceAuth.CustomAuth({
       const token = await databricksApi.getAccessToken({ credentials: auth });
       await databricksApi.getCurrentUser({
         auth: {
-          type: AppConnectionType.CUSTOM_AUTH,
+          type: CredentialType.CUSTOM_AUTH,
           access_token: token.access_token,
           props: auth,
         },

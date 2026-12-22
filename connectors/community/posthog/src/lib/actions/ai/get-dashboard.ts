@@ -61,7 +61,7 @@ export const getDashboard = createAction({
   displayName: 'Get Dashboard',
   description: 'Get a dashboard and a summary of its tiles.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Gets one PostHog dashboard by numeric dashboard id (from List Dashboards). Returns name, description, pinned, tags, a link and a summary of up to 100 tiles: each insight tile has insightId, insightShortId, insightName and queryKind; text tiles have text. Chart numbers are not included; pass an insightId to Get Insight for them. Read-only.',
     idempotent: true,
   },

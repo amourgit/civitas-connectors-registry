@@ -11,7 +11,7 @@ export const asanaDeleteSectionAction = createAction({
   displayName: 'Delete Section',
   description: 'Delete an empty section from an Asana project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a section. Asana only deletes empty sections and never the last remaining section of a project, so move its tasks out first with Move Task to Section. Not idempotent: repeating the call on the same section fails.',
     idempotent: false,

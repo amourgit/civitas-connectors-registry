@@ -16,7 +16,7 @@ export const addPermissionAction = createAction({
 	displayName: 'Share Doc',
 	description: 'Shares a doc with a person by email, or with everyone at a domain.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Shares a Coda doc with one email address or one email domain at readonly, comment or write access, optionally without the notification email. Use only when the user asks to share the doc with that person or domain; public or workspace-wide sharing is not offered. Sharing again with the same person updates the same entry, so it is idempotent.',
 		idempotent: true,
 	},

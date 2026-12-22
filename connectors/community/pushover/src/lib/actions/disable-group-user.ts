@@ -11,7 +11,7 @@ export const disableGroupUser = createAction({
   displayName: 'Disable Group User',
   description: 'Temporarily stop a group member from receiving group messages',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Suspend one member of a delivery group so group messages skip them while their membership, device and memo are kept. This is the reversible alternative to Remove User from Delivery Group: undo it with Enable Group User. Safe to retry: disabling an already-disabled member converges on the same state.',
     idempotent: true,

@@ -18,7 +18,7 @@ export const addRectionToMessageAction = createAction({
   displayName: 'Add Reaction to Message',
   description: 'Add an emoji reaction to a message.',
   audience: 'human',
-  aiMetadata: { description: 'Add an emoji reaction to a specific message identified by its channel and timestamp, optionally reacting as the authenticated user instead of the bot. Adding the same reaction twice has no extra effect (Slack returns an already-reacted error), so the end state is stable. Provide the emoji name without colons, e.g. thumbsup.', idempotent: true },
+  usageHints: { description: 'Add an emoji reaction to a specific message identified by its channel and timestamp, optionally reacting as the authenticated user instead of the bot. Adding the same reaction twice has no extra effect (Slack returns an already-reacted error), so the end state is stable. Provide the emoji name without colons, e.g. thumbsup.', idempotent: true },
 
   propertyGroups: [
     {

@@ -10,7 +10,7 @@ export const gmailGetProfileAction = createAction({
   displayName: 'Get Profile',
   description: 'Get the connected mailbox profile.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the connected mailbox profile: the account email address, total message and thread counts, and the current history ID. Use this to confirm which account is connected or to obtain the starting history ID for List History. Idempotent: a read-only lookup that does not modify the mailbox.',
     idempotent: true,

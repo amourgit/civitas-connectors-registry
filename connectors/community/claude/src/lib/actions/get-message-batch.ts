@@ -10,7 +10,7 @@ export const getMessageBatchAction = createAction({
   classification: 'READ',
   displayName: 'Get Message Batch',
   description: 'Reads the status and request counts of a message batch, to poll for completion.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Reads a message batch by ID, returning its processing_status ('in_progress', 'canceling', or 'ended') and a tally of succeeded/errored/canceled/expired requests. Poll this after Create Message Batch until processing_status is 'ended', then call Get Message Batch Results. Idempotent: it only reads data.",
     idempotent: true,

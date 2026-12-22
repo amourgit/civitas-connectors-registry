@@ -14,7 +14,7 @@ export const getSharedItemAction = createAction({
   description: 'Gets the item behind a sharing link.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Resolves a SharePoint or OneDrive sharing URL to the shared item\'s ID, name and owner. Takes the full sharing URL, like one returned by Create Sharing Link.',
     idempotent: true,

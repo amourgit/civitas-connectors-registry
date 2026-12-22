@@ -16,7 +16,7 @@ export const exportItemsAction = createAction({
   description: 'Starts an export of an app\'s items to an Excel file.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts a background export of an app\'s items, optionally narrowed by a saved view or filters, to an xlsx or xls file and returns a batch id; poll it with Get Batch until the file is ready. Use Get Items as Xlsx for up to 1000 items at once. The app id comes from List Apps in Space, view ids from List Views.',
     idempotent: false,

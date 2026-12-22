@@ -12,7 +12,7 @@ export const listModels = createAction({
 	classification: 'SEARCH',
 	displayName: 'List Models',
 	description: 'Retrieves a list of available Mistral AI models.',
-	aiMetadata: { description: 'Returns every model the connected Mistral key can access, chat, embedding and OCR ids alike, exactly as the models endpoint reports them. Use it to discover a valid model id before calling Ask Mistral or Run OCR, both of which require one; it is the only discovery action here and takes no inputs, so it cannot filter or search. Read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'Returns every model the connected Mistral key can access, chat, embedding and OCR ids alike, exactly as the models endpoint reports them. Use it to discover a valid model id before calling Ask Mistral or Run OCR, both of which require one; it is the only discovery action here and takes no inputs, so it cannot filter or search. Read-only and idempotent.', idempotent: true },
 	outputSchema: listModelsOutputSchema,
 	props: {},
 	async run({ auth }) {

@@ -10,7 +10,7 @@ export const driveCreateReply = createAction({
   displayName: 'Reply to Comment',
   description: 'Add a reply to an existing comment on a Drive file.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a reply to an existing comment, optionally resolving or reopening the comment via the action field. Use to respond to a comment (resolve the commentId via drive_list_comments); to start a new top-level comment use drive_create_comment instead. Each call creates a new reply, so retries duplicate.',
     idempotent: false,

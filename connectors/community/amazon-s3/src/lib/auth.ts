@@ -1,4 +1,4 @@
-import { isPieceServerContextError, PieceAuth, Property } from '@civitas/connector-sdk';
+import { isHostContextError, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { createS3, getTemporaryCredentials } from './common';
 
 const accessKeyDescription = `
@@ -170,7 +170,7 @@ const AWS_REGIONS = [
   },
 ];
 
-export const amazonS3Auth = PieceAuth.CustomAuth({
+export const amazonS3Auth = ConnectorAuth.CustomAuth({
   displayName: 'Amazon S3 (Access Key)',
   description: accessKeyDescription,
   props: {
@@ -179,7 +179,7 @@ export const amazonS3Auth = PieceAuth.CustomAuth({
       description: 'Your AWS access key ID. Found in AWS IAM Console → Users → Security credentials.',
       required: true,
     }),
-    secretAccessKey: PieceAuth.SecretText({
+    secretAccessKey: ConnectorAuth.SecretText({
       displayName: 'Secret Access Key',
       description: 'Your AWS secret access key. Only shown once when you create the access key.',
       required: true,
@@ -217,7 +217,7 @@ export const amazonS3Auth = PieceAuth.CustomAuth({
   required: true,
 });
 
-export const amazonS3OidcAuth = PieceAuth.OIDC({
+export const amazonS3OidcAuth = ConnectorAuth.OIDC({
   displayName: 'Amazon S3 (IAM Role / OIDC)',
   description: oidcDescription,
   props: {
@@ -251,7 +251,7 @@ export const amazonS3OidcAuth = PieceAuth.OIDC({
       await getTemporaryCredentials({ auth: { roleArn: auth.roleArn, bucket: auth.bucket, region: auth.region }, server });
       return { valid: true };
     } catch (error) {
-      if (isPieceServerContextError(error)) throw error;
+      if (isHostContextError(error)) throw error;
       return { valid: false, error: formatAssumeRoleError(error) };
     }
   },

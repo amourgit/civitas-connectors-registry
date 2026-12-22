@@ -14,7 +14,7 @@ export const mauticAddContactsToSegmentAction = createAction({
 	description: 'Adds several contacts to a Mautic segment.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds many contacts to a segment in one request. The response reports success per contact id. Repeating it leaves the contacts in the segment.',
 		idempotent: true,

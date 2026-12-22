@@ -1,11 +1,11 @@
-import { AppConnectionValueForAuthProperty, createTrigger, TriggerStrategy } from "@civitas/connector-sdk";
+import { CredentialValueForAuthProperty, createTrigger, TriggerStrategy } from "@civitas/connector-sdk";
 import { fellowAuth, getBaseUrl } from "../common/auth";
 import { DedupeStrategy, httpClient, HttpMethod, Polling, pollingHelper } from "@civitas/connector-common";
 import dayjs from 'dayjs';
 import { ListRecordingsResponse } from "../common/types";
 import { isNil } from '@civitas/connector-sdk';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof fellowAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof fellowAuth>, Record<string, never>> = {
     strategy: DedupeStrategy.TIMEBASED,
     async items({ auth, lastFetchEpochMS }) {
         const { subdomain, apiKey } = auth.props;
@@ -67,7 +67,7 @@ export const newRecordingTrigger = createTrigger({
     auth: fellowAuth,
     displayName: 'New Recording',
     description: 'Triggers when a new recording is created.',
-    aiMetadata: {
+    usageHints: {
         description: 'Fires when a new meeting recording appears in the connected Fellow workspace, polling for recordings created since the last check and emitting each one (including its transcript and AI notes).',
     },
     type: TriggerStrategy.POLLING,

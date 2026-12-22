@@ -1,9 +1,9 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 import { tapfiliateApiCall } from './tapfiliate.client';
 
-export const tapfiliateAuth = PieceAuth.SecretText({
+export const tapfiliateAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `To obtain your API key:
 

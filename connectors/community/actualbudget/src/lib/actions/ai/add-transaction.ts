@@ -23,7 +23,7 @@ export const addTransaction = createAction({
   displayName: 'Add Transaction',
   description: 'Adds one transaction to an account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Adds one transaction to an account. amount is in currency units (decimal): negative = expense (-12.50), positive = income. date is YYYY-MM-DD. payee_name reuses or creates a payee; category_id comes from List Categories, account_id from List Accounts. Actual runs the user's rules. Not idempotent: each call adds a new transaction, unless imported_id is set, in which case a repeat call with the same imported_id is skipped and returns the existing transaction_id with duplicate=true. Set imported_id when a retry must not create a second transaction.",
     idempotent: false,

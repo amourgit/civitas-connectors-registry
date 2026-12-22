@@ -12,7 +12,7 @@ export const listTemplates = createAction({
   displayName: 'List Templates',
   description: 'Retrieves a list of the account templates and their information.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the PDF and image templates saved in the account, optionally narrowed by format, template ID, or group name. Use to discover a template ID before calling create-pdf/create-image, get-template, or update-template. Supports limit/offset pagination (default 300 per call). Read-only and idempotent.',
     idempotent: true,

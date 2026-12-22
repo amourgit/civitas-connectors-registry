@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { calendlyCommon } from './lib/common';
 import { calendlyInviteeCanceled } from './lib/trigger/invitee-canceled.trigger';
 import { calendlyInviteeCreated } from './lib/trigger/invitee-created.trigger';
@@ -32,12 +32,11 @@ import { listUserLocationsAction } from './lib/actions/list-user-locations';
 import { updateEventTypeAvailabilityAction } from './lib/actions/update-event-type-availability';
 import { updateEventTypeAction } from './lib/actions/update-event-type';
 
-export const calendly = createPiece({
+export const calendly = createConnector({
   displayName: 'Calendly',
   description: 'Simple, modern scheduling',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/calendly.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ["kishanprmr","MoShizzle","AbdulTheActivePiecer","khaledmashaly","abuaboud"],
   auth: calendlyAuth,
   actions: [

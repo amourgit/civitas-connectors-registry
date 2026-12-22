@@ -12,7 +12,7 @@ export const xeroUpdateInvoiceAi = createAction({
   displayName: 'Update Invoice or Bill',
   description: 'Updates fields or line items of an existing invoice or bill by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing invoice or bill by InvoiceID: reference, dates, invoice number, contact, status (DRAFT, SUBMITTED or AUTHORISED) and line items. Line items replace the whole set unless Merge Line Items is on, which keeps existing lines, updates those whose LineItemID you pass and appends the rest. DRAFT and SUBMITTED invoices are fully editable; AUTHORISED ones only partly. Use Void or Delete Invoice to cancel one. Not idempotent when lines are appended; field-only changes converge.',
     idempotent: false,

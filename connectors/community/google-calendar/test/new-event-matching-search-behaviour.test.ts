@@ -1,5 +1,5 @@
 import { HttpError, HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType, Store } from '@civitas/connector-sdk';
+import { CredentialType, Store } from '@civitas/connector-sdk';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { newEventMatchingSearch as trigger } from '../src/lib/triggers/new-event-matching-search';
 
@@ -47,8 +47,8 @@ describe('New Event Matching Search behaviour', () => {
     expect(await poll({ store })).toEqual(['new-1']);
     expect(await poll({ store })).toEqual([]);
 
-    await trigger.onDisable(hookContext({ store, isRepublish: true }));
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onDisable(hookContext({ store, isResubscribe: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
     expect(await poll({ store })).toEqual([]);
 
     createEvent({ id: 'new-2', summary: 'Interview with Sam' });
@@ -204,7 +204,7 @@ describe('New Event Matching Search behaviour', () => {
     const { store, data } = memoryStore();
     await trigger.onEnable(hookContext({ store }));
     tick(30 * 24 * 60);
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
     createEvent({ id: 'during-gap', summary: 'Interview during gap' });
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
 
@@ -226,7 +226,7 @@ describe('New Event Matching Search behaviour', () => {
     createEvent({ id: 'recent', summary: 'Interview this morning', at: clock - 2 * 60 * MINUTE });
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
 
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('is more than 24 hours old'));
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('were skipped and will not fire'));
 
@@ -240,8 +240,8 @@ describe('New Event Matching Search behaviour', () => {
     await trigger.onEnable(hookContext({ store }));
     createEvent({ id: 'between', summary: 'Interview between' });
 
-    await trigger.onDisable(hookContext({ store, isRepublish: true }));
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onDisable(hookContext({ store, isResubscribe: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
 
     expect(await poll({ store })).toEqual(['between']);
     expect(await poll({ store })).toEqual([]);
@@ -256,7 +256,7 @@ describe('New Event Matching Search behaviour', () => {
     expect(await poll({ store })).toEqual([]);
 
     createEvent({ id: 'demo-before', summary: 'Demo before' });
-    await trigger.onEnable(hookContext({ store, isRepublish: true, searchTerm: 'demo' }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true, searchTerm: 'demo' }));
     expect(await poll({ store, searchTerm: 'demo' })).toEqual([]);
     createEvent({ id: 'demo-after', summary: 'Demo after' });
     expect(await poll({ store, searchTerm: 'demo' })).toEqual(['demo-after']);
@@ -295,7 +295,7 @@ describe('New Event Matching Search behaviour', () => {
     data.set('lastPoll', JSON.stringify(Date.parse(eventById({ id: 'already-fired' }).updated)));
     createEvent({ id: 'missed', summary: 'Interview missed' });
 
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
 
     expect(await poll({ store })).toEqual(['missed']);
     expect(await poll({ store })).toEqual([]);
@@ -308,7 +308,7 @@ describe('New Event Matching Search behaviour', () => {
     editInvite({ id: 'fired-invite' });
     createInvite({ id: 'new-invite', summary: 'Interview with Globex', createdAt: clock + MINUTE });
 
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
 
     expect(await poll({ store })).toEqual(['new-invite']);
     expect(await poll({ store })).toEqual([]);
@@ -456,7 +456,7 @@ describe('New Event Matching Search behaviour', () => {
     createInvite({ id: 'panel', summary: 'Interview demo panel', createdAt: clock - 30 * DAY });
     expect(await poll({ store })).toEqual(['panel']);
 
-    await trigger.onEnable(hookContext({ store, isRepublish: true, searchTerm: 'demo' }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true, searchTerm: 'demo' }));
     editInvite({ id: 'panel' });
     expect(await poll({ store, searchTerm: 'demo' })).toEqual([]);
   });
@@ -766,15 +766,15 @@ function memoryStore(): { store: Store; data: Map<string, string> } {
   return { store, data };
 }
 
-function hookContext({ store, isRepublish, searchTerm }: { store: Store; isRepublish?: boolean; searchTerm?: string }): Parameters<typeof trigger.run>[0] {
-  return Reflect.apply(fakeContext, undefined, [{ store, isRepublish, searchTerm }]);
+function hookContext({ store, isResubscribe, searchTerm }: { store: Store; isResubscribe?: boolean; searchTerm?: string }): Parameters<typeof trigger.run>[0] {
+  return Reflect.apply(fakeContext, undefined, [{ store, isResubscribe, searchTerm }]);
 }
 
-function fakeContext({ store, isRepublish, searchTerm }: { store: Store; isRepublish?: boolean; searchTerm?: string }) {
+function fakeContext({ store, isResubscribe, searchTerm }: { store: Store; isResubscribe?: boolean; searchTerm?: string }) {
   return {
     store,
-    isRepublish,
-    auth: { type: AppConnectionType.OAUTH2, access_token: 'token-123', data: {} },
+    isResubscribe,
+    auth: { type: CredentialType.OAUTH2, access_token: 'token-123', data: {} },
     propsValue: { calendar_id: 'primary', search_term: searchTerm ?? 'interview', event_types: undefined, search_fields: undefined },
     files: {},
   };

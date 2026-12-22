@@ -13,7 +13,7 @@ export const senderGetWorkflowStatisticsAction = createAction({
 	description: "Gets a workflow's email performance.",
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Gets an automation workflow's average email performance: sent, opened, clicked, bounced and unsubscribed counts and rates.",
 		idempotent: true,

@@ -13,7 +13,7 @@ export const ghostUpdatePage = createAction({
   displayName: 'Update Page',
   description: 'Update the content, settings or status of a page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edits a static page by ID; only the inputs you supply change, and Status can publish, schedule or unpublish it because pages are never emailed. Tags and Authors replace the whole list; an empty Tags list removes every tag, and Authors can never be empty. Clear Fields blanks the excerpt, feature image or SEO fields.',
     idempotent: true,

@@ -21,7 +21,7 @@ export const alaiCustomApiCall = createAction({
   audience: 'human',
   classification: 'WRITE',
   outputSchema: alaiOutputSchemas.customApiCall,
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends any request to the Alai API under https://slides-api.getalai.com/api (Classic /v1 and Modern /modern/v1) with the connection API key, for endpoints the other actions do not cover. Returns status, headers and body. Can change data or use credits depending on the endpoint.',
     idempotent: false,

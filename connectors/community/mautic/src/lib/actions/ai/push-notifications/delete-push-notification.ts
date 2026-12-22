@@ -13,7 +13,7 @@ export const mauticDeletePushNotificationAction = createAction({
 	description: 'Permanently deletes a Mautic push notification.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a web push notification. Cannot be undone.',
 		idempotent: false,
 	},

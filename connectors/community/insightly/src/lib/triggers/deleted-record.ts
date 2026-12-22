@@ -15,7 +15,7 @@ export const deletedRecord = createTrigger({
     classification: 'READ',
     displayName: 'Deleted Record',
     description: 'Fires when a record is deleted from Insightly',
-    aiMetadata: {
+    usageHints: {
         description: 'Fires when a record disappears from the selected Insightly object type (Contact, Lead, Opportunity, Organization, Project, Task, Event, Product, or Quote), inferring deletion by polling and comparing against previously seen records. A deletion is only reported after the record has been absent for at least 15 minutes, so events are delayed and approximate rather than real-time. Requires the Insightly pod (e.g. "na1") matching your account region.',
     },
     type: TriggerStrategy.POLLING,
@@ -46,13 +46,13 @@ export const deletedRecord = createTrigger({
         })
     },
     async onEnable(context) {
-        if (context.isRepublish && !isNil(await context.store.get(`known_records_${context.propsValue.objectType}`))) {
+        if (context.isResubscribe && !isNil(await context.store.get(`known_records_${context.propsValue.objectType}`))) {
             return;
         }
         await context.store.put(`known_records_${context.propsValue.objectType}`, {});
     },
     async onDisable(context) {
-        if (context.isRepublish) {
+        if (context.isResubscribe) {
             return;
         }
         await context.store.delete(`known_records_${context.propsValue.objectType}`);

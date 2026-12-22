@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { findUserByCustomFieldAction } from './lib/actions/find-user-by-custom-field';
 import { createSubscriberAction } from './lib/actions/create-subscriber';
 import { sendContentToUserAction } from './lib/actions/send-content-to-user';
@@ -15,12 +15,11 @@ import { createCustomFieldAction } from './lib/actions/create-custom-field';
 import { manychatAiActions } from './lib/actions/ai';
 import { manychatAuth } from './lib/auth';
 
-export const manychat = createPiece({
+export const manychat = createConnector({
 	displayName: 'Manychat',
 	description: 'Automations for Instagram, WhatsApp, TikTok, and Messenger marketing.',
-	categories: [PieceCategory.MARKETING],
+	categories: [ConnectorCategory.MARKETING],
 	auth: manychatAuth,
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/manychat.png',
 	authors: ['neo773', 'kishanprmr', 'OdaiAhmed99'],
 	actions: [

@@ -14,7 +14,7 @@ export const getFilePreviewAction = createAction({
   description: 'Gets a short-lived URL to embed a preview of a file.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets short-lived URLs that embed a read-only preview of a file in a web page or iframe, optionally starting at a page and zoom level. Use Download File for the content itself; List Folder Children, Find File and Search return item IDs.',
     idempotent: true,

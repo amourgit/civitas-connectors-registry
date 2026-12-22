@@ -10,7 +10,7 @@ export const driveCopyFile = createAction({
   displayName: 'Copy File',
   description: 'Duplicate a file from Google Drive. Returns the new file ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Copies an existing Drive file into a target folder under a new name, optionally converting it to a Google Sheet or Doc. Use to clone a file or make an editable Google-format copy; to relocate the original instead of copying use `drive_move_file`. Requires source file ID and destination folder ID. Each call creates a new copy.',
     idempotent: false,

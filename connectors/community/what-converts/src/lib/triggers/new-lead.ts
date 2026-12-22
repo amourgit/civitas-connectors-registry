@@ -11,7 +11,7 @@ export const newLeadTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Lead',
   description: 'Fires when a new lead is received.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when WhatConverts receives a new lead (a phone call, web form, chat, transaction, or other tracked conversion). Delivers the full lead record including contact details, attribution, and analysis. Requires the WhatConverts webhook to be configured to send "new" lead events.',
   },
   props: {},

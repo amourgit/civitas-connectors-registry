@@ -16,7 +16,7 @@ export const findAndReplaceDocumentAiAction = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: findAndReplaceDocumentsOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Overwrites the first document matching a filter with a whole new document (fields not in the replacement are removed; _id is kept) and returns it as it was before or after. Use Update Documents to change only some fields. Supports upsert. Not idempotent.',
     idempotent: false,
   },

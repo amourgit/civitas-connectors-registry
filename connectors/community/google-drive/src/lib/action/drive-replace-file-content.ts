@@ -15,7 +15,7 @@ export const driveReplaceFileContent = createAction({
   displayName: 'Replace File Content',
   description: "Replace an existing Drive file's bytes, keeping its ID and name.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Replaces the contents of an existing Drive file with new bytes, keeping the same file ID, name, and location. Use to update a file in place (e.g. overwrite a report); to create a brand-new file use `drive_upload_file`, and to rename without changing content use `drive_update_file_metadata`. Each call overwrites the previous content.",
     idempotent: false,

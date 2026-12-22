@@ -16,7 +16,7 @@ export const electricityMeterUpdateAction = createAction({
   displayName: 'Resources - Electricity Meters - Update',
   description: 'Update electricity meter.',
   audience: 'both',
-  aiMetadata: { description: 'Update an existing AMPECO electricity meter (its name and/or integration ID) identified by numeric ID, sending only the fields provided as a partial PATCH. Idempotent: applying the same values repeatedly leaves the meter in the same state. Use the create action to add a new meter instead.', idempotent: true },
+  usageHints: { description: 'Update an existing AMPECO electricity meter (its name and/or integration ID) identified by numeric ID, sending only the fields provided as a partial PATCH. Idempotent: applying the same values repeatedly leaves the meter in the same state. Use the create action to add a new meter instead.', idempotent: true },
   props: {
         
   electricityMeter: Property.Number({

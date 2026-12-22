@@ -12,7 +12,7 @@ export const getKbDocumentContent = createAction({
   description: 'Get the text content of a knowledge base document',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the extracted text content of a knowledge base document.',
     idempotent: true,
   },

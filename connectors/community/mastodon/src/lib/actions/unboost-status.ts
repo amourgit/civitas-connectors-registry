@@ -11,7 +11,7 @@ export const unboostStatus = createAction({
   displayName: 'Unboost Status',
   description: 'Undo a boost (reblog) of a status.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the connected account\'s boost of a status. Pass the original status ID, not the ID of the boost itself. Safe to retry; counts against the rate limit of 30 deletes and unboosts per 30 minutes. Returns the original status.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const updateSubmission = createAction({
   displayName: 'Update Submission',
   description: "Edit a submission's answers or status.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edits a submission from a key/value map, e.g. {"status":"ACTIVE"} or {"3":"Jane Doe"} to change an answer. Only the supplied keys change. Idempotent — setting the same value again is a no-op.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const getQuickActionDefaults = createAction({
 	displayName: 'Get Quick Action Defaults',
 	description: 'Get the default field values a quick action would pre-fill.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the field values a quick action pre-fills, optionally in the context of a parent record (e.g. an Account id for Account.NewContact). Call it before Run Quick Action to see which fields to send. Names come from List Quick Actions. Read-only; safe to retry.',
 		idempotent: true,

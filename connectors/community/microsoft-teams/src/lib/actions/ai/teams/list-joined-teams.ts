@@ -12,7 +12,7 @@ export const listJoinedTeams = createAction({
   description: 'Lists the teams the signed-in user is a direct member of.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every team the signed-in user is a direct member of, with each team ID. Start here to get a team ID for channel, member and message actions; use List Teams to see teams across the organization.',
     idempotent: true,

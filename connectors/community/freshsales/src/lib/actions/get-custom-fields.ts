@@ -11,7 +11,7 @@ export const getCustomFields = createAction({
   description: 'List the fields (incl. custom cf_ fields) of a record type',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the fields of Freshsales contacts, accounts, deals or sales activities with API name, label, type, required flag and choices. Use it to learn custom field API names (cf_...) and allowed values before passing Custom Fields to create or update tools.',
     idempotent: true,

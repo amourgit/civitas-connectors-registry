@@ -13,7 +13,7 @@ export const rescheduleEmailAction = createAction({
   description: 'Change the send time of a scheduled email.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves a scheduled Emailit email to a new send time. Works only while the email is still scheduled and more than 3 minutes from its current send time, and the new time must be over 3 minutes ahead. Content cannot change. Repeating with the same time leaves the same result.',
     idempotent: true,

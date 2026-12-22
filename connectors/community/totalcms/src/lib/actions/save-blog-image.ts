@@ -12,7 +12,7 @@ export const saveBlogImageAction = createAction({
   displayName: 'Set Blog Post Image',
   description: 'Uploads the main image of a blog post, replacing the current one.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads the main image (file or public URL) of an existing Total CMS blog post, replacing the current image. Optional alt text is saved with it. Running it again with the same image leaves the same result.',
     idempotent: true,

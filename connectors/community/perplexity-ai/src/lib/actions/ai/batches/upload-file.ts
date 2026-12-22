@@ -13,7 +13,7 @@ export const uploadFileAction = createAction({
   description: 'Upload a JSONL file as batch input.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a JSONL file of up to 50,000 request lines and 200 MB as batch input; every line is validated first. Returns the file id to pass to Create Batch. Files expire after 30 days. Not idempotent: each call stores another file.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const mauticDeleteEmailAction = createAction({
 	description: 'Permanently deletes a Mautic email.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes an email and its stats. Cannot be undone.',
 		idempotent: false,
 	},

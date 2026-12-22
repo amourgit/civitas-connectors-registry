@@ -10,7 +10,7 @@ export const enableWarmup = createAction({
   displayName: 'Enable Warmup',
   description: 'Turns on warmup for a connected email account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Turns on inbox warmup for a connected ReachInbox email account, identified by its account id. Use to start gradually building sending reputation for a mailbox. Idempotent: re-running for an account already warming up leaves it enabled.',
     idempotent: true,

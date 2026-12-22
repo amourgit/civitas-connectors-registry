@@ -14,7 +14,7 @@ export const zohoDeskListTicketPinsAction = createAction({
 	description: 'Lists the pinned comments and threads on a ticket.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the comments and threads pinned on one ticket. The pin `id` is what Unpin Ticket Pin takes.',
 		idempotent: true,

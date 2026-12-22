@@ -16,7 +16,7 @@ export const getHashtagTimeline = createAction({
   displayName: 'Get Hashtag Timeline',
   description: 'Get recent public statuses that use a hashtag.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of recent public statuses using a hashtag, newest first, with cursors for further pages; combine extra tags with any, all or none. Use Search for free-text queries. Read-only and safe to retry.',
     idempotent: true,

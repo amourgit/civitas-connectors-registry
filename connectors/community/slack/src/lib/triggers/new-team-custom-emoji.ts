@@ -16,7 +16,7 @@ export const newTeamCustomEmojiTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Team Custom Emoji',
 	description: 'Triggers when a custom emoji has been added to a team.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new custom emoji is added to the Slack workspace (an emoji_changed event with the "add" subtype). The event payload includes the emoji id (name) and the image URL of the added emoji.',
 	},

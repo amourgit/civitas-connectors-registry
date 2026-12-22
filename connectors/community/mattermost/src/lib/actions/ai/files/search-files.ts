@@ -14,7 +14,7 @@ export const searchFilesAction = createAction({
   description: 'Searches files by name, extension or content.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches files posted in one team, or in all of the connected user\'s teams when Team ID is empty, by name, extension and (when content extraction is on) content. Terms accept "from:username", "in:channel-name" and "ext:pdf". Returns file IDs for Download File and Get File Info.',
     idempotent: true,

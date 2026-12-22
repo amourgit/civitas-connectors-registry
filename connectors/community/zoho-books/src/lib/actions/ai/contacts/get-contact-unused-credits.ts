@@ -15,7 +15,7 @@ export const getContactUnusedCreditsAction = createAction({
   description: 'Gets the unused credits of a Zoho Books customer.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the credits of a customer that are not yet applied, such as open credit notes and excess payments, with their IDs and balances. For unused retainer payments use Get Contact Unused Retainer Payments.',
     idempotent: true,

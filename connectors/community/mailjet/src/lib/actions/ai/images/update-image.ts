@@ -13,7 +13,7 @@ export const mailjetUpdateImageAction = createAction({
 	description: 'Updates the metadata of a gallery image.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates the name, status, labels or starred flag of an image. Only the fields you set change. To change the file use Replace Image.',
 		idempotent: true,

@@ -14,7 +14,7 @@ export const deleteMailingListAction = createAction({
 	description: 'Permanently deletes a mailing list, optionally with its contacts.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a mailing list (key from List Mailing Lists). Delete Contacts set to Yes also deletes its contacts from the whole account; otherwise they are only removed from the list. Cannot be undone.',
 		idempotent: false,

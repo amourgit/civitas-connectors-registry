@@ -13,7 +13,7 @@ export const getSegment = createAction({
   outputSchema: getSegmentOutputSchema,
   description: 'Retrieve a single segment by its ID',
   audience: 'ai',
-  aiMetadata: { description: 'Retrieves the name and creation date of a single segment by its ID. Use List Segments to find the ID. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Retrieves the name and creation date of a single segment by its ID. Use List Segments to find the ID. Read-only and idempotent.', idempotent: true },
   props: {
     segment_id: resendProps.segmentId,
   },

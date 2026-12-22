@@ -13,7 +13,7 @@ export const undoSoftDeleteChatMessage = createAction({
   description: 'Restores a chat message you soft-deleted.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Restores a chat message the signed-in user removed with Soft Delete Chat Message. Chat IDs come from List Chats; message IDs from List Chat Messages.',
     idempotent: false,

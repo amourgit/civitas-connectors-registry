@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { formBricksAuth } from './lib/common/auth';
 import { normalizeAppUrl } from './lib/common/client';
 import { createContactAttributeKeyAction } from './lib/actions/create-contact-attribute-key';
@@ -28,13 +28,12 @@ import { updateSurveyStatusAiAction } from './lib/actions/ai/update-survey-statu
 import { upsertContactAiAction } from './lib/actions/ai/upsert-contact';
 import { triggers } from './lib/triggers';
 
-export const formbricks = createPiece({
+export const formbricks = createConnector({
   displayName: 'Formbricks',
   description: 'Open source Survey Platform',
   auth: formBricksAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/formbricks.png',
-  categories: [PieceCategory.BUSINESS_INTELLIGENCE],
+  categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   authors: ['kanarelo', 'kishanprmr', 'MoShizzle', 'abuaboud', 'OdaiAhmed99'],
   actions: [
     listSurveysAction,

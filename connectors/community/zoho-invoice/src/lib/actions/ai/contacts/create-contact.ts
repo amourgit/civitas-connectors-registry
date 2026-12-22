@@ -14,7 +14,7 @@ export const createContactAction = createAction({
 	description: 'Creates a customer contact in Zoho Invoice.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a customer contact, optionally with contact persons and billing/shipping addresses. Not idempotent: each call creates a new contact, so use List Contacts first to avoid duplicates.',
 		idempotent: false,

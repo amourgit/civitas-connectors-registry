@@ -11,7 +11,7 @@ export const retableCreateWorkspaceAction = createAction({
   displayName: 'Create Workspace',
   description: 'Creates a new workspace.',
   audience: 'both',
-  aiMetadata: { description: 'Creates a new top-level Retable workspace with the given name and optional description. Use when an agent needs a fresh workspace to organize projects under. Not idempotent — each call creates another workspace, even with the same name.', idempotent: false },
+  usageHints: { description: 'Creates a new top-level Retable workspace with the given name and optional description. Use when an agent needs a fresh workspace to organize projects under. Not idempotent — each call creates another workspace, even with the same name.', idempotent: false },
   props: {
     name: Property.ShortText({
       displayName: 'Name',

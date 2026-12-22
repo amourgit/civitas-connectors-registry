@@ -16,7 +16,7 @@ export const shopifyAiUpdateOrderDetails = createAction({
   displayName: 'Update Order Details',
   description: 'Change the email, phone, note, tags or PO number of an order.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the contact email, phone, internal note, PO number or tags of one order; fields left empty are not sent and keep their values. Sending tags replaces the whole tag list, so use add_tags or remove_tags to change single tags. Line items and payments cannot be changed here. Re-running with the same values is safe. To blank the note or remove every tag, set clear_note or clear_tags instead of sending an empty value.',
     idempotent: true,

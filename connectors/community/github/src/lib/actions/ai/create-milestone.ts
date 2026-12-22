@@ -12,7 +12,7 @@ export const githubCreateMilestoneAction = createAction({
   displayName: 'Create Milestone (Agent)',
   description: 'Creates a milestone in a repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a milestone (POST /repos/{owner}/{repo}/milestones) with a title and optional description, state, and due_on date. Not idempotent: each call creates a new milestone even with an identical title.',
     idempotent: false,

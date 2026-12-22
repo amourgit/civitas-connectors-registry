@@ -13,7 +13,7 @@ export const runCardQueryAction = createAction({
   description: 'Run a saved question and return its result rows.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs a saved question (card) and returns its rows and columns. Filters are passed by parameter slug, from the `parameters` of Get Card; an unknown slug fails the call. Read-only.',
     idempotent: true,

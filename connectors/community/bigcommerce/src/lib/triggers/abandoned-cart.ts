@@ -12,7 +12,7 @@ export const abandonedCart = createTrigger({
   classification: 'READ',
   displayName: 'Abandoned Cart',
   description: 'Triggers when a cart is abandoned',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a shopper abandons a cart in the BigCommerce store (the cart sits inactive without checkout completing). The event identifies the affected cart; use it to drive abandoned-cart recovery flows.',
   },

@@ -1,4 +1,4 @@
-import { isPieceServerContextError, PieceAuth, Property } from '@civitas/connector-sdk';
+import { isHostContextError, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { GetDocumentAnalysisCommand } from '@aws-sdk/client-textract';
 import { createTextractClient, getTemporaryCredentials } from './common';
 
@@ -80,7 +80,7 @@ const TEXTRACT_AWS_REGIONS = [
   },
 ];
 
-export const amazonTextractAccessKeyAuth = PieceAuth.CustomAuth({
+export const amazonTextractAccessKeyAuth = ConnectorAuth.CustomAuth({
   displayName: 'AWS Textract (Access Key)',
   description:
     'Authenticate with AWS using your Access Key ID and Secret Access Key. The IAM user or role must have permissions for AWS Textract (e.g., the `AmazonTextractFullAccess` managed policy), plus `s3:GetObject` on any bucket you read documents from (and `s3:GetObject`, `s3:PutObject`, `s3:DeleteObject` and `s3:AbortMultipartUpload` on the bucket the Multi-Page action uploads files to, plus `s3:DeleteObjectVersion` if it is versioned). A lifecycle rule on `activepieces-textract-uploads/` that expires objects after 1 day (and noncurrent versions, on a versioned bucket) and aborts incomplete multipart uploads removes any upload left by a run that stopped early.',
@@ -90,7 +90,7 @@ export const amazonTextractAccessKeyAuth = PieceAuth.CustomAuth({
       description: 'Your AWS access key ID. Found in AWS IAM Console → Users → Security credentials.',
       required: true,
     }),
-    secretAccessKey: PieceAuth.SecretText({
+    secretAccessKey: ConnectorAuth.SecretText({
       displayName: 'Secret Access Key',
       description: 'Your AWS secret access key. Only shown once when you create the access key — store it safely.',
       required: true,
@@ -124,7 +124,7 @@ export const amazonTextractAccessKeyAuth = PieceAuth.CustomAuth({
   required: true,
 });
 
-export const amazonTextractOidcAuth = PieceAuth.OIDC({
+export const amazonTextractOidcAuth = ConnectorAuth.OIDC({
   displayName: 'AWS Textract (IAM Role / OIDC)',
   description: oidcDescription,
   props: {
@@ -150,7 +150,7 @@ export const amazonTextractOidcAuth = PieceAuth.OIDC({
       await getTemporaryCredentials({ auth, server });
       return { valid: true };
     } catch (error) {
-      if (isPieceServerContextError(error)) throw error;
+      if (isHostContextError(error)) throw error;
       return { valid: false, error: formatAssumeRoleError(error) };
     }
   },

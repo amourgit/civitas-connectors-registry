@@ -11,7 +11,7 @@ export const searchGoogleMaps = createAction({
   displayName: 'Search Google Maps',
   description: 'Find local businesses and places on Google Maps for a query.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Google Maps for local businesses and places matching a query: names, ratings, reviews, addresses, phone numbers, opening hours, and GPS coordinates. Use to find businesses, restaurants, or services in an area. Pass `ll` to anchor the search to a map center; `ll` is effectively required once you paginate with `start`.',
     idempotent: true,

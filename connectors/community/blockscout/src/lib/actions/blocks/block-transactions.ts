@@ -7,7 +7,7 @@ export const getBlockTransactions = createAction({
   displayName: 'Get Block Transactions',
   description: 'Get list of transactions for a specific block',
   audience: 'both',
-  aiMetadata: { description: 'List the transactions contained in one Ethereum block, identified by its hash or number. Read-only. Use this to scope transactions to a single block; for chain-wide recent transactions use the Transactions Get Transactions action, and for that block\'s staking withdrawals use Get Block Withdrawals.', idempotent: true },
+  usageHints: { description: 'List the transactions contained in one Ethereum block, identified by its hash or number. Read-only. Use this to scope transactions to a single block; for chain-wide recent transactions use the Transactions Get Transactions action, and for that block\'s staking withdrawals use Get Block Withdrawals.', idempotent: true },
   // category: 'Blocks',
   props: {
     blockIdentifier: Property.ShortText({

@@ -1,11 +1,11 @@
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import type { mistralAuth } from './auth';
 
-export type MistralAuthValue = AppConnectionValueForAuthProperty<typeof mistralAuth>;
+export type MistralAuthValue = CredentialValueForAuthProperty<typeof mistralAuth>;
 
 function isGatewayAuth(auth: MistralAuth): auth is MistralGatewayAuth {
-	return auth.type === AppConnectionType.CUSTOM_AUTH;
+	return auth.type === CredentialType.CUSTOM_AUTH;
 }
 
 function getConfig(auth: MistralAuthValue): MistralRequestConfig {
@@ -33,12 +33,12 @@ function getConfig(auth: MistralAuthValue): MistralRequestConfig {
 export const mistralRequest = { getConfig };
 
 type MistralDirectAuth = {
-	type: AppConnectionType.SECRET_TEXT;
+	type: CredentialType.SECRET_TEXT;
 	secret_text: string;
 };
 
 type MistralGatewayAuth = {
-	type: AppConnectionType.CUSTOM_AUTH;
+	type: CredentialType.CUSTOM_AUTH;
 	props: {
 		accountId: string;
 		gatewayId: string;

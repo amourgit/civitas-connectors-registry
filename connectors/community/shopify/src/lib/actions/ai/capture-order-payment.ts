@@ -17,7 +17,7 @@ export const shopifyAiCaptureOrderPayment = createAction({
   displayName: 'Capture Order Payment',
   description: 'Capture money from an authorized payment on an order.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves money: captures all or part of an authorized payment on an order. Needs the authorization transaction id from list_order_transactions and the amount to capture. To release an authorization without charging use void_order_transaction; to record an offline payment use mark_order_as_paid. Each call is a new capture, so do not retry blindly; check list_order_transactions first.',
     idempotent: false,

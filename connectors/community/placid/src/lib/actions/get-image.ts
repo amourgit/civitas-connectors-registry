@@ -9,7 +9,7 @@ export const getImage = createAction({
 	displayName: 'Get Image',
 	description: 'Retrieves a generated image by its ID.',
 	audience: 'both',
-	aiMetadata: { description: 'Look up a previously created Placid image by its ID to read its current status and download URL. Use this to poll a queued render to completion or fetch the result of an earlier Create Image call. Requires the image ID. Idempotent read-only lookup.', idempotent: true },
+	usageHints: { description: 'Look up a previously created Placid image by its ID to read its current status and download URL. Use this to poll a queued render to completion or fetch the result of an earlier Create Image call. Requires the image ID. Idempotent read-only lookup.', idempotent: true },
 	props: {
 		imageId: Property.ShortText({
 			displayName: 'Image ID',

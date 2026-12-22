@@ -11,7 +11,7 @@ export const importDocFromHtmlAction = createAction({
   displayName: 'Import Doc from HTML',
   description: 'Creates a new monday doc in a workspace from HTML content.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new monday.com doc in a workspace (optionally inside a folder) from HTML; text styles, headings, lists, quotes, tables, code and dividers are converted to doc blocks. Use when you have HTML content; for an empty doc use Create Doc, to add to an existing doc use Append Markdown to Doc. Each call creates a new doc.',
     idempotent: false,

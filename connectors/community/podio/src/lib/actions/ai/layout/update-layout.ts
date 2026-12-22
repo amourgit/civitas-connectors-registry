@@ -13,7 +13,7 @@ export const updateLayoutAction = createAction({
   description: 'Sets the badge or relationship layout of an app.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets which values fill the slots of a Podio app\'s badge or relationship layout and returns the updated layout; the slots you send replace the layout, so start from Get Layout. Undo it with Delete Custom Layout. The app id comes from List Apps or Get App, field ids from the fields of Get App.',
     idempotent: true,

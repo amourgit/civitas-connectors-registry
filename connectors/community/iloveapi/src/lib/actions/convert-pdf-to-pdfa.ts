@@ -12,7 +12,7 @@ export const convertPdfaAction = createAction({
   description: 'Convert a PDF into an archival PDF/A document.',
   audience: 'both',
   outputSchema: iloveSchemas.toolResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Convert a PDF into PDF/A (ISO archival format) at the chosen conformance level and store the result as a new file. Use Validate PDF/A to check an existing file instead. Spends credits on every run.',
     idempotent: false,

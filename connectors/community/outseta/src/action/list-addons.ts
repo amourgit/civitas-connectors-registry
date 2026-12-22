@@ -10,7 +10,7 @@ export const listAddOnsAction = createAction({
   description:
     'Retrieve a paginated list of add-ons from your Outseta billing catalog.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a paginated list of add-ons from the billing catalog. Use to discover available add-on UIDs, e.g. before Add Add-on to Subscription. Read-only and idempotent.',
     idempotent: true,

@@ -1,14 +1,13 @@
-import { createPiece, PieceAuth } from "@civitas/connector-sdk";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from "@civitas/connector-sdk";
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { instaChartsGenerateChartImageAction } from "./lib/actions/generate-chart-image";
 import { instaChartsAuth } from './lib/auth';
 
-export const instaCharts = createPiece({
+export const instaCharts = createConnector({
   displayName: "InstaCharts",
   description: "Chart creation and visualization platform",
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/insta-charts.png",
-  categories: [PieceCategory.MARKETING, PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.MARKETING, ConnectorCategory.PRODUCTIVITY],
   authors: ['onyedikachi-david'],
   auth: instaChartsAuth,
   actions: [

@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import {
   createContact,
   createNote,
@@ -19,15 +19,14 @@ import {
   newOpportunity 
 } from './lib/triggers';
 
-export const wealthboxAuth = PieceAuth.SecretText({
+export const wealthboxAuth = ConnectorAuth.SecretText({
   displayName: 'API Access Token',
   description: 'Enter your Wealthbox API access token. Get it from Settings → API Access Tokens in your Wealthbox account.',
   required: true,
 });
-    export const wealthbox = createPiece({
+    export const wealthbox = createConnector({
       displayName: "Wealthbox",
       auth: wealthboxAuth,
-      minimumSupportedRelease: '0.36.1',
       logoUrl: "https://cdn.activepieces.com/pieces/wealthbox.png",
       authors: ["fortunamide", "onyedikachi-david"],
       actions: [

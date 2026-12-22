@@ -15,7 +15,7 @@ export const getContactPersonAction = createAction({
   description: 'Gets a contact person of a Zoho Books customer or vendor.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one contact person of a contact by ID, with name, email, phones and primary status.',
     idempotent: true,

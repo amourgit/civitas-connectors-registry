@@ -12,7 +12,7 @@ export const compressImageAction = createAction({
   description: 'Reduce the file size of a JPG, PNG, SVG or GIF image.',
   audience: 'both',
   outputSchema: iloveSchemas.toolResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Shrink an image file (JPG, PNG, SVG, GIF) with iLoveIMG and store the smaller copy as a new file. Spends iLoveAPI credits on every run and returns a new file each time.',
     idempotent: false,

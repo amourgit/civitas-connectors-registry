@@ -11,7 +11,7 @@ export const outlookSetMessageReadStatusAction = createAction({
 	displayName: 'Mark Message Read / Unread',
 	description: 'Marks a message as read or unread.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets only the read state of one message, leaving every other property untouched. Use this for the common mark-as-read step; use Update Message when other fields change too, or Batch Update Messages for many messages at once. Idempotent: re-applying the same state changes nothing.',
 		idempotent: true,

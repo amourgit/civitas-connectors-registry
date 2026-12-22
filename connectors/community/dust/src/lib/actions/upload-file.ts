@@ -10,7 +10,7 @@ export const uploadFile = createAction({
   displayName: 'Upload file',
   description: 'Upload file to be used in conversation',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Upload a file to Dust so it can later be referenced (by the returned file ID) when creating a conversation or content fragment. Use this first when you need to feed a file into a conversation. Each call uploads a new file instance, so it is not idempotent.',
     idempotent: false,

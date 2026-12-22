@@ -11,7 +11,7 @@ export const asanaDeleteCustomFieldAction = createAction({
   displayName: 'Delete Custom Field',
   description: 'Delete an Asana custom field definition (paid Asana plans only).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a custom field definition from the workspace; the API offers no way to restore it, and every task, project or portfolio using the field is affected. To retire a single select option instead, set its Enabled to No with Update Custom Field Enum Option. Locked fields can only be deleted by the user who locked them. Needs a paid Asana plan. Irreversible; repeating the call on the same field fails.',
     idempotent: false,

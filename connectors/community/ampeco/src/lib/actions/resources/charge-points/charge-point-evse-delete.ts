@@ -14,7 +14,7 @@ export const chargePointEvseDeleteAction = createAction({
   displayName: 'Resources - Charge Points - Charge Point Evse Delete',
   description: 'Delete an EVSE.',
   audience: 'both',
-  aiMetadata: { description: 'Permanently delete an EVSE from a charge point, identified by charge point ID and EVSE ID. Destructive and not reversible; a repeat call on an already-deleted EVSE will fail rather than succeed silently.', idempotent: false },
+  usageHints: { description: 'Permanently delete an EVSE from a charge point, identified by charge point ID and EVSE ID. Destructive and not reversible; a repeat call on an already-deleted EVSE will fail rather than succeed silently.', idempotent: false },
   props: {
         
   chargePoint: Property.Number({

@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { bushbulletAuth } from './lib/common/auth';
 import { pushbulletApi } from './lib/common/client';
@@ -14,12 +14,11 @@ import { aiListChats } from './lib/actions/ai/list-chats';
 import { aiGetCurrentUser } from './lib/actions/ai/get-current-user';
 import { newPushTrigger } from './lib/triggers/new-push';
 
-export const pushbullet = createPiece({
+export const pushbullet = createConnector({
   displayName: 'Pushbullet',
   description: 'Cross-device notification service',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   auth: bushbulletAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/pushbullet.png',
   authors: ['sanket-a11y', 'OdaiAhmed99'],
   actions: [

@@ -13,7 +13,7 @@ export const markChatRead = createAction({
   description: 'Marks a chat as read for the signed-in user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks every message in a chat (chat ID from List Chats) as read for the signed-in user only. Undo with Mark Chat Unread.',
     idempotent: true,

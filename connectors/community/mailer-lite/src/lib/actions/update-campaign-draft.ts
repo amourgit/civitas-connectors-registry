@@ -60,7 +60,7 @@ export const updateCampaignDraftAction = createAction({
 	displayName: 'Update Campaign Draft',
 	description: 'Update a draft campaign, keeping the values you do not change.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Update a MailerLite campaign that is still a draft, changing only the values you supply; everything else (name, subject, sender, groups, segments, language) is kept. Fails if the campaign is not a draft. It never sends or schedules. Get the ID from list_campaigns with status draft. Pass group_ids or segment_ids (not both) to replace the audience. Fails without changing anything if the campaign excludes groups or segments, or targets both groups and segments and you pass neither, because the MailerLite API cannot save those rules back. content (HTML) works on the Advanced plan only. At least one value is required. Idempotent.',
 		idempotent: true,

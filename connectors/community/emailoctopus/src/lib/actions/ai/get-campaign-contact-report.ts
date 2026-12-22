@@ -13,7 +13,7 @@ export const getCampaignContactReportAction = createAction({
 	description: 'Lists the contacts who opened, clicked, bounced, … for a campaign.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the contacts of a sent EmailOctopus campaign that match one engagement status (sent, opened, clicked, bounced, complained, unsubscribed, not-opened, not-clicked), one page at a time. Returns `paging.next.starting_after` for the next page with the same status.',
 		idempotent: true,

@@ -9,7 +9,7 @@ export const listMeetingTypes = createAction({
   displayName: 'List Meeting Types',
   description: 'List the meeting types defined in your Fathom organization.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the meeting types defined in the Fathom org (name, active/inactive, created date), optionally only active or only inactive ones. Use to get the exact name for the meeting_type filter of List Meetings; an unknown name there returns nothing. Read-only and idempotent.',
     idempotent: true,

@@ -9,7 +9,7 @@ export const listDocumentsAction = createAction({
     displayName: 'List Documents',
     description: 'List or search documents in the Cody knowledge base.',
     audience: 'ai',
-    aiMetadata: {
+    usageHints: {
         description:
             "Lists documents in the Cody knowledge base, optionally filtered by folder ID, conversation ID, or a name keyword, returning each document's ID and ingestion status. This is the resolver for the document IDs used in focus mode (Create/Update Conversation) and for Get Document and Delete Document. Read-only and safe to retry.",
         idempotent: true,

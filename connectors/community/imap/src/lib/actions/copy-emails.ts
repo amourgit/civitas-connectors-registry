@@ -17,7 +17,7 @@ export const copyEmails = createAction({
   displayName: 'Copy Emails',
   description: 'Copies emails into another folder, keeping the originals.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Copies one or more emails by UID from a source folder into an existing target folder, leaving the originals in place. Use move_emails to relocate instead of duplicate. uid_validity is required and must come from the search_emails call that produced these UIDs; a mismatch fails the call so stale UIDs cannot copy the wrong emails. UIDs that no longer exist are reported, not failed. Not idempotent: every call adds another copy.',
     idempotent: false,

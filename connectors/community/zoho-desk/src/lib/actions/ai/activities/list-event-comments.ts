@@ -14,7 +14,7 @@ export const zohoDeskListEventCommentsAction = createAction({
 	description: 'Lists the comments on a event.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: { description: 'Lists the comments on one event (agent notes).', idempotent: true },
+	usageHints: { description: 'Lists the comments on one event (agent notes).', idempotent: true },
 	props: {
 		orgId: zohoDeskProps.orgId({
 			required: true,

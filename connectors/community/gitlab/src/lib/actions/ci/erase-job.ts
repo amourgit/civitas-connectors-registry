@@ -12,7 +12,7 @@ export const eraseJobAction = createAction({
   description: 'Permanently erases the log and artifacts of a finished job.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently erases the console log and artifacts of a finished GitLab CI/CD job; they cannot be restored. The job record stays with erased_at set. Fails on a running job, and a second call on the same job fails.',
     idempotent: false,
   },

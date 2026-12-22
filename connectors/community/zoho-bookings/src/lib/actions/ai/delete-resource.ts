@@ -13,7 +13,7 @@ export const zohoBookingsDeleteResourceAction = createAction({
 	description: 'Permanently delete a resource.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently delete a resource by ID. Fails while it is assigned to a service or has upcoming appointments. To hide it instead, set its status to inactive with Update Resource.',
 		idempotent: false,

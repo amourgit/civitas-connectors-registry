@@ -13,7 +13,7 @@ export const createDepositAction = createAction({
 	description: 'Records a deposit into a bank account.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Records a bank deposit into one account (id from List Accounts), from income lines or from received payments sitting in Undeposited Funds (payment ids from List Payments, linked through LinkedTxn). Not idempotent: each call records another deposit.',
 		idempotent: false,

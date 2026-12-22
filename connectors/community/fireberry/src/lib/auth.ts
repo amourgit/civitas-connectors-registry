@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { FireberryClient, fireberryUtils } from './common/client';
 
-export const fireberryAuth = PieceAuth.SecretText({
+export const fireberryAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Enter your Fireberry API token. In Fireberry open Settings (gear icon) > Integration > API Forms (API token) and copy the token. The token acts with the permissions of the user it belongs to.',
   required: true,

@@ -9,7 +9,7 @@ export default createAction({
   displayName: 'Get Episode',
   description: 'Gets a podcast episode by its ID, URI or link',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Fetches one Spotify podcast episode (name, description, duration, release date, show) by its ID, spotify:episode: URI or open.spotify.com link. Read-only and repeatable.",
     idempotent: true,
   },

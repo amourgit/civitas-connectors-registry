@@ -13,7 +13,7 @@ export const senderGetTransactionalCampaignReportAction = createAction({
 	description: 'Gets sent, open, click and bounce totals for a transactional campaign.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Gets a transactional campaign's sent, open, click, bounce, complaint and unsubscribe totals between two dates, broken down by day, week, month or year.",
 		idempotent: true,

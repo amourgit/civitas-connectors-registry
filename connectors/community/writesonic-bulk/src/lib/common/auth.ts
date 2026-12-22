@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const writesonicBulkAuth = PieceAuth.SecretText({
+export const writesonicBulkAuth = ConnectorAuth.SecretText({
   displayName: 'Writesonic Bulk API Key',
   description: `
 To get your API Key:

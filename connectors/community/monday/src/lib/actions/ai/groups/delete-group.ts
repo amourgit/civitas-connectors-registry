@@ -11,7 +11,7 @@ export const deleteGroupAction = createAction({
   displayName: 'Delete Group',
   description: 'Deletes a group and all of its items.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete a group and every item in it from a monday.com board. Prefer Archive Group when the items may be needed later. A board\'s last remaining group cannot be deleted. A retry after success fails because the group no longer exists.',
     idempotent: false,

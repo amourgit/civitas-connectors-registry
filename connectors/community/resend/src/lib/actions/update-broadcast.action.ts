@@ -13,7 +13,7 @@ export const updateBroadcast = createAction({
   outputSchema: updateBroadcastOutputSchema,
   description: "Update an unsent broadcast's content or targeting",
   audience: 'ai',
-  aiMetadata: { description: "Updates the sender, subject, reply-to, body, name, or audience/topic targeting of an existing broadcast that has not been sent yet, identified by broadcast ID. Only supplied fields change; anything left blank keeps its current value. Not usable once the broadcast has been sent. Idempotent — re-applying the same values leaves the broadcast unchanged.", idempotent: true },
+  usageHints: { description: "Updates the sender, subject, reply-to, body, name, or audience/topic targeting of an existing broadcast that has not been sent yet, identified by broadcast ID. Only supplied fields change; anything left blank keeps its current value. Not usable once the broadcast has been sent. Idempotent — re-applying the same values leaves the broadcast unchanged.", idempotent: true },
   props: {
     broadcast_id: resendProps.broadcastId,
     segment_id: Property.ShortText({

@@ -14,7 +14,7 @@ export const getUserStreamAction = createAction({
   description: 'Gets the activity stream of a user.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the activity of one Podio user that the active user can see, newest first, paged with limit and offset. Each entry is an object (such as an item or status) with its latest activity grouped; its type and id feed Get Stream Object and Get Object Event Groups. The user id comes from Get User or Get Organization Members.',
     idempotent: true,

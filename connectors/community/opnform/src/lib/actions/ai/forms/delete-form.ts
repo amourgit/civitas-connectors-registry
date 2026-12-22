@@ -13,7 +13,7 @@ export const opnformDeleteFormAction = createAction({
 	description: 'Deletes a form.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes a form by its numeric id (from List Forms). There is no restore endpoint in the API.',
 		idempotent: false,

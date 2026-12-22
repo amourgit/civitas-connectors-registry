@@ -12,7 +12,7 @@ export const listWhatsappContactsAction = createAction({
   displayName: 'List WhatsApp Contacts',
   description: 'List the raw WhatsApp contacts synced to a session. Not the same as the WhatsScale CRM contacts.',
   audience: 'both',
-  aiMetadata: { description: 'Lists the WhatsApp contacts synced to a session directly from the phone/device, including each contact\'s chat ID. This is the raw WhatsApp address book, not the WhatsScale CRM — use List CRM Contacts instead for CRM-managed records. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Lists the WhatsApp contacts synced to a session directly from the phone/device, including each contact\'s chat ID. This is the raw WhatsApp address book, not the WhatsScale CRM — use List CRM Contacts instead for CRM-managed records. Read-only and idempotent.', idempotent: true },
   outputSchema: listWhatsappContactsOutputSchema,
   props: {
     session: whatsscaleProps.session,

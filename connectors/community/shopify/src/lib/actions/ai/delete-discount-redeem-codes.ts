@@ -10,7 +10,7 @@ export const shopifyAiDeleteDiscountRedeemCodes = createAction({
   displayName: 'Start Deleting Discount Redeem Codes',
   description: 'Start deleting redeem codes from a code discount (runs in the background).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts deleting redeem codes from one code discount, either the listed code ids (from list_discount_redeem_codes) or every code matching a search: "times_used:<n>" (for example "times_used:0") or plain text matched against the code (for example "SUMMER"). Other field filters such as "code:" are rejected, because Shopify ignores them and would delete EVERY code of the discount, including its main code. Shopify splits plain text into words, so "APTEST-A" also matches "APTEST-B1"; for an exact code, find its id with list_discount_redeem_codes and pass code_ids instead. Preview what a search matches with list_discount_redeem_codes (same search) before deleting. Exactly one of code_ids or search is required, so nothing is deleted by accident. The discount itself stays (use delete_discount to remove it). Shopify deletes in the background and returns only a job: poll get_job with job_id until done is true. Deleted codes stop working at checkout and cannot be restored. Takes the code discount id (gid://shopify/DiscountCodeNode/… or its plain number). Needs the write_discounts access scope.',
     idempotent: false,

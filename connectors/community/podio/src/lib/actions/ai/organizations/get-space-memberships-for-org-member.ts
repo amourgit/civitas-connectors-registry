@@ -13,7 +13,7 @@ export const getSpaceMembershipsForOrgMemberAction = createAction({
   description: 'Lists the workspaces an organization member belongs to.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every workspace membership a member has in an organization, with their role and grant count; names and urls are left out for workspaces the caller is not in. Requires organization admin rights. The organization id comes from List Organizations and the user id from Get Organization Members.',
     idempotent: true,

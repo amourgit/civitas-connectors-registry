@@ -10,7 +10,7 @@ export const listDatasheetsAction = createAction({
   displayName: 'List Datasheets',
   description: 'Lists the datasheets available in a space.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the datasheets in an AITable space, returning each datasheet\'s ID and name. Use to discover a datasheet ID before creating, finding, updating, or deleting its records. Idempotent: it only reads data.',
     idempotent: true,

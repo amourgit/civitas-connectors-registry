@@ -11,7 +11,7 @@ export const listNotificationSounds = createAction({
   displayName: 'List Notification Sounds',
   description: 'List the notification sound identifiers Pushover accepts',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List every sound identifier Pushover accepts, each with its human-readable name. Call it to resolve a sound before setting the Sound parameter of Send Push Message instead of guessing an identifier; omit the sound entirely to leave the recipient device default in place. Takes no input. Safe to retry.',
     idempotent: true,

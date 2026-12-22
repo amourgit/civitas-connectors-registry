@@ -12,7 +12,7 @@ export const deleteContactAction = createAction({
 	displayName: 'Delete Contact',
 	description: 'Permanently deletes a contact.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one contact, identified by ID or email, with its history. Cannot be undone; to stop emails instead, use Unsubscribe Contact from List. A repeat fails because the contact no longer exists.',
 		idempotent: false,

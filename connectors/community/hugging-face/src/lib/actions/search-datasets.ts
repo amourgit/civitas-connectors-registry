@@ -13,7 +13,7 @@ export const searchDatasets = createAction({
   displayName: 'Search Datasets',
   description: 'Search and filter datasets on the Hugging Face Hub.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Searches Hugging Face Hub datasets by free text, author, tag filters and gating, returning one page of dataset summaries plus a next_cursor. Task filtering goes through Tag Filters (for example 'task_categories:text-classification'), not a pipeline field. Use Get Dataset for one dataset's metadata and Search Models or Search Spaces for other repo types. Read-only and safe to retry.",
     idempotent: true,

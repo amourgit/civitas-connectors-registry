@@ -13,7 +13,7 @@ export const mauticCreateCompanyAction = createAction({
 	description: 'Creates a Mautic company.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a company from the given field values. Company Name is required. Mautic may merge into an existing company with the same unique identifier fields.',
 		idempotent: false,

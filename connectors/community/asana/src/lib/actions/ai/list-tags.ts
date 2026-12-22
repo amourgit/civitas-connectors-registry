@@ -10,7 +10,7 @@ export const asanaListTagsAction = createAction({
   displayName: 'List Tags',
   description: 'List the tags in an Asana workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tags of a workspace with their gid, name and color. Use it to find a tag gid for Add Tag to Task or List Tag Tasks; Search Workspace Objects finds one tag by name faster. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

@@ -13,14 +13,14 @@ export function createCannyTrigger({
   name,
   displayName,
   description,
-  aiMetadata,
+  usageHints,
   eventType,
   sampleData,
 }: {
   name: string;
   displayName: string;
   description: string;
-  aiMetadata: { description: string };
+  usageHints: { description: string };
   eventType: CannyEventType;
   sampleData: unknown;
 }) {
@@ -30,7 +30,7 @@ export function createCannyTrigger({
     classification: 'READ',
     displayName,
     description,
-    aiMetadata,
+    usageHints,
     props: {},
     sampleData,
     type: TriggerStrategy.WEBHOOK,

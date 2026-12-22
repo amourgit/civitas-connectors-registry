@@ -1,8 +1,8 @@
 import {
   createCustomApiCallAction,
 } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { airtableCreateRecordAction } from './lib/actions/create-record';
 import { airtableDeleteRecordAction } from './lib/actions/delete-record';
 import { airtableFindRecordAction } from './lib/actions/find-record';
@@ -40,11 +40,10 @@ import { airtableUpdateFieldAction } from './lib/actions/update-field';
 import { airtableListRecordCommentsAction } from './lib/actions/list-record-comments';
 import { airtableAuth } from './lib/auth';
 
-export const airtable = createPiece({
+export const airtable = createConnector({
   displayName: 'Airtable',
   description: 'Low‒code platform to build apps.',
 
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/airtable.png',
   authors: [
     'kanarelo',
@@ -61,7 +60,7 @@ export const airtable = createPiece({
     'sanket-a11y',
     'OdaiAhmed99',
   ],
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   auth: airtableAuth,
   actions: [
     airtableCreateRecordAction,

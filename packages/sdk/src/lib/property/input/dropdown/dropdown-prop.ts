@@ -1,13 +1,13 @@
 import { BasePropertySchema, TPropertyValue } from "../common";
 import { DropdownState } from "./common";
-import { AppConnectionValueForAuthProperty, PropertyContext } from "../../../context";
+import { CredentialValueForAuthProperty, PropertyContext } from "../../../context";
 import * as z from "zod/mini";
 import { PropertyType } from "../property-type";
-import { PieceAuthProperty } from "../../authentication";
+import { ConnectorAuthProperty } from "../../authentication";
 
-type DynamicDropdownOptions<T, PieceAuth extends PieceAuthProperty | PieceAuthProperty[] |  undefined = undefined> = (
+type DynamicDropdownOptions<T, ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] |  undefined = undefined> = (
   propsValue: Record<string, unknown> & {
-    auth?: PieceAuth extends undefined ? undefined : AppConnectionValueForAuthProperty<Exclude<PieceAuth, undefined>>;
+    auth?: ConnectorAuth extends undefined ? undefined : CredentialValueForAuthProperty<Exclude<ConnectorAuth, undefined>>;
   },
   ctx: PropertyContext,
 ) => Promise<DropdownState<T>>;
@@ -18,14 +18,14 @@ export const DropdownProperty = z.object({
   refreshers: z.array(z.string()),
 });
 
-export type DropdownProperty<T, R extends boolean, PieceAuth extends PieceAuthProperty | PieceAuthProperty[] |  undefined = undefined> = BasePropertySchema & {
+export type DropdownProperty<T, R extends boolean, ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] |  undefined = undefined> = BasePropertySchema & {
   /**
-   * A dummy property used to infer {@code PieceAuth} type
+   * A dummy property used to infer {@code ConnectorAuth} type
    */
-  auth: PieceAuth;
+  auth: ConnectorAuth;
   refreshers: string[];
   refreshOnSearch?: boolean;
-  options: DynamicDropdownOptions<T, PieceAuth>;
+  options: DynamicDropdownOptions<T, ConnectorAuth>;
 } & TPropertyValue<T, PropertyType.DROPDOWN, R>;
 
 
@@ -38,15 +38,15 @@ export const MultiSelectDropdownProperty = z.object({
 export type MultiSelectDropdownProperty<
   T,
   R extends boolean,
-  PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined = undefined
+  ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined = undefined
 > = BasePropertySchema & {
   /**
-   * A dummy property used to infer {@code PieceAuth} type
+   * A dummy property used to infer {@code ConnectorAuth} type
    */
-  auth: PieceAuth;
+  auth: ConnectorAuth;
   refreshers: string[];
   refreshOnSearch?: boolean;
-  options: DynamicDropdownOptions<T, PieceAuth>;
+  options: DynamicDropdownOptions<T, ConnectorAuth>;
 } & TPropertyValue<
   T[],
   PropertyType.MULTI_SELECT_DROPDOWN,

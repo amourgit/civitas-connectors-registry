@@ -1,5 +1,5 @@
 import { HttpRequest, HttpResponse, httpClient } from '@civitas/connector-common';
-import { AppConnectionType, Store, TriggerStrategy } from '@civitas/connector-sdk';
+import { CredentialType, Store, TriggerStrategy } from '@civitas/connector-sdk';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createMockPollingTriggerContext } from '@civitas/connector-sdk';
 import { newResponse as newResponseTrigger } from '../src/lib/triggers/new-form-response';
@@ -151,7 +151,7 @@ const FORM_ID = 'form-event-registration';
 const newResponse = asPollingTrigger(newResponseTrigger);
 
 const AUTH: HookContext['auth'] = {
-  type: AppConnectionType.OAUTH2,
+  type: CredentialType.OAUTH2,
   access_token: 'token-123',
   refresh_token: 'refresh-token',
   client_id: 'client-id',

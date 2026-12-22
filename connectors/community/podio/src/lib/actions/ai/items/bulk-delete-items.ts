@@ -14,7 +14,7 @@ export const bulkDeleteItemsAction = createAction({
   description: 'Permanently deletes many items of an app at once, by id, saved view or filters.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes items of one app, chosen by item ids, or else by a saved view and/or filters; deleted items cannot be restored. Returns the ids deleted so far and those still pending. Item ids come from Filter Items, view ids from List Views; the app id from List Apps in Space.',
     idempotent: false,

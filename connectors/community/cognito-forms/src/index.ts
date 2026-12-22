@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createEntryAiAction } from './lib/actions/ai/create-entry-ai';
 import { deleteEntryAiAction } from './lib/actions/ai/delete-entry-ai';
 import { getEntryAiAction } from './lib/actions/ai/get-entry-ai';
@@ -17,14 +17,13 @@ import { cognitoFormsAuth } from './lib/auth';
 import { entryUpdatedTrigger } from './lib/triggers/entry-updated';
 import { newEntryTrigger } from './lib/triggers/new-entry-submitted';
 
-export const cognitoForms = createPiece({
+export const cognitoForms = createConnector({
   displayName: 'Cognito Forms',
   description: 'Online form builder for collecting and managing submissions.',
   auth: cognitoFormsAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/cognito-forms.png',
   authors: ['krushnarout', 'OdaiAhmed99'],
-  categories: [PieceCategory.PRODUCTIVITY, PieceCategory.FORMS_AND_SURVEYS],
+  categories: [ConnectorCategory.PRODUCTIVITY, ConnectorCategory.FORMS_AND_SURVEYS],
   actions: [
     createEntryAction,
     updateEntryAction,

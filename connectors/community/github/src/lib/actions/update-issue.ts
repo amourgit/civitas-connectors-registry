@@ -16,7 +16,7 @@ export const githubUpdateIssueAction = createAction({
   description:
     "Changes an issue's text, state, milestone, labels or assignees.",
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edits an existing issue (by number) in a repository, setting only the fields you provide — title, body, state (open/closed) and state reason, milestone, labels, or assignees. Use to modify, close, or reopen an issue. Idempotent: applying the same field values again leaves the issue in the same state. Note that labels and assignees here replace the existing set rather than append.',
     idempotent: true,

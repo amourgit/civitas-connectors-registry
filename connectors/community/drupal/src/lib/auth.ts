@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
 const markdownPropertyDescription = `
@@ -11,7 +11,7 @@ Connect with a Drupal user account over JSON:API.
 The Call Service action and the triggers also need the [Drupal Orchestration](https://www.drupal.org/project/orchestration) module.
 `;
 
-export const drupalAuth = PieceAuth.CustomAuth({
+export const drupalAuth = ConnectorAuth.CustomAuth({
   description: markdownPropertyDescription,
   required: true,
   props: {

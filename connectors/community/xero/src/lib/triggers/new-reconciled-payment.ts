@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   MarkdownVariant,
   Property,
   StaticPropsValue,
@@ -71,7 +71,7 @@ const triggerProps = {
 
 type PaymentProps = StaticPropsValue<typeof triggerProps>;
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof xeroAuth>, PaymentProps> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof xeroAuth>, PaymentProps> = {
   strategy: DedupeStrategy.TIMEBASED,
   async items({ auth, propsValue, lastFetchEpochMS }) {
     const records = await xeroPolling.fetchUpdated({
@@ -89,7 +89,7 @@ export const xeroNewReconciledPayment = createTrigger({
   classification: 'READ',
   displayName: 'New Reconciled Payment',
   description: 'Fires once when a payment is first seen reconciled.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per payment when it is first seen as reconciled (IsReconciled false to true) after the trigger is enabled, optionally filtered by payment type, status, invoice, reference or date range. A payment that was already reconciled before enabling and is edited afterwards also fires once, because its earlier state is unknown. Each item is one full payment. Use New Payment to fire when a payment is recorded.',
   },
@@ -115,7 +115,7 @@ export const xeroNewReconciledPayment = createTrigger({
   outputSchema: xeroOutputSchemas.payment,
   sampleData: { ...xeroSamples.payment, IsReconciled: true },
   async onEnable(context) {
-    await xeroPolling.keepStateOnRepublish({ store: context.store, isRepublish: context.isRepublish, propsValue: context.propsValue });
+    await xeroPolling.keepStateOnRepublish({ store: context.store, isResubscribe: context.isResubscribe, propsValue: context.propsValue });
     await pollingHelper.onEnable(polling, context);
   },
   async onDisable(context) {

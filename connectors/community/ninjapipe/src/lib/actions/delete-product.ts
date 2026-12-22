@@ -11,7 +11,7 @@ export const deleteProduct = createAction({
   displayName: 'Delete Product',
   description: 'Permanently deletes a product.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently delete one NinjaPipe product by ID (productId; get it from a list or search step). Cannot be undone. A second call fails with 404 because the product is gone.',
     idempotent: false,
   },

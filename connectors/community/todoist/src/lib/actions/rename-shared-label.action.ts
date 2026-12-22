@@ -10,7 +10,7 @@ export const todoistRenameSharedLabelAction = createAction({
   displayName: 'Rename Shared Label',
   description: 'Renames a shared (workspace) label across all tasks in Todoist.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames a shared (workspace) label from its current name to a new name across every active task that uses it. Shared labels have no ID, so they are matched by name — resolve the current name with List Shared Labels first. This affects shared labels only; to rename a personal label use Update Label. Idempotent: once renamed, re-running with the same new name is a no-op since the old name no longer exists.',
     idempotent: true,

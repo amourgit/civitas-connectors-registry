@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 
 import { addRecord } from './lib/actions/add-record';
 import { deleteRecord } from './lib/actions/delete-record';
@@ -16,14 +16,13 @@ import { newAdminActivityEvent } from './lib/triggers/new-admin-activity-event';
 import { newApplicationActivityEvent } from './lib/triggers/new-application-activity-event';
 import { newUserEvent } from './lib/triggers/new-user-event';
 
-export const googleWorkspace = createPiece({
+export const googleWorkspace = createConnector({
   displayName: 'Google Workspace',
   description:
     'Manage Google Workspace users, groups, organizational units and devices, and react to Admin audit events.',
   auth: googleWorkspaceAuth,
-  minimumSupportedRelease: '0.88.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/google-workspace.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ['fabio-kozlowski'],
   actions: [
     addRecord,

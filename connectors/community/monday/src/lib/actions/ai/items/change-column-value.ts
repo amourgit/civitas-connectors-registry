@@ -13,7 +13,7 @@ export const changeColumnValueAction = createAction({
   displayName: 'Change Column Value',
   description: 'Sets one column of an item using a JSON value.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Set a single column on a monday.com item using the column type\'s JSON value format, e.g. timeline {"from": "2026-01-01", "to": "2026-01-31"}, people {"personsAndTeams": [{"id": 123, "kind": "person"}]}, or {"clear_all": true} to clear a file column. Get the exact format with Get Column Type Schema. Use Change Simple Column Value for plain labels/text. Safe to retry.',
     idempotent: true,

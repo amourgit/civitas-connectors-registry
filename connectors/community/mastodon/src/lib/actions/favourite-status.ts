@@ -11,7 +11,7 @@ export const favouriteStatus = createAction({
   displayName: 'Favourite Status',
   description: 'Add a status to your favourites.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Favourites (likes) a status as the connected account; the author is notified. Use Bookmark Status to save privately instead. Favouriting an already-favourited status changes nothing, so it is safe to retry. Returns the updated status.',
     idempotent: true,

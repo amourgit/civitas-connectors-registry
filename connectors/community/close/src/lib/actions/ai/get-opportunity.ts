@@ -12,7 +12,7 @@ const getOpportunity = createAction({
   displayName: 'Get Opportunity',
   description: 'Get one opportunity by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Close opportunity by ID (oppo_...), including lead, status, owner, value in cents, confidence and close date. Use List Opportunities to find IDs.',
     idempotent: true,
   },

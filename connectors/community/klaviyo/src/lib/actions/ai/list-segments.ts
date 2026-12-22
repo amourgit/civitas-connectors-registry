@@ -11,7 +11,7 @@ export const listSegmentsAi = createAction({
   displayName: 'List Segments',
   description: 'List Klaviyo segments, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Klaviyo segments (up to 10 per page) with their IDs, optionally only those with a given whole name or active state. Use to discover segment IDs for List Segment Members. Pass next_cursor back as cursor for more. Read-only and idempotent.',
     idempotent: true,
   },

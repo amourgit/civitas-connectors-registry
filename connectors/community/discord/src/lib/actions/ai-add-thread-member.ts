@@ -14,7 +14,7 @@ export const discordAddThreadMember = createAction({
   displayName: 'Add Thread Member',
   description: 'Add a user to a thread.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a user to a thread by thread (channel) ID and user ID (PUT /channels/{channel_id}/thread-members/{user_id}). Idempotent: re-adding a user already in the thread is a no-op. Requires the bot to be in the thread and have Send Messages in it.',
     idempotent: true,

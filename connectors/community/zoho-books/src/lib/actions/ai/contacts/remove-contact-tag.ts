@@ -15,7 +15,7 @@ export const removeContactTagAction = createAction({
   description: 'Removes a reporting tag from a Zoho Books contact.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one reporting tag from a contact by the ID of its selected option; the tag itself stays in the organization. The tag_option_id comes from the tags of Get Contact; to set tag options use Update Contact Tags.',
     idempotent: false,

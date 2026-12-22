@@ -10,7 +10,7 @@ export const contactAddedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Contact Added',
   description: 'Triggers when a contact is added to the selected audience.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new contact is added to a Tarvent audience, optionally scoped to a specific audience, group, or tag. Retried deliveries with the same event ID are ignored. Represents a newly created subscriber.',
   },
   type: TriggerStrategy.WEBHOOK,

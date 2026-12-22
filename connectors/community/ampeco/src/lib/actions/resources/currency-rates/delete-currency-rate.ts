@@ -15,7 +15,7 @@ export const deleteCurrencyRateAction = createAction({
   displayName: 'Resources - Currency Rates - Delete',
   description: 'Delete Currency Rate.',
   audience: 'both',
-  aiMetadata: { description: 'Permanently delete an AMPECO currency-rate record by its numeric ID. Destructive and not reversible. Effectively idempotent once removed, but the first call removes the rate, so confirm the ID before running.', idempotent: false },
+  usageHints: { description: 'Permanently delete an AMPECO currency-rate record by its numeric ID. Destructive and not reversible. Effectively idempotent once removed, but the first call removes the rate, so confirm the ID before running.', idempotent: false },
   props: {
         
   currencyRate: Property.Number({

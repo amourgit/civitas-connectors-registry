@@ -13,7 +13,7 @@ export const listCollectionsAction = createAction({
   description: 'List the collections in a database.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the collections and views in a database, with their type and options. Use it to find a collection name for the other MongoDB actions; the database comes from List Databases or the connection.',
     idempotent: true,
   },

@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { hubSpotListsAddContactAction } from './lib/actions/add-contact-to-list-action';
 import { newCompanyTrigger } from './lib/triggers/new-company';
 import { newContactTrigger } from './lib/triggers/new-contact';
@@ -80,13 +80,12 @@ import { getPageAction } from './lib/actions/get-page';
 import { deletePageAction } from './lib/actions/delete-page';
 import { getHubspotAccessToken, hubspotAuth } from './lib/auth';
 
-export const hubspot = createPiece({
+export const hubspot = createConnector({
 	displayName: 'HubSpot',
 	description: 'Powerful CRM that offers tools for sales, customer service, and marketing automation.',
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/hubspot.png',
 	authors: ['Salem-Alaa', 'kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'OdaiAhmed99'],
-	categories: [PieceCategory.SALES_AND_CRM],
+	categories: [ConnectorCategory.SALES_AND_CRM],
 	auth: hubspotAuth,
 	actions: [
 		hubSpotListsAddContactAction,

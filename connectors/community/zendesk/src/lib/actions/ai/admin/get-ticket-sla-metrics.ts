@@ -13,7 +13,7 @@ export const zendeskGetTicketSlaMetrics = createAction({
   description: 'Get the SLA targets and breaches of a ticket.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the SLA metrics applied to one ticket (first reply, next reply, resolution time) with stage, breach time and whether they are breached. Requires the Professional plan or above. Use Get Ticket Metrics for raw timings.',
     idempotent: true,

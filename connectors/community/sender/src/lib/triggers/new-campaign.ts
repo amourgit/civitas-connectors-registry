@@ -11,7 +11,7 @@ export const newCampaignTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Campaign',
   description: 'Fires when a campaign is created',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new campaign is created in the connected Sender account, representing the newly created campaign (including drafts).',
   },
   type: TriggerStrategy.WEBHOOK,

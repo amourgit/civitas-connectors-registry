@@ -14,7 +14,7 @@ export const zohoDeskUpdateTaskAction = createAction({
 	description: 'Updates fields on a task.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates only the fields you set on one task (status, owner, due date, …); fields left empty are not changed.',
 		idempotent: true,

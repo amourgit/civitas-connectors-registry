@@ -13,7 +13,7 @@ export const listDraftsAction = createAction({
   description: 'Lists a user\'s saved drafts in a team.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns every unsent message draft a user has saved in a team\'s channels and threads; pass "me" for the connected account. Needs synced drafts enabled on the server.',
     idempotent: true,

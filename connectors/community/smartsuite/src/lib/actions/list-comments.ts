@@ -26,7 +26,7 @@ export const listComments = createAction({
 	displayName: 'List Comments',
 	description: 'Lists the comments on a record.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Builder version with solution, table and record pickers; agents should use List Comments (by ID). Returns every comment on the record (author member ID, created time, message HTML and text). Read-only and idempotent.',
 		idempotent: true,
 	},
@@ -48,7 +48,7 @@ export const listCommentsById = createAction({
 	displayName: 'List Comments (by ID)',
 	description: 'Lists the comments on a record, by record ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns every comment on one SmartSuite record (author member ID, created time, message HTML and text). Needs the Record ID from List Records or Get Record (by ID). Resolve author IDs with Get Member (by ID); reply with Add Comment (by ID). Read-only and idempotent.',
 		idempotent: true,
 	},

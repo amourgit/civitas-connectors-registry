@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from "@civitas/connector-sdk";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from "@civitas/connector-sdk";
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { makePhoneCall } from "./lib/actions/make-phone-call";
 import { phoneCallEnded } from "./lib/triggers/phone-call-ended";
 import { conversationEnded } from "./lib/triggers/conversation-ended";
@@ -33,7 +33,7 @@ import { sendWhatsAppFreeform } from "./lib/actions/send-whatsapp-freeform";
 import { getWhatsAppSessionStatus } from "./lib/actions/get-whatsapp-session-status";
 
 
-export const famulorAuth =  PieceAuth.SecretText({
+export const famulorAuth =  ConnectorAuth.SecretText({
     displayName: 'API Key',
     description: 'Create an API key in your Famulor account and paste the value here. Get API key here -> https://app.famulor.de.',
     required: true,
@@ -68,14 +68,13 @@ export const famulorAuth =  PieceAuth.SecretText({
     }
   })
 
-export const famulor = createPiece({
+export const famulor = createConnector({
   displayName: "Famulor AI - Voice Agent",
   auth:famulorAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/famulor.png",
   description: "AI-powered calling and SMS platform. Automate outbound campaigns, manage leads, and get real-time call analytics.",
   authors: ['bekservice', 'onyedikachi-david'],
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   actions: [
     addLead,
     listLeads,

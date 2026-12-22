@@ -12,7 +12,7 @@ export const listMedia = createAction({
   displayName: 'List Media',
   description: 'Lists the photos and videos of a location.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the photos and videos attached to a Google Business Profile location with format, Google URL, category and view count, plus the total media count. The last segment of each media name is the Media ID for Get Media. Read-only and safe to repeat.',
     idempotent: true,

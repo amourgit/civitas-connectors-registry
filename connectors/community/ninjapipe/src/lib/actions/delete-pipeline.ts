@@ -11,7 +11,7 @@ export const deletePipeline = createAction({
   displayName: 'Delete Pipeline',
   description: 'Permanently deletes a pipeline. Its items are removed with it.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently delete one NinjaPipe pipeline by ID (pipelineId; get it from a list or search step). Cannot be undone. A second call fails with 404 because the pipeline is gone.',
     idempotent: false,
   },

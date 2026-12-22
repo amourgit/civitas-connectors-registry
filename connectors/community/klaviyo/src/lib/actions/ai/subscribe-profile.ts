@@ -20,7 +20,7 @@ export const subscribeProfileAi = createAction({
   displayName: 'Subscribe Profile to Marketing',
   description: 'Give one person email and/or SMS marketing consent.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Grants email and/or SMS marketing consent to one person by email and/or phone number, optionally adding them to a list; the profile is created if none matches. Only use when the person has actually opted in: it lifts their unsubscribe, spam-report and manual suppressions, and a double opt-in list sends them a confirmation email. To only change list membership use Add Profile to List. Klaviyo applies it asynchronously. Not idempotent: a repeat on a double opt-in list may send another confirmation email.',
     idempotent: false,
   },

@@ -10,7 +10,7 @@ export const shopifyAiDeleteArticle = createAction({
   displayName: 'Delete Blog Article',
   description: 'Permanently delete a blog article.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one blog article together with its comments, and its URL stops working. To only hide it, use update_article with is_published No instead. Cannot be undone; a repeat call fails because the article is gone. Needs the write_content access scope.',
     idempotent: false,

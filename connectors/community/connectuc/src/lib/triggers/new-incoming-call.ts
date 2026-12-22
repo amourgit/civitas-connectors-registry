@@ -9,7 +9,7 @@ export const newIncomingCall = createTrigger({
     classification: 'READ',
     displayName: 'New Incoming Call',
     description: 'Triggers when a new incoming call is received',
-    aiMetadata: {
+    usageHints: {
         description: 'Fires when a new inbound call arrives for the selected ConnectUC domain and users. Represents a live incoming call event with caller ID, destination, and device details; an optional status filter can scope it to ringing, answered, or both.',
     },
     props: {

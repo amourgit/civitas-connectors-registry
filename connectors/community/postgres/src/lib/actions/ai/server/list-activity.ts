@@ -11,7 +11,7 @@ export const listActivity = createAction({
   description: 'Lists the sessions connected to the current database and what they are running.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the sessions connected to the current database: process id, user, application, client address, state, the current or last query, when it started, and what it is waiting on. Use to spot long-running or blocked queries. Query text of other users\' sessions is hidden unless the connection user has the pg_read_all_stats role. Read-only.',
     idempotent: true,
   },

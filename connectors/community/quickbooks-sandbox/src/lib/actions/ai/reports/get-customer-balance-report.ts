@@ -12,7 +12,7 @@ export const getCustomerBalanceReportAction = createAction({
 	description: 'Runs the Customer Balance Summary report.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs the Customer Balance Summary report: the open balance each customer owes, as of a date. Pick Get Customer Balance Detail Report for the transactions behind each balance. Returns QuickBooks\' report body: Header, Columns and nested Rows.',
 		idempotent: true,

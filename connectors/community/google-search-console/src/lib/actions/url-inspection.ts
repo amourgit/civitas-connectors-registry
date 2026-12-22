@@ -12,7 +12,7 @@ export const urlInspection = createAction({
   displayName: 'Inspect URL',
   description: 'Checks whether Google has indexed a page, and why.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       "Reports Google's index status of one URL in a property picked from a list. Agents use Inspect URL (by Site URL). Read-only and safe to retry; limited to 2,000 inspections per property per day.",
     idempotent: true,

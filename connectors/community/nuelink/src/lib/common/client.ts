@@ -1,5 +1,5 @@
 import { httpClient, HttpMethod, HttpResponse } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import type { NuelinkAuthValue } from '../auth';
 
 export class NuelinkApiError extends Error {
@@ -31,7 +31,7 @@ export const nuelinkClient = {
 };
 
 function apiKeyOf({ auth }: { auth: NuelinkAuthValue | undefined }): string {
-  if (auth !== undefined && auth.type === AppConnectionType.CUSTOM_AUTH) {
+  if (auth !== undefined && auth.type === CredentialType.CUSTOM_AUTH) {
     const key = auth.props.apiKey;
     if (typeof key === 'string' && key.trim().length > 0) {
       return key.trim();
@@ -43,7 +43,7 @@ function apiKeyOf({ auth }: { auth: NuelinkAuthValue | undefined }): string {
 }
 
 function legacyTokenOf({ auth }: { auth: NuelinkAuthValue | undefined }): string {
-  if (auth !== undefined && auth.type === AppConnectionType.SECRET_TEXT && auth.secret_text.trim().length > 0) {
+  if (auth !== undefined && auth.type === CredentialType.SECRET_TEXT && auth.secret_text.trim().length > 0) {
     return auth.secret_text.trim();
   }
   throw new Error('Create Post needs an Automation Token connection. With an API Key connection, use Create Post in Collection instead.');

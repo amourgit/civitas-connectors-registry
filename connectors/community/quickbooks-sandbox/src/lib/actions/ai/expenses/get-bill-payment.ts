@@ -12,7 +12,7 @@ export const getBillPaymentAction = createAction({
 	description: 'Gets one bill payment by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one bill payment with its pay type, the bills it pays (Line LinkedTxn) and SyncToken. Get the id from List Bill Payments or Create Bill Payment.',
 		idempotent: true,

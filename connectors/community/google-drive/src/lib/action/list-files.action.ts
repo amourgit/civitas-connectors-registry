@@ -20,7 +20,7 @@ export const googleDriveListFiles = createAction({
   displayName: 'List Files',
   description: 'List the files and folders inside a folder.',
   audience: 'human',
-  aiMetadata: { description: 'Lists files and subfolders inside a given Drive folder, with optional recursion to a chosen depth and optional download of each file\'s content. Use to enumerate the contents of a known folder ID. Read-only and idempotent. Requires the folder ID, not a name.', idempotent: true },
+  usageHints: { description: 'Lists files and subfolders inside a given Drive folder, with optional recursion to a chosen depth and optional download of each file\'s content. Use to enumerate the contents of a known folder ID. Read-only and idempotent. Requires the folder ID, not a name.', idempotent: true },
   props: {
     folderId: Property.ShortText({
       displayName: 'Folder ID',

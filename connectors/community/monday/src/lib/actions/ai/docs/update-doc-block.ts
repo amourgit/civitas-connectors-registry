@@ -11,7 +11,7 @@ export const updateDocBlockAction = createAction({
   displayName: 'Update Doc Block',
   description: 'Replaces the content of a block in a monday doc.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replace the JSON content of one existing monday.com doc block by block ID (e.g. {"deltaFormat":[{"insert":"new text"}]}). The block type cannot change and table dimensions cannot be edited. Read the current content first with Get Doc Blocks when you only want to change part of it. Safe to retry: the same content converges on the same block.',
     idempotent: true,

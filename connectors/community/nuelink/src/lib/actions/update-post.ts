@@ -12,7 +12,7 @@ export const updatePost = createAction({
   displayName: 'Update Post',
   description: 'Changes the caption of a post that is not published yet, turns it back into a draft, reschedules it or moves it in the queue.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edits a post that has not been published yet: change its caption, turn it back into a draft, reschedule it, re-queue it, or move it to the front or back of its queue. Published posts (409) and polls cannot be edited. To stop a post from going out, set publishMode DRAFT rather than deleting it. Setting the same values again changes nothing.',
     idempotent: true,

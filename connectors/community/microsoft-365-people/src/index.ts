@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { getGraphBaseUrl, getMicrosoftCloudFromAuth } from './lib/common/microsoft-cloud';
-import { createPiece, OAuth2PropertyValue } from '@civitas/connector-sdk';
+import { createConnector, OAuth2PropertyValue } from '@civitas/connector-sdk';
 import { createContact } from './lib/actions/create-contact';
 import { createContactFolder } from './lib/actions/create-contact-folder';
 import { deleteContact } from './lib/actions/delete-contact';
@@ -10,11 +10,10 @@ import { updateContact } from './lib/actions/update-contact';
 import { microsoft365PeopleAuth } from './lib/common/auth';
 import { newOrUpdatedContact } from './lib/triggers/new-or-updated-contact';
 
-export const microsoft365People = createPiece({
+export const microsoft365People = createConnector({
   displayName: 'Microsoft 365 People',
   description: 'Manage contacts in Microsoft 365 People',
   auth: microsoft365PeopleAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-365-people.png',
   authors: ['LuizDMM'],
   actions: [

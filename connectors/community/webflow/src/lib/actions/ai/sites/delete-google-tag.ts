@@ -13,7 +13,7 @@ export const deleteGoogleTagAction = createAction({
 	description: 'Removes one Google Tag ID from a site.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently removes one Google Tag ID from a site and renumbers the order of the rest. Get the tag id from List Google Tags and the site id from List Sites.',
 		idempotent: false,

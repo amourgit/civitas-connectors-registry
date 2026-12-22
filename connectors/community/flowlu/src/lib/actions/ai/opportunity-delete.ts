@@ -11,7 +11,7 @@ export const flowluOpportunityDelete = createAction({
   displayName: 'Delete Opportunity',
   description: 'Deletes a CRM opportunity.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one Flowlu opportunity (deal) by its numeric opportunity_id. Use only when the deal must be removed; to close it instead, set status won or lost with flowlu_opportunity_update. Not idempotent: a second call fails because the opportunity no longer exists.',
     idempotent: false,

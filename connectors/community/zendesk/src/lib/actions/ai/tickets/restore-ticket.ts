@@ -13,7 +13,7 @@ export const zendeskRestoreTicket = createAction({
   description: 'Restore a soft-deleted ticket.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Restores a ticket removed by Delete Ticket, as long as Zendesk has not purged it yet (30 days). Find candidates with List Deleted Tickets. Requires an admin or an agent with permission to delete tickets.',
     idempotent: true,

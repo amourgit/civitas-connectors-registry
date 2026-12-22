@@ -10,7 +10,7 @@ export const resumeSubscription = createAction({
   description: 'Undo a cancellation during the grace period.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Resumes a cancelled Lemon Squeezy subscription that is still in its grace period (status cancelled, ends_at in the future), so it renews again. Expired subscriptions cannot be resumed. Idempotent.',
     idempotent: true,

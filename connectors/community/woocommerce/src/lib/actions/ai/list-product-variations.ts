@@ -11,7 +11,7 @@ export const wooAiListProductVariations = createAction({
   displayName: 'List Product Variations',
   description: 'List the variations of a variable product.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the variations (such as sizes or colours) of one variable product, with their ids, attributes, prices and stock. Use it to find a variation id for get_product_variation or update_product_variation; simple products have no variations. Paged: if a page returns exactly per_page items, request the next page.',
     idempotent: true,

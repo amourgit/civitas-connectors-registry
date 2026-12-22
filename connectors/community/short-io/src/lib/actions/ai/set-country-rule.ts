@@ -11,7 +11,7 @@ export const setCountryRuleAiAction = createAction({
   description: 'Send visitors from one country to a different URL.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a country-targeting rule to a short link (by link ID): visitors from the given country (2-letter ISO code) are sent to the given URL instead of the default destination. Not idempotent: a second rule for the same country may be rejected.',
     idempotent: false,

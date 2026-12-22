@@ -14,7 +14,7 @@ export const postSelectedMultipleAction = createAction({
 		'Sends a POST request to a web page and returns the HTML of every element matching each of several CSS selectors in the response.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends Request Body to the target URL as a POST and returns results with the inner HTML of every element in the response page matching any of the selectors. The API currently returns all matches in one combined list rather than one list per selector. Use Get Multiple Selected HTML for a plain GET. The body is sent to the target site as a POST, so it can change state there (log in, submit a form); not idempotent.',
 		idempotent: false,

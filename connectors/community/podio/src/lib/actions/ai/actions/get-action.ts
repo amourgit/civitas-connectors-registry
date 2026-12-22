@@ -13,7 +13,7 @@ export const getActionAction = createAction({
   description: 'Gets one stream action, such as an app install or a workspace creation.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Podio action: a system event shown in a stream, such as a user installing an app or creating a workspace, with its text, data and comments. The action id comes from the stream actions (Get Global Stream, Get Space Stream and the other stream actions).',
     idempotent: true,

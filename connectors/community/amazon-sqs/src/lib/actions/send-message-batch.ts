@@ -11,7 +11,7 @@ export const sendMessageBatch = createAction({
   auth: amazonSqsAuth,
   description: 'Sends up to 10 messages to a queue in one request.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends 2 to 10 messages (for a single message use Send Message) to one Amazon SQS queue in a single request. Each entry has a body and optional delay, message group ID and deduplication ID (FIFO). Returns per-entry successful and failed lists; partial failure does not fail the step, so check the failed list. Not idempotent on standard queues: rerunning enqueues the messages again.',
     idempotent: false,

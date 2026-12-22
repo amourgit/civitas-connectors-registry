@@ -16,7 +16,7 @@ export const addInvoiceCommentAction = createAction({
   description: 'Adds a comment to a Zoho Books invoice.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a comment to an invoice and returns it with its comment_id. Each call adds a new comment; check List Invoice Comments first to avoid duplicates.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const getOrderBook = createAction({
   displayName: 'Get Order Book',
   description: 'Get the current best bids and asks (order book depth) of a Binance spot trading pair.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the current order book for one Binance spot pair such as BTCUSDT: the best bid and ask price levels with their quantities, best first, up to the requested depth per side (1-5000, default 20). Use to judge liquidity, spread or the price a large order would fill at; use Get Price when only the last trade price is needed. Depths above 100 cost far more rate-limit weight, so keep it small. Read-only and idempotent.',
     idempotent: true,

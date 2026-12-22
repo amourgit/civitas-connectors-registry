@@ -10,7 +10,7 @@ interface TriggerConfig {
   name: string;
   displayName: string;
   description: string;
-  aiMetadata?: { description: string };
+  usageHints?: { description: string };
   sampleData?: unknown;
 }
 
@@ -21,7 +21,7 @@ export function createHedyWebhookTrigger(config: TriggerConfig) {
     classification: 'READ',
     displayName: config.displayName,
     description: config.description,
-    aiMetadata: config.aiMetadata,
+    usageHints: config.usageHints,
     type: TriggerStrategy.WEBHOOK,
     props: {
       verifySignature: Property.Checkbox({

@@ -12,7 +12,7 @@ export const createDatabaseAction = createAction({
   displayName: 'Create Database',
   description: 'Creates an empty database in a workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new, empty Baserow database in a workspace and returns its ID. Follow with Create Table to add tables. Requires an Email & Password connection. Not idempotent — each call creates another database.',
     idempotent: false,

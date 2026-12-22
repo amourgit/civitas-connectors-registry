@@ -10,7 +10,7 @@ export const asanaListAttachmentsAction = createAction({
   displayName: 'List Attachments',
   description: 'List the attachments on an Asana task, project or project brief.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the files attached to a task, to a project (its Key resources) or to a project brief, with names, sizes and download links. Inline images in a task description are not included. Use Get Attachment for a fresh download_url on one file. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

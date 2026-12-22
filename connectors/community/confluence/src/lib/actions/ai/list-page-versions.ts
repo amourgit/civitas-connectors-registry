@@ -13,7 +13,7 @@ export const listPageVersionsAction = createAction({
 	description: 'Lists the version history of a page.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the versions of a Confluence page with their number, author, date and message. Use the version number with Get Page Version or Restore Page Version. Pass nextCursor back as Cursor for the next page.',
 		idempotent: true,

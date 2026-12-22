@@ -13,7 +13,7 @@ export const restoreFileVersionAction = createAction({
   description: 'Restores a previous version of a file in a document library.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Makes a previous version of a file the current one by saving its content as a new version; all existing versions are kept. Each call adds another version. List File Versions returns the version IDs.',
     idempotent: false,

@@ -5,8 +5,8 @@ import {
   QueryParams,
 } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
-  PieceAuth,
+  CredentialValueForAuthProperty,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 
@@ -79,7 +79,7 @@ const authDescription = `To get your Personal Access Token (PAT):
 
 **Organization URL** is your Azure DevOps URL, e.g. \`https://dev.azure.com/mycompany\``;
 
-export const azureDevOpsAuth = PieceAuth.CustomAuth({
+export const azureDevOpsAuth = ConnectorAuth.CustomAuth({
   description: authDescription,
   required: true,
   props: {
@@ -88,7 +88,7 @@ export const azureDevOpsAuth = PieceAuth.CustomAuth({
       description: 'Your Azure DevOps organization URL (e.g. https://dev.azure.com/mycompany)',
       required: true,
     }),
-    pat: PieceAuth.SecretText({
+    pat: ConnectorAuth.SecretText({
       displayName: 'Personal Access Token',
       description: 'Your Azure DevOps PAT with Work Items (Read & Write) and Project and Team (Read) scopes.',
       required: true,
@@ -117,7 +117,7 @@ export const azureDevOpsAuth = PieceAuth.CustomAuth({
   },
 });
 
-export type AzureDevOpsAuth = AppConnectionValueForAuthProperty<typeof azureDevOpsAuth>;
+export type AzureDevOpsAuth = CredentialValueForAuthProperty<typeof azureDevOpsAuth>;
 
 async function azureDevOpsApiCall<T extends HttpMessageBody>({
   organizationUrl,

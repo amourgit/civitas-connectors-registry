@@ -14,7 +14,7 @@ export const downloadMedia = createAction({
 	displayName: 'Download Media',
 	description: 'Downloads a received media file so later steps can use it.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Downloads the file behind a WhatsApp media ID, typically one received on the New Incoming Message trigger, and returns it as a file plus its MIME type and size. Use this instead of Get Media URL when you need the content rather than a short-lived link. Idempotent — a pure read.',
 		idempotent: true,

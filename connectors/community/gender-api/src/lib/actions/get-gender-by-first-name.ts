@@ -10,7 +10,7 @@ export const getGenderByFirstName = createAction({
   displayName: 'Get Gender by First Name',
   description: 'Predict the gender of a person based on their first name',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Predicts the likely gender of a person from a single first name via the Gender API. Use when you have only a given name (not a full name); optionally pass an ISO 3166-1 alpha-2 country code and/or locale to improve accuracy for region-specific names. Costs 1 credit. Read-only lookup that is safe to repeat.',
     idempotent: true,

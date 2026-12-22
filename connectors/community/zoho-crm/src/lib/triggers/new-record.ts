@@ -10,7 +10,7 @@ export const newRecordTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Record',
   description: 'Triggers when a record is created in any module (custom fields included).',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per record newly created in the chosen Zoho CRM module (standard or custom), emitting the record with its field API names as keys, custom fields included (up to 50 fields). Polls by Created_Time.',
   },
@@ -31,7 +31,7 @@ export const newRecordTrigger = createTrigger({
   outputSchema: recordOutputSchema,
   async onEnable(context) {
     const module = requireApiName({ value: context.propsValue.module, name: 'Module' });
-    await startTrigger({ auth: context.auth, module, store: context.store, isRepublish: context.isRepublish, chosen: context.propsValue.fields });
+    await startTrigger({ auth: context.auth, module, store: context.store, isResubscribe: context.isResubscribe, chosen: context.propsValue.fields });
   },
   async onDisable() {
   },

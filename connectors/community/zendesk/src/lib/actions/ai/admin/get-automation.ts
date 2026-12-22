@@ -13,7 +13,7 @@ export const zendeskGetAutomation = createAction({
   description: 'Get an automation by its ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one automation with its conditions and actions. Requires an admin.',
     idempotent: true,

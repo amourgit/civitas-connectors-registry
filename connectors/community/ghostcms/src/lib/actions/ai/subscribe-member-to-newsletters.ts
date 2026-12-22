@@ -13,7 +13,7 @@ export const ghostSubscribeMemberToNewsletters = createAction({
   displayName: 'Subscribe Member to Newsletters',
   description: 'Add newsletter subscriptions to a member, keeping existing ones.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Subscribes a member to one or more newsletters while keeping their current subscriptions, and returns the updated member. Newsletter IDs come from List Newsletters. Re-subscribing is a no-op. Ghost has no single-newsletter subscribe call, so this reads the member subscription list and saves it back in one step; a change to that member subscription list made in the same moment can be overwritten.',
     idempotent: true,

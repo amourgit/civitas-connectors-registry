@@ -11,7 +11,7 @@ export const getInstanceInfo = createAction({
   displayName: 'Get Instance Info',
   description: 'Get information about the connected Mastodon server.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns information about the connected Mastodon server: version, API versions, character limit, media and poll limits, registration and contact details. Use it to check limits before posting or to see whether a newer endpoint is supported. Requires Mastodon 4.0 or later. Read-only and safe to retry.',
     idempotent: true,

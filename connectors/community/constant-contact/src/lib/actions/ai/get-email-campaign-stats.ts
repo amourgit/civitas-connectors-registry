@@ -13,7 +13,7 @@ export const getEmailCampaignStatsAiAction = createAction({
   displayName: 'Get Email Campaign Stats',
   description: 'Gets send, open, click, bounce and unsubscribe counts for campaigns.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets performance counts and percentages (sends, opens, clicks, bounces, unsubscribes) for 1-10 Constant Contact email campaigns by campaign_id. Drafts that were never sent have no stats. An ID that is not a valid campaign fails the whole request (HTTP 404); campaigns the report cannot cover come back in errors, so read errors as well as results. Needs the campaign_data permission.',
     idempotent: true,

@@ -7,11 +7,11 @@ import {
   HttpResponse,
   QueryParams,
 } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { giteaAuth } from '../auth';
 
 export type GiteaApiCallParams = {
-  auth: AppConnectionValueForAuthProperty<typeof giteaAuth>;
+  auth: CredentialValueForAuthProperty<typeof giteaAuth>;
   method: HttpMethod;
   resourceUri: string;
   query?: QueryParams;
@@ -82,7 +82,7 @@ export async function giteaPaginatedApiCall<T extends HttpMessageBody>({
   return resultData;
 }
 
-export function baseUrl(auth: AppConnectionValueForAuthProperty<typeof giteaAuth>): string {
+export function baseUrl(auth: CredentialValueForAuthProperty<typeof giteaAuth>): string {
   const instanceUrl = (auth.props?.['baseUrl'] as string) ?? 'https://gitea.com';
   return instanceUrl.replace(/\/$/, '') + '/api/v1';
 }

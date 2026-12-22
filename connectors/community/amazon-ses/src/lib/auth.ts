@@ -1,14 +1,14 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { SES } from '@aws-sdk/client-ses';
 import { GetSendQuotaCommand } from '@aws-sdk/client-ses';
 
-export const amazonSesAuth = PieceAuth.CustomAuth({
+export const amazonSesAuth = ConnectorAuth.CustomAuth({
   props: {
     accessKeyId: Property.ShortText({
       displayName: 'Access Key ID',
       required: true,
     }),
-    secretAccessKey: PieceAuth.SecretText({
+    secretAccessKey: ConnectorAuth.SecretText({
       displayName: 'Secret Access Key',
       required: true,
     }),

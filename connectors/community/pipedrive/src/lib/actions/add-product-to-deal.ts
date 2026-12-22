@@ -13,7 +13,7 @@ export const addProductToDealAction = createAction({
     displayName: 'Add Product to Deal',
     description: 'Adds a product to a deal.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Attaches an existing product (by product ID) as a line item on a deal (by deal ID), setting its unit price, quantity, and optional discount and tax. Use when building out the products on a deal; requires both IDs and a price and quantity. Not idempotent: each call adds another line item, so calling it twice attaches the product twice.',
         idempotent: false,

@@ -10,7 +10,7 @@ export const getWebhook = createAction({
   displayName: 'Get Webhook',
   description: 'Get one webhook of the connected Hugging Face account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns one webhook by its 24-character ID: target URL, enabled state (or why it is disabled), watched users, organizations and repositories, event domains, whether a signing secret is set and when it last fired. The secret itself is never returned. Find the ID with List Webhooks. Needs a 'write' role token or a fine-grained token with webhook permission. Read-only and safe to retry.",
     idempotent: true,

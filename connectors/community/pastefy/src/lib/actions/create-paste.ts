@@ -11,7 +11,7 @@ export default createAction({
   displayName: 'Create Paste',
   description: 'Creates a new paste.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a new paste with content, optional title, folder picked from a dropdown, visibility, expiry and tags. With an encryption password the content and title are AES-encrypted before upload. Creates a new paste with a new ID on every call, so it is not idempotent. Works without an API key (anonymous paste); a folder needs a key.',
     idempotent: false,
   },

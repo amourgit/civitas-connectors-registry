@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const documentproAuth = PieceAuth.SecretText({
+export const documentproAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `
 To get your DocumentPro API Key:

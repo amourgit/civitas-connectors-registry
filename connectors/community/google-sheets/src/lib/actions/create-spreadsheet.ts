@@ -1,5 +1,5 @@
 import {
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	createAction,
 	Property,
 } from '@civitas/connector-sdk';
@@ -13,7 +13,7 @@ import { drive as googleDrive } from '@googleapis/drive';
 import { includeTeamDrivesProp } from '../common/props';
 import { createGoogleClient, getAccessToken, googleSheetsAuth } from '../common/common';
 import { isNil } from '@civitas/connector-sdk';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { createSpreadsheetActionOutputSchema } from '../output-schemas';
 
 export const createSpreadsheetAction = createAction({
@@ -23,7 +23,7 @@ export const createSpreadsheetAction = createAction({
 	displayName: 'Create Spreadsheet',
 	description: 'Creates a blank spreadsheet.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new, empty Google Sheets spreadsheet with the given title, optionally inside a specified Drive folder. Use when an agent needs a fresh spreadsheet to populate. Not idempotent — each call creates a separate spreadsheet even if the title is identical.',
 		idempotent: false,
@@ -52,7 +52,7 @@ export const createSpreadsheetAction = createAction({
 				}
 				const authProp = auth;
 				let folders: { id: string; name: string }[] = [];
-				const isServiceAccountWithoutImpersonation = authProp.type === AppConnectionType.CUSTOM_AUTH && authProp.props.userEmail?.length === 0;
+				const isServiceAccountWithoutImpersonation = authProp.type === CredentialType.CUSTOM_AUTH && authProp.props.userEmail?.length === 0;
 				let pageToken = null;
 				do {
 					const request: HttpRequest = {
@@ -114,7 +114,7 @@ export const createSpreadsheetAction = createAction({
 });
 
 async function createSpreadsheet(
-	auth: AppConnectionValueForAuthProperty<typeof googleSheetsAuth>,
+	auth: CredentialValueForAuthProperty<typeof googleSheetsAuth>,
 	title: string,
 	folderId?: string,
 ) {

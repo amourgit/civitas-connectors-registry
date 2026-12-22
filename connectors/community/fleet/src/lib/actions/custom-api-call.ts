@@ -28,7 +28,7 @@ export const fleetCustomApiCall = createAction({
       { key: 'body', label: 'Body' },
     ],
   },
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends any request to the Fleet REST API under the connection server /api/v1/fleet with the connection API token, for endpoints the other actions do not cover. Returns the status and body. Can change data depending on the method.',
     idempotent: false,

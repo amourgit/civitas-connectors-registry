@@ -13,7 +13,7 @@ export const getTeamStatsAction = createAction({
   description: 'Gets the member counts of a team.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns how many members a team has. To list them use List Team Members.',
     idempotent: true,
   },

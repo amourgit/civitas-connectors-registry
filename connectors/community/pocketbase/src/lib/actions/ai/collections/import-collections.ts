@@ -12,7 +12,7 @@ export const importCollectionsAction = createAction({
   description: 'Creates or replaces collections from a list of collection definitions.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Imports collection definitions in one transaction: matching collections (by ID) are replaced, new ones are created. With Delete Missing set to true, every collection not in the list is deleted with its records. Get the current definitions with List Collections.',
     idempotent: true,
   },

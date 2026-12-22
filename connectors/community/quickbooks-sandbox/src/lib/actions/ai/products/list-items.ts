@@ -12,7 +12,7 @@ export const listItemsAction = createAction({
 	description: 'Lists products and services, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists items (products and services) one page at a time, with an optional QuickBooks query filter (e.g. "Type = \'Inventory\'", "Name LIKE \'%Widget%\'" or "Active = false") and sort. Only active items are returned unless the filter names Active. Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

@@ -11,7 +11,7 @@ export const listEventTypesAction = createAction({
   displayName: 'List Event Types',
   description: 'Lists the event types of a user or organization.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "List Calendly event types (bookable meeting templates) with each URI, name, duration, kind, active flag and scheduling URL. Defaults to the connected user's event types; set Organization instead to list every event type in the organization (admin only). The returned uri is the Event Type value other actions need. Paginated with Page Token. Read-only.",
     idempotent: true,

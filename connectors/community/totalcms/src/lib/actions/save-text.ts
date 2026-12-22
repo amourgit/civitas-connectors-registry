@@ -12,7 +12,7 @@ export const saveTextAction = createAction({
   displayName: 'Save Text',
   description: 'Creates or replaces a text object.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the text of a Total CMS text object, creating the object if the ID is new and replacing its text otherwise. Use for site snippets such as headlines. Repeating the call with the same values leaves the same result, so it is safe to retry.',
     idempotent: true,

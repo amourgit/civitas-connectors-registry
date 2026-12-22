@@ -1,4 +1,4 @@
-import { AppConnectionType, Store } from '@civitas/connector-sdk';
+import { CredentialType, Store } from '@civitas/connector-sdk';
 import { vi } from 'vitest';
 import { createMockActionContext } from '@civitas/connector-sdk';
 import { beehiivTransport } from '../src/lib/common/client';
@@ -62,7 +62,7 @@ const FAKE_DISPATCHER = { fake: true };
 
 export const API_KEY = 'bh_test_key';
 
-export const AUTH = { type: AppConnectionType.SECRET_TEXT, secret_text: ` ${API_KEY} ` };
+export const AUTH = { type: CredentialType.SECRET_TEXT, secret_text: ` ${API_KEY} ` };
 
 export const PUB = 'pub_9f5d85d8-eb5f-49a7-9c6c-9b6a98b1dab3';
 

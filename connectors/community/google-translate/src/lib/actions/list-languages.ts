@@ -10,7 +10,7 @@ export const listLanguagesAction = createAction({
 	displayName: 'List Supported Languages',
 	description: 'List the languages Google Cloud Translation supports, with their names',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every language code Google Cloud Translation supports, with names rendered in a chosen display language. Use to validate or look up a language code before translating. Read only, safe to retry.',
 		idempotent: true,

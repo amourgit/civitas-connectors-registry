@@ -10,7 +10,7 @@ export const documentDeleted = createTrigger({
   classification: 'READ',
   displayName: 'Document Deleted',
   description: 'Triggers when a document is deleted.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a PandaDoc document is deleted. Delivers the ID, name and last known status of the deleted document.',
   },
   props: {},

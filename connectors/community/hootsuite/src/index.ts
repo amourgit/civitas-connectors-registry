@@ -1,7 +1,7 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { OAuth2PropertyValue } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createMessageAction } from './lib/actions/create-message';
 import { getMessageAction } from './lib/actions/get-message';
 import { deleteMessageAction } from './lib/actions/delete-message';
@@ -9,12 +9,11 @@ import { newScheduledPostTrigger } from './lib/triggers/new-scheduled-post';
 import { newPublishedPostTrigger } from './lib/triggers/new-published-post';
 import { hootsuiteAuth } from './lib/auth';
 
-export const hootsuite = createPiece({
+export const hootsuite = createConnector({
   displayName: 'Hootsuite',
   description: 'Social media management — schedule posts and manage multiple networks from one dashboard.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/hootsuite.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   auth: hootsuiteAuth,
   authors: ['onyedikachi-david'],
   actions: [

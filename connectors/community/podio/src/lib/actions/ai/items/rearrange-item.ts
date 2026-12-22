@@ -14,7 +14,7 @@ export const rearrangeItemAction = createAction({
   description: 'Moves an item card: changes the field it is grouped by and/or its position among other items.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves an item like dragging its card in Podio\'s card view: changes the grouping field values (from/to) and/or places it above or below another item. Set Values, Above Item ID or Below Item ID. For other field changes use Update Item. Item ids come from Filter Items; field ids from Get App.',
     idempotent: true,

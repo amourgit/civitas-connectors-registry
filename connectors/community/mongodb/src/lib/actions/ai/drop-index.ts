@@ -13,7 +13,7 @@ export const dropIndexAction = createAction({
   description: 'Remove an index from a collection.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Removes one index from a collection by name; documents are not touched. The name comes from List Indexes; the default "_id_" index cannot be dropped.',
     idempotent: false,
   },

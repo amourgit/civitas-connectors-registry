@@ -12,7 +12,7 @@ export const moxieGetWorkspaceAccountAction = createAction({
   displayName: 'Get Workspace Account',
   description: 'Get the business name, address, tax id and currency of the workspace.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the workspace business identity from Moxie: account name, address, tax id and label, and currency (never bank or payment details). Use when another system needs the supplier details printed on invoices. Read-only and idempotent.',
     idempotent: true,

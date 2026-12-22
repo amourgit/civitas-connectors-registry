@@ -16,7 +16,7 @@ export const pauseCampaign = createAction({
   displayName: 'Pause Campaign',
   description: 'Stops a campaign from sending until it is started again.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pauses a running ReachInbox campaign, identified by its campaign id, halting further sends. Use to temporarily stop outreach for a campaign. Idempotent: pausing an already-paused campaign leaves it paused.',
     idempotent: true,

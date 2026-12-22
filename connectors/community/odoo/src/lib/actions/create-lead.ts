@@ -13,7 +13,7 @@ export const createLeadAction = createAction({
   displayName: 'Create Lead or Opportunity',
   description: 'Create a lead or opportunity in Odoo CRM.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one Odoo CRM record (crm.lead) as a lead or an opportunity, with optional customer, contact details, revenue, stage, salesperson and team. Needs the CRM app. Not idempotent: each call creates a new record. If read_back_error is set, the record was created but could not be read back: do not create it again; open it with Get Record using the returned id.',
     idempotent: false,

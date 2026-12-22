@@ -60,7 +60,7 @@ export const getIssueHistoryAction = createAction({
   displayName: 'Get Issue History',
   description: 'Retrieves the full change history (activity log) for a specific issue.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieve the change history (activity log) of an issue, oldest first, filtered to the selected activity types (custom field changes and/or comments). Each row names the changed field, the added and removed values, the author and, for comments, the comment text. Fails rather than truncating when an issue has more than 2,000 matching activities. Read-only and idempotent.',
     idempotent: true,

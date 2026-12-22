@@ -12,7 +12,7 @@ export const exportPresentation = createAction({
   description: 'Export a presentation as a link, PDF and/or PowerPoint file.',
   audience: 'human',
   outputSchema: alaiOutputSchemas.generation,
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts an export of an existing Alai presentation to link, pdf and/or ppt by presentation ID. By default returns at once with generation_id; set waitForCompletion to wait (max 480 s) and get link_url, pdf_url and ppt_url (signed, valid about 24 h). Fails if a requested format failed. Not idempotent: each call starts a new export job.',
     idempotent: false,

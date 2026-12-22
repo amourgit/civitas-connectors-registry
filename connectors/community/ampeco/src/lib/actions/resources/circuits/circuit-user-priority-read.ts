@@ -16,7 +16,7 @@ export const circuitUserPriorityReadAction = createAction({
   displayName: 'Resources - Circuits - Circuit User Priority Read',
   description: 'Get a circuit\'s user priority.',
   audience: 'both',
-  aiMetadata: { description: 'Fetch a single user-priority rule on an AMPECO load-balancing circuit, given the circuit ID and the user-priority ID. Read-only and idempotent; use the circuit user priorities listing action first to discover priority IDs.', idempotent: true },
+  usageHints: { description: 'Fetch a single user-priority rule on an AMPECO load-balancing circuit, given the circuit ID and the user-priority ID. Read-only and idempotent; use the circuit user priorities listing action first to discover priority IDs.', idempotent: true },
   props: {
         
   circuit: Property.Number({

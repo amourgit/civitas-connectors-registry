@@ -15,7 +15,7 @@ export const getPageAction = createAction({
   description: 'Gets a OneNote page by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Gets one OneNote page's metadata (ID from List Pages): title, dates, links, parent notebook and parent section. Use Get Page Content for its HTML body or Get Page Preview for a short text preview.",
     idempotent: true,

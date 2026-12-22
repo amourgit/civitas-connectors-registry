@@ -13,7 +13,7 @@ export const getInvoiceAttachmentAction = createAction({
 	description: 'Downloads the file attached to an invoice.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Downloads the file attached to an invoice and returns the stored file. Use Add Invoice Attachment to attach one and List Invoices to find the ID.',
 		idempotent: true,

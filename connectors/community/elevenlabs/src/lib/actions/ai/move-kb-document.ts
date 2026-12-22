@@ -12,7 +12,7 @@ export const moveKbDocument = createAction({
   description: 'Move a document into a folder',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Moves a knowledge base document or folder into another folder. Leave the destination empty to move it to the root. Re-applying the same move is safe.',
     idempotent: true,
   },

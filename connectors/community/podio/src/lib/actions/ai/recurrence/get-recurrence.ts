@@ -13,7 +13,7 @@ export const getRecurrenceAction = createAction({
   description: 'Gets the repeat schedule of an object, such as a task.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the repeat schedule of one Podio object, such as a task: weekly, monthly or yearly, its step, weekdays and end date.',
     idempotent: true,

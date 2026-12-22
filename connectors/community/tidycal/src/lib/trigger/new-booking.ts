@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   MarkdownVariant,
   Property,
@@ -29,7 +29,7 @@ export const tidycalnewbooking = createTrigger({
   classification: 'READ',
   displayName: 'New Booking',
   description: 'Triggers when a new booking is created',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new (non-canceled) booking is created in TidyCal. The event represents the scheduled appointment, including its id, booking type, start/end times, timezone, meeting URL, intake question answers, creation timestamp, and the associated contact. Use this to react to newly scheduled meetings, such as sending confirmations or creating calendar events.',
   },
   props,
@@ -70,7 +70,7 @@ export const tidycalnewbooking = createTrigger({
 });
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof tidyCalAuth>,
+  CredentialValueForAuthProperty<typeof tidyCalAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.TIMEBASED,

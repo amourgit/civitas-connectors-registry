@@ -1,9 +1,9 @@
 import { HttpMethod, httpClient } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 export const KNOCK_API_BASE_URL = 'https://api.knock.app/v1';
 
-export const knockAuth = PieceAuth.SecretText({
+export const knockAuth = ConnectorAuth.SecretText({
   displayName: 'Knock Secret API Key',
   description:
     'Your Knock secret API key (starts with sk_). Found under Developer > API Keys in the Knock dashboard.',

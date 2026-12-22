@@ -10,7 +10,7 @@ export const companyCustomFieldUpdated = createTrigger({
   displayName: 'Company Groups Updated',
   description:
     "Fires when a company's group assignments are updated in your Folk workspace.",
-  aiMetadata: {
+  usageHints: {
     description: "Fires when a company's group memberships change in the connected Folk workspace (added to or removed from groups). The event payload carries the company ID and the list of group additions and removals. Deliveries are signature-checked and retried deliveries are de-duplicated.",
   },
   props: {},

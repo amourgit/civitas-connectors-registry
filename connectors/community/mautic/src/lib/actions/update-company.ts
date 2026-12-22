@@ -8,7 +8,7 @@ export const updateCompanyAction = createAction({
   auth: mauticAuth,
   description: "Update a company's fields by its Mautic ID.",
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update an existing Mautic company, identified by its numeric company id, with the provided field values (empty fields are dropped so they are left unchanged). Use when you already know the company id (resolve it first with Search Company if you only have a name). Idempotent: applying the same field values to the same id repeatedly leaves the company in the same state.',
     idempotent: true,

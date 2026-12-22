@@ -12,7 +12,7 @@ export const addOrRemoveTagOnCompanyAction = createAction({
 	displayName: 'Add/Remove Tag on Company',
 	description: 'Attach or remove a tag from a specific company.',
 	audience: 'human',
-	aiMetadata: { description: 'Attach or remove a tag (by tag name) on a company identified by its Intercom company ID; set the Untag flag to remove rather than add. Tags are created or reused by name. Adding a tag that is already there changes nothing; removing needs the tag to exist, so a retry after removal can fail and the action is not marked idempotent.', idempotent: false },
+	usageHints: { description: 'Attach or remove a tag (by tag name) on a company identified by its Intercom company ID; set the Untag flag to remove rather than add. Tags are created or reused by name. Adding a tag that is already there changes nothing; removing needs the tag to exist, so a retry after removal can fail and the action is not marked idempotent.', idempotent: false },
 	propertyGroups: [
 		{ key: 'company', display: 'section', label: 'Company', icon: 'users', props: ['companyId'] },
 		{ key: 'tag', display: 'section', label: 'Tag', icon: 'tag', props: ['tagName', 'untag'] },

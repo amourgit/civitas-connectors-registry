@@ -11,7 +11,7 @@ export const getReview = createAction({
   displayName: 'Get Review',
   description: 'Gets one customer review of a location.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one customer review of a Google Business Profile location with reviewer, star rating, comment, timestamps and the current owner reply if any. Use to check a review before or after replying. Read-only and safe to repeat.',
     idempotent: true,

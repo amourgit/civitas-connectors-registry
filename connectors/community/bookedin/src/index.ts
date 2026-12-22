@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from "@civitas/connector-sdk";
+import { createConnector, ConnectorAuth } from "@civitas/connector-sdk";
 import { httpClient, HttpMethod, createCustomApiCallAction } from '@civitas/connector-common';
 import { BASE_URL, extractApiKey } from './lib/common/props';
 import { getLeads } from "./lib/actions/get-leads";
@@ -7,18 +7,17 @@ import { getLead } from "./lib/actions/get-lead";
 import { deleteLead } from "./lib/actions/delete-lead";
 import { getLeadStats } from "./lib/actions/get-lead-stats";
 import { updateLead } from "./lib/actions/update-lead";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { bookedinAuth } from './lib/auth';
 
 // --- Authentication ---
 // --- Piece Definition ---
-export const bookedin = createPiece({
+export const bookedin = createConnector({
   displayName: 'Bookedin',
   description: 'AI agents for lead conversion and appointment booking.',
   logoUrl: 'https://cdn.activepieces.com/pieces/bookedin.png',
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   auth: bookedinAuth,
-  minimumSupportedRelease: '0.36.1',
   authors: ["drona2938", "onyedikachi-david"],
   actions: [
     getLeads,

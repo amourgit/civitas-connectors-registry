@@ -11,7 +11,7 @@ export const listNotifications = createAction({
   displayName: 'List Notifications',
   description: 'List notifications of the connected account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of the connected account\'s notifications (mentions, follows, favourites, boosts, polls and more), newest first, with cursors for further pages; filter by type or by the account that caused them. Use Get Unread Notification Count for just a number. Read-only and safe to retry.',
     idempotent: true,

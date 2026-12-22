@@ -11,7 +11,7 @@ export const bexioListTasks = createAction({
   displayName: 'List Tasks',
   description: 'List tasks in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists tasks in Bexio; pass order_by=id_desc for newest first. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists tasks in Bexio; pass order_by=id_desc for newest first. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.taskListOutputSchema,
   props: {
     ...bexioAi.listProps({ orderByHint: 'Sort field with optional _asc/_desc suffix, e.g. id_desc or updated_at_desc.' }),
@@ -28,7 +28,7 @@ export const bexioSearchTasks = createAction({
   displayName: 'Search Tasks',
   description: 'Search tasks in Bexio by field criteria.',
   audience: 'ai',
-  aiMetadata: { description: 'Finds tasks matching one or two field criteria (operators like, =, >, in, is_null, ...). Use this to resolve an ID by name or number. Read-only.', idempotent: true },
+  usageHints: { description: 'Finds tasks matching one or two field criteria (operators like, =, >, in, is_null, ...). Use this to resolve an ID by name or number. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.taskListOutputSchema,
   props: {
     ...bexioAi.searchProps({ fieldsHint: 'subject, updated_at, user_id, contact_id, todo_status_id, module_id, entry_id' }),
@@ -46,7 +46,7 @@ export const bexioGetTask = createAction({
   displayName: 'Get Task',
   description: 'Get a single task by ID.',
   audience: 'ai',
-  aiMetadata: { description: 'Fetches one task by its numeric ID with all fields. Read-only.', idempotent: true },
+  usageHints: { description: 'Fetches one task by its numeric ID with all fields. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.taskOutputSchema,
   props: {
     task_id: bexioAi.idProp({ displayName: 'Task ID', description: 'Numeric task ID. Find it with bexio_search_tasks or bexio_list_tasks.', required: true }),

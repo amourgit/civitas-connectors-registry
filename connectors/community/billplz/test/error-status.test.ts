@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { HttpError, httpClient } from '@civitas/connector-common';
 import {
-  AppConnectionType,
-  AppConnectionValueForAuthProperty,
+  CredentialType,
+  CredentialValueForAuthProperty,
   createMockActionContext,
   SecretTextProperty,
 } from '@civitas/connector-sdk';
@@ -11,7 +11,7 @@ import { createBill } from '../src/lib/actions/create-bill';
 import { getBill } from '../src/lib/actions/get-bill';
 
 const rateLimitBody = { error: { type: 'RateLimit', message: ['Too many requests'] } };
-const auth: SecretTextConnection = { type: AppConnectionType.SECRET_TEXT, secret_text: 'live-secret-key' };
+const auth: SecretTextConnection = { type: CredentialType.SECRET_TEXT, secret_text: 'live-secret-key' };
 
 async function runAndCatch(run: () => Promise<unknown>): Promise<unknown> {
   try {
@@ -78,4 +78,4 @@ describe('Billplz failed steps keep the vendor HTTP status', () => {
   });
 });
 
-type SecretTextConnection = AppConnectionValueForAuthProperty<SecretTextProperty<true>>;
+type SecretTextConnection = CredentialValueForAuthProperty<SecretTextProperty<true>>;

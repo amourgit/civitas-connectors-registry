@@ -14,7 +14,7 @@ export const createCommentAction = createAction({
   description: 'Adds a comment to an item, task, status or other object.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a comment on one Podio object, chosen by Object Type and Object ID (an item id from the item actions, a task id from List Tasks or Create Task, a status id from Create Status). Each call posts a new comment; use Update Comment to correct one.',
     idempotent: false,

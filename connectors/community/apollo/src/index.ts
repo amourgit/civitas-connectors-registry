@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { matchPerson } from './lib/actions/match-person';
 import { enrichCompany } from './lib/actions/enrich-company';
 import { newsArticlesSearch } from './lib/actions/news-articles-search';
@@ -8,12 +8,11 @@ import { peopleSearch } from './lib/actions/people-search';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { apolloAuth } from './lib/auth';
 
-export const apollo = createPiece({
+export const apollo = createConnector({
   displayName: 'Apollo',
   auth: apolloAuth,
   description:
     'AI sales platform for prospecting, lead gen, and deal automation. Close more deals, faster, with smart data.',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/apollo.png',
   authors: ['abuaboud', 'sanket-a11y'],
   actions: [

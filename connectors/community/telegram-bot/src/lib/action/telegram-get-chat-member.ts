@@ -11,7 +11,7 @@ export const telegramGetChatMember = createAction({
   displayName: 'Get Chat Member',
   description: 'Get membership info for a user in a Telegram chat.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Looks up one user's membership in a chat by chat_id (a numeric id or @channelusername) and user_id, returning their status (member, administrator, creator, restricted, left, kicked) and permissions. Use to check whether a user belongs to a chat or what rights they hold before acting; to list all admins use telegram_get_chat_administrators. Read-only.",
     idempotent: true,

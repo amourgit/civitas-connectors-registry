@@ -1,17 +1,16 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { influencersClubAuth } from './lib/common/auth';
 import { enrichCreatorByEmail } from './lib/actions/enrich-creator-by-email';
 import { enrichCreatorByHandle } from './lib/actions/enrich-creator-by-handle';
 import { findSimilarCreator } from './lib/actions/find-similar-creator';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const influencersClub = createPiece({
+export const influencersClub = createConnector({
   displayName: 'Influencers.club',
   auth: influencersClubAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/influencers-club.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ['sanket-a11y'],
   description:
     'Connect to Influencers.club to enrich and find influencers for your marketing campaigns.',

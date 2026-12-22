@@ -12,7 +12,7 @@ export const mailjetCreateLabelAction = createAction({
 	description: 'Creates a label.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a label for tagging templates (resource) or images (image). Names must be unique.',
 		idempotent: false,

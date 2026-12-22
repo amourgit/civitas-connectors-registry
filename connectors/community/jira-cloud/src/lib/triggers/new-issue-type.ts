@@ -9,7 +9,7 @@ export const newIssueType = createTrigger({
   classification: 'READ',
   displayName: 'New Issue Type',
   description: 'Triggers when a new issue type is created in a project',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new issue type is added to a Jira project. Each event represents one newly created issue type with its full metadata (name, description, avatar, hierarchy level). Polling-based.',
   },
@@ -32,7 +32,7 @@ export const newIssueType = createTrigger({
     hierarchyLevel: 0,
   },
   async onEnable(context) {
-    if (context.isRepublish && !isNil(await context.store.get('issueTypeIds'))) {
+    if (context.isResubscribe && !isNil(await context.store.get('issueTypeIds'))) {
       return;
     }
     const { projectId } = context.propsValue;
@@ -46,7 +46,7 @@ export const newIssueType = createTrigger({
     await context.store.put('issueTypeIds', JSON.stringify(ids));
   },
   async onDisable(context) {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       return;
     }
     await context.store.delete('issueTypeIds');

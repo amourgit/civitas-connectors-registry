@@ -11,7 +11,7 @@ export const duplicateFileAction = createAction({
   classification: 'WRITE',
   description: 'Copy a file into a folder, optionally as a Google Doc or Sheet.',
   audience: 'human',
-  aiMetadata: { description: 'Copies an existing Drive file into a target folder under a new name, optionally converting it to a Google Sheet or Google Doc. Use to clone a file or create an editable Google-format copy. Requires the source file ID and destination folder ID. Not idempotent: each call creates a new copy.', idempotent: false },
+  usageHints: { description: 'Copies an existing Drive file into a target folder under a new name, optionally converting it to a Google Sheet or Google Doc. Use to clone a file or create an editable Google-format copy. Requires the source file ID and destination folder ID. Not idempotent: each call creates a new copy.', idempotent: false },
   props: {
     fileId: Property.ShortText({
       displayName: 'File ID',

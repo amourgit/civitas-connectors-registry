@@ -12,7 +12,7 @@ export const redditGetMyPreferences = createAction({
   description: 'Gets the connected account\'s Reddit preference settings.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the connected account\'s settings as one object: language, NSFW visibility, default comment sort, inbox and email notification switches, who can message you, and similar preferences. Read-only.',
     idempotent: true,

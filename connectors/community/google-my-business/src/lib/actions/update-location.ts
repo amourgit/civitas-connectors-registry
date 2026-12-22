@@ -11,7 +11,7 @@ export const updateLocation = createAction({
   displayName: 'Update Location',
   description: 'Updates the website, labels or store code of a business location.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates selected fields of a Google Business Profile location; only the fields you supply are changed and everything else is left untouched. Website is public and appears on Google Maps and Search, so change it only when the user explicitly asks. Labels replaces the whole label set, so include every label you want to keep; an empty list is ignored and cannot clear them. Store Code is internal. Empty text fields are ignored. Description, phone, hours, address and categories cannot be edited here. Safe to repeat with the same values.',
     idempotent: true,

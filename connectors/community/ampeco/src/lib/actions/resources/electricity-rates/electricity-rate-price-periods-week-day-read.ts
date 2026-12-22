@@ -16,7 +16,7 @@ export const electricityRatePricePeriodsWeekDayReadAction = createAction({
   displayName: 'Resources - Electricity Rates - Price Periods Week Day Read',
   description: 'Get the price periods for a specific week day.',
   audience: 'both',
-  aiMetadata: { description: 'Retrieve the configured time-of-day price periods for one recurring week day (mon-sun or any) of an electricity rate in AMPECO. Read-only and safe to repeat. Use the date read action for a specific calendar date instead.', idempotent: true },
+  usageHints: { description: 'Retrieve the configured time-of-day price periods for one recurring week day (mon-sun or any) of an electricity rate in AMPECO. Read-only and safe to repeat. Use the date read action for a specific calendar date instead.', idempotent: true },
   props: {
         
   electricityRate: Property.Number({

@@ -1,8 +1,8 @@
-import { AppConnectionType, PieceAuth } from '@civitas/connector-sdk';
+import { CredentialType, ConnectorAuth } from '@civitas/connector-sdk';
 
 import { imageRouterApi } from './common/api';
 
-export const imageRouterAuth = PieceAuth.SecretText({
+export const imageRouterAuth = ConnectorAuth.SecretText({
 	displayName: 'API Key',
 	description:
 		'Your ImageRouter API key. You can get your API key from the [ImageRouter API Keys page](https://imagerouter.io/api-keys).',
@@ -10,7 +10,7 @@ export const imageRouterAuth = PieceAuth.SecretText({
 	validate: async ({ auth }) => {
 		try {
 			await imageRouterApi.generateImage({
-				auth: { type: AppConnectionType.SECRET_TEXT, secret_text: auth },
+				auth: { type: CredentialType.SECRET_TEXT, secret_text: auth },
 				prompt: 'test',
 				model: 'test/test',
 			});

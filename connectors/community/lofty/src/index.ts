@@ -1,18 +1,17 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { loftyAuth } from './lib/common/auth';
 import { createLead } from './lib/actions/create-lead';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createTransaction } from './lib/actions/create-transaction';
 import { updateLead } from './lib/actions/update-lead';
 import { updateTransaction } from './lib/actions/update-transaction';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const lofty = createPiece({
+export const lofty = createConnector({
   displayName: 'Lofty',
   auth: loftyAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/lofty.png',
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   description:
     'Lofty is a product of the technology company Lofty Inc, which offers a complete tech solution for real estate agents.',
   authors: ['sanket-a11y'],

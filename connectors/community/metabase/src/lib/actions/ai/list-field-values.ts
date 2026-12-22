@@ -12,7 +12,7 @@ export const listFieldValuesAction = createAction({
   description: 'List the distinct values of a field.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the distinct values Metabase cached for a field (used by filter dropdowns), with display remappings. Empty when the field is not set to list values.',
     idempotent: true,

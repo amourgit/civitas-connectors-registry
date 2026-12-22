@@ -14,7 +14,7 @@ export const senderDeleteSubscribersAction = createAction({
 	description: 'Deletes one or more subscribers.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes the listed subscribers from the Sender account, removing them from every group. To stop emails but keep the contact, use Update Subscriber with Email Status set to Unsubscribed instead.',
 		idempotent: false,

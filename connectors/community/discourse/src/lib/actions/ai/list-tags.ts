@@ -12,7 +12,7 @@ export const listTagsAction = createAction({
   displayName: 'List Tags',
   description: 'Lists the tags of a Discourse forum with topic counts.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'List all Discourse tags the API user can see, with how many topics use each. Fails if tagging is disabled on the forum. Read-only.',
     idempotent: true,
   },

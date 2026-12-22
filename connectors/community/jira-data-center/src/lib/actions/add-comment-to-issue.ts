@@ -11,7 +11,7 @@ export const addCommentToIssueAction = createAction({
 	displayName: 'Add Issue Comment',
 	description: 'Adds a comment to an issue.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Posts a new comment on a Jira Data Center/Server issue. Use to add a note, update, or reply to an existing issue. Not idempotent — each call appends another comment.',
 		idempotent: false,

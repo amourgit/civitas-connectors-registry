@@ -11,7 +11,7 @@ export const listTagsAction = createAction({
   displayName: 'List Tags',
   description: 'Lists all tags visible to the current user.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List tags visible to the current user, optionally filtered by a name substring; leave the filter empty to return all tags (up to Limit, default 100). Use to discover tag IDs before Add Tag to Issue or Remove Tag from Issue. Read-only and idempotent.',
     idempotent: true,

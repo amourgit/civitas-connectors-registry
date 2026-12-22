@@ -11,7 +11,7 @@ export const getRelationships = createAction({
   displayName: 'Get Relationships',
   description: 'Check how the connected account relates to other accounts.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the connected account\'s relationship with each given account: following, followed by, requested, blocking, muting and more. Use it to check state before Follow Account, Block Account or Mute Account. Read-only and safe to retry.',
     idempotent: true,

@@ -15,7 +15,7 @@ export const attachDocumentToInvoiceAction = createAction({
   description: 'Attaches an existing document to an invoice in Zoho Books.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Attaches an existing Zoho Books document, by document_id, to an invoice. To upload a new file use Add Invoice Attachment.',
     idempotent: false,

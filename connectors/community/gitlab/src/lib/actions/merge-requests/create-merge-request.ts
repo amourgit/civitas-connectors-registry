@@ -20,7 +20,7 @@ export const createMergeRequestAction = createAction({
     'Opens a merge request from a source branch into a target branch.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Opens a GitLab merge request from a source branch into a target branch, with optional description, labels, assignees, reviewers and milestone. GitLab refuses a second open merge request for the same branch pair, so a retry fails with a conflict rather than duplicating.',
     idempotent: false,

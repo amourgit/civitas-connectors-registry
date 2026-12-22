@@ -13,7 +13,7 @@ export const aiMovePosts = createAction({
   displayName: 'Move Posts to Collection',
   description: 'Moves up to 100 posts from one collection to another in the same brand.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves 1 to 100 posts (IDs from nuelink_list_brand_posts) from a source collection to a different destination collection. All or nothing: if any post is not in the source, nothing moves. Moved posts go to the destination\'s channels unless a post has its own channels set in the dashboard, so read the destination\'s channels with nuelink_list_collections and show them to the user first. A queued post takes the destination\'s next free slot and can publish sooner; a scheduled post keeps its date. The destination must be active and have capacity (403). A repeat call fails.',
     idempotent: false,

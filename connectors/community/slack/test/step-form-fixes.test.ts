@@ -1,4 +1,4 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 type RepliesArgs = { channel: string; ts: string; limit?: number; cursor?: string };
@@ -23,7 +23,7 @@ const { newTeamCustomEmojiTrigger } = await import('../src/lib/triggers/new-team
 const { newMention } = await import('../src/lib/triggers/new-mention');
 
 const auth = {
-  type: AppConnectionType.CUSTOM_AUTH,
+  type: CredentialType.CUSTOM_AUTH,
   props: { botToken: 'xoxb-test' },
 };
 

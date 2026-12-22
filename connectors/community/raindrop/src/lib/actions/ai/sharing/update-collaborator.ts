@@ -14,7 +14,7 @@ export const raindropUpdateCollaboratorAction = createAction({
   description: "Changes a collaborator's access level on a shared collection.",
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Sets a collaborator's role on a shared collection to member (can edit and invite) or viewer (read-only). Collection ID comes from List Collections, User ID from List Collaborators. Use Remove Collaborator to take access away instead.",
     idempotent: true,

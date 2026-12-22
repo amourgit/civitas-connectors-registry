@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { AppConnectionType, AppConnectionValueForAuthProperty, createMockActionContext, createMockPollingTriggerContext, TriggerStrategy } from '@civitas/connector-sdk';
+import { CredentialType, CredentialValueForAuthProperty, createMockActionContext, createMockPollingTriggerContext, TriggerStrategy } from '@civitas/connector-sdk';
 import * as http from 'http';
 import { wordpress } from '../src';
 import type { wordpressAuth } from '../src';
@@ -86,8 +86,8 @@ async function runTimeline(siteOffsetMinutes: number) {
   close = wp.close;
   vi.useFakeTimers({ toFake: ['Date'] });
   const store = memoryStore();
-  const auth: AppConnectionValueForAuthProperty<typeof wordpressAuth> = {
-    type: AppConnectionType.CUSTOM_AUTH,
+  const auth: CredentialValueForAuthProperty<typeof wordpressAuth> = {
+    type: CredentialType.CUSTOM_AUTH,
     props: { website_url: wp.url, username: 'u', password: 'p' },
   };
   const ctx = {

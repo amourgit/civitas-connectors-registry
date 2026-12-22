@@ -15,7 +15,7 @@ export const getWebPartsByPositionAction = createAction({
   description: 'Gets the web parts at a position on a SharePoint site page.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the web parts at a position on a SharePoint site page: a horizontal section, a column in it, the vertical section, or one index within a column or the vertical section. Get Page or List Horizontal Sections returns the section and column IDs; Get Web Part Position does the reverse lookup.',
     idempotent: true,

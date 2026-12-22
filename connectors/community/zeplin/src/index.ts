@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { ziplinAuth } from './lib/common/auth';
 import { createNote } from './lib/actions/create-note';
 import { findProject } from './lib/actions/find-project';
@@ -10,10 +10,9 @@ import { newScreen } from './lib/triggers/new-screen';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { BASE_URL } from './lib/common/client';
 
-export const zeplin = createPiece({
+export const zeplin = createConnector({
   displayName: 'Zeplin',
   auth: ziplinAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/zeplin.png',
   authors: ['sanket-a11y'],
   actions: [

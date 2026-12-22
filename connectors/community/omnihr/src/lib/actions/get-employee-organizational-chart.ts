@@ -9,7 +9,7 @@ export const getEmployeeOrganizationalChart = createAction({
   description:
     'Retrieves employee organizational relationships including the complete management chain, direct reports, and peers',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Builds the organizational context for one OmniHR employee identified by their numeric system ID: the full management chain up to the top (walked by following each manager's snapshot), direct reports, peers, and career journey. Use when you need where someone sits in the org hierarchy rather than just their profile. Read-only and idempotent.",
     idempotent: true,

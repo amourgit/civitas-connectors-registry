@@ -1,7 +1,7 @@
 
-import { createPiece } from "@civitas/connector-sdk";
+import { createConnector } from "@civitas/connector-sdk";
 import { newContactCreated } from "./lib/triggers/new-contact-created";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { companyUpdated } from "./lib/triggers/company-updated";
 import { contactUpdated } from "./lib/triggers/contact-updated";
 import { newCallCreated } from "./lib/triggers/new-call-created";
@@ -47,13 +47,12 @@ import { biginUpdateEventAi } from './lib/actions/ai/update-event';
 import { biginLogCallAi } from './lib/actions/ai/log-call';
 
 
-export const biginByZoho = createPiece({
+export const biginByZoho = createConnector({
   displayName: 'Bigin by Zoho CRM',
   description:
     'Bigin by Zoho CRM is a lightweight CRM designed for small businesses to manage contacts, companies, deals (pipeline records), tasks, calls, and events.',
   auth: biginAuth,
-  minimumSupportedRelease: '0.86.4',
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   logoUrl: 'https://cdn.activepieces.com/pieces/bigin-by-zoho.png',
   authors: ['gs03dev', 'OdaiAhmed99'],
   actions: [

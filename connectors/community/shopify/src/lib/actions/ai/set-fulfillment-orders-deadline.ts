@@ -10,7 +10,7 @@ export const shopifyAiSetFulfillmentOrdersDeadline = createAction({
   displayName: 'Set Fulfillment Orders Deadline',
   description: 'Set the date by which one or more fulfillment orders must be fulfilled.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the same fulfillment deadline (fulfill_by) on one or more fulfillment orders. Returns success. Setting the same deadline again leaves the same state. Read the result back with get_fulfillment_order. Needs the write_merchant_managed_fulfillment_orders access scope.',
     idempotent: true,

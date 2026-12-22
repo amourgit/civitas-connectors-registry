@@ -15,7 +15,7 @@ export const zohoDeskCreateTicketAction = createAction({
 	description: 'Creates a new ticket.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a ticket in a department. Needs a Department ID (from List Departments), a subject and a description; link the requester with Contact ID (from Search Contacts or Create Contact). Not idempotent: each call creates a new ticket.',
 		idempotent: false,

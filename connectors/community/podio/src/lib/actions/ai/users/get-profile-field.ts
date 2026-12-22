@@ -13,7 +13,7 @@ export const getProfileFieldAction = createAction({
   description: 'Gets the values of one field of the connected user\'s profile.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the values of one field of the connected user\'s own profile, such as mail or phone. The keys are the profile field names returned by Get Profile.',
     idempotent: true,

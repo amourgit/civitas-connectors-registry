@@ -53,7 +53,7 @@ export const newSite = createTrigger({
   description:
     'Triggers when a new site is added to the Fathom account. Turning it on lists all sites once; each check after that reads only the sites added since the last check, and every API request counts toward your Fathom usage.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once for each Fathom Analytics site that appears in the account after the trigger is turned on. The payload is the site object.',
   },
   outputSchema: fathomSchemas.site,
@@ -67,19 +67,19 @@ export const newSite = createTrigger({
     timezone: 'Etc/UTC',
     created_at: '2026-11-30 10:00:00',
   },
-  async onEnable({ auth, store, isRepublish }) {
+  async onEnable({ auth, store, isResubscribe }) {
     const cursor = await store.get<string[]>(CURSOR_KEY);
     const wasDisabled = (await store.get<boolean>(DISABLED_KEY)) === true;
     await store.delete(DISABLED_KEY);
-    if (isRepublish && !wasDisabled && Array.isArray(cursor)) {
+    if (isResubscribe && !wasDisabled && Array.isArray(cursor)) {
       return;
     }
     const sites = await fetchSites({ token: auth.secret_text });
     await store.put(CURSOR_KEY, lastIds(sites));
     await store.put(LAST_CREATED_KEY, newestCreatedAt({ sites, previous: null }));
   },
-  async onDisable({ store, isRepublish }) {
-    if (!isRepublish) {
+  async onDisable({ store, isResubscribe }) {
+    if (!isResubscribe) {
       await store.put(DISABLED_KEY, true);
     }
   },

@@ -18,7 +18,7 @@ export const downloadReportAction = createAction({
   description: 'Downloads the verification results of a bulk file as rows.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Downloads the verification results of a bulk file as rows, one per email, filtered by result. Use it once Get Bulk File reports status "finished" (or after Stop Bulk File). Statuses, Free and Role apply only with filter "custom".',
     idempotent: true,
   },

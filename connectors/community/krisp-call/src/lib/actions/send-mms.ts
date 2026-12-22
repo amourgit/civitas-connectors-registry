@@ -1,7 +1,7 @@
 import { createAction } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { krispcallAuth } from '../auth';
-import { Property, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { Property, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 
 interface Item {
   name: string;
@@ -16,7 +16,7 @@ export const sendMms = createAction({
   auth: krispcallAuth,
   description: 'Send images or files from one of your KrispCall numbers.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Send an MMS message carrying one or more media URLs from a connected KrispCall account number to a destination phone number, with optional text content. Use when an agent needs to send media (images/files) rather than a plain SMS; the from number must be provisioned on the account and at least one media URL is required. Not idempotent — each call dispatches a new message.',
     idempotent: false,

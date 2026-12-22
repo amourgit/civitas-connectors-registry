@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -13,7 +13,7 @@ import { newOrUpdatedContactOutputSchema } from '../output-schemas';
 import { people as googlePeople, people_v1 } from '@googleapis/people';
 import dayjs from 'dayjs';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof googleContactsAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof googleContactsAuth>, Record<string, never>> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ auth, lastFetchEpochMS }) => {
     const contactsClient = googlePeople({ version: 'v1', auth: createGoogleClient(auth) });
@@ -85,7 +85,7 @@ export const googleContactNewOrUpdatedContact = createTrigger({
   classification: 'READ',
   displayName: 'New or Updated Contact',
   description: 'Runs when a contact is added or edited in Google Contacts.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a contact in the authenticated Google Contacts account is newly created or has been modified since the last poll. Each event represents one person record with its current fields; deleted contacts are excluded.',
   },
   props: {},

@@ -11,7 +11,7 @@ export const searchCollectionsAction = createAction({
   displayName: 'Search Collections',
   description: 'Search collections by text, ranked by relevance.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Runs a relevance-ranked text search over Mem collections, optionally with inclusive date filters. Returns a bounded result set (results and total) without paging; use List Collections for full chronological paging. Read-only.',
     idempotent: true,
   },

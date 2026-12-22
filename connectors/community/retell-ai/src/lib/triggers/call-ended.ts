@@ -11,7 +11,7 @@ export const callEndedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Call Ended',
   description: 'Triggers when a call ends (call_ended event), with transcript and recording.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per Retell call when it ends, is transferred or fails to connect (call_ended webhook event). Payload is {event, call} with status, timestamps, duration, disconnection reason, transcript and recording URL; post-call analysis is not included yet (use Call Analyzed for it). Requires the account webhook URL set manually in Retell and a connection key with the webhook badge.',
   },

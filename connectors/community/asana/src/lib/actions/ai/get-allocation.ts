@@ -10,7 +10,7 @@ export const asanaGetAllocationAction = createAction({
   displayName: 'Get Allocation',
   description: 'Get one Asana resource-management allocation (Advanced Asana plans and up).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one allocation: the assignee, the project, start and end dates, effort (hours or percent) and who created it. Allocations need an Advanced or higher Asana plan with resource management. Read-only and safe to retry.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const updateContactAction = createAction({
 	displayName: 'Update Contact',
 	description: "Updates a contact's role, email, name, phone, external ID, owner, subscription or custom attributes.",
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates one contact by Intercom ID: role, email, name, phone, external ID, owner, email subscription or custom attributes. Omitted fields stay as they are; list a field under Clear Fields to blank it. Setting the same values again changes nothing, so it is safe to retry.',
 		idempotent: true,

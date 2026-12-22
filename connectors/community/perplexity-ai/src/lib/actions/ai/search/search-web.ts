@@ -16,7 +16,7 @@ export const searchWebAction = createAction({
     'Get ranked web search results with page content from Perplexity.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs a Perplexity web search and returns raw ranked results (title, url, snippet, dates) with extracted page content, without an AI-written answer. Pick it when you need sources to read yourself; use Create Agent Response or Ask AI for a written, cited answer. Up to 5 queries in one call are billed as one request; dates are MM/DD/YYYY.',
     idempotent: true,

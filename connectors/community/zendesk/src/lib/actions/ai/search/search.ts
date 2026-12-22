@@ -13,7 +13,7 @@ export const zendeskSearch = createAction({
   description: 'Search tickets, users and organizations with Zendesk search syntax.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches tickets, users and organizations with Zendesk search syntax, e.g. "type:ticket status<solved requester:jane@acme.com", "type:ticket tags:vip created>2026-01-01" or "type:organization name:Acme*". Always include type: to get one kind of record; each result has result_type. Returns at most 1000 results in total; narrow the query instead of paging deeper. The index lags writes by a few minutes, so use Get Ticket for a just-created record.',
     idempotent: true,

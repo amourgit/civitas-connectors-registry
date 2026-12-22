@@ -13,7 +13,7 @@ export const listBatchesAction = createAction({
   description: 'List your batches, newest first.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the organization's batches, newest first, with each batch id, status and request counts. For the next page pass last_id as After ID.",
     idempotent: true,

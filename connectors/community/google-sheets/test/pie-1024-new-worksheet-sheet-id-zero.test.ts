@@ -114,7 +114,7 @@ describe('C0080 Google Sheets New Worksheet', () => {
         await trigger.onEnable(ctx())
         await trigger.run(ctx())
         await trigger.onDisable(ctx())
-        await trigger.onEnable(ctx({ isRepublish: true }))
+        await trigger.onEnable(ctx({ isResubscribe: true }))
         expect(titles(await trigger.run(ctx()))).toEqual([])
     })
 })

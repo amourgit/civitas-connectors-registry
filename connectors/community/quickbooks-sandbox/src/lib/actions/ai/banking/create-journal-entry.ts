@@ -13,7 +13,7 @@ export const createJournalEntryAction = createAction({
 	description: 'Creates a journal entry.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a journal entry that posts debits and credits directly to accounts (ids from List Accounts); total debits must equal total credits. A line on an Accounts Receivable or Accounts Payable account needs an Entity naming the customer (List Customers) or vendor (List Vendors). Not idempotent: each call posts another entry.',
 		idempotent: false,

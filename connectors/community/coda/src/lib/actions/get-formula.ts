@@ -12,7 +12,7 @@ export const getFormulaAction = createAction({
 	displayName: 'Get Named Formula',
 	description: 'Gets the current value of a named formula.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns the current computed value of a named formula in a Coda doc (for example a total), by formula ID or name. Use List Named Formulas to find it. Read-only and idempotent.',
 		idempotent: true,
 	},

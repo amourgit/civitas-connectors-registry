@@ -17,7 +17,7 @@ export const shopifyAiCreateCollection = createAction({
   displayName: 'Create Collection',
   description: 'Create a manual collection, optionally with an initial list of products.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one collection whose products are picked by hand (the equivalent of a custom collection), optionally with the given products already in it. Use create_smart_collection for a rule-based collection, add_products_to_collection to add more products later, and publish_resource to make it visible on a sales channel. Not available on Starter or Retail plans. Each call creates another collection, so retries create duplicates.',
     idempotent: false,

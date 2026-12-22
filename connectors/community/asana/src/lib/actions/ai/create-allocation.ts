@@ -10,7 +10,7 @@ export const asanaCreateAllocationAction = createAction({
   displayName: 'Create Allocation',
   description: 'Allocate a person\'s time to an Asana project for a date range (Advanced Asana plans and up).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a resource-management allocation: a user (or placeholder) assigned to a project from Start Date to End Date, optionally with an effort as hours or a percentage of their time, and returns it. Check List Allocations first to avoid a duplicate for the same person, project and dates. Allocations need an Advanced or higher Asana plan with resource management; lower plans get a paid-plan error. Not idempotent: each call creates another allocation.',
     idempotent: false,

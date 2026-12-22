@@ -13,7 +13,7 @@ export const getCreditNoteRefundAction = createAction({
 	description: 'Gets one refund of a credit note.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one credit note refund: date, refund mode, reference and amount. Use List Credit Notes for the credit note ID and List Credit Note Refunds for the refund ID.',
 		idempotent: true,

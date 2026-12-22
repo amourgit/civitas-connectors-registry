@@ -30,7 +30,7 @@ export const getIssueAction = createAction({
 	displayName: 'Get Issue',
 	description: "Gets an issue's fields and details.",
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Retrieves the full data for a single Jira Data Center/Server issue by ID or key. Use to read an issue\'s fields, status, comments, or changelog; optional expand selections (rendered fields, names, schema, transitions, edit-meta, changelog) and human-readable field/transition name mapping can enrich the result. Read-only and idempotent.',
 		idempotent: true,

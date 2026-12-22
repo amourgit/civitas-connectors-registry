@@ -56,7 +56,7 @@ export const captureEventsBatch = createAction({
   displayName: 'Capture Events (Batch)',
   description: 'Send several events to PostHog in one request.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Captures up to 1000 PostHog events in one request. events is an array of objects {event, distinctId, properties?, timestamp? (ISO 8601, default now), uuid?}. Each event without a uuid gets a new one; the returned uuids can be passed back on retry so PostHog deduplicates them instead of recording duplicates. Ingestion is asynchronous (events appear within seconds). The whole batch is validated before sending; one bad item fails the call with its position.',
     idempotent: false,
   },

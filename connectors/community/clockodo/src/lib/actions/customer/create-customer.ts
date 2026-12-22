@@ -12,7 +12,7 @@ export default createAction({
   description: 'Creates a customer in Clockodo',
   audience: 'human',
   outputSchema: clockodoOutputSchemas.customer,
-  aiMetadata: { description: 'Create a new Clockodo customer with a name and optional number, active flag, billable default, note, and color. Not idempotent: each call adds another customer even with identical input, so guard against duplicates. To edit an existing customer use Update Customer.', idempotent: false },
+  usageHints: { description: 'Create a new Clockodo customer with a name and optional number, active flag, billable default, note, and color. Not idempotent: each call adds another customer even with identical input, so guard against duplicates. To edit an existing customer use Update Customer.', idempotent: false },
   props: {
     name: Property.ShortText({
       displayName: 'Name',

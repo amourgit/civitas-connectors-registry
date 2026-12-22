@@ -12,7 +12,7 @@ export const searchIssuesByJqlAiAction = createAction({
 	displayName: 'Search Issues by JQL',
 	description: 'Searches issues with a JQL query, one page at a time.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Search issues with a JQL query (e.g. project = PROJ AND assignee = currentUser() AND statusCategory != Done ORDER BY updated DESC) and return one page of up to 100 issues with a lean default field set. Pass the returned next_page_token to get the next page; for just a total use Count Issues. JQL must be bounded by at least one restriction. Read-only.',
 		idempotent: true,

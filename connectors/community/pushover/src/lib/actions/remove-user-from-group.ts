@@ -11,7 +11,7 @@ export const removeUserFromGroup = createAction({
   displayName: 'Remove User from Delivery Group',
   description: 'Permanently remove a member from a Pushover delivery group',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently remove a user key from a delivery group, discarding their device and memo settings. Prefer Disable Group User when the person should stop receiving messages only temporarily, since that is reversible with Enable Group User and this is not. Not idempotent: a repeat call for a user who is no longer a member fails with "user is not a member of this group", so confirm membership with Get Delivery Group before retrying. Re-adding afterwards is a fresh membership, not an undo.',
     idempotent: false,

@@ -1,4 +1,4 @@
-import { createAction, createPiece, PieceAuth, Property } from '@civitas/connector-sdk'
+import { createAction, createConnector, ConnectorAuth, Property } from '@civitas/connector-sdk'
 import { describe, expect, it } from 'vitest'
 import { ConnectorRegistry, ConnectorRuntime, createInMemoryPorts, InMemoryKv, inferCapabilities } from '../src'
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs'
@@ -26,8 +26,8 @@ const oidc = createAction({
     return { token: await server.mintOidcToken({ audience: 'sts.amazonaws.com' }) }
   },
 })
-const demo = createPiece({
-  displayName: 'Demo', logoUrl: 'asset:demo.png', authors: [], auth: PieceAuth.None(), actions: [counter, writer, oidc], triggers: [],
+const demo = createConnector({
+  displayName: 'Demo', logoUrl: 'asset:demo.png', authors: [], auth: ConnectorAuth.None(), actions: [counter, writer, oidc], triggers: [],
   requires: ['kv', 'files', 'identity:oidc'],
 })
 

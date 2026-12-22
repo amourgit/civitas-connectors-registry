@@ -14,7 +14,7 @@ export const createCommandAction = createAction({
   description: 'Creates a custom slash command in a team.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a custom slash command in a team that calls the given URL when a user types "/<trigger>". Needs custom slash commands enabled on the server. Not idempotent: a trigger word already used in the team fails.',
     idempotent: false,

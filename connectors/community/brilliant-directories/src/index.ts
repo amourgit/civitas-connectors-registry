@@ -1,20 +1,20 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import {
-  createPiece,
-  PieceAuth,
+  createConnector,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createNewUser } from './lib/actions/create-new-user';
 
-export const brilliantDirectoriesAuth = PieceAuth.CustomAuth({
+export const brilliantDirectoriesAuth = ConnectorAuth.CustomAuth({
   required: true,
   description: `To connect Brilliant Directories:
 1. Open your site's [API settings](https://ww2.managemydirectory.com/admin/apiSettings) and generate an API key.
 2. Paste the key below.
 3. Enter your site's address followed by /api.`,
   props: {
-    api_key: PieceAuth.SecretText({
+    api_key: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: "The API key from your site's API settings.",
       required: true,
@@ -28,12 +28,11 @@ export const brilliantDirectoriesAuth = PieceAuth.CustomAuth({
   },
 });
 
-export const brilliantDirectories = createPiece({
+export const brilliantDirectories = createConnector({
   displayName: 'Brilliant Directories',
   description: 'All-in-one membership software',
 
   auth: brilliantDirectoriesAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/brilliant-directories.png',
   categories: [],
   authors: ["ShayPunter","dennisrongo","kishanprmr","MoShizzle","abuaboud"],

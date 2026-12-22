@@ -13,7 +13,7 @@ export const listCrawlPagesAction = createAction({
 	description: 'Lists the pages of a crawl job with their scraped content.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Returns one slice of a crawl job's pages with each page's scraped content resolved under `scrape`. Pass `pagination.nextCursor` from the previous call as Cursor to get the next slice; it is null when there are no more.",
 		idempotent: true,

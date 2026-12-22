@@ -11,7 +11,7 @@ export const deleteTableColumn = createAction({
   displayName: 'Delete Table Column',
   description: 'Delete a column from a table in a Google Docs document',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a column from a table in a Google Docs document. The column to delete is addressed by the table\'s start index plus the row and column coordinates of any cell in that column. All three index values (tableStartIndex, rowIndex, columnIndex) must be obtained from Read Document (gdocs_get_document) — they cannot be guessed. Destructive and not idempotent: all content in the column is permanently removed.',
     idempotent: false,

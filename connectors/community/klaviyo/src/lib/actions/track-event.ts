@@ -12,7 +12,7 @@ export const trackEvent = createAction({
   displayName: 'Track Event',
   description: 'Record an event (such as "Placed Order") for a profile. The profile is created if it does not exist. Events can trigger Klaviyo flows unless Backfill is Yes. Klaviyo accepts events for reserved test domains such as example.com but never records them.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Records a custom event (metric) for a person in Klaviyo, identified by email, phone number, external ID or profile ID; the profile is created if none matches. Events can start Klaviyo flows that send messages unless backfill is "yes". Klaviyo processes it asynchronously, so it appears in List Events after a short delay. Klaviyo accepts events for reserved test domains such as example.com but never records them. Not idempotent unless the same Unique ID is reused, which Klaviyo dedupes per profile and metric.',
     idempotent: false,
   },

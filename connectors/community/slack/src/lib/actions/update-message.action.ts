@@ -12,7 +12,7 @@ export const slackUpdateMessageAiAction = createAction({
   displayName: 'Update Message',
   description: 'Edit an existing Slack message in place.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edit a previously posted message in place, replacing its text (and optionally blocks), identified by channel ID and message timestamp (ts). Obtain the ts from the result of Post Message, Search Messages, or Get Channel History. Use Delete Message to remove it instead. Idempotent: re-running with the same inputs leaves the message in the same final state.',
     idempotent: true,

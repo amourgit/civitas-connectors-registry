@@ -14,7 +14,7 @@ export const mauticBatchCreateCompaniesAction = createAction({
 	description: 'Creates several Mautic companies in one request.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates up to 200 companies in one request. Each record is an object of field values keyed by alias and needs "companyname", e.g. {"companyname": "Acme", "companywebsite": "https://acme.com"}. Per-record errors are in the response.',
 		idempotent: false,

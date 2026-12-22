@@ -10,7 +10,7 @@ export const listCompaniesAction = createAction({
 	displayName: 'List Companies',
 	description: 'Lists companies, optionally only those with a tag or in a segment.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists companies one page at a time, optionally only those with a tag or in a segment; pass next_page to continue. Intercom only lists companies that have at least one contact. Read-only.',
 		idempotent: true,

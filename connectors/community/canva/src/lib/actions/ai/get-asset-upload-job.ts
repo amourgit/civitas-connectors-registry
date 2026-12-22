@@ -10,7 +10,7 @@ export const canvaGetAssetUploadJobAi = createAction({
   audience: 'ai',
   classification: 'READ',
   outputSchema: canvaOutputSchemas.job,
-  aiMetadata: {
+  usageHints: {
     description:
       'Checks an asset upload job started by canva_upload_asset_from_url. status is in_progress, success or failed. On success, asset holds the new asset with its ID. On failure, error_code and error_message say why. Wait a few seconds between checks while in_progress.',
     idempotent: true,

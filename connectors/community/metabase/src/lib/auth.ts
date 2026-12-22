@@ -1,7 +1,7 @@
 import { HttpMethod, is_chromium_installed } from '@civitas/connector-common';
 import {
-  AppConnectionType,
-  PieceAuth,
+  CredentialType,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 
@@ -12,7 +12,7 @@ const baseProps = {
     displayName: 'Metabase API base URL',
     required: true,
   }),
-  apiKey: PieceAuth.SecretText({
+  apiKey: ConnectorAuth.SecretText({
     displayName: 'API key',
     description:
       'Generate one on your Metabase instance (settings -> authentication -> API keys)',
@@ -32,7 +32,7 @@ const authProps = is_chromium_installed()
     }
   : baseProps;
 
-export const metabaseAuth = PieceAuth.CustomAuth({
+export const metabaseAuth = ConnectorAuth.CustomAuth({
   description: 'Metabase authentication requires a baseUrl and a password.',
   required: true,
   props: authProps,
@@ -45,7 +45,7 @@ export const metabaseAuth = PieceAuth.CustomAuth({
           method: HttpMethod.GET,
         },
         {
-          type: AppConnectionType.CUSTOM_AUTH,
+          type: CredentialType.CUSTOM_AUTH,
           props: auth,
         }
       );

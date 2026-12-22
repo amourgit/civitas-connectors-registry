@@ -1,6 +1,6 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { frillAuth } from './lib/auth';
 import { createIdea } from './lib/actions/create-idea';
@@ -14,12 +14,11 @@ import { getComments } from './lib/actions/get-comments';
 import { newIdeaTrigger } from './lib/triggers/new-idea';
 import { newCommentTrigger } from './lib/triggers/new-comment';
 
-export const frill = createPiece({
+export const frill = createConnector({
   displayName: 'Frill',
   description: 'Collect feedback, manage ideas, and publish announcements with Frill.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/frill.png',
-  categories: [PieceCategory.CUSTOMER_SUPPORT],
+  categories: [ConnectorCategory.CUSTOMER_SUPPORT],
   auth: frillAuth,
   authors: ['simonmann2', 'onyedikachi-david'],
   actions: [

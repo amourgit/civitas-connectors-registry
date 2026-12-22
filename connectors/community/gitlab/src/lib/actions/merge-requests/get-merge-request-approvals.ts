@@ -11,7 +11,7 @@ export const getMergeRequestApprovalsAction = createAction({
   description: 'Gets who approved a merge request and whether it is approved.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the approval status of a GitLab merge request: whether it is approved, approvals required and left, and the users who approved. Works on every GitLab tier. Check it before Approve Merge Request to avoid a duplicate-approval error.',
     idempotent: true,

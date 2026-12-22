@@ -16,7 +16,7 @@ export const createInvoicesFromEstimatesAction = createAction({
   description: 'Creates Zoho Books invoices from estimates.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Converts the given accepted estimates into invoices and returns them with their invoice_id. Each call creates new invoices, so do not repeat it for the same estimates.',
     idempotent: false,

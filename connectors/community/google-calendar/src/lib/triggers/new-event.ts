@@ -81,7 +81,7 @@ export const newEvent = createTrigger({
   displayName: 'New Event',
   description:
     'Fires when a new event is created in a calendar, or when you are invited to one.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fires when a brand-new event is created in the selected calendar after the trigger was turned on, and when you receive a new invitation you have not answered yet (including an invitation to a single occurrence of someone else's recurring meeting), via Google push notifications. Edits, reschedules, renames, cancellations and moved occurrences of your own events do not fire; a new recurring series fires once. Each fired item is the new event; can be narrowed by event type, a text search across title/description/location, and an option to skip all-day events.",
   },
@@ -168,7 +168,7 @@ export const newEvent = createTrigger({
     const enableStartedMs = Date.now();
 
     const resumable = await resumableAfterRepublish({
-      isRepublish: readIsRepublish(context),
+      isResubscribe: readIsRepublish(context),
       store: context.store,
       calendarId,
     });
@@ -617,19 +617,19 @@ type NewEventState = {
 };
 
 function readIsRepublish(context: unknown): boolean {
-  return (context as { isRepublish?: boolean }).isRepublish === true;
+  return (context as { isResubscribe?: boolean }).isResubscribe === true;
 }
 
 async function resumableAfterRepublish({
-  isRepublish,
+  isResubscribe,
   store,
   calendarId,
 }: {
-  isRepublish: boolean;
+  isResubscribe: boolean;
   store: Store;
   calendarId: string;
 }): Promise<boolean> {
-  if (!isRepublish) {
+  if (!isResubscribe) {
     return false;
   }
   const [token, savedCalendarId] = await Promise.all([

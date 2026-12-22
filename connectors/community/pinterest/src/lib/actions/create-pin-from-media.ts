@@ -12,7 +12,7 @@ export const createPinFromMedia = createAction({
   displayName: 'Create Pin from Media',
   description: 'Publish a new Pin from a hosted image URL.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Publishes a new Pin to a board from a hosted image URL and returns the new pin id. Use it to put new content on Pinterest, and Save Pin to repin content that already exists. The image must be a URL Pinterest can fetch without authentication; this action cannot publish video, and raw image data is not accepted here. Requires a board id from List Boards and a title, and each call publishes another Pin, so it is not idempotent.',
     idempotent: false,

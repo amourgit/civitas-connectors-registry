@@ -12,7 +12,7 @@ export const updateAppDescriptionAction = createAction({
   description: 'Replaces the description of an app.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces the description of a Podio app and changes nothing else; to change several settings at once use Update App. The app id comes from List Apps, List Apps in Space or Get App.',
     idempotent: true,

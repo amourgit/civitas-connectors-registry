@@ -12,7 +12,7 @@ export const listFormQuestions = createAction({
   displayName: 'List Form Questions',
   description: "List a form's questions (fields).",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists a form's questions, each with its question ID, type, text, field name, order and required flag. Use the returned question ID with the other question actions.",
     idempotent: true,

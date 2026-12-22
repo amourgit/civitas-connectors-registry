@@ -15,7 +15,7 @@ export const updateContactsBatchAction = createAction({
 	description: 'Updates up to 100 contacts in a list in one call.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates up to 100 existing contacts in one EmailOctopus list in a single call. Each item needs the contact `id` (UUID from Get Contact or List Contacts, not an email) plus any of `email_address`, `fields`, `tags` (object of tag name to true/false) and `status`. Items that fail are returned in `failed` while the rest are applied.',
 		idempotent: true,

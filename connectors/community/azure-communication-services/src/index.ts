@@ -1,20 +1,19 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { sendEmail } from './lib/actions/send-email';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const azureCommunicationServiceAuth = PieceAuth.SecretText({
+export const azureCommunicationServiceAuth = ConnectorAuth.SecretText({
   displayName: 'Connection string',
   required: true,
 });
 
-export const azureCommunicationServices = createPiece({
+export const azureCommunicationServices = createConnector({
   displayName: 'Azure Communication Services',
   description: 'Communication services from Microsoft Azure',
   auth: azureCommunicationServiceAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl:
     'https://cdn.activepieces.com/pieces/azure-communication-services.png',
-  categories: [PieceCategory.COMMUNICATION, PieceCategory.MARKETING],
+  categories: [ConnectorCategory.COMMUNICATION, ConnectorCategory.MARKETING],
   authors: ['matthieu-lombard'],
   actions: [sendEmail],
   triggers: [],

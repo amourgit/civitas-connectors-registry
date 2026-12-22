@@ -67,7 +67,7 @@ export const listEnvVars = createAction({
   displayName: 'List Environment Variables',
   description: 'List the environment variables of a site.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the environment variables of one Netlify site (site-level and team-level ones that apply to it) with key, scopes, secret flag and the value per deploy context; secret values come back empty. Optionally filter by deploy context or scope. Read-only.',
     idempotent: true,
@@ -86,7 +86,7 @@ export const listEnvVarsById = createAction({
   displayName: 'List Environment Variables by Site ID',
   description: 'List the environment variables of a site given its ID or domain.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the environment variables of one Netlify site (site-level and team-level ones that apply to it) with key, scopes, secret flag and the value per deploy context; secret values come back empty. Optionally filter by deploy context or scope. Read-only. Get the site ID from List Sites.',
     idempotent: true,
@@ -105,7 +105,7 @@ export const setEnvVar = createAction({
   displayName: 'Set Environment Variable',
   description: 'Create an environment variable on a site or change its value.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the value of one environment variable on a Netlify site for a deploy context (default all), creating the variable if it does not exist. Choosing all contexts replaces any per-context values with this one value; choosing one context changes only that context. Running it again with the same value changes nothing. The value is not returned. Takes effect on the next deploy (use Start Deploy).',
     idempotent: true,
@@ -132,7 +132,7 @@ export const setEnvVarById = createAction({
   displayName: 'Set Environment Variable by Site ID',
   description: 'Create or change an environment variable on a site given its ID or domain.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the value of one environment variable on a Netlify site for a deploy context (default all), creating the variable if it does not exist. Choosing all contexts replaces any per-context values with this one value; choosing one context changes only that context. Running it again with the same value changes nothing. The value is not returned. Takes effect on the next deploy (use Start Deploy). Get the site ID from List Sites.',
     idempotent: true,
@@ -151,7 +151,7 @@ export const deleteEnvVar = createAction({
   displayName: 'Delete Environment Variable',
   description: 'Delete an environment variable from a site.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one environment variable (all its values in every context) from a Netlify site. Cannot be undone. If the key does not exist, returns already_deleted=true instead of failing. Takes effect on the next deploy.',
     idempotent: false,
@@ -170,7 +170,7 @@ export const deleteEnvVarById = createAction({
   displayName: 'Delete Environment Variable by Site ID',
   description: 'Delete an environment variable from a site given its ID or domain.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one environment variable (all its values in every context) from a Netlify site. Cannot be undone. If the key does not exist, returns already_deleted=true instead of failing. Takes effect on the next deploy. Get the site ID from List Sites.',
     idempotent: false,

@@ -1,10 +1,10 @@
-import { AppConnectionValueForAuthProperty, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, Property } from '@civitas/connector-sdk';
 import { Channel, Team } from '@microsoft/microsoft-graph-types';
 import { microsoftTeamsBotAuth } from '../auth';
 import { createGraphClient, getAppOnlyToken, GRAPH_DEFAULT_SCOPE, paginateGraphList } from './graph';
 
 const graphClientFromAuth = async (
-	auth: AppConnectionValueForAuthProperty<typeof microsoftTeamsBotAuth>,
+	auth: CredentialValueForAuthProperty<typeof microsoftTeamsBotAuth>,
 ) => {
 	const token = await getAppOnlyToken({
 		tenantId: auth.props.tenantId,

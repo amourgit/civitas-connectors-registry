@@ -12,7 +12,7 @@ export const getDocumentStatus = createAction({
 	displayName: 'Get Document Status',
 	description: 'Check whether a library document has finished processing (Beta).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the processing status of one library document (Beta), e.g. todo, in_progress, done or error, with an is_done flag. Poll it after Upload Library Document or Reprocess Document; one call is a single check, not a wait. Read-only; safe to retry.',
 		idempotent: true,

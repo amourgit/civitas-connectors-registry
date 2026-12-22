@@ -15,7 +15,7 @@ export const shopifyAiGetInventoryItem = createAction({
   displayName: 'Get Inventory Item',
   description: 'Get one inventory item with its SKU, cost, tracking and shipping details.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one inventory item (the stock-keeping record behind a variant): SKU, whether stock is tracked, unit cost, weight, customs data (country of origin, HS code), how many locations stock it, and its variant and product. For quantities per location use list_inventory_levels. Needs the read_inventory access scope. Read-only.',
     idempotent: true,

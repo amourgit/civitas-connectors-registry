@@ -12,7 +12,7 @@ const findBoards = createAction({
   displayName: 'Find Boards',
   description: 'Get the boards of your Foreplay account. Leave Limit empty to get all boards.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'List the boards of the Foreplay account; with no limit it returns every board. Returns raw board objects (id, name, description). Costs 1 credit per call.',
     idempotent: true,
   },

@@ -12,7 +12,7 @@ export const githubGetFileContentAction = createAction({
   displayName: 'Get File Content (Agent)',
   description: 'Reads a file (or directory listing) from a repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads repository contents at a path (GET /repos/{owner}/{repo}/contents/{path}). For a file it returns base64 content plus the blob "sha" — that sha is REQUIRED to update an existing file (Create or Update File) or to delete it (Delete File). For a directory path it returns the listing. Optionally pin to a ref (branch/tag/SHA). Read-only and idempotent.',
     idempotent: true,

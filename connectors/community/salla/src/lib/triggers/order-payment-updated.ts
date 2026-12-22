@@ -10,7 +10,7 @@ export const orderPaymentUpdatedTrigger = createTrigger({
   displayName: 'Order Payment Updated',
   description: 'Triggers when the payment of an order changes in the Salla store, for example when a bank transfer is confirmed or the payment method changes.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when the payment of an order in the connected Salla store changes (Salla event order.payment.updated), such as a confirmed bank transfer or a new payment method. One payload is the order after the payment change.',
   },
   type: TriggerStrategy.WEBHOOK,

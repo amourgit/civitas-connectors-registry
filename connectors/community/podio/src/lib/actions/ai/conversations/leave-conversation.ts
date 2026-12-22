@@ -11,7 +11,7 @@ export const leaveConversationAction = createAction({
   description: 'Leaves a conversation so it no longer shows in your inbox.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the connected user from a Podio conversation. Only another participant can add the user back, with Add Conversation Participants. The conversation id comes from Get Conversations, Search Conversations or Create Conversation.',
     idempotent: false,

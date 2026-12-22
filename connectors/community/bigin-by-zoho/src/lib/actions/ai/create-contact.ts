@@ -13,7 +13,7 @@ export const biginCreateContactAi = createAction({
   description: 'Create a new contact in Bigin.',
   audience: 'ai',
   outputSchema: biginOutputSchemas.aiCreateResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new contact (person) in Bigin. Last Name is required. Not idempotent: each call creates a new contact even if one with the same email exists, so search first to avoid duplicates. Returns the new id and the saved record.',
     idempotent: false,

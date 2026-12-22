@@ -13,7 +13,7 @@ export const listEstimatesAction = createAction({
 	description: 'Lists estimates (quotes).',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists estimates with estimate_id, number, customer, status, date and total, one page at a time. Filter by status or customer, or search by number, reference or customer name.',
 		idempotent: true,

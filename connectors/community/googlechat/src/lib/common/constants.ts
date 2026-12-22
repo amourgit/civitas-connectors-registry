@@ -1,6 +1,6 @@
-import { PieceAuth } from "@civitas/connector-sdk";
+import { ConnectorAuth } from "@civitas/connector-sdk";
 
-export const googleChatApiAuth = PieceAuth.OAuth2({
+export const googleChatApiAuth = ConnectorAuth.OAuth2({
   authUrl: 'https://accounts.google.com/o/oauth2/auth',
   tokenUrl: 'https://oauth2.googleapis.com/token',
   required: true,

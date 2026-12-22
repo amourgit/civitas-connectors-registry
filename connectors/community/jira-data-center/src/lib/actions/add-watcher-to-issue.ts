@@ -12,7 +12,7 @@ export const addWatcherToIssueAction = createAction({
 	displayName: 'Add Watcher to Issue',
 	description: 'Adds a new watcher to an issue.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a user as a watcher on a Jira Data Center/Server issue so they receive notifications about it. Identify the issue by ID or key and the watcher by Jira username. Idempotent — adding an already-watching user does not create a duplicate.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const getEventAction = createAction({
   displayName: 'Get Event',
   description: 'Gets one event, optionally with the dates of all its occurrences.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one event by ID with name, description, start/end time, recurring flag, creator, invited users and groups; with Include Occurrences it also lists every occurrence of a recurring event. Read-only and idempotent.',
     idempotent: true,
   },

@@ -12,7 +12,7 @@ export const googleContactsBatchGetContactsAction = createAction({
   displayName: 'Batch Get Contacts',
   description: 'Read up to 200 contacts in one call by their resource names.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads up to 200 Google Contacts people in one call from a list of opaque resourceNames and returns each full contact with its current etag, split into succeeded and failed collections. Use it instead of repeated Get Contact calls, and as the input source for Batch Update Contacts. A whole-call success can still contain per-contact failures, so always read the failed collection. Read-only and safe to retry.',
     idempotent: true,

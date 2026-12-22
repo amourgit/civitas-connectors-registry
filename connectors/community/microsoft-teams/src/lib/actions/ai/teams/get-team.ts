@@ -13,7 +13,7 @@ export const getTeam = createAction({
   description: 'Gets a team by ID, with its settings.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one team by its ID, including its description, visibility, archive state, web URL and member, messaging, guest and fun settings. Team IDs come from List Joined Teams or List Teams.',
     idempotent: true,

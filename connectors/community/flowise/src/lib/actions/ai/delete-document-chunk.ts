@@ -13,7 +13,7 @@ export const deleteDocumentChunkAction = createAction({
 	description: 'Permanently deletes one chunk from a document loader.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one chunk (from Get Document Chunks) from a document loader. This cannot be undone.',
 		idempotent: false,

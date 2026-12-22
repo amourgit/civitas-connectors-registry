@@ -12,7 +12,7 @@ export const getRecentProjectsAiAction = createAction({
 	displayName: 'Get Recent Projects',
 	description: 'Lists the projects the user viewed most recently.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List up to 20 projects the connected user viewed most recently, newest first. A quick way to guess which project the user means; use List Projects to search all projects. Read-only.',
 		idempotent: true,

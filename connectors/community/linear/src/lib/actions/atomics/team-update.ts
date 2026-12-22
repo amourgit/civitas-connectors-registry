@@ -12,7 +12,7 @@ export const linearTeamUpdateAtomic = createAction({
   displayName: 'Update Team (AI)',
   description: 'Change only the team settings you pass (name, key, description, icon, color, timezone, cycles, triage).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Partially updates a Linear team: only the settings you pass change (name, key, description, icon, color, timezone, cycles and triage on or off). Changing the key changes every issue identifier of the team, so only do it when asked. May need an admin key. Idempotent: repeating the same update leaves the team in the same state.',
     idempotent: true,

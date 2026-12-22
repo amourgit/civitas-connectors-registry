@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   StaticPropsValue,
 } from '@civitas/connector-sdk';
 import {
@@ -46,7 +46,7 @@ const props = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof weekdoneAuth>,
+  CredentialValueForAuthProperty<typeof weekdoneAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -96,7 +96,7 @@ export const newItemTrigger = createTrigger({
   name: 'new_item',
   displayName: 'New Item',
   description: 'Triggers when a new item is added to a Weekdone report.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new report item (a plan, progress note, problem, or plan-on-hold entry) is added to a Weekdone weekly report, optionally limited to a specific user or team. Represents a newly logged status update entry.',
   },
   props,

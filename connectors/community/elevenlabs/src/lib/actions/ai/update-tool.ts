@@ -12,7 +12,7 @@ export const updateTool = createAction({
   description: 'Change an agent tool',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Replaces the configuration of a tool. tool_config is required in full, so start from Get Tool. Re-applying the same config is safe.',
     idempotent: true,
   },

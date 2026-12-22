@@ -12,7 +12,7 @@ export const getConversationSignedUrl = createAction({
   description: 'Get a signed URL to start a conversation',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns a short-lived signed URL for connecting to a private agent over websocket.',
     idempotent: true,
   },

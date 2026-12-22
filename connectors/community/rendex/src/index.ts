@@ -1,6 +1,6 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { rendexAuth } from './lib/common/auth';
 import { RENDEX_BASE_URL } from './lib/common/common';
 import { renderToImage } from './lib/actions/render-to-image';
@@ -19,14 +19,13 @@ import { runWatchNow } from './lib/actions/run-watch-now';
 import { listWatchRuns } from './lib/actions/list-watch-runs';
 import { newWatchChange } from './lib/triggers/new-watch-change';
 
-export const rendex = createPiece({
+export const rendex = createConnector({
   displayName: 'Rendex',
   description:
     'Render HTML, a URL or Markdown to an image or PDF, extract page content, create render links and branded documents, and watch web pages for changes.',
   auth: rendexAuth,
-  minimumSupportedRelease: '0.86.4',
   logoUrl: 'https://cdn.activepieces.com/pieces/rendex.png',
-  categories: [PieceCategory.CONTENT_AND_FILES, PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.CONTENT_AND_FILES, ConnectorCategory.DEVELOPER_TOOLS],
   authors: ['Dan425953'],
   actions: [
     renderToImage,

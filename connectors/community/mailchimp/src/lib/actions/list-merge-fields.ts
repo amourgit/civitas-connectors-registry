@@ -11,7 +11,7 @@ export const listMergeFields = createAction({
   displayName: 'List Merge Fields',
   description: 'List the merge fields (custom contact fields) of an audience.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every merge field (custom contact field) of one audience (list_id): merge tag such as FNAME, label, type, whether it is required, and the choices for dropdown/radio fields. Use the merge tag as the key in merge field JSON when adding or updating members. Read-only.',
     idempotent: true,
   },

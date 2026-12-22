@@ -13,7 +13,7 @@ export const deleteTextFromPdf = createAction({
 	description: 'Create a copy of a PDF with the given words or patterns removed.',
 	audience: 'both',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a copy of a PDF (public URL or file) with every match of the given texts or regular expressions removed, e.g. to redact names or numbers; the source file is not changed. Pages start at 0. Costs 21 credits per page. Not idempotent: each call runs a new job and creates a new output.',
 		idempotent: false,

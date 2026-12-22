@@ -12,7 +12,7 @@ export const amazonBedrockGetModelInvocationLoggingConfiguration = createAction(
   description: 'Reads where the account logs model invocations in the connected region.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the connected AWS account\'s Amazon Bedrock model invocation logging settings for the connection\'s region: whether prompts and responses are logged, to which CloudWatch log group or S3 bucket, and which data types (text, image, embedding, video). loggingConfig is absent when logging is off. Read-only; this piece cannot change the setting.',
     idempotent: true,

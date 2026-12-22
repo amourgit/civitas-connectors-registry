@@ -12,7 +12,7 @@ export const notionMovePage = createAction({
   description:
     'Moves a page under a different parent page (or into a database as a row).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Moves a page under a different parent page (or into a database as a row). Use to reorganize a page by id; supply exactly one of the two parent ids (resolve via notion_search). Safe to retry — re-moving to the same parent is a no-op. Note: the API may reject re-parenting some workspace-level pages, and moving into a database requires the page's properties to match the database schema.",
     idempotent: true,

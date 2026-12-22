@@ -12,7 +12,7 @@ export const amazonBedrockListSessions = createAction({
   description: 'Lists the Bedrock sessions in the connected region.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Amazon Bedrock sessions in the account and region one page at a time, each with its sessionId, sessionArn, status and timestamps. The sessionId works in every other session action; pass nextToken to continue.',
     idempotent: true,

@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, createTrigger } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, createTrigger } from '@civitas/connector-sdk';
 import { TriggerStrategy } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -9,7 +9,7 @@ import { leadConnectorAuth } from '../..';
 import { getOpportunities } from '../common';
 import { leadConnectorProps } from '../common/props';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof leadConnectorAuth>, { pipeline: string }> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof leadConnectorAuth>, { pipeline: string }> = {
   strategy: DedupeStrategy.LAST_ITEM,
   items: async ({ auth, propsValue, lastItemId }) => {
     const currentValues =
@@ -32,7 +32,7 @@ export const newOpportunity = createTrigger({
   classification: 'READ',
   displayName: 'New Opportunity',
   description: 'Trigger when a new opportunity is added.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new opportunity is created in a specific GoHighLevel/LeadConnector pipeline (selected by pipeline ID). Represents the newly created opportunity; scoped to the chosen pipeline only.',
   },
   props: {

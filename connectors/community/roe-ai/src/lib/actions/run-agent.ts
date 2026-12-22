@@ -12,7 +12,7 @@ export const runAgent = createAction({
   description:
     'Execute an agent with provided inputs and return results immediately',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs a configured Roe AI agent by its agent ID, passing dynamic input fields (text or file inputs the agent expects) and optional metadata, and returns the execution result synchronously. Use to invoke a prebuilt agent rather than write a raw query. Each call triggers a fresh agent run, so it is not idempotent.',
     idempotent: false,

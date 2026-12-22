@@ -11,7 +11,7 @@ export const asanaRemoveTaskFollowersAction = createAction({
   displayName: 'Remove Task Followers',
   description: 'Remove followers from an Asana task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes users from the followers of a task so they stop getting its notifications, and returns the updated task. Users not following are ignored, so repeating the call converges and is safe to retry.',
     idempotent: true,

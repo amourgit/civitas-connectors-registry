@@ -1,7 +1,7 @@
 import {
-  createPiece,
+  createConnector,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { drupalCallServiceAction } from './lib/actions/services';
 import { drupalCreateEntityAction } from './lib/actions/create_entity';
 import { drupalListEntitiesAction } from './lib/actions/list_entities';
@@ -13,17 +13,16 @@ import { drupalPollingTimestamp } from './lib/triggers/polling-timestamp';
 import { drupalWebhook } from './lib/triggers/webhook';
 import { drupalAuth } from './lib/auth';
 
-export const drupal = createPiece({
+export const drupal = createConnector({
   displayName: 'Drupal',
   auth: drupalAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/drupal.png',
   categories: [
-    PieceCategory.BUSINESS_INTELLIGENCE,
-    PieceCategory.COMMERCE,
-    PieceCategory.CONTENT_AND_FILES,
-    PieceCategory.FORMS_AND_SURVEYS,
-    PieceCategory.MARKETING,
+    ConnectorCategory.BUSINESS_INTELLIGENCE,
+    ConnectorCategory.COMMERCE,
+    ConnectorCategory.CONTENT_AND_FILES,
+    ConnectorCategory.FORMS_AND_SURVEYS,
+    ConnectorCategory.MARKETING,
   ],
   authors: ['dbuytaert', 'jurgenhaas'],
   actions: [

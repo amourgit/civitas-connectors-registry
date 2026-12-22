@@ -12,7 +12,7 @@ export const youtubePostVideoCommentAction = createAction({
   displayName: 'Post Video Comment',
   description: 'Post a new top-level comment on a video.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a new top-level comment on a YouTube video via commentThreads.insert, as the authenticated account. Use Reply To Comment to answer an existing comment instead of starting a new thread. Comments must be enabled on the video, otherwise YouTube answers 403, and each call posts another comment so retries duplicate it.',
     idempotent: false,

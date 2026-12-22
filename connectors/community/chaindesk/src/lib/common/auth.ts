@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import {
   AuthenticationType,
   httpClient,
@@ -6,7 +6,7 @@ import {
 } from '@civitas/connector-common';
 import { BASE_URL } from './constants';
 
-export const chaindeskAuth = PieceAuth.SecretText({
+export const chaindeskAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: `You can obtain API key from [API Keys settings](https://app.askli.co/settings/api-keys).`,

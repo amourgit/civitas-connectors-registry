@@ -13,7 +13,7 @@ export const inspectUrlBySiteUrl = createAction({
   displayName: 'Inspect URL (by Site URL)',
   description: "Checks the status of one page in Google's index.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Reports Google's index status of one page in a property: verdict, coverage, last crawl, canonicals, robots.txt and rich result issues. Use it to diagnose why a specific page is or is not indexed. Limited to 2,000 inspections per property per day, so do not loop over a whole site. Read-only and safe to retry.",
     idempotent: true,

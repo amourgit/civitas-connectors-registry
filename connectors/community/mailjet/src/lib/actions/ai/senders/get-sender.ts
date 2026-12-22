@@ -13,7 +13,7 @@ export const mailjetGetSenderAction = createAction({
 	description: 'Gets one sender.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a sender by its numeric ID, including its status and DNS ID.',
 		idempotent: true,
 	},

@@ -11,7 +11,7 @@ export const newPostTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Post',
   description: 'Triggers when a new post or reply is created.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each new post on the Discourse forum, including replies in private messages unless excluded; the first post of a new topic is skipped unless enabled. Needs a global admin API key.',
   },

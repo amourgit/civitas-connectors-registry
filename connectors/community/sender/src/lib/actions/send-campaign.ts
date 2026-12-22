@@ -10,7 +10,7 @@ export const sendCampaignAction = createAction({
   displayName: 'Send Campaign',
   description: 'Sends a draft campaign to its groups',
   audience: 'both',
-  aiMetadata: { description: 'Sends an existing draft campaign in a Sender account to its configured recipient groups, identified by campaign ID. Use only after a campaign draft is created and ready to deliver. Not idempotent: this dispatches email to recipients, so re-running may re-send or error; call once.', idempotent: false },
+  usageHints: { description: 'Sends an existing draft campaign in a Sender account to its configured recipient groups, identified by campaign ID. Use only after a campaign draft is created and ready to deliver. Not idempotent: this dispatches email to recipients, so re-running may re-send or error; call once.', idempotent: false },
   props: {
     campaignId: senderProps.campaignId({ required: true }),
     info: Property.MarkDown({

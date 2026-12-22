@@ -1,5 +1,5 @@
-import { createPiece } from "@civitas/connector-sdk";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from "@civitas/connector-sdk";
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { tldvAuth } from "./lib/common/auth";
 import { uploadRecording } from "./lib/actions/upload-recording";
 import { listMeetings } from "./lib/actions/list-meetings";
@@ -11,13 +11,12 @@ import { transcriptReady } from "./lib/triggers/transcript-ready";
 
 export { tldvAuth } from "./lib/common/auth";
 
-export const tlDv = createPiece({
+export const tlDv = createConnector({
   displayName: "tl;dv",
   description: "Record meetings, get transcripts, and access meeting notes automatically.",
   auth: tldvAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/tl-dv.png",
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ["onyedikachi-david"],
   actions: [
     uploadRecording,

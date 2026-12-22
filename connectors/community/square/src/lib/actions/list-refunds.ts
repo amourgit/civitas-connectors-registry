@@ -14,7 +14,7 @@ export const listRefundsAction = createAction({
   displayName: 'List Refunds',
   description: 'Lists refunds in a time range, newest first.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Square refunds newest first, optionally by location ID, status and created-at range (ISO 8601). Returns one page; pass Next Cursor within about 5 minutes for more. Read-only and safe to retry.',
     idempotent: true,

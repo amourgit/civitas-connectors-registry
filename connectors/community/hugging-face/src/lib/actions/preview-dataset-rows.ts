@@ -12,7 +12,7 @@ export const previewDatasetRows = createAction({
   displayName: 'Preview Dataset Rows',
   description: 'Get the first rows (up to 100) of a dataset split, with its column types.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the column features and the first rows (up to 100, default 20) of one dataset split. Works whenever Check Dataset Viewer Support reports preview:true, even when viewer:false makes Get Dataset Rows unavailable; use Get Dataset Rows instead to page past the first rows. Long cell values are cut and listed per row in truncated_cells. Resolve config and split with List Dataset Subsets & Splits. Read-only and safe to retry.",
     idempotent: true,

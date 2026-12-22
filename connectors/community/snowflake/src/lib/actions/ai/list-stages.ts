@@ -18,7 +18,7 @@ export const listStagesAction = createAction({
   displayName: 'List Stages',
   description: 'List stages in a schema or database.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists named stages (SHOW STAGES) in a schema, a whole database, or the connection default schema, with type (internal/external) and URL; filter with a LIKE name pattern. Use before List Stage Files. Safe to retry.',
     idempotent: true,

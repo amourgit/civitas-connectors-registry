@@ -12,7 +12,7 @@ export const lettaDeleteArchivalMemory = createAction({
   classification: 'DESTRUCTIVE',
   audience: 'ai',
   outputSchema: lettaSchemas.deletedPassage,
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one passage from a Letta agent\'s archival memory. Get the memory ID from List Archival Memory. Cannot be undone. Not idempotent: a second delete returns not found.',
     idempotent: false,

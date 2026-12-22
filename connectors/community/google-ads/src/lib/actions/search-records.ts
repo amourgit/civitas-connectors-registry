@@ -14,7 +14,7 @@ export const searchRecords = createAction({
   displayName: 'Search Records',
   description: 'Run a GAQL query (campaigns, ad groups, ads, keywords, audiences, reports) with pagination',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Run a read-only Google Ads Query Language (GAQL) SELECT against one account and return the raw nested rows, one page at a time or all pages up to a row cap. Use to find campaigns, ad groups, ads, keywords or audience lists and their ids; for metrics over a date range with flat rows prefer Retrieve advertising report. Only SELECT is accepted; safe to retry.',
     idempotent: true,

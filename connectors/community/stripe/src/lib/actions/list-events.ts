@@ -16,7 +16,7 @@ export const stripeListEvents = createAction({
   displayName: 'List Events (Agent)',
   description: 'List Stripe account events.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Pages through the account event log (the audit feed of everything that happened), newest first, optionally filtered by event type (e.g. invoice.paid) or created range. Use to investigate what happened to a resource. Read-only and idempotent.",
     idempotent: true,

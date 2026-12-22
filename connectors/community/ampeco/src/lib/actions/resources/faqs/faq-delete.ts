@@ -15,7 +15,7 @@ export const faqDeleteAction = createAction({
   displayName: 'Resources - Faqs - Faq Delete',
   description: 'Delete a FAQ.',
   audience: 'both',
-  aiMetadata: { description: 'Permanently delete a FAQ entry by its numeric id. Destructive and not reversible; deleting an already-removed id will error. Do not retry blindly.', idempotent: false },
+  usageHints: { description: 'Permanently delete a FAQ entry by its numeric id. Destructive and not reversible; deleting an already-removed id will error. Do not retry blindly.', idempotent: false },
   props: {
         
   faq: Property.Number({

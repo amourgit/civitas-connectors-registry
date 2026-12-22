@@ -14,7 +14,7 @@ export const generateDetailedReportAction = createAction({
 	description: 'Lists every time entry in a period across the workspace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the time entries of the whole workspace (all users) in a period, with totals, optionally filtered by project, user, client, tag or billable. Use it for timesheets and exports; for one user List Time Entries is enough. Returns one page; ask for the next page while there are more.',
 		idempotent: true,

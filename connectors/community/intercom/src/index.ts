@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { sendMessageAction } from './lib/actions/send-message.action';
 import crypto from 'node:crypto';
 import { noteAddedToConversation } from './lib/triggers/note-added-to-conversation';
@@ -82,12 +82,11 @@ import { createConversationFromContactAction } from './lib/actions/ai/create-con
 import { createHelpCenterArticleAction } from './lib/actions/ai/create-help-center-article';
 import { intercomCustomApiCall } from './lib/actions/custom-api-call';
 
-export const intercom = createPiece({
+export const intercom = createConnector({
 	displayName: 'Intercom',
 	description: 'Customer messaging platform for sales, marketing, and support',
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/intercom.png',
-	categories: [PieceCategory.CUSTOMER_SUPPORT],
+	categories: [ConnectorCategory.CUSTOMER_SUPPORT],
 	auth: intercomAuth,
 	authors: [
 		'kishanprmr',

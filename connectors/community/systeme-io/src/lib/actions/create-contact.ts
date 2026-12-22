@@ -23,7 +23,7 @@ export const createContact = createAction({
   displayName: 'Create Contact',
   description: 'Create a contact with fields, language and tags',
   audience: 'human',
-  aiMetadata: { description: 'Creates a new contact in Systeme.io from an email plus optional locale and contact/custom fields, and can optionally tag it. Tags are controlled by a tag-source mode: none, assign existing tags by id, or create-and-assign new tags by name. Use to add someone to the CRM; each call creates a new contact and is not idempotent (repeating may produce duplicates or re-create tags). Requires an email.', idempotent: false },
+  usageHints: { description: 'Creates a new contact in Systeme.io from an email plus optional locale and contact/custom fields, and can optionally tag it. Tags are controlled by a tag-source mode: none, assign existing tags by id, or create-and-assign new tags by name. Use to add someone to the CRM; each call creates a new contact and is not idempotent (repeating may produce duplicates or re-create tags). Requires an email.', idempotent: false },
   propertyGroups: [
     { key: 'contact', display: 'section', label: 'Contact', icon: 'user', props: ['email', 'locale'] },
     { key: 'fields', display: 'section', label: 'Contact Fields', icon: 'sliders', props: ['dynamicContactFields', 'customFields'] },

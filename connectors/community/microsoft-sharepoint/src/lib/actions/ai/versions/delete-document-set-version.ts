@@ -13,7 +13,7 @@ export const deleteDocumentSetVersionAction = createAction({
   description: 'Deletes a captured version of a document set.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one captured version of a document set; the document set and its current items are not changed. List Document Set Versions returns the version IDs.',
     idempotent: false,

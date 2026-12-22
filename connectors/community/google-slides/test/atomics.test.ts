@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { HttpError, HttpMethod, HttpRequest, httpClient } from '@civitas/connector-common';
 import {
   Action,
-  AppConnectionType,
+  CredentialType,
   createMockActionContext,
   InputPropertyMap,
   StaticPropsValue,
@@ -30,7 +30,7 @@ const PID = '1AbCdEfGhIjKlMnOpQrStUvWxYz';
 const URL_INPUT = `https://docs.google.com/presentation/d/${PID}/edit#slide=id.s1`;
 
 const AUTH: GoogleSlidesAuthValue = {
-  type: AppConnectionType.OAUTH2,
+  type: CredentialType.OAUTH2,
   access_token: 'test-token',
   client_id: 'client',
   client_secret: 'secret',
@@ -161,7 +161,7 @@ describe('registration and metadata', () => {
       expect(registered).toContain(action.name);
       expect(action.audience).toBe('ai');
       expect(action.outputSchema?.fields.length).toBeGreaterThan(0);
-      expect(action.aiMetadata?.description?.length).toBeGreaterThan(100);
+      expect(action.usageHints?.description?.length).toBeGreaterThan(100);
     }
     expect(registered).toHaveLength(35);
   });
@@ -171,8 +171,8 @@ describe('registration and metadata', () => {
     expect(deleteElements.classification).toBe('DESTRUCTIVE');
     expect(deleteTableRowsOrColumns.classification).toBe('DESTRUCTIVE');
     expect(createShape.classification).toBe('WRITE');
-    expect(createShape.aiMetadata?.idempotent).toBe(false);
-    expect(setElementText.aiMetadata?.idempotent).toBe(true);
+    expect(createShape.usageHints?.idempotent).toBe(false);
+    expect(setElementText.usageHints?.idempotent).toBe(true);
   });
 });
 

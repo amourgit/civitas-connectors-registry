@@ -11,7 +11,7 @@ export const enrichPersonAndCompanyAction = createAction({
   displayName: 'Enrich Person and Company',
   description: 'Get profile data about a person and their company from an email. Uses 0.2 credit per match.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up a person and their company from an email address: name, location, employment (title, role, seniority), social handles, and company details (industry, size, location, tech). Returns found=false with null person and company when Hunter has no data. Costs 0.2 Hunter credit per match (none when not found). Read-only.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const getCurrentUserAction = createAction({
   description: 'Get the SendFox account the connection belongs to',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the SendFox account behind this connection: its ID, name, email, country, timezone and language. Use it to check which account is connected.',
     idempotent: true,

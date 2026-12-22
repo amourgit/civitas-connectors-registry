@@ -12,7 +12,7 @@ export const driveExportWorkspaceFile = createAction({
   description:
     'Export a native Google Workspace file (Doc/Sheet/Slides) to a chosen format.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Exports a native Google Workspace file (Doc/Sheet/Slides) to a caller-chosen format and returns the bytes. Use when you need a specific format such as PDF, HTML, CSV, or Markdown; for the default rendition or for ordinary binary files use `drive_download_file`. The chosen format must match the source type (Doc formats for a Doc, Sheet formats for a Sheet, etc.). Read-only. Export size is capped at ~10 MB by Drive.',
     idempotent: true,

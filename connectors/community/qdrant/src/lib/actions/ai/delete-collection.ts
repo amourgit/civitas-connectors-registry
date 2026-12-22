@@ -13,7 +13,7 @@ export const deleteCollectionAction = createAction({
 	description: 'Deletes a collection and all of its points.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently delete a collection and every point in it. Cannot be undone; run Create Snapshot first to keep a backup.',
 		idempotent: false,

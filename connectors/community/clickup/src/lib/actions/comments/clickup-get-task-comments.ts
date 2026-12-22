@@ -10,7 +10,7 @@ export const clickupGetTaskComments = createAction({
   classification: 'SEARCH',
   description: 'Gets comments from a task in ClickUp',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read-only: retrieve the comments on a ClickUp task by its task ID. Use to review discussion or activity on a known task, or to obtain a comment ID to feed Update Comment, Delete Comment, or Create Threaded Comment. Does not modify anything and is safe to call repeatedly.',
     idempotent: true,

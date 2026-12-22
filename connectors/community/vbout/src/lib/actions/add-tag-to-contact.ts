@@ -9,7 +9,7 @@ export const addTagToContactAction = createAction({
   displayName: 'Add Tags to Contact',
   description: 'Adds tags to a contact.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Adds one or more tags to an existing VBOUT contact identified by email. Use to label or segment a contact. Accepts a list of tag names; not idempotent, as it appends tags on each call.',
     idempotent: false,
   },

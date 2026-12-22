@@ -13,7 +13,7 @@ export const deletePayloadIndexAction = createAction({
 	description: 'Deletes the index on a payload field.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Delete the index on a payload field. The payload values stay; only the index is removed.',
 		idempotent: false,

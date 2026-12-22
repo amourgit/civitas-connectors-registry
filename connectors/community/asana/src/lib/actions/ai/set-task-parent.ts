@@ -13,7 +13,7 @@ export const asanaSetTaskParentAction = createAction({
   displayName: 'Set Task Parent',
   description: 'Make a task a subtask of another task, or detach it from its parent.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves an existing task under a new parent task (making it a subtask), or detaches it to top level when Parent is "none". Optionally positions it before or after a sibling subtask. Setting the same parent again converges, so it is safe to retry.',
     idempotent: true,

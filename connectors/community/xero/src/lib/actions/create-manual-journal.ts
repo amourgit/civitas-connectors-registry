@@ -13,7 +13,7 @@ export const xeroCreateManualJournal = createAction({
   displayName: 'Create Manual Journal',
   description: 'Creates a manual journal with balanced debit and credit lines.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a manual journal from journal lines where positive LineAmount values are debits and negative values are credits; the lines must add up to exactly zero and are checked before anything is sent. Saved as DRAFT unless Status is POSTED. Not idempotent: each call creates another journal.',
     idempotent: false,

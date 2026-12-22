@@ -15,7 +15,7 @@ export const discordRemoveBanFromUser = createAction({
   displayName: 'Remove Ban from User',
   description: 'Lift a ban so the user can rejoin the server.',
   audience: 'both',
-  aiMetadata: { description: 'Lifts a guild ban for a user, identified by guild ID and user ID, with an optional audit-log reason; the user may rejoin afterward. Use to reverse a previous ban. Requires the bot to have Ban Members permission; idempotent, since unbanning a user who is not banned yields the same end state.', idempotent: true },
+  usageHints: { description: 'Lifts a guild ban for a user, identified by guild ID and user ID, with an optional audit-log reason; the user may rejoin afterward. Use to reverse a previous ban. Requires the bot to have Ban Members permission; idempotent, since unbanning a user who is not banned yields the same end state.', idempotent: true },
   outputSchema: discordSuccessActionOutputSchema,
   propertyGroups: [
     {

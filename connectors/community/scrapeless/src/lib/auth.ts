@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { ScrapelessValidator } from './utils/validator';
 
-export const scrapelessApiAuth = PieceAuth.SecretText({
+export const scrapelessApiAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Copy your API key from the API key settings in the [Scrapeless dashboard](https://app.scrapeless.com).',
   required: true,

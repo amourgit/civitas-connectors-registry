@@ -13,7 +13,7 @@ export const mauticListCampaignContactsAction = createAction({
 	description: 'Lists the contacts in a Mautic campaign.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the contacts in a campaign with their membership dates (contact ids, not full records; use Get Contact for details). Page with Start and Limit.',
 		idempotent: true,

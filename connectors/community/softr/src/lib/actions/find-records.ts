@@ -56,7 +56,7 @@ export const findRecords = createAction({
 	displayName: 'Find Records',
 	description: 'Finds records that match your conditions, sorted and paged.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches a Softr table with one or more conditions (equals, contains, greater than, between, one of, is empty, ...) joined by AND or OR, with optional sorting. Give fields by name or ID; leave conditions empty to list the whole table. For between, put the upper limit in Upper Bound; for one of, separate values with commas. Returns up to 200 records plus the total count; use Offset for the next page. Read-only.',
 		idempotent: true,

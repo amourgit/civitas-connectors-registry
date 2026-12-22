@@ -11,7 +11,7 @@ export const createTaskAction = createAction({
   displayName: 'Create Task',
   description: 'Creates a task, optionally linked to a record (Regarding).',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a Dynamics 365 task activity. Each call creates a new task.',
     idempotent: false,
   },

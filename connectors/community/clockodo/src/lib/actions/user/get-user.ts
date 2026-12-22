@@ -12,7 +12,7 @@ export default createAction({
   description: 'Retrieves a single user from Clockodo',
   audience: 'human',
   outputSchema: clockodoOutputSchemas.user,
-  aiMetadata: { description: 'Fetch one Clockodo user by their numeric user ID. Read-only and repeatable. Use when you already hold the user ID; to find a user by name or email or list many use Get Users instead.', idempotent: true },
+  usageHints: { description: 'Fetch one Clockodo user by their numeric user ID. Read-only and repeatable. Use when you already hold the user ID; to find a user by name or email or list many use Get Users instead.', idempotent: true },
   props: {
     user_id: clockodoCommon.user_id(true, null),
   },

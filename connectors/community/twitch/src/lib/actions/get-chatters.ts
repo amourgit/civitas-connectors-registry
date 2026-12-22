@@ -9,7 +9,7 @@ export const getChatters = createAction({
   description: 'List the users currently connected to a channel\'s chat.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List users connected to a Twitch channel\'s chat (default: the connected account\'s channel). Requires moderator:read:chatters; the connected account acts as the moderator and must be the broadcaster or a moderator. The list can lag a few minutes. Returns chatters[] (user_id, user_login, user_name), total, count and next_cursor.',
     idempotent: true,

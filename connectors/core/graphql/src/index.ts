@@ -1,14 +1,13 @@
 
-import { createPiece, PieceAuth } from "@civitas/connector-sdk";
+import { createConnector, ConnectorAuth } from "@civitas/connector-sdk";
 import { query } from "./lib/actions/query";
-import { PieceCategory } from "@civitas/connector-sdk";
+import { ConnectorCategory } from "@civitas/connector-sdk";
     
-    export const graphql = createPiece({
+    export const graphql = createConnector({
       displayName: "GraphQL",
-      auth: PieceAuth.None(),
-      minimumSupportedRelease: '0.88.2',
+      auth: ConnectorAuth.None(),
       logoUrl: "https://cdn.activepieces.com/pieces/graphql.svg",
-      categories:[PieceCategory.CORE],
+      categories:[ConnectorCategory.CORE],
       authors: ['mahmuthamet'],
       actions: [query],
       triggers: [],

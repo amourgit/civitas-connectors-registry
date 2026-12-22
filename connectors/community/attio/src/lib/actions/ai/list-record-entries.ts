@@ -13,7 +13,7 @@ export const attioListRecordEntriesAction = createAction({
 	description: 'Lists the list entries a record belongs to.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists every list entry whose parent is this record, i.e. which lists the record is in, with list and entry IDs for the list-entry actions.',
 		idempotent: true,
 	},

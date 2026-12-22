@@ -12,7 +12,7 @@ export const calcomAddAttendee = createAction({
   description: 'Add an additional attendee to an existing Cal.com booking.',
   audience: 'ai',
   outputSchema: addAttendeeActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one attendee to an existing booking. Get the booking uid from List Bookings or Get Booking. Not idempotent: each call adds another attendee, so retries duplicate.',
     idempotent: false,

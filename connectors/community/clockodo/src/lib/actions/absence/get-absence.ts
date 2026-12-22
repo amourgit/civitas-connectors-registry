@@ -12,7 +12,7 @@ export default createAction({
   description: 'Retrieves a single absence from Clockodo',
   audience: 'both',
   outputSchema: clockodoOutputSchemas.absence,
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Clockodo absence record by its numeric absence_id and returns that absence. Use to read the current details or status of a known absence before updating or deleting it; to find absences for a year instead, use Get Absences. Read-only and idempotent.',
     idempotent: true,

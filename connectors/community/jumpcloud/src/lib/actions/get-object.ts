@@ -11,7 +11,7 @@ export const getObjectAction = createAction({
     displayName: 'Get Object by ID',
     description: 'Get a user, device, group or application, with its main fields and the full JumpCloud record.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Fetches one JumpCloud user, system (device), user group, device group or SSO application by its ID and returns its main fields plus the complete JumpCloud record under raw. Use List Objects by ID for several IDs at once, or Search Objects when you only know a name or attribute. Safe to retry.',
         idempotent: true,

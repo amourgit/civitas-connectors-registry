@@ -12,7 +12,7 @@ export const listProjectShareLocationsAction = createAction({
   description: 'Lists the groups a project can be shared with.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the groups the connected user may share a GitLab project with. Returns one page plus nextPage/hasMore. Use to find a group ID for Share Project With Group.',
     idempotent: true,
   },

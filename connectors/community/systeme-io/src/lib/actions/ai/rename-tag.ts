@@ -13,7 +13,7 @@ export const systemeRenameTag = createAction({
   displayName: 'Rename Tag',
   description: 'Change the name of a tag',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames an existing Systeme.io tag; the tag keeps its id and stays on every contact that has it. Use when a tag should be relabelled rather than replaced. Names are at most 64 characters. Idempotent: renaming to the same name again changes nothing.',
     idempotent: true,

@@ -1,17 +1,16 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { blandAiAuth, BLAND_AI_BASE_URL } from './lib/auth';
 import { sendCall } from './lib/actions/send-call';
 import { getCallDetails } from './lib/actions/get-call-details';
 import { listCalls } from './lib/actions/list-calls';
 
-export const blandAi = createPiece({
+export const blandAi = createConnector({
   displayName: 'Bland AI',
   description: 'AI phone calling platform for outbound and conversational voice workflows.',
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/bland-ai.png',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   auth: blandAiAuth,
   authors: ['Harmatta'],
   actions: [

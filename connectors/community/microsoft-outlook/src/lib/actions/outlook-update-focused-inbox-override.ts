@@ -11,7 +11,7 @@ export const outlookUpdateFocusedInboxOverrideAction = createAction({
 	displayName: 'Update Focused Inbox Override',
 	description: 'Changes the classification of a Focused Inbox override.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Switches an existing Focused Inbox override between the Focused and Other tabs. The classification is the only writable property, and the override ID comes from List Focused Inbox Overrides. Idempotent: applying the same classification again changes nothing.',
 		idempotent: true,

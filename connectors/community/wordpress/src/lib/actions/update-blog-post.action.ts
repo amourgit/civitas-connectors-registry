@@ -12,7 +12,7 @@ export const updateBlogPostAction = createAction({
   displayName: 'Update Blog Post',
   description: 'Changes only the fields you supply on an existing blog post.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing WordPress blog post by ID, sending only the fields you supply; everything else stays as it is. Category IDs and Tag IDs replace the current set. Also sets comments or pingbacks open or closed, and writes only the custom ACF fields you supply. To trash a post use trash_post. Safe to retry with the same input.',
     idempotent: true,

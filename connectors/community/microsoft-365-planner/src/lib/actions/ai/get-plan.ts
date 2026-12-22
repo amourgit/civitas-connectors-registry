@@ -13,7 +13,7 @@ export const getPlanAction = createAction({
   description: 'Gets a Planner plan by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one Planner plan by its Plan ID (from List Plans): title, owning group, creator and created time. For category labels use Get Plan Details.',
     idempotent: true,

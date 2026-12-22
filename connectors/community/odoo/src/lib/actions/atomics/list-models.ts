@@ -12,7 +12,7 @@ export const odooListModels = createAction({
   displayName: 'List Models',
   description: 'Find the technical name of an Odoo model, for example "invoice" → account.move.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the Odoo model registry (ir.model) by technical name or description, for example "invoice" finds account.move, to learn which model to pass to the generic record actions. Returns one page sorted by technical name; when has_more is true, call again with offset = next_offset to get the rest. Needs an Odoo user with Administration / Access Rights; other users get an error and should call odoo_get_model_fields with a known model name instead. Read-only and idempotent.',
     idempotent: true,

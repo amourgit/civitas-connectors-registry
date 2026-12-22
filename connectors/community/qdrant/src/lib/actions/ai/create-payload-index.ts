@@ -13,7 +13,7 @@ export const createPayloadIndexAction = createAction({
 	description: 'Creates an index on a payload field.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Create an index on a payload field so filters, Facet Payload and ordering on it are fast; collections in strict mode only filter on indexed fields. Waits until the index is built. Creating an index that already exists with the same type is a no-op.',
 		idempotent: true,

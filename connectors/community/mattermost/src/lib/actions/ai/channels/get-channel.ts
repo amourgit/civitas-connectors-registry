@@ -13,7 +13,7 @@ export const getChannelAction = createAction({
   description: 'Gets a channel by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one channel by ID: type ("O" public, "P" private, "D" direct, "G" group message), names, header, purpose and team. To look up by name use Get Channel By Name.',
     idempotent: true,

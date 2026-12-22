@@ -14,7 +14,7 @@ export const listMembers = createAction({
   displayName: 'List Audience Members',
   description: 'List the members of an audience, optionally filtered by status or by when they last changed.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists members of one audience (list_id) one page at a time, optionally filtered by status (subscribed, unsubscribed, cleaned, pending, transactional, archived) and by "changed since" time. Returns email, status, name, tags and merge fields per member. Check has_more and raise offset for the next page. To look up a single known email use Get Member instead. Read-only.',
     idempotent: true,
   },

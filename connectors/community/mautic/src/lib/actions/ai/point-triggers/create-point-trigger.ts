@@ -13,7 +13,7 @@ export const mauticCreatePointTriggerAction = createAction({
 	description: 'Creates a Mautic point trigger.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a point trigger. Name and Points are required.',
 		idempotent: false,
 	},

@@ -19,7 +19,7 @@ export const driveListFiles = createAction({
   displayName: 'List Folder Contents',
   description: 'List files from a Google Drive folder',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists files and subfolders inside a given folder ID, optionally recursing to a chosen depth and downloading each file\'s content. Use to enumerate the contents of a known folder; to find a file by name across Drive use `drive_search_files`. Read-only. Requires the folder ID, not a name.',
     idempotent: true,

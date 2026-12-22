@@ -16,7 +16,7 @@ export const outlookCalendarListCalendarGroupsAction = createAction({
   description: "Lists the signed-in user's calendar groups.",
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the signed-in user's calendar groups with their IDs and names. Use it to find the calendar group ID that List Calendars in Group and Create Calendar in Group take. Returns @odata.nextLink when more pages exist; pass it as Page URL.",
     idempotent: true,

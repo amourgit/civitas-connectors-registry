@@ -13,7 +13,7 @@ export const attioUpdateStatusAction = createAction({
 	description: 'Renames, configures or archives a status.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Updates only the supplied fields of a status; set Archived to Yes to archive it.',
 		idempotent: true,
 	},

@@ -19,7 +19,7 @@ export const discordSendMessage = createAction({
   displayName: 'Send Message',
   description: 'Post a message to a Discord channel or thread.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a message to a Discord channel or thread by channel ID (POST /channels/{channel_id}/messages). Resolve a channel name to its ID with Find Channel or List Channels first. Each call creates a new message, so it is not idempotent. Requires the bot to have Send Messages access to the channel.',
     idempotent: false,

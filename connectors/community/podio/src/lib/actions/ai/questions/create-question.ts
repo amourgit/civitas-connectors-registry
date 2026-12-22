@@ -13,7 +13,7 @@ export const createQuestionAction = createAction({
   description: 'Adds a question with answer options to a status update or comment.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a question (a poll with fixed answer options) to one Podio status update or comment. Each call adds another question. The status id comes from Get Status or the stream actions, the comment id from Get Comment; the new question id goes to Answer Question and Get Question Answers.',
     idempotent: false,

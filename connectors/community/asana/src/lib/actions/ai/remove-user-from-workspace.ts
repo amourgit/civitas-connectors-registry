@@ -11,7 +11,7 @@ export const asanaRemoveUserFromWorkspaceAction = createAction({
   displayName: 'Remove User from Workspace',
   description: 'Remove a user from an Asana workspace or organization.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a user from a workspace or organization. Admin only. Ownership of the removed user\'s resources is transferred to the connected user, and their private resources become inaccessible unless they were made public before removal; re-adding the user does not restore that. Confirm with the user first. Not idempotent: a repeat call on a removed user fails.',
     idempotent: false,

@@ -14,7 +14,7 @@ export const zohoDeskCountRolesAction = createAction({
 	description: 'Counts roles.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns the number of roles, optionally only default or visible ones.',
 		idempotent: true,
 	},

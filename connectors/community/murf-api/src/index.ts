@@ -1,21 +1,20 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { murfAuth } from './lib/common/auth';
 
 import { listVoices } from './lib/actions/list-voices';
 import { translateText } from './lib/actions/translate-text';
 import { voiceChange } from './lib/actions/voice-change';
 import { textToSpeech } from './lib/actions/text-to-speech';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { BASE_URL } from './lib/common/client';
 
-export const murfApi = createPiece({
+export const murfApi = createConnector({
   displayName: "Murf AI",
   auth: murfAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/murf-api.png',
   authors: ['Niket2035'],
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   actions: [
     listVoices,
     translateText,

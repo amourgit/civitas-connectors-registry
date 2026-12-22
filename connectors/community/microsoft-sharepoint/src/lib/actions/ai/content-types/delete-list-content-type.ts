@@ -13,7 +13,7 @@ export const deleteListContentTypeAction = createAction({
   description: 'Removes a content type from a SharePoint list.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently removes one content type from a SharePoint list; the site content type it came from stays. List List Content Types returns the content type IDs.',
     idempotent: false,

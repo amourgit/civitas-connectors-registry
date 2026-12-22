@@ -13,7 +13,7 @@ export const aiGetService = createAction({
   description: 'Retrieves a single service from Clockodo',
   audience: 'ai',
   outputSchema: clockodoOutputSchemas.service,
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Clockodo service (activity type) by its numeric service id (find ids with Get Services). Read-only and idempotent.',
     idempotent: true,
   },
@@ -34,7 +34,7 @@ export const aiUpdateService = createAction({
   description: 'Updates a service in Clockodo',
   audience: 'ai',
   outputSchema: clockodoOutputSchemas.service,
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you give on a Clockodo service identified by its numeric service id. Active takes "yes"/"no". Idempotent.',
     idempotent: true,
@@ -68,7 +68,7 @@ export const aiDeleteService = createAction({
   description: 'Deletes a service in Clockodo',
   audience: 'ai',
   outputSchema: clockodoOutputSchemas.deleted,
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Clockodo service by its numeric service id. The service must be inactive first (Update Service with active "no"). Not idempotent: a second call for the same id fails because the service is gone.',
     idempotent: false,

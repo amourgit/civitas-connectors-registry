@@ -13,7 +13,7 @@ export const getTimeline = createAction({
   description: 'List the posts in your Following timeline',
   audience: 'both',
   outputSchema: feedListOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the connected account\'s home timeline (posts and reposts from accounts it follows), newest first, with cursor pagination. Use Get User\'s Posts for one account or Search Posts for a query. Read-only and idempotent.',
     idempotent: true,

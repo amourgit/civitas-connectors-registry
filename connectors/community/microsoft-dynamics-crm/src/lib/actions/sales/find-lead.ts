@@ -12,7 +12,7 @@ export const findLeadAction = createAction({
   displayName: 'Find Lead',
   description: 'Finds leads by email, name, company or topic. Returns the most recently modified match first.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up Dynamics 365 leads by email, name, company or topic (exact or contains). Read-only and safe to retry.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const getMeeting = createAction({
   displayName: 'Get Meeting',
   description: 'Get meeting details by ID',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Retrieves the metadata for a single tl;dv meeting by its id, including name, date, duration, organizer, invitees, and the meeting URL. Use when you already have a meeting id and need its details. Read-only and idempotent.',
     idempotent: true,
   },

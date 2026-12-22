@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { httpClient } from '@civitas/connector-common';
-import { AppConnectionType, AppConnectionValueForAuthProperty, createMockActionContext } from '@civitas/connector-sdk';
+import { CredentialType, CredentialValueForAuthProperty, createMockActionContext } from '@civitas/connector-sdk';
 import { aiListProductsAction } from '../src/lib/actions/ai/list-products';
 import { findProductsAction } from '../src/lib/actions/find-products';
 import { sallaAuth } from '../src/lib/auth';
 import { productSummaryKeys } from '../src/lib/common/output-schemas';
 
-const AUTH: AppConnectionValueForAuthProperty<typeof sallaAuth> = {
-  type: AppConnectionType.OAUTH2,
+const AUTH: CredentialValueForAuthProperty<typeof sallaAuth> = {
+  type: CredentialType.OAUTH2,
   access_token: 'token',
   client_id: 'client',
   client_secret: 'secret',

@@ -11,7 +11,7 @@ export const deleteDatabaseRecord = createAction({
 	displayName: 'Delete Database Record',
 	description: 'Deletes an existing database record.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one record from a Softr table by its record ID (from Find Records or the trigger). This cannot be undone. A second call fails with not found.',
 		idempotent: false,

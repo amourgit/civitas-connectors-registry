@@ -13,7 +13,7 @@ export const listAudiencesAction = createAction({
   description: 'List the audiences (subscriber lists) of the workspace.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Emailit audiences (subscriber lists) newest first with id, name, subscriber count and plan usage, one page at a time {items, count, page, hasMore, totalRecords}. Use the id with the subscriber actions. Read-only; needs a Full Access key.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const createAudienceGroup = createAction({
   displayName: 'Create An Audience Group',
   description: 'Creates an audience group in the selected audience.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new static group in a Tarvent audience (name up to 100 characters, optional description up to 255), optionally public so it appears as a question on forms. Use to set up a segment before assigning contacts. Returns the new group with its ID. Not idempotent: each call creates another group, even with the same name.',
     idempotent: false,

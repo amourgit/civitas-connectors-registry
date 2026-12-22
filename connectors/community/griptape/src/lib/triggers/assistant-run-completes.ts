@@ -2,7 +2,7 @@ import {
   createTrigger,
   TriggerStrategy,
   StaticPropsValue,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -19,7 +19,7 @@ const props = {
   assistant_id: assistantIdDropdown,
 };
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof griptapeAuth>, StaticPropsValue<typeof props>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof griptapeAuth>, StaticPropsValue<typeof props>> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ propsValue, auth, lastFetchEpochMS }) => {
     const { assistant_id } = propsValue;
@@ -56,7 +56,7 @@ export const assistantRunCompletes = createTrigger({
   displayName: 'Assistant Run Completes',
   description:
     'Trigger when an assistant run is completed (succeeded, failed, or cancelled)',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a run for the selected Griptape Cloud assistant reaches any terminal state, including SUCCEEDED, FAILED, ERROR, or CANCELLED. Polls for newly completed runs; use when you need to react to a finished assistant run regardless of whether it succeeded.',
   },

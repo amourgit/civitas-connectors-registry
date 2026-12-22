@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
 const nameOf = (value: unknown): string | undefined => {
@@ -8,7 +8,7 @@ const nameOf = (value: unknown): string | undefined => {
   return undefined;
 };
 
-export const slackOAuth2Auth = PieceAuth.OAuth2({
+export const slackOAuth2Auth = ConnectorAuth.OAuth2({
   description:
     'Authenticate via a Slack OAuth flow.',
   authUrl:
@@ -79,17 +79,17 @@ export const slackOAuth2Auth = PieceAuth.OAuth2({
   ],
 });
 
-const slackCustomAuth = PieceAuth.CustomAuth({
+const slackCustomAuth = ConnectorAuth.CustomAuth({
   displayName: 'Bot Token',
   description: 'Authenticate using a Slack bot token (and optional user token).',
   required: true,
   props: {
-    botToken: PieceAuth.SecretText({
+    botToken: ConnectorAuth.SecretText({
       displayName: 'Bot Token',
       description: 'The bot token for your Slack app (starts with xoxb-)',
       required: true,
     }),
-    userToken: PieceAuth.SecretText({
+    userToken: ConnectorAuth.SecretText({
       displayName: 'User Token',
       description: 'Optional user token for actions that require user-level access (starts with xoxp-)',
       required: false,

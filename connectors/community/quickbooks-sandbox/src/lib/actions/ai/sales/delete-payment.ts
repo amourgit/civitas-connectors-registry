@@ -12,7 +12,7 @@ export const deletePaymentAction = createAction({
 	description: 'Permanently deletes a payment.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one payment and unapplies it from its invoices; it cannot be restored. Use Void Payment instead to keep the record. Get the id from List Payments.',
 		idempotent: false,

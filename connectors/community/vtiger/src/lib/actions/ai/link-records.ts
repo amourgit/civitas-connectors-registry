@@ -29,7 +29,7 @@ export const linkRecordsAction = createAction({
   description: 'Adds a record to a related list of another record.',
   classification: 'WRITE',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Links two existing records through a relation, e.g. adds a Contact to an Account or a Document to a Ticket. Take the relation label from List Relation Types for the source module. Linking a pair that is already linked succeeds and changes nothing.',
     idempotent: true,

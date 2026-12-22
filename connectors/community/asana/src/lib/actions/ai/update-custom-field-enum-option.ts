@@ -10,7 +10,7 @@ export const asanaUpdateCustomFieldEnumOptionAction = createAction({
   displayName: 'Update Custom Field Enum Option',
   description: 'Rename, recolor, disable or re-enable an option of an Asana select custom field (paid Asana plans only).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates only the option fields you set (name, color, enabled) and returns the option. Setting Enabled to No retires the option: it can no longer be picked, but tasks that already have it keep the value; options can never be deleted. A select field must keep at least one enabled option. Change the order with Reorder Custom Field Enum Option. Needs a paid Asana plan. Setting the same values again converges, so it is safe to retry.',
     idempotent: true,

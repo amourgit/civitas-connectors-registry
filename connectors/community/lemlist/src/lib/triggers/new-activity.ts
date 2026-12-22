@@ -14,7 +14,7 @@ export const newActivity = createTrigger({
   classification: 'READ',
   displayName: 'New Activity',
   description: 'Triggers for each new activity, optionally only some event types or one campaign.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per lemlist activity delivered by webhook (emails sent, opened, clicked, replied, bounced, interest changes, LinkedIn steps, unsubscribes...), optionally only for chosen event types or one campaign. Deliveries are checked against a secret created with the webhook and duplicates are dropped by activity ID. Payload is the activity record.',
   },

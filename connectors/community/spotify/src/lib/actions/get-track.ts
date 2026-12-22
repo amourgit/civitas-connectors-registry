@@ -9,7 +9,7 @@ export default createAction({
   displayName: 'Get Track',
   description: 'Gets a track by its ID, URI or link',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Fetches one Spotify track (name, artists, album, duration, explicit flag, links) by its ID, spotify:track: URI or open.spotify.com link. Use it after Search or when a flow already has a track reference. Read-only and repeatable.",
     idempotent: true,
   },

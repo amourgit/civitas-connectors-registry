@@ -14,7 +14,7 @@ export const getIconSuggestionsAction = createAction({
   description: 'Searches the app icons that match a term.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the ids of Podio app icons that match a search term, to pick an icon for Create App or Update App.',
     idempotent: true,

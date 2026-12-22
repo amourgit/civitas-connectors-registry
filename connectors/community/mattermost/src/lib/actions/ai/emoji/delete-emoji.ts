@@ -12,7 +12,7 @@ export const deleteEmojiAction = createAction({
   description: 'Deletes a custom emoji.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a custom emoji; existing reactions with it stop rendering. Needs to be the emoji\'s creator or have manage_team / manage_system permission. Not idempotent: a second call fails because the emoji is gone.',
     idempotent: false,

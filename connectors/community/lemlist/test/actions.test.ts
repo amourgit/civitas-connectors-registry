@@ -263,11 +263,11 @@ describe('every action sends the documented request', () => {
 
 describe('metadata', () => {
   const actions = Object.values(lemlist.actions());
-  it('every action has classification, aiMetadata and an outputSchema', () => {
+  it('every action has classification, usageHints and an outputSchema', () => {
     for (const action of actions) {
       expect(action.classification, action.name).toBeDefined();
       if (action.name !== 'custom_api_call') {
-        expect(action.aiMetadata?.description, action.name).toBeTruthy();
+        expect(action.usageHints?.description, action.name).toBeTruthy();
         expect(action.outputSchema, action.name).toBeDefined();
       }
     }

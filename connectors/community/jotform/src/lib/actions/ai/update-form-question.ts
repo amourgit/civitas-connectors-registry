@@ -12,7 +12,7 @@ export const updateFormQuestion = createAction({
   displayName: 'Update Form Question',
   description: "Update one question's properties.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a single question from a key/value map of question properties, e.g. {"text":"Full Name","required":"Yes"}. Only the supplied keys change; every other property is left alone. Idempotent — setting the same value again is a no-op.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const gmailGetAttachmentAction = createAction({
   displayName: 'Get Attachment',
   description: 'Download an email attachment by message ID and attachment ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fetches one email attachment's raw bytes by message ID + attachment ID, returning a stored file plus size. Note: Get Message already returns each attachment's downloaded content directly, so prefer that; use this only when you separately hold a raw Gmail attachment ID (from the message payload parts) and need the bytes on their own. Get the message ID from Search Email. Idempotent: a read-only fetch that does not modify the mailbox.",
     idempotent: true,

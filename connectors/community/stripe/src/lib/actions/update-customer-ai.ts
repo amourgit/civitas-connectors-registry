@@ -14,7 +14,7 @@ export const stripeUpdateCustomerAi = createAction({
   displayName: 'Update Customer (Agent)',
   description: 'Modify an existing Stripe customer.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates fields on an existing Stripe customer (email, name, description, phone, address); only the fields you supply change. Use to correct or enrich a customer record identified by its customer ID. Idempotent: repeating the same update yields the same final state.',
     idempotent: true,

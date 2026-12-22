@@ -12,7 +12,7 @@ export const listColumnsAction = createAction({
   displayName: 'List Columns',
   description: 'Lists the columns of a board with their IDs, types and settings.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the columns of a monday.com board with each column\'s ID, title, type, description and settings (e.g. status labels, dropdown options). Call this before writing column values to learn the column IDs and accepted labels; use Get Column Type Schema for the JSON shape of a type. Read-only and safe to retry.',
     idempotent: true,

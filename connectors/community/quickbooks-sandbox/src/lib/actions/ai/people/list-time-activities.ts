@@ -12,7 +12,7 @@ export const listTimeActivitiesAction = createAction({
 	description: 'Lists time activities, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists time activities one page at a time, with an optional QuickBooks query filter (e.g. "TxnDate >= \'2025-01-01\'") and sort. Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

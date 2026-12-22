@@ -11,7 +11,7 @@ export const slackDeleteMessageAiAction = createAction({
   displayName: 'Delete Message',
   description: 'Delete a message from a Slack channel by its timestamp.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently delete one message from a channel, identified by channel ID and the message timestamp (ts). Obtain the ts from Post Message, Search Messages, or Get Channel History. To revise the content instead of removing it, use Update Message. Requires a user token with rights to remove the message; not idempotent (re-deleting an already-gone message errors).',
     idempotent: false,

@@ -13,7 +13,7 @@ export const getExtractorUpgradeInfoAction = createAction({
 	description: 'Checks whether a newer version of an extractor is available.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Checks whether a newer catalog version of an extractor is available, and which version it is on now. Call before Upgrade Extractor. Get the id from List Extractors.',
 		idempotent: true,
 	},

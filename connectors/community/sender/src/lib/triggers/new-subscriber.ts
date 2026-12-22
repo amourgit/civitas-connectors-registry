@@ -13,7 +13,7 @@ export const newSubscriberTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Subscriber',
   description: 'Fires when a subscriber is added to the account or any group',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new subscriber is added anywhere in the connected Sender account (to any group or to the account directly), representing the new contact.',
   },
   type: TriggerStrategy.WEBHOOK,

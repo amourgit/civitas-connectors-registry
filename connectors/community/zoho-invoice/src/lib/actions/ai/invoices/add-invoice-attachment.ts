@@ -14,7 +14,7 @@ export const addInvoiceAttachmentAction = createAction({
 	description: 'Attaches a file to an invoice.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Uploads a file and attaches it to an invoice. Use Get Invoice Attachment to download it and Delete Invoice Attachment to remove it. Use List Invoices to find the ID. Not idempotent.',
 		idempotent: false,

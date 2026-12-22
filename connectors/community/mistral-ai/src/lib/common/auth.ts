@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
-const mistralDirectAuth = PieceAuth.SecretText({
+const mistralDirectAuth = ConnectorAuth.SecretText({
 	displayName: 'API Key',
 	description: `You can obtain your API key from the Mistral AI dashboard. Go to https://console.mistral.ai, generate an API key, and paste it here.`,
 	required: true,
@@ -30,7 +30,7 @@ const mistralDirectAuth = PieceAuth.SecretText({
 	},
 });
 
-const mistralCloudflareGatewayAuth = PieceAuth.CustomAuth({
+const mistralCloudflareGatewayAuth = ConnectorAuth.CustomAuth({
 	displayName: 'Cloudflare AI Gateway',
 	description:
 		'Route Mistral calls through your Cloudflare AI Gateway. Provide a Mistral API key (key-in-request mode) or leave it blank if your gateway has Mistral configured as a stored key (BYOK).',
@@ -46,12 +46,12 @@ const mistralCloudflareGatewayAuth = PieceAuth.CustomAuth({
 			description: 'The slug of your AI Gateway (visible on the gateway settings page).',
 			required: true,
 		}),
-		gatewayAuthToken: PieceAuth.SecretText({
+		gatewayAuthToken: ConnectorAuth.SecretText({
 			displayName: 'Gateway Auth Token',
 			description: 'Optional. Required only if your gateway has authentication enabled. Sent as cf-aig-authorization.',
 			required: false,
 		}),
-		mistralApiKey: PieceAuth.SecretText({
+		mistralApiKey: ConnectorAuth.SecretText({
 			displayName: 'Mistral API Key',
 			description:
 				'Optional. Provide your Mistral key for key-in-request mode. Leave blank if Cloudflare injects the key via stored credentials (BYOK).',

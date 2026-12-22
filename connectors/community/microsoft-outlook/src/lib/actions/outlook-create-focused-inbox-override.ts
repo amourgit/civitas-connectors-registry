@@ -11,7 +11,7 @@ export const outlookCreateFocusedInboxOverrideAction = createAction({
 	displayName: 'Create Focused Inbox Override',
 	description: 'Forces mail from a sender into the Focused or Other tab.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Pins future mail from one sender address to the Focused or the Other tab. Microsoft upserts by sender address: if an override already exists for that address, its classification is updated instead of a duplicate being created, and the stored display name is left untouched unless Sender Display Name is supplied. Idempotent for that reason. Use Update Focused Inbox Override when you already hold an override ID.',
 		idempotent: true,

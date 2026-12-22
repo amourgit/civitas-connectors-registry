@@ -12,7 +12,7 @@ export const saveBlogGalleryAction = createAction({
   displayName: 'Add Image to Blog Post Gallery',
   description: 'Adds an image to the gallery of a blog post.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one image (file or public URL) to the gallery of an existing Total CMS blog post. Optional alt text is saved on the new image. Each call adds another image, so retries add duplicates.',
     idempotent: false,

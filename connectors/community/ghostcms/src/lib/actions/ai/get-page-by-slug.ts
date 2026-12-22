@@ -13,7 +13,7 @@ export const ghostGetPageBySlug = createAction({
   displayName: 'Get Page by Slug',
   description: 'Get a page by its URL slug.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one static page by its slug, the last part of its URL, with its HTML body. Use Get Page when the ID is known.',
     idempotent: true,

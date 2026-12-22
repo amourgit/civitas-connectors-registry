@@ -13,7 +13,7 @@ export const deleteTagAction = createAction({
 	description: 'Deletes a tag.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a tag and removes it from every time entry that used it.',
 		idempotent: false,
 	},

@@ -1,6 +1,6 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
-export const MagicSlidesAuth = PieceAuth.CustomAuth({
+export const MagicSlidesAuth = ConnectorAuth.CustomAuth({
   
   description: `**Enter your MagicSlides Access ID (API key).**
 ---

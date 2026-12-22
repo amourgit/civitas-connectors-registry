@@ -12,7 +12,7 @@ export const getAppAction = createAction({
   description: 'Gets the latest definition of an app, with its configuration and fields.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the latest definition of one Podio app: its configuration, owner, rights and fields, including each field id and external id needed to create or filter items. The app id comes from List Apps, List Apps in Space or Get App by Labels.',
     idempotent: true,

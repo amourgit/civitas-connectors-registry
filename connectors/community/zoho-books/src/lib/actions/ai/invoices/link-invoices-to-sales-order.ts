@@ -16,7 +16,7 @@ export const linkInvoicesToSalesOrderAction = createAction({
   description: 'Associates existing invoices with their sales orders in Zoho Books.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Associates existing invoices with their matching sales orders. Needs sales orders enabled in Zoho Books. Invoices that could not be linked are listed in the errors of the response, with the reason.',
     idempotent: true,

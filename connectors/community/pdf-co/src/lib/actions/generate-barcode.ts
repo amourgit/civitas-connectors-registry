@@ -13,7 +13,7 @@ export const generateBarcode = createAction({
 	description: 'Create a QR code or barcode image for a value.',
 	audience: 'both',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Generates a QR code or barcode image (QR, DataMatrix, Code 128/39, PDF417, EAN-13, UPC-A) for a value and returns a temporary PNG link, optionally saving the file. Use Add Barcode to PDF to stamp one onto a document. Costs 7 credits per call. Not idempotent: each call creates a new image.',
 		idempotent: false,

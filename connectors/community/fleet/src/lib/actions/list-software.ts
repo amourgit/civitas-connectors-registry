@@ -11,7 +11,7 @@ export const listSoftwareAction = createAction({
   displayName: 'List Software',
   description: 'Lists software installed across your hosts, most widely installed first.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List software titles found on Fleet hosts with host counts, versions and CVE IDs, ordered by most hosts first, optionally searched by name. For software with known vulnerabilities (CVEs), use List Vulnerable Software instead. Read-only and safe to retry.',
     idempotent: true,

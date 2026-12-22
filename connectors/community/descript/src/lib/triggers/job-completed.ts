@@ -2,7 +2,7 @@ import {
   createTrigger,
   TriggerStrategy,
   Property,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -65,7 +65,7 @@ const SAMPLE_DATA: JobItem = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof descriptAuth>,
+  CredentialValueForAuthProperty<typeof descriptAuth>,
   TriggerProps
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -122,7 +122,7 @@ export const descriptJobCompletedTrigger = createTrigger({
   displayName: 'Job Completed',
   description:
     'Triggers when a Descript background job (import, agent edit, or publish) finishes.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a Descript background job reaches a terminal state (completed, failed, or cancelled), representing a finished import, agent edit, or publish job. Can be scoped to a single job type or left open to fire for any completed job type.',
   },
   props: {

@@ -12,7 +12,7 @@ export const domainStatisticsAction = createAction({
   displayName: 'Domain Statistics',
   description: 'Get click and link counts for a domain over a time period.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves aggregate click and link statistics for a whole Short.io domain over a preset period (today, last 7/30 days, this/last month) or a custom start/end date. Custom range requires both dates. Read-only and idempotent.',
     idempotent: true,

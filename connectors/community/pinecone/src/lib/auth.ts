@@ -1,7 +1,7 @@
-import { AppConnectionType, PieceAuth, Property, tryCatch } from '@civitas/connector-sdk';
+import { CredentialType, ConnectorAuth, Property, tryCatch } from '@civitas/connector-sdk';
 import { pineconeClient } from './common/client';
 
-export const pineconeAuth = PieceAuth.CustomAuth({
+export const pineconeAuth = ConnectorAuth.CustomAuth({
   description: 'Configure your Pinecone API key',
   required: true,
   props: {
@@ -13,7 +13,7 @@ export const pineconeAuth = PieceAuth.CustomAuth({
   },
   validate: async ({ auth }) => {
     const { error } = await tryCatch(() =>
-      pineconeClient.create({ auth: { type: AppConnectionType.CUSTOM_AUTH, props: auth } }).indexes.list(),
+      pineconeClient.create({ auth: { type: CredentialType.CUSTOM_AUTH, props: auth } }).indexes.list(),
     );
     if (error) {
       return {

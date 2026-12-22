@@ -10,7 +10,7 @@ export const driveListPermissions = createAction({
   displayName: 'List Permissions',
   description: 'List every permission on a Drive file or folder.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every permission (who has access and at what role) on a file or folder, with each permission\'s id, type, role, and email/domain. Use to audit sharing before granting or revoking; it is the resolver for the permissionId other sharing atomics need. Read-only.',
     idempotent: true,

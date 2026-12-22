@@ -1,4 +1,4 @@
-import { AppConnectionType, PropertyType } from '@civitas/connector-sdk';
+import { CredentialType, PropertyType } from '@civitas/connector-sdk';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { createMockActionContext } from '@civitas/connector-sdk';
 import { klaviyo } from '../src/index';
@@ -54,8 +54,8 @@ describe('klaviyo AI metadata', () => {
   test('every ai action has metadata, a class, an output schema and no Checkbox/Dropdown/dynamic props', () => {
     for (const action of klaviyoAiActions) {
       expect(action.audience).toBe('ai');
-      expect(action.aiMetadata?.description).toBeTruthy();
-      expect(typeof action.aiMetadata?.idempotent).toBe('boolean');
+      expect(action.usageHints?.description).toBeTruthy();
+      expect(typeof action.usageHints?.idempotent).toBe('boolean');
       expect(action.classification).toBeTruthy();
       expect(action.outputSchema).toBeDefined();
       for (const prop of Object.values(action.props)) {
@@ -68,16 +68,13 @@ describe('klaviyo AI metadata', () => {
     const byName = klaviyo.actions();
     expect(byName['unsubscribe_profile_ai'].classification).toBe('WRITE');
     expect(byName['delete_list'].classification).toBe('DESTRUCTIVE');
-    expect(byName['delete_list'].aiMetadata?.idempotent).toBe(false);
-    expect(byName['track_event'].aiMetadata?.idempotent).toBe(false);
+    expect(byName['delete_list'].usageHints?.idempotent).toBe(false);
+    expect(byName['track_event'].usageHints?.idempotent).toBe(false);
     expect(byName['list_events_ai'].classification).toBe('SEARCH');
     expect(byName['get_profile_ai'].classification).toBe('READ');
     expect(byName['get_list_ai'].classification).toBe('SEARCH');
   });
 
-  test('qa: minimumSupportedRelease is at least the 0.88.2 floor for ai atomics and Custom API Call', () => {
-    expect(klaviyo.minimumSupportedRelease).toBe('0.88.2');
-  });
 
   test('every non-custom action has an outputSchema', () => {
     for (const action of actions) {
@@ -92,7 +89,7 @@ describe('klaviyo AI metadata', () => {
     for (const name of referenced) {
       expect(displayNames.has(name), name).toBe(true);
     }
-    const prose = actions.map((action) => `${action.description} ${action.aiMetadata?.description ?? ''}`).join(' ');
+    const prose = actions.map((action) => `${action.description} ${action.usageHints?.description ?? ''}`).join(' ');
     for (const name of referenced) {
       expect(prose.includes(name), name).toBe(true);
     }
@@ -223,7 +220,7 @@ describe('klaviyo AI actions', () => {
 
   test('list metrics on an OAuth connection fails with the Private API Key message and calls nothing', async () => {
     const seen = stub({ replies: [{ status: 200, body: { data: [] } }] });
-    const oauth = { ...createMockActionContext({ propsValue: {} }), auth: { type: AppConnectionType.OAUTH2 as const, access_token: 'tok', data: {}, props: {} } };
+    const oauth = { ...createMockActionContext({ propsValue: {} }), auth: { type: CredentialType.OAUTH2 as const, access_token: 'tok', data: {}, props: {} } };
     await expect(listMetricsAi.run(oauth)).rejects.toThrow("This needs a Klaviyo Private API Key connection (OAuth connections don't have the metrics:read permission).");
     expect(seen).toHaveLength(0);
   });
@@ -245,7 +242,7 @@ describe('klaviyo AI actions', () => {
   });
 });
 
-const AUTH: { type: AppConnectionType.SECRET_TEXT; secret_text: string } = { type: AppConnectionType.SECRET_TEXT, secret_text: 'pk_test' };
+const AUTH: { type: CredentialType.SECRET_TEXT; secret_text: string } = { type: CredentialType.SECRET_TEXT, secret_text: 'pk_test' };
 
 type Reply = { status: number; body?: unknown };
 

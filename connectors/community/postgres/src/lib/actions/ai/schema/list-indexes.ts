@@ -11,7 +11,7 @@ export const listIndexes = createAction({
   description: 'Lists the indexes on a table.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every index on a table with its key columns, method (btree, gin, ...), whether it is unique or the primary key, and its full CREATE INDEX definition. Use to learn which columns lookups and filters are fast on, and which unique keys Upsert Row can use as conflict columns. Table names come from Get Tables. Read-only.',
     idempotent: true,
   },

@@ -10,7 +10,7 @@ export const timeoutUser = createAction({
   description: 'Temporarily ban a user from a channel\'s chat.',
   classification: 'DESTRUCTIVE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Time out a user in a Twitch channel\'s chat for duration seconds (1 to 1209600 = 14 days; default channel: the connected account). Requires moderator:manage:banned_users; the connected account acts as the moderator and must have moderator rights. Repeating replaces the current timeout; a permanently banned user cannot be timed out. Returns broadcaster_id, moderator_id, user_id, created_at and end_time. Not idempotent: end_time moves on each call. This takes away the user\'s access or role; confirm with the user before calling it.',
     idempotent: false,

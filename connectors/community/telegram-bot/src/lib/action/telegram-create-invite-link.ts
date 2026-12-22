@@ -11,7 +11,7 @@ export const telegramCreateInviteLink = createAction({
   displayName: 'Create Invite Link',
   description: 'Create a new invite link for a Telegram chat.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new invite link for a chat by chat_id (a numeric id or @channelusername the bot can reach), optionally with a name, expiry, member limit, or join-request approval. Use to generate a shareable join link; the bot must be an administrator with invite rights. Not idempotent: each call mints a distinct new link (it does not reuse or revoke prior links).',
     idempotent: false,

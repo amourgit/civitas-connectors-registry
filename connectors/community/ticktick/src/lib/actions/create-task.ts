@@ -20,7 +20,7 @@ export const createTaskAction = createAction({
 	displayName: 'Create Task',
 	description: 'Creates a new task in a list.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new task in a TickTick list, with optional content, checklist description, start/due dates, and priority. Use to add a to-do item. Requires the target list (project) ID and a task title. Not idempotent: each call creates a separate task even with identical input.',
 		idempotent: false,

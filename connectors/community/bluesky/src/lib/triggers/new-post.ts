@@ -15,7 +15,7 @@ export const newPost = createTrigger({
   classification: 'READ',
   displayName: 'New Post Matching Search',
   description: 'Triggers when posts match your search criteria',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new public Bluesky post matches a configured search query (keywords, hashtags, or mentions), with optional language filter and "only with images/videos" filters; each event represents one newly indexed matching post. With Most Popular sorting only the first page of top results is checked.',
   },
@@ -122,11 +122,11 @@ export const newPost = createTrigger({
       auth: context.auth.props,
       action: 'search posts',
       fn: (agent) =>
-        blueskyPolling.onEnable({ store: context.store, storeKey: STORE_KEY, fetchPage: searchPage({ agent, config }), isRepublish: context.isRepublish }),
+        blueskyPolling.onEnable({ store: context.store, storeKey: STORE_KEY, fetchPage: searchPage({ agent, config }), isResubscribe: context.isResubscribe }),
     });
   },
   async onDisable(context) {
-    await blueskyPolling.onDisable({ store: context.store, storeKey: STORE_KEY, isRepublish: context.isRepublish });
+    await blueskyPolling.onDisable({ store: context.store, storeKey: STORE_KEY, isResubscribe: context.isResubscribe });
   },
   async run(context) {
     const config = searchConfig(context.propsValue);

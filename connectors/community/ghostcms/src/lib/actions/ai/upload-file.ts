@@ -13,7 +13,7 @@ export const ghostUploadFile = createAction({
   displayName: 'Upload File',
   description: 'Upload a downloadable file (PDF, ZIP, CSV and more) to Ghost and get its URL.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a file such as a PDF, ZIP, CSV, DOCX or EPUB to Ghost and returns its public URL, to link from a post as a file card or download. Ghost only accepts known extensions; zip anything else. Use Upload Image or Upload Media for pictures, video and audio. Each call stores a new file.',
     idempotent: false,

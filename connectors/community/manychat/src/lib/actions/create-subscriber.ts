@@ -11,7 +11,7 @@ export const createSubscriberAction = createAction({
 	displayName: 'Create Subscriber',
 	description: 'Creates a subscriber from a phone number, WhatsApp number or email.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new Manychat subscriber from contact details such as name, email, phone, or WhatsApp phone. Use when onboarding a new contact into Manychat. At least one of phone, email, or WhatsApp phone must be provided. ManyChat decides the opt-in and consent rules; its error is shown as is. Not idempotent: each call creates another subscriber.',
 		idempotent: false,

@@ -36,7 +36,7 @@ export const listRelationTypesAction = createAction({
   description: 'Lists the related lists (relations) a Vtiger module has.',
   classification: 'SEARCH',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the relations of a Vtiger module (e.g. Accounts to Contacts, Potentials, Documents) with their labels and related modules. Call it to get the relation label (relationLabel, not translatedLabel) and related module that Link Records, List Related Records and Query Related Records need.',
     idempotent: true,

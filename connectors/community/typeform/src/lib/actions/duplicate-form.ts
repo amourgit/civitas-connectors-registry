@@ -11,7 +11,7 @@ export const duplicateFormAction = createAction({
   displayName: 'Duplicate Form',
   description: 'Creates a copy of an existing form.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a copy of a Typeform form with the same questions, screens, logic, settings and theme, optionally with a new title and in another workspace. Responses, translations and webhooks are not copied. Returns the new form. Each call creates another copy.',
     idempotent: false,

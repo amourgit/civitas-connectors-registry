@@ -12,7 +12,7 @@ export const listAttachmentsAction = createAction({
   displayName: 'List Attachments',
   description: 'Lists all attachments on a specific issue with metadata (name, size, type).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the attachments on an issue, given its ID, with metadata (name, size, content type, author), up to Limit (default 50). Use to find attachment IDs for Download Attachment or Delete Attachment. Read-only and idempotent.',
     idempotent: true,

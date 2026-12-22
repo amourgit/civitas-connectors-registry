@@ -11,7 +11,7 @@ export const getClickupList = createAction({
   classification: 'READ',
   description: 'Get one ClickUp list by its ID.',
   audience: 'human',
-  aiMetadata: { description: 'Read-only: fetch the details of a single ClickUp list by its list ID. Use when you already know the list ID; does not modify anything and is safe to call repeatedly.', idempotent: true },
+  usageHints: { description: 'Read-only: fetch the details of a single ClickUp list by its list ID. Use when you already know the list ID; does not modify anything and is safe to call repeatedly.', idempotent: true },
   displayName: 'Get List',
   props: {
     list_id: Property.ShortText({

@@ -11,7 +11,7 @@ export const newReviewTrigger = createTrigger({
   displayName: 'New Review',
   description: 'Triggers when a customer adds a review in the Salla store.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each new review added in the connected Salla store (Salla event review.added). One payload is the review: type, star rating, text, the customer, the product (ID and name) and the order it came from. Salla does not send a review ID.',
   },

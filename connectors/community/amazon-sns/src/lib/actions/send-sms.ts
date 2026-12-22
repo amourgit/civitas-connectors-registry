@@ -38,7 +38,7 @@ export const sendSmsAction = createAction({
   displayName: 'Send SMS',
   description: 'Sends a text message directly to a phone number through Amazon SNS.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends one SMS directly to a phone number (E.164, e.g. +14155550123) without a topic. New AWS accounts are in the SMS sandbox and can only text verified numbers, and the default monthly SMS spend limit is 1 USD; sends past it fail. Transactional is for critical messages such as one-time codes, Promotional for marketing. Not idempotent: every call sends and bills a new SMS. To notify all subscribers of a topic use Send Message instead.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const senderGetTransactionalCampaignAction = createAction({
 	description: 'Gets a transactional campaign by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one transactional campaign by ID: subject, sender, editor type, HTML and send stats.',
 		idempotent: true,

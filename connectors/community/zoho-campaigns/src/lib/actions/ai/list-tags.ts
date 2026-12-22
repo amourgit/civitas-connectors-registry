@@ -15,7 +15,7 @@ export const listTagsAction = createAction({
 	description: 'Lists every contact tag with its description and contact count.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every contact tag in the account with its tag ID, name, description, color, owner and how many contacts carry it. Tag actions identify tags by name. Returns an empty tags list when the account has no tags.',
 		idempotent: true,

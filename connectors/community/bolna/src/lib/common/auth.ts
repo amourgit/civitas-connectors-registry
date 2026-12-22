@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { makeRequest } from './client';
 
-export const bolnaaiAuth = PieceAuth.SecretText({
+export const bolnaaiAuth = ConnectorAuth.SecretText({
   displayName: 'Bolna AI API Key',
   description: `
 To get your API Key:

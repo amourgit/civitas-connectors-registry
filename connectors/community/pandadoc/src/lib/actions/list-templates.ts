@@ -11,7 +11,7 @@ export const listTemplates = createAction({
   displayName: 'List Templates',
   description: 'Lists or searches templates.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'List PandaDoc templates, optionally filtered by name text, tag or folder ID. Returns template IDs to use with Create Document from Template and Get Template Details. Up to 100 per page. Read-only.',
     idempotent: true,
   },

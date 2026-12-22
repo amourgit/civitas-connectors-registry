@@ -13,7 +13,7 @@ export const createDealAction = createAction({
 	displayName: 'Create Deal',
 	description: 'Creates a deal in a pipeline stage for a contact or an account.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a deal in a pipeline stage. Each call creates a deal.',
 		idempotent: false,
 	},

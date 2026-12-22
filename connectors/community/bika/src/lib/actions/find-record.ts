@@ -11,7 +11,7 @@ export const findRecordAction = createAction({
   displayName: 'Get Record',
   description: 'Gets a record from a Bika database by its ID.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one Bika.ai record by its record ID from a database picked from dropdowns. Use Find Records to search by field values instead. Read-only.',
     idempotent: true,

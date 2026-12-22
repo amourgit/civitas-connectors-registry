@@ -18,7 +18,7 @@ export const createAssociationsAction = createAction({
 	displayName: 'Create Associations',
 	description: 'Links a record to one or more other records.',
 	audience: 'both',
-	aiMetadata: { description: 'Link one source HubSpot object (e.g. a company) to one or more target objects using a specific association type, batching the targets. Re-running with the same inputs re-applies the same association without creating duplicates. Use Remove Associations to undo a link.', idempotent: true },
+	usageHints: { description: 'Link one source HubSpot object (e.g. a company) to one or more target objects using a specific association type, batching the targets. Re-running with the same inputs re-applies the same association without creating duplicates. Use Remove Associations to undo a link.', idempotent: true },
 	outputSchema: createAssociationsOutputSchema,
 	propertyGroups: [
 		{

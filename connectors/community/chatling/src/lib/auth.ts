@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { makeRequest } from './common';
 
@@ -12,7 +12,7 @@ To obtain your API key:
 5. Copy the key (it's only shown once)
 `;
 
-export const chatlingAuth = PieceAuth.SecretText({
+export const chatlingAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: markdownDescription,
   required: true,

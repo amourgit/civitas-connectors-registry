@@ -14,7 +14,7 @@ export const listUserTeamChannelsAction = createAction({
   description: 'Lists the channels a user belongs to in a team.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns every channel a user is a member of in one team, including private channels and direct and group messages; pass "me" for the connected account. Across all teams use List User Channels.',
     idempotent: true,

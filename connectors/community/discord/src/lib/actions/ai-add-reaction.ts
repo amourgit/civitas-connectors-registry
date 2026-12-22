@@ -14,7 +14,7 @@ export const discordAddReaction = createAction({
   displayName: 'Add Reaction',
   description: "Add the bot's reaction emoji to a message.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Adds the bot's reaction to a message by channel ID, message ID, and emoji (PUT /channels/{channel_id}/messages/{message_id}/reactions/{emoji}/@me). For a standard emoji pass the unicode character (e.g. \"👍\"); for a custom emoji pass name:id (e.g. \"partyblob:12345\"), resolved via List Emojis. Idempotent: re-adding the same reaction is a no-op.",
     idempotent: true,

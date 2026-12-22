@@ -13,7 +13,7 @@ export const getExpenseAction = createAction({
 	description: 'Gets one expense by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one expense by ID: date, amount, category, customer, project, tax, billable status and receipt. Use List Expenses to find the ID.',
 		idempotent: true,

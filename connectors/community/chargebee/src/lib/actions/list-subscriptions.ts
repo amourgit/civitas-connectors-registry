@@ -20,7 +20,7 @@ export const listSubscriptions = createAction({
   description:
     'Find Chargebee subscriptions by customer, status or item price, one page at a time.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Chargebee subscriptions, optionally filtered by exact customer ID, status, and one or more item price IDs (comma-separated). Each item holds subscription and customer. Use to find the subscription ID to get, cancel or reactivate. Returns one page of up to Limit results (1-100, default 25) plus next_offset; pass next_offset back as Offset for the next page, and stop when it is null. Read-only and idempotent.',
     idempotent: true,

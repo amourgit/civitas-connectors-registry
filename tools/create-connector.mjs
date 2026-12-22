@@ -57,9 +57,9 @@ export default defineConfig({
 })
 `)
 // L'authentification vit dans lib/auth.ts : jamais d'import depuis index.ts (évite les dépendances circulaires).
-write('src/lib/auth.ts', `import { PieceAuth } from '@civitas/connector-sdk'
+write('src/lib/auth.ts', `import { ConnectorAuth } from '@civitas/connector-sdk'
 
-export const ${camel}Auth = PieceAuth.SecretText({
+export const ${camel}Auth = ConnectorAuth.SecretText({
   displayName: 'Clé API',
   description: 'Clé API du service ${display}.',
   required: true,
@@ -94,18 +94,18 @@ export const ping = createAction({
   },
 })
 `)
-write('src/index.ts', `import { createPiece, PieceCategory } from '@civitas/connector-sdk'
+write('src/index.ts', `import { createConnector, ConnectorCategory } from '@civitas/connector-sdk'
 import { ping } from './lib/actions/ping'
 import { ${camel}Auth } from './lib/auth'
 
 export { ${camel}Auth }
 
-export const ${camel} = createPiece({
+export const ${camel} = createConnector({
   displayName: '${display}',
   description: 'Connecteur ${display}.',
   auth: ${camel}Auth,
   logoUrl: 'https://cdn.activepieces.com/pieces/${name}.png',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   authors: [],
   actions: [ping],
   triggers: [],

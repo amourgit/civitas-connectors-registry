@@ -12,7 +12,7 @@ export const getDeal = createAction({
   description: 'Get a deal by its ID',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Freshsales deal by numeric ID, including amount, pipeline, stage and owner IDs. Fails with a not-found error if the ID does not exist. Use Search Records to find a deal ID by name.',
     idempotent: true,

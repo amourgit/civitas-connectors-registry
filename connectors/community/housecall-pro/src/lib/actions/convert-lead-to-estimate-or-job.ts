@@ -9,7 +9,7 @@ export const convertLeadToEstimateOrJob = createAction({
   displayName: "Convert Lead to Estimate or Job",
   description: "Converts a lead into an estimate or job.",
   audience: 'both',
-  aiMetadata: { description: "Convert an existing Housecall Pro lead (by lead ID) into either an estimate or a job, selected via the type field ('estimate' or 'job'). Not idempotent: each call performs a fresh conversion that creates a new estimate or job record.", idempotent: false },
+  usageHints: { description: "Convert an existing Housecall Pro lead (by lead ID) into either an estimate or a job, selected via the type field ('estimate' or 'job'). Not idempotent: each call performs a fresh conversion that creates a new estimate or job record.", idempotent: false },
   props: {
     id: Property.ShortText({
       displayName: "Lead ID",

@@ -13,7 +13,7 @@ export const senderGetCampaignAction = createAction({
 	description: 'Gets an email campaign by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one email campaign by ID: subject, sender, status, schedule, content and open, click and bounce counts.',
 		idempotent: true,

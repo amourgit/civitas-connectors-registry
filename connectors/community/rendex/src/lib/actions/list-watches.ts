@@ -18,7 +18,7 @@ export const listWatches = createAction({
   displayName: 'List Watches',
   description: 'List your website change watches, one page at a time.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists your Rendex watches (monitored pages) with their id, URL, name, status and schedule, one page at a time; filter by active or paused. Returns nextCursor and hasMore: pass nextCursor back as Cursor to read the next page. Use it to find the Watch ID for Get Watch, Update Watch, Run Watch Check Now, List Watch Runs or Delete Watch. Read-only and safe to retry.',
     idempotent: true,

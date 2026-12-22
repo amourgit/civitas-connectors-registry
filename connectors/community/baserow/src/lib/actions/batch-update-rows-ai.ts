@@ -12,7 +12,7 @@ export const batchUpdateRowsAiAction = createAction({
   displayName: 'Batch Update Rows',
   description: 'Updates up to 200 rows in one request.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates up to 200 existing Baserow rows in one request; each object needs the row "id" plus only the fields to change, and omitted fields are left as they are. Use for bulk edits instead of repeated Update Row calls. Idempotent — repeating the same values converges on the same state.',
     idempotent: true,

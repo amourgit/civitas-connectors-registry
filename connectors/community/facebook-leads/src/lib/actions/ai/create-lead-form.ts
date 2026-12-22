@@ -13,7 +13,7 @@ export const createLeadFormAction = createAction({
 	description: 'Creates a lead form on a Facebook Page.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a lead form (instant form) on a Facebook Page and returns its ID. A published form cannot be edited or deleted afterwards, only archived with Update Lead Form Status. The Page must have accepted the Lead Ads terms.',
 		idempotent: false,

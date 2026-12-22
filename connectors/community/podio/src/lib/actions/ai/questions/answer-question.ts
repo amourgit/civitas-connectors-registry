@@ -11,7 +11,7 @@ export const answerQuestionAction = createAction({
   description: 'Answers a question on a status or comment by picking one of its options.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Answers one Podio question (a poll on a status update or comment) for the connected user by picking one of its options. The question id and option ids come from the questions on Get Status or Get Comment.',
     idempotent: false,

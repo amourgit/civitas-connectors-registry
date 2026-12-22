@@ -109,7 +109,7 @@ export const mailChimpNewCustomerTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Customer',
   description: 'Fires when a new customer is added to this audience',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new e-commerce customer is added to a connected Mailchimp store. The event carries the customer id, email, name, and store/order context.',
   },
   type: TriggerStrategy.WEBHOOK,

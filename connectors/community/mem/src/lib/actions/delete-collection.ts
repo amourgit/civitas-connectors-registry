@@ -11,7 +11,7 @@ export const deleteCollectionAction = createAction({
   displayName: 'Delete Collection',
   description: 'Permanently delete a collection. Its notes are not deleted.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a Mem collection by ID. The notes in it are kept. Destructive but idempotent: repeating the call with the same ID also returns success and leaves the collection deleted.',
     idempotent: true,
   },

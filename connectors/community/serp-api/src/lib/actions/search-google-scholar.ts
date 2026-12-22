@@ -11,7 +11,7 @@ export const searchGoogleScholar = createAction({
   displayName: 'Search Google Scholar',
   description: 'Search academic papers and citations on Google Scholar for a query.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Google Scholar for academic papers, scholarly articles, and citations matching a query. Use to research literature, find citations, or gather academic sources. Restrict by publication year with `as_ylo`/`as_yhi`.',
     idempotent: true,

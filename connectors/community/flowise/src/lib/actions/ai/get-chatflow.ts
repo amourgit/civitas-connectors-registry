@@ -13,7 +13,7 @@ export const getChatflowAction = createAction({
 	description: 'Gets one chatflow by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one chatflow by ID, including its `flowData` graph (nodes and edges as a JSON string) and its chatbot and API config. Use the `flowData` with Create Chatflow to copy a flow.',
 		idempotent: true,

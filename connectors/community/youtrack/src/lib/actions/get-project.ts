@@ -13,7 +13,7 @@ export const getProjectAction = createAction({
   displayName: 'Get Project',
   description: 'Gets a project with its leader, team and time tracking settings (work types).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read one YouTrack project by its ID (like "0-5"): name, short name, leader, team, and time tracking settings including the work item types (IDs usable as the Work Type of Log Work on Issue). Read-only and idempotent.',
     idempotent: true,

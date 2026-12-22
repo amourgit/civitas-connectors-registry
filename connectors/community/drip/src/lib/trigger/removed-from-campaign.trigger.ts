@@ -14,7 +14,7 @@ export const dripRemovedFromCampaignEvent = createTrigger({
   classification: 'READ',
   displayName: 'Removed from Email Series',
   description: 'Triggers when a subscriber is removed from an Email Series.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a subscriber is removed from an Email Series Campaign in the selected Drip account (Drip event subscriber.removed_from_campaign), optionally only for one campaign; data.properties has campaign_id and campaign_name.',
   },
   props: {

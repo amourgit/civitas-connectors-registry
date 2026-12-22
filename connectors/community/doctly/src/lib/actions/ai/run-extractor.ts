@@ -14,7 +14,7 @@ export const runExtractorAction = createAction({
 	description: 'Starts running an extractor on a document.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Starts running an extractor on a PDF, DOCX or image to pull out structured data; returns the new document id and its status right away. Poll Get Document with that id until status is COMPLETED to read the extracted data. Takes the extractor\'s slug from List Extractors. Spends credits; each call creates a new document.',
 		idempotent: false,

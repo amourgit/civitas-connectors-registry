@@ -16,7 +16,7 @@ export const listCommitsAction = createAction({
   description: 'Lists the commits of a branch, tag or path, newest first.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists commits in a GitLab repository, newest first, optionally limited to a branch or tag, a file path, an author and a date range. Defaults to the default branch. Returns one page plus nextPage/hasMore.',
     idempotent: true,

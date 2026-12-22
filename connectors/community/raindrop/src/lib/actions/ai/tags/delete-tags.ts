@@ -15,7 +15,7 @@ export const raindropDeleteTagsAction = createAction({
   description: 'Removes tags from every bookmark that has them.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the given tags from all bookmarks that carry them, everywhere or only within one collection; the bookmarks themselves stay. Tag names come from List Tags. Cannot be undone, but repeating the call changes nothing more.',
     idempotent: true,

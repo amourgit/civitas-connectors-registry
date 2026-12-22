@@ -8,7 +8,7 @@ import {
 	QueryParams,
 } from '@civitas/connector-common';
 import {
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	StaticPropsValue,
 	TriggerStrategy,
 	createTrigger,
@@ -23,7 +23,7 @@ const props = {
 	tid: tableIdDropdown,
 };
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof NinoxAuth>, StaticPropsValue<typeof props>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof NinoxAuth>, StaticPropsValue<typeof props>> = {
 	strategy: DedupeStrategy.LAST_ITEM,
 	async items({ auth, propsValue, lastItemId }) {
 		const { teamid, dbid, tid } = propsValue;
@@ -56,7 +56,7 @@ export const newRecord = createTrigger({
 	name: 'newRecord',
 	displayName: 'New Record',
 	description: 'Triggers when a new record is created in a table.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new record is added to the selected Ninox table (team, database, and table), polling for records created since the last seen one. Represents a newly created row.',
 	},
 	props,

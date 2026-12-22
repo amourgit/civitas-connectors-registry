@@ -10,7 +10,7 @@ export const removeGroupMembersAction = createAction({
   displayName: 'Remove Group Members',
   description: 'Removes users from a Discourse group.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Remove users (by username) from a Discourse group by numeric group ID, which takes away the access the group grants. Needs group owner or admin rights; only call on an explicit request. Users who were not members come back in skipped_usernames, so retries are safe.',
     idempotent: true,

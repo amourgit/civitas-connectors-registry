@@ -12,7 +12,7 @@ export const newOrUpdatedAccountTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New or Updated Account',
 	description: 'Triggers when an account is created or its details change.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when an account (CRM organization/company) is created or when an existing account is updated, covering both add and update events. The payload identifies the event and, for updates, the changed fields.',
 	},
 	outputSchema: accountTriggerOutputSchema,

@@ -13,7 +13,7 @@ export const biginUpdateContactAi = createAction({
   description: 'Update an existing contact in Bigin.',
   audience: 'ai',
   outputSchema: biginOutputSchemas.aiUpdateResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing Bigin contact by id. Only the fields you provide are changed; omitted fields keep their values. Tags are added to the existing tags of the record (it reads the record first), never replacing them. Idempotent: repeating the same update leaves the contact in the same state. Returns the saved record.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const listEstimateTemplatesAction = createAction({
 	description: 'Lists the PDF templates available for estimates.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the PDF templates available for estimates with their template_id, for Set Estimate Template and the Template ID of Create Estimate.',
 		idempotent: true,

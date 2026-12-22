@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { BASE_URL, extractApiKey } from './common/props';
 
-export const bookedinAuth = PieceAuth.SecretText({
+export const bookedinAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: `To connect your Bookedin account, please follow these steps to retrieve your API Key:

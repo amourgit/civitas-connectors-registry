@@ -10,7 +10,7 @@ export const assignUnassignConversation = createAction({
   displayName: 'Assign/Unassign Conversation',
   description: 'Assign a conversation to a teammate or remove assignment.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Set or clear the assignee of a Front conversation: provide a teammate ID to assign it, or leave the assignee empty to unassign. Use for routing or ownership changes. Idempotent: assigning to the same teammate (or leaving unassigned) does not change the result.',
     idempotent: true,

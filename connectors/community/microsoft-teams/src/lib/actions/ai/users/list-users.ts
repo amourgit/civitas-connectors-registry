@@ -16,7 +16,7 @@ export const listUsers = createAction({
   description: 'Lists users in the organization, one page at a time.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the organization's users with each user ID, display name, mail and user principal name, one page at a time; pass @odata.nextLink back as Next Page Link for the next page. Use Filter to find someone, for example startswith(displayName,'Ann') or mail eq 'ann@contoso.com'.",
     idempotent: true,

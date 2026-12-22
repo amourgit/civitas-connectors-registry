@@ -14,7 +14,7 @@ export const getInvoiceAttachmentAction = createAction({
   description: 'Downloads the file attached to an invoice in Zoho Books.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads the file attached to an invoice (the last one added with Add Invoice Attachment) and returns it as a file. Use Get Invoice Document for a specific document by document_id.',
     idempotent: true,

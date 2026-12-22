@@ -11,7 +11,7 @@ export const listContacts = createAction({
   displayName: 'List Contacts',
   description: 'Lists contacts, with optional search, status, owner and assignee filters.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'List NinjaPipe contacts one page at a time, or every page with Return All (capped at 5,000), filtered by search text, status, owner or assignee. Read-only.',
     idempotent: true,
   },

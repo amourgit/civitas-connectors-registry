@@ -12,7 +12,7 @@ export const notionFindDatabaseItem = createAction({
   description:
     'Finds rows in a Notion database matching a raw Notion filter object, returning the first match and all matches.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds rows in a database matching a Notion filter object and returns the matches (plus the first match for convenience). Use to look up existing records by field value before reading or updating them; for large result sets or pure listing use notion_query_database. Call notion_get_database FIRST to learn property names and types the filter must reference. Read-only and safe to retry.',
     idempotent: true,

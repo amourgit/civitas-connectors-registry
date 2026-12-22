@@ -1,8 +1,8 @@
 import {
-  createPiece,
-  PieceAuth,
+  createConnector,
+  ConnectorAuth,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { makeCallAction } from './lib/actions/make-call';
 import { getCallDetailsAction } from './lib/actions/get-call-details';
 import { addContactToListAction } from './lib/actions/add-contact-to-list';
@@ -23,17 +23,16 @@ Follow these steps to obtain your Kallbot API Key:
 5. Copy the generated API key and paste it here.
 `;
 
-export const kallabotAuth = PieceAuth.SecretText({
+export const kallabotAuth = ConnectorAuth.SecretText({
   description: authDescription,
   displayName: 'API Key',
   required: true
 });
 
-export const kallabotAi = createPiece({
+export const kallabotAi = createConnector({
   displayName: 'Kallabot',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/kallabot-ai.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['abdulrahmanmajid'],
   auth: kallabotAuth,
   actions: [

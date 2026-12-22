@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { greipAuth } from './lib/common/auth';
 import { asnLookup } from './lib/actions/asn-lookup';
 import { binLookup } from './lib/actions/bin-lookup';
@@ -13,13 +13,12 @@ import { profanityTextDetectedTrigger } from './lib/triggers/profanity-text-dete
 import { spamEmailDetectedTrigger } from './lib/triggers/spam-email-detected';
 import { spamPhoneDetectedTrigger } from './lib/triggers/spam-phone-detected';
 
-export const greip = createPiece({
+export const greip = createConnector({
   displayName: 'Greip',
   description: 'Detect and prevent fraud in your website or app with Greip\'s Fraud Prevention API. Protect your business from financial losses and gain better insights into your users.',
   auth: greipAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/greip.png',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   authors: ["onyedikachi-david"],
   actions: [asnLookup, binLookup, ipLookup, emailValidation, profanityDetection, phoneValidation],
   triggers: [

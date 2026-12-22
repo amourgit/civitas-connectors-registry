@@ -271,7 +271,7 @@ describe('createProduct and updateProduct', () => {
     expect(result).toMatchObject({ channels: ['web', 'app'] });
     expect(duringPut).toEqual([{ channels: ['web', 'app'], state: 'updating', by: expect.any(String), at: 1_000_000 }]);
     expect(savedChannels(saved)).toEqual({ channels: ['web', 'app'], state: 'done', by: expect.any(String), at: 1_000_000 });
-    expect(scopes.every((scope) => scope === StoreScope.PROJECT)).toBe(true);
+    expect(scopes.every((scope) => scope === StoreScope.SHARED)).toBe(true);
   });
 
   it('writes nothing to the store for a product that is on web only', async () => {

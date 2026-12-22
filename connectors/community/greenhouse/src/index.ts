@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { greenhouseAuth } from './lib/auth';
 import { createCandidateAction } from './lib/actions/create-candidate';
@@ -16,13 +16,12 @@ import { jobUpdatedTrigger } from './lib/triggers/job-updated';
 import { newScheduledInterviewTrigger } from './lib/triggers/new-scheduled-interview';
 import { newScorecardDueTrigger } from './lib/triggers/new-scorecard-due';
 
-export const greenhouse = createPiece({
+export const greenhouse = createConnector({
   displayName: 'Greenhouse',
   description: 'Recruiting and onboarding software',
   auth: greenhouseAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/greenhouse.png',
-  categories: [PieceCategory.HUMAN_RESOURCES],
+  categories: [ConnectorCategory.HUMAN_RESOURCES],
   authors: ['onyedikachi-david'],
   actions: [
     createCandidateAction,

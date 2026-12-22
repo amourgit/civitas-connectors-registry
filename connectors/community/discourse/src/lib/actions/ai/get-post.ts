@@ -14,7 +14,7 @@ export const getPostAction = createAction({
   displayName: 'Get Post',
   description: 'Returns a Discourse post by ID, with Markdown and HTML.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get one Discourse post by numeric post ID (not the post number inside a topic), including its Markdown source and rendered HTML. Read-only.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const zohoDeskUpdateTaskTimeEntryAction = createAction({
 	description: 'Updates a time entry on a task.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates only the fields you set on one task time entry; fields left empty are not changed.',
 		idempotent: true,

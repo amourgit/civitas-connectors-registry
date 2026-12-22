@@ -14,7 +14,7 @@ export const getUserProfilesWithAccessToObjectAction = createAction({
   description: 'Lists the users who can access an object, through a grant or as workspace members.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the profiles of users who can access one Podio object, either through an explicit grant or as members of its workspace. Use Count User Profiles With Access to Object when only the number is needed.',
     idempotent: true,

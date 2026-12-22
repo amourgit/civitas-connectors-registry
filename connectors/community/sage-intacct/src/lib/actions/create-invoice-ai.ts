@@ -11,7 +11,7 @@ export const createInvoiceAiAction = createAction({
   description: 'Create an AR invoice in Sage Intacct from plain fields and a JSON line list.',
   classification: 'WRITE',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates an AR invoice in Sage Intacct. customer_id is the customer ID (for example "C-1001", from Find Customer). invoice_date and due_date are strict YYYY-MM-DD dates. lines is a JSON array where each entry is {"gl_account_id": "<GL account ID from List GL Accounts>", "amount": <non-zero number>, "memo": "<optional>", "location_id": "<optional>", "department_id": "<optional>"}. Many companies require location_id on income accounts (error "requires a Site"); get IDs from List Locations. invoice_number is optional; leave it out to let Sage Intacct number the invoice. Returns the saved invoice with its key (record number), totals and state. Not idempotent: a repeat call creates another invoice.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const createRedditPost = createAction({
   displayName: 'Create Post',
   description: 'Publish a text post to a subreddit.',
   audience: 'human',
-  aiMetadata: { description: 'Submits a new self (text) post to a subreddit on behalf of the authenticated account. Use it to publish original text content; it cannot post links, images, or media. Requires the target subreddit, a title, and the text body. Not idempotent — each call creates a separate post.', idempotent: false },
+  usageHints: { description: 'Submits a new self (text) post to a subreddit on behalf of the authenticated account. Use it to publish original text content; it cannot post links, images, or media. Requires the target subreddit, a title, and the text body. Not idempotent — each call creates a separate post.', idempotent: false },
   props: {
     subreddit: Property.ShortText({
       displayName: 'Subreddit',

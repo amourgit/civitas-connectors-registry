@@ -232,7 +232,7 @@ describe('piece metadata', () => {
   it('every action and trigger has an output schema and AI metadata', () => {
     for (const action of Object.values(tarvent.actions())) {
       expect(action.outputSchema, action.name).toBeDefined();
-      expect(action.aiMetadata?.description, action.name).toBeTruthy();
+      expect(action.usageHints?.description, action.name).toBeTruthy();
     }
     for (const trigger of Object.values(tarvent.triggers())) {
       expect(trigger.outputSchema, trigger.name).toBeDefined();

@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { createAccountAction } from './lib/actions/create-account';
 import { createSubscriptionAction } from './lib/actions/create-subscription';
@@ -8,13 +8,12 @@ import { getAccountAction } from './lib/actions/get-account';
 import { listSubscriptionsAction } from './lib/actions/list-subscriptions';
 import { recurlyAuth } from './lib/auth';
 
-export const recurly = createPiece({
+export const recurly = createConnector({
   displayName: 'Recurly',
   description:
     'Manage subscriptions, billing accounts, and recurring revenue with Recurly.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/recurly.png',
-  categories: [PieceCategory.COMMERCE, PieceCategory.PAYMENT_PROCESSING],
+  categories: [ConnectorCategory.COMMERCE, ConnectorCategory.PAYMENT_PROCESSING],
   authors: ['veri5ied'],
   auth: recurlyAuth,
   actions: [

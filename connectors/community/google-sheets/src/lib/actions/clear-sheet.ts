@@ -10,7 +10,7 @@ export const clearSheetAction = createAction({
 	classification: 'DESTRUCTIVE',
 	description: 'Clear every row on a worksheet, keeping the worksheet itself.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes all data rows from a worksheet, optionally preserving the header row. Use when an agent needs to empty a sheet before repopulating it. Idempotent — clearing an already-empty sheet leaves it empty; this is destructive and removes all existing row content.',
 		idempotent: true,

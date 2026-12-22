@@ -13,7 +13,7 @@ export const gristListWorkspacesAction = createAction({
   description: 'Lists the workspaces and documents of an organization.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns every workspace in an org together with the documents each contains. This is where workspace IDs (for **Create Document**) and document IDs (for every other action) come from.',
     idempotent: true,

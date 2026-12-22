@@ -13,7 +13,7 @@ export const getItemAction = createAction({
 	description: 'Gets one item (product or service) by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one item by ID: name, rate, description, SKU, tax, product type and status. Use List Items to find the ID.',
 		idempotent: true,

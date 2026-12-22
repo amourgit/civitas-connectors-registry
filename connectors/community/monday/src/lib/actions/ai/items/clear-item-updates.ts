@@ -12,7 +12,7 @@ export const clearItemUpdatesAction = createAction({
   displayName: 'Clear Item Updates',
   description: 'Deletes all updates on an item.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently delete every update (comment thread) on a monday.com item. Use Delete Update to remove a single update instead. Irreversible; re-running on an item with no updates is harmless.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const blockAccount = createAction({
   displayName: 'Block Account',
   description: 'Block an account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Blocks an account: it can no longer see or interact with the connected account, and any follow in either direction is removed (re-following is needed after an unblock). Use Mute Account to hide someone without them noticing. Safe to retry. Returns the updated relationship.',
     idempotent: true,

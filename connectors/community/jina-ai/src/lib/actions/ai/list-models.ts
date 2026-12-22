@@ -12,7 +12,7 @@ export const listModelsAction = createAction({
   description: 'List available Jina models.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the models available on the Jina API with ids, context lengths and pricing; use it to find a valid model id for embeddings, reranking or batch jobs.',
     idempotent: true,

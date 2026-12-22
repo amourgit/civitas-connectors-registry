@@ -12,7 +12,7 @@ export const newCompany = createTrigger({
   classification: 'READ',
   displayName: 'New Company',
   description: 'Triggers when a company is created.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each newly created NinjaPipe company, found by polling companies sorted by created_at. The payload is the company record: id, name, domain, email, phone, website, industry, status, owner_id, fields and timestamps.',
   },

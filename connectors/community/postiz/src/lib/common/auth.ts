@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { HttpMethod, httpClient } from '@civitas/connector-common';
 
-export const postizAuth = PieceAuth.CustomAuth({
+export const postizAuth = ConnectorAuth.CustomAuth({
   displayName: 'Postiz Connection',
   required: true,
   props: {
@@ -12,7 +12,7 @@ export const postizAuth = PieceAuth.CustomAuth({
       required: true,
       defaultValue: 'https://api.postiz.com/public/v1',
     }),
-    api_key: PieceAuth.SecretText({
+    api_key: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: `To get your API key:
 1. Log in to your Postiz dashboard

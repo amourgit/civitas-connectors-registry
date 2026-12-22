@@ -11,7 +11,7 @@ export const describeTable = createAction({
   description: 'Lists the columns of a table or view with their types, keys, references and defaults.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns every column of a table or view in order: name, type, nullability, default, identity and generated flags, whether it is part of the primary key, and the schema.table.column it references through a foreign key. Use before reading or writing rows to learn column names, required columns, the primary key and how tables join. Table names come from Get Tables or List Views. Read-only.',
     idempotent: true,
   },

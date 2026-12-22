@@ -12,7 +12,7 @@ export const updateCustomerAction = createAction({
   displayName: 'Update Customer',
   description: 'Changes fields on a customer profile. Empty fields keep their current value.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates a Square customer picked from a list; agents use Update Customer (by ID). Only filled fields change. Setting the same values again is safe.',
     idempotent: true,
   },

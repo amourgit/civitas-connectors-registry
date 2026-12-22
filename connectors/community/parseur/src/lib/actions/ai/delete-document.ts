@@ -13,7 +13,7 @@ export const deleteDocumentAction = createAction({
   description: 'Permanently deletes a document.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Parseur document and its parsed data; it cannot be restored. Get the ID from List Documents.',
     idempotent: false,

@@ -1,10 +1,10 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import {
   OAuth2PropertyValue,
-  PieceAuth,
-  createPiece,
+  ConnectorAuth,
+  createConnector,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createClickupTaskComment } from './lib/actions/comments/create-task-comment';
 import { getClickupTaskComments } from './lib/actions/comments/get-task-comments';
 import { getClickupAccessibleCustomFields } from './lib/actions/custom-fields/get-accessible-custom-fields';
@@ -98,12 +98,11 @@ import { clickupStartTimeEntry } from './lib/actions/time-tracking/start-time-en
 import { clickupStopTimeEntry } from './lib/actions/time-tracking/stop-time-entry';
 import { clickupUpdateTimeEntry } from './lib/actions/time-tracking/update-time-entry';
 
-export const clickup = createPiece({
+export const clickup = createConnector({
   displayName: 'ClickUp',
   description: 'All-in-one productivity platform',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/clickup.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   auth: clickupAuth,
   actions: [
     createClickupTask,

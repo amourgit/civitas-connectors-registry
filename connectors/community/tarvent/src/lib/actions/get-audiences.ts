@@ -11,7 +11,7 @@ export const getAudiences = createAction({
   displayName: 'Find Audience',
   description: 'Finds audiences by name or tags.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Tarvent audiences whose name contains the given text and/or that have any of the given comma-separated tags; empty filters return all audiences. Returns up to 50 per call with totalCount, hasMore and nextCursor (pass it back as Cursor for more). Use to get an audience ID. Read-only.',
     idempotent: true,

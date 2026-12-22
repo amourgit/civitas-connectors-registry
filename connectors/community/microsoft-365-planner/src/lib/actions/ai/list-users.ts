@@ -12,7 +12,7 @@ export const listUsersAction = createAction({
   description: 'Lists or finds users in your organization.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the users in the signed-in user’s Microsoft 365 organization, one page at a time, or finds them by the start of their name or email with Starts With. Use it to turn a person’s name or email into the User ID that Create Task, Assign Task and Update Task need. A task can only be assigned to a member of the plan’s group; List Group Members lists those. Pass Next Cursor to continue.',
     idempotent: true,

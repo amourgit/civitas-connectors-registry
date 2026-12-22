@@ -12,7 +12,7 @@ export const getTokenInfoAction = createAction({
 	description: 'Gets the workspaces, sites and scopes this connection can access.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns what this connection is authorized for: its scopes, the workspace and site ids it can reach, and the app it belongs to. Use it to check access before calling site or workspace actions.',
 		idempotent: true,

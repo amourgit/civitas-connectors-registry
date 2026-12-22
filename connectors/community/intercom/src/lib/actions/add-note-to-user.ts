@@ -10,7 +10,7 @@ export const addNoteToUserAction = createAction({
 	displayName: 'Add Note to Contact',
 	description: 'Adds a note to the contact with this email.',
 	audience: 'human',
-	aiMetadata: { description: 'Add an internal note to a contact resolved by email address; errors if no contact matches, and when several contacts (users or leads) share the email it uses the first match, so prefer a unique email. Each call appends a new note, so it is not idempotent. This attaches a note to a contact, distinct from Add note to conversation which annotates a conversation thread.', idempotent: false },
+	usageHints: { description: 'Add an internal note to a contact resolved by email address; errors if no contact matches, and when several contacts (users or leads) share the email it uses the first match, so prefer a unique email. Each call appends a new note, so it is not idempotent. This attaches a note to a contact, distinct from Add note to conversation which annotates a conversation thread.', idempotent: false },
 	propertyGroups: [
 		{ key: 'contact', display: 'section', label: 'Contact', icon: 'user', props: ['email'] },
 		{ key: 'note', display: 'section', label: 'Note', icon: 'text', props: ['body'] },

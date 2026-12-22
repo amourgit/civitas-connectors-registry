@@ -13,7 +13,7 @@ export const startWorkflowAction = createAction({
   description: 'Starts a subscriber on an active workflow. The workflow may send emails.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts a contact (by email or subscriber ID) on an active Drip workflow by Workflow ID (from List Workflows), creating or updating the subscriber with any fields given; the workflow may then send emails or apply tags. Drip ignores the request when the workflow is not active. Not idempotent: each call can start the subscriber on the workflow again.',
     idempotent: false,

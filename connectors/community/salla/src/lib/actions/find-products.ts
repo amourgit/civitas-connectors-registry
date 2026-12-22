@@ -12,7 +12,7 @@ export const findProductsAction = createAction({
   displayName: 'Find Products',
   description: 'Searches the store products; with no filters it returns all products.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Salla products by keyword, status or category and returns the matching products with price and stock. Use it to find product IDs before Get Product, Update Product or Adjust Stock. Read-only and safe to retry; Max Results caps the list (1 to 1000).',
     idempotent: true,

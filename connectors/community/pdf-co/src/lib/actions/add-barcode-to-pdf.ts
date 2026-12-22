@@ -12,7 +12,7 @@ export const addBarcodeToPdf = createAction({
 	displayName: 'Add Barcode to PDF',
 	description: 'Generate a barcode image and add it to a specific location on a PDF.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Generates a barcode (QR, DataMatrix, Code 128/39, PDF417, EAN-13, or UPC-A) and stamps it onto a source PDF (referenced by URL) at the given x/y coordinates (points from the top-left; page indexes start at 0). Use when an agent needs to embed a scannable code into an existing document. Each call produces a new output PDF file and consumes credits, so it is not idempotent.',
 		idempotent: false,

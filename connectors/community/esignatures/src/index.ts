@@ -1,16 +1,15 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { esignaturesAuth } from './lib/common/auth';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createContract } from './lib/actions/create-contract';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const esignatures = createPiece({
+export const esignatures = createConnector({
   displayName: 'eSignatures',
   auth: esignaturesAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/esignatures.png',
   authors: ['sanket-a11y'],
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   actions: [
     createContract,
     createCustomApiCallAction({

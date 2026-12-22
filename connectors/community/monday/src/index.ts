@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createColumnAction } from './lib/actions/create-column';
 import { createGroupAction } from './lib/actions/create-group';
 import { createItemAction } from './lib/actions/create-item';
@@ -104,13 +104,12 @@ import { deleteWorkspaceAction } from './lib/actions/ai/workspaces/delete-worksp
 import { listWorkspacesAction } from './lib/actions/ai/workspaces/list-workspaces';
 import { updateWorkspaceAction } from './lib/actions/ai/workspaces/update-workspace';
 
-export const monday = createPiece({
+export const monday = createConnector({
   displayName: 'monday.com',
   description: 'Work operating system for businesses',
 
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/monday.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: [
     'kanarelo',
     'haseebrehmanpc',

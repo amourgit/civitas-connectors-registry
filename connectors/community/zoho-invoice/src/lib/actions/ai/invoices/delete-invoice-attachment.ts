@@ -13,7 +13,7 @@ export const deleteInvoiceAttachmentAction = createAction({
 	description: 'Removes the file attached to an invoice.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently removes the file attached to an invoice. Use List Invoices to find the ID. Cannot be undone.',
 		idempotent: false,

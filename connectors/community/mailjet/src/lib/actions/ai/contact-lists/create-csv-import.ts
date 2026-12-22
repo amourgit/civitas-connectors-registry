@@ -13,7 +13,7 @@ export const mailjetCreateCsvImportAction = createAction({
 	description: 'Starts importing uploaded CSV contact data into a list.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Starts an import job for CSV data uploaded with Upload Contacts CSV. Returns the import job; read its progress with Get CSV Import and failed rows with Get CSV Import Errors.',
 		idempotent: false,

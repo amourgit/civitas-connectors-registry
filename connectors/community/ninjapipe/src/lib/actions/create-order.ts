@@ -13,7 +13,7 @@ export const createOrder = createAction({
   displayName: 'Create Order',
   description: 'Creates an order.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Create a NinjaPipe order. Required: customer_name. Not idempotent: each call creates another order.',
     idempotent: false,
   },

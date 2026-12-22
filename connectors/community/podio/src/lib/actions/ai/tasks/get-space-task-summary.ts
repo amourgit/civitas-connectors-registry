@@ -14,7 +14,7 @@ export const getSpaceTaskSummaryAction = createAction({
   description: 'Summarizes the open tasks in a workspace by due date.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Summarizes the tasks in one Podio workspace: returns the open tasks grouped into overdue, due today and other, each group with its total and up to Limit tasks. The space id comes from List Org Spaces.',
     idempotent: true,

@@ -15,7 +15,7 @@ export const zohoDeskRemoveTicketFollowersAction = createAction({
 	description: 'Removes followers from a ticket.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: { description: 'Removes agents from the followers of one ticket.', idempotent: true },
+	usageHints: { description: 'Removes agents from the followers of one ticket.', idempotent: true },
 	props: {
 		orgId: zohoDeskProps.orgId({
 			required: true,

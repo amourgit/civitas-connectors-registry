@@ -1,14 +1,14 @@
 import crypto from 'crypto';
 import dayjs from 'dayjs';
 import { HttpMethod, httpClient } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
-import { BasicAuthConnectionValue, CustomAuthConnectionValue } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
+import { BasicAuthCredentialValue, CustomAuthCredentialValue } from '@civitas/connector-sdk';
 import { cloudinaryAuth } from './auth';
 
 export const BASE_URL = 'https://api.cloudinary.com/v1_1';
 
 export async function makeRequest(
-    auth: AppConnectionValueForAuthProperty<typeof cloudinaryAuth>,
+    auth: CredentialValueForAuthProperty<typeof cloudinaryAuth>,
     method: HttpMethod,
     path: string,
     body?: unknown,
@@ -140,7 +140,7 @@ export type ResourceList = {
 };
 
 type ListResourcePagesParams = {
-    auth: AppConnectionValueForAuthProperty<typeof cloudinaryAuth>;
+    auth: CredentialValueForAuthProperty<typeof cloudinaryAuth>;
     path: string;
     queryParams?: Record<string, string | number>;
     stopAtOrBefore?: number;
@@ -148,7 +148,7 @@ type ListResourcePagesParams = {
 };
 
 type SignedUrlParams = {
-    auth: AppConnectionValueForAuthProperty<typeof cloudinaryAuth>;
+    auth: CredentialValueForAuthProperty<typeof cloudinaryAuth>;
     path: string;
     params: Record<string, string | number | boolean | undefined>;
 };

@@ -13,7 +13,7 @@ export const listCustomDomainsAction = createAction({
 	description: 'Lists the custom domains of a site.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists the custom domains attached to a site, with each domain's id, URL and last publish time. Use the ids with Publish Site to publish to specific domains. Get the site id from List Sites.",
 		idempotent: true,

@@ -8,7 +8,7 @@ export const newPriority = createTrigger({
   classification: 'READ',
   displayName: 'New Priority',
   description: 'Triggers when a new priority is created',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new priority level is added to Jira. Each event represents one newly created priority with its metadata (name, description, color, icon). Polling-based; events arrive on the next poll, not instantly.',
   },
@@ -26,7 +26,7 @@ export const newPriority = createTrigger({
     id: '1',
   },
   async onEnable(context) {
-    if (context.isRepublish && !isNil(await context.store.get('priorityIds'))) {
+    if (context.isResubscribe && !isNil(await context.store.get('priorityIds'))) {
       return;
     }
     const priorities = await getPriorities({ auth: context.auth });
@@ -34,7 +34,7 @@ export const newPriority = createTrigger({
     await context.store.put('priorityIds', JSON.stringify(ids));
   },
   async onDisable(context) {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       return;
     }
     await context.store.delete('priorityIds');

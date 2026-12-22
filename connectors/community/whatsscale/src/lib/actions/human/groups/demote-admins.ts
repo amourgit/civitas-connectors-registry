@@ -13,7 +13,7 @@ export const demoteAdminsInGroupAction = createAction({
   displayName: 'Demote Group Admins',
   description: 'Revoke admin rights from members of a WhatsApp group, both selected from dropdowns.',
   audience: 'human',
-  aiMetadata: { description: 'Revokes admin privileges from one or more members of a WhatsApp group, dropping them back to regular member, with both the group and the members chosen from dropdowns. Pick this when a human is building the step; use the by-ID variant for a raw phone number an agent already holds. Idempotent: demoting a non-admin converges on the same end state.', idempotent: true },
+  usageHints: { description: 'Revokes admin privileges from one or more members of a WhatsApp group, dropping them back to regular member, with both the group and the members chosen from dropdowns. Pick this when a human is building the step; use the by-ID variant for a raw phone number an agent already holds. Idempotent: demoting a non-admin converges on the same end state.', idempotent: true },
   outputSchema: groupParticipantResultOutputSchema,
   props: {
     session: whatsscaleProps.session,

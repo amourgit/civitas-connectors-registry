@@ -13,7 +13,7 @@ export const updateVotingAction = createAction({
   description: 'Changes the question of a voting.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the question of one Podio voting; its kind and answers stay (use the answer actions for those). The voting id comes from Get App Votings or Create Voting.',
     idempotent: true,

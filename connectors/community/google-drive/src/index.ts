@@ -1,9 +1,9 @@
 import {
-  createPiece,
+  createConnector,
 } from '@civitas/connector-sdk';
 
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { addPermission } from './lib/action/add-permission.action';
 import { googleDriveCreateNewFolder } from './lib/action/create-new-folder';
 import { googleDriveCreateNewTextFile } from './lib/action/create-new-text-file';
@@ -65,10 +65,9 @@ import { driveGetAbout } from './lib/action/drive-get-about';
 
 export { googleDriveAuth, getAccessToken, GoogleDriveAuthValue, createGoogleClient } from './lib/auth';
 
-export const googleDrive = createPiece({
-  minimumSupportedRelease: '0.88.2',
+export const googleDrive = createConnector({
   logoUrl: 'https://cdn.activepieces.com/pieces/google-drive.png',
-  categories: [PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.CONTENT_AND_FILES],
   displayName: 'Google Drive',
   description: 'Cloud storage and file backup',
   authors: [

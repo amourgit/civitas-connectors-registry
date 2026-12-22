@@ -19,7 +19,7 @@ export const updateProductAction = createAction({
     displayName: 'Update Product',
     description: 'Updates a product in HubSpot.',
     audience: 'both',
-    aiMetadata: { description: 'Updates properties on an existing product identified by its product ID, such as name, price, description, or tax, then returns the refreshed product. Use to modify a known product in the product library. Idempotent: applying the same property values converges to the same product state.', idempotent: true },
+    usageHints: { description: 'Updates properties on an existing product identified by its product ID, such as name, price, description, or tax, then returns the refreshed product. Use to modify a known product in the product library. Idempotent: applying the same property values converges to the same product state.', idempotent: true },
     outputSchema: crmObjectOutputSchema,
     propertyGroups: [
         {

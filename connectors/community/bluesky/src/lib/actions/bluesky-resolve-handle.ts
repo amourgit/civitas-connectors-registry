@@ -12,7 +12,7 @@ export const blueskyResolveHandle = createAction({
   description: 'Turn a Bluesky handle into its permanent DID',
   audience: 'ai',
   outputSchema: resolveHandleOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Resolves a Bluesky handle (or profile link) to the account\'s permanent DID, which stays the same when the handle changes. Use Get Profile when you also need the name, bio or counts. Read-only and idempotent.',
     idempotent: true,

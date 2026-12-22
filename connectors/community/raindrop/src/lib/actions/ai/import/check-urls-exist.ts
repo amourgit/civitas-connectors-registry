@@ -14,7 +14,7 @@ export const raindropCheckUrlsExistAction = createAction({
   description: 'Checks whether URLs are already saved as bookmarks.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Checks which of the given URLs are already saved in Raindrop.io and returns the IDs of the matching bookmarks (empty when none are saved). Call it before Create Bookmark to avoid duplicates. Requires at least one URL.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const deletePointsAction = createAction({
 	description: 'Deletes points by ID or filter.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently delete the points selected by exactly one of Point IDs or Filter. Waits until applied.',
 		idempotent: false,

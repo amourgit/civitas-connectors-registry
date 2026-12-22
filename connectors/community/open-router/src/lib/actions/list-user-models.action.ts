@@ -11,7 +11,7 @@ export const listUserModelsAction = createAction({
   auth: openRouterAuth,
   displayName: 'List My Available Models',
   description: "Lists the models your account can actually use once your provider preferences, privacy settings, and guardrails are applied.",
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the OpenRouter models this account can actually use once its provider preferences, privacy settings, and guardrails are applied - narrower than List Models when the account has restrictions configured. Use it to confirm a model is reachable before calling it. Safe to retry: read-only.",
     idempotent: true,

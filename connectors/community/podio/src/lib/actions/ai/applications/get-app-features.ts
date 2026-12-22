@@ -14,7 +14,7 @@ export const getAppFeaturesAction = createAction({
   description: 'Gets the features (widgets, tasks, filters, forms, integration, items) that a set of apps includes.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns which features the given Podio apps include, out of widgets, tasks, filters, forms, integration and items, optionally adding those of their workspace. Use it to pick the features for Install App. The app ids come from List Apps or List Apps in Space.',
     idempotent: true,

@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { makeRequest } from './common';
 
-export const filloutFormsAuth = PieceAuth.SecretText({
+export const filloutFormsAuth = ConnectorAuth.SecretText({
 	displayName: 'API Key',
 	required: true,
 	description: `To get your API key:

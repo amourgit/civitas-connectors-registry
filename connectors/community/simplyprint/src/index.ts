@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { simplyprintAuth } from './lib/auth';
 
@@ -85,14 +85,13 @@ import { customApiCallAction } from './lib/actions/custom-api-call';
 // Triggers — full catalog of webhook events (see lib/trigger/catalog.ts).
 import { allTriggers } from './lib/trigger/catalog';
 
-export const simplyprint = createPiece({
+export const simplyprint = createConnector({
   displayName: 'SimplyPrint',
   description:
     '3D printer fleet management: monitor printers, manage the print queue, track filament, and automate print jobs.',
   auth: simplyprintAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/simplyprint.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ['SimplyPrint'],
   actions: [
     listPrintersAction,

@@ -45,7 +45,7 @@ export const getSubscriberById = createAction({
   displayName: 'Get Subscriber By ID',
   description: 'Find a subscriber by their Kit ID.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one subscriber record (email, name, state, custom fields) by numeric subscriber ID. Use Get Subscriber By Email when only an address is known. Read-only and idempotent.',
     idempotent: true,
@@ -67,7 +67,7 @@ export const getSubscriberByEmail = createAction({
   displayName: 'Get Subscriber By Email',
   description: 'Find a subscriber by email address.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up a single subscriber by email address and returns the full record including the numeric subscriber ID. Prefer this over Get Subscriber By Id when the ID is unknown. Read-only and idempotent.',
     idempotent: true,
@@ -89,7 +89,7 @@ export const listSubscribers = createAction({
   displayName: 'List Subscribers',
   description: 'Get one page of subscribers, with optional filters.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists subscribers with optional filters (created/updated date ranges, email address), paging, and sorting. Use it for bulk audits or fuzzy searches; for one known subscriber prefer the Get Subscriber actions. Read-only and idempotent.',
     idempotent: true,
@@ -170,7 +170,7 @@ export const updateSubscriber = createAction({
   displayName: 'Update Subscriber',
   description: "Change a subscriber's email, name or custom fields.",
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a subscriber email address, first name, or custom field values by numeric subscriber ID. Idempotent — repeating the same update leaves the subscriber in the same state. It cannot change subscription status; use Unsubscribe Subscriber for that.',
     idempotent: true,
@@ -239,7 +239,7 @@ export const unsubscribeSubscriber = createAction({
   displayName: 'Unsubscribe Subscriber',
   description: 'Unsubscribe an email address from all Kit emails.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Unsubscribes the given email address from all emails in the account; this is the only removal mechanism, as there is no delete-subscriber action. Treated as non-idempotent — a retry may error once the address is already unsubscribed, though the end state is the same.',
     idempotent: false,
@@ -279,7 +279,7 @@ export const listTagsBySubscriberId = createAction({
   displayName: 'List Tags By Subscriber ID',
   description: 'Get the tags on a subscriber, by ID.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all tags currently applied to a subscriber, looked up by numeric subscriber ID. Use List Tags By Email when only an address is known. Read-only and idempotent.',
     idempotent: true,
@@ -301,7 +301,7 @@ export const listSubscriberTagsByEmail = createAction({
   displayName: 'List Tags By Email',
   description: 'Get the tags on a subscriber, by email.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all tags applied to a subscriber, looked up by email address (the email is resolved to a subscriber ID internally). Read-only and idempotent.',
     idempotent: true,

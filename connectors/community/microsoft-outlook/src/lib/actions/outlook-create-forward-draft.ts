@@ -11,7 +11,7 @@ export const outlookCreateForwardDraftAction = createAction({
 	displayName: 'Create Forward Draft',
 	description: 'Creates an unsent forward draft for a message.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an unsent draft that forwards an existing message to the given recipients, and returns the draft message ID so the forward can be edited before sending. Use Forward Message to send in one step, and Send Draft to dispatch this draft. Not idempotent: each call creates another draft.',
 		idempotent: false,

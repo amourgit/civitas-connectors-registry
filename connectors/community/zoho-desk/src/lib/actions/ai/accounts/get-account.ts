@@ -14,7 +14,7 @@ export const zohoDeskGetAccountAction = createAction({
 	description: 'Gets an account by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one account by ID with all fields, including owner and custom fields (`cf`).',
 		idempotent: true,

@@ -10,7 +10,7 @@ export const createSfTask = createAction({
 	displayName: 'Create Task',
 	description: 'Create a new task (to-do) in Salesforce.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a Salesforce Task with a required Subject, optionally linked to a Contact or Lead (Who ID) and to an Account, Opportunity or other record (What ID), with owner, due date (YYYY-MM-DD), status, priority and description. Use Log Call to record a call that already happened, and Complete Task to close one. Not idempotent: each call creates a new Task.',
 		idempotent: false,

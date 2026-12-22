@@ -106,7 +106,7 @@ export const dropboxNewFolder = createTrigger({
   displayName: 'New Folder',
   description:
     'Triggers when a new folder is created inside a watched Dropbox folder.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new folder appears inside the watched Dropbox folder path, detected by polling the folder for changes since the last cursor. Each fired event represents one newly created folder; enable recursive watching to also detect folders created within subfolders.',
   },
 
@@ -153,14 +153,14 @@ export const dropboxNewFolder = createTrigger({
       dropboxCommon.toApiPath(context.propsValue.path || ''),
       context.propsValue.recursive ?? false,
     );
-    if (context.isRepublish && !isNil(await context.store.get('cursor'))) {
+    if (context.isResubscribe && !isNil(await context.store.get('cursor'))) {
       return;
     }
     await context.store.put('cursor', cursor);
   },
 
   onDisable: async (context) => {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       return;
     }
     await context.store.delete('cursor');

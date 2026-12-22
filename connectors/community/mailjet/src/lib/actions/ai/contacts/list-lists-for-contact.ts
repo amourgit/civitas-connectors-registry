@@ -13,7 +13,7 @@ export const mailjetListListsForContactAction = createAction({
 	description: 'Lists the contact lists one contact belongs to.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every contact list the contact is in, with its subscription state (IsUnsub) per list. For all lists in the account use List Contact Lists.',
 		idempotent: true,

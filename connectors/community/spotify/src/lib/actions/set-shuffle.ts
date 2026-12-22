@@ -8,7 +8,7 @@ export default createAction({
   displayName: 'Set Shuffle',
   description: 'Turns shuffle on or off',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Turns shuffle 'on' or 'off' for the user's playback. Needs Spotify Premium and an active device. Idempotent: the same value gives the same state.",
     idempotent: true,
   },

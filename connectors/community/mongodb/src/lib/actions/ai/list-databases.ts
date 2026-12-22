@@ -11,7 +11,7 @@ export const listDatabasesAction = createAction({
   description: 'List the databases on the MongoDB server.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the databases the connection can see, with their size on disk. Use it to find a database name for the other MongoDB actions.',
     idempotent: true,
   },

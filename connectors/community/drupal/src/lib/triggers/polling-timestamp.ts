@@ -48,7 +48,7 @@ export const drupalPollingTimestamp = createTrigger({
   classification: 'READ',
   displayName: 'Poll by Time',
   description: 'Runs for each new item a named Drupal poll returns, by time.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires for each new item pushed to a named Drupal orchestration poll, tracked by timestamp so only items created after the last poll are emitted. Use the time-based variant when items are dated rather than sequentially numbered; the poll name must match the name configured on the Drupal side (e.g. an ECA poll event).',
   },
   props: {

@@ -12,7 +12,7 @@ export const shopifyAiBulkDeleteMetaobjects = createAction({
   displayName: 'Bulk Delete Metaobject Entries',
   description: 'Start deleting many metaobject entries: listed ids, or every entry of one type.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts a background job that permanently deletes metaobject entries and their metafields, and returns only the job; poll get_job with job_id until done is true. scope decides what goes: BY_IDS deletes the listed entry ids (1 to 250); ALL_OF_TYPE deletes EVERY entry of the given type (the type definition itself stays). Cannot be undone. Each call starts a new job, so do not repeat it while the first job runs. Needs the write_metaobjects access scope.',
     idempotent: false,

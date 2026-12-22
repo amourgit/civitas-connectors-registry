@@ -15,7 +15,7 @@ export const createContactAction = createAction({
   description: 'Creates a customer or vendor in Zoho Books.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a customer or vendor and returns it with its contact_id. Each call creates a new contact; use List Contacts first to avoid duplicates, or Upsert Contact by Custom Field.',
     idempotent: false,

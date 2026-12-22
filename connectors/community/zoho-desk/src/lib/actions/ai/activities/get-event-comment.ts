@@ -13,7 +13,7 @@ export const zohoDeskGetEventCommentAction = createAction({
 	description: 'Gets one comment on a event.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one comment on a event, with its author and content.',
 		idempotent: true,
 	},

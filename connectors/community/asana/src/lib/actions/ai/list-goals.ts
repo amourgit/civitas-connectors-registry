@@ -9,7 +9,7 @@ export const asanaListGoalsAction = createAction({
   displayName: 'List Goals',
   description: 'List Asana goals by workspace, team, time period or supporting work (Advanced Asana plans and up).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists goals with status, dates, owner, team and time period. Scope the list with Workspace GID or Team GID, or find the goals a project, task or portfolio supports; narrow by time period gids from List Time Periods. Use Get Goal for metrics and notes. Goals need an Advanced or higher Asana plan; lower plans get a paid-plan error. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

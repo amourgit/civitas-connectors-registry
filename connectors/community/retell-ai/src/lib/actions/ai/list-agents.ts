@@ -13,7 +13,7 @@ export const listAgentsAction = createAction({
   displayName: 'List Agents',
   description: 'Lists voice and chat agents.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Retell agents (one row per agent, not per version), optionally only voice or only chat agents, or those whose name or ID contains a search text. Use it to find an agent_id. Pass pagination_key to read the next page. Read-only.',
     idempotent: true,

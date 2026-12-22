@@ -14,7 +14,7 @@ export const airtableCreateRecordAction = createAction({
   description: 'Adds a new record to a table.',
   audience: 'human',
   outputSchema: createRecordActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new record in an Airtable table from a set of field values, resolving any linked-record/attachment fields before insert. Use to append a row to a base. Requires a base and table; each call appends a distinct record, so it is not idempotent.',
     idempotent: false,

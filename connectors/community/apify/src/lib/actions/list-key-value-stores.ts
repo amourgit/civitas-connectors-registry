@@ -11,7 +11,7 @@ export const apifyListKeyValueStores = createAction({
   description: 'Lists the key-value stores in the authenticated account.',
   audience: 'ai',
   outputSchema: listKeyValueStoresActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'List the account\'s key-value stores (id, name), newest first, so you can resolve a store ID without a dropdown. Use this to find the store to read with Get Key-Value Store Record (after listing its keys with List Key-Value Store Keys). Read-only and idempotent.',
     idempotent: true,

@@ -1,4 +1,4 @@
-import { AppConnectionType, Store, TriggerStrategy } from '@civitas/connector-sdk';
+import { CredentialType, Store, TriggerStrategy } from '@civitas/connector-sdk';
 import { createMockActionContext, createMockPollingTriggerContext } from '@civitas/connector-sdk';
 import { HubspotAuthValue } from '../../src/lib/auth';
 
@@ -32,18 +32,18 @@ function storedNumber({ store, key }: { store: MemoryStore; key: string }): numb
 function pollingContext({
 	store,
 	propsValue,
-	isRepublish,
+	isResubscribe,
 }: {
 	store: Store;
 	propsValue: Record<string, unknown>;
-	isRepublish?: boolean;
+	isResubscribe?: boolean;
 }) {
 	return {
 		...createMockPollingTriggerContext({ propsValue }),
 		auth: testAuth,
 		store,
 		files: createMockActionContext({ propsValue: {} }).files,
-		isRepublish,
+		isResubscribe,
 	};
 }
 
@@ -119,7 +119,7 @@ async function dropdownOptions({ prop, input = {}, searchValue }: { prop: object
 }
 
 const testAuth: HubspotAuthValue = {
-	type: AppConnectionType.OAUTH2,
+	type: CredentialType.OAUTH2,
 	access_token: 'token',
 	refresh_token: 'refresh',
 	token_type: 'Bearer',

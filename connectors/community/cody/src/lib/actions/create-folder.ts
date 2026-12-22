@@ -9,7 +9,7 @@ export const createFolderAction = createAction({
     displayName: 'Create Folder',
     description: 'Create a Cody knowledge-base folder.',
     audience: 'ai',
-    aiMetadata: {
+    usageHints: {
         description:
             'Creates a new knowledge-base folder, the container that documents live in. Use to set up the knowledge-base structure before ingesting documents; the returned folder ID is then passed to the document-create actions. Requires a name; creates a new folder each call, so it is not idempotent.',
         idempotent: false,

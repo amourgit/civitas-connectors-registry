@@ -13,7 +13,7 @@ export const upsertDraftAction = createAction({
   description: 'Creates or replaces the connected user\'s draft in a channel or thread.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Saves an unsent message draft for the connected user in a channel, or in a thread when Root ID is set, replacing the draft already there. Needs synced drafts enabled on the server. To post the message use Create Post.',
     idempotent: true,

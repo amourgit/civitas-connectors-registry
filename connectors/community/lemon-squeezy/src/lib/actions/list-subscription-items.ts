@@ -11,7 +11,7 @@ export const listSubscriptionItems = createAction({
   description: 'List the price items (quantity, usage-based) of subscriptions.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Lemon Squeezy subscription items (the price line of a subscription: price ID, quantity, whether it is usage-based), optionally filtered by subscription ID or price ID, with page-based pagination. Use to read a subscription\'s seat count or find the item ID that usage-based billing needs. Read-only and idempotent.',
     idempotent: true,

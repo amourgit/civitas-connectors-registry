@@ -12,7 +12,7 @@ export const createCustomerAction = createAction({
 	displayName: 'Create Customer',
 	description: 'Creates a customer account that can raise requests. On Jira Cloud the connected account must be a Jira administrator.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Create a Jira Service Management customer from an email and a name. The customer is not in any service desk yet; follow with Add Customers to Service Desk, passing the returned account ID on Jira Cloud because a new customer takes up to a minute to become searchable by email. Fails when a user with that email already exists, so do not retry after a success. On Jira Cloud it needs a connection of a Jira administrator.',
 		idempotent: false,

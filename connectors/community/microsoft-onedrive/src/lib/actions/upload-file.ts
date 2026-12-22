@@ -19,7 +19,7 @@ export const uploadFile = createAction({
   classification: 'WRITE',
   description: 'Upload a file to OneDrive. Large files upload in chunks.',
   audience: 'human',
-  aiMetadata: { description: 'Upload a file to a Microsoft OneDrive folder, given a target file name, the file content, and an optional parent folder (defaults to the drive root). Large files (over 4MiB) are uploaded in chunks automatically. Idempotent: uploading the same file name to the same folder overwrites the existing item rather than creating a duplicate.', idempotent: true },
+  usageHints: { description: 'Upload a file to a Microsoft OneDrive folder, given a target file name, the file content, and an optional parent folder (defaults to the drive root). Large files (over 4MiB) are uploaded in chunks automatically. Idempotent: uploading the same file name to the same folder overwrites the existing item rather than creating a duplicate.', idempotent: true },
   displayName: 'Upload File',
   outputSchema: uploadFileOutputSchema,
   props: {

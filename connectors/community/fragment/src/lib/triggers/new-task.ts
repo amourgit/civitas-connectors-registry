@@ -1,11 +1,11 @@
-import { AppConnectionValueForAuthProperty, createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
 import { fragmentAuth } from '../common/auth';
 import { fragmentClient, FragmentTask } from '../common/client';
 import { HttpMethod, QueryParams } from '@civitas/connector-common';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import dayjs from 'dayjs';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof fragmentAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof fragmentAuth>, Record<string, never>> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	items: async ({ auth, lastFetchEpochMS }) => {
 		const isTest = lastFetchEpochMS > 0;
@@ -41,7 +41,7 @@ export const newTaskTrigger = createTrigger({
 	name: 'new_task',
 	displayName: 'New Task',
 	description: 'Triggers when a new task is created.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new task is created in Fragment, emitting the newly created task. Polls for tasks ordered by creation time, so each run yields tasks added since the last check.',
 	},
 	props: {},

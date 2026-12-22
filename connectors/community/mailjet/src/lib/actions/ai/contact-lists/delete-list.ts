@@ -13,7 +13,7 @@ export const mailjetDeleteListAction = createAction({
 	description: 'Deletes a contact list.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes a contact list. The contacts themselves stay in the account. Use Update Contact List with Deleted = Yes for a reversible delete.',
 		idempotent: false,

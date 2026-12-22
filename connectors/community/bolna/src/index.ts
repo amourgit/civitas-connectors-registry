@@ -1,13 +1,12 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { bolnaaiAuth } from './lib/common/auth';
 import { makePhoneCall } from './lib/actions/make-phone-call';
 import { callCompletionReport } from './lib/triggers/call-completion-report';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const bolna = createPiece({
+export const bolna = createConnector({
   displayName: 'Bolna AI',
   auth: bolnaaiAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/bolna.png',
   authors: ['sanket-a11y'],
   actions: [

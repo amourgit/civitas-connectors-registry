@@ -22,7 +22,7 @@ export const discordListActiveThreads = createAction({
   displayName: 'List Active Threads',
   description: 'List all active threads in a guild.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all active (non-archived) threads in a guild by guild ID (GET /guilds/{guild_id}/threads/active). Read-only and idempotent. Requires the bot to be able to view the parent channels.',
     idempotent: true,

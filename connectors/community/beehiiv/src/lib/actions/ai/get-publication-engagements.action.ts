@@ -11,7 +11,7 @@ export const getPublicationEngagementsAiAction = createAction({
 	displayName: 'Get Engagement Stats',
 	description: 'Gets email opens and clicks per day, week or month for a publication.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets email engagement (opens, unique opens, clicks, verified clicks) of a beehiiv publication per day, week or month for up to 31 days from a start date, for post emails, automated emails or both. Use it for trend reports. Read-only.',
 		idempotent: true,

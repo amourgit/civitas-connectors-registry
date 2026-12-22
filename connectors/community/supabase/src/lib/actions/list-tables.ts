@@ -9,7 +9,7 @@ export const listTables = createAction({
     displayName: 'List Tables',
     description: 'Returns a list of all public tables and views in the database',
     audience: 'both',
-    aiMetadata: { description: 'Lists the names of all public tables and views in the connected Supabase database. Use this first to discover which tables exist before reading or writing rows. Read-only and idempotent.', idempotent: true },
+    usageHints: { description: 'Lists the names of all public tables and views in the connected Supabase database. Use this first to discover which tables exist before reading or writing rows. Read-only and idempotent.', idempotent: true },
     auth: supabaseAuth,
     props: {},
     outputSchema: listTablesActionOutputSchema,

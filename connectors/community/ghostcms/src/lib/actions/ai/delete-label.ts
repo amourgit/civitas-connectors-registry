@@ -13,7 +13,7 @@ export const ghostDeleteLabel = createAction({
   displayName: 'Delete Label',
   description: 'Permanently delete a member label.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a member label and removes it from every member; the members stay. It cannot be restored, and a retry fails with not found.',
     idempotent: false,

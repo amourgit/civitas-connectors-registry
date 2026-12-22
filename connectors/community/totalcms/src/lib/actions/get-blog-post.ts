@@ -12,7 +12,7 @@ export const getBlogPostAction = createAction({
   displayName: 'Get Blog Post',
   description: 'Gets a blog post with its full content.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one blog post (title, content, summary, author, categories, tags, image, gallery, draft and featured flags) from a Total CMS blog collection, given the post ID. Use Find Objects to search posts first. Read-only and safe to retry.',
     idempotent: true,

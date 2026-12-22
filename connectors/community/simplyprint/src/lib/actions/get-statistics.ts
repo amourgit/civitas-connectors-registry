@@ -10,7 +10,7 @@ export const getStatisticsAction = createAction({
   displayName: 'Get Account Statistics',
   description: 'Fetch high-level printing statistics (total prints, materials used, hours, etc.).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read-only fetch of lifetime account-level printing statistics (total prints, materials used, total hours, etc.) in the panel\'s general/overview mode. Pick this for a high-level summary of account usage; it takes no inputs and never modifies anything.',
     idempotent: true,

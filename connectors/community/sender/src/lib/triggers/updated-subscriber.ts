@@ -13,7 +13,7 @@ export const updatedSubscriberTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Updated Subscriber',
   description: "Fires when a subscriber's details change",
-  aiMetadata: {
+  usageHints: {
     description: "Fires when an existing subscriber's data or custom fields are updated in the connected Sender account, representing the changed contact.",
   },
   type: TriggerStrategy.WEBHOOK,

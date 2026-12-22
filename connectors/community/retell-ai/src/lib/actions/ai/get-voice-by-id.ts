@@ -13,7 +13,7 @@ export const getVoiceByIdAction = createAction({
   displayName: 'Get Voice by ID',
   description: 'Returns one voice.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Retell voice by voice_id with provider, gender, accent, age and preview audio link. Read-only.',
     idempotent: true,
   },

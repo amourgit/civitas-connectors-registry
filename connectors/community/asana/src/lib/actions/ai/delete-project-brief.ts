@@ -11,7 +11,7 @@ export const asanaDeleteProjectBriefAction = createAction({
   displayName: 'Delete Project Brief',
   description: 'Delete the brief of an Asana project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a project brief (the project itself is not affected). Irreversible; repeating the call on the same brief fails.',
     idempotent: false,

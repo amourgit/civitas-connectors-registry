@@ -9,7 +9,7 @@ export const askChatbot = createAction({
   displayName: 'Ask Chatbot',
   description: 'Send a message to a chatbot thread and get the bot\'s reply.',
   audience: 'both',
-  aiMetadata: { description: 'Sends a user message to an existing re:tune chatbot conversation thread and returns the bot\'s generated reply. Use this to interact with a configured re:tune chatbot; requires both a thread ID (a conversation context that must already exist) and the message text. Not idempotent — each call appends a turn to the thread and produces a fresh AI response.', idempotent: false },
+  usageHints: { description: 'Sends a user message to an existing re:tune chatbot conversation thread and returns the bot\'s generated reply. Use this to interact with a configured re:tune chatbot; requires both a thread ID (a conversation context that must already exist) and the message text. Not idempotent — each call appends a turn to the thread and produces a fresh AI response.', idempotent: false },
   propertyGroups: [
     { key: 'destination', display: 'section', label: 'Send to', icon: 'send', props: ['thread'] },
     { key: 'message', display: 'section', label: 'Message', icon: 'text', props: ['message'] },

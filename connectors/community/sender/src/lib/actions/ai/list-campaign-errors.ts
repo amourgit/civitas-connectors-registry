@@ -13,7 +13,7 @@ export const senderListCampaignErrorsAction = createAction({
 	description: 'Lists the errors that block a campaign from sending.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the errors and warnings that stop a campaign from being sent, such as a missing subject, unverified sender domain or empty recipient list. Check it when Send Campaign fails.',
 		idempotent: true,

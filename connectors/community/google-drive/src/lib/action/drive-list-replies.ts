@@ -10,7 +10,7 @@ export const driveListReplies = createAction({
   displayName: 'List Replies',
   description: 'List the replies under a Drive comment.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the replies under a given comment with each reply\'s id, author, content, and action. Use to read a comment thread or to resolve a replyId before fetching (drive_get_reply), editing (drive_update_reply), or deleting (drive_delete_reply) a reply. Read-only.',
     idempotent: true,

@@ -34,7 +34,7 @@ export default createTrigger({
   displayName: 'New Absence Enquiry',
   description:
     'Triggers when a new absence is created in Clockodo (any status). Only absences of users the connection user can see in Clockodo are included.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each new absence (vacation, sick day or other time off) of any status (requested or already approved) created in Clockodo whose dates fall in the previous, current or next calendar year, so requests across the year boundary are included. Emits the absence record with its type, status, date range and user.',
   },
@@ -59,10 +59,10 @@ export default createTrigger({
   },
   onEnable: async (context) => {
     const adopting =
-      context.isRepublish === true &&
+      context.isResubscribe === true &&
       isNil(await context.store.get<number>(STORE_KEY)) &&
       typeof (await context.store.get<unknown>(LEGACY_KEY)) === 'number';
-    if (await keepStoredCheckpoint({ store: context.store, storeKey: STORE_KEY, isRepublish: context.isRepublish, adoptLegacy: true })) {
+    if (await keepStoredCheckpoint({ store: context.store, storeKey: STORE_KEY, isResubscribe: context.isResubscribe, adoptLegacy: true })) {
       const checkpoint = await context.store.get<number>(STORE_KEY);
       if (adopting && !isNil(checkpoint)) {
         const items = await fetchAbsences(makeClient(context.auth.props));

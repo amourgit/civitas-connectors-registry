@@ -13,7 +13,7 @@ export const mailjetDeleteContactAction = createAction({
 	description: 'Permanently deletes a Mailjet contact and its data (GDPR delete).',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a contact with its properties, list subscriptions and tracking history (GDPR erasure). Cannot be undone. Takes the numeric contact ID; use Get Contact to find it from an email.',
 		idempotent: false,

@@ -11,7 +11,7 @@ export const slackMarkConversationReadAction = createAction({
   displayName: 'Mark Conversation Read',
   description: 'Move the read cursor in a channel up to a given message.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Set the read cursor in a channel so messages up to and including a given timestamp (ts) are marked read, identified by channel ID. Obtain the ts from Get Channel History or Post Message. Setting the same cursor again leaves the same state, so it is idempotent.',
     idempotent: true,

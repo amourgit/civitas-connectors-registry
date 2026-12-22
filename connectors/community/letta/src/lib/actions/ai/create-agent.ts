@@ -43,7 +43,7 @@ export const lettaCreateAgent = createAction({
   classification: 'WRITE',
   audience: 'ai',
   outputSchema: lettaSchemas.agent,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Letta agent. Model and embedding are provider/model handles from List Models (for example openai/gpt-4o-mini). Memory Blocks is a JSON array of {label, value, limit?, description?} that seeds core memory (commonly labels human and persona). Optional tags, tool IDs, existing block IDs and identity IDs are attached at creation. Not idempotent: every call creates another agent, and free plans cap the number of agents.',
     idempotent: false,

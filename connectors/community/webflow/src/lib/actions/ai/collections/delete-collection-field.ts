@@ -13,7 +13,7 @@ export const deleteCollectionFieldAction = createAction({
 	description: 'Deletes a custom field from a CMS collection.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Permanently deletes a custom field and its values on every item of the collection; there is no undo. Webflow's own Name and Slug fields cannot be deleted. Get the collection id from List Collections and the field id from Get Collection.",
 		idempotent: false,

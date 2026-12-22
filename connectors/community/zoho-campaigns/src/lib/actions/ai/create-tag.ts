@@ -13,7 +13,7 @@ export const createTagAction = createAction({
 	description: 'Creates a contact tag.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a contact tag. A tag name that already exists fails, so check List Tags first, or use Add Tag to Contact, which creates a missing tag itself. Not idempotent.',
 		idempotent: false,

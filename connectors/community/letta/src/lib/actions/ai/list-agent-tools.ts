@@ -12,7 +12,7 @@ export const lettaListAgentTools = createAction({
   classification: 'SEARCH',
   audience: 'ai',
   outputSchema: lettaSchemas.toolList,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tools currently attached to a Letta agent. Returns one page plus next_cursor. Read-only.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const publishMessages = createAction({
   description: 'Publishes several messages to a Kafka topic in one step and returns a partition and offset for each.',
   audience: 'human',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Publish multiple messages to one Apache Kafka topic in a single step and return each message partition and offset. Use Publish message when there is only one record. All messages go to the brokers in one request, in order within each partition, waiting for all in-sync replicas. A retry publishes the batch again.',
     idempotent: false,
   },

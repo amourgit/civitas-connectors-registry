@@ -14,7 +14,7 @@ export const getObjectTaskSummaryAction = createAction({
   description: 'Summarizes the open tasks on an item or other object by due date.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Summarizes the tasks linked to one Podio object, chosen by Reference Type and Reference ID: returns the open tasks grouped into overdue, due today and other, each group with its total and up to Limit tasks. Use List Object Tasks for every task on it.',
     idempotent: true,

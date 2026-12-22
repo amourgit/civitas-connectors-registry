@@ -13,7 +13,7 @@ export const getBucketAction = createAction({
   description: 'Gets a Planner bucket by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one Planner bucket by its Bucket ID (from List Buckets): name, plan ID and order hint.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const mauticDeleteFormFieldsAction = createAction({
 	description: 'Removes fields from a Mautic form.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes fields from a form by id; past submissions lose those values. Repeating it with the same ids changes nothing. Returns the form.',
 		idempotent: true,

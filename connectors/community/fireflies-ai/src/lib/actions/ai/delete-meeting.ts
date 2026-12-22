@@ -12,7 +12,7 @@ export const deleteMeetingAction = createAction({
   displayName: 'Delete Meeting',
   description: 'Permanently deletes a meeting and its transcript.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one Fireflies meeting with its transcript, summary and recording, and returns what was deleted. Cannot be undone. Deleting another member\'s meeting needs a team admin. Limited to 10 deletes per minute; a repeat call fails because the meeting is gone.',
     idempotent: false,

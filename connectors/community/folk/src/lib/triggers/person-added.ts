@@ -10,7 +10,7 @@ export const personAdded = createTrigger({
   classification: 'READ',
   displayName: 'Person Added',
   description: 'Fires when a new person is added to your Folk workspace.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new person (contact) is created in the connected Folk workspace, optionally scoped to a single group. The event payload carries the new person ID and a URL to fetch their full details. Deliveries are signature-checked and retried deliveries are de-duplicated.',
   },
   props: {

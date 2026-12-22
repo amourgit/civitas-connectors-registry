@@ -11,7 +11,7 @@ export const shopifyAiGetReturnPolicyProfile = createAction({
   displayName: 'Get Return Policy Profile',
   description: 'Get one return policy profile with its return and cancellation rules and markets.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one return policy profile: name (empty for the default profile), is_default, updated_at, the return rules (return_rules_enabled; when false returns are unrestricted; can_accept_returns, return_window_days where -1 is unlimited, return_window_starting_from, extend_window_to_business_day), the edit/cancellation rules (edit_rules_enabled, can_accept_edits, edit_window_minutes where -1 means until fulfillment) and the markets it applies to. Get the id from list_return_policy_profiles, or from return_policy_profile_id in list_markets / get_market. Needs the read_legal_policies access scope; market names also need read_markets. Read-only.',
     idempotent: true,

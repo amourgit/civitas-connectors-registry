@@ -13,7 +13,7 @@ export const mauticListFormsAction = createAction({
 	description: 'Lists Mautic forms.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists forms with their fields and submit actions. Page with Start and Limit; the response has the total count.',
 		idempotent: true,

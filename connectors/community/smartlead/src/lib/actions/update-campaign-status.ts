@@ -11,7 +11,7 @@ export const updateCampaignStatusAction = createAction({
   displayName: 'Update Campaign Status',
   description: 'Start, pause or stop a campaign. Starting sends real emails to its leads; a stopped campaign cannot be restarted.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the status of a SmartLead campaign by numeric campaign_id: START begins sending real emails to its leads, PAUSED halts sending and can be started again, STOPPED ends the campaign permanently. Confirm with the user before START or STOPPED. Idempotent: repeating the same status leaves the campaign unchanged.',
     idempotent: true,

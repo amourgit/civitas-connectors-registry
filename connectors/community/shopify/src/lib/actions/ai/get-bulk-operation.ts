@@ -15,7 +15,7 @@ export const shopifyAiGetBulkOperation = createAction({
   displayName: 'Get Bulk Operation',
   description: 'Check the status and result file of a bulk query or bulk mutation.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one bulk operation (started by start_bulk_query or start_bulk_mutation): its status (CREATED, RUNNING, CANCELING, CANCELED, COMPLETED, FAILED, EXPIRED), type, error code, object counts and, once COMPLETED, the url of the JSONL result file (partial_data_url holds what was produced before a failure). This is a single read, not a wait: call it again later while status is CREATED or RUNNING. Result links expire after seven days. Read-only.',
     idempotent: true,

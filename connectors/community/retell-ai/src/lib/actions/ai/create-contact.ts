@@ -13,7 +13,7 @@ export const createContactAction = createAction({
   displayName: 'Create Contact',
   description: 'Creates a contact for a phone number.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Retell contact (name, do-not-call flag, memory notes, custom fields) for a phone number. Only one contact can exist per number, so look it up with Get Contact by Phone first and use Update Contact if it exists; a second run for the same number fails.',
     idempotent: false,

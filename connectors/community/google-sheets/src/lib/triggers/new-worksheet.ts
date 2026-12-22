@@ -14,7 +14,7 @@ export const newWorksheetTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Worksheet',
 	description: 'Triggers when a worksheet is created in a spreadsheet.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new worksheet (tab) is added to the selected spreadsheet, emitting one event per new worksheet with its sheet properties. Use to react to tabs being created within a specific spreadsheet. Polls periodically rather than in real time.',
 	},
@@ -25,7 +25,7 @@ export const newWorksheetTrigger = createTrigger({
 	},
 	outputSchema: newWorksheetTriggerOutputSchema,
 	async onEnable(context) {
-		if (context.isRepublish && !isNil(await context.store.get('worksheets'))) {
+		if (context.isResubscribe && !isNil(await context.store.get('worksheets'))) {
 			return;
 		}
 		const ids: number[] = [];
@@ -45,7 +45,7 @@ export const newWorksheetTrigger = createTrigger({
 		await context.store.put('worksheets', JSON.stringify(ids));
 	},
 	async onDisable(context) {
-		if (context.isRepublish) {
+		if (context.isResubscribe) {
 			return;
 		}
 		await context.store.delete('worksheets');

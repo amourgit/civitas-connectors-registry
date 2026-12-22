@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { stabilityAiAuth } from './lib/auth';
 import { creativeUpscale } from './lib/actions/creative-upscale';
 import { eraseObject } from './lib/actions/erase-object';
@@ -22,13 +22,12 @@ import { styleTransfer } from './lib/actions/style-transfer';
 import { textToImage } from './lib/actions/text-to-image';
 import { upscaleImage } from './lib/actions/upscale-image';
 
-export const stabilityAi = createPiece({
+export const stabilityAi = createConnector({
   displayName: 'Stability AI',
   description:
     'Generate, edit, upscale and restyle images with Stability AI models such as Stable Image Ultra, Core and Stable Diffusion 3.5.',
-  minimumSupportedRelease: '0.86.4',
   logoUrl: 'https://cdn.activepieces.com/pieces/stability-ai.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['Willianwg', 'camilou', 'kishanprmr', 'MoShizzle', 'AbdulTheActivePiecer', 'khaledmashaly', 'abuaboud', 'OdaiAhmed99'],
   auth: stabilityAiAuth,
   actions: [

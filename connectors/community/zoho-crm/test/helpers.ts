@@ -1,6 +1,6 @@
 import {
   ActionContext,
-  AppConnectionType,
+  CredentialType,
   InputPropertyMap,
   PropertyContext,
   StaticPropsValue,
@@ -116,14 +116,14 @@ export function enableTrigger<Props extends InputPropertyMap>({
   trigger,
   propsValue,
   store,
-  isRepublish,
+  isResubscribe,
 }: {
   trigger: PollingTriggerLike<Props>;
   propsValue: StaticPropsValue<Props>;
   store: Store;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
 }): Promise<void> {
-  return trigger.onEnable(triggerContext({ propsValue, store, isRepublish }));
+  return trigger.onEnable(triggerContext({ propsValue, store, isResubscribe }));
 }
 
 export function propertyContext(): PropertyContext {
@@ -138,11 +138,11 @@ function isPolling<T extends { type: TriggerStrategy }>(trigger: T): trigger is 
 function triggerContext<Props extends InputPropertyMap>({
   propsValue,
   store,
-  isRepublish,
+  isResubscribe,
 }: {
   propsValue: StaticPropsValue<Props>;
   store: Store;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
 }): TestOrRunHookContext<typeof zohoCrmAuth, Props, TriggerStrategy.POLLING> {
   const base = createMockActionContext<Props>({ propsValue });
   return {
@@ -150,7 +150,7 @@ function triggerContext<Props extends InputPropertyMap>({
     auth: AUTH,
     store,
     files: base.files,
-    isRepublish,
+    isResubscribe,
   };
 }
 
@@ -161,7 +161,7 @@ type PollingTriggerLike<Props extends InputPropertyMap> = {
 };
 
 export const AUTH = {
-  type: AppConnectionType.OAUTH2,
+  type: CredentialType.OAUTH2,
   access_token: 'tok-123',
   client_id: 'client',
   client_secret: 'secret',

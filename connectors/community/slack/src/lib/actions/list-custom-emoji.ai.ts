@@ -11,7 +11,7 @@ export const slackListCustomEmoji = createAction({
   displayName: 'List Custom Emoji',
   description: 'List the custom emoji of the workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the workspace's custom emoji as a name-to-image-URL map (aliases point to their target with an 'alias:' value). Use this to discover available custom emoji names, e.g. before adding a reaction. Read-only and idempotent.",
     idempotent: true,

@@ -10,7 +10,7 @@ export const dropboxLockFile = createAction({
   displayName: 'Lock File',
   description: 'Temporarily lock a file against edits',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Locks a Dropbox file so other members cannot edit it until it is unlocked. Use before rewriting a shared file so a concurrent edit cannot be lost; release it with Unlock File. Idempotent: locking an already-locked file leaves it locked.',
     idempotent: true,

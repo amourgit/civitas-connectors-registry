@@ -10,7 +10,7 @@ export const assignLicense = createAction({
   displayName: 'Assign License',
   description: 'Spend a prepaid credit to license a Pushover user',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Assign a Pushover license to one user, identified by either their user key or their account email. This spends one prepaid credit, costs real money and cannot be revoked: there is no unassign endpoint. Check the balance with Get License Credits first and only call it when a human has explicitly asked for this person to be licensed. Not idempotent: a repeat call spends another credit.',
     idempotent: false,

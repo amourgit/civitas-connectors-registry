@@ -1,8 +1,8 @@
-import { isPieceServerContextError, PieceAuth, Property } from '@civitas/connector-sdk';
+import { isHostContextError, ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 import { gcsWorkloadIdentity } from './workload-identity';
 
-export const googleCloudStorageOAuth2Auth = PieceAuth.OAuth2({
+export const googleCloudStorageOAuth2Auth = ConnectorAuth.OAuth2({
   displayName: 'Google Account (OAuth2)',
   description: '',
   authUrl: 'https://accounts.google.com/o/oauth2/auth',
@@ -27,7 +27,7 @@ Values for your Google Cloud provider:
 - **Subject:** \`platform:{{platformId}}:project:{{projectId}}\`
 `.trim();
 
-export const googleCloudStorageOidcAuth = PieceAuth.OIDC({
+export const googleCloudStorageOidcAuth = ConnectorAuth.OIDC({
   displayName: 'Workload Identity Federation (OIDC)',
   description: oidcDescription,
   props: {
@@ -55,7 +55,7 @@ export const googleCloudStorageOidcAuth = PieceAuth.OIDC({
       await gcsWorkloadIdentity.exchangeAccessToken({ props: auth, server });
       return { valid: true };
     } catch (error) {
-      if (isPieceServerContextError(error)) throw error;
+      if (isHostContextError(error)) throw error;
       return { valid: false, error: gcsWorkloadIdentity.formatError(error) };
     }
   },

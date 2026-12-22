@@ -11,7 +11,7 @@ export const forgetSubscriberAction = createAction({
 	displayName: 'Forget Subscriber (GDPR)',
 	description: 'Remove a subscriber and permanently erase their data (GDPR).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Remove a MailerLite subscriber and permanently erase all of their data within 30 days (GDPR right to be forgotten). This cannot be undone. Lighter options: delete_subscriber removes the subscriber but keeps their data in case they re-subscribe, and unsubscribe_subscriber only opts them out. Get the ID from find_subscriber. Returns the subscriber with forget_at set. Not idempotent: a repeat call on a forgotten subscriber returns an error.',
 		idempotent: false,

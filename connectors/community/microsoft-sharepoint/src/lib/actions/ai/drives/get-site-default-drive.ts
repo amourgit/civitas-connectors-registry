@@ -14,7 +14,7 @@ export const getSiteDefaultDriveAction = createAction({
   description: 'Gets the default document library (drive) of a SharePoint site.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the default document library (usually "Documents") of a SharePoint site, with its drive ID, owner and quota. Use List Site Drives to see every library on the site.',
     idempotent: true,

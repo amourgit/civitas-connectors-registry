@@ -13,7 +13,7 @@ export const listUserManagersAction = createAction({
 	description: "Lists a user's team managers.",
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the team managers of one workspace member, for example to find who approves their timesheets. Returns one page of users.',
 		idempotent: true,

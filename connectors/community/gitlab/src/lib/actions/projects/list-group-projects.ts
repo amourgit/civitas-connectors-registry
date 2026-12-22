@@ -13,7 +13,7 @@ export const listGroupProjectsAction = createAction({
   description: 'Lists the projects of a group, one page at a time.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the projects in a GitLab group, optionally including its subgroups, with search, archived and visibility filters. Returns one page plus nextPage/hasMore.',
     idempotent: true,
   },

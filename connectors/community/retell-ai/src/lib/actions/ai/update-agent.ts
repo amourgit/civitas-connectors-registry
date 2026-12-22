@@ -13,7 +13,7 @@ export const updateAgentAction = createAction({
   displayName: 'Update Agent',
   description: 'Changes the name, voice, language or webhook URL of a voice agent draft.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Changes basic settings (name, voice, language, webhook URL) of a voice agent's latest draft version; only the fields you set are sent. Calls keep using the published version until you run Publish Agent. Safe to retry with the same values.",
     idempotent: true,

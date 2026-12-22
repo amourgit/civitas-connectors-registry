@@ -13,7 +13,7 @@ export const createRecordTree = createAction({
 	displayName: 'Create Record Tree',
 	description: 'Create parent records together with nested child records in one call.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates parent records of one object together with nested child records (e.g. an Account with its Contacts and Opportunities) in a single all-or-nothing call, returning the new id for each referenceId. Use it when children must be linked to parents created in the same step; for flat inserts use Create Records Batch. Limits: 200 records in total across all levels, up to 5 levels deep, insert only. Not idempotent: every call creates new records.',
 		idempotent: false,

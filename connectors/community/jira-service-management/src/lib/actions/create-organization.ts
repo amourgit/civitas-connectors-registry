@@ -12,7 +12,7 @@ export const createOrganizationAction = createAction({
 	displayName: 'Create Organization',
 	description: 'Creates an organization to group customers of the same company.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Create a Jira Service Management organization (a named group of customers) and optionally add it to one service desk in the same step. When an organization with that name already exists, Jira returns the existing one instead of a duplicate, so it is safe to retry.',
 		idempotent: true,

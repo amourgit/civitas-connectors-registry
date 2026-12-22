@@ -1,12 +1,11 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { newSubmissionTrigger } from './lib/triggers/new-submission.trigger';
 
-export const formspark = createPiece({
+export const formspark = createConnector({
   displayName: 'Formspark',
-  auth: PieceAuth.None(),
-  categories: [PieceCategory.FORMS_AND_SURVEYS],
-  minimumSupportedRelease: '0.36.1',
+  auth: ConnectorAuth.None(),
+  categories: [ConnectorCategory.FORMS_AND_SURVEYS],
   logoUrl: 'https://cdn.activepieces.com/pieces/formspark.png',
   authors: ['kishanprmr'],
   actions: [],

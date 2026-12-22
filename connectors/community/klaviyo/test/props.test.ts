@@ -1,4 +1,4 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { klaviyoTransport } from '../src/lib/common/client';
 import { allProfileIdsMultiSelectDropdown, listIdDropdown, metricOptions, normalizePhone, profileIdDropdown, profileIdsMultiSelectDropdown } from '../src/lib/common/props';
@@ -93,7 +93,7 @@ describe('klaviyo dropdowns', () => {
 
   test('the metric dropdown on an OAuth connection is disabled with the Private API Key message and calls nothing', async () => {
     const seen = stub({ replies: [{ status: 200, body: { data: [] } }] });
-    const state = await metricOptions({ auth: { type: AppConnectionType.OAUTH2, access_token: 'tok', data: {}, props: {} } });
+    const state = await metricOptions({ auth: { type: CredentialType.OAUTH2, access_token: 'tok', data: {}, props: {} } });
     expect(state).toEqual({ disabled: true, placeholder: "This needs a Klaviyo Private API Key connection (OAuth connections don't have the metrics:read permission).", options: [] });
     expect(seen).toHaveLength(0);
   });
@@ -150,7 +150,7 @@ describe('klaviyo dropdowns', () => {
   });
 });
 
-const AUTH: { type: AppConnectionType.SECRET_TEXT; secret_text: string } = { type: AppConnectionType.SECRET_TEXT, secret_text: 'pk_test' };
+const AUTH: { type: CredentialType.SECRET_TEXT; secret_text: string } = { type: CredentialType.SECRET_TEXT, secret_text: 'pk_test' };
 
 const SERVER = { apiUrl: 'http://localhost:3000/api/', publicUrl: 'http://localhost:4200/', token: 't' };
 

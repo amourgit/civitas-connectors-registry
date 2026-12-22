@@ -13,7 +13,7 @@ export const createTagAction = createAction({
 	description: 'Creates a tag in a workspace.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a tag in a Clockify workspace and returns it with its ID. Not idempotent: tag names must be unique, so a repeat fails; use List Tags with Exact Name Match to check first.',
 		idempotent: false,

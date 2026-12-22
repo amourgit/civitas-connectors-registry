@@ -1,12 +1,12 @@
 import { HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getEventsForDropdown } from '../src/lib/common/helper';
 import { googleCalendarCommon } from '../src/lib/common';
 
 afterEach(() => vi.restoreAllMocks());
 
-const auth = Reflect.apply(() => ({ type: AppConnectionType.OAUTH2, access_token: 'token-123', data: {} }), undefined, []);
+const auth = Reflect.apply(() => ({ type: CredentialType.OAUTH2, access_token: 'token-123', data: {} }), undefined, []);
 
 describe('PIE-1328 event dropdown', () => {
   it('looks 12 months ahead and pages up to 250 events', async () => {

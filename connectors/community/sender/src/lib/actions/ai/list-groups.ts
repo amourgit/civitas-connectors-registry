@@ -13,7 +13,7 @@ export const senderListGroupsAction = createAction({
 	description: 'Lists one page of subscriber groups.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists one page of subscriber groups (lists) with their ID, title and subscriber counts. Use it to find a group ID for the group and subscriber actions. Page through with Page and Limit using the returned meta.',
 		idempotent: true,

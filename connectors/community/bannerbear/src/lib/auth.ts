@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { bannerbearClient } from './common/client';
 
-export const bannerbearAuth = PieceAuth.SecretText({
+export const bannerbearAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `Your Bannerbear API key. Both key types work:
 - **V5 key** (starts with \`bb_ak_v5_\`): in Bannerbear open **Settings → API Keys** and create a key.

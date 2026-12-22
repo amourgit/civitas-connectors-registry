@@ -15,7 +15,7 @@ export const shopifyAiUnarchiveOrder = createAction({
   displayName: 'Unarchive Order',
   description: 'Reopen a closed (archived) order.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reopens an order that was closed with archive_order so it shows as open again. It does not restore a cancelled order. Reopening an open order leaves it open, so repeating is safe.',
     idempotent: true,

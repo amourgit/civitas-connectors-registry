@@ -14,7 +14,7 @@ export const zohoDeskUpdateTicketCommentAction = createAction({
 	description: 'Edits a comment on a ticket.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Replaces the text of one ticket comment, and optionally its visibility.',
 		idempotent: true,
 	},

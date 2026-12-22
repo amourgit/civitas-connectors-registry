@@ -13,7 +13,7 @@ export const kitDeleteWebhook = createAction({
   displayName: 'Delete Webhook',
   description: 'Delete a webhook automation by its rule ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a webhook rule by its rule ID, from Create Webhook or List Webhooks. Kit stops calling the target URL immediately. A repeat call fails once the rule is gone.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const mauticAdjustContactGroupPointsAction = createAction({
 	description: 'Changes the score of a Mautic contact in one point group.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Changes the contact's score in one point group by the operator and value, or sets it with Set. Add, Subtract, Multiply and Divide apply again on every call; Set is the only repeatable choice. Needs Mautic 5.1 or later.",
 		idempotent: false,

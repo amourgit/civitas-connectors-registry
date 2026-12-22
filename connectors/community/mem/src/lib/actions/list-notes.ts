@@ -11,7 +11,7 @@ export const listNotesAction = createAction({
   displayName: 'List Notes',
   description: 'List notes in chronological order, with optional collection, date and content filters.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Mem notes ordered by created_at or updated_at with cursor pagination, optionally limited to one collection, a date range (inclusive) or notes containing tasks, open tasks, images or files (several contains filters are ORed). Returns results, total and next_page; pass next_page back as Page Cursor to get the next page. Use for chronological browsing; use Search Notes for relevance-ranked text search. Read-only.',
     idempotent: true,
   },

@@ -13,7 +13,7 @@ export const deleteInlineCommentAction = createAction({
 	description: 'Permanently deletes a inline comment.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a Confluence inline comment by ID. Cannot be undone. Not idempotent: deleting again returns an error.',
 		idempotent: false,

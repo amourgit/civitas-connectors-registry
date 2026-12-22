@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { getTranscriptAction } from './lib/actions/get-transcript';
 import { getTranscriptFromUrlAction } from './lib/actions/get-transcript-from-url';
@@ -18,13 +18,12 @@ import { getAccountAction } from './lib/actions/get-account';
 import { supadataAuth } from './lib/auth';
 import { supadataConfig } from './lib/config';
 
-export const supadata = createPiece({
+export const supadata = createConnector({
   displayName: 'Supadata',
   auth: supadataAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/supadata.svg',
   authors: ['rafalzawadzki'],
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE, PieceCategory.DEVELOPER_TOOLS, PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE, ConnectorCategory.DEVELOPER_TOOLS, ConnectorCategory.CONTENT_AND_FILES],
   description: 'YouTube Transcripts',
   actions: [
     getTranscriptAction,

@@ -13,7 +13,7 @@ export const findNotesAction = createAction({
     displayName: 'Find Notes',
     description: 'Finds notes by Deal, Lead, Person, or Organization ID.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Lists notes attached to a single parent record, chosen via the Search By dropdown (Deal, Lead, Person, or Organization) plus that record\'s ID, sorted newest-updated first. Use to retrieve the notes on a known object; to fetch one specific note by its own ID, use Retrieve a Note. Read-only and idempotent.',
         idempotent: true,

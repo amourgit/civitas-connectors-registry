@@ -1,12 +1,12 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { photoroomClient, PhotoroomApiError } from './common/client';
 
-export const photoroomAuth = PieceAuth.CustomAuth({
+export const photoroomAuth = ConnectorAuth.CustomAuth({
   description:
     'Create an API key in the [Photoroom API dashboard](https://app.photoroom.com/api-dashboard). Prefix the key with `sandbox_` to make free, watermarked test calls.',
   required: true,
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API key',
       required: true,
     }),

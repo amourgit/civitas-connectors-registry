@@ -11,7 +11,7 @@ export const revertRevisionAction = createAction({
   description: 'Restore an item to an earlier revision.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Restores a question, dashboard, document or segment to an earlier revision from List Revisions. The revert is itself recorded as a new revision.',
     idempotent: true,

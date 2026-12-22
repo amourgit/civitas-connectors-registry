@@ -14,7 +14,7 @@ export const createNote = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: folkOutputSchemas.note,
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a Markdown note to a Folk person (per_...), company (com_...) or object such as a deal (obj_...). Visibility is public (whole workspace, default) or private (only the API key owner). Give Parent Note ID to post a reply. Each call adds a new note; pass an Idempotency Key to make a retry return the first note instead. Returns the note with its ID.',
     idempotent: false,

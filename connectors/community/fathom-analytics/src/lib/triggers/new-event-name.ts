@@ -60,7 +60,7 @@ export const newEventName = createTrigger({
   description:
     'Triggers when a custom event name is seen on a site for the first time. Each check lists all event names of the site (up to 100,000), and every API request counts toward your Fathom usage. Test shows the most recently created names; names Fathom returns without a creation time come last.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once for each custom event name that first appears on the chosen Fathom Analytics site after the trigger is turned on. The payload is the event object (name, currency, created_at).',
   },
   outputSchema: fathomSchemas.event,
@@ -74,19 +74,19 @@ export const newEventName = createTrigger({
     currency: null,
     created_at: '2026-11-30 10:00:00',
   },
-  async onEnable({ auth, store, propsValue, isRepublish }) {
+  async onEnable({ auth, store, propsValue, isResubscribe }) {
     const key = seenKeyFor(propsValue.site_id);
     const seen = await readSeen({ store, key });
     const wasDisabled = (await store.get<boolean>(DISABLED_KEY)) === true;
     await store.delete(DISABLED_KEY);
-    if (isRepublish && !wasDisabled && seen !== null) {
+    if (isResubscribe && !wasDisabled && seen !== null) {
       return;
     }
     const events = await fetchEvents({ token: auth.secret_text, siteId: propsValue.site_id });
     await writeSeen({ store, key, fingerprints: events.map((event) => fingerprint(event.name)) });
   },
-  async onDisable({ store, isRepublish }) {
-    if (!isRepublish) {
+  async onDisable({ store, isResubscribe }) {
+    if (!isResubscribe) {
       await store.put(DISABLED_KEY, true);
     }
   },

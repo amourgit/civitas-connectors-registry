@@ -13,7 +13,7 @@ export const mailjetGetVerifyListJobAction = createAction({
 	description: 'Gets the status of a contact list verification job.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads the status and results of a job started by Verify Contact List. Call again until it completes.',
 		idempotent: true,

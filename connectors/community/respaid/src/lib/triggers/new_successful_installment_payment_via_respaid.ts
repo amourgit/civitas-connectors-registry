@@ -24,7 +24,7 @@ export const newSuccessfulInstallmentPaymentViaRespaid = createTrigger({
     classification: 'READ',
     displayName: 'New Successful Installment Payment via Respaid',
     description: "Triggers when one of the installment payments is made for a given case within a collection's payment plan.",
-    aiMetadata: {
+    usageHints: {
       description: "Fires when a debtor makes one installment payment within a Respaid payment plan, carrying the debtor/invoice details, paid amount, current installment step, total installments, and remaining balance. Use to track progress through a collection's installment schedule.",
     },
     auth: respaidAuth,

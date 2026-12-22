@@ -9,7 +9,7 @@ import { getDefaultPropertiesForObject, standardObjectPropertiesDropdown } from 
 import { OBJECT_TYPE } from '../common/constants';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 type Props = {
 	propertyName?: string | string[];
@@ -33,7 +33,7 @@ const polling = {
 			lastFetchEpochMS,
 		});
 	},
-} satisfies Polling<AppConnectionValueForAuthProperty<typeof hubspotAuth>, Props>;
+} satisfies Polling<CredentialValueForAuthProperty<typeof hubspotAuth>, Props>;
 
 export const newTicketPropertyChangeTrigger = createTrigger({
 	auth: hubspotAuth,
@@ -41,7 +41,7 @@ export const newTicketPropertyChangeTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Ticket Property Change',
 	description: 'Triggers when a specified property is updated on a ticket (not when a record is created with it set).',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when the chosen property changes on any HubSpot support ticket. Each event represents one ticket whose selected property was modified since the last poll, returning the ticket with its default properties (subject, pipeline, stage, priority, owner, etc.) and the watched property. Clearing the watched property also fires. A record created with the property already set does not fire; only later edits do. Use to react to specific field updates rather than every ticket change.',
 	},

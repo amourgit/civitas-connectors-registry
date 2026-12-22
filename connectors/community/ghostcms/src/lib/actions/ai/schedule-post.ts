@@ -13,7 +13,7 @@ export const ghostSchedulePost = createAction({
   displayName: 'Schedule Post',
   description: 'Schedule a draft post to publish at a future time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Schedules a draft or already scheduled post to publish at a future Published At; Ghost rejects times in the past or only moments away. With Newsletter Slug the post is also emailed when it goes live. Use Unpublish Post to cancel.',
     idempotent: false,

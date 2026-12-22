@@ -9,7 +9,7 @@ export const getMultiplePrices = createAction({
   displayName: 'Get Multiple Prices',
   description: 'Get the latest trade prices of up to 100 Binance spot trading pairs in one call.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the latest Binance spot trade prices for up to 100 trading pair symbols (such as BTCUSDT, ETHUSDT) in one request. Use instead of calling Get Price repeatedly; use Get 24h Ticker Stats for change and volume. Every symbol must be listed on Binance or the whole call fails; listed pairs that are not trading right now are returned in notTrading instead of with a price. Read-only and idempotent.',
     idempotent: true,

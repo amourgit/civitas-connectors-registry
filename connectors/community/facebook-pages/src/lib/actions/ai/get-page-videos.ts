@@ -11,7 +11,7 @@ export const getPageVideosAction = createAction({
   displayName: 'Get Page Videos',
   description: 'Lists the videos uploaded by a Facebook Page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the videos a Facebook Page has uploaded, newest first, with each video ID, title, description, created time, length in seconds, permalink and thumbnail. A video ID is not a post ID. Paginated with After Cursor. Read-only.',
     idempotent: true,

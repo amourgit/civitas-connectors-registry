@@ -12,7 +12,7 @@ export const updateCustomerByIdAction = createAction({
   displayName: 'Update Customer (by ID)',
   description: 'Changes fields on a customer profile by customer ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a Square customer by customer ID: only the fields you pass change, and Fields to Clear empties fields. It reads the current version first, so it does not overwrite concurrent edits silently. Setting the same values again is safe to retry.',
     idempotent: true,

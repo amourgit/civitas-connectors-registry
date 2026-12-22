@@ -11,7 +11,7 @@ export const asanaAddProjectMembersAction = createAction({
   displayName: 'Add Project Members',
   description: 'Give users access to an Asana project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds users as members of a project with the project\'s default access level and returns the updated project; their notification settings may also make them followers. Use Create Membership to add a team or to choose the access level. Existing members are unaffected, so repeating the call converges and is safe to retry.',
     idempotent: true,

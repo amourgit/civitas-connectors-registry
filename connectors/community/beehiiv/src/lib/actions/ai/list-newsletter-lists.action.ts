@@ -11,7 +11,7 @@ export const listNewsletterListsAiAction = createAction({
 	displayName: 'List Newsletter Lists',
 	description: 'Lists the newsletter lists of a publication.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the newsletter lists (sub-newsletters a subscriber can join) of a beehiiv publication with IDs and subscriber counts. Use the IDs in Create or Update Subscription (AI). Read-only.',
 		idempotent: true,

@@ -16,7 +16,7 @@ export const shopifyAiUpdateProductOption = createAction({
   displayName: 'Update Product Option',
   description: 'Rename or move a product option and add, rename or delete its values.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes one product option: its name or position, and its values through explicit changes only (values to add, values to rename by id, value ids to delete). Values not mentioned stay as they are. Deleting a value that variants use needs variant_strategy MANAGE, which also removes those variants. Option and value ids come from get_product_details. Renaming to the same name again is safe; adding a value twice fails.',
     idempotent: false,

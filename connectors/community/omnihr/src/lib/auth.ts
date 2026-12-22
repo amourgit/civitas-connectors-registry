@@ -1,11 +1,11 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
 // Docs: https://api-docs.omnihr.co/#auth-jwt
 const ACCESS_TOKEN_EXPIRY_BUFFER_SECONDS = 5 * 60;
 const OMNIHR_TOKEN_URL = 'https://api.omnihr.co/api/v1/auth/token/';
 
-export const omnihrAuth = PieceAuth.CustomAuth({
+export const omnihrAuth = ConnectorAuth.CustomAuth({
   description: 'Enter your OmniHR credentials to authenticate:',
   required: true,
   props: {
@@ -14,7 +14,7 @@ export const omnihrAuth = PieceAuth.CustomAuth({
       description: 'Your OmniHR email address',
       required: true,
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       description: 'Your OmniHR password',
       required: true,

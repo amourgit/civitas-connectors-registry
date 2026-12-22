@@ -9,7 +9,7 @@ export const getNoteAction = createAction({
     displayName: 'Get AI Note',
     description: 'Retrieves a note by its ID.',
     audience: 'both',
-    aiMetadata: { description: 'Fetches a single Fellow AI meeting note by its note ID. Use to read the content of a known note when you already have its ID (e.g. from a recording or a prior step). Requires the exact note ID; read-only and idempotent.', idempotent: true },
+    usageHints: { description: 'Fetches a single Fellow AI meeting note by its note ID. Use to read the content of a known note when you already have its ID (e.g. from a recording or a prior step). Requires the exact note ID; read-only and idempotent.', idempotent: true },
     props: {
         noteId: Property.ShortText({
             displayName: 'Note ID',

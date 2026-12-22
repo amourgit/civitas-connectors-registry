@@ -19,7 +19,7 @@ export const getBillingBreakdownAction = createAction({
   description:
     'Gets what a Deepgram project spent in dollars for a date range, optionally grouped. Needs an admin or owner API key.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the dollar cost of a Deepgram project for a date range, split per day or grouped by line item (for example streaming::nova-3), API key, deployment or tag, plus the total. Requires an admin or owner key. Use deepgram_get_usage_breakdown for hours and requests. Read-only and idempotent.',
     idempotent: true,

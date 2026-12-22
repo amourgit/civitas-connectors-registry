@@ -13,7 +13,7 @@ export const getChannelsByIdsAction = createAction({
   description: 'Gets several public channels of a team by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the public channels of one team matching a list of channel IDs. For a single channel of any type use Get Channel.',
     idempotent: true,

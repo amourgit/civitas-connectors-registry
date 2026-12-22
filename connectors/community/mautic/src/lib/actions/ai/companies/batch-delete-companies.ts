@@ -13,7 +13,7 @@ export const mauticBatchDeleteCompaniesAction = createAction({
 	description: 'Permanently deletes several Mautic companies.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes up to 200 companies by id in one request. Cannot be undone.',
 		idempotent: false,
 	},

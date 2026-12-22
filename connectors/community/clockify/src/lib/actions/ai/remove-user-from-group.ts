@@ -13,7 +13,7 @@ export const removeUserFromGroupAction = createAction({
 	description: 'Removes a member from a user group.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes one member from a user group (they stay in the workspace) and returns the group. Needs workspace admin.',
 		idempotent: true,

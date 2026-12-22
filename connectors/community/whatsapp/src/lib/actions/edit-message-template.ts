@@ -14,7 +14,7 @@ export const editMessageTemplate = createAction({
 	displayName: 'Edit Message Template',
 	description: 'Replaces the components of an existing template and resubmits it for review.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Edits an existing WhatsApp message template by replacing all of its components, optionally changing its category, and resubmits it for Meta review. Only APPROVED, REJECTED or PAUSED templates can be edited, and the whole components array is replaced rather than merged, so pass every component you want to keep. Idempotent — resending the same components converges on the same template.',
 		idempotent: true,

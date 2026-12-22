@@ -11,7 +11,7 @@ export const getTranscript = createAction({
   displayName: 'Get Transcript',
   description: 'Get a transcript and its status by ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single existing transcript by its ID, including its status and transcribed text. Use this to poll or read back a transcript created by the Transcribe action. Requires a valid transcript ID; read-only and idempotent.',
     idempotent: true,

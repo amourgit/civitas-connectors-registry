@@ -14,7 +14,7 @@ export const getTemplateAction = createAction({
   description: 'Gets one template with its fields.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one Parseur template by ID with its settings and the fields it extracts (template_object_set). Get the ID from List Templates.',
     idempotent: true,

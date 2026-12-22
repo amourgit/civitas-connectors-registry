@@ -11,7 +11,7 @@ export const cryptoDecryptAction = createAction({
     displayName: 'Crypto Decrypt',
     description: 'Decrypt text that was encrypted with a secret key using AES, DES, Triple DES, Rabbit or RC4.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Decrypt ciphertext produced by Crypto Encrypt (or any CryptoJS-compatible passphrase cipher) back to plain text. The algorithm and secret key must match the ones used to encrypt; a wrong key yields empty or garbled text. Pure transform with no side effects, safe to retry.',
         idempotent: true,

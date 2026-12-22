@@ -17,7 +17,7 @@ export const listColumnsAction = createAction({
   displayName: 'List Columns',
   description: 'Search columns across the tables of a database.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches INFORMATION_SCHEMA.COLUMNS of one database for columns, optionally narrowed to a schema, a table and a column name pattern (ILIKE). Use to find which tables hold a field such as EMAIL. Safe to retry.',
     idempotent: true,

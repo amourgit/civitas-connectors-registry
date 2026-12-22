@@ -10,7 +10,7 @@ export const updateScheduleSegment = createAction({
   description: 'Change or cancel a segment of your streaming schedule.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update a segment of the connected account\'s own Twitch schedule by segment_id (from Get Channel Schedule). Requires channel:manage:schedule. Only the fields you provide change: start_time (+ timezone; changing the time needs Affiliate or Partner), duration 30-1380 minutes, title (max 140), category_id, is_canceled "yes"/"no". Editing a recurring segment changes the whole series. Returns the schedule with segments[]. Repeating the same update changes nothing.',
     idempotent: true,

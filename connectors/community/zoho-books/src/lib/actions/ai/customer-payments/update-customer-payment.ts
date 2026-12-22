@@ -15,7 +15,7 @@ export const updateCustomerPaymentAction = createAction({
   description: 'Updates a payment received from a customer in Zoho Books.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a customer payment; only the fields given are sent. Invoices, when given, replace the invoices the payment is applied to. Use Get Customer Payment to read the current values.',
     idempotent: true,

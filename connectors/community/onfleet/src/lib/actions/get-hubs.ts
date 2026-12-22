@@ -9,7 +9,7 @@ export const getHubs = createAction({
   displayName: 'Get Hubs',
   description: 'Get many hubs',
   audience: 'both',
-  aiMetadata: { description: 'Lists all hubs (physical depots/locations) in the Onfleet organization. Read-only and idempotent, taking no input. Use it to discover hub IDs before assigning a hub to a team or worker.', idempotent: true },
+  usageHints: { description: 'Lists all hubs (physical depots/locations) in the Onfleet organization. Read-only and idempotent, taking no input. Use it to discover hub IDs before assigning a hub to a team or worker.', idempotent: true },
   props: {},
   async run(context) {
     const onfleetApi = new Onfleet(context.auth.secret_text);

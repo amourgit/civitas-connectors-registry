@@ -12,7 +12,7 @@ export const getDepartmentSalesReportAction = createAction({
 	description: 'Runs the Sales by Department (Location) Summary report.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs the Sales by Department Summary report: sales totals per department (location) for a date range or named period. Needs location tracking turned on in the company settings. Returns QuickBooks\' report body: Header, Columns and nested Rows.',
 		idempotent: true,

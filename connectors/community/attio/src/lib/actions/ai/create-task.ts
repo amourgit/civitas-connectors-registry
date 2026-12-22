@@ -13,7 +13,7 @@ export const attioCreateTaskAction = createAction({
 	description: 'Creates a task, optionally linked to records and assigned.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a task with optional deadline, linked records and assignees (by workspace member email). Task content cannot be changed later. Not idempotent.',
 		idempotent: false,
 	},

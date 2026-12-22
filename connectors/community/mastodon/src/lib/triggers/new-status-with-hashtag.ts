@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   MarkdownVariant,
   Property,
@@ -38,7 +38,7 @@ const props = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof mastodonAuth>,
+  CredentialValueForAuthProperty<typeof mastodonAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.LAST_ITEM,
@@ -67,7 +67,7 @@ export const newStatusWithHashtag = createTrigger({
   classification: 'READ',
   displayName: 'New Status with Hashtag',
   description: 'Triggers when a new public status uses a hashtag.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per new public status using the watched hashtag, as seen by the connected server, optionally limited to local posts or posts with media; the payload is the full status.',
   },

@@ -11,7 +11,7 @@ export const searchGoogleLens = createAction({
   displayName: 'Search Google Lens',
   description: 'Run a reverse-image (visual) search on Google Lens for an image URL.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Run a Google Lens reverse image search on a publicly accessible image URL to find visual matches for a picture. Use to identify what is in an image, find where an image appears online, or find visually similar items. Optionally refine with a text query.',
     idempotent: true,

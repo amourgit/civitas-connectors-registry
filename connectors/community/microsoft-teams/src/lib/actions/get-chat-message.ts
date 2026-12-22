@@ -12,7 +12,7 @@ export const getChatMessageAction = createAction({
 	displayName: 'Get Chat Message',
 	description: 'Gets one message from a chat.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Retrieves a single message from a Microsoft Teams chat by chat ID and message ID. Use to read the content or metadata of a known chat message. Idempotent read-only lookup.',
 		idempotent: true,
 	},

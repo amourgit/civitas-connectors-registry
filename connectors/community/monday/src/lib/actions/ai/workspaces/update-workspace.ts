@@ -11,7 +11,7 @@ export const updateWorkspaceAction = createAction({
   displayName: 'Update Workspace',
   description: "Updates a workspace's name, description, kind or product.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Change a monday.com workspace's name, description, kind (open/closed), or account product. Only the fields you provide are changed; omitted fields keep their current value. To remove the description, set Clear Description. Setting the same values again leaves the workspace unchanged, so it is safe to retry.",
     idempotent: true,

@@ -50,7 +50,7 @@ describe('actions metadata', () => {
         expect(action.displayName).toBe(displayName);
         expect(action.audience).toBe('both');
         expect(action.classification).toBeDefined();
-        expect(action.aiMetadata?.description?.length).toBeGreaterThan(20);
+        expect(action.usageHints?.description?.length).toBeGreaterThan(20);
     });
 });
 

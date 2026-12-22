@@ -20,7 +20,7 @@ export const evaluateDecisionsAction = createAction({
     'Answer named yes/no, choice and score questions about some content.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Answers 1-128 named questions about one piece of content in a single call: "noul" (yes/no), "choice" (pick an option) and "score" (pick a level) questions, each returned under its own name with probabilities. Pick it for classification, moderation or grading; use Create Agent Response for open-ended answers. Set exactly one of Content Text or Content JSON; content plus any one question must fit in 256K tokens.',
     idempotent: true,

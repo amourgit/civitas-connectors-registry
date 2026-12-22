@@ -13,7 +13,7 @@ export const listBucketTasksAction = createAction({
   description: 'Lists the tasks in a Planner bucket.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every task in one Planner bucket (Bucket ID from List Buckets), with IDs, assignees, dates, priority and percent complete.',
     idempotent: true,

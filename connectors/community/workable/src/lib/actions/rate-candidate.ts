@@ -16,7 +16,7 @@ export const rateCandidate = createAction({
   displayName: 'Rate Candidate',
   description: 'Adds a rating with a comment to a candidate.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Add a rating with a comment to a Workable candidate on behalf of a hiring-team member. Scale thumbs takes grade 0-2, stars 0-4, numbers 0-9 (whole numbers); out-of-range grades are refused before calling Workable. Find the member ID with Get Members. Each member can rate a candidate once; a second rating by the same member is refused. Talent-pool candidates (no job) cannot be rated.',
     idempotent: false,

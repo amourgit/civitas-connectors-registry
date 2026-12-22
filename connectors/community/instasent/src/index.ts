@@ -1,15 +1,14 @@
-import { createPiece } from "@civitas/connector-sdk";
+import { createConnector } from "@civitas/connector-sdk";
 import { deleteContact } from './lib/actions/delete-contact';
 import { addOrUpdateContact } from './lib/actions/add-or-update-contact';
 import { createEvent } from "./lib/actions/create-event";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { instasentAuth } from './lib/auth';
 
-export const instasent = createPiece({
+export const instasent = createConnector({
     displayName: "Instasent",
-    minimumSupportedRelease: '0.88.2',
     logoUrl: "https://cdn.activepieces.com/pieces/instasent.jpg",
-    categories:[PieceCategory.MARKETING],
+    categories:[ConnectorCategory.MARKETING],
     authors: ["dev-instasent", "https://github.com/dev-instasent"],
     auth: instasentAuth,
     actions: [addOrUpdateContact, deleteContact, createEvent],

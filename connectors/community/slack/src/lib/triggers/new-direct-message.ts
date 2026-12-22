@@ -13,7 +13,7 @@ export const newDirectMessageTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Direct Message',
 	description: 'Triggers when a message was posted in a direct message channel.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new message is posted in a direct message (im) channel with the connected Slack app. Bot messages and the connected user\'s own messages can be optionally ignored. The event payload is the Slack message event, including its channel, text, and sender.',
 	},

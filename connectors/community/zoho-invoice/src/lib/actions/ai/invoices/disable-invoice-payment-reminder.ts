@@ -13,7 +13,7 @@ export const disableInvoicePaymentReminderAction = createAction({
 	description: 'Turns off automated payment reminders for an invoice.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Stops automated payment reminders for one invoice; manual reminders can still be sent with Send Invoice Payment Reminder. Use List Invoices to find the ID.',
 		idempotent: true,

@@ -17,7 +17,7 @@ export const listCustomFieldOptions = createAction({
   description: 'List the options of a dropdown custom field.',
   audience: 'ai',
   outputSchema: listCustomFieldOptionsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the selectable options of a dropdown (list) custom field, returning each option id and its text. Use it to resolve the option id that Set Card Custom Field Value requires, because a dropdown field is written by option id rather than by text. Only dropdown fields have options; other field types return an empty list. Read-only and idempotent.',
     idempotent: true,

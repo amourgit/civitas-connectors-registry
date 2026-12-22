@@ -15,7 +15,7 @@ export const zohoDeskRejectContactHelpCenterAccessAction = createAction({
 	description: "Rejects a contact's pending help-center signup.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: "Rejects one contact's pending signup to the given help centers.",
 		idempotent: true,
 	},

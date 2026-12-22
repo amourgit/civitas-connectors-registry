@@ -11,7 +11,7 @@ export const generateDocumentAiAction = createAction({
   displayName: 'Generate Document (AI)',
   description: 'Generate a document from a template ID and wait for the finished file link.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Generates a PDF (or image) in PDFMonkey from a template ID and a JSON payload, with optional meta and file name. By default it waits up to 4 minutes and returns the finished document with status "success" and its download URL (valid 1 hour). If it is still "pending" or "generating" after 4 minutes, it returns the document ID with that status instead of failing: call Get Document (AI) with that ID later rather than generating again; set wait_for_completion=false to only queue it and poll Get Document (AI). Get the template ID from List Templates and the expected payload fields from Get Template. Every call creates a new document.',
     idempotent: false,

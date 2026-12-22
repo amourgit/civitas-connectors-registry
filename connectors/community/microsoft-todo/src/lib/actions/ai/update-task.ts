@@ -14,7 +14,7 @@ export const microsoftTodoUpdateTaskAction = createAction({
   description: 'Change fields of an existing task.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Change one or more fields of a Microsoft To Do task, identified by list ID and task ID (from List Tasks). Only the fields you provide change; the rest keep their values. To remove a due date, start date, reminder, notes or categories, pick it in Clear Fields (not together with a new value for the same field). Times are UTC. Use Complete Task to just mark it done.',
     idempotent: true,

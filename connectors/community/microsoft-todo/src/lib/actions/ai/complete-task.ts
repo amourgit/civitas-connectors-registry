@@ -14,7 +14,7 @@ export const microsoftTodoCompleteTaskAction = createAction({
   description: 'Mark a task as completed.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Mark a Microsoft To Do task as completed, identified by list ID and task ID (from List Tasks); To Do records the completion time. To reopen a task, use Update Task with status Not Started. Completing an already completed task keeps it completed.',
     idempotent: true,

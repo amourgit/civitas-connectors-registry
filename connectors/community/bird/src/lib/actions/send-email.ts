@@ -13,7 +13,7 @@ export const sendEmailAction = createAction({
   description: 'Send an email with your own subject and body.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Send an email with a subject and an HTML and/or plain-text body. The sender must be on a domain verified in Bird. The response confirms acceptance, not delivery; use Get Email with the returned ID. This sends a message and may incur charges. A stable Idempotency key is needed for deliberate retries; do not assume repeated calls are idempotent.',
     idempotent: false,

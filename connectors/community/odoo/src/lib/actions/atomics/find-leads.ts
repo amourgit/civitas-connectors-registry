@@ -14,7 +14,7 @@ export const odooFindLeads = createAction({
   displayName: 'Find Leads',
   description: 'Search Odoo CRM leads and opportunities.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Odoo CRM leads and opportunities (crm.lead) by free text (title, contact, company, email), type, stage, salesperson, team, customer and creation date, newest first with offset paging. Lost (archived) records are excluded unless include_lost is true. Needs the CRM app. Read-only and idempotent.',
     idempotent: true,

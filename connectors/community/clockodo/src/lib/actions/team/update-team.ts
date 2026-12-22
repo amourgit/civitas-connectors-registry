@@ -12,7 +12,7 @@ export default createAction({
   description: 'Renames a team in Clockodo',
   audience: 'both',
   outputSchema: clockodoOutputSchemas.team,
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames an existing Clockodo team and optionally sets its leader (user id from Get Users) or removes the leader (remove_leader "yes") for the team identified by its numeric team id (find it with Get Teams). A user who leads a team cannot be deactivated and the team cannot be deleted until the leader is removed. Idempotent: sending the same values again leaves the team unchanged.',
     idempotent: true,

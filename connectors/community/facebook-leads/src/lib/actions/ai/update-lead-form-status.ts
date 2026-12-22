@@ -15,7 +15,7 @@ export const updateLeadFormStatusAction = createAction({
 	description: 'Archives or reactivates a lead form.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets a lead form to ARCHIVED (stops it from being used in new ads) or back to ACTIVE. Facebook has no way to delete or edit a form; archiving is the reversible way to retire one. Its existing leads stay readable.',
 		idempotent: true,

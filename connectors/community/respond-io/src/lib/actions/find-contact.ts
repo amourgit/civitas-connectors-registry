@@ -9,7 +9,7 @@ export const findContact = createAction({
   displayName: 'Find Contact',
   description: 'Search for contacts by name, email, or phone number in Respond.io.',
   audience: 'both',
-  aiMetadata: { description: 'Searches Respond.io contacts by a free-text term matching name, email, or phone, returning matching contacts. Use to resolve a contact to its ID before acting on it, or to look up contacts. Supports a result limit (1-99, default 10) and cursor-based pagination. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Searches Respond.io contacts by a free-text term matching name, email, or phone, returning matching contacts. Use to resolve a contact to its ID before acting on it, or to look up contacts. Supports a result limit (1-99, default 10) and cursor-based pagination. Read-only and idempotent.', idempotent: true },
   props: {
     search: Property.ShortText({
       displayName: 'Search Term',

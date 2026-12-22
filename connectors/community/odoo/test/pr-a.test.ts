@@ -294,7 +294,7 @@ describe('polling triggers: 5-minute look-back cursor', () => {
   it('keeps the cursor on republish', async () => {
     const store = memoryStore();
     await store.put(odooPolling.CURSOR_KEY, { date: '2026-01-01 00:00:00', floor: null, emitted: [{ date: '2026-01-01 00:00:00', ranges: [[1, 1]] }] });
-    await newRecordTrigger.onEnable(triggerCtx({ propsValue: { model: 'res.partner' }, store, isRepublish: true }));
+    await newRecordTrigger.onEnable(triggerCtx({ propsValue: { model: 'res.partner' }, store, isResubscribe: true }));
     expect(kwCalls()).toHaveLength(0);
   });
 
@@ -700,7 +700,7 @@ describe('polling triggers: 5-minute look-back cursor', () => {
     rows[0].stamp = '2026-09-29 11:00:05.000000';
     await expect(newSalesOrderTrigger.run(triggerCtx({ propsValue: {}, store }))).resolves.toEqual([]);
     expect(store.data.get(odooPolling.EMITTED_KEY)).toEqual([8]);
-    await newSalesOrderTrigger.onEnable(triggerCtx({ propsValue: {}, store, isRepublish: true }));
+    await newSalesOrderTrigger.onEnable(triggerCtx({ propsValue: {}, store, isResubscribe: true }));
     expect(store.data.get(odooPolling.ENABLED_AT_KEY)).toBe('2026-09-29 09:30:00');
     await newSalesOrderTrigger.onDisable(triggerCtx({ propsValue: {}, store }));
     expect(store.data.size).toBe(0);
@@ -1015,12 +1015,12 @@ function actionCtx({ propsValue, extra = {} }: ActionCtxParams) {
   return { ...createMockActionContext({ propsValue }), auth: auth(extra) };
 }
 
-function triggerCtx({ propsValue, store, isRepublish }: TriggerCtxParams) {
-  return { ...createMockPollingTriggerContext({ propsValue }), auth: auth(), store, isRepublish };
+function triggerCtx({ propsValue, store, isResubscribe }: TriggerCtxParams) {
+  return { ...createMockPollingTriggerContext({ propsValue }), auth: auth(), store, isResubscribe };
 }
 
 type ActionCtxParams = { propsValue: Record<string, unknown>; extra?: Record<string, unknown> };
 
-type TriggerCtxParams = { propsValue: Record<string, unknown>; store: ReturnType<typeof memoryStore>; isRepublish?: boolean };
+type TriggerCtxParams = { propsValue: Record<string, unknown>; store: ReturnType<typeof memoryStore>; isResubscribe?: boolean };
 
 const HEAVY_POLL_TEST_TIMEOUT_MS = 30_000;

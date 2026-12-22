@@ -9,7 +9,7 @@ export const removeEmailSubscriptionAction = createAction({
 	displayName: 'Remove Email Subscription',
 	description: 'Unsubscribes an email address from all HubSpot email subscriptions.',
 	audience: 'both',
-	aiMetadata: { description: 'Unsubscribe an email address from all HubSpot marketing email subscriptions (opt the contact out of every subscription type). Re-running leaves the address in the same unsubscribed state, so it is idempotent.', idempotent: true },
+	usageHints: { description: 'Unsubscribe an email address from all HubSpot marketing email subscriptions (opt the contact out of every subscription type). Re-running leaves the address in the same unsubscribed state, so it is idempotent.', idempotent: true },
 	props: {
 		email: Property.ShortText({
 			displayName: 'Contact Email',

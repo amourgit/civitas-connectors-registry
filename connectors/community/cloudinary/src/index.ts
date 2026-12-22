@@ -1,5 +1,5 @@
 
-import { createPiece } from "@civitas/connector-sdk";
+import { createConnector } from "@civitas/connector-sdk";
 import { cloudinaryAuth } from "./lib/common/auth";
 import { uploadResource } from "./lib/actions/upload-resource";
 import { deleteResource } from "./lib/actions/delete-resource";
@@ -74,14 +74,13 @@ import { cloudinaryUpdateTransformation } from "./lib/actions/ai/update-transfor
 import { cloudinaryUploadAsset } from "./lib/actions/ai/upload-asset";
 import { createCustomApiCallAction } from "@civitas/connector-common";
 import { BASE_URL } from "./lib/common/client";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const cloudinary = createPiece({
+export const cloudinary = createConnector({
   displayName: "Cloudinary",
   auth: cloudinaryAuth,
   description: "Cloudinary is a cloud-based image and video management platform that allows you to upload, store, manage, and deliver your media assets. It provides a range of features for image and video optimization, transformation, and delivery.",
-  categories: [PieceCategory.CONTENT_AND_FILES],
-  minimumSupportedRelease: '0.88.2',
+  categories: [ConnectorCategory.CONTENT_AND_FILES],
   logoUrl: "https://cdn.activepieces.com/pieces/cloudinary.png",
   authors: ['Sanket6652','onyedikachi-david'],
   actions: [

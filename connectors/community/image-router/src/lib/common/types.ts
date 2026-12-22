@@ -1,7 +1,7 @@
-import type { ApFile, AppConnectionType } from '@civitas/connector-sdk';
+import type { ApFile, CredentialType } from '@civitas/connector-sdk';
 
 export type ImageRouterAuthValue = {
-	type: AppConnectionType.SECRET_TEXT;
+	type: CredentialType.SECRET_TEXT;
 	secret_text: string;
 };
 

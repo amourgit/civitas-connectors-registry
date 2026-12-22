@@ -12,7 +12,7 @@ export const attioDeleteMeetingAction = createAction({
 	description: 'Permanently deletes a meeting created through the API.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a meeting and its recordings. Meetings from calendar sync cannot be deleted this way. Cannot be undone.',
 		idempotent: false,
 	},

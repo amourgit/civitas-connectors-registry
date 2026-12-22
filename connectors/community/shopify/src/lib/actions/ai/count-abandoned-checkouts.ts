@@ -15,7 +15,7 @@ export const shopifyAiCountAbandonedCheckouts = createAction({
   displayName: 'Count Abandoned Checkouts',
   description: 'Count abandoned checkouts, optionally filtered.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Counts abandoned checkouts, optionally filtered with search syntax such as "created_at:>=2026-09-01". precision is AT_LEAST when Shopify stopped counting at its limit. Use list_abandoned_checkouts to see them. Read-only.',
     idempotent: true,

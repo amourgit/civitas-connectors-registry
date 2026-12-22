@@ -10,7 +10,7 @@ export const newObjectTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Object',
   description: 'Triggers when an object is added to a collection.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each new object added to a Total CMS collection, with all its fields. Works only for collections whose schema records a created date (blog, feed and most custom schemas).',
   },
@@ -32,11 +32,11 @@ export const newObjectTrigger = createTrigger({
       store: context.store,
       collection: context.propsValue.collection,
       field: 'created',
-      isRepublish: context.isRepublish,
+      isResubscribe: context.isResubscribe,
     });
   },
   async onDisable(context) {
-    await totalcmsPolling.disable({ store: context.store, isRepublish: context.isRepublish });
+    await totalcmsPolling.disable({ store: context.store, isResubscribe: context.isResubscribe });
   },
   async run(context) {
     return totalcmsPolling.poll({

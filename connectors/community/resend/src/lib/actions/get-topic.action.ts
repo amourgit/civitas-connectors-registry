@@ -13,7 +13,7 @@ export const getTopic = createAction({
   outputSchema: getTopicOutputSchema,
   description: 'Retrieve a single topic by its ID',
   audience: 'ai',
-  aiMetadata: { description: 'Retrieves the full details of a single topic (name, description, default subscription, visibility) by its ID. Use List Topics to find the ID. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Retrieves the full details of a single topic (name, description, default subscription, visibility) by its ID. Use List Topics to find the ID. Read-only and idempotent.', idempotent: true },
   props: {
     topic_id: resendProps.topicId,
   },

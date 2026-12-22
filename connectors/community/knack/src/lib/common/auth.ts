@@ -1,11 +1,11 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { knackApiCall } from './client';
 
-export const knackAuth = PieceAuth.CustomAuth({
+export const knackAuth = ConnectorAuth.CustomAuth({
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Your Knack API Key available in the Settings section of the Builder.',
       required: true,
@@ -21,7 +21,7 @@ export const knackAuth = PieceAuth.CustomAuth({
       await knackApiCall({
         method: HttpMethod.GET,
         auth: {
-          type: AppConnectionType.CUSTOM_AUTH,
+          type: CredentialType.CUSTOM_AUTH,
           props: auth,
         },
         resourceUri: '/objects',

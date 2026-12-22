@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const helpScoutAuth = PieceAuth.OAuth2({
+export const helpScoutAuth = ConnectorAuth.OAuth2({
   description: `
   1. Click on your profile icon at the top right and select **Your Profile**.
   2. Go to **My Apps** and click on **Create App**.

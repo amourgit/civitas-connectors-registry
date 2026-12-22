@@ -14,7 +14,7 @@ interface CreateButtondownWebhookTriggerParams {
   name: string;
   displayName: string;
   description: string;
-  aiMetadata: {
+  usageHints: {
     description: string;
   };
   eventType: ButtondownWebhookEvent;
@@ -29,7 +29,7 @@ export const createButtondownWebhookTrigger = ({
   name,
   displayName,
   description,
-  aiMetadata,
+  usageHints,
   eventType,
   sampleData,
   enrich,
@@ -40,7 +40,7 @@ export const createButtondownWebhookTrigger = ({
     classification: 'READ',
     displayName,
     description,
-    aiMetadata,
+    usageHints,
     type: TriggerStrategy.WEBHOOK,
     props: {
       webhookDescription: Property.ShortText({

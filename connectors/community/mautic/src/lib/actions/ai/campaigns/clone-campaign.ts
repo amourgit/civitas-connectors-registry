@@ -13,7 +13,7 @@ export const mauticCloneCampaignAction = createAction({
 	description: 'Copies a Mautic campaign.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an unpublished copy of a campaign with the same events. Each call makes another copy. Returns the new campaign.',
 		idempotent: false,

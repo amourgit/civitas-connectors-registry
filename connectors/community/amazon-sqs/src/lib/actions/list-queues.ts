@@ -10,7 +10,7 @@ export const listQueues = createAction({
   auth: amazonSqsAuth,
   description: 'Lists queues in the connection region, optionally filtered by name prefix.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Amazon SQS queues in the connection region, optionally only those whose name starts with a prefix. Returns queue names and full URLs (use a URL as the queue for other actions), up to the max results; "truncated" is true when more queues exist. Read-only. Requires sqs:ListQueues permission.',
     idempotent: true,

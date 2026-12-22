@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { refreshSheetsCharts } from './lib/actions/refresh-charts';
 import { generateFromTemplate } from './lib/actions/generate-from-template';
@@ -38,10 +38,9 @@ import { getAccessToken, googleSlidesAuth, GoogleSlidesAuthValue } from './lib/a
 
 export { googleSlidesAuth, getAccessToken, GoogleSlidesAuthValue } from './lib/auth';
 
-export const googleSlide = createPiece({
+export const googleSlide = createConnector({
   displayName: 'Google Slides',
   auth: googleSlidesAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/google-slides.png',
   authors: ['Kevinyu-alan', 'OdaiAhmed99', 'Talaljaber'],
   actions: [

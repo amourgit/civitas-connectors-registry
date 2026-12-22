@@ -14,7 +14,7 @@ export const listRecentProjectsAction = createAction({
 	description: 'Lists projects you have access to across all workspaces, most recently viewed first.',
 	classification: 'SEARCH',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists Taskade projects the connected user can access across all workspaces, ordered by when they were last viewed, one page at a time. Use when you do not know which workspace or folder a project is in; pass nextPage to continue. Read-only and idempotent.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const cloudinaryExplodeResource = createAction({
   description: 'Creates one derived image per page of a PDF or frame of an animated image.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Asynchronously generates a separate derived image for every page of a multi-page PDF or every frame of an animated GIF/WebP. The transformation must contain "pg_all" (default). Returns status "processing" and a batch_id; the derived images then appear in Get Resource\'s derived list.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const shopifyAiDeleteScriptTag = createAction({
   displayName: 'Delete Script Tag',
   description: 'Stop the online store from loading a script tag.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one script tag, so the storefront stops loading that JavaScript file at once; whatever the script did (widgets, tracking, chat) stops working on the store. Recreate it with create_script_tag if needed. A repeat call fails because the tag is gone. Needs the write_script_tags access scope.',
     idempotent: false,

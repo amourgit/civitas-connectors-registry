@@ -13,7 +13,7 @@ export const lettaUpdateBlock = createAction({
   classification: 'WRITE',
   audience: 'ai',
   outputSchema: lettaSchemas.block,
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a Letta memory block by ID; only filled fields are sent. Value replaces the whole text. Changes are visible to every agent the block is attached to. Idempotent: the same update gives the same block.',
     idempotent: true,

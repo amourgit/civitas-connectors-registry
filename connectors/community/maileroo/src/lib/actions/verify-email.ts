@@ -9,7 +9,7 @@ export const verifyEmail = createAction({
   displayName: 'Verify Email',
   description: 'Check whether an email address is valid and can receive mail.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Checks the validity and deliverability of a single email address via Maileroo verification service. Use it to validate an address before sending or to clean a contact list. Takes one email string as input; it is a read-only lookup that sends no mail, so repeating the call with the same address is safe and idempotent.',
     idempotent: true,
   },

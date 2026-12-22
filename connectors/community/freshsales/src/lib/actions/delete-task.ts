@@ -11,7 +11,7 @@ export const deleteTask = createAction({
   description: 'Delete a task by its ID',
   audience: 'both',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Freshsales task by numeric ID. A second call for the same ID fails with a not-found error. Confirm the ID with Get Task first.',
     idempotent: true,

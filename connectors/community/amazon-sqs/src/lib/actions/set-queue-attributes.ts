@@ -12,7 +12,7 @@ export const setQueueAttributes = createAction({
   auth: amazonSqsAuth,
   description: 'Updates queue settings. Only the fields you fill are changed.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates settings of one existing Amazon SQS queue: visibility timeout, message retention, delivery delay, max message size, receive wait time, dead-letter queue (ARN plus max receive count) and, for FIFO queues, content-based deduplication. Only the provided settings are changed; others keep their current values. Idempotent: repeating with the same values leaves the queue unchanged. Changes can take up to 60 seconds to apply (retention up to 15 minutes). Returns the names of the attributes sent.',
     idempotent: true,

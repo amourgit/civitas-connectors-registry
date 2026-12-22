@@ -11,7 +11,7 @@ export const renameFieldAction = createAction({
 	displayName: 'Rename Field',
 	description: 'Rename a custom field.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Rename a MailerLite custom field by ID. The field type cannot be changed and subscriber values are kept. Get the ID from list_fields. Idempotent.',
 		idempotent: true,

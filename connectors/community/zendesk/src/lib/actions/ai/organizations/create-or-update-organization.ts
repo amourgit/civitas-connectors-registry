@@ -13,7 +13,7 @@ export const zendeskCreateOrUpdateOrganization = createAction({
   description: 'Update the organization with this external ID, or create one.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Upserts one organization: Zendesk matches an existing organization by External ID and updates the given fields, otherwise creates it with Name. created is true when a new organization was made. Safe to retry. Use Update Organization when you already hold the organization ID.',
     idempotent: true,

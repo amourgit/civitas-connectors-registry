@@ -11,7 +11,7 @@ export const getAccount = createAction({
   displayName: 'Get Account Usage',
   description: 'Get your Rendex plan, credits used and remaining this month, and your per-minute rate limit.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the Rendex plan, credits used, remaining and the monthly reset date, plus the per-minute rate limit and an upgrade link when relevant. Use it before a batch of renders to check the remaining credits. Free (spends no credit), read-only and safe to retry.',
     idempotent: true,

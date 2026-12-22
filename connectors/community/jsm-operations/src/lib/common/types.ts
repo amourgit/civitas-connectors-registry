@@ -1,4 +1,4 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 export type AccountAuthProps = {
     siteUrl: string;
@@ -13,12 +13,12 @@ export type KeyAuthProps = {
 };
 
 export type AccountConnection = {
-    type: AppConnectionType.CUSTOM_AUTH;
+    type: CredentialType.CUSTOM_AUTH;
     props: AccountAuthProps;
 };
 
 export type KeyConnection = {
-    type: AppConnectionType.BASIC_AUTH;
+    type: CredentialType.BASIC_AUTH;
     username: string;
     password: string;
 };

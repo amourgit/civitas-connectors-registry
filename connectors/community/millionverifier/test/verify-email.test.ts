@@ -1,5 +1,5 @@
 import { httpClient } from '@civitas/connector-common';
-import { AppConnectionType, createMockActionContext } from '@civitas/connector-sdk';
+import { CredentialType, createMockActionContext } from '@civitas/connector-sdk';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { verifyEmail } from '../src/lib/actions/verify-email';
 
@@ -13,7 +13,7 @@ describe('verifyEmail', () => {
 
     await verifyEmail.run({
       ...createMockActionContext<typeof verifyEmail.props>({ propsValue: { email: 'test@example.com', timeout: 10 } }),
-      auth: { type: AppConnectionType.SECRET_TEXT, secret_text: 'API_KEY_FOR_TEST' },
+      auth: { type: CredentialType.SECRET_TEXT, secret_text: 'API_KEY_FOR_TEST' },
     });
 
     expect(sendRequest).toHaveBeenCalledWith(

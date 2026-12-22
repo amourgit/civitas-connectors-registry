@@ -12,7 +12,7 @@ export const createTagAction = createAction({
 	displayName: 'Create Tag',
 	description: 'Creates a contact tag, or returns the existing tag with the same name.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a contact tag and returns its ID. When a tag with this name already exists, ActiveCampaign returns that tag unchanged (its description is not updated) instead of creating a second one, so it is safe to repeat.',
 		idempotent: true,

@@ -11,7 +11,7 @@ export const deleteFlowAction = createAction({
   description: 'Permanently deletes a flow.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a Podio flow and its effects; it cannot be restored. The flow id comes from List Flows.',
     idempotent: false,
   },

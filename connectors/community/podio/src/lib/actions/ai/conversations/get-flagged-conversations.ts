@@ -14,7 +14,7 @@ export const getFlaggedConversationsAction = createAction({
   description: 'Lists your unread or starred conversations.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the connected user\'s Podio conversations that carry a flag: "unread" or "starred", most recently active first. For all conversations use Get Conversations; for only the number use Get Flagged Conversation Counts.',
     idempotent: true,

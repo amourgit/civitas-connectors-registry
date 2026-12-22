@@ -14,7 +14,7 @@ export const microsoftTodoGetTaskListAction = createAction({
   description: 'Get one task list by its ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read one Microsoft To Do task list (name, owner and sharing flags, built-in list type) by its ID from List Task Lists. Use List Task Lists instead when you only know the name. Read-only.',
     idempotent: true,

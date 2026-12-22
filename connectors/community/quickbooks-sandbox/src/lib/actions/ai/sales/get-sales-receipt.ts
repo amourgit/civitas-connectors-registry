@@ -12,7 +12,7 @@ export const getSalesReceiptAction = createAction({
 	description: 'Gets one sales receipt by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one sales receipt with its lines, totals, deposit account and SyncToken. Get the id from List Sales Receipts or Create Sales Receipt.',
 		idempotent: true,

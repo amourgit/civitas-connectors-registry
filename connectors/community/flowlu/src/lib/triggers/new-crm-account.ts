@@ -13,7 +13,7 @@ export const newCrmAccountTrigger = createTrigger({
   displayName: 'New CRM Account',
   description: 'Triggers when a new CRM contact or organization is created.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each new Flowlu CRM account created after the trigger was turned on: contacts, organizations, or both (account_type). Each run carries one account record.',
   },

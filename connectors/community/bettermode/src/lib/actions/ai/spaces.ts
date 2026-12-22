@@ -15,7 +15,7 @@ export const listSpacesAction = createAction({
   displayName: 'List Spaces',
   description: 'List spaces in the community, optionally filtered by name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists community spaces (ID, name, slug, privacy, counts), one page at a time; filter by name with Search. Use to find the Space ID needed by Create Post, List Posts or space membership actions. Read-only, safe to retry.',
     idempotent: true,
@@ -53,7 +53,7 @@ export const getSpaceAction = createAction({
   displayName: 'Get Space',
   description: 'Get a space by ID or slug.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one space by its ID or by its URL slug (give exactly one). Use when you have a space link or ID and need its details. Read-only, safe to retry.',
     idempotent: true,
@@ -94,7 +94,7 @@ export const listSpaceMembersAction = createAction({
   displayName: 'List Space Members',
   description: 'List the members of a space.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists members of one space with their space role, one page at a time. Use to check who belongs to a space before adding or removing members. Read-only, safe to retry.',
     idempotent: true,
@@ -137,7 +137,7 @@ export const addMemberToSpaceAction = createAction({
   displayName: 'Add Members to Space',
   description: 'Add one or more members to a space.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds members (by member ID) to a space, optionally with a space role ID. Use after Find Member by Email when you only have an email. Needs space or community admin rights. Safe to retry: re-adding a member already in the space succeeds and leaves them out of the returned items.',
     idempotent: true,
@@ -188,7 +188,7 @@ export const removeMemberFromSpaceAction = createAction({
   displayName: 'Remove Members from Space',
   description: 'Remove one or more members from a space.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes members (by member ID) from a space; they lose access to a private space until re-added. Only call when the user asked to remove these exact members. Needs space or community admin rights.',
     idempotent: false,

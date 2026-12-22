@@ -13,7 +13,7 @@ export const createUserAction = createAction({
   displayName: 'Create User',
   description: 'Creates a Discourse user account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a Discourse user account with name, email, username and an initial password. Needs an admin key. Unless Active is on, Discourse sends an activation email to the address, so only use real addresses the person expects mail at. Usernames and emails are unique, so a retry fails with "already taken" instead of duplicating.',
     idempotent: false,

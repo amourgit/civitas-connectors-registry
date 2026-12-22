@@ -13,7 +13,7 @@ export const aiCreateCollection = createAction({
   displayName: 'Create Collection',
   description: 'Creates a collection in a brand, optionally with channels and weekly queue time slots.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new collection (a queue of posts with its own channels and weekly time slots). Collections cannot be deleted through the API, so call nuelink_list_collections first and reuse an existing one when it fits. channels are channel IDs from nuelink_list_channels; queues are brand-local weekday slots like "Tue 09:00" (brand timezone from nuelink_list_brands; at most 10 per day, 5 if the account is unverified). maxRepublish is the evergreen republish interval in weeks (0 = off). Each call creates a new collection: after a timeout check nuelink_list_collections before retrying.',
     idempotent: false,

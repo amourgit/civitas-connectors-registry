@@ -14,7 +14,7 @@ export const getRepoPathsInfo = createAction({
   displayName: 'Get File/Folder Info',
   description: 'Get size, LFS and last-commit details for specific files or folders in a repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns details for up to 2000 known paths in a Hub repository at a revision: type (file or directory), size, blob id, LFS info and, with Include Last Commit, the last commit and security status. Use it when you already know the paths (from List Repo Files) and need their sizes, for example to check a file fits the Read Repo File limit. Read-only and safe to retry; paths that do not exist are simply left out.',
     idempotent: true,

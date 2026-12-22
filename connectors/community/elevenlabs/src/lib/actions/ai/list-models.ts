@@ -12,7 +12,7 @@ export const listModels = createAction({
   description: 'List the available ElevenLabs models',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every model with its id, supported languages, character limits and capabilities such as text-to-speech or voice conversion. Use to find the model_id that other actions need.',
     idempotent: true,
   },

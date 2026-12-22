@@ -12,7 +12,7 @@ export const redditUnhidePost = createAction({
   description: 'Unhides one or more posts you previously hid.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Restores posts hidden with Hide Posts to your listings. Accepts comma-separated post ids with or without t3_; List User Content (where = hidden) lists hidden posts. Needs the `report` scope: older connections must reconnect.',
     idempotent: true,

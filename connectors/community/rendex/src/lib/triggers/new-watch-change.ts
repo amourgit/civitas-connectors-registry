@@ -157,7 +157,7 @@ export const newWatchChange = createTrigger({
   classification: 'READ',
   displayName: 'Watch Detected a Change',
   description: 'Triggers when a Rendex watch finishes a check that found a change (or, optionally, any finished or failed check).',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per finished check of one Rendex watch: by default only when the page changed, or for every finished check, or only for failed checks. Each event carries the run (changed, diff score, before/after/overlay image links, text changes, error) and the watch id, URL and name. Polls the watch history, so it works on every plan without webhooks.',
   },
@@ -196,7 +196,7 @@ export const newWatchChange = createTrigger({
     return await sample({ auth: context.auth, propsValue: context.propsValue });
   },
   async onEnable(context) {
-    if (context.isRepublish === true && stateOf(await context.store.get<unknown>(STATE_KEY)) !== null) {
+    if (context.isResubscribe === true && stateOf(await context.store.get<unknown>(STATE_KEY)) !== null) {
       return;
     }
     await context.store.put(STATE_KEY, freshState());

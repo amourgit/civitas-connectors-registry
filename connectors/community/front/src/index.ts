@@ -1,5 +1,5 @@
 
-import { createPiece, PieceAuth } from "@civitas/connector-sdk";
+import { createConnector, ConnectorAuth } from "@civitas/connector-sdk";
 import { addComment } from "./lib/actions/add-comment";
 import { addContactHandle } from "./lib/actions/add-contact-handle";
 import { addConversationLinks } from "./lib/actions/add-conversation-links";
@@ -27,15 +27,14 @@ import { findContact } from "./lib/actions/find-contact";
 import { findConversation } from "./lib/actions/find-conversation";
 import { newConversationStateChange } from "./lib/triggers/new-conversation-state-change";
 import { frontAuth } from "./lib/common/auth";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const front = createPiece({
+export const front = createConnector({
   displayName: "Front",
   auth: frontAuth,
-  minimumSupportedRelease: '0.93.0',
   logoUrl: "https://cdn.activepieces.com/pieces/front.jpg",
   authors: ['Niket2035'],
-  categories:[PieceCategory.CUSTOMER_SUPPORT],
+  categories:[ConnectorCategory.CUSTOMER_SUPPORT],
   actions: [
     addComment,
     addContactHandle,

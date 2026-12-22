@@ -10,7 +10,7 @@ export const addModerator = createAction({
   description: 'Make a user a moderator of your channel.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Make a user a moderator of the connected account\'s own Twitch channel. Requires channel:manage:moderators. Twitch rejects users who are VIPs (422; remove the VIP first) and users who are already moderators (400), so a repeat call fails. Rate limit: 10 changes per 10 seconds. Returns success, broadcaster_id and user_id.',
     idempotent: false,

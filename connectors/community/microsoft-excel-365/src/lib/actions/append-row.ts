@@ -10,7 +10,7 @@ export const appendRowAction = createAction({
 	classification: 'WRITE',
 	description: 'Add a row of values below the last used row.',
 	audience: 'both',
-	aiMetadata: { description: 'Append a new row of values immediately after the last used row of a worksheet. Pick this to add data without specifying a target cell; values can be mapped by header (when the first row holds headers) or written positionally. Not idempotent: each run inserts an additional row.', idempotent: false },
+	usageHints: { description: 'Append a new row of values immediately after the last used row of a worksheet. Pick this to add data without specifying a target cell; values can be mapped by header (when the first row holds headers) or written positionally. Not idempotent: each run inserts an additional row.', idempotent: false },
 	displayName: 'Append Row to Worksheet',
 	propertyGroups: [
 		{

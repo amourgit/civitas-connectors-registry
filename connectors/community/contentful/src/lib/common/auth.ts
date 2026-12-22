@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 export interface ContentfulAuth {
   apiKey: string;
@@ -6,7 +6,7 @@ export interface ContentfulAuth {
   space: string;
 }
 
-export const ContentfulAuth = PieceAuth.CustomAuth({
+export const ContentfulAuth = ConnectorAuth.CustomAuth({
   required: true,
   props: {
     apiKey: Property.ShortText({

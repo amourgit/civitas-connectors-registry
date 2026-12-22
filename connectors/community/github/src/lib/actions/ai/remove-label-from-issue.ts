@@ -12,7 +12,7 @@ export const githubRemoveLabelFromIssueAction = createAction({
   displayName: 'Remove Label from Issue (Agent)',
   description: 'Detaches a single label from an issue or pull request.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one label by name from an issue (DELETE /repos/{owner}/{repo}/issues/{issue_number}/labels/{name}). Use Add Labels to Issue to attach or Set Issue Labels to replace the whole set. Works on pull request numbers too. Resolve current labels via List Issue Labels. Idempotent: a label that is already absent ends up absent (404 if it was never present).',
     idempotent: true,

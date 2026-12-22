@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const barcodeLookupAuth = PieceAuth.SecretText({
+export const barcodeLookupAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'API Key for Barcode Lookup',
   required: true,

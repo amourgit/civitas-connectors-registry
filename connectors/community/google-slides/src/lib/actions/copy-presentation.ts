@@ -13,7 +13,7 @@ export const copyPresentation = createAction({
   displayName: 'Copy Presentation',
   description: 'Make a copy of a presentation, optionally with a new name and folder.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Duplicate an existing Google Slides presentation as a new file, with an optional new name and Drive folder; the content is copied unchanged. Use it to work on a copy of a deck (then Replace Text, Add Slide, etc. on the copy); for one-step copy-and-fill of {{placeholders}} use Generate from Template. A service account needs a Shared Drive folder. Not idempotent: each call creates another file.',
     idempotent: false,

@@ -8,7 +8,7 @@ export const disputeUpdatedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Dispute Updated',
   description: 'Triggers when a dispute is updated',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an existing dispute (chargeback) changes in Pinch Payments, typically a status change such as resolution. Use to track a dispute through its lifecycle to its outcome.',
   },
   type: TriggerStrategy.WEBHOOK,

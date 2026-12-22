@@ -12,7 +12,7 @@ export const getTaxCodeAction = createAction({
 	description: 'Gets one tax code by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Reads one tax code with its sales and purchase tax rate lists. Get the id from List Tax Codes or Create Tax Code (TaxCodeId).',
 		idempotent: true,
 	},

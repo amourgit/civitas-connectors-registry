@@ -15,7 +15,7 @@ export const updateContactDocumentAction = createAction({
   description: 'Updates the details of a document attached to a Zoho Books contact.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a document attached to a contact; only the fields given are sent. Document IDs come from the documents of Get Contact or from Add Contact Attachment.',
     idempotent: true,

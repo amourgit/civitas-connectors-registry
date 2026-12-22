@@ -13,7 +13,7 @@ export const listCustomFields = createAction({
   displayName: 'List Custom Fields',
   description: 'List the custom fields for leads, contacts, opportunities or activities.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the custom fields defined for one Close object type (lead, contact, opportunity, activity, or shared fields used across types). Returns id (cf_...), name, type, description, whether it accepts multiple values and its choices. Pass the ids as keys in Custom Fields on create/update actions. Read-only.',
     idempotent: true,
   },

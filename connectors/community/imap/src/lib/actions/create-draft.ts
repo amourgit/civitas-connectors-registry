@@ -22,7 +22,7 @@ export const createDraft = createAction({
   displayName: 'Create Draft',
   description: 'Saves a new draft email in the Drafts folder.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Saves a new draft (not sent) to the mailbox Drafts folder, found automatically, or to a folder you name. IMAP cannot send mail; use an SMTP or Gmail tool to send. Set in_reply_to to a Message-ID from get_email to thread the draft as a reply (only that one Message-ID is referenced). Not idempotent: every call saves another draft.',
     idempotent: false,

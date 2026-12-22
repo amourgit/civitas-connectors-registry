@@ -8,7 +8,7 @@ export const newConversation = createTrigger({
   classification: 'READ',
   displayName: 'New Conversation',
   description: 'Fires when an existing conversation is updated with a new message',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an Insighto.ai conversation is updated with a new message, delivering the full conversation transcript along with the contact, widget, and assistant IDs.',
   },
   props: {},

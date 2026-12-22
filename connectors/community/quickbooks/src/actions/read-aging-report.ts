@@ -11,7 +11,7 @@ export const readAgingReportAction = createAction({
 	displayName: 'Get Aging Report',
 	description: 'Gets an accounts receivable or payable aging report.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fetch an aging report showing outstanding receivables (money owed to the company) or payables (money the company owes), bucketed by how overdue they are. Choose the report type, optionally set the as-of date, the number of days per aging bucket, the number of buckets, the aging method, and a minimum past-due days filter. Returns both the raw QuickBooks report and a flattened "rows" array (one object per report line, columns as keys) ready for reconciliation or spreadsheet export. Read-only and idempotent.',
 		idempotent: true,
 	},

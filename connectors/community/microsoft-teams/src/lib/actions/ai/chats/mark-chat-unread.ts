@@ -13,7 +13,7 @@ export const markChatUnread = createAction({
   description: 'Marks a chat as unread for the signed-in user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks a chat (chat ID from List Chats) as unread for the signed-in user only: the last message by default, or every message after Last Read Time. Undo with Mark Chat Read.',
     idempotent: true,

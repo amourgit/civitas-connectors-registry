@@ -11,7 +11,7 @@ export const cancelDeploy = createAction({
   displayName: 'Cancel Deploy',
   description: 'Stop a deploy that is still queued or building.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Cancels one Netlify deploy that is still enqueued or building; the build stops and cannot be resumed (start a new one with Start Deploy). Fails if the deploy has already finished. Returns the cancelled deploy.',
     idempotent: false,

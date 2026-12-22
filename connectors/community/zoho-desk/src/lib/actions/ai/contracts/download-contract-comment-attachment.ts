@@ -13,7 +13,7 @@ export const zohoDeskDownloadContractCommentAttachmentAction = createAction({
 	description: 'Downloads a file attached to a contract comment.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Downloads one file attached to a contract comment and returns it as a file. Attachment IDs come from Get Contract Comment.',
 		idempotent: true,

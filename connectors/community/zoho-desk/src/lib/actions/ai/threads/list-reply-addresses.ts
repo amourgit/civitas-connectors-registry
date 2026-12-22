@@ -14,7 +14,7 @@ export const zohoDeskListReplyAddressesAction = createAction({
 	description: 'Lists the From addresses a department can send email from.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the From email addresses configured for one department. Send Ticket Reply and Create Draft Reply need one of these as From Address; prefer a verified, active one.',
 		idempotent: true,

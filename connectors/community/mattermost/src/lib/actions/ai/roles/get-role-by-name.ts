@@ -12,7 +12,7 @@ export const getRoleByNameAction = createAction({
   description: 'Gets a role and its permissions by name.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one role with its permissions by its name, e.g. "system_user", "team_admin" or "channel_user". Use Get Roles By Names for several at once.',
     idempotent: true,

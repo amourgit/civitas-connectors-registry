@@ -12,7 +12,7 @@ export const pastebinListPastesAction = createAction({
   description: "Lists the account's own pastes, oldest first.",
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the connected account's own pastes, oldest first (Pastebin's order, so a limit keeps the oldest ones), with each paste's key, title, URL, format, privacy, expiry, size and hits. Use it to find the paste key that Get Paste Content and Delete Paste take. Needs the username and password on the connection.",
     idempotent: true,

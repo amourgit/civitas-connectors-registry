@@ -12,7 +12,7 @@ export const searchItemsByColumnValuesAction = createAction({
   displayName: 'Search Items by Column Values',
   description: 'Finds items on a board whose columns match given values.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Find items on a monday.com board whose column values exactly match the given values (e.g. an email, a status label, the item name via column "name"); values for the same column are OR-ed, different columns are AND-ed. Supported column types include text, status, dropdown, email, phone, numbers, date, people, checkbox and long text; not formula, mirror, connect-boards, file or tags. For fuzzy or rule-based filters use List Board Items with Query Params. Read-only and safe to retry.',
     idempotent: true,

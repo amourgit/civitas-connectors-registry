@@ -11,7 +11,7 @@ export const runJavascriptCodeAction = createAction({
     description:
         'Run JavaScript in a 0CodeKit sandbox (Bun runtime); what it returns is under Result. Each run costs 50 credits and is limited to 180 seconds.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Execute JavaScript on the 0CodeKit Bun sandbox. Returns `{ result }`, where `result` is the value produced by a top-level `return` or the global `result` variable (null when nothing is returned). npm packages load through `require` and install automatically. Use for computations or libraries you cannot do directly; each call costs 50 credits, runs for at most 180 seconds, and repeats any side effects the code has.',
         idempotent: false,

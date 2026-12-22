@@ -10,7 +10,7 @@ export const documentStateChanged = createTrigger({
   classification: 'READ',
   displayName: 'Document State Changed',
   description: 'Triggers when a document status changes.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires whenever a PandaDoc document changes status (for example draft, sent, viewed, completed, paid, voided or declined), optionally only for selected target statuses. Delivers the document with its new status, recipients, fields and metadata.',
   },

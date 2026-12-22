@@ -11,7 +11,7 @@ export const createBranchAction = createAction({
   description: 'Creates a branch from a branch, tag or commit.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new branch in a GitLab repository from an existing branch, tag or commit SHA. GitLab answers 400 if the branch already exists, so a second call fails; use Get Branch to check first.',
     idempotent: false,

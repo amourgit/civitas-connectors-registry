@@ -10,7 +10,7 @@ export const aiCreateSpace = createAction({
   displayName: 'Create Space',
   description: 'Create a space, or reuse the existing space with the same name.',
   audience: 'ai',
-  aiMetadata: { description: 'Provisions a GoodMem space (a named container of memories with one embedder model) and returns its ID, which Store Memory and Retrieve Memories need. Needs an embedder ID (get one from List Models). Idempotent on the name: if a space with exactly this name already exists, its ID is returned with reused=true and nothing is created.', idempotent: true },
+  usageHints: { description: 'Provisions a GoodMem space (a named container of memories with one embedder model) and returns its ID, which Store Memory and Retrieve Memories need. Needs an embedder ID (get one from List Models). Idempotent on the name: if a space with exactly this name already exists, its ID is returned with reused=true and nothing is created.', idempotent: true },
   outputSchema: goodmemOutputSchemas.space,
   props: {
     name: Property.ShortText({

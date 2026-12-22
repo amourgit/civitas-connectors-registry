@@ -11,7 +11,7 @@ export const createSnippetAction = createAction({
   description: 'Create a reusable SQL snippet.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a reusable SQL snippet that SQL questions can include as {{snippet: Name}}. Names must be unique; a duplicate name fails.',
     idempotent: false,

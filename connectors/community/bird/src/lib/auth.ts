@@ -1,5 +1,5 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { AppConnectionType, PieceAuth } from '@civitas/connector-sdk';
+import { CredentialType, ConnectorAuth } from '@civitas/connector-sdk';
 import { birdClient } from './common/client';
 import type { BirdAuthValue, BirdWorkspace } from './common/types';
 
@@ -42,7 +42,7 @@ async function connectionIdentifier({ auth }: { auth: BirdAuthValue }) {
   }
 }
 
-export const birdAuth = PieceAuth.SecretText({
+export const birdAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `To get your API key:
 1. Sign in to your [Bird dashboard](https://bird.com/dashboard) and go to **Platform tools > API keys**.
@@ -56,11 +56,11 @@ Using the older app.bird.com platform? Use the **MessageBird** piece instead.`,
   required: true,
   validate: ({ auth }) =>
     validateConnection({
-      auth: { type: AppConnectionType.SECRET_TEXT, secret_text: auth },
+      auth: { type: CredentialType.SECRET_TEXT, secret_text: auth },
     }),
   getConnectionIdentifier: ({ auth }) =>
     connectionIdentifier({
-      auth: { type: AppConnectionType.SECRET_TEXT, secret_text: auth },
+      auth: { type: CredentialType.SECRET_TEXT, secret_text: auth },
     }),
 });
 

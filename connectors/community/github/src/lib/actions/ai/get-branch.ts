@@ -12,7 +12,7 @@ export const githubGetBranchAction = createAction({
   displayName: 'Get Branch (Agent)',
   description: 'Fetches a single branch including its tip commit.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single branch (GET /repos/{owner}/{repo}/branches/{branch}), including its tip commit SHA and protection settings. Use to read the head SHA before creating a branch or comparing. Resolve branch names via List Branches. Read-only and idempotent.',
     idempotent: true,

@@ -15,7 +15,7 @@ export const shopifyAiMarkOrderAsPaid = createAction({
   displayName: 'Mark Order as Paid',
   description: 'Record the outstanding balance of an order as paid manually.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes payment state: records a manual payment for the full outstanding balance of an order (for example cash, bank transfer or cheque received offline). No card is charged. Only works when the order can be marked as paid (see can_mark_as_paid on get_order); use capture_order_payment for card authorizations. Each call adds a payment record, so do not repeat it.',
     idempotent: false,

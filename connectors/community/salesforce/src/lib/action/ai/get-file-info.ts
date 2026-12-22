@@ -12,7 +12,7 @@ export const getFileInfo = createAction({
 	displayName: 'Get File Info',
 	description: 'Get the details of a Salesforce file.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the metadata of a Salesforce File (title, extension, type, size, MIME type, owner, dates, version) by its content document id (starts with 069). Use it to inspect a file; to get the bytes use Download File. Read-only; safe to retry.',
 		idempotent: true,

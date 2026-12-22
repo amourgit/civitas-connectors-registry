@@ -12,7 +12,7 @@ export const systemeListSubscriptions = createAction({
   displayName: 'List Subscriptions',
   description: "List a contact's subscriptions",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists one Systeme.io contact's subscriptions with status (active, cancelled, completed, in_charge, incomplete, incomplete_expired), dates and price plan. Use to find the subscription_id for cancel_subscription or to check whether a contact still pays. A contact_id is required. Read-only and idempotent.",
     idempotent: true,

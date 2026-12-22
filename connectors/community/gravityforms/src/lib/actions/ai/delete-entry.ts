@@ -14,7 +14,7 @@ export const deleteEntryAction = createAction({
   description: 'Moves an entry to the trash, or deletes it permanently.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves an entry to the trash by default (status "trash"), which can be restored in WordPress; Delete Permanently "true" removes it for good. Trashing an already trashed entry fails. Entry ids come from List Entries.',
     idempotent: false,

@@ -43,11 +43,11 @@ describe('piece metadata', () => {
             ].sort(),
         );
     });
-    test.each(nonCustom.map((action) => [action.name, action]))('%s declares audience, classification, aiMetadata and outputSchema', (_name, action) => {
+    test.each(nonCustom.map((action) => [action.name, action]))('%s declares audience, classification, usageHints and outputSchema', (_name, action) => {
         expect(action.audience).toBe(AUDIENCE[action.name] ?? 'both');
         expect(['READ', 'SEARCH', 'WRITE', 'DESTRUCTIVE']).toContain(action.classification);
-        expect(action.aiMetadata?.description?.length ?? 0).toBeGreaterThan(80);
-        expect(typeof action.aiMetadata?.idempotent).toBe('boolean');
+        expect(action.usageHints?.description?.length ?? 0).toBeGreaterThan(80);
+        expect(typeof action.usageHints?.idempotent).toBe('boolean');
         expect(action.outputSchema?.fields.length).toBeGreaterThan(0);
     });
     test('classification by side effect', () => {

@@ -19,7 +19,7 @@ export const parseDocumentSyncAiAction = createAction({
 	displayName: 'Parse Document',
 	description: 'Upload a file and wait for its parsed data. Uses credits.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Uploads a file to an Airparser inbox, which creates a new document and uses Airparser credits, then waits up to about 60 seconds for the parsed JSON. If parsing takes longer, parsing_in_progress is true and only doc_id is set: do not upload again, call Get Document with that doc_id later. Not idempotent: every call creates and bills a new document. ZIP files are not supported.',
 		idempotent: false,

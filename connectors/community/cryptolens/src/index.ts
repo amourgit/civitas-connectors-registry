@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { cryptolensAuth } from './lib/common/auth';
 import { addCustomer } from './lib/actions/add-customer';
 import { blockKey } from './lib/actions/block-key';
@@ -6,15 +6,14 @@ import { createKey } from './lib/actions/create-key';
 import { extendLicense } from './lib/actions/extend-license';
 import { newApiEvent } from './lib/triggers/new-api-event';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const cryptolens = createPiece({
+export const cryptolens = createConnector({
   displayName: 'Cryptolens',
   auth: cryptolensAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/cryptolens.png',
   authors: ['sanket-a11y'],
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   description:
     'Cryptolens is a Software Licensing as a Service (SLaaS) platform that provides developers with tools to manage software licenses, protect against piracy, and analyze usage data.',
   actions: [

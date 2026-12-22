@@ -13,7 +13,7 @@ export const zohoDeskDeleteContractCommentAction = createAction({
 	description: 'Deletes a comment from a contract.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes one comment from a contract.',
 		idempotent: false,
 	},

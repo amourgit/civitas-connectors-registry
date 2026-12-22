@@ -10,7 +10,7 @@ export const wooAiListOrderNotes = createAction({
   displayName: 'List Order Notes',
   description: 'List the notes on an order.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all notes on one order, both private staff notes and notes sent to the customer, including the ones WooCommerce writes itself for status changes and emails. Use it to read an order history or to find a note id for delete_order_note; add a note with add_order_note.',
     idempotent: true,

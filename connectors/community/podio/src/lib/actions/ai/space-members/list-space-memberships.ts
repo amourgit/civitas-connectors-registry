@@ -13,7 +13,7 @@ export const listSpaceMembershipsAction = createAction({
   description: 'Lists the active members of a space with their role and join dates.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every active member of a space with their role and invitation and start dates, unpaged. To filter by member type, search or page, use List Space Members; for one role, List Space Members by Role. The space id comes from List Org Spaces or Get Space.',
     idempotent: true,

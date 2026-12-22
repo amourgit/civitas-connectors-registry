@@ -5,20 +5,18 @@ import {
   HttpRequest,
   QueryParams,
 } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 const BASE_URL = 'https://api.digitalocean.com/v2';
 
 export type DigitalOceanAuth =
   | {
       type:
-        | AppConnectionType.OAUTH2
-        | AppConnectionType.CLOUD_OAUTH2
-        | AppConnectionType.PLATFORM_OAUTH2;
+        | CredentialType.OAUTH2;
       access_token: string;
     }
   | {
-      type: AppConnectionType.SECRET_TEXT;
+      type: CredentialType.SECRET_TEXT;
       secret_text: string;
     };
 
@@ -32,11 +30,9 @@ export type DigitalOceanApiCallParams = {
 
 function getAccessToken(auth: DigitalOceanAuth): string {
   switch (auth.type) {
-    case AppConnectionType.OAUTH2:
-    case AppConnectionType.CLOUD_OAUTH2:
-    case AppConnectionType.PLATFORM_OAUTH2:
+    case CredentialType.OAUTH2:
       return auth.access_token;
-    case AppConnectionType.SECRET_TEXT:
+    case CredentialType.SECRET_TEXT:
       return auth.secret_text;
   }
 }
@@ -44,14 +40,14 @@ function getAccessToken(auth: DigitalOceanAuth): string {
 export function getAuthFromValue(auth: unknown): DigitalOceanAuth {
   if (typeof auth === 'string') {
     return {
-      type: AppConnectionType.SECRET_TEXT,
+      type: CredentialType.SECRET_TEXT,
       secret_text: auth,
     };
   }
   const authObj = auth as { access_token?: string; type?: string };
   if (authObj.access_token) {
     return {
-      type: AppConnectionType.OAUTH2,
+      type: CredentialType.OAUTH2,
       access_token: authObj.access_token,
     };
   }

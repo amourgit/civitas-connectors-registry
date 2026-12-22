@@ -13,7 +13,7 @@ export const pineconeRepointNamespaceAliasAction = createAction({
 	description: 'Points an existing alias at a different namespace.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Points an existing namespace alias at a different target namespace; callers using the alias switch over at once.',
 		idempotent: true,

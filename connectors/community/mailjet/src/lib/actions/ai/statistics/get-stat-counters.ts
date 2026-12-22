@@ -14,7 +14,7 @@ export const mailjetGetStatCountersAction = createAction({
 	description: 'Gets delivery and engagement counters.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets sent, delivered, opened, clicked, bounced and other counters for the API key, a campaign, a list or a sender, over the lifetime or per day/hour. List stats need Message timing and Lifetime resolution; sender stats need Message timing.',
 		idempotent: true,

@@ -9,7 +9,7 @@ export const commentCreatedTrigger = createTrigger({
 	displayName: 'New Comment',
 	description: 'Fires when a comment is added to a task.',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when someone comments on a Taskade task, with the comment text, the commenter, the task ID and text, and the project. Deliveries are signature-checked. Taskade sends no delivery ID, so a delivery Taskade resends can run the flow again. Needs a Taskade Pro plan.',
 	},

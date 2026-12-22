@@ -8,7 +8,7 @@ vi.mock('@googleapis/people', () => ({
 
 import '../src';
 import { httpClient, HttpMethod, pollingHelper } from '@civitas/connector-common';
-import { AppConnectionType, ExecutionType, Store, TriggerStrategy } from '@civitas/connector-sdk';
+import { CredentialType, Store, TriggerStrategy } from '@civitas/connector-sdk';
 import { googleContactsUpdateContactAction } from '../src/lib/action/update-contact';
 import { googleContactsSearchContactsAction } from '../src/lib/action/search-contact';
 import { googleContactNewOrUpdatedContact } from '../src/lib/trigger/new-contact';
@@ -260,7 +260,6 @@ function actionBase() {
   return {
     ...sharedContext(),
     store: memoryStore().store,
-    executionType: ExecutionType.BEGIN,
     tags: { add: vi.fn() },
     server: SERVER,
     files: { write: vi.fn(), upload: vi.fn() },
@@ -353,7 +352,7 @@ function isoAt(epochMs: number): string {
 }
 
 const AUTH = {
-  type: AppConnectionType.OAUTH2,
+  type: CredentialType.OAUTH2,
   access_token: 'access-token',
   refresh_token: 'refresh-token',
   client_id: 'client-id',
@@ -375,11 +374,11 @@ const SERVER = {
 
 type UpdateContext = Extract<
   Parameters<typeof googleContactsUpdateContactAction.run>[0],
-  { executionType: ExecutionType.BEGIN }
+  {}
 >;
 type SearchContext = Extract<
   Parameters<typeof googleContactsSearchContactsAction.run>[0],
-  { executionType: ExecutionType.BEGIN }
+  {}
 >;
 type TriggerHookContext = Parameters<ReturnType<typeof pollingTrigger>['onEnable']>[0];
 type TriggerRunContext = Parameters<ReturnType<typeof pollingTrigger>['run']>[0];

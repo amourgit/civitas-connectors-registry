@@ -13,7 +13,7 @@ export const removeTagFromIssueAction = createAction({
   displayName: 'Remove Tag from Issue',
   description: 'Removes a tag from an issue.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Detach a tag from an issue, given the issue ID and the tag ID (from List Tags). Not idempotent: removing a tag that is no longer on the issue fails with HTTP 404.',
     idempotent: false,

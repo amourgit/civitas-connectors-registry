@@ -14,7 +14,7 @@ export const addVerticalSectionWebPartAction = createAction({
   description: 'Adds a web part to the vertical section of a SharePoint site page.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a text or standard web part to the vertical section of a SharePoint site page, at the end or at a given index. The page needs a vertical section; use Create Vertical Section first. Changes stay in draft until Publish Page.',
     idempotent: false,

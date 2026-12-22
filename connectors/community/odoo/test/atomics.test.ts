@@ -45,8 +45,8 @@ describe('registration', () => {
     for (const a of odooAtomics) {
       expect(a.name.startsWith('odoo_')).toBe(true);
       expect(a.audience).toBe('ai');
-      expect(a.aiMetadata?.description?.length ?? 0).toBeGreaterThan(40);
-      expect(typeof a.aiMetadata?.idempotent).toBe('boolean');
+      expect(a.usageHints?.description?.length ?? 0).toBeGreaterThan(40);
+      expect(typeof a.usageHints?.idempotent).toBe('boolean');
       expect(a.classification).toBeDefined();
     }
     const withoutSchema = odooAtomics.filter((a) => !a.outputSchema).map((a) => a.name);
@@ -70,12 +70,12 @@ describe('registration', () => {
     expect(triggers.map((t) => t.name).sort()).toEqual(['new_contact', 'new_lead', 'new_or_updated_record', 'new_record', 'new_sales_order']);
     for (const t of triggers) {
       expect(t.classification).toBe('READ');
-      expect(t.aiMetadata?.description).toBeTruthy();
+      expect(t.usageHints?.description).toBeTruthy();
     }
   });
 
   it('has a mixed idempotency split', () => {
-    const t = odooAtomics.filter((a) => a.aiMetadata?.idempotent).length;
+    const t = odooAtomics.filter((a) => a.usageHints?.idempotent).length;
     expect(t).toBeGreaterThan(10);
     expect(odooAtomics.length - t).toBeGreaterThan(10);
   });
@@ -414,7 +414,7 @@ describe('create then read back', () => {
   });
 
   it('update_records is marked not idempotent because x2many commands add lines on every call', () => {
-    expect(odooUpdateRecords.aiMetadata).toMatchObject({ idempotent: false, description: expect.stringMatching(/\[0, 0, \{\.\.\.\}\] add lines on every call/) });
+    expect(odooUpdateRecords.usageHints).toMatchObject({ idempotent: false, description: expect.stringMatching(/\[0, 0, \{\.\.\.\}\] add lines on every call/) });
   });
 
   it('create_task returns the id and read_back_error when the record cannot be read', async () => {

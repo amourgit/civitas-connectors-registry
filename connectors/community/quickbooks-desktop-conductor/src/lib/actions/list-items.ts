@@ -38,7 +38,7 @@ export const listItemsAction = createAction({
   displayName: 'List Items',
   description: 'Lists Service and Non-Inventory items from QuickBooks Desktop, for finding the exact item name to use in Create Invoice\'s line items.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search QuickBooks Desktop\'s Service and Non-Inventory items by name — the two item types Create Invoice\'s line items accept. Use this to find the exact item name before calling Create Invoice, instead of guessing; typing an item name Create Invoice can\'t find fails with a clear error naming the bad value, but this avoids that round-trip. Read-only and safe to retry.',
     idempotent: true,

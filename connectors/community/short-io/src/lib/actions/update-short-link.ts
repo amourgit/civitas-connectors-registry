@@ -15,7 +15,7 @@ export const updateShortLinkAction = createAction({
   description:
     "Change a short link's destination, path, title or other settings.",
   audience: 'human',
-  aiMetadata: { description: "Updates properties of an existing short link identified by its link ID — destination URL, path/slug, title, folder, UTM tags, expiration, cloaking, A/B split, and analytics integrations. Use to modify a link you already created rather than making a new one. Only the fields you set are changed; idempotent — re-sending the same values keyed on the link ID yields the same result.", idempotent: true },
+  usageHints: { description: "Updates properties of an existing short link identified by its link ID — destination URL, path/slug, title, folder, UTM tags, expiration, cloaking, A/B split, and analytics integrations. Use to modify a link you already created rather than making a new one. Only the fields you set are changed; idempotent — re-sending the same values keyed on the link ID yields the same result.", idempotent: true },
   outputSchema: shortIoSchemas.legacyLink,
   props: {
     domain: domainIdDropdown,

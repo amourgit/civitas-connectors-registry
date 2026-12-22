@@ -12,7 +12,7 @@ export const updateFormProperties = createAction({
   displayName: 'Update Form Properties',
   description: 'Update one or more properties of a form.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates one or more of a form\'s properties from a key/value map, e.g. {"title":"New Title"}. Only the supplied keys change; every other property is left alone. Idempotent — setting the same value again is a no-op.',
     idempotent: true,

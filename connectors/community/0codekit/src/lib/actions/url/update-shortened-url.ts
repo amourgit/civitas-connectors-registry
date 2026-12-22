@@ -11,7 +11,7 @@ export const updateShortenedUrlAction = createAction({
     displayName: 'Update Shortened Url',
     description: 'Change where one of your short links redirects to.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Point an existing shortened URL, identified by its identifier, at a new destination URL. The short link itself does not change. Only links created with this account can be updated. Setting the same destination again has the same result, so it is safe to retry.',
         idempotent: true,

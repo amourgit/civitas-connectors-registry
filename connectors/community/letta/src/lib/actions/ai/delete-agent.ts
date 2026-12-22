@@ -12,7 +12,7 @@ export const lettaDeleteAgent = createAction({
   classification: 'DESTRUCTIVE',
   audience: 'ai',
   outputSchema: lettaSchemas.deletedAgent,
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Letta agent and its message history. This cannot be undone. Not idempotent: deleting an already deleted agent returns a not-found error.',
     idempotent: false,

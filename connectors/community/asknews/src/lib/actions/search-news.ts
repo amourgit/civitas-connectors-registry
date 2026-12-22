@@ -14,7 +14,7 @@ export const searchNews = createAction({
   displayName: 'Search News',
   description: 'Find news articles from the last 48 hours or the archive.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches enriched news articles via the AskNews API, defaulting to recent coverage but able to query the historical archive (60+ days) instead when historical is set. The query can be keywords, a question, or a paragraph, and the search method switches between keyword, semantic natural-language, or hybrid matching; filter by category and recency. Choose this to find or retrieve current/past news on a topic. Read-only and idempotent.',
     idempotent: true,

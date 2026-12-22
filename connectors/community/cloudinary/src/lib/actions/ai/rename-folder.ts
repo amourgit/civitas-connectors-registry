@@ -13,7 +13,7 @@ export const cloudinaryRenameFolder = createAction({
   description: 'Renames or moves a folder, together with all its assets and subfolders.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames or moves a folder and everything in it to a new path (dynamic folder mode). Public IDs and delivery URLs of the assets do not change. Not idempotent: a second call fails because the source path no longer exists.',
     idempotent: false,

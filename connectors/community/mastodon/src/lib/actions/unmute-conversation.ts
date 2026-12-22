@@ -11,7 +11,7 @@ export const unmuteConversation = createAction({
   displayName: 'Unmute Conversation',
   description: 'Resume notifications for a muted thread.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Unmutes notifications for the conversation thread a status belongs to. Safe to retry. Returns the updated status.',
     idempotent: true,

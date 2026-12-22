@@ -12,7 +12,7 @@ export const newDeletedUserTrigger = createTrigger({
     classification: 'READ',
     displayName: 'New Deleted User',
     description: 'Triggers when a user is deleted from Microsoft Entra ID.',
-    aiMetadata: {
+    usageHints: {
         description: 'Fires when a user account is deleted (soft-deleted) from the Microsoft Entra ID (Azure AD) directory, detected by polling the Microsoft Graph users delta endpoint for removed entries. Each event represents one deleted user, identified by its directory object ID.',
     },
     type: TriggerStrategy.POLLING,
@@ -22,7 +22,7 @@ export const newDeletedUserTrigger = createTrigger({
         '@removed': { reason: 'changed' },
     },
     async onEnable(context) {
-        if (context.isRepublish && !isNil(await context.store.get(STORE_KEY))) {
+        if (context.isResubscribe && !isNil(await context.store.get(STORE_KEY))) {
             return;
         }
         await fetchGraphDeltaChanges({
@@ -35,7 +35,7 @@ export const newDeletedUserTrigger = createTrigger({
         });
     },
     async onDisable(context) {
-        if (context.isRepublish) {
+        if (context.isResubscribe) {
             return;
         }
         await context.store.delete(STORE_KEY);

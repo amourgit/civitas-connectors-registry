@@ -14,7 +14,7 @@ export const kitListTagSubscriptions = createAction({
   displayName: 'List Tag Subscriptions',
   description: 'List the subscribers who have a tag, 50 per page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the subscribers who have one tag, each with the subscriber record, 50 per page, with total counts for paging. Filter by active or cancelled state. Get the tag ID from List Tags.',
     idempotent: true,

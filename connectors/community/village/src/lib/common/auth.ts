@@ -1,9 +1,9 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 export const VILLAGE_API_BASE_URL = 'https://api.village.ai';
 
-export const villageAuth = PieceAuth.SecretText({
+export const villageAuth = ConnectorAuth.SecretText({
   displayName: 'API Token',
   description:
     'Your Village API token. Generate one from your Village settings and paste it here.',

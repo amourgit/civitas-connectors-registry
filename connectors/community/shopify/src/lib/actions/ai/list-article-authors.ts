@@ -19,7 +19,7 @@ export const shopifyAiListArticleAuthors = createAction({
   displayName: 'List Article Authors',
   description: 'List the author names used on blog articles.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the distinct author names used on the store\'s blog articles, for example to reuse an existing author_name in create_article or to filter list_articles with "author:<name>". Paged: pass end_cursor back as the cursor while has_next_page is true. Needs the read_content access scope. Read-only.',
     idempotent: true,

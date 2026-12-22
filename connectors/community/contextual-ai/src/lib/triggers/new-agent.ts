@@ -1,10 +1,10 @@
-import { createTrigger, TriggerStrategy, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { contextualAiAuth } from '../auth';
 import { ContextualAI } from 'contextual-client';
 import type { Agent } from 'contextual-client/resources/agents';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof contextualAiAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof contextualAiAuth>, Record<string, never>> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ auth, lastFetchEpochMS }) => {
     const { apiKey, baseUrl } = auth.props;
@@ -43,7 +43,7 @@ export const newAgentTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Agent',
   description: 'Triggers when a new Contextual AI agent is created',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new agent appears in the connected Contextual AI workspace, emitting the agent id, name, and description. Polls the agent list on a schedule, so newly created agents are picked up on the next poll rather than instantly.',
   },
   props: {},

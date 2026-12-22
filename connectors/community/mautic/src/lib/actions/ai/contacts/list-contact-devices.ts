@@ -13,7 +13,7 @@ export const mauticListContactDevicesAction = createAction({
 	description: 'Lists the devices of a Mautic contact.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the devices (browser, OS, device type) a contact has used; page with Start and Limit. Order By takes a column with the "d." prefix, e.g. "d.dateAdded"; a bare column name fails.',
 		idempotent: true,

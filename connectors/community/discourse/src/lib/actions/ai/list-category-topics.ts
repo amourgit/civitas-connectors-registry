@@ -14,7 +14,7 @@ export const listCategoryTopicsAction = createAction({
   displayName: 'List Category Topics',
   description: 'Lists the topics in a Discourse category, 30 per page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List topics in one Discourse category by numeric category ID (from List Categories), latest activity first, 30 per page starting at page 0. Read-only.',
     idempotent: true,

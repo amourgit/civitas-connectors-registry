@@ -13,7 +13,7 @@ export const ghostGetUser = createAction({
   displayName: 'Get User',
   description: 'Get a staff user by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one staff user by ID with their name, email, slug, bio, roles and post count.',
     idempotent: true,
   },

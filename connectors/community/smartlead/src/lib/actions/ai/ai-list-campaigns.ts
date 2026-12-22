@@ -10,7 +10,7 @@ export const aiListCampaignsAction = createAction({
   displayName: 'List Campaigns',
   description: 'List all SmartLead campaigns.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every SmartLead campaign in the account with id, name, status (DRAFTED, ACTIVE, PAUSED, STOPPED, COMPLETED), created_at, updated_at and client_id. Use it to find the numeric campaign_id other tools need. Optional client_id filters to one agency client. Read-only.',
     idempotent: true,

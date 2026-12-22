@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory, createPiece } from '@civitas/connector-sdk';
+import { ConnectorCategory, createConnector } from '@civitas/connector-sdk';
 import { addNoteAction } from './lib/actions/add-note';
 import { associateRecordsAction } from './lib/actions/associate-records';
 import { createRecordAction } from './lib/actions/create-record';
@@ -47,15 +47,14 @@ import { updatedRecordTrigger } from './lib/triggers/updated-record';
 import { dynamicsCRMAuth } from './lib/auth';
 import { dynamicsHostUrl } from './lib/common/host-url';
 
-export const microsoftDynamicsCrm = createPiece({
+export const microsoftDynamicsCrm = createConnector({
   displayName: 'Microsoft Dynamics CRM',
   auth: dynamicsCRMAuth,
   description:
     'Customer relationship management software package developed by Microsoft.',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-dynamics-crm.png',
   authors: ['kishanprmr'],
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   actions: [
     addNoteAction,
     associateRecordsAction,

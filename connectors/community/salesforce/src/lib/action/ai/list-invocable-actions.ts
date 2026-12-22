@@ -12,7 +12,7 @@ export const listInvocableActions = createAction({
 	displayName: 'List Invocable Actions',
 	description: 'List the standard or custom invocable actions (flows, Apex, email alerts…) available in the org.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists invocable actions you can call with Run Invocable Action. Scope standard returns built-in actions (e.g. emailSimple, postToChatter); scope custom with no type returns the available custom action types (flow, apex, quickAction, emailAlert…), and with a type returns the actions of that type. Read-only; safe to retry.',
 		idempotent: true,

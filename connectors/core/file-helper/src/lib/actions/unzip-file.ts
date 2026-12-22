@@ -1,7 +1,7 @@
 import {
   Property,
   createAction,
-  PieceAuth,
+  ConnectorAuth,
 } from '@civitas/connector-sdk';
 import {
   ZipReader,
@@ -23,7 +23,7 @@ export const unzipFile = createAction({
   classification: 'READ',
   displayName: 'Unzip File',
   description: 'Extract every file inside a zip archive.',
-  aiMetadata: { description: 'Extracts every file entry from a zip archive, writing each one out as its own file; supports password-protected archives. Use it to reach the contents of a zip attachment before processing them; use Zip Files for the reverse direction. Set Max Files to throw when an untrusted archive exceeds that entry count; directory entries are skipped, a wrong or missing password makes extraction fail, and the source archive is unchanged, so it is idempotent.', idempotent: true },
+  usageHints: { description: 'Extracts every file entry from a zip archive, writing each one out as its own file; supports password-protected archives. Use it to reach the contents of a zip attachment before processing them; use Zip Files for the reverse direction. Set Max Files to throw when an untrusted archive exceeds that entry count; directory entries are skipped, a wrong or missing password makes extraction fail, and the source archive is unchanged, so it is idempotent.', idempotent: true },
   outputSchema: unzipFileActionOutputSchema,
   propertyGroups: [
     { key: 'archive', display: 'section', label: 'Archive', icon: 'paperclip', props: ['file'] },
@@ -50,7 +50,7 @@ export const unzipFile = createAction({
     }),
     passwordOptions: Property.DynamicProperties({
       displayName: 'Password Options',
-      auth: PieceAuth.None(),
+      auth: ConnectorAuth.None(),
       required: false,
       refreshers: ['usePassword'],
       props: async ({ usePassword }) => {

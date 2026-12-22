@@ -12,7 +12,7 @@ export const zoomListMeetings = createAction({
   description: 'List the meetings of the connected Zoom user, one page at a time.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Lists the connected user's meetings of one type (scheduled, live, upcoming or previous), one page at a time with a next_page_token. Use to find a meeting ID before getting, updating or deleting it. Read-only and idempotent.",
     idempotent: true,
   },

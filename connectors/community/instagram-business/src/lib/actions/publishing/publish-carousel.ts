@@ -17,7 +17,7 @@ export const publishCarousel = createAction({
   displayName: 'Publish Carousel',
   description: 'Publish a carousel album of up to 10 photos or videos.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Publishes a single Instagram carousel album containing between 2 and 10 photos or videos, given their public URLs, with an optional caption. Every item is uploaded first and processed in parallel, with up to five minutes for the items and two more for the album. A carousel counts as one post against the 100-per-24-hours publishing quota. Not idempotent — each call publishes a new album.',
     idempotent: false,

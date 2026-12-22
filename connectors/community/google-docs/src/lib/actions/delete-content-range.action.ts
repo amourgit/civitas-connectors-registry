@@ -11,7 +11,7 @@ export const deleteContentRange = createAction({
   displayName: 'Delete Content Range',
   description: 'Delete a range of content from a Google Docs document',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes all content between a start and end character index in a Google Docs document body. Obtain valid indices from Get Document End Index / Read Document first — indices cannot be guessed. Note that every Google Docs segment ends in a newline that cannot be deleted, so the end index must not exceed the body end index minus one. Destructive and not idempotent.',
     idempotent: false,

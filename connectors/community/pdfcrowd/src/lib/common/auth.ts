@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod, httpClient } from '@civitas/connector-common';
 
-export const pdfcrowdAuth = PieceAuth.BasicAuth({
+export const pdfcrowdAuth = ConnectorAuth.BasicAuth({
     displayName: 'Pdfcrowd Credentials',
     description: 'Your Pdfcrowd API credentials. Get them at https://pdfcrowd.com/user/account/',
     required: true,

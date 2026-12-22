@@ -11,7 +11,7 @@ export const searchGoogleImages = createAction({
   displayName: 'Search Google Images',
   description: 'Discover images on Google Images for a query.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Google Images for pictures and photos matching a query. Use to discover images on a topic, find a full-resolution image URL, or locate the page an image came from. Page through results with the page index.',
     idempotent: true,

@@ -12,7 +12,7 @@ const listBoardAds = createAction({
   displayName: 'List Board Ads',
   description: 'List the ads saved in a board.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists ads saved in one board (board ID from List Boards) with optional filters. Costs 1 credit per ad returned (default limit 10, max 250). When hasMore is true call again with cursor set to nextCursor.',
     idempotent: true,
   },

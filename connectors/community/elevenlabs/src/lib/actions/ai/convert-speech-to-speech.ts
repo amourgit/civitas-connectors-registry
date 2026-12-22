@@ -13,7 +13,7 @@ export const convertSpeechToSpeech = createAction({
   description: 'Re-speak an audio recording in a different voice',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Converts an uploaded audio recording into speech in the chosen voice, keeping the original delivery, and returns the audio as a file. Use to change who is speaking in an existing recording. Not idempotent: each call consumes credits and produces new audio.',
     idempotent: false,
   },

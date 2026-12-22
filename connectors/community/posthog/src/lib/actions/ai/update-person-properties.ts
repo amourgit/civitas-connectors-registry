@@ -11,7 +11,7 @@ export const updatePersonProperties = createAction({
   displayName: 'Update Person Properties',
   description: 'Set, set-once or remove properties on a person.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates properties of the PostHog person identified by distinct_id by sending a $set event (creates the person if the distinct ID is new). set overwrites values, setOnce only fills properties that are not set yet, unset is a list of property names to remove. At least one of the three is required. The change is applied asynchronously (seconds). Running it twice with the same values leaves the person unchanged, but records another $set event.',
     idempotent: true,
   },

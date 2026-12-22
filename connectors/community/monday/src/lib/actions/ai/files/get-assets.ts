@@ -11,7 +11,7 @@ export const getAssetsAction = createAction({
   displayName: 'Get Assets',
   description: 'Gets file (asset) metadata and download links by asset ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch metadata for monday.com files (assets) by ID: name, size, extension, uploader, an account-restricted URL and a public URL valid for about one hour. Asset IDs appear in file column values (from Get Items) and in upload results. Read-only and safe to retry.',
     idempotent: true,

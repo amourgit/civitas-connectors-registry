@@ -1,5 +1,5 @@
 
-import { createTrigger, TriggerStrategy, PiecePropValueSchema, Property, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, ConnectorPropValueSchema, Property, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { DedupeStrategy, HttpMethod, Polling, pollingHelper } from '@civitas/connector-common';
 import { smooveAuth } from '../common/auth';
 import { makeRequest } from '../common/client';
@@ -11,7 +11,7 @@ interface LandingPageData {
     [key: string]: any;
 }
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof smooveAuth>, { formType?: string }> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof smooveAuth>, { formType?: string }> = {
     strategy: DedupeStrategy.LAST_ITEM,
     items: async ({ auth, propsValue }) => {
         try {
@@ -60,7 +60,7 @@ export const newFormCreated = createTrigger({
     classification: 'READ',
     displayName: 'New Form Created',
     description: 'Fires when a new form/landing page is created in your Smoove account',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a new form or landing page is created in the connected Smoove account, optionally filtered to a specific form type (landing page, Facebook, mobile, embed, or popup).',
     },
     props: {

@@ -13,7 +13,7 @@ export const getCollectionAction = createAction({
   description: 'Gets one collection with its fields, indexes and rules.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one collection\'s full definition: type, fields with their options, indexes and API rules. Read it before Update Collection to see the current fields.',
     idempotent: true,
   },

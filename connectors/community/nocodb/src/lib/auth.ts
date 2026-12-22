@@ -1,6 +1,6 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
-export const nocodbAuth = PieceAuth.CustomAuth({
+export const nocodbAuth = ConnectorAuth.CustomAuth({
 	description: `
   1. Log in to your NocoDB Account.
   2. Click on your profile-pic(bottom-left) and navigate to **Account Settings->Tokens**.
@@ -12,7 +12,7 @@ export const nocodbAuth = PieceAuth.CustomAuth({
 			required: true,
 			defaultValue: 'https://app.nocodb.com',
 		}),
-		apiToken: PieceAuth.SecretText({
+		apiToken: ConnectorAuth.SecretText({
 			displayName: 'API Token',
 			required: true,
 		}),

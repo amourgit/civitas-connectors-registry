@@ -37,7 +37,7 @@ export const discordUpdateRole = createAction({
   displayName: 'Update Role',
   description: "Update a role's name, color, hoist, or mentionable settings.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a role by guild ID and role ID (PATCH /guilds/{guild_id}/roles/{role_id}) — name, color, hoist, and mentionable only; it deliberately does NOT touch the permissions bitfield. Resolve role IDs with List Roles. Idempotent: setting the same values yields the same state. Only the fields you provide are changed; omitted fields (or Leave unchanged) stay as they are. Requires Manage Roles permission.',
     idempotent: true,

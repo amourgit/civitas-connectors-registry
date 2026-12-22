@@ -12,7 +12,7 @@ export const canvaGetDesignPagesAi = createAction({
   audience: 'ai',
   classification: 'READ',
   outputSchema: canvaOutputSchemas.aiDesignPages,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists pages of a Canva design: page number, page ID, design type, width/height in pixels (bounded designs only) and a thumbnail URL valid 15 minutes. Use offset (first page 1, max 500) and limit (1-200, default 50) for long designs. Some design types (for example Canva Docs) have no pages and return an empty list. This Canva API is in preview and may change.',
     idempotent: true,

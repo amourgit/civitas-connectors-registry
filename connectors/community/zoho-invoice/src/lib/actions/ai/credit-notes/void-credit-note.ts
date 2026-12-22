@@ -13,7 +13,7 @@ export const voidCreditNoteAction = createAction({
 	description: 'Marks a credit note as void.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Voids a credit note so its credit can no longer be used, keeping it on record. Use List Credit Notes to find the ID. Reverse it with Reopen Credit Note.',
 		idempotent: true,

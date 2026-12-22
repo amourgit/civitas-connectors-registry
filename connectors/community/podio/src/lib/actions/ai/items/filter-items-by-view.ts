@@ -14,7 +14,7 @@ export const filterItemsByViewAction = createAction({
   description: 'Lists the items of an app that match a saved view, one page at a time.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists one page of an app\'s items using the filters and sorting of a saved view, with total and filtered counts; page with offset. Use Filter Items for ad-hoc filters. The app id comes from List Apps in Space and the view id from List Views.',
     idempotent: true,

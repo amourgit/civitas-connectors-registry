@@ -11,7 +11,7 @@ export const aiListProjects = createAction({
   displayName: 'List Projects',
   description: 'Lists projects page by page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List NinjaPipe projects, optionally filtered by free text or status (Planning, In Progress, Completed, On Hold, Cancelled). Returns one page with items, total, hasMore and nextPage. Use it to find the project_id that tasks belong to. Read-only.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const lockUserAction = createAction({
     displayName: 'Lock User',
     description: 'Lock a user so they cannot sign in to JumpCloud, their devices or connected applications until unlocked.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Locks a JumpCloud user account (account_locked=true), blocking sign-in everywhere JumpCloud authenticates them, and returns the user. Reversible with Unlock User; prefer it over Delete Object to cut access temporarily. Safe to retry.',
         idempotent: true,

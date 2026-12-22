@@ -11,7 +11,7 @@ export const createVideoPost = createAction({
   displayName: 'Create Page Video',
   description: 'Create a video on a Facebook Page you manage',
   audience: 'human',
-  aiMetadata: { description: 'Publishes a video post to a Facebook Page the connected account manages by uploading a video from a publicly reachable URL, with an optional title and description. Choose this for video content rather than text or photo posts. Requires a managed page and a video URL Facebook can fetch (limit 1GB or 20 minutes); not idempotent, as each call uploads a new video.', idempotent: false },
+  usageHints: { description: 'Publishes a video post to a Facebook Page the connected account manages by uploading a video from a publicly reachable URL, with an optional title and description. Choose this for video content rather than text or photo posts. Requires a managed page and a video URL Facebook can fetch (limit 1GB or 20 minutes); not idempotent, as each call uploads a new video.', idempotent: false },
   outputSchema: createVideoPostActionOutputSchema,
   propertyGroups: [
     { key: 'destination', display: 'section', label: 'Post to', icon: 'send', props: ['page'] },

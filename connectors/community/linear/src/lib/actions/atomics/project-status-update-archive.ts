@@ -12,7 +12,7 @@ export const linearProjectStatusUpdateArchiveAtomic = createAction({
   displayName: 'Archive Project Status Update (AI)',
   description: 'Archive (hide) a project status update. It can be restored.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Archives a Linear project status update so it no longer shows in the project Updates tab; Unarchive Project Status Update restores it. Use to retract a report posted by mistake. Idempotent: archiving an archived update keeps it archived.',
     idempotent: true,

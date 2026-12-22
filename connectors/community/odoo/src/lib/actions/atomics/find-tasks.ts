@@ -14,7 +14,7 @@ export const odooFindTasks = createAction({
   displayName: 'Find Tasks',
   description: 'Search Odoo project tasks.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Odoo project tasks (project.task) by project, assignee, stage, customer and title text, newest first with offset paging. Needs the Project app. Read-only and idempotent.',
     idempotent: true,

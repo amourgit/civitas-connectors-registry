@@ -13,7 +13,7 @@ export const updateContactAi = createAction({
   displayName: 'Update Contact (AI)',
   description: 'Updates an existing PandaDoc contact by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Change fields of an existing PandaDoc contact by contact ID (get it from Find Contacts). Only the fields you pass are changed; empty values are ignored. Idempotent: repeating the same update gives the same result.',
     idempotent: true,

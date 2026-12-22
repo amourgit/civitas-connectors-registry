@@ -10,7 +10,7 @@ export const getMeAction = createAction({
   displayName: 'Get Current User',
   description: 'Gets the monday.com user behind the connected API token.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Return the profile of the monday.com user who owns the connected API token (ID, name, email, role kind, status, time zone, account). Use to learn "who am I" before assigning items, sending notifications or filtering by the current user. Read-only and safe to retry.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const getAccount = createAction({
   displayName: 'Get Account',
   description: 'Get the ntfy account behind the connection, with its limits and usage today.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the ntfy account the connection uses (or the anonymous visitor when there is no token): username, role, tier, daily limits and how much of each was used today, plus reserved topic names. Use to check remaining message/email quota or attachment size limits before publishing. Never returns tokens, emails or phone numbers. Read-only and idempotent.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const listCarouselChildren = createAction({
   displayName: 'List Carousel Children',
   description: 'List the individual items inside a carousel album post.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the individual photos and videos inside one Instagram carousel album, given the album media id. Only works on media whose media_type is CAROUSEL_ALBUM; other posts return an empty list. Read-only and idempotent.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const updateTaxGroupAction = createAction({
 	description: "Changes a tax group's name or member taxes.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Changes a tax group's name or replaces its list of member taxes. Fields left empty keep their current value. Use List Taxes to find the tax group ID and tax IDs. Needs the Admin role.",
 		idempotent: true,

@@ -13,7 +13,7 @@ export const updateProjectEstimateAction = createAction({
 	description: 'Sets the time or budget estimate of a project.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets a manual time estimate (ISO 8601 duration) and/or budget estimate (in cents) on a project, optionally resetting every week, month or year. Set Disable to turn an estimate off. Returns the updated project.',
 		idempotent: true,

@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { createRecordAction } from './lib/actions/create-record';
 import { updateRecordAction } from './lib/actions/update-record';
@@ -26,13 +26,12 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 import { BASE_URL } from './lib/common/client';
 import { attioAuth } from './lib/auth';
 
-export const attio = createPiece({
+export const attio = createConnector({
 	displayName: 'Attio',
 	description: 'Modern, collaborative CRM platform built to be fully customizable and real-time.',
 	auth: attioAuth,
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/attio.png',
-	categories: [PieceCategory.SALES_AND_CRM],
+	categories: [ConnectorCategory.SALES_AND_CRM],
 	authors: ['AnkitSharmaOnGithub', 'kishanprmr', 'onyedikachi-david', 'Talaljaber'],
 	actions: [
 		createRecordAction,

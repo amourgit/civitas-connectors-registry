@@ -12,7 +12,7 @@ export const deleteRecordByIdAction = createAction({
   description: 'Deletes a Vtiger record (moves it to the Recycle Bin).',
   classification: 'DESTRUCTIVE',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one record by webservice ID. Vtiger moves it to the Recycle Bin, where only an admin can restore it from the web UI. Deleting an ID that is already gone fails with HTTP 400.',
     idempotent: false,

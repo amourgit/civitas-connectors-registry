@@ -3,9 +3,9 @@ import {
   httpClient,
   HttpMethod,
 } from '@civitas/connector-common';
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { baseUrl } from './lib/common';
 import { createEvent } from './lib/actions/create-event';
 import { createSession } from './lib/actions/create-session';
@@ -24,7 +24,7 @@ import { sessionStarted } from './lib/triggers/session-started';
 import { takeawayReady } from './lib/triggers/takeaway-ready';
 import { transcriptReady } from './lib/triggers/transcript-ready';
 
-export const sessionAuth = PieceAuth.SecretText({
+export const sessionAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   validate: async ({ auth }) => {
@@ -49,14 +49,13 @@ export const sessionAuth = PieceAuth.SecretText({
   },
 });
 
-export const sessionsUs = createPiece({
+export const sessionsUs = createConnector({
   displayName: 'Sessions.us',
   description: 'Video conferencing platform for businesses and professionals',
   auth: sessionAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/sessions-us.png',
   authors: ["kishanprmr","MoShizzle","abuaboud"],
-  categories: [PieceCategory.BUSINESS_INTELLIGENCE],
+  categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   actions: [
     createSession,
     createEvent,

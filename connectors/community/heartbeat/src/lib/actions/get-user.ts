@@ -12,7 +12,7 @@ export const getUserAction = createAction({
   displayName: 'Get Member',
   description: 'Gets one member by user ID, including profile details.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one member by user ID with email, role, groups, bio, social links, LinkedIn data and onboarding answers. Use when you have the ID (from List Members or a trigger); use Find Member by Email when you only have the email. Read-only and idempotent.',
     idempotent: true,
   },

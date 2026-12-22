@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { zohoBookingsAuth } from './lib/auth';
 import { zohoBookingsAiActions } from './lib/actions/ai';
 import { zohoBookingsClient } from './lib/common/client';
@@ -9,12 +9,11 @@ import { fetchAvailabilityAction } from './lib/actions/fetch-availability';
 import { getAppointmentDetailsAction } from './lib/actions/get-appointment-details';
 import { rescheduleAppointmentAction } from './lib/actions/reschedule-appointment';
 
-export const zohoBookings = createPiece({
+export const zohoBookings = createConnector({
   displayName: 'Zoho Bookings',
   description:
     'Zoho Bookings is an appointment scheduling software for managing bookings, services, and customer appointments.',
   auth: zohoBookingsAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/zoho-bookings.png',
   authors: ['fortunamide', 'sanket-a11y'],
   actions: [

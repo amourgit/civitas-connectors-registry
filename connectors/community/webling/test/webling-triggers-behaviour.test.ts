@@ -184,13 +184,13 @@ describe('New or Updated Event behaviour', () => {
   it('onDisable keeps the stored revision in every case', async () => {
     const store = memoryStore();
     await eventTrigger.onEnable(eventContext({ store }));
-    await eventTrigger.onDisable(eventContext({ store, isRepublish: true }));
+    await eventTrigger.onDisable(eventContext({ store, isResubscribe: true }));
     expect(await store.get('webling_event_changed_revision')).toBe(100);
     await eventTrigger.onDisable(eventContext({ store }));
     expect(await store.get('webling_event_changed_revision')).toBe(100);
   });
 
-  it('takes the current revision on a flow off and on (isRepublish undefined) and replays nothing from the off period', async () => {
+  it('takes the current revision on a flow off and on (isResubscribe undefined) and replays nothing from the off period', async () => {
     const store = memoryStore();
     await eventTrigger.onEnable(eventContext({ store }));
     await eventTrigger.onDisable(eventContext({ store }));
@@ -204,13 +204,13 @@ describe('New or Updated Event behaviour', () => {
     expect(ids(await eventTrigger.run(eventContext({ store })))).toEqual(['21']);
   });
 
-  it('takes the current revision on a republish with changed input (isRepublish false)', async () => {
+  it('takes the current revision on a republish with changed input (isResubscribe false)', async () => {
     const store = memoryStore();
     await eventTrigger.onEnable(eventContext({ store }));
     addEvent({ id: '30' });
     tick();
-    await eventTrigger.onDisable(eventContext({ store, isRepublish: false }));
-    await eventTrigger.onEnable(eventContext({ store, isRepublish: false }));
+    await eventTrigger.onDisable(eventContext({ store, isResubscribe: false }));
+    await eventTrigger.onEnable(eventContext({ store, isResubscribe: false }));
     tick();
     expect(await eventTrigger.run(eventContext({ store }))).toEqual([]);
   });
@@ -276,7 +276,7 @@ describe('New or Updated Event behaviour', () => {
     for (let index = 0; index < 40_001; index += 1) {
       vendor.events.push({ id: String(1_000_000 + index), calendarId: '9013', changedAt, revision: nextRevision(), deleted: false });
     }
-    await eventTrigger.onEnable(eventContext({ store, isRepublish: true }));
+    await eventTrigger.onEnable(eventContext({ store, isResubscribe: true }));
     expect(await store.get<string[]>('webling_event_changed_pending_ids')).toEqual([]);
     expect(await store.get('webling_event_changed_drain')).toEqual({ fromRevision: null, fromTimeMs: Date.parse('2026-11-01T10:00:00.000Z'), toRevision: vendor.revision, afterId: null });
   });
@@ -284,7 +284,7 @@ describe('New or Updated Event behaviour', () => {
   it('on upgrade, reads at most the last 7 days of changes', async () => {
     const store = memoryStore();
     await store.put('lastPoll', clock - 30 * 24 * 60 * 60 * 1000);
-    await eventTrigger.onEnable(eventContext({ store, isRepublish: true }));
+    await eventTrigger.onEnable(eventContext({ store, isResubscribe: true }));
     expect(vendor.changesSince).toEqual([String(Math.floor((clock - 7 * 24 * 60 * 60 * 1000) / 1000))]);
   });
 
@@ -328,7 +328,7 @@ describe('New or Updated Event behaviour', () => {
     tick();
     addEvent({ id: '1' });
     tick();
-    await eventTrigger.onEnable(eventContext({ store, isRepublish: false }));
+    await eventTrigger.onEnable(eventContext({ store, isResubscribe: false }));
     expect(await store.get('lastPoll')).toBeNull();
     tick();
     expect(await eventTrigger.run(eventContext({ store }))).toEqual([]);
@@ -353,7 +353,7 @@ describe('New or Updated Event behaviour', () => {
     tick();
     addEvent({ id: '2' });
     tick();
-    await eventTrigger.onEnable(eventContext({ store, isRepublish: true }));
+    await eventTrigger.onEnable(eventContext({ store, isResubscribe: true }));
     expect(await store.get('lastPoll')).toBeNull();
     tick();
     expect(ids(await eventTrigger.run(eventContext({ store })))).toEqual(['2']);
@@ -365,8 +365,8 @@ describe('New or Updated Event behaviour', () => {
     const store = memoryStore();
     await eventTrigger.onEnable(eventContext({ store }));
     addEvent({ id: '7' });
-    await eventTrigger.onDisable(eventContext({ store, isRepublish: true }));
-    await eventTrigger.onEnable(eventContext({ store, isRepublish: true }));
+    await eventTrigger.onDisable(eventContext({ store, isResubscribe: true }));
+    await eventTrigger.onEnable(eventContext({ store, isResubscribe: true }));
     tick();
     expect(ids(await eventTrigger.run(eventContext({ store })))).toEqual(['7']);
     tick();
@@ -460,7 +460,7 @@ describe('On Changed Data behaviour', () => {
     const store = memoryStore();
     await dataTrigger.onEnable(dataContext({ store }));
     vendor.members.push({ id: '1', changedAt: tick(1), revision: nextRevision() });
-    await dataTrigger.onEnable(dataContext({ store, isRepublish: true }));
+    await dataTrigger.onEnable(dataContext({ store, isResubscribe: true }));
     tick();
     expect(await dataTrigger.run(dataContext({ store }))).toHaveLength(1);
   });
@@ -482,7 +482,7 @@ describe('On Changed Data behaviour', () => {
     await store.put('lastPoll', clock);
     tick();
     vendor.members.push({ id: '4270', changedAt: tick(1), revision: nextRevision() });
-    await dataTrigger.onEnable(dataContext({ store, isRepublish: true }));
+    await dataTrigger.onEnable(dataContext({ store, isResubscribe: true }));
     expect(await store.get('lastPoll')).toBeNull();
     tick();
     expect(await dataTrigger.run(dataContext({ store }))).toHaveLength(1);
@@ -499,7 +499,7 @@ describe('On Changed Data behaviour', () => {
     for (let index = 0; index < 40_000; index += 1) {
       vendor.members.push({ id: String(1_000_000 + index), changedAt, revision: nextRevision() });
     }
-    await dataTrigger.onEnable(dataContext({ store, isRepublish: true }));
+    await dataTrigger.onEnable(dataContext({ store, isResubscribe: true }));
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('too large to carry'));
     tick();
     expect(await dataTrigger.run(dataContext({ store }))).toEqual([]);

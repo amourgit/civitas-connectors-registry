@@ -11,7 +11,7 @@ export const listWebhooksAction = createAction({
 	displayName: 'List Webhooks',
 	description: 'List the webhooks in the account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the MailerLite webhooks in the account with their IDs, URLs, events and enabled state. Signing secrets are never returned. Webhooks created by Activepieces MailerLite triggers appear here too. Read-only.',
 		idempotent: true,

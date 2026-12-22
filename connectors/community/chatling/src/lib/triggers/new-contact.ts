@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -26,7 +26,7 @@ type ContactItem = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof chatlingAuth>,
+  CredentialValueForAuthProperty<typeof chatlingAuth>,
   { chatbotId: string }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -63,7 +63,7 @@ export const newContact = createTrigger({
   classification: 'READ',
   displayName: 'New Contact/Lead',
   description: 'Triggers when a new contact or lead is collected by the chatbot.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when the selected Chatling chatbot collects a new contact or lead. Each event represents one newly captured contact with its details (name, email, phone, company, and similar fields). Polls the chatbot\'s contacts on an interval, deduplicating by creation time.',
   },

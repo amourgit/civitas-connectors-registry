@@ -9,7 +9,7 @@ export const deleteDocumentAction = createAction({
     displayName: 'Delete Document',
     description: 'Permanently delete a document from the Cody knowledge base.',
     audience: 'ai',
-    aiMetadata: {
+    usageHints: {
         description:
             'Permanently removes a document from the Cody knowledge base by its ID. This is destructive and cannot be undone (Cody has no archive). Resolve the document ID via List Documents and confirm it is the correct one before calling. A retry on an already-deleted document returns a 404, so it is not idempotent.',
         idempotent: false,

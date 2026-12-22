@@ -14,7 +14,7 @@ export const addTagToContact = createAction({
   displayName: 'Add Tag to Contact',
   description: 'Add an existing or a new tag to a contact',
   audience: 'human',
-  aiMetadata: { description: 'Assigns a tag to an existing Systeme.io contact, identified by contact id. Operates in two modes: reference an existing tag by id, or create a brand-new tag by name and then assign it. Use to label or segment a known contact; assigning an existing tag is effectively idempotent, and the create-new-tag mode reuses an existing tag with the same name instead of creating a duplicate.', idempotent: false },
+  usageHints: { description: 'Assigns a tag to an existing Systeme.io contact, identified by contact id. Operates in two modes: reference an existing tag by id, or create a brand-new tag by name and then assign it. Use to label or segment a known contact; assigning an existing tag is effectively idempotent, and the create-new-tag mode reuses an existing tag with the same name instead of creating a duplicate.', idempotent: false },
   propertyGroups: [
     { key: 'contact', display: 'section', label: 'Contact to Tag', icon: 'user', props: ['contactId'] },
     { key: 'tag', display: 'section', label: 'Tag', icon: 'tag', props: ['tagSource', 'existingTagId', 'newTagName'] },

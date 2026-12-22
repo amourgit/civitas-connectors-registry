@@ -14,7 +14,7 @@ export const listThreadsAction = createAction({
   description: 'Lists the threads a user follows in a team.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the threads a user follows in a team, newest activity first, with reply counts and unread state; pass "me" for the connected account. Needs collapsed reply threads enabled on the server.',
     idempotent: true,

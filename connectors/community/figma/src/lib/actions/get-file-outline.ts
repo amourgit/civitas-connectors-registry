@@ -12,7 +12,7 @@ export const getFileOutlineAction = createAction({
   displayName: 'Get File Outline',
   description: 'Gets the pages and top-level layers of a Figma file (ID, name and type only).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a trimmed outline of a Figma file: its pages and, per page, the layers down to the requested depth, each as {id, name, type}. Accepts a file URL or key. Use it to find node IDs before Get File Nodes or Export Node Images. Costs one Tier 1 call (View/Collab seats get about 20 per month), so call it once per file. Read-only and idempotent.',
     idempotent: true,

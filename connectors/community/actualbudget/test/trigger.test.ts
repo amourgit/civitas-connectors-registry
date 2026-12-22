@@ -212,8 +212,8 @@ describe('trigger lifecycle', () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(NOW);
     const { store } = memoryStore();
-    const enable = (isRepublish: boolean) =>
-      enableCheckpoint({ auth: AUTH, accountId: undefined, store, isRepublish });
+    const enable = (isResubscribe: boolean) =>
+      enableCheckpoint({ auth: AUTH, accountId: undefined, store, isResubscribe });
     await enable(false);
     expect(await loadSeenIds({ store })).toEqual(['old']);
     fake.state.transactions.push({ id: 'b', account: 'a1', date: '2026-10-26', amount: -50 });

@@ -12,7 +12,7 @@ export const createMemberAction = createAction({
   displayName: 'Create Member (by Role ID)',
   description: 'Creates a member with a role ID and optional group IDs.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a member in the Heartbeat community from a name, unique email and role ID (get role IDs from List Roles, group IDs from List Groups), optionally with groups, bio, status and social links, and returns the new member. Use Find Member by Email first to avoid duplicates. Not idempotent: a second call with the same email is rejected as a duplicate.',
     idempotent: false,
   },

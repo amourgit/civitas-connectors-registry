@@ -12,7 +12,7 @@ export const getReportAction = createAction({
 	displayName: 'Get Report',
 	description: 'Runs a Workday custom report through Reports-as-a-Service (RaaS).',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs a Workday custom report that is enabled as a web service (RaaS), addressed by its RaaS URL or `owner/report_name`, and returns its rows as JSON or the raw CSV, optionally passing prompt values keyed by prompt XML alias. Use when the data is already shaped by a report definition in the tenant; prefer Find Records (WQL) or Get Report using WQL (Batch) when the query can be expressed in WQL instead. Read-only and idempotent.',
 		idempotent: true,

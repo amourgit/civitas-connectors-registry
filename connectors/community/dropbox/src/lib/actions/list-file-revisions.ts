@@ -10,7 +10,7 @@ export const dropboxListFileRevisions = createAction({
   displayName: 'List File Revisions',
   description: 'List the stored revisions of a file',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the stored revisions of a Dropbox file, newest first, each with its rev identifier and modification time. Use to inspect a file history, or to obtain the rev value that Restore File requires. Read-only.',
     idempotent: true,

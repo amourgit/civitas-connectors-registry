@@ -35,7 +35,7 @@ export const getFileUrl = createAction({
 	displayName: 'Get File Download URLs',
 	description: 'Gets temporary download links for the files in a record\'s Files & Images field.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Builder version that picks the record and Files & Images field; agents should use Get File Download URL (by Handle). Returns a temporary URL for each file in the field (up to 50). Files are not downloaded. Read-only and idempotent.',
 		idempotent: true,
 	},
@@ -81,7 +81,7 @@ export const getFileUrlByHandle = createAction({
 	displayName: 'Get File Download URL (by Handle)',
 	description: 'Gets a temporary download link for one file, by its file handle.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns a temporary download URL for one SmartSuite file, given its file handle (the "handle" value inside a Files & Images field of a record from Get Record (by ID) or List Records). The file itself is not downloaded; the URL expires, so use it soon. Read-only and idempotent.',
 		idempotent: true,
 	},

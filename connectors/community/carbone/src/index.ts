@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { renderDocumentAction } from './lib/actions/render-document';
 import { uploadTemplateAction } from './lib/actions/upload-template';
 import { deleteTemplateAction } from './lib/actions/delete-template';
@@ -17,14 +17,13 @@ import { getStatusAction } from './lib/actions/get-status';
 import { carboneCustomApiCall } from './lib/actions/custom-api-call';
 import { carboneAuth } from './lib/auth';
 
-export const carbone = createPiece({
+export const carbone = createConnector({
   displayName: 'Carbone',
   description:
     'Generate documents (PDF, DOCX, XLSX, ODS, and more) from templates and JSON data using the Carbone report generator.',
   auth: carboneAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/carbone.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ['Harmatta', 'onyedikachi-david'],
   actions: [
     renderDocumentAction,

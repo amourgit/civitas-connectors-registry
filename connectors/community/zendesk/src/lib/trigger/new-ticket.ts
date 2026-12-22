@@ -28,7 +28,7 @@ export const newTicket = createTrigger({
   classification: 'READ',
   displayName: 'New Ticket',
   description: 'Fires when a new ticket is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new ticket is created in Zendesk, delivered via a registered webhook. Represents a freshly opened support ticket; can optionally be scoped to a single organization, otherwise fires for all. Requires a Zendesk Trigger configured to notify the active webhook.',
   },
   auth: zendeskAuth,

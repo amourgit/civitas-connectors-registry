@@ -23,7 +23,7 @@ export const asanaCreateProjectAction = createAction({
   displayName: 'Create Project',
   description: 'Create a new Asana project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new empty project in a workspace, with optional description, color, default view, privacy and dates. In an organization a Team gid (from List Teams) is optional; without one Asana creates a teamless project visible only to its members; to copy an existing project with its tasks use Duplicate Project instead. Each call creates a separate project, so retries duplicate.',
     idempotent: false,

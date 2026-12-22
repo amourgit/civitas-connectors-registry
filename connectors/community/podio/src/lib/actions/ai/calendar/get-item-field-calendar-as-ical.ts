@@ -13,7 +13,7 @@ export const getItemFieldCalendarAsIcalAction = createAction({
   description: 'Gets the date of one item date field as an iCal (.ics) event.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the date in one date field of one Podio item as iCal (text/calendar) text, for adding it to another calendar tool. The item id comes from Filter Items or Get Item, and the date field id from Get App.',
     idempotent: true,

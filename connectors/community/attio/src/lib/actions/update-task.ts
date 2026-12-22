@@ -14,7 +14,7 @@ export const updateTaskAction = createAction({
 	displayName: 'Update Task',
 	description: 'Updates a task. Fields left empty keep their current value.',
 	audience: 'human',
-	aiMetadata: { description: 'Updates an existing task by ID, changing any supplied fields: content, deadline, completion status, linked record, or assignee email. At least one field must be provided. Choose this to modify a task you already know the ID of. Idempotent — re-applying the same values leaves the task in the same state.', idempotent: true },
+	usageHints: { description: 'Updates an existing task by ID, changing any supplied fields: content, deadline, completion status, linked record, or assignee email. At least one field must be provided. Choose this to modify a task you already know the ID of. Idempotent — re-applying the same values leaves the task in the same state.', idempotent: true },
 	propertyGroups: [
 		{ key: 'task', display: 'section', label: 'Task to Update', icon: 'inbox', props: ['task_id'] },
 		{ key: 'changes', display: 'section', label: 'Changes', icon: 'sliders', props: ['emptyFieldsNote', 'deadline_at', 'is_completed', 'assignee_email'] },

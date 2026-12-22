@@ -11,7 +11,7 @@ export const pauseSequenceSubscription = createAction({
   displayName: 'Pause Sequence Subscription',
   description: 'Pause a contact sequence subscription.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Pauses one Close sequence subscription (sub_..., from List Sequence Subscriptions or Subscribe Contact to Sequence) so no further sequence steps run for that contact. Works on every Close plan. Returns the updated subscription with status paused. Pausing an already paused subscription leaves it paused.',
     idempotent: true,
   },

@@ -4,7 +4,7 @@ import {
   createAction,
   DynamicPropsValue,
   MarkdownVariant,
-  PieceAuth,
+  ConnectorAuth,
   Property,
   tryCatch,
 } from '@civitas/connector-sdk';
@@ -12,13 +12,13 @@ import { fillPdfFormActionOutputSchema } from '../output-schemas';
 import { PdfFormField, pdfForm } from '../pdf-form';
 
 export const fillPdfForm = createAction({
-  auth: PieceAuth.None(),
+  auth: ConnectorAuth.None(),
   audience: 'both',
   name: 'fillPdfForm',
   classification: 'READ',
   displayName: 'Fill PDF Form',
   description: 'Fill the fields of a fillable PDF form and get a new PDF.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fills the fields of a fillable (AcroForm) PDF and returns the URL of the new PDF. Pass data as one JSON object keyed by the exact field names from Inspect PDF Form: text or numbers for text fields, true or false for checkboxes, one of the listed options for radio buttons and dropdowns, and a list of options for multi-select lists. Leave a field out, or set it to null, to keep it as it is. Every value is checked before anything is written: the call fails, naming each wrong field, for an unknown name, a value longer than the max length, a value that is not one of the options, a read-only field or a non-Latin character, and nothing is cut short. Flatten (on by default) locks the values into the page; keep it on before Merge PDFs. XFA, flat and encrypted PDFs are refused. The source file is not changed and the same inputs give the same document, so idempotent.',
     idempotent: true,
@@ -33,7 +33,7 @@ export const fillPdfForm = createAction({
       required: true,
     }),
     fields: Property.DynamicProperties({
-      auth: PieceAuth.None(),
+      auth: ConnectorAuth.None(),
       displayName: 'Fields',
       description:
         'One input per field found in the PDF, shown once the PDF Form is set.',

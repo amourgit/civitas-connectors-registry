@@ -12,7 +12,7 @@ export const duplicateAgent = createAction({
   description: 'Copy an agent',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a copy of an agent, optionally under a new name, and returns the new agent_id. Not idempotent: each call creates another agent.',
     idempotent: false,
   },

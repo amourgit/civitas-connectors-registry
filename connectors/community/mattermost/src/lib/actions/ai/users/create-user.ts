@@ -12,7 +12,7 @@ export const createUserAction = createAction({
   description: 'Creates a user account that signs in with email and password.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a real user account that signs in with email and password. Needs a connection allowed to create users (open sign-up or a system admin). Not idempotent: a taken email or username fails.',
     idempotent: false,

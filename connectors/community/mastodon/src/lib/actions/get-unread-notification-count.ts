@@ -11,7 +11,7 @@ export const getUnreadNotificationCount = createAction({
   displayName: 'Get Unread Notification Count',
   description: 'Get the number of unread notifications.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns how many unread notifications the connected account has (capped by Limit), optionally counting only some types or one account. Use List Notifications to read them. Requires Mastodon 4.3 or later. Read-only and safe to retry.',
     idempotent: true,

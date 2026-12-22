@@ -13,7 +13,7 @@ export const searchAction = createAction({
   description: 'Searches SharePoint and OneDrive for files, list items, lists, sites and libraries.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs a KQL search across the SharePoint sites and OneDrive the user can access and returns ranked hits for the chosen entity types, each with the resource and its IDs. Use From and Size to page; use Find File or Find Site for a simple name lookup.',
     idempotent: true,

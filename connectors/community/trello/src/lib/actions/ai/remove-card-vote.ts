@@ -17,7 +17,7 @@ export const removeCardVote = createAction({
   description: "Remove a member's vote from a card.",
   audience: 'ai',
   outputSchema: removeCardVoteActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       "Removes one member's vote from a card. Use it to undo a vote cast by Vote On Card; check List Card Votes first to confirm the member actually voted, because removing a vote that was never cast returns an error rather than succeeding. Requires the Voting Power-Up on the board. Not idempotent.",
     idempotent: false,

@@ -1,11 +1,11 @@
 import {
-  AppConnectionType,
-  PieceAuth,
+  CredentialType,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { mssqlCommon } from './common';
 
-export const mssqlAuth = PieceAuth.CustomAuth({
+export const mssqlAuth = ConnectorAuth.CustomAuth({
   description: `**Connection String (Azure SQL, SQL authentication):** in the portal open your database, choose Connection strings, and copy the ADO.NET (SQL authentication) one, not an Active Directory variant. Replace the {your_password} placeholder, and quote a password containing a semicolon: Password="my;pass";.
 
 **Microsoft Entra ID (service principal):** leave Username and Password empty, and fill in Tenant ID, Client ID and Client Secret from an app registration instead. See [Create Microsoft Entra Users Using Service Principals](https://learn.microsoft.com/en-us/azure/azure-sql/database/authentication-aad-service-principal?view=azuresql) for how to register the app and grant it a database user.`,
@@ -39,7 +39,7 @@ export const mssqlAuth = PieceAuth.CustomAuth({
         'The SQL Server login to authenticate as. On Azure SQL this is usually user@servername. Leave empty when authenticating with Tenant ID, Client ID and Client Secret below.',
       required: false,
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       description: 'The password for the login above.',
       required: false,
@@ -55,7 +55,7 @@ export const mssqlAuth = PieceAuth.CustomAuth({
       description: 'Application (client) ID of the Entra ID app registration.',
       required: false,
     }),
-    client_secret: PieceAuth.SecretText({
+    client_secret: ConnectorAuth.SecretText({
       displayName: 'Client Secret',
       description: 'Client secret value of the Entra ID app registration.',
       required: false,
@@ -99,7 +99,7 @@ export const mssqlAuth = PieceAuth.CustomAuth({
     try {
       const pool = await mssqlCommon.connect({
         auth: {
-          type: AppConnectionType.CUSTOM_AUTH,
+          type: CredentialType.CUSTOM_AUTH,
           props: auth,
         },
       });

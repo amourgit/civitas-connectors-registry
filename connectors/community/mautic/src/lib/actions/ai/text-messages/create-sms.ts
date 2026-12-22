@@ -13,7 +13,7 @@ export const mauticCreateSmsAction = createAction({
 	description: 'Creates a Mautic text message.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a text message template. Name and Message are required. Mautic sends it from campaigns.',
 		idempotent: false,

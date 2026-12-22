@@ -76,7 +76,7 @@ export const newAttachment = createTrigger({
   classification: 'READ',
   displayName: 'New Attachment on Issue',
   description: 'Triggers when a file is attached to an issue.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new file attachment is added to a Jira issue, optionally limited to issues matching a JQL filter. Each event represents one attachment and includes its metadata (filename, size, MIME type, author, download URL) plus the parent issue. Polling-based; events arrive on the next poll, not instantly.',
   },

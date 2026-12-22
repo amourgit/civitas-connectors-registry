@@ -10,7 +10,7 @@ export const downloadInvoicePdf = createAction({
   description:
     'Download an invoice as a PDF. You can attach the file to a Gmail / Outlook email, save it to Google Drive or Dropbox, or upload it anywhere else in the flow.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches an existing Wafeq invoice as a PDF file for downstream use (email attachment, cloud storage, upload). Choose this when a flow needs the rendered invoice document rather than its data fields. Requires the invoice ID; the file name is optional. Read-only and idempotent — re-running downloads the invoice document again without changing anything in Wafeq (the PDF reflects the invoice as it stands at call time).',
     idempotent: true,

@@ -14,7 +14,7 @@ export const downloadFileAction = createAction({
   description: 'Downloads the current content of a file in a document library.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads the current content of one file in a document library and returns it as a file with the item metadata. Folders are rejected; use Download Shared File for a sharing link and Get Drive Item for metadata only. List Folder Children, Find File and Search return item IDs.',
     idempotent: true,

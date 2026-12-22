@@ -1,4 +1,4 @@
-import { createPiece, OAuth2PropertyValue, PiecePropValueSchema } from "@civitas/connector-sdk";
+import { createConnector, OAuth2PropertyValue, ConnectorPropValueSchema } from "@civitas/connector-sdk";
 import { findInvoiceAction } from "./actions/find-invoice";
 import { findCustomerAction } from "./actions/find-customer";
 import { findPaymentAction } from "./actions/find-payment";
@@ -23,10 +23,9 @@ import { createCustomApiCallAction } from "@civitas/connector-common";
 import { quickbooksCommon } from "./lib/common";
 import { quickbooksAuth } from './lib/auth';
 
-export const quickbooks = createPiece({
+export const quickbooks = createConnector({
   displayName: "QuickBooks Online",
   auth: quickbooksAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: "https://cdn.activepieces.com/pieces/quickbooks.png",
   authors: ['onyedikachi-david', 'sanket-a11y', 'Talaljaber'],
   actions: [
@@ -46,7 +45,7 @@ export const quickbooks = createPiece({
       props: { url: { placeholder: '/invoice/145' } },
       auth:quickbooksAuth,
       baseUrl:(auth)=>{
-        const authValue = auth as PiecePropValueSchema<typeof quickbooksAuth>;
+        const authValue = auth as ConnectorPropValueSchema<typeof quickbooksAuth>;
         const companyId = authValue.props?.['companyId'];
         
           const apiUrl = quickbooksCommon.getApiUrl(companyId);

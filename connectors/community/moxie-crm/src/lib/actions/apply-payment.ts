@@ -13,7 +13,7 @@ export const moxieApplyPaymentAction = createAction({
   displayName: 'Record Payment',
   description: 'Record a payment against an open invoice.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Records a payment on an open Moxie invoice picked by client and invoice; with a Reference Number a repeat run returns the invoice with already_applied true while it is still open (best-effort: two runs at the same moment can both record it), and fails with not-found once it is fully paid, instead of paying twice. For agents use moxie_payment_create. Not idempotent without a Reference Number.',
     idempotent: false,

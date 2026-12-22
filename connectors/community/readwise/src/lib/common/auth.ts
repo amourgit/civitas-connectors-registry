@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { makeReadwiseRequest } from './client';
 
-export const readwiseAuth = PieceAuth.SecretText({
+export const readwiseAuth = ConnectorAuth.SecretText({
   displayName: 'Access Token',
   description:
     'Your Readwise access token. Get it at https://readwise.io/access_token',

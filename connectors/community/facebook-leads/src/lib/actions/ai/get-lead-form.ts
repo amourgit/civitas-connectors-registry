@@ -13,7 +13,7 @@ export const getLeadFormAction = createAction({
 	description: 'Gets a lead form, including its questions.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one lead form by ID: name, status, locale, lead and expired-lead counts, its questions (the field keys a lead answers), privacy policy URL and the Page it belongs to. Use it to learn which field keys the leads of a form carry.',
 		idempotent: true,

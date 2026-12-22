@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 const message = `**Getting Started with Mailchain:**
 
@@ -16,7 +16,7 @@ To manage your inbox and send emails, visit [Mailchain's Web App](https://app.ma
 `;
 
 export const mailchainCommon = {
-  auth: PieceAuth.SecretText({
+  auth: ConnectorAuth.SecretText({
     displayName: 'Secret Recovery Phrase',
     description:
       'The secret recovery phrase (25-word mnemonic phrase) to authenticate with the Mailchain Protocol. You can obtain this phrase when setting up your Mailchain account.',

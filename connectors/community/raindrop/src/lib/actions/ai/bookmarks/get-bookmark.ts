@@ -14,7 +14,7 @@ export const raindropGetBookmarkAction = createAction({
   description: 'Gets a single bookmark by its ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one bookmark by ID, including its tags, collection, cover and highlights. Use it when you already have the ID from List Bookmarks or Create Bookmark; use List Bookmarks to search by text instead.',
     idempotent: true,

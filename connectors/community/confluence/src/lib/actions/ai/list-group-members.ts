@@ -12,7 +12,7 @@ export const listGroupMembersAction = createAction({
 	description: 'Lists the members of a group.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the users in a Confluence group with their account IDs and names. Get the group ID from List Groups. Page with Start and Limit.',
 		idempotent: true,

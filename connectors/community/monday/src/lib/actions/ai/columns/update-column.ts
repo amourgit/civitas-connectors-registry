@@ -11,7 +11,7 @@ export const updateColumnAction = createAction({
   displayName: 'Update Column',
   description: 'Changes a column\'s title and/or description.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Rename a monday.com board column and/or change its description. Only the fields you provide change; the column type and settings are untouched. Resolve the column ID with List Columns. Re-applying the same values is safe.',
     idempotent: true,

@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { adjustInventoryLevelAction } from './lib/actions/adjust-inventory-level';
 import { cancelOrderAction } from './lib/actions/cancel-order';
 import { closeOrderAction } from './lib/actions/close-order';
@@ -300,13 +300,12 @@ import { updatedProduct } from './lib/triggers/updated-product';
 
 export { shopifyAuth };
 
-export const shopify = createPiece({
+export const shopify = createConnector({
   displayName: 'Shopify',
   description: 'Ecommerce platform for online stores',
   logoUrl: 'https://cdn.activepieces.com/pieces/shopify.png',
   authors: ["kishanprmr","MoShizzle","AbdulTheActivePiecer","khaledmashaly","abuaboud","ikus060"],
-  categories: [PieceCategory.COMMERCE],
-  minimumSupportedRelease: '0.88.2',
+  categories: [ConnectorCategory.COMMERCE],
   auth: shopifyAuth,
   actions: [
     adjustInventoryLevelAction,

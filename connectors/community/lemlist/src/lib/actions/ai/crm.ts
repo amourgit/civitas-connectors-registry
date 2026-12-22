@@ -72,7 +72,7 @@ export const upsertContactAction = createAction({
   displayName: 'Create or Update Contact',
   description: 'Creates a CRM contact or updates the one with the same email or LinkedIn URL.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a lemlist CRM contact, or updates the existing one matched by email or LinkedIn URL (one of them is required). Does not add the contact to any campaign. Returns the contact ID and whether it was created or updated. Idempotent: the same input updates the same contact.',
     idempotent: true,
@@ -120,7 +120,7 @@ export const getContactAction = createAction({
   displayName: 'Get Contact',
   description: 'Returns a CRM contact by ID or email.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one lemlist CRM contact by contact ID or email: fields, campaigns it is in (with lead IDs and states), owner and unsubscribed flag. found=false when no contact matches. Read-only.',
     idempotent: true,
@@ -164,7 +164,7 @@ export const listContactsAction = createAction({
   displayName: 'List Contacts',
   description: 'Lists or searches CRM contacts.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists lemlist CRM contacts, optionally searched by name text (2+ characters) or filtered by company ID (cpn_...) or contact list ID (clt_...). Limit 1-500 (default 100) and Offset; has_more=true means call again with Offset + Limit. Use Get Contact to look up one email. Read-only.',
     idempotent: true,
@@ -207,7 +207,7 @@ export const createContactNoteAction = createAction({
   displayName: 'Create Contact Note',
   description: 'Adds a note to a CRM contact.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Writes a note on one lemlist contact (contact ID or email); it is also pushed to the connected CRM. Not idempotent: each run adds another note.',
     idempotent: false,
@@ -234,7 +234,7 @@ export const listContactNotesAction = createAction({
   displayName: 'List Contact Notes',
   description: 'Lists the notes of a CRM contact.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists notes on one lemlist contact (contact ID or email), newest first. Page starts at 1, Limit 1-100 (default 100); has_more=true means ask for the next Page. Read-only.',
     idempotent: true,
@@ -265,7 +265,7 @@ export const upsertCompanyAction = createAction({
   displayName: 'Create or Update Company',
   description: 'Creates a CRM company or updates the one with the same domain or LinkedIn URL.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a lemlist CRM company, or updates the existing one matched by domain or LinkedIn URL (one of them is required). Returns the company ID and whether it was created or updated. Idempotent: the same input updates the same company.',
     idempotent: true,
@@ -309,7 +309,7 @@ export const getCompanyAction = createAction({
   displayName: 'Get Company',
   description: 'Returns a CRM company by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one lemlist CRM company by company ID (cpn_...): domain, LinkedIn URL, fields and owner. Read-only.',
     idempotent: true,
   },
@@ -333,7 +333,7 @@ export const listCompaniesAction = createAction({
   displayName: 'List Companies',
   description: 'Lists or searches CRM companies.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists lemlist CRM companies, optionally searched by name or fetched by comma-separated IDs/domains. Limit 1-500 (default 100) and Offset; has_more=true means call again with Offset + Limit. Read-only.',
     idempotent: true,
@@ -385,7 +385,7 @@ export const createCompanyNoteAction = createAction({
   displayName: 'Create Company Note',
   description: 'Adds a note to a CRM company.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Writes a note on one lemlist company (cpn_...). Not idempotent: each run adds another note.',
     idempotent: false,
   },
@@ -411,7 +411,7 @@ export const listCompanyNotesAction = createAction({
   displayName: 'List Company Notes',
   description: 'Lists the notes of a CRM company.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists notes on one lemlist company (cpn_...), newest first. Page starts at 1, Limit 1-100 (default 100); has_more=true means ask for the next Page. Read-only.',
     idempotent: true,

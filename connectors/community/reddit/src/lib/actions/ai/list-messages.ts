@@ -13,7 +13,7 @@ export const redditListMessages = createAction({
   description: 'Lists private messages, comment replies and mentions from your inbox.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists items from one inbox folder: everything (inbox), unread, sent, private messages only, comment replies, post replies (selfreply) or username mentions. Items are messages (t4_) or comments (t1_); `new` is true when unread. Listing does not mark items read; use Mark Messages Read. Needs the `privatemessages` scope: older connections must reconnect.',
     idempotent: true,

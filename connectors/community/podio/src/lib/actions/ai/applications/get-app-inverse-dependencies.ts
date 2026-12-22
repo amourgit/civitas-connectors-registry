@@ -13,7 +13,7 @@ export const getAppInverseDependenciesAction = createAction({
   description: 'Gets the apps, in any workspace, that have a field referencing an app.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every app, in all workspaces, with a relationship field that references the given Podio app, with the id of that field. Check it before deleting or changing an app; for the apps this app itself references, use Get App Dependencies. The app id comes from List Apps, List Apps in Space or Get App.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const amazonBedrockCreatePromptVersion = createAction({
   description: 'Publishes the current draft of a prompt as a new numbered version.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Publishes a snapshot of an Amazon Bedrock prompt\'s working DRAFT as an immutable numbered version, taking the prompt id or ARN from Create Prompt or List Prompts. Returns the version number and the versioned ARN, which runs that exact version as the model id in Converse. Not idempotent: each call publishes a new version, even when the DRAFT has not changed.',
     idempotent: false,

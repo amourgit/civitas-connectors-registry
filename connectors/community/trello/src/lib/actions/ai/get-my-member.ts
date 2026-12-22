@@ -17,7 +17,7 @@ export const getMyMember = createAction({
   description: 'Get the connected Trello user.',
   audience: 'ai',
   outputSchema: getMyMemberActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the connected Trello user (id, username, full name). Use it to resolve "me" — your own member id — for assigning yourself to cards or as the member filter in List Boards. Takes no inputs. Read-only and idempotent.',
     idempotent: true,

@@ -1,6 +1,6 @@
 import { vi } from 'vitest';
 import { httpClient, HttpRequest } from '@civitas/connector-common';
-import { AppConnectionType, TestOrRunHookContext, TriggerStrategy } from '@civitas/connector-sdk';
+import { CredentialType, TestOrRunHookContext, TriggerStrategy } from '@civitas/connector-sdk';
 import { createMockPollingTriggerContext } from '@civitas/connector-sdk';
 import { hootsuiteAuth } from '../src/lib/auth';
 
@@ -57,18 +57,18 @@ export function memoryStore() {
 
 export function triggerContext({
   store,
-  isRepublish,
+  isResubscribe,
 }: {
   store: ReturnType<typeof memoryStore>;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
 }): TestOrRunHookContext<typeof hootsuiteAuth, Record<string, never>, TriggerStrategy.POLLING> {
   const base = createMockPollingTriggerContext<Record<string, never>>({ propsValue: {} });
   return {
     ...base,
     files: { write: async () => 'test-file-url' },
-    auth: { type: AppConnectionType.OAUTH2, access_token: 'token', data: {} },
+    auth: { type: CredentialType.OAUTH2, access_token: 'token', data: {} },
     store,
-    isRepublish,
+    isResubscribe,
   };
 }
 

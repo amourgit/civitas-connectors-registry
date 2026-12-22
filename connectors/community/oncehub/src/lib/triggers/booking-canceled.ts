@@ -8,7 +8,7 @@ export const bookingCanceled = createTrigger({
   classification: 'READ',
   displayName: 'Booking Canceled',
   description: 'Triggered when User or Customer cancels a booking',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a booking is canceled in OnceHub, by either the user (host) or the customer. The event carries the canceled booking with its contact, owner, and conversation details.',
   },

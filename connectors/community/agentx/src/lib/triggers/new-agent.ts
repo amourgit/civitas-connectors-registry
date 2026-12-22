@@ -1,4 +1,4 @@
-import {createTrigger,TriggerStrategy, AppConnectionValueForAuthProperty,} from "@civitas/connector-sdk";
+import {createTrigger,TriggerStrategy, CredentialValueForAuthProperty,} from "@civitas/connector-sdk";
 import {DedupeStrategy,Polling,pollingHelper,} from "@civitas/connector-common";
 import dayjs from "dayjs";
 import { makeRequest } from "../common/client";
@@ -12,7 +12,7 @@ type Agent = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof AgentXAuth>,
+  CredentialValueForAuthProperty<typeof AgentXAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -36,7 +36,7 @@ export const newAgent = createTrigger({
   classification: 'READ',
   displayName: "New Agent",
   description: "Fires when an agent is created in your AgentX account.",
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new agent is created on the AgentX account, emitting the newly created agent. Polls periodically and only surfaces agents created after the trigger was enabled.',
   },
   props: {},

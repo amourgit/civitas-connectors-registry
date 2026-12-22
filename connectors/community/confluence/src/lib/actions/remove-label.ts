@@ -12,7 +12,7 @@ export const removeLabelAction = createAction({
 	displayName: 'Remove Label from Page',
 	description: 'Removes a label from a page.',
 	audience: 'human',
-	aiMetadata: { description: 'Removes a single label, by name, from a Confluence page. Use to untag a page. Requires the page ID and the label name. Effectively idempotent — re-running after the label is gone leaves the page\'s label set unchanged.', idempotent: true },
+	usageHints: { description: 'Removes a single label, by name, from a Confluence page. Use to untag a page. Requires the page ID and the label name. Effectively idempotent — re-running after the label is gone leaves the page\'s label set unchanged.', idempotent: true },
 	propertyGroups: [
 		{ key: 'page', display: 'section', label: 'Page', icon: 'file', props: ['spaceId', 'pageId'] },
 		{ key: 'label', display: 'section', label: 'Label to Remove', icon: 'tag', props: ['label'] },

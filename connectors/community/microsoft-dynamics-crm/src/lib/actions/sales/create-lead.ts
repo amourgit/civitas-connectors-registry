@@ -12,7 +12,7 @@ export const createLeadAction = createAction({
   displayName: 'Create Lead',
   description: 'Creates a new lead (a potential customer that is not yet qualified).',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Dynamics 365 lead from common fields. Each call creates a new lead, so retries create duplicates.',
     idempotent: false,

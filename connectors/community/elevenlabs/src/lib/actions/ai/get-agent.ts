@@ -12,7 +12,7 @@ export const getAgent = createAction({
   description: 'Get a conversational AI agent',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns an agent with its full configuration: prompt, voice, language, tools, phone numbers and platform settings.',
     idempotent: true,
   },

@@ -10,7 +10,7 @@ export const contactRepliedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Contact Replied',
   description: 'Triggers when a contact replies.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a contact replies to a campaign or transactional email. Retried deliveries with the same event ID are ignored. Represents an inbound reply from a recipient.',
   },
   type: TriggerStrategy.WEBHOOK,

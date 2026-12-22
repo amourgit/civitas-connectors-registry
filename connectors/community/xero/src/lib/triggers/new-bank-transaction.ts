@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   MarkdownVariant,
   Property,
   StaticPropsValue,
@@ -78,7 +78,7 @@ const triggerProps = {
 
 type BankTransactionProps = StaticPropsValue<typeof triggerProps>;
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof xeroAuth>, BankTransactionProps> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof xeroAuth>, BankTransactionProps> = {
   strategy: DedupeStrategy.TIMEBASED,
   async items({ auth, propsValue, lastFetchEpochMS }) {
     const records = await xeroPolling.fetchUpdated({
@@ -97,7 +97,7 @@ export const xeroNewBankTransaction = createTrigger({
   classification: 'READ',
   displayName: 'New Bank Transaction',
   description: 'Fires once for each bank transaction created or changed after turn-on.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per bank transaction (spend or receive money, overpayment, prepayment or transfer) the first time it is seen after the trigger is enabled, optionally filtered by type, status, contact, bank account or date range. Xero records have no creation time, so a transaction created before enabling but edited afterwards also fires once. Each item is one full bank transaction.',
   },
@@ -124,7 +124,7 @@ export const xeroNewBankTransaction = createTrigger({
   outputSchema: xeroOutputSchemas.bankTransaction,
   sampleData: xeroSamples.bankTransaction,
   async onEnable(context) {
-    await xeroPolling.keepStateOnRepublish({ store: context.store, isRepublish: context.isRepublish, propsValue: context.propsValue });
+    await xeroPolling.keepStateOnRepublish({ store: context.store, isResubscribe: context.isResubscribe, propsValue: context.propsValue });
     await pollingHelper.onEnable(polling, context);
   },
   async onDisable(context) {

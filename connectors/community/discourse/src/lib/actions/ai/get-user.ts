@@ -14,7 +14,7 @@ export const getUserAction = createAction({
   displayName: 'Get User',
   description: 'Returns a Discourse user profile by username.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get a Discourse user public profile by username, including numeric user ID, trust level, staff flags and suspension dates. No email; use Admin Get User for that. Read-only.',
     idempotent: true,

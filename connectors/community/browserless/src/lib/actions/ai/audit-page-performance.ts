@@ -13,7 +13,7 @@ export const auditPagePerformance = createAction({
     displayName: 'Audit Page Performance (Summary)',
     description: 'Run a Lighthouse audit and return only the scores, Core Web Vitals and top opportunities.',
     audience: 'ai',
-    aiMetadata: {
+    usageHints: {
         description:
             'Runs a Google Lighthouse audit on a public URL and returns only a compact summary: 0-100 scores for performance, accessibility, best practices and SEO, Core Web Vitals and the main savings opportunities (never the multi-MB raw report). Use to judge page speed or SEO quality. Takes 20-60 seconds; scores vary slightly between runs, so a retry is safe.',
         idempotent: true,

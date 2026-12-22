@@ -11,7 +11,7 @@ export const taskCreated = createTrigger({
   name: 'task_created',
   displayName: 'Task Created',
   description: 'Triggers when a task is created',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new task (a delivery or pickup) is created in Onfleet, whether via the API, dashboard, or import. Represents the entry of a new job into the system before it is necessarily assigned to a worker, useful for logging incoming orders or initiating downstream fulfillment. The payload includes the full task object with destination, recipients, and scheduling.',
   },

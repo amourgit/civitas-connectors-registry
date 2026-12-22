@@ -12,7 +12,7 @@ export const ghostListOffers = createAction({
   displayName: 'List Offers',
   description: 'List discount and trial offers.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all discount and free-trial offers with their code, discount, duration, tier and status in one call; Ghost does not paginate offers. Filter status:active to hide archived ones.',
     idempotent: true,

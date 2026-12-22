@@ -13,7 +13,7 @@ export const mauticCreatePushNotificationAction = createAction({
 	description: 'Creates a Mautic push notification.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a web push notification. Name, Heading and Message are required. Sending needs a push provider configured in Mautic.',
 		idempotent: false,

@@ -12,7 +12,7 @@ export const updateFeedbackAction = createAction({
 	description: 'Changes the rating or comment of a feedback entry.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes the rating or comment of one feedback entry by ID (from List Feedback or Create Feedback). Fields left empty stay as they are. Flowise returns only `{ status: "OK" }`; read the result with List Feedback.',
 		idempotent: true,

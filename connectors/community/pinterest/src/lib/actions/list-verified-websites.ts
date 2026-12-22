@@ -12,7 +12,7 @@ export const listVerifiedWebsites = createAction({
   displayName: 'List Verified Websites',
   description: 'List the websites claimed by the connected account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the websites the connected account has claimed, with the verification status and method for each. Use it to check whether a domain is claimed before publishing Pins that link to it, since claimed domains attribute traffic back to the account. Read-only and idempotent; claiming a new website needs a scope this connection does not hold.',
     idempotent: true,

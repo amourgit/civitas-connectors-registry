@@ -28,7 +28,7 @@ export const listSessionTodos = createAction({
   displayName: 'List Session Todos',
   description: 'Retrieve todos generated for a specific session.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'List the todos generated for one specific Hedy session, identified by a session ID (must be prefixed with "sess_"). Use when you have a session and want only its todos, rather than the account-wide list. Read-only and idempotent.',
     idempotent: true,
   },

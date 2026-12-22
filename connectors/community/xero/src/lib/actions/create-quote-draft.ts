@@ -16,7 +16,7 @@ export const xeroCreateQuoteDraft = createAction({
   displayName: 'Create Quote Draft',
   description: 'Creates a new draft quote.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new draft sales quote in Xero for a contact, with at least one line item (Description required) plus optional title, summary, terms, and expiry. Pick this to draft a customer-facing quote before it becomes an invoice. Not idempotent: each call creates another quote.',
     idempotent: false,

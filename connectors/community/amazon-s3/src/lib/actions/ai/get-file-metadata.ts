@@ -14,7 +14,7 @@ export const amazonS3GetFileMetadata = createAction({
 		"Gets a file's size, content type, last modified date and custom metadata without downloading it.",
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Gets a file's size, content type, last modified date, ETag, storage class and custom metadata without downloading its content. Use it to check that a key exists or inspect a file before reading it; use Read File for the content. Pass a version id from List File Versions to inspect an older version.",
 		idempotent: true,

@@ -12,7 +12,7 @@ export const getEmailCampaignAiAction = createAction({
   displayName: 'Get Email Campaign',
   description: 'Gets one email campaign and its activity IDs.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one Constant Contact email campaign by campaign_id, including campaign_activities (the primary_email activity ID is needed by Send Test Email). current_status casing differs between list and get (Draft vs DRAFT), so compare it case-insensitively. Needs the campaign_data permission.',
     idempotent: true,

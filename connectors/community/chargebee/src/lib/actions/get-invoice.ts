@@ -12,7 +12,7 @@ export const getInvoice = createAction({
   displayName: 'Get Invoice',
   description: 'Retrieve a Chargebee invoice by ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch one Chargebee invoice by its exact invoice ID, including status, totals (in minor currency units, e.g. cents), dates and line items. Use List Invoices to find an ID by customer or subscription. Read-only and idempotent.',
     idempotent: true,

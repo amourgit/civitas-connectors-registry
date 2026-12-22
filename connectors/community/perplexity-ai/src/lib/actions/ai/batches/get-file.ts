@@ -12,7 +12,7 @@ export const getFileAction = createAction({
   description: "Get a batch file's metadata.",
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Reads one batch file's metadata: name, purpose, size and expiry. Use Download Batch File Content for its content.",
     idempotent: true,

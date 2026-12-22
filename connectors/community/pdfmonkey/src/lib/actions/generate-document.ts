@@ -11,7 +11,7 @@ export const generateDocumentAction = createAction({
   displayName: 'Generate Document',
   description: 'Generates a new document using a specified template.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Generates a PDF document in PDFMonkey from a template picked in a dropdown and a JSON payload, with optional meta, file name and draft or pending status; can wait for the finished file. Each call creates a new document.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const amazonBedrockUpdateSession = createAction({
   description: 'Replaces the metadata stored with a Bedrock session.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces the whole metadata map of an Amazon Bedrock session (sessionId or sessionArn from Create Session or List Sessions): keys you leave out are removed, so read the current sessionMetadata with Get Session and send every key to keep. Values are stored as text.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const aiCreateOrderAction = createAction({
   displayName: 'Create Order',
   description: 'Creates a new order for an existing or new customer.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Salla order for an existing customer (customer_id) or a new one (customer_name + customer_mobile), with one or more products by product ID or SKU. Use Update Order to change an existing order and Update Order Status to move it along; get branch_id from List Branches. Each call creates a separate order, so a retry creates a duplicate.',
     idempotent: false,

@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -71,7 +71,7 @@ export const newRecordTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Record',
   description: 'Triggers when a new record is created in a table.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new record is created in the selected Teable table. Polls on a schedule and emits each new record once, with its field values, ID, and creation time. Large backlogs are delivered across successive polls without loss; only in the extreme case of more than 25,000 records sharing one identical creation timestamp can records beyond that bound be skipped. Delivery is at-least-once: after a platform error during a poll, the next poll may deliver some records again rather than lose them.',
   },
@@ -118,7 +118,7 @@ export const newRecordTrigger = createTrigger({
   },
 });
 
-type TeableTriggerAuth = AppConnectionValueForAuthProperty<(typeof TeableAuth)[number]>;
+type TeableTriggerAuth = CredentialValueForAuthProperty<(typeof TeableAuth)[number]>;
 
 type Props = {
   base_id: string;

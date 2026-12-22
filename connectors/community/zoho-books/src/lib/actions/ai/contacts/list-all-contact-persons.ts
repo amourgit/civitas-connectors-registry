@@ -16,7 +16,7 @@ export const listAllContactPersonsAction = createAction({
   description: 'Lists contact persons across all contacts in a Zoho Books organization.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists contact persons of every contact in the organization, with their contact_person_id and contact_id. Use List Contact Persons instead for the persons of one contact. Returns one page; page_context.has_more_page tells whether to fetch the next page.',
     idempotent: true,

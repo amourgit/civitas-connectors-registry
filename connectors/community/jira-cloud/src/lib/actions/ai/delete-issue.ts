@@ -12,7 +12,7 @@ export const deleteIssueAiAction = createAction({
 	displayName: 'Delete Issue',
 	description: 'Permanently deletes an issue.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently delete a Jira issue and, if requested, its subtasks. This cannot be undone, so confirm with the user first; to close an issue instead, use Transition Issue Status. Fails when the issue has subtasks and Delete Subtasks is off. Not idempotent: a retry returns not found.',
 		idempotent: false,

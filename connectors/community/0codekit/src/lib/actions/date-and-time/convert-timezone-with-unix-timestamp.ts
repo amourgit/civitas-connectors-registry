@@ -11,7 +11,7 @@ export const convertTimezoneWithUnixTimestampAction = createAction({
     displayName: 'Convert Between Timezones with Unix Timestamp',
     description: 'Show a Unix timestamp as a date and time in another time zone.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Convert a Unix timestamp in seconds into a formatted date and time in the destination time zone. Use "Convert Between Timezones with Date" when the input is a date written as text. Read-only and safe to retry.',
         idempotent: true,

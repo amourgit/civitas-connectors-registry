@@ -15,7 +15,7 @@ export const createRequestAction = createAction({
 	displayName: 'Create Request',
 	description: 'Creates a customer request in a service desk.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Create a customer request in a Jira Service Management service desk with a request type and that type\'s form fields. Use for a new ticket; to reply on an existing one use Add Comment. Each call creates a new request, so a retry duplicates it.',
 		idempotent: false,

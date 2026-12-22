@@ -17,7 +17,7 @@ export const shopifyAiUpdatePage = createAction({
   displayName: 'Update Online Store Page',
   description: 'Change a content page\'s title, body, handle, template or publish state.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates one online store content page and returns it. Only the fields you supply are sent; at least one is required. A new body replaces the whole body. is_published Yes makes the page visible on the storefront and No hides it. Repeating the same update leaves the same state. Needs the write_content access scope. To empty the page content, set clear_body instead of sending an empty body_html.',
     idempotent: true,

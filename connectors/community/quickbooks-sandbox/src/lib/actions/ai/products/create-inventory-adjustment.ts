@@ -13,7 +13,7 @@ export const createInventoryAdjustmentAction = createAction({
 	description: 'Adjusts the quantity on hand of inventory items.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Records a change in stock (shrinkage, damage, a count correction) for one or more Inventory items, booked against an adjustment account. Needs QuickBooks Plus or Advanced (US) with inventory tracking on; item ids come from List Items (Type = \'Inventory\') and the account id from List Accounts. Not idempotent: each call adjusts the quantity again.',
 		idempotent: false,

@@ -16,7 +16,7 @@ export const updateMember = createAction({
   displayName: 'Update Member',
   description: 'Update a member',
   audience: 'human',
-  aiMetadata: { description: 'Updates an existing Ghost member identified by member id, changing any supplied fields (email, name, note, newsletter subscriptions); omitted fields are left unchanged. Use to edit a known member. Requires the target member id. Idempotent: re-applying the same field values yields the same member state.', idempotent: true },
+  usageHints: { description: 'Updates an existing Ghost member identified by member id, changing any supplied fields (email, name, note, newsletter subscriptions); omitted fields are left unchanged. Use to edit a known member. Requires the target member id. Idempotent: re-applying the same field values yields the same member state.', idempotent: true },
   auth: ghostAuth,
   propertyGroups: [
     {

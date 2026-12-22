@@ -13,7 +13,7 @@ export const mailjetGetCampaignOverviewAction = createAction({
 	description: 'Gets the overview of one campaign.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets the overview (subject, status, key counts) of one campaign, draft or A/B test, by the IDType and ID pair from List Campaign Overviews.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const createSalesInvoiceAction = createAction({
   displayName: 'Create Sales Invoice',
   description: 'Creates a new sales invoice in Sage Accounting.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new sales invoice billed to a customer, with one or more ledger account lines. Each call creates a new invoice, so retries duplicate.',
     idempotent: false,

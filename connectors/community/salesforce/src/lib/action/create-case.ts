@@ -11,7 +11,7 @@ export const createCase = createAction({
     displayName: 'Create Case',
     description: 'Creates a case for a customer issue.',
     audience: 'both',
-    aiMetadata: { description: 'Create a new support Case (customer issue/problem) with a required Subject and optional status, priority, origin, and links to an Account or Contact. Not idempotent — each call opens a separate Case, so guard against duplicate submissions.', idempotent: false },
+    usageHints: { description: 'Create a new support Case (customer issue/problem) with a required Subject and optional status, priority, origin, and links to an Account or Contact. Not idempotent — each call opens a separate Case, so guard against duplicate submissions.', idempotent: false },
     outputSchema: sobjectCreateResponseOutputSchema,
     propertyGroups: [
         { key: 'case', display: 'section', label: 'Case', icon: 'text', props: ['Subject', 'Description'] },

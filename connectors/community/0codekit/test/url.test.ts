@@ -54,8 +54,8 @@ describe('url metadata', () => {
         expect(action.displayName).toBe(displayName);
         expect(action.classification).toBe(classification);
         expect(action.audience).toBe('both');
-        expect(action.aiMetadata?.idempotent).toBe(idempotent);
-        expect(action.aiMetadata?.description?.length).toBeGreaterThan(20);
+        expect(action.usageHints?.idempotent).toBe(idempotent);
+        expect(action.usageHints?.description?.length).toBeGreaterThan(20);
     });
 });
 
@@ -210,5 +210,5 @@ type MetadataAction = {
     displayName: string;
     classification?: string;
     audience?: string;
-    aiMetadata?: { description?: string; idempotent?: boolean };
+    usageHints?: { description?: string; idempotent?: boolean };
 };

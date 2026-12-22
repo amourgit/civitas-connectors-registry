@@ -12,7 +12,7 @@ export const calcomDeleteEventType = createAction({
   description: 'Permanently delete a Cal.com event type by id.',
   audience: 'ai',
   outputSchema: deleteEventTypeActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes an event type by id. Existing bookings for it are unaffected, but no new bookings can be made against it afterward. Not idempotent: a repeat call on the same id fails because it is already gone.',
     idempotent: false,

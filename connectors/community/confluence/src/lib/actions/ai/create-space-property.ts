@@ -13,7 +13,7 @@ export const createSpacePropertyAction = createAction({
 	description: 'Stores a new content property on a space.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Stores a new content property (a key with a JSON value) on a Confluence space. Fails if the key already exists there; use Update Space Property to change it. Not idempotent.',
 		idempotent: false,

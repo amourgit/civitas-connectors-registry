@@ -12,7 +12,7 @@ export const getTransaction = createAction({
   displayName: 'Get Transaction',
   description: 'Gets the delivery status of a transactional email.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the processing and engagement status of a Tarvent transactional email by the transaction ID returned from Send A Transactional Email: one record per recipient with status, error, bounce category, open and click counts. Returns found=false with no items when the ID is unknown. Read-only.',
     idempotent: true,

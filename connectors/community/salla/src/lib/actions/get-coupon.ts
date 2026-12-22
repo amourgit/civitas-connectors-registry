@@ -11,7 +11,7 @@ export const getCouponAction = createAction({
   displayName: 'Get Coupon',
   description: 'Gets one coupon by ID, with how many times it was used if you want that. The Salla app needs the Marketing scope.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Salla coupon by numeric coupon ID (for example 1622617640, not the code customers type), with its discount, dates, limits and rules, plus times used, customers and sales when Include Usage Statistics is on. Use Find Coupons or List Coupons to look a coupon up by its code first. Read-only and safe to retry; needs the Marketing scope.',
     idempotent: true,

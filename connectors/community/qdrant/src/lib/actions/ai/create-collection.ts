@@ -13,7 +13,7 @@ export const createCollectionAction = createAction({
 	description: 'Creates a collection.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Create a collection with either one unnamed dense vector (Vector Size and Distance) or several named vectors, plus optional sparse vectors. Fails if the name already exists (check with Collection Exists). Points written later must use exactly these vector sizes and names.',
 		idempotent: false,

@@ -13,7 +13,7 @@ export const getAppValuesAction = createAction({
   description: 'Gets the distinct creators, tags and field values used by items in an app.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the distinct values used across an app's items: creators, creation clients, tags, and the options or min/max of its state, member, app, contact, number, progress, calculation and question fields. Podio marks this endpoint deprecated. The app id comes from List Apps in Space or Get App.",
     idempotent: true,

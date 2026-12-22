@@ -1,9 +1,9 @@
 import { HttpError, HttpRequest, httpClient } from '@civitas/connector-common'
-import { AppConnectionType } from '@civitas/connector-sdk'
+import { CredentialType } from '@civitas/connector-sdk'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { newEventMatchingSearch } from '../src/lib/triggers/new-event-matching-search'
 
-const OAUTH = { type: AppConnectionType.OAUTH2, access_token: 'token-123', data: {} }
+const OAUTH = { type: CredentialType.OAUTH2, access_token: 'token-123', data: {} }
 const MIN = 60_000
 const DAY = 24 * 60 * MIN
 const BASE = 'https://www.googleapis.com/calendar/v3/calendars/team%40example.com/events'

@@ -10,7 +10,7 @@ export const shopifyAiDeleteSavedSearch = createAction({
   displayName: 'Delete Saved Search',
   description: 'Delete a saved admin search (a saved filter view).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one saved search: a named filter view that staff saved in the Shopify admin (for example "Unfulfilled orders over $100" on the orders list). Staff lose that view for everyone; the records it matched are not touched. Get the id from list_saved_searches (id), choosing the resource_type the search belongs to. Needs the write access scope of the resource the search belongs to (for example write_orders for an order search). A repeat call fails because the search is gone.',
     idempotent: false,

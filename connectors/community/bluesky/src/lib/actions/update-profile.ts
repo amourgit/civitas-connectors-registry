@@ -17,7 +17,7 @@ export const updateProfile = createAction({
   description: 'Change your display name, bio or avatar',
   audience: 'both',
   outputSchema: updateProfileOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates the connected Bluesky account\'s own profile: display name (max 64 characters), bio (max 256) and avatar image URL. Fields left empty keep their current value, every other profile field (banner, pinned post, existing avatar) is kept as it is, and the Clear options blank a field. Idempotent: the same input leaves the profile in the same state.',
     idempotent: true,

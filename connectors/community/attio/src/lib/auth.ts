@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 const markdownDescription = `
 To use Attio, you need to generate an Access Token:
@@ -10,7 +10,7 @@ To use Attio, you need to generate an Access Token:
 6. Copy the generated Access Token.
 `;
 
-export const attioAuth = PieceAuth.SecretText({
+export const attioAuth = ConnectorAuth.SecretText({
 	displayName: 'Access Token',
 	description: markdownDescription,
 	required: true,

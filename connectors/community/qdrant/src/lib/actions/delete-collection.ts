@@ -13,7 +13,7 @@ export const deleteCollection = createAction({
   displayName: 'Delete Collection',
   description: 'Delete a collection of your database',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently delete an entire Qdrant collection, including all of its points, identified by collection name. Use to tear down a vector store. Idempotent: re-running once the collection is gone leaves the same end state.',
     idempotent: true,

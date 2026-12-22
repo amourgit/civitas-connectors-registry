@@ -13,7 +13,7 @@ export const mauticUpdateFieldAction = createAction({
 	description: 'Updates fields of a Mautic field.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates an existing contact or company field. The type of an existing field cannot change. Needs an administrator account. Only the fields given are changed.',
 		idempotent: true,

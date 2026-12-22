@@ -9,7 +9,7 @@ export const listCustomers = createAction({
   displayName: 'List Customers',
   description: 'Retrieve a paginated list of customers from your Lemon Squeezy store.',
   audience: 'both',
-  aiMetadata: { description: 'List customers from Lemon Squeezy, optionally narrowed by store (empty store spans all stores) and email address, with page-based pagination. Use to look up a customer by email or enumerate the customer base. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'List customers from Lemon Squeezy, optionally narrowed by store (empty store spans all stores) and email address, with page-based pagination. Use to look up a customer by email or enumerate the customer base. Read-only and idempotent.', idempotent: true },
   auth: lemonSqueezyAuth,
   outputSchema: rawSchemas.customers,
   props: {

@@ -16,7 +16,7 @@ export const sheetsUpdateValues = createAction({
 	displayName: 'Write Cell Range',
 	description: 'Write a 2D array of values into a worksheet at a specific A1 range.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Writes a 2D array of values into a worksheet at a specific A1 range, overwriting whatever is there. Use when you have explicit coordinates and a rectangular block of values; to update a row by its header-mapped fields use sheets_update_row, and to append rather than overwrite use sheets_append_values. The values array shape must match the target range. Safe to retry — re-writing the same range is a no-op.',
 		idempotent: true,

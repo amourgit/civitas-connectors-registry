@@ -13,7 +13,7 @@ export const deleteEmployeeAction = createAction({
 	description: 'Deletes an employee from a Zoho Invoice organization.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes an employee record. Use List Employees to find the ID. Needs the Admin role. Cannot be undone.',
 		idempotent: false,

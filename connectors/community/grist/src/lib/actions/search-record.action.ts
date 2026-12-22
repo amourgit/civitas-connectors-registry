@@ -2,7 +2,7 @@ import { gristAuth } from '../..';
 import {
   createAction,
   DropdownOption,
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
   Property,
 } from '@civitas/connector-sdk';
 import { commonProps } from '../common/props';
@@ -19,7 +19,7 @@ export const gristSearchRecordAction = createAction({
   displayName: 'Find Records',
   description: 'Finds records whose column exactly matches a value.',
   audience: 'human',
-  aiMetadata: { description: 'Looks up records in a Grist table by filtering one chosen column against a value. Use it to find rows before reading or updating them; the match is case-sensitive, exact, and only works on Text-type columns. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Looks up records in a Grist table by filtering one chosen column against a value. Use it to find rows before reading or updating them; the match is case-sensitive, exact, and only works on Text-type columns. Read-only and idempotent.', idempotent: true },
   propertyGroups: [
     {
       key: 'location',

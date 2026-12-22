@@ -10,7 +10,7 @@ export const getUserAction = createAction({
 	description: 'Gets a Hacker News user profile by username.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetches a Hacker News user profile: karma, about text, signup date and their most recent submission ids (up to 100, newest first, with the full count). Usernames are case-sensitive and come from the author field of an item. Only users with public activity exist.',
 		idempotent: true,

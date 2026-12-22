@@ -13,7 +13,7 @@ export const setInvoiceTemplateAction = createAction({
 	description: 'Changes the PDF template of an invoice.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes which PDF template an invoice is rendered with. Use List Invoices for the invoice ID and List Invoice Templates for the template ID.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const mauticUpdateRoleAction = createAction({
 	description: 'Updates fields of a Mautic role.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates an existing role; Permissions, when given, replace the existing ones. Needs an administrator account. Only the fields given are changed.',
 		idempotent: true,

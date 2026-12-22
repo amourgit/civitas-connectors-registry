@@ -10,7 +10,7 @@ export const getInboxAiAction = createAction({
 	displayName: 'Get Inbox',
 	description: 'Get one inbox with its extraction schema.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one Airparser inbox by Inbox ID, including its parsing engine and current extraction schema (the fields Airparser extracts). Use it to learn which fields parsed documents will contain. Read-only.',
 		idempotent: true,

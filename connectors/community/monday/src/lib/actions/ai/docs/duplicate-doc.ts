@@ -12,7 +12,7 @@ export const duplicateDocAction = createAction({
   displayName: 'Duplicate Doc',
   description: 'Creates a copy of a monday doc.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create an exact copy of an existing monday.com doc, with its content and optionally its updates, and return the new doc ID. Use to start from an existing doc as a template. Each call creates another copy.',
     idempotent: false,

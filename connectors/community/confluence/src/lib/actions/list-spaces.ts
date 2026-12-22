@@ -11,7 +11,7 @@ export const listSpacesAction = createAction({
 	displayName: 'List Spaces',
 	description: 'Lists all spaces the authenticated user can access.',
 	audience: 'human',
-	aiMetadata: { description: 'Lists the Confluence spaces the authenticated user can access (paginated through all results), optionally filtered by space type (global, personal, collaboration, knowledge base) and status (current or archived). Use to discover available spaces or resolve a space to its ID. Read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'Lists the Confluence spaces the authenticated user can access (paginated through all results), optionally filtered by space type (global, personal, collaboration, knowledge base) and status (current or archived). Use to discover available spaces or resolve a space to its ID. Read-only and idempotent.', idempotent: true },
 	propertyGroups: [
 		{ key: 'filters', display: 'section', label: 'Filters', icon: 'filter', props: ['type', 'status'] },
 	],

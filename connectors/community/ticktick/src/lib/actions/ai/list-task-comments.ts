@@ -12,7 +12,7 @@ export const listTaskCommentsAction = createAction({
 	description: 'Lists the comments on a task.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists a task\'s comments with their ids and text. Use to get the comment id for ticktick_delete_task_comment. Read-only.',
 		idempotent: true,

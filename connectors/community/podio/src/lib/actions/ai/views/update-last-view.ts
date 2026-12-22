@@ -12,7 +12,7 @@ export const updateLastViewAction = createAction({
   description: 'Sets the filters, sorting and layout of the connected user\'s last used view of an app.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the unsaved "last" view the connected user sees when opening a Podio app: filters, sorting, layout and field settings. It affects only this user; to save a shared view use Create View. Read it back with Get View and "last". The app id comes from List Apps or Get App.',
     idempotent: true,

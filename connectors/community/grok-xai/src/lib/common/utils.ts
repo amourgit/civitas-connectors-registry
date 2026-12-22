@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod, AuthenticationType } from '@civitas/connector-common';
 import { XAI_BASE_URL } from './constants';
 import { grokAuth } from './auth';
@@ -290,7 +290,7 @@ const handleXaiError = (error: any, operation: string): never => {
 };
 
 export const makeXaiRequest = async (
-  {secret_text}: AppConnectionValueForAuthProperty<typeof grokAuth>,
+  {secret_text}: CredentialValueForAuthProperty<typeof grokAuth>,
   requestBody: any,
   timeout: number,
   operation: string

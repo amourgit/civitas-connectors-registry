@@ -16,7 +16,7 @@ export const outlookCalendarCreateCalendarPermissionAction = createAction({
   description: 'Shares a calendar with someone or makes them a delegate.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Shares the signed-in user's calendar with another person (or makes them a delegate) at the given role, giving them access to its events. Calendar ID comes from List Calendars or Get Calendar; check which roles the person can get with Get Allowed Sharing Roles first. Delegate roles work only for people inside the same organization.",
     idempotent: false,

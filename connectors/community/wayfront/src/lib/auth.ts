@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { wayfrontApiClient } from './common';
 
-export const wayfrontAuth = PieceAuth.CustomAuth({
+export const wayfrontAuth = ConnectorAuth.CustomAuth({
   description: 'Provide your Wayfront workspace URL and bearer token.',
   props: {
     workspaceUrl: Property.ShortText({
@@ -9,7 +9,7 @@ export const wayfrontAuth = PieceAuth.CustomAuth({
       description: 'Your Wayfront workspace URL (e.g. example.wayfront.com)',
       required: true,
     }),
-    apiToken: PieceAuth.SecretText({
+    apiToken: ConnectorAuth.SecretText({
       displayName: 'API Token',
       description: 'Your Wayfront bearer token',
       required: true,

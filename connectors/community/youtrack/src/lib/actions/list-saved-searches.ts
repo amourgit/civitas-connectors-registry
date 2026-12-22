@@ -12,7 +12,7 @@ export const listSavedSearchesAction = createAction({
   displayName: 'List Saved Searches',
   description: 'Lists the saved searches you can see, with their queries.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List YouTrack saved searches visible to the token user, with ID, name, query text and owner. Pass a query to Search Issues to run it. Returns items plus hasMore. Read-only and idempotent.',
     idempotent: true,

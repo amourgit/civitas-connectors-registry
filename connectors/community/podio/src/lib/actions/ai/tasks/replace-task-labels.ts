@@ -12,7 +12,7 @@ export const replaceTaskLabelsAction = createAction({
   description: 'Sets the labels on a task, replacing the current ones.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces all of the connected user\'s labels on one Podio task with the given Label IDs and Label Names (a new name creates the label); set at least one, or set Remove All Labels to "true" alone. Label ids come from List Task Labels or Create Task Label. The task id comes from List Tasks, List Object Tasks or Create Task.',
     idempotent: true,

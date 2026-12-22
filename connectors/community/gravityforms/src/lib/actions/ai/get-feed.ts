@@ -14,7 +14,7 @@ export const getFeedAction = createAction({
   description: 'Gets one add-on feed with its settings.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Gets one add-on feed by id with its form_id, addon_slug, is_active and meta settings. Feed ids come from List Feeds.',
     idempotent: true,
   },

@@ -11,7 +11,7 @@ export const findDocumentAction = createAction({
   displayName: 'Find Document',
   description: 'Finds a document by ID.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets a PDFMonkey document picked in a dropdown, with its status, payload, generation logs and download URL. Read-only.',
     idempotent: true,

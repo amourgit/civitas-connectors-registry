@@ -13,7 +13,7 @@ export const newMentionTrigger = createTrigger({
   displayName: 'New Mention in Thread or Comment',
   description: 'Fires when chosen members or groups are mentioned in a thread or comment.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once when one of the chosen members or groups is @mentioned in a new thread or comment (optionally only in some channels). Returns which of the chosen members or groups were mentioned (read from the stored content, not the webhook), the author ID, and the thread and comment, re-read from Heartbeat.',
   },
   props: {

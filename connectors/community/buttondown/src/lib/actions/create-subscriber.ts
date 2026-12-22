@@ -16,7 +16,7 @@ export const createSubscriber = createAction({
   displayName: 'Create Subscriber',
   description: 'Create a new subscriber in Buttondown.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a subscriber to a Buttondown newsletter by email address, with optional tags, metadata, UTM attribution, and referral data. Use "regular" subscriber type to skip double opt-in. Not idempotent: each call creates a subscriber; control duplicate-email handling via collision behavior (default keeps the existing subscriber, or overwrite/merge tags).',
     idempotent: false,

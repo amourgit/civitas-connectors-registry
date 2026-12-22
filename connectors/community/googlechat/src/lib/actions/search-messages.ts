@@ -11,7 +11,7 @@ export const searchMessages = createAction({
   displayName: 'Search Messages',
   description: 'Search within Chat for messages matching keywords or filters.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists recent messages in a given Google Chat space and returns those whose text contains the supplied keyword (case-insensitive substring match), capped by an optional result limit. Use to find messages mentioning a term within one space; note it scans only the latest messages fetched, not the full space history. Read-only and idempotent.',
     idempotent: true,
   },

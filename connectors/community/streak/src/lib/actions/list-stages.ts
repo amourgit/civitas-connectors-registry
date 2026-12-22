@@ -12,7 +12,7 @@ export const listStagesAction = createAction({
   displayName: 'List Stages',
   description: 'List the stages of a pipeline.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the stages (columns such as Lead or Closed Won) of one Streak pipeline, returning each stage_key and name. Use to get the stage_key for Create Box or Update Box; requires a pipeline_key from List Pipelines. Read-only and idempotent.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const asanaListTeamMembershipsAction = createAction({
   displayName: 'List Team Memberships',
   description: 'List the members of an Asana team, or the team memberships of a user.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists team memberships with is_admin, is_guest and is_limited_access flags. Set Team GID for everyone in one team, or User together with Workspace GID for every team membership of that user. Use it to check who administers a team before changing it. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

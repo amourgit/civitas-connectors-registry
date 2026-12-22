@@ -9,7 +9,7 @@ export const deleteContacts = createAction({
   auth: krispcallAuth,
   description: 'Delete contacts from your KrispCall account by phone number.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete one or more contacts from the connected KrispCall account, given a list of contacts to remove. Use when an agent needs to clean up or remove KrispCall contacts. Idempotent in effect — re-running after the contacts are gone leaves the account in the same state.',
     idempotent: true,

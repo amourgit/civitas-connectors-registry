@@ -11,7 +11,7 @@ export const asanaApproveAccessRequestAction = createAction({
   displayName: 'Approve Access Request',
   description: 'Approve a pending request to access an Asana project or portfolio.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Approves one pending access request, which gives the requester editor access to the project or portfolio (approving a request made by the connected user themself sets their own membership to editor, so they may lose admin rights such as deleting the project). Only people who can manage the target\'s members can approve. Find request gids with List Access Requests; use Reject Access Request to decline. Not idempotent: a request that was already handled cannot be approved again.',
     idempotent: false,

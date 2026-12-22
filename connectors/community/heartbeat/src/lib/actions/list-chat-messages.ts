@@ -12,7 +12,7 @@ export const listChatMessagesAction = createAction({
   displayName: 'List Channel Chat Messages',
   description: 'Lists messages in a chat channel, newest first, one page at a time.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists messages in a chat channel, newest first, with sender ID, HTML content, attachments and time. Use to read recent chat; pass nextCursor as Starting After for older messages while hasMore is true. Read-only and idempotent.',
     idempotent: true,
   },

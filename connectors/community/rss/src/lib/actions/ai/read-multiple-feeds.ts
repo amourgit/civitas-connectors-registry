@@ -1,18 +1,18 @@
-import { createAction, PieceAuth, tryCatch } from '@civitas/connector-sdk';
+import { createAction, ConnectorAuth, tryCatch } from '@civitas/connector-sdk';
 
 import { rssFeedClient } from '../../common/feed-client';
 import { feedItemFilters, rssFeedUrls } from '../../common/props';
 import { rssReadMultipleFeedsOutputSchema } from '../../output-schemas';
 
 export const rssReadMultipleFeedsAction = createAction({
-	auth: PieceAuth.None(),
+	auth: ConnectorAuth.None(),
 	name: 'rss_read_multiple_feeds',
 	outputSchema: rssReadMultipleFeedsOutputSchema,
 	displayName: 'Read Multiple Feeds',
 	description: 'Gets the latest items from several feeds as one list, newest first.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetches up to 20 RSS, RDF or Atom feeds in parallel and merges their items into one list, newest first, each tagged with the feed it came from; filters by publish date or keyword apply after merging, and the limit applies to the merged list. A feed that fails to load is skipped and listed under failed; the action only errors when every feed fails. Use RSS: Read Feed for a single feed.',
 		idempotent: true,

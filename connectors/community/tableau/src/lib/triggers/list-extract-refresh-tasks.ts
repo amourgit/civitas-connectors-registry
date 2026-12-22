@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy, PiecePropValueSchema, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, ConnectorPropValueSchema, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { tableauAuth } from '../auth';
 import { getAuthToken, buildTableauUrl, getTableauHeaders } from '../common';
@@ -10,7 +10,7 @@ function ensureString(body: any): string {
   return String(body);
 }
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof tableauAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof tableauAuth>, Record<string, never>> = {
   strategy: DedupeStrategy.LAST_ITEM,
   items: async ({ auth }) => {
     const tableauAuth = auth.props;
@@ -105,7 +105,7 @@ export const listExtractRefreshTasksTrigger = createTrigger({
   name: 'list_extract_refresh_tasks',
   displayName: 'List Extract Refresh Tasks',
   description: 'Lists extract refresh tasks for the site',
-  aiMetadata: {
+  usageHints: {
     description: 'Polls the configured extract refresh tasks on the Tableau site and fires for each newly seen task, surfacing its schedule and the workbook or datasource it targets. Use to detect when a new extract refresh task is added to the site.',
   },
   auth: tableauAuth,

@@ -13,7 +13,7 @@ export const getItemRevisionDifferenceAction = createAction({
   description: 'Lists the field values that changed between two revisions of an item.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists each field whose values differ between two revisions of an item, with its values at both revisions. Revision numbers come from Get Item Revisions; the item id from Filter Items or Get Item.',
     idempotent: true,

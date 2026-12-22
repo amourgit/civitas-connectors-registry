@@ -12,7 +12,7 @@ export const updateDatabaseAction = createAction({
   description: "Update a connected database's settings.",
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you set on a connected database: display name, description, caveats, auto-run and cache settings. Connection credentials are not changed. Needs an admin key.',
     idempotent: true,

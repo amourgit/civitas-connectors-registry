@@ -22,7 +22,7 @@ export const telegramGetFileAction = createAction({
   classification: 'READ',
   description: 'Get file details and, optionally, its content.',
   audience: 'human',
-  aiMetadata: { description: 'Resolves a Telegram file_id to its file metadata, and optionally downloads the file content as base64 when download is enabled. Use to retrieve files attached to messages the bot received. Idempotent: read/download with no side effects.', idempotent: true },
+  usageHints: { description: 'Resolves a Telegram file_id to its file metadata, and optionally downloads the file content as base64 when download is enabled. Use to retrieve files attached to messages the bot received. Idempotent: read/download with no side effects.', idempotent: true },
   displayName: 'Get File',
   props: {
     file_id: Property.ShortText({

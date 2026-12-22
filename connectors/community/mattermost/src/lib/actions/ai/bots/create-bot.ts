@@ -12,7 +12,7 @@ export const createBotAction = createAction({
   description: 'Creates a bot account.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new bot account owned by the connected user. Needs bot account creation enabled on the server and a connection that is not itself a bot. Not idempotent: a taken username fails.',
     idempotent: false,

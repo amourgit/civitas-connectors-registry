@@ -14,7 +14,7 @@ export const biginCreateEventAi = createAction({
   description: 'Create a new event in Bigin.',
   audience: 'ai',
   outputSchema: biginOutputSchemas.aiCreateResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a calendar event in Bigin, optionally linked to a contact, company or deal and with contact participants. Title, Start and End are required. Not idempotent: each call creates a new event. Returns the new id and the saved record.',
     idempotent: false,

@@ -14,7 +14,7 @@ export const mauticCheckUserPermissionsAction = createAction({
 	description: 'Checks whether a Mautic user has given permissions.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Checks permission strings for a user and returns true or false for each, e.g. "email:emails:send". Read-only.',
 		idempotent: true,

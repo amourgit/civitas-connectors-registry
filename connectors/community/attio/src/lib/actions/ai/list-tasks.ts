@@ -13,7 +13,7 @@ export const attioListTasksAction = createAction({
 	description: 'Lists tasks, with optional filters.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists tasks, optionally filtered by linked record, assignee or completion, and sorted by creation or completion date.',
 		idempotent: true,
 	},

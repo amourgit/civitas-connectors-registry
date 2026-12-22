@@ -1,20 +1,19 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { newFormResult } from './lib/triggers/new-form-result';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const formsiteAuth = PieceAuth.SecretText({
+export const formsiteAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Formsite API Key',
   required: true,
 });
 
-export const formsite = createPiece({
+export const formsite = createConnector({
   displayName: 'Formsite',
-  auth: PieceAuth.None(),
+  auth: ConnectorAuth.None(),
   description:
     'Formsite is an online form builder that allows you to create forms and surveys easily.',
-  categories: [PieceCategory.SALES_AND_CRM],
-  minimumSupportedRelease: '0.36.1',
+  categories: [ConnectorCategory.SALES_AND_CRM],
   logoUrl: 'https://cdn.activepieces.com/pieces/formsite.png',
   authors: ['sanket-a11y'],
   actions: [],

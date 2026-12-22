@@ -13,7 +13,7 @@ export const createRecordAction = createAction({
 	description: 'Creates one record of any object.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Creates one record (a person, company, opportunity, task, note or custom object record) from a JSON object of field values. Use Get Object first to learn the field names. Not idempotent: each call inserts a new record unless Upsert is on, in which case a record matching a unique field (such as a person's email or a company's domain) is updated instead.",
 		idempotent: false,

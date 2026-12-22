@@ -13,7 +13,7 @@ export const getOrganizationAction = createAction({
   description: 'Gets one organization by id.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one organization: name, url, status, type, user limit, domains and the user\'s role in it. The organization id comes from List Organizations; use Get Organization by URL when only its url is known.',
     idempotent: true,

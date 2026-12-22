@@ -11,7 +11,7 @@ export const completeTaskAction = createAction({
 	displayName: 'Complete Task',
 	description: 'Marks a task as completed.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Marks a TickTick task as completed, identified by its list (project) ID and task ID. Use to close out a task. Idempotent: completing an already-completed task leaves it completed with no further effect.',
 		idempotent: true,

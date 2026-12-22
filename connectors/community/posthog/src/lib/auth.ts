@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { PostHogApiError, posthogClient } from './common/client';
 
-export const posthogAuth = PieceAuth.CustomAuth({
+export const posthogAuth = ConnectorAuth.CustomAuth({
   description: `Connect your PostHog account.
 
 **Personal API Key**: Go to PostHog → Settings → Personal API Keys → Create personal API key.
@@ -20,7 +20,7 @@ export const posthogAuth = PieceAuth.CustomAuth({
 - Self-hosted: same as your API Host`,
   required: true,
   props: {
-    personal_api_key: PieceAuth.SecretText({
+    personal_api_key: ConnectorAuth.SecretText({
       displayName: 'Personal API Key',
       description: 'Your PostHog personal API key',
       required: true,

@@ -13,7 +13,7 @@ export const upsertRecordAction = createAction({
   displayName: 'Create or Update Record',
   description: 'Updates the record that matches on the duplicate-check fields, or creates it if none matches.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Inserts or updates one Zoho CRM record, matching an existing record on duplicate-check fields (Zoho default: Email for Leads/Contacts, Account_Name for Accounts, Deal_Name for Deals). Use for find-or-create without search. Not idempotent: when the data has no value for a duplicate-check field, every call inserts a new record.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const youtubeDeletePlaylistAction = createAction({
   displayName: 'Delete Playlist',
   description: 'Permanently delete a playlist owned by the connected account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a playlist owned by the authenticated channel via playlists.delete. Use Remove Video From Playlist when only one entry should go; this removes the whole playlist and cannot be undone. A repeated call fails because the playlist no longer exists.',
     idempotent: false,

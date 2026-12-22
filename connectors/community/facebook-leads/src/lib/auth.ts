@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 import { facebookLeadsApi } from './common/api';
 
-export const facebookLeadsAuth = PieceAuth.OAuth2({
+export const facebookLeadsAuth = ConnectorAuth.OAuth2({
 	description: '',
 	authUrl: 'https://graph.facebook.com/oauth/authorize',
 	tokenUrl: 'https://graph.facebook.com/oauth/access_token',

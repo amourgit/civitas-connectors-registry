@@ -11,7 +11,7 @@ export const changeSubscriptionPlan = createAction({
   description: 'Move a subscription to another variant (plan). This can charge the customer.',
   audience: 'human',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves a Lemon Squeezy subscription to another variant (plan) by subscription ID and variant ID. Can charge the customer: prorated by default, immediately if requested. Repeating the same change leaves the subscription unchanged.',
     idempotent: true,

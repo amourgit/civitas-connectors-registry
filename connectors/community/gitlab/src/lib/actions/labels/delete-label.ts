@@ -12,7 +12,7 @@ export const deleteLabelAction = createAction({
   description: 'Permanently deletes a project label.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a GitLab project label and removes it from every issue and merge request that has it; it cannot be restored. A second call fails with not found. Group labels cannot be deleted here.',
     idempotent: false,
   },

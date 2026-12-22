@@ -122,7 +122,7 @@ export const newAltTextGeneratedTrigger = createTrigger({
   displayName: 'New Alt Text Generated',
   classification: 'READ',
   description: 'Triggers when alt text is generated for a new image in your AltTextify account.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each new image record created in the AltTextify account, from this piece, the AltTextify app or any other API client. Polls the image list and emits the image with its asset_id, alt_text and created_at. Emits at most 100 images per poll, oldest first within the poll; the rest follow on the next polls. A large backlog is read over several polls without skipping images; above 20,000 new images some may be delivered twice.',
   },
@@ -139,7 +139,7 @@ export const newAltTextGeneratedTrigger = createTrigger({
     status: null,
   },
   async onEnable(context) {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       const existing = await context.store.get<PollState>(STATE_KEY);
       if (existing) return;
     }

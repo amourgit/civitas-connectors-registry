@@ -12,7 +12,7 @@ export const getListViewRecords = createAction({
 	displayName: 'Get List View Records',
 	description: 'Get the rows a list view shows, with its columns.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the records of one list view (ids from List List Views) as flat rows keyed by the list view\'s columns, exactly as a user sees them. Use it to reuse a saved filter; for custom filtering write a SOQL query instead. Page with Offset; Limit defaults to 50, max 200. Read-only; safe to retry.',
 		idempotent: true,

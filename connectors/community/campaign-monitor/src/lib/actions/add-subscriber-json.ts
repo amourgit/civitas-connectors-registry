@@ -17,7 +17,7 @@ export const addSubscriberJsonAction = createAction({
   description: 'Adds a subscriber to a list, with custom fields as JSON.',
   outputSchema: subscriptionResultOutputSchema,
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a subscriber (by email) to a Campaign Monitor list given its list ID, optionally setting name, phone, tracking/SMS consent and custom fields passed as a JSON object keyed by field name (spaces are ignored, so "Favorite Color" maps to [FavoriteColor]), e.g. {"Company":"Acme","Age":30}; use an array value for multi-select fields and YYYY-MM-DD for dates. Empty values are skipped. Use List Lists to find the list ID. Enable Resubscribe to re-add someone who previously unsubscribed. Not idempotent: each call posts a new subscription and may overwrite or re-add the contact.',
     idempotent: false,

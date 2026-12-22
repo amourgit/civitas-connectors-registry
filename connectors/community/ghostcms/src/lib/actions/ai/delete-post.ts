@@ -13,7 +13,7 @@ export const ghostDeletePost = createAction({
   displayName: 'Delete Post',
   description: 'Permanently delete a post.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a post by ID; it cannot be restored. Prefer Unpublish Post to take a post off the site. A retry fails with not found.',
     idempotent: false,

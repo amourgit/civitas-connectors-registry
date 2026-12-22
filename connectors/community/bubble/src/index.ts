@@ -1,10 +1,10 @@
 import {
-  createPiece,
-  PieceAuth,
+  createConnector,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { bubbleCreateThingAction } from './lib/actions/create-thing';
 import { bubbleDeleteThingAction } from './lib/actions/delete-thing';
 import { bubbleGetThingAction } from './lib/actions/get-thing';
@@ -12,14 +12,13 @@ import { bubbleListThingsAction } from './lib/actions/list-things';
 import { bubbleUpdateThingAction } from './lib/actions/update-thing';
 import { bubbleAuth } from './lib/auth';
 
-export const bubble = createPiece({
+export const bubble = createConnector({
   displayName: 'Bubble',
   description: 'No-code platform for web and mobile apps',
 
-  auth: PieceAuth.None(),
-  minimumSupportedRelease: '0.30.0',
+  auth: ConnectorAuth.None(),
   logoUrl: 'https://cdn.activepieces.com/pieces/bubble.png',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   authors: ["TaskMagicKyle","kishanprmr","abuaboud"],
   actions: [
     bubbleCreateThingAction,

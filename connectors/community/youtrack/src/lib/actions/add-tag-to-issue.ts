@@ -13,7 +13,7 @@ export const addTagToIssueAction = createAction({
   displayName: 'Add Tag to Issue',
   description: 'Adds an existing tag to an issue.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Attach an existing tag to an issue, given the issue ID and the tag ID (from List Tags); the tag must already exist (use Create Tag first if needed). Idempotent: adding a tag already present leaves the issue unchanged.',
     idempotent: true,

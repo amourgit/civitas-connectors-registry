@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { HttpError, HttpMethod, httpClient } from '@civitas/connector-common';
 import {
   Action,
-  AppConnectionType,
+  CredentialType,
   createMockActionContext,
   InputPropertyMap,
   StaticPropsValue,
@@ -25,7 +25,7 @@ const REVISION = 'rev-read-1';
 const PINNED = { requiredRevisionId: REVISION };
 
 const AUTH: GoogleSlidesAuthValue = {
-  type: AppConnectionType.OAUTH2,
+  type: CredentialType.OAUTH2,
   access_token: 'test-token',
   client_id: 'client',
   client_secret: 'secret',

@@ -11,7 +11,7 @@ export const updateLeadAction = createAction({
   displayName: 'Update Lead',
   description: 'Updates an existing lead.',
   audience: 'both',
-  aiMetadata: { description: 'Updates an existing Kommo CRM lead (deal) identified by lead ID, changing only the supplied fields (name, price, pipeline/status, responsible user, loss reason) and adding or removing tags. Use to move a lead through its pipeline or amend its details; resolve the lead ID first via Find Lead if unknown. Idempotent — repeating the same update yields the same lead state.', idempotent: true },
+  usageHints: { description: 'Updates an existing Kommo CRM lead (deal) identified by lead ID, changing only the supplied fields (name, price, pipeline/status, responsible user, loss reason) and adding or removing tags. Use to move a lead through its pipeline or amend its details; resolve the lead ID first via Find Lead if unknown. Idempotent — repeating the same update yields the same lead state.', idempotent: true },
   props: {
     leadId: leadDropdown,
     changes_info: Property.MarkDown({

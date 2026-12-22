@@ -12,7 +12,7 @@ export const aiListDepartments = createAction({
   audience: 'ai',
   classification: 'SEARCH',
   outputSchema: freshserviceSchemas.departmentList,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Freshservice departments one page at a time. Use it to discover department ids for tickets, changes and requesters. Continue with page while has_more is true. Read-only and idempotent.',
     idempotent: true,

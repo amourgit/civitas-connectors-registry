@@ -23,7 +23,7 @@ export const listReceivedEmails = createAction({
   outputSchema: listReceivedEmailsOutputSchema,
   description: 'Retrieve emails received on an inbound domain',
   audience: 'ai',
-  aiMetadata: { description: 'Retrieves inbound emails received on a domain configured for receiving, including sender, recipients, and subject. Use this to check for and process incoming mail. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Retrieves inbound emails received on a domain configured for receiving, including sender, recipients, and subject. Use this to check for and process incoming mail. Read-only and idempotent.', idempotent: true },
   props: {},
   async run({ auth }) {
     const response = await resendClient.sendRequest<{ data: ReceivedEmailRecord[] }>({ auth: auth.secret_text, method: HttpMethod.GET, path: '/emails/receiving' });

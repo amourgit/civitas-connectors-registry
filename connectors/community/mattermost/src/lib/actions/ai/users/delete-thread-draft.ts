@@ -13,7 +13,7 @@ export const deleteThreadDraftAction = createAction({
   description: 'Deletes a user\'s draft reply in a thread.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a user\'s unsent draft reply in one thread for good; pass "me" for the connected account. Thread ID is the root_id of the draft from List Drafts. For a channel draft use Delete Draft.',
     idempotent: false,

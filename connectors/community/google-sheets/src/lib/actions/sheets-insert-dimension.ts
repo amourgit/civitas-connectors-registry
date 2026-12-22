@@ -10,7 +10,7 @@ export const sheetsInsertDimension = createAction({
 	displayName: 'Insert Rows/Columns',
 	description: 'Insert blank rows or columns at a position, shifting existing data.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Inserts blank rows or columns at a position, shifting existing data. Use to make space mid-sheet; to add a column WITH a header name use sheets_add_column, and to append at the end use sheets_append_dimension. Indices are 0-based half-open. Not idempotent — each call inserts more.',
 		idempotent: false,

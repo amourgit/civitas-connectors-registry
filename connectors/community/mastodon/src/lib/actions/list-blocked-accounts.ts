@@ -11,7 +11,7 @@ export const listBlockedAccounts = createAction({
   displayName: 'List Blocked Accounts',
   description: 'List the accounts you have blocked.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of accounts blocked by the connected account, with Link-header cursors for further pages. Read-only and safe to retry.',
     idempotent: true,

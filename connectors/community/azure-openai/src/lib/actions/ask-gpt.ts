@@ -17,7 +17,7 @@ export const askGpt = createAction({
     classification: 'READ',
     displayName: 'Ask GPT',
     description: 'Send a question or instruction to Azure OpenAI and get a text reply.',
-    aiMetadata: { description: 'Sends a prompt to a chat model deployed on your own Azure OpenAI resource and returns the generated answer text; leave the memory key empty for a stateless one-off question, or set one to share a conversation history across runs and flows so follow-up turns keep context. Requires the Azure deployment name (your own deployment, not a public model id) and a max-tokens value, so pick this only when the workflow must run through Azure OpenAI rather than the vendor-hosted OpenAI, Anthropic, or Google Gemini pieces. Not idempotent: every call is a fresh non-deterministic billed completion, and it appends to the stored history whenever a memory key is set.', idempotent: false },
+    usageHints: { description: 'Sends a prompt to a chat model deployed on your own Azure OpenAI resource and returns the generated answer text; leave the memory key empty for a stateless one-off question, or set one to share a conversation history across runs and flows so follow-up turns keep context. Requires the Azure deployment name (your own deployment, not a public model id) and a max-tokens value, so pick this only when the workflow must run through Azure OpenAI rather than the vendor-hosted OpenAI, Anthropic, or Google Gemini pieces. Not idempotent: every call is a fresh non-deterministic billed completion, and it appends to the stored history whenever a memory key is set.', idempotent: false },
     props: {
         deploymentId: Property.ShortText({
             displayName: 'Deployment Name',
@@ -113,7 +113,7 @@ export const askGpt = createAction({
 
         let messageHistory: any[] = [];
         if (propsValue.memoryKey) {
-            const storedHistory = await store.get(propsValue.memoryKey, StoreScope.PROJECT);
+            const storedHistory = await store.get(propsValue.memoryKey, StoreScope.SHARED);
             messageHistory = Array.isArray(storedHistory) ? storedHistory.flatMap((item: unknown) => normalizeHistoryItem({ item })) : [];
         }
 
@@ -153,7 +153,7 @@ export const askGpt = createAction({
                     propsValue.maxTokens
                 );
             }
-            await store.put(propsValue.memoryKey, messageHistory, StoreScope.PROJECT);
+            await store.put(propsValue.memoryKey, messageHistory, StoreScope.SHARED);
         }
 
         return responseText;

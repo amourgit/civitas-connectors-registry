@@ -11,7 +11,7 @@ export const deleteSpaceSecret = createAction({
   displayName: 'Delete Space Secret',
   description: 'Delete a secret from a Hugging Face Space.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Permanently deletes a secret from a Space; the value cannot be recovered and code that reads it will stop working. Deleting a secret restarts the Space. Only delete secrets the user asked to remove. Do not blindly retry: the key is already gone after a success. Requires a write-role token.",
     idempotent: false,

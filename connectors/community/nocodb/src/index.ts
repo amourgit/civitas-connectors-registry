@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth, Property } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { createRecordAction } from './lib/actions/create-record';
 import { deleteRecordAction } from './lib/actions/delete-record';
 import { updateRecordAction } from './lib/actions/update-record';
@@ -18,10 +18,9 @@ import { getSharedViewGroupedDataAction } from './lib/actions/get-shared-view-gr
 import { uploadAttachmentByUrlAction } from './lib/actions/upload-attachment-by-url';
 import { nocodbAuth } from './lib/auth';
 
-export const nocodb = createPiece({
+export const nocodb = createConnector({
 	displayName: 'NocoDB',
 	auth: nocodbAuth,
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/nocodb.png',
 	authors: ['kishanprmr'],
 	actions: [

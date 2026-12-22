@@ -11,7 +11,7 @@ export const lockDeploy = createAction({
   displayName: 'Lock Deploy',
   description: 'Lock the published deploy so new builds stop replacing it.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Locks one Netlify deploy: the site keeps serving it and stops auto-publishing new production builds until Unlock Deploy is run. Use it to freeze the live version. Locking an already locked deploy changes nothing.',
     idempotent: true,
@@ -30,7 +30,7 @@ export const unlockDeploy = createAction({
   displayName: 'Unlock Deploy',
   description: 'Unlock a deploy so new builds are published automatically again.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Unlocks one Netlify deploy so the site auto-publishes new production builds again (the next successful build goes live). Unlocking a deploy that is not locked changes nothing.',
     idempotent: true,

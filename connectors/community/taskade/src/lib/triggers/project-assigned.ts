@@ -9,7 +9,7 @@ export const projectAssignedTrigger = createTrigger({
 	displayName: 'Project Assigned',
 	description: 'Fires when a project is assigned to someone.',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a Taskade project is assigned to someone, with the project, its workspace, who assigned it and the assignee. Deliveries are signature-checked. Taskade sends no delivery ID, so a delivery Taskade resends can run the flow again. Needs a Taskade Pro plan.',
 	},

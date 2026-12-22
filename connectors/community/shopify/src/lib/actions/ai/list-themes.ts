@@ -20,7 +20,7 @@ export const shopifyAiListThemes = createAction({
   displayName: 'List Themes',
   description: 'List the online store\'s themes, optionally by role or name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the online store\'s themes with name, role and processing state. The theme with role MAIN is the live theme shoppers see; UNPUBLISHED and DEVELOPMENT themes are drafts. Filter by roles and/or exact names. Paged: pass end_cursor back as the cursor while has_next_page is true. Needs the read_themes access scope. Read-only.',
     idempotent: true,

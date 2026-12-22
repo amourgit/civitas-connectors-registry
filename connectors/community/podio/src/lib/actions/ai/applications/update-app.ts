@@ -16,7 +16,7 @@ export const updateAppAction = createAction({
   description: 'Updates an app: its configuration, new or changed fields, and fields to delete.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a Podio app in one call: config keys you set are merged into the current configuration, Fields adds new fields or changes existing ones, and Fields to Delete removes fields (with their values when delete_values is true). Fields not listed are kept. For one field use Create App Field, Update App Field or Delete App Field. The app id comes from List Apps, List Apps in Space or Get App.',
     idempotent: false,

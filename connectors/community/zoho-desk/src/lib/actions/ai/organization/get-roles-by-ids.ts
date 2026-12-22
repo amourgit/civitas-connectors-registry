@@ -14,7 +14,7 @@ export const zohoDeskGetRolesByIdsAction = createAction({
 	description: 'Gets several roles by ID in one call.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Gets several roles by ID in one call (IDs from List Roles or an agent's roleId), each with its name and parent role.",
 		idempotent: true,

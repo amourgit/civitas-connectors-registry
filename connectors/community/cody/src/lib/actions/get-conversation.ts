@@ -9,7 +9,7 @@ export const getConversationAction = createAction({
     displayName: 'Get Conversation',
     description: 'Retrieve a single Cody conversation by its ID.',
     audience: 'ai',
-    aiMetadata: {
+    usageHints: {
         description:
             'Retrieves the details of a single Cody conversation by its ID. Use when you already have the conversation ID (from List Conversations or Create Conversation) and want its full detail; to search across many conversations use List Conversations instead. Optionally request includes (document_ids and/or messages) to embed the focus documents or message history. Read-only and safe to retry.',
         idempotent: true,

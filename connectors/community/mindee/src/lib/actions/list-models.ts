@@ -13,7 +13,7 @@ export const listModelsAction = createAction({
   description: 'Lists the models in your Mindee organization.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the Mindee models available to this API key, optionally filtered by name or model_type (extraction, classification, crop, ocr, split). Use it to find the model_id the run actions need. Read-only, free, safe to retry.',
     idempotent: true,

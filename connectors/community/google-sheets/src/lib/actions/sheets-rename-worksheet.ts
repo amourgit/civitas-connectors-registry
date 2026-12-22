@@ -10,7 +10,7 @@ export const sheetsRenameWorksheet = createAction({
 	displayName: 'Rename Worksheet',
 	description: 'Rename a specific worksheet.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes the title of an existing worksheet, identified by its numeric sheet id (resolve via sheets_get_spreadsheet). Use to relabel a tab. Safe to retry — re-applying the same name is a no-op.',
 		idempotent: true,

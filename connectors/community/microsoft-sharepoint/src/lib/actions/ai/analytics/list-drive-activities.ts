@@ -14,7 +14,7 @@ export const listDriveActivitiesAction = createAction({
   description: 'Lists recent activities in a SharePoint document library.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the recent activities (views, edits, deletes and more, with who and when) across a whole document library, one page at a time. Use List File Activities for one file or folder; List Site Drives or Get Site Default Drive returns the drive ID.',
     idempotent: true,

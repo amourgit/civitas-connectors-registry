@@ -13,7 +13,7 @@ export const senderListSegmentsAction = createAction({
 	description: 'Lists one page of segments.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists one page of segments (saved subscriber filters) with their ID, name, conditions and subscriber counts. Page through with Page and Limit using the returned meta.',
 		idempotent: true,

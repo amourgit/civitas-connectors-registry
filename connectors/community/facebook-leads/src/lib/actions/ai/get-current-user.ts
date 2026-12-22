@@ -12,7 +12,7 @@ export const getCurrentUserAction = createAction({
 	description: 'Gets the Facebook user the connection belongs to.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the id and name of the Facebook user behind this connection. Use it to confirm which account is connected; use List Pages to see the Pages it manages.',
 		idempotent: true,

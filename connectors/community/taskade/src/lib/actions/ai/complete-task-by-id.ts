@@ -11,7 +11,7 @@ export const completeTaskByIdAction = createAction({
 	description: 'Marks a task as completed, given the project and task ID.',
 	classification: 'WRITE',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Marks one Taskade task as completed, given its project ID (or link) and task ID (from List Tasks or Find Tasks). Use to check off work; Reopen Task undoes it. Completing an already completed task changes nothing, so it is idempotent.',
 		idempotent: true,

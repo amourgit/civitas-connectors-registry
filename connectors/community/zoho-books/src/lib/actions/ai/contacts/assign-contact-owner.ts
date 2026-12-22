@@ -15,7 +15,7 @@ export const assignContactOwnerAction = createAction({
   description: 'Assigns a Zoho Books user as the owner of a contact.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Makes a Zoho Books user the owner of one contact, replacing the current owner. Use Assign Owner to Contacts for several contacts at once.',
     idempotent: true,

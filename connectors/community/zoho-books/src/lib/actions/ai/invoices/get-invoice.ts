@@ -15,7 +15,7 @@ export const getInvoiceAction = createAction({
   description: 'Gets an invoice from Zoho Books.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one invoice by invoice_id with its customer, line items, totals, status, balance and attached documents.',
     idempotent: true,

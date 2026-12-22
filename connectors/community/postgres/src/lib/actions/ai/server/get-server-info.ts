@@ -11,7 +11,7 @@ export const getServerInfo = createAction({
   description: 'Returns the server version and the settings of the current session.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the Postgres version, the connected database and user, the session time zone, search path and encoding, and whether the server is a read-only replica. Use to learn which SQL features are available and how unqualified table names resolve. Read-only.',
     idempotent: true,
   },

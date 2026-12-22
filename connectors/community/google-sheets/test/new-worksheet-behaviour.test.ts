@@ -5,13 +5,13 @@ import { fakeGoogle, installFakeGoogle, memoryStore, resetFakeGoogle } from './s
 
 const trigger = pollingTrigger({ trigger: newWorksheetTrigger });
 
-function ctx({ store, isRepublish }: { store: ReturnType<typeof memoryStore>['store']; isRepublish?: boolean }): Parameters<typeof trigger.run>[0] {
+function ctx({ store, isResubscribe }: { store: ReturnType<typeof memoryStore>['store']; isResubscribe?: boolean }): Parameters<typeof trigger.run>[0] {
 	return engineContext({
 		context: {
 			auth: { type: 'OAUTH2', access_token: 'tok', props: {}, data: {} },
 			propsValue: { includeTeamDrives: false, spreadsheetId: 'ss1' },
 			store,
-			isRepublish,
+			isResubscribe,
 			files: { write: async () => 'unused' },
 		},
 	});
@@ -50,8 +50,8 @@ describe('New Worksheet behaviour', () => {
 		fakeGoogle.tabs.push({ sheetId: 555, title: 'Q3', rows: [] });
 		expect(await poll({ store })).toEqual(['Q3']);
 		expect(await poll({ store })).toEqual([]);
-		await trigger.onDisable(ctx({ store, isRepublish: true }));
-		await trigger.onEnable(ctx({ store, isRepublish: true }));
+		await trigger.onDisable(ctx({ store, isResubscribe: true }));
+		await trigger.onEnable(ctx({ store, isResubscribe: true }));
 		expect(await poll({ store })).toEqual([]);
 		fakeGoogle.tabs.push({ sheetId: 777, title: 'Q4', rows: [] });
 		expect(await poll({ store })).toEqual(['Q4']);

@@ -12,7 +12,7 @@ export const moxieListEmailTemplatesAction = createAction({
   displayName: 'List Email Templates',
   description: 'List the email templates of the workspace.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the id and name of every email template in the Moxie workspace. Use to pick a template name for sending an invoice, or an id for Get Email Template. Read-only and idempotent.',
     idempotent: true,

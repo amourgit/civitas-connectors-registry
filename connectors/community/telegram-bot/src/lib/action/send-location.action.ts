@@ -11,7 +11,7 @@ export const telegramSendLocationAction = createAction({
   displayName: 'Send Location',
   description: 'Send a map pin, or a live location that updates, to a chat.',
   audience: 'human',
-  aiMetadata: { description: 'Sends a point location given as latitude and longitude to a Telegram chat, optionally as a live location that updates for a set period. Use to share a place or track a moving position; both coordinates are required. Not idempotent: each call posts a new location message.', idempotent: false },
+  usageHints: { description: 'Sends a point location given as latitude and longitude to a Telegram chat, optionally as a live location that updates for a set period. Use to share a place or track a moving position; both coordinates are required. Not idempotent: each call posts a new location message.', idempotent: false },
   propertyGroups: [
     { key: 'send_to', display: 'section', label: 'Send to', icon: 'send', props: ['instructions', 'chat_id'] },
     {

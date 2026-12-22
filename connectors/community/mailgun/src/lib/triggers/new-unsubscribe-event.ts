@@ -5,7 +5,7 @@ export const newUnsubscribeEvent = createMailgunWebhookTrigger({
   displayName: 'New Unsubscribe Event',
   description:
     'Triggers when a recipient unsubscribes from emails in Mailgun',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a recipient unsubscribes from emails sent through the Mailgun domain. Represents a single unsubscribe event and is a signal to stop sending to that recipient.',
   },

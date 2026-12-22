@@ -10,7 +10,7 @@ export const getUsers = createAction({
   description: 'Get Twitch user profiles by username or user ID. Leave both empty to get your own profile.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Look up Twitch user profiles by login name and/or numeric user ID (up to 100 combined). Leave both lists empty to return the profile of the connected account. Use it to turn a username or channel URL into the user ID that other Twitch actions need (broadcaster_id, user_id). Returns users[] with id, login, display_name, type, broadcaster_type, description, profile_image_url, offline_image_url and created_at. Unknown names are silently omitted by Twitch.',
     idempotent: true,

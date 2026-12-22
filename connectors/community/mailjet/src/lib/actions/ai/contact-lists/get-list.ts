@@ -13,7 +13,7 @@ export const mailjetGetListAction = createAction({
 	description: 'Gets one contact list.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a contact list by its numeric ID, including its subscriber count.',
 		idempotent: true,
 	},

@@ -12,7 +12,7 @@ export const getConversation = createAction({
 	displayName: 'Get Conversation',
 	description: 'Get the details of a stored conversation (Beta).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one stored conversation’s metadata (Beta): name, agent or model, instructions and timestamps. It does not include the messages; use Get Conversation Messages or Get Conversation History for those. Read-only; safe to retry.',
 		idempotent: true,

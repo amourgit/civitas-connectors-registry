@@ -12,7 +12,7 @@ export const mauticUploadThemeAction = createAction({
 	description: 'Installs a Mautic theme from a zip file.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Installs a theme from a zip file with the theme folder inside; an existing theme with the same name is replaced.',
 		idempotent: false,

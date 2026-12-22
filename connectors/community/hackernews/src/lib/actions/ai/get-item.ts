@@ -10,7 +10,7 @@ export const getItemAction = createAction({
 	description: 'Gets a Hacker News story, comment, job, poll or poll option by its id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetches one Hacker News item (story, comment, job, poll or poll option) by its numeric id. Ids come from the List … Stories actions, from kid_ids / parent_id of another item, from Get User, or from Get Updates. To read a discussion, call this on the ids in kid_ids; it does not return nested comments.',
 		idempotent: true,

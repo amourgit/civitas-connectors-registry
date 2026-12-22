@@ -11,7 +11,7 @@ export const slackListFiles = createAction({
   displayName: 'List Files',
   description: 'List files in the workspace, optionally filtered by channel, user, or type.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists files in the workspace, optionally filtered by channel, uploading user, file type, or a created-time window. Use this to discover file IDs to then pass to Get File, Make File Public, or Revoke File Public URL; use Get File when you already have a specific file ID. Read-only and idempotent.',
     idempotent: true,

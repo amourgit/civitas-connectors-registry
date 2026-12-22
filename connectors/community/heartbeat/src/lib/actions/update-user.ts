@@ -20,7 +20,7 @@ export const updateUserAction = createAction({
   displayName: 'Update Member',
   description: "Updates a member's profile, found by email.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Changes a member's profile (name, bio, status, social links) identified by email; fields you omit stay as they are, and Fields to Clear blanks the chosen ones. Use after Find Member by Email. Setting the same values again changes nothing, so it is idempotent.",
     idempotent: true,
   },

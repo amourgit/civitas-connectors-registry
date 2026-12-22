@@ -1,9 +1,9 @@
 import {
-  PieceAuth,
+  ConnectorAuth,
   Property,
-  createPiece,
+  createConnector,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { readBackBlazeFileAction } from './lib/actions/read-file';
 import { backBlazes3UploadFileAction } from './lib/actions/upload-file';
 import { createBackBlazeS3 } from './lib/common';
@@ -17,14 +17,14 @@ Regions: https://www.backblaze.com/apidocs/introduction-to-the-s3-compatible-api
 Endpoint: leave blank
 `;
 
-export const backBlazeS3Auth = PieceAuth.CustomAuth({
+export const backBlazeS3Auth = ConnectorAuth.CustomAuth({
   description: description,
   props: {
     accessKeyId: Property.ShortText({
       displayName: 'Access Key ID',
       required: true,
     }),
-    secretAccessKey: PieceAuth.SecretText({
+    secretAccessKey: ConnectorAuth.SecretText({
       displayName: 'Secret Access Key',
       required: true,
     }),
@@ -185,13 +185,12 @@ export const backBlazeS3Auth = PieceAuth.CustomAuth({
   required: true,
 });
 
-export const backblaze = createPiece({
+export const backblaze = createConnector({
   displayName: 'Backblaze',
   description: 'Scalable storage in the cloud',
   logoUrl: 'https://cdn.activepieces.com/pieces/backblaze.png',
-  minimumSupportedRelease: '0.30.0',
   authors: ["nhnansari","kishanprmr"],
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   auth: backBlazeS3Auth,
   actions: [backBlazes3UploadFileAction, readBackBlazeFileAction],
   triggers: [newBackBlazeFileTrigger],

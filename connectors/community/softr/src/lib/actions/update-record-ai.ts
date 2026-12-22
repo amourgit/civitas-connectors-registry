@@ -12,7 +12,7 @@ export const updateRecordAi = createAction({
 	displayName: 'Update Record (Agent)',
 	description: 'Changes some columns of a Softr record using column names.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes the given columns of one existing Softr record; other columns stay as they are. Agents: use this instead of Update Database Record. Needs the database ID, the table name or ID, the record ID (from Find Records) and a JSON object of new values keyed by column name or field ID. Empty values are skipped, so it cannot clear a column. Returns the updated record. Safe to retry.',
 		idempotent: true,

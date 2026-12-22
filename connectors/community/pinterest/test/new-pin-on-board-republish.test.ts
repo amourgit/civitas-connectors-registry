@@ -6,8 +6,8 @@ describe('newPinOnBoard republish', () => {
   test('keeps the checkpoint and the pending page bookmark through onDisable and onEnable', async () => {
     const { store, data } = memoryStore({ lastPoll: 1000, pendingBookmark: 'page-11', pendingMaxEpoch: 2000 });
 
-    await newPinOnBoard.onDisable(hookContext({ store, isRepublish: true }));
-    await newPinOnBoard.onEnable(hookContext({ store, isRepublish: true }));
+    await newPinOnBoard.onDisable(hookContext({ store, isResubscribe: true }));
+    await newPinOnBoard.onEnable(hookContext({ store, isResubscribe: true }));
 
     expect(Object.fromEntries(data)).toEqual({ lastPoll: 1000, pendingBookmark: 'page-11', pendingMaxEpoch: 2000 });
   });
@@ -24,8 +24,8 @@ describe('newPinOnBoard republish', () => {
   });
 });
 
-function hookContext({ store, isRepublish }: { store: Store; isRepublish?: boolean }): Parameters<typeof newPinOnBoard.onEnable>[0] {
-  return { store, isRepublish, auth: {}, propsValue: {} } as unknown as Parameters<typeof newPinOnBoard.onEnable>[0];
+function hookContext({ store, isResubscribe }: { store: Store; isResubscribe?: boolean }): Parameters<typeof newPinOnBoard.onEnable>[0] {
+  return { store, isResubscribe, auth: {}, propsValue: {} } as unknown as Parameters<typeof newPinOnBoard.onEnable>[0];
 }
 
 function memoryStore(initial: Record<string, unknown>): { store: Store; data: Map<string, unknown> } {

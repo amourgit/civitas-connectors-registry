@@ -11,7 +11,7 @@ export const getRequestAction = createAction({
 	displayName: 'Get Request',
 	description: 'Gets one customer request with its status and fields.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetch one Jira Service Management customer request by its key (for example SD-123), with status, reporter, request type and form fields; optionally the status history, SLAs and participants. Use when you already know the key; to look for requests use Find Requests. Read-only, safe to retry.',
 		idempotent: true,

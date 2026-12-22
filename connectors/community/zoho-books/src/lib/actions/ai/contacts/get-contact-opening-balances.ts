@@ -15,7 +15,7 @@ export const getContactOpeningBalancesAction = createAction({
   description: 'Gets the opening balances of a Zoho Books contact.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the opening balances recorded for a contact, such as the receivable or payable balance it started with.',
     idempotent: true,

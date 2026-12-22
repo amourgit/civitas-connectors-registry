@@ -37,7 +37,7 @@ export const createMailboxAction = createAction({
   description: 'Creates a new mailbox (parser).',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Parseur mailbox (parser) and returns it with its ID and email_prefix. Start from a ready-made Preset (e.g. invoices) or define Fields yourself. Every call creates another mailbox.',
     idempotent: false,

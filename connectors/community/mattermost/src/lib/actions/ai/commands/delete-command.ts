@@ -12,7 +12,7 @@ export const deleteCommandAction = createAction({
   description: 'Deletes a custom slash command.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a custom slash command. Takes the ID from List Slash Commands or Create Slash Command. Needs the manage_slash_commands permission in the command\'s team. Not idempotent: a second call fails because the command is gone.',
     idempotent: false,

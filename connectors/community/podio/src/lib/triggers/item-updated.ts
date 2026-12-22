@@ -9,7 +9,7 @@ export const itemUpdatedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Item Updated',
   description: 'Fires when an existing item is updated (excluding comments)',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an existing item in the selected Podio app is updated (field changes, not comments), via an item.update webhook on that app. Represents a modified record.',
   },
   props: {

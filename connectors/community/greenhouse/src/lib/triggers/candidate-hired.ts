@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -28,7 +28,7 @@ type GreenhouseApplication = {
   job_post_id: number | null;
 };
 
-type GreenhouseAuth = AppConnectionValueForAuthProperty<typeof greenhouseAuth>;
+type GreenhouseAuth = CredentialValueForAuthProperty<typeof greenhouseAuth>;
 
 const polling: Polling<GreenhouseAuth, Record<string, never>> = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -76,7 +76,7 @@ export const candidateHiredTrigger = createTrigger({
   name: 'candidate_hired',
   displayName: 'Candidate Hired',
   description: 'Triggers when a candidate is hired.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a candidate application reaches the hired status in Greenhouse, representing a completed hire. Use to kick off onboarding or downstream HR steps; polls applications filtered to hired status.',
   },

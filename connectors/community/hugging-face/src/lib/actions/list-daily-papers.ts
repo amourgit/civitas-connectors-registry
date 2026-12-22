@@ -13,7 +13,7 @@ export const listDailyPapers = createAction({
   displayName: 'List Daily Papers',
   description: "List the research papers featured on Hugging Face's Daily Papers page.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the research papers featured on Hugging Face Daily Papers for one day, ISO week or month (or the latest when none is given), sorted by publish date or trending, one page per call with next_page. Set at most one of Date, Week or Month. Use Search Papers to find papers by topic and Get Paper for one paper's details. Read-only and safe to retry.",
     idempotent: true,

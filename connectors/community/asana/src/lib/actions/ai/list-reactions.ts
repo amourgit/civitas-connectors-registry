@@ -9,7 +9,7 @@ export const asanaListReactionsAction = createAction({
   displayName: 'List Reactions',
   description: 'List who reacted with a given emoji on an Asana comment or status update.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the reactions with one emoji on a story (such as a task comment) or a status update, including who reacted. The emoji is required: Asana only returns reactions for the emoji you name. Get story gids from List Task Stories and status update gids from List Status Updates. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

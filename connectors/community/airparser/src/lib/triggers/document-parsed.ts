@@ -10,7 +10,7 @@ export const documentParsedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Document Parsed',
 	description: 'Starts when a document finishes parsing in the selected inbox. Needs a webhook set up in Airparser; may rarely fire twice.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when Airparser finishes parsing a document in the selected inbox (the doc.parsed event). The webhook is configured by hand in Airparser. Airparser sends no event ID, so a delivery retry can fire the flow twice for the same doc_id. Uploading to the same inbox from this flow starts it again.',
 	},

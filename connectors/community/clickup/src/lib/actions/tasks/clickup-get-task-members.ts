@@ -11,7 +11,7 @@ export const clickupGetTaskMembersAi = createAction({
   classification: 'READ',
   description: 'List the members who have access to a task',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the people who have access to a ClickUp task, identified by its task ID. Use this to discover member IDs (e.g. before assigning) or to check who can see a task. Read-only and idempotent.',
     idempotent: true,

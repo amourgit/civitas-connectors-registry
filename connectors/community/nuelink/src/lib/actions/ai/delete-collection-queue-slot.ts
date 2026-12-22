@@ -12,7 +12,7 @@ export const aiDeleteCollectionQueueSlot = createAction({
   displayName: 'Delete Queue Time Slot',
   description: 'Deletes one weekly time slot from a collection\'s queue.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one weekly queue slot of a collection; queueId comes from nuelink_get_schedule (queueId) or nuelink_list_collections (queues[].id). Queued posts then wait for the remaining slots. Confirm with the user first. A repeat call returns 404.',
     idempotent: false,

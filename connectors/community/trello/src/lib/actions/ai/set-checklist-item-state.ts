@@ -17,7 +17,7 @@ export const setChecklistItemState = createAction({
   description: 'Check or uncheck a checklist item.',
   audience: 'ai',
   outputSchema: setChecklistItemStateActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks a checklist item complete or incomplete. This needs three ids that all come from List Card Checklists for the card: card_id, checklist_id (idChecklist), and checkitem_id (idCheckItem). Setting the same state again converges, so it is idempotent.',
     idempotent: true,

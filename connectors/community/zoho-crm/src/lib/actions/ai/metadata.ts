@@ -26,7 +26,7 @@ export const listModulesAtomic = createAction({
   displayName: 'List Modules',
   description: 'Lists the modules available through the API.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Zoho CRM modules the API can use, with each module\'s API name, labels and whether records can be created, edited or deleted. Call this first to get the module_api_name every record, note, tag and attachment action needs; the API name can differ from the label (e.g. "Deals" labelled "Opportunities", custom modules named "CustomModule1"). Read-only and idempotent.',
     idempotent: true,
@@ -57,7 +57,7 @@ export const getModuleFieldsAtomic = createAction({
   displayName: 'Get Module Fields',
   description: 'Lists the fields of a module, custom fields included.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every field of one Zoho CRM module with its API name, label, data type, whether it is required on create, read-only status, picklist values and lookup target. Call before creating or updating records to learn field API names, allowed picklist values (e.g. Deal Stage) and custom fields. Read-only and idempotent.',
     idempotent: true,
@@ -102,7 +102,7 @@ export const getRelatedListsAtomic = createAction({
   displayName: 'Get Related Lists',
   description: 'Lists the related lists of a module.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the related lists of one Zoho CRM module (e.g. Contacts, Deals or Campaigns under Accounts) with the related_list API name and the related module. Call before List Related Records or Link Related Record to get the related_list_api_name. Read-only and idempotent.',
     idempotent: true,
@@ -141,7 +141,7 @@ export const listUsersAtomic = createAction({
   displayName: 'List Users',
   description: 'Lists CRM users.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists users of the Zoho CRM org, filtered by type (active users by default), one page of up to 200 (page numbers reach the first 2,000 users). Use to find a user id for a record Owner or a lead conversion assignee; use Get Current User for the connected user. Read-only and idempotent.',
     idempotent: true,
@@ -187,7 +187,7 @@ export const getUserAtomic = createAction({
   displayName: 'Get User',
   description: 'Gets a CRM user by id.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Zoho CRM user by id with name, email, role, profile and status. Use to resolve an Owner id seen on a record; to find users by listing use List Users. Read-only and idempotent.',
     idempotent: true,
@@ -214,7 +214,7 @@ export const getCurrentUserAtomic = createAction({
   displayName: 'Get Current User',
   description: 'Gets the connected CRM user.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the Zoho CRM user this connection acts as (id, name, email, role, profile). Use to get the default Owner id or the "from" address for an email draft. Read-only and idempotent.',
     idempotent: true,

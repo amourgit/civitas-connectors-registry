@@ -12,7 +12,7 @@ export const githubListPullRequestReviewsAction = createAction({
   displayName: 'List Pull Request Reviews (Agent)',
   description: 'Lists the reviews submitted on a pull request.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the reviews on a pull request (GET /repos/{owner}/{repo}/pulls/{pull_number}/reviews), each with its state (APPROVED, CHANGES_REQUESTED, COMMENTED), body, and reviewer. For the inline code comments use List Pull Request Review Comments. Returns all pages. Read-only and idempotent.',
     idempotent: true,

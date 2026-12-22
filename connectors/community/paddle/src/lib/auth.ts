@@ -1,12 +1,12 @@
 import {
-  AppConnectionValueForAuthProperty,
-  PieceAuth,
+  CredentialValueForAuthProperty,
+  ConnectorAuth,
 } from '@civitas/connector-sdk';
 import { tryCatch } from '@civitas/connector-sdk';
 
 import { paddleClient } from './common/client';
 
-const paddleAuth = PieceAuth.SecretText({
+const paddleAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `Authenticate with a Paddle API key.
 
@@ -34,7 +34,7 @@ You can create API keys from **Developer Tools > Authentication** in the Paddle 
   },
 });
 
-type PaddleAuthType = AppConnectionValueForAuthProperty<typeof paddleAuth>;
+type PaddleAuthType = CredentialValueForAuthProperty<typeof paddleAuth>;
 
 export { paddleAuth };
 export type { PaddleAuthType };

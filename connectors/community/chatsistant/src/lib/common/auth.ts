@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { makeRequest } from './client';
 
-export const chatsistantAuth = PieceAuth.SecretText({
+export const chatsistantAuth = ConnectorAuth.SecretText({
   displayName: 'Chatsistant API Key',
   description: `
 To get your API Key:

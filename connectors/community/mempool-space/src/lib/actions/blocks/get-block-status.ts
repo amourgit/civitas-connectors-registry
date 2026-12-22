@@ -1,14 +1,14 @@
-import { createAction, PieceAuth, Property } from '@civitas/connector-sdk';
+import { createAction, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { MEMPOOL_API_BASE_URL } from '../../common';
 
 export const getBlockStatus = createAction({
- auth:PieceAuth.None(),
+ auth:ConnectorAuth.None(),
     name: 'get_block_status',
     displayName: 'Get Block Status',
     description: 'Returns the confirmation status of a block',
     audience: 'both',
-    aiMetadata: { description: 'Checks whether a block (by hash) is currently in the best chain and reports its confirmation state. Read-only and idempotent, but the result can change if the block is reorganized out of the chain. Use this to verify a block is still confirmed; use Get Block for full block details.', idempotent: true },
+    usageHints: { description: 'Checks whether a block (by hash) is currently in the best chain and reports its confirmation state. Read-only and idempotent, but the result can change if the block is reorganized out of the chain. Use this to verify a block is still confirmed; use Get Block for full block details.', idempotent: true },
     // category: 'Blocks',
     props: {
         hash: Property.ShortText({

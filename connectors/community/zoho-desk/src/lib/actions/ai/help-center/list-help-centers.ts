@@ -14,7 +14,7 @@ export const zohoDeskListHelpCentersAction = createAction({
 	description: 'Lists the help centers (customer portals) of the organization.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the help centers of the organization with their IDs, names and URLs. Use it to get the help center ID that user, group, label and invite actions take.',
 		idempotent: true,

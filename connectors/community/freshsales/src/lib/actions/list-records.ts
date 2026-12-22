@@ -13,7 +13,7 @@ export const listRecords = createAction({
   description: 'List contacts, accounts or deals from a saved view',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists one page of contacts, accounts or deals from a saved Freshsales view (the All view when View is empty), newest updated first. Returns records, page, total and has_more; call again with Page + 1 while has_more is true.',
     idempotent: true,

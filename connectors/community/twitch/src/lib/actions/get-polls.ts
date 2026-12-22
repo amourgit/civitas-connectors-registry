@@ -9,7 +9,7 @@ export const getPolls = createAction({
   description: 'List polls of your channel, newest first, or get polls by ID.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List polls of the connected account\'s own Twitch channel (most recent first, Twitch keeps 90 days) or get up to 20 by ID. Requires channel:read:polls. Works on any channel; channels that are not Affiliate or Partner simply have no polls. Returns polls[] (id, title, choices[] with id/title/votes/channel_points_votes, channel_points_voting_enabled, channel_points_per_vote, status ACTIVE/COMPLETED/TERMINATED/ARCHIVED/MODERATED/INVALID, duration, started_at, ended_at), count and next_cursor.',
     idempotent: true,

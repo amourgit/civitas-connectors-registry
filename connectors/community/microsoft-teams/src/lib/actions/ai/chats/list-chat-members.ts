@@ -13,7 +13,7 @@ export const listChatMembers = createAction({
   description: 'Lists the members of a chat.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every member of a chat (chat ID from List Chats) with their membership ID, user ID, display name, email and roles. Membership IDs feed Get Chat Member; they are not user IDs.',
     idempotent: true,

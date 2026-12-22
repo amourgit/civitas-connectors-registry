@@ -12,7 +12,7 @@ export const listDashboards = createAction({
 	displayName: 'List Dashboards',
 	description: 'List dashboards, optionally filtered by title.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists Salesforce dashboards (id, title, developer name, folder, description) filtered by title. Use it to find a dashboard id for Get Dashboard, which lists its components and their source reports. Returns at most 200 dashboards per call. Read-only; safe to retry.',
 		idempotent: true,

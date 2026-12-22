@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { jsmOps } from './common/client';
 
-export const jsmAccountAuth = PieceAuth.CustomAuth({
+export const jsmAccountAuth = ConnectorAuth.CustomAuth({
     displayName: 'Atlassian Account',
     description: `Use this for every action. It connects with your Atlassian email and an API token.
 
@@ -24,7 +24,7 @@ The account needs access to JSM Operations (alerts, teams and schedules) on that
             placeholder: 'you@example.com',
             required: true,
         }),
-        apiToken: PieceAuth.SecretText({
+        apiToken: ConnectorAuth.SecretText({
             displayName: 'API Token',
             description: 'An unscoped API token from id.atlassian.com.',
             required: true,
@@ -38,7 +38,7 @@ The account needs access to JSM Operations (alerts, teams and schedules) on that
     validate: async ({ auth }) => jsmOps.validateAccount(auth),
 });
 
-export const jsmKeyAuth = PieceAuth.BasicAuth({
+export const jsmKeyAuth = ConnectorAuth.BasicAuth({
     displayName: 'Alert API Key (Opsgenie or JSM integration)',
     description: `Use this to create, acknowledge and close alerts or add notes with an integration API key. Other actions and the trigger need an Atlassian Account connection.
 

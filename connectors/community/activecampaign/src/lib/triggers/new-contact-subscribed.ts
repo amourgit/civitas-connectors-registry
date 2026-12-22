@@ -12,7 +12,7 @@ export const newContactSubscribedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Contact Subscribed',
 	description: 'Triggers when a contact subscribes to a list, except through imports.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires once per contact subscription to a list, whether the contact was added through a form, the app or the API. Contact imports do not fire it. The payload holds the list ID and the contact.',
 	},
 	outputSchema: contactSubscribedTriggerOutputSchema,

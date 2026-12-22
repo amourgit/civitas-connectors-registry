@@ -14,7 +14,7 @@ export const discordEditMessage = createAction({
   displayName: 'Edit Message',
   description: "Edit the content of one of the bot's own messages.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Edits the text content of an existing message by channel ID and message ID (PATCH /channels/{channel_id}/messages/{message_id}). Only the bot's OWN messages can be edited (editing another author's message returns 403). Idempotent: re-applying the same content yields the same state.",
     idempotent: true,

@@ -10,7 +10,7 @@ export const deleteDocBlockAction = createAction({
   displayName: 'Delete Doc Block',
   description: 'Deletes a block from a monday doc.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete one block from a monday.com doc by block ID; the rest of the doc is untouched. Resolve the block ID with Get Doc Blocks. Not idempotent: a retry on an already-deleted block errors.',
     idempotent: false,

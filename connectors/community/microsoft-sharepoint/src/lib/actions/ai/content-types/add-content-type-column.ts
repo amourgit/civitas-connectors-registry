@@ -14,7 +14,7 @@ export const addContentTypeColumnAction = createAction({
   description: 'Adds an existing site column to a site content type.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds an existing site column to one site content type. List Content Types returns the content type IDs and List Site Columns the column IDs; use Add List Content Type Column for a content type attached to a list.',
     idempotent: false,

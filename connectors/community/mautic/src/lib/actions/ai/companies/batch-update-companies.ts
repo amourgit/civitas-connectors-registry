@@ -14,7 +14,7 @@ export const mauticBatchUpdateCompaniesAction = createAction({
 	description: 'Updates several Mautic companies in one request.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates up to 200 companies in one request. Each record has the company "id" plus only the fields to change; other fields are left alone. Per-record errors are in the response.',
 		idempotent: true,

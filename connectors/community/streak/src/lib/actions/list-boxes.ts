@@ -13,7 +13,7 @@ export const listBoxesAction = createAction({
   displayName: 'List Boxes',
   description: 'List boxes in a pipeline, most recently updated first.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List boxes (CRM records) in one Streak pipeline, most recently updated first, with stage, notes, counts and custom field values. Use to browse a pipeline or collect box_keys when there is no search text; use Find Boxes to search by text. Requires a pipeline_key from List Pipelines; page through results with limit and page. Read-only and idempotent.',
     idempotent: true,

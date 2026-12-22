@@ -13,7 +13,7 @@ export const getRecordAction = createAction({
 	description: 'Gets one record of any object by its id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Gets one record of an object by its UUID. Use when the id is already known (from List Records or a create); set Depth to 1 to also embed directly related records such as a person's company.",
 		idempotent: true,

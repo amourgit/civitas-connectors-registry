@@ -14,7 +14,7 @@ export const cloneCampaignAction = createAction({
   displayName: 'Clone Campaign',
   description: 'Clone an existing campaign, optionally renaming.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Duplicates an existing Zoho Campaigns campaign (identified by its campaign key) into a new draft, optionally overriding name, subject, sender name/address, reply-to, and encoding. Use to reuse a prior campaign as a starting point. Not idempotent: each call produces a new campaign.',
     idempotent: false,

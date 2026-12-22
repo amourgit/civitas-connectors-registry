@@ -12,7 +12,7 @@ export const getChannelMessageAction = createAction({
 	displayName: 'Get Channel Message',
 	description: 'Gets a channel message, or one reply under it.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Retrieves a single channel message from Microsoft Teams by team ID, channel ID, and message ID; supply an optional reply ID to fetch a specific reply under that message instead. Use to read the content or metadata of a known channel post. Idempotent read-only lookup.',
 		idempotent: true,
 	},

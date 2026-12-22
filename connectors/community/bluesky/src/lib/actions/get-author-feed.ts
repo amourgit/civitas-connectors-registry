@@ -14,7 +14,7 @@ export const getAuthorFeed = createAction({
   description: 'List the latest posts and reposts of one account',
   audience: 'both',
   outputSchema: feedListOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists one Bluesky account\'s own feed, newest first (its posts and reposts), filtered to posts without replies (default), with replies, only media, only video, or author threads, with cursor pagination. Use Search Posts to search across all accounts. Read-only and idempotent.',
     idempotent: true,

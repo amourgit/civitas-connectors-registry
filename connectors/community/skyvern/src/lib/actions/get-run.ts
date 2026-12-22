@@ -10,7 +10,7 @@ export const getRunAction = createAction({
 	displayName: 'Get Run',
 	description: 'Gets the status and result of a task or workflow run.',
 	audience: 'both',
-	aiMetadata: { description: 'Retrieves the current status and details of a Skyvern workflow or task run by its run ID. Use to poll a run started via Run Agent Task or Run Workflow until it completes and to read its results. Read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'Retrieves the current status and details of a Skyvern workflow or task run by its run ID. Use to poll a run started via Run Agent Task or Run Workflow until it completes and to read its results. Read-only and idempotent.', idempotent: true },
 	props: {
 		runId: Property.ShortText({
 			displayName: 'Run ID',

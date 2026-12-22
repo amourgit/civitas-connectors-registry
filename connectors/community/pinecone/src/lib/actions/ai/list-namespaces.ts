@@ -13,7 +13,7 @@ export const pineconeListNamespacesAction = createAction({
 	description: 'Lists the namespaces in an index.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the namespaces of an index with their record counts, optionally only names starting with a prefix, one page at a time. Pass the returned pagination token with the same prefix for the next page.',
 		idempotent: true,

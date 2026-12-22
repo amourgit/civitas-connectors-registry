@@ -11,7 +11,7 @@ export const aiListBrandsAction = createAction({
   displayName: 'List Brands',
   description: 'Lists the store product brands.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Salla store\'s product brands with id, name, description, logo and status. Call it to get the brand_id that Create Product and Update Product take. Returns up to 500 brands and truncated=true when more exist.',
     idempotent: true,

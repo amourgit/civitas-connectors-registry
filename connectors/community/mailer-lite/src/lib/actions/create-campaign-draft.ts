@@ -18,7 +18,7 @@ export const createCampaignDraftAction = createAction({
 	displayName: 'Create Campaign Draft',
 	description: 'Create a regular email campaign as a draft. It is never sent.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Create a regular MailerLite email campaign as a draft only; it is never sent or scheduled, sending is done in the MailerLite dashboard. from must be a verified sender email on the account. Target it with group_ids (from list_groups) and/or segment_ids (from list_segments); with neither, the draft has no audience yet. language_id comes from list_campaign_languages. content (HTML) works on the Advanced plan only; omit it on other plans. Not idempotent: each call creates another draft.',
 		idempotent: false,

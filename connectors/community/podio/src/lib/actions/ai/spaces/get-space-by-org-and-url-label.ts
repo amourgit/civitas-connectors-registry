@@ -13,7 +13,7 @@ export const getSpaceByOrgAndUrlLabelAction = createAction({
   description: 'Gets a workspace in an organization by its URL label.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the workspace in an organization with the given URL label, such as "intranet" for https://company.podio.com/intranet. The organization id comes from List Organizations or Get Organization by URL; use Get Space when the space id is known.',
     idempotent: true,

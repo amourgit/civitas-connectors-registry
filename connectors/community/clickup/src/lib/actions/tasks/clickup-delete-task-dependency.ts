@@ -10,7 +10,7 @@ export const clickupDeleteTaskDependencyAi = createAction({
   classification: 'WRITE',
   description: 'Remove a dependency between two tasks',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Remove a dependency relationship from a ClickUp task. Provide exactly one of "Depends On" or "Blocks" matching the dependency to remove (the same way it was created with Add Task Dependency). Removing a dependency that no longer exists is a no-op, so it is idempotent.',
     idempotent: true,

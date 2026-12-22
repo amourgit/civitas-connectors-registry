@@ -15,7 +15,7 @@ export const unsubscribeAction = createAction({
   displayName: 'Unsubscribe',
   description: 'Unsubscribe someone from a list.',
   audience: 'both',
-  aiMetadata: { description: 'Marks a subscriber, identified by email, as unsubscribed from a single Sendy list. Use to opt a contact out of one list; use Delete Subscriber to remove them from the list instead; for several lists use Unsubscribe from Multiple Lists. Requires the list and a valid email.', idempotent: true },
+  usageHints: { description: 'Marks a subscriber, identified by email, as unsubscribed from a single Sendy list. Use to opt a contact out of one list; use Delete Subscriber to remove them from the list instead; for several lists use Unsubscribe from Multiple Lists. Requires the list and a valid email.', idempotent: true },
   props: {
     list: Property.Dropdown({
       auth: sendyAuth,

@@ -10,7 +10,7 @@ export const refuseCertificationFolder = createAction({
   displayName: 'Passer à « Refusé » le dossier de certification',
   description: "Enregistre le refus de l'inscription au dossier de certification.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Transition a Wedof certification folder into the 'refused' state, optionally with a comment. Pick this to reject a certification enrollment request; distinct from 'abort', which marks an already-accepted folder as abandoned. Follows the certification-folder state machine and is not idempotent. Requires the folder's externalId.",
     idempotent: false,

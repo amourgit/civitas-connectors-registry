@@ -10,7 +10,7 @@ export const getDatasetStatistics = createAction({
   displayName: 'Get Column Statistics',
   description: 'Get per-column statistics (counts, nulls, min/max/mean, histograms, label frequencies) of a dataset split.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns per-column statistics for one dataset split: null counts and proportions, min, max, mean, median, standard deviation and histograms for numeric and text-length columns, and value frequencies for class labels and booleans; partial:true means they were computed on a sample. Only works when Check Dataset Viewer Support reports statistics:true (call it first when unsure). Resolve config and split with List Dataset Subsets & Splits. Read-only and safe to retry.",
     idempotent: true,

@@ -8,7 +8,7 @@ export const searchCompanyAction = createAction({
   auth: mauticAuth,
   description: 'Find the one company that matches the field you fill in.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Look up a company in Mautic by matching the supplied field values (combined into a search query), returning the first matching company. Use to find a company or resolve its id before updating, or to verify whether an organization already exists before creating one. Read-only and idempotent.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const unsubscribeContactFromListAction = createAction({
 	displayName: 'Unsubscribe Contact from List',
 	description: 'Unsubscribes a contact from a list.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Unsubscribes a contact (by ID or email) from a mailing list; the contact stays in the account with status unsubscribed on that list. Use Delete Contact only to erase the contact. Safe to repeat.',
 		idempotent: true,

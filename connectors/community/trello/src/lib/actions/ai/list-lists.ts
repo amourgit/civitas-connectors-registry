@@ -18,7 +18,7 @@ export const listLists = createAction({
   description: 'List the lists (columns) on a Trello board.',
   audience: 'ai',
   outputSchema: listListsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the lists (columns) on a Trello board, returning each list id and name. This is the key resolver for turning a column name into a list_id used by Create Card, Move Card, and other list actions. Obtain board_id from List Boards. Read-only and idempotent.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const getYoutubeDetails = createAction({
   description:
     "Get a video's title, stats, duration and channel.",
   audience: 'both',
-  aiMetadata: { description: 'Looks up metadata and statistics for a single YouTube video (title, description, view/like/dislike counts, duration, channel info) given its watch URL. Use to enrich or inspect a known video. Read-only and idempotent; requires a valid YouTube video URL.', idempotent: true },
+  usageHints: { description: 'Looks up metadata and statistics for a single YouTube video (title, description, view/like/dislike counts, duration, channel info) given its watch URL. Use to enrich or inspect a known video. Read-only and idempotent; requires a valid YouTube video URL.', idempotent: true },
   props: {
     url: Property.ShortText({
       displayName: 'YouTube Video URL',

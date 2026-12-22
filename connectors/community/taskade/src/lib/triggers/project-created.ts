@@ -9,7 +9,7 @@ export const projectCreatedTrigger = createTrigger({
 	displayName: 'New Project',
 	description: 'Fires when a project is created.',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a Taskade project is created, with the project ID and name, its workspace and who created it. Deliveries are signature-checked. Taskade sends no delivery ID, so a delivery Taskade resends can run the flow again. Needs a Taskade Pro plan.',
 	},

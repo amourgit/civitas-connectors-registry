@@ -14,7 +14,7 @@ export const cloneProjectAction = createAction({
 	description: 'Creates a copy of a project under a new name.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new project copied from an existing one (customer, billing, tasks and users) under a new name. Use List Projects to find the ID. Not idempotent: each call creates another project.',
 		idempotent: false,

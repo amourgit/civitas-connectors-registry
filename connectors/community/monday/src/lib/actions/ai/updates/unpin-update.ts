@@ -11,7 +11,7 @@ export const unpinUpdateAction = createAction({
   displayName: 'Unpin Update',
   description: 'Unpins an update from the top of its item.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Unpin a monday.com update from the top of its item\'s update feed, reversing Pin Update. Unpinning an update that is not pinned leaves it unchanged, so it is safe to retry.',
     idempotent: true,

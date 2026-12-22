@@ -15,7 +15,7 @@ export const updatedIssue = createTrigger({
   classification: 'READ',
   displayName: 'Updated Issue',
   description: 'Triggers when an issue is updated',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when any field of a Jira issue is updated (status, assignee, summary, etc.), optionally limited to issues matching a JQL filter. Each event represents one updated issue with its current field data; it does not include a diff of what changed. Polling-based; events arrive on the next poll, not instantly.',
   },

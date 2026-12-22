@@ -1,4 +1,4 @@
-import { createAction, Property, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { createAction, Property, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { HttpMethod, HttpResponse } from '@civitas/connector-common';
 import { productboardAuth } from '../common/auth';
 import { productboardCommon } from '../common/client';
@@ -12,7 +12,7 @@ export const createFeature = createAction({
     displayName: 'Create Feature',
     description: 'Create a new feature in Productboard',
     audience: 'both',
-    aiMetadata: { description: 'Creates a new feature (or subfeature) in Productboard under a chosen parent (a product/component for a feature, or another feature for a subfeature). Use to add roadmap items programmatically; requires a name, description, status, and a valid parent id matching the selected parent type. Not idempotent: each call creates a distinct feature.', idempotent: false },
+    usageHints: { description: 'Creates a new feature (or subfeature) in Productboard under a chosen parent (a product/component for a feature, or another feature for a subfeature). Use to add roadmap items programmatically; requires a name, description, status, and a valid parent id matching the selected parent type. Not idempotent: each call creates a distinct feature.', idempotent: false },
     auth: productboardAuth,
     props: {
         name: Property.ShortText({
@@ -76,7 +76,7 @@ export const createFeature = createAction({
             auth:productboardAuth,
             refreshers: ['parent_type'],
             options: async (props) => {
-                const auth = props['auth'] as AppConnectionValueForAuthProperty<typeof productboardAuth>;
+                const auth = props['auth'] as CredentialValueForAuthProperty<typeof productboardAuth>;
                 const parent_type = props['parent_type'] as { parent_type: string };
 
                 if (!auth) return { disabled: true, options: [], placeholder: 'Please authenticate first' };

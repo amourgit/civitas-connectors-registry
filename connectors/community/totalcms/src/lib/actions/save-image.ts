@@ -12,7 +12,7 @@ export const saveImageAction = createAction({
   displayName: 'Save Image',
   description: 'Uploads an image to an image object, replacing the current image.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads an image (file or public URL) to a Total CMS image object, replacing its current image and creating the object if the ID is new. Optional alt text is saved with it. Running it again with the same image leaves the same result.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const zohoBookingsBookAppointmentAction = createAction({
 	description: 'Book an appointment for a customer.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Book a new appointment for a customer on a service at a start time. Assign it to a staff member, a resource or a staff group (one is required); use Get Available Slots first to pick a free time. Not idempotent: each call books a separate appointment.',
 		idempotent: false,

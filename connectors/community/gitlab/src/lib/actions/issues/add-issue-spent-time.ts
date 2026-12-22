@@ -16,7 +16,7 @@ export const addIssueSpentTimeAction = createAction({
   description: 'Logs time spent on an issue.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a time-spent entry to a GitLab issue, e.g. 1h30m, with an optional summary. Not idempotent: each call adds to the total; use Reset Spent Time to wipe it.',
     idempotent: false,

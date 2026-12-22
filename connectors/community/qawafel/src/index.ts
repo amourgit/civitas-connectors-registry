@@ -1,6 +1,6 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import {
   getQawafelBaseUrl,
   PRODUCTION_API_BASE_URL,
@@ -33,14 +33,13 @@ import { refundRequested } from './lib/triggers/refund-requested';
 
 export { qawafelAuth } from './lib/common/auth';
 
-export const qawafel = createPiece({
+export const qawafel = createConnector({
   displayName: 'Qawafel',
   description:
     "B2B marketplace and ZATCA-compliant document platform — sync products, orders, merchants and invoices with Saudi Arabia's leading wholesale network.",
   auth: qawafelAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/qawafel.jpg',
-  categories: [PieceCategory.COMMERCE],
+  categories: [ConnectorCategory.COMMERCE],
   authors: ['sanket-a11y'],
   actions: [
     createProduct,

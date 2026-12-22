@@ -11,7 +11,7 @@ export const asanaGetTagAction = createAction({
   displayName: 'Get Tag',
   description: 'Get the details of an Asana tag.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one tag by gid with its name, color, description, followers, workspace and link. Use List Tag Tasks for the tasks carrying it. Read-only and safe to retry.',
     idempotent: true,

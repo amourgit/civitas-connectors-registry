@@ -33,7 +33,7 @@ export const createOrUpdateProfile = createAction({
   displayName: 'Create or Update Profile',
   description: 'Create a profile, or update the existing one with the same email, phone number, external ID or profile ID. Fields you leave empty keep their current values. Does not change marketing consent.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Upserts a Klaviyo profile: matches an existing profile by Profile ID, email, phone number or external ID and updates only the fields given, or creates a new profile when none matches. Use this to add or edit a person; it never changes email/SMS marketing consent (use Subscribe Profile to Marketing for that). To erase a field, name it in Fields to Clear and leave it empty; empty fields otherwise keep their value. Returns the profile and created=true when a new profile was made. When Profile ID is given, the email, phone number and external ID are written onto that profile even if another profile already uses them, which can leave two profiles with the same email. Idempotent: repeating it leaves the same profile in the same state.',
     idempotent: true,
   },

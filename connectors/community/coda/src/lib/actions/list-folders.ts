@@ -12,7 +12,7 @@ export const listFoldersAction = createAction({
 	displayName: 'List Folders',
 	description: 'Lists the folders the connected account can see, one page at a time.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists Coda folders (ID, name, workspace) the account can see, one page at a time. Use to find a folder ID for Create Doc or List Docs. Read-only and idempotent.',
 		idempotent: true,
 	},

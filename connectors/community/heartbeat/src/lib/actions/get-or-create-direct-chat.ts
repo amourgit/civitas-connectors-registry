@@ -12,7 +12,7 @@ export const getOrCreateDirectChatAction = createAction({
   displayName: 'Get Direct Chat',
   description: 'Gets the direct chat between two users, creating it if needed.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the chat ID and link of the direct chat between two users, creating an empty chat if they have none (no message is sent). Use to get a chat ID for List Direct Messages or a link to share. Calling again returns the same chat, so it is idempotent.',
     idempotent: true,
   },

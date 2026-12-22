@@ -12,7 +12,7 @@ export const explainQuery = createAction({
   description: 'Returns the estimated execution plan of a query without running it.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the estimated execution plan (showplan XML) of a T-SQL statement without executing it, one plan per statement, to check index use and costs before running a slow query. Write literal values: @placeholders are not supported unless the query DECLAREs them. Needs the SHOWPLAN permission. Read-only.',
     idempotent: true,
   },

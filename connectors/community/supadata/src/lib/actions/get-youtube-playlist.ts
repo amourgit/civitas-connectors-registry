@@ -10,7 +10,7 @@ export const getYoutubePlaylistAction = createAction({
   description: 'Fetches metadata of a YouTube playlist.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns metadata of a YouTube playlist (title, description, video count, view count, channel) by playlist URL or id. Read-only.',
     idempotent: true,
   },

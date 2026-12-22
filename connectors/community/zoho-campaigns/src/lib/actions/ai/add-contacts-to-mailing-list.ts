@@ -14,7 +14,7 @@ export const addContactsToMailingListAction = createAction({
 	description: 'Adds up to 10 email addresses to a mailing list in one call.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds 1 to 10 email addresses to an existing mailing list (key from List Mailing Lists) in one call, without other fields. Use Subscribe Contact to set names or custom fields. Idempotent: addresses already on the list stay as they are.',
 		idempotent: true,

@@ -1,4 +1,4 @@
-import { AppConnectionType, PieceAuth, Property } from '@civitas/connector-sdk';
+import { CredentialType, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import {
   AuthenticationType,
   HttpError,
@@ -42,14 +42,14 @@ function normalizeBaseUrl(raw: string | undefined): string {
 }
 
 function getToken(auth: TeableAuthValue): string {
-  if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+  if (auth.type === CredentialType.CUSTOM_AUTH) {
     return auth.props.token.trim();
   }
   return auth.access_token;
 }
 
 function getBaseUrl(auth: TeableAuthValue): string {
-  if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+  if (auth.type === CredentialType.CUSTOM_AUTH) {
     return normalizeBaseUrl(auth.props.baseUrl);
   }
   return TEABLE_CLOUD_URL;
@@ -93,7 +93,7 @@ async function validateConnection({
 }
 
 export const TeableAuth = [
-  PieceAuth.OAuth2({
+  ConnectorAuth.OAuth2({
     description: 'Connect your Teable account using OAuth2 (Teable Cloud only).',
     authUrl: 'https://app.teable.ai/api/oauth/authorize',
     tokenUrl: 'https://app.teable.ai/api/oauth/access_token',
@@ -113,7 +113,7 @@ export const TeableAuth = [
       'record|comment',
     ],
   }),
-  PieceAuth.CustomAuth({
+  ConnectorAuth.CustomAuth({
     displayName: 'Personal Access Token',
     description: `
 Authenticate using a Teable Personal Access Token. Also use this option for self-hosted instances.
@@ -127,7 +127,7 @@ To obtain your token:
     `,
     required: true,
     props: {
-      token: PieceAuth.SecretText({
+      token: ConnectorAuth.SecretText({
         displayName: 'Token',
         description: 'Create one in Teable under Settings > Personal Access Token.',
         required: true,
@@ -154,12 +154,10 @@ export const teableAuthUtil = {
 export type TeableAuthValue =
   | {
       type:
-        | AppConnectionType.OAUTH2
-        | AppConnectionType.CLOUD_OAUTH2
-        | AppConnectionType.PLATFORM_OAUTH2;
+        | CredentialType.OAUTH2;
       access_token: string;
     }
   | {
-      type: AppConnectionType.CUSTOM_AUTH;
+      type: CredentialType.CUSTOM_AUTH;
       props: { token: string; baseUrl?: string };
     };

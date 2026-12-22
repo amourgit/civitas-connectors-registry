@@ -10,7 +10,7 @@ export const meetingSummarizedTrigger = createTrigger({
   displayName: 'Meeting Summarized',
   description:
     'Triggered when Fireflies finishes the AI summary of a meeting. A resend from Fireflies after notes change fires again, and in rare cases a delivery may fire twice.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per meeting when Fireflies finishes its AI summary (Webhooks V2 meeting.summarized), emitting the meeting with its summary, speakers, attendees and media URLs. Requires a manually added Fireflies Webhooks V2 webhook.',
   },

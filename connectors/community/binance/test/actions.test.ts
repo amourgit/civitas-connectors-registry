@@ -73,8 +73,8 @@ describe('piece wiring', () => {
     const actions = binance.actions();
     expect(Object.keys(actions)).toHaveLength(11);
     for (const action of Object.values(actions)) {
-      expect(action.aiMetadata?.description).toBeTruthy();
-      expect(action.aiMetadata?.idempotent).toBe(true);
+      expect(action.usageHints?.description).toBeTruthy();
+      expect(action.usageHints?.idempotent).toBe(true);
       expect(['READ', 'SEARCH']).toContain(action.classification);
     }
     expect(actions['fetch_crypto_pair_price'].audience).toBe('human');
@@ -83,7 +83,6 @@ describe('piece wiring', () => {
     expect(others.every((a) => a.audience === 'both')).toBe(true);
     expect(Object.values(actions).filter((a) => a.outputSchema !== undefined)).toHaveLength(10);
     expect(actions['fetch_crypto_pair_price'].outputSchema).toBeUndefined();
-    expect(binance.minimumSupportedRelease).toBe('0.88.2');
   });
 });
 

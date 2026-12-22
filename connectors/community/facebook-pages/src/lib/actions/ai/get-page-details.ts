@@ -14,7 +14,7 @@ export const getPageDetailsAction = createAction({
   displayName: 'Get Page Details',
   description: 'Gets the profile details of a Facebook Page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get the public profile of one Facebook Page the connected account manages: name, username, category, about, description, website, phone, emails, address, follower count, verification status, profile picture and cover photo. Use Fields to request other Graph API Page fields. Read-only.',
     idempotent: true,

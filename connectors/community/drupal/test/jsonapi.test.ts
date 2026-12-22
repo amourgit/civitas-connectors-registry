@@ -1,5 +1,5 @@
 import { httpClient } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { DrupalAuthType, drupal } from '../src/lib/common/jsonapi';
 
@@ -70,7 +70,7 @@ describe('drupal.listEntities pagination limit', () => {
 
 function buildAuth(): DrupalAuthType {
   return {
-    type: AppConnectionType.CUSTOM_AUTH,
+    type: CredentialType.CUSTOM_AUTH,
     props: {
       website_url: 'https://example.com',
       username: 'user',

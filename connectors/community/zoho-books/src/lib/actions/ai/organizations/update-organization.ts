@@ -29,7 +29,7 @@ export const updateOrganizationAction = createAction({
   description: 'Updates the details of a Zoho Books organization.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an organization; only the fields given are sent. Needs the admin role in Zoho Books.',
     idempotent: true,

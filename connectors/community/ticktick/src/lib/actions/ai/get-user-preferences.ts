@@ -12,7 +12,7 @@ export const getUserPreferencesAction = createAction({
 	description: 'Retrieves the preferences of the connected account.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the current user\'s preferences, including their IANA time zone. Use it to interpret or set task dates in the user\'s time zone. Read-only, despite using POST.',
 		idempotent: true,

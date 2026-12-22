@@ -13,7 +13,7 @@ export const listChannelTimezonesAction = createAction({
   description: 'Lists the timezones of a channel\'s members.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the distinct timezone names (e.g. "Europe/Berlin") used by the members of a channel, useful for picking a meeting or reminder time.',
     idempotent: true,

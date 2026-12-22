@@ -13,7 +13,7 @@ export const mauticCreateFocusItemAction = createAction({
 	description: 'Creates a Mautic focus item.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a focus item. Name, Type and Style are required. Needs the Focus plugin.',
 		idempotent: false,
 	},

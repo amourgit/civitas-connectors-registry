@@ -4,7 +4,7 @@ import {
 	HttpMethod,
 	HttpRequest,
 } from '@civitas/connector-common';
-import { AppConnectionType, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialType, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import type { FetchFunction, Fetcher } from 'intercom-client/core';
 import type { intercomAuth } from '../auth';
 
@@ -33,14 +33,14 @@ export function getIntercomBaseUrl(region: unknown): string {
 }
 
 export function getIntercomToken(auth: IntercomAuthValue): string {
-	if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+	if (auth.type === CredentialType.CUSTOM_AUTH) {
 		return auth.props.accessToken;
 	}
 	return getAccessTokenOrThrow(auth);
 }
 
 export function getIntercomRegion(auth: IntercomAuthValue): string {
-	if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+	if (auth.type === CredentialType.CUSTOM_AUTH) {
 		return auth.props.region;
 	}
 	const region = auth.props?.['region'];
@@ -419,4 +419,4 @@ export const intercomHttpInternals = {
 
 export const INTERCOM_API_VERSION = '2.11';
 
-export type IntercomAuthValue = AppConnectionValueForAuthProperty<typeof intercomAuth>;
+export type IntercomAuthValue = CredentialValueForAuthProperty<typeof intercomAuth>;

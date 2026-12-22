@@ -16,7 +16,7 @@ export const stripeListPayouts = createAction({
   displayName: 'List Payouts (Agent)',
   description: 'List payouts to the bank account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pages through payouts (funds sent to your bank account), newest first, optionally filtered by status or arrival date. Use to enumerate payouts or resolve a payout ID; use Get Payout when you have the po_ ID. Read-only and idempotent.',
     idempotent: true,

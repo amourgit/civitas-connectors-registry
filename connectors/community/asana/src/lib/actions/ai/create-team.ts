@@ -11,7 +11,7 @@ export const asanaCreateTeamAction = createAction({
   displayName: 'Create Team',
   description: 'Create a team in an Asana organization.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new team in an organization and returns it; the connected user becomes a member. Teams exist only in organizations (company-domain workspaces), so a plain workspace fails. Check List Teams first to avoid duplicates: each call creates a separate team, so retries duplicate. Visibility "secret" may need a paid plan; on a free plan Asana answers with HTTP 500 instead of a plan error.',
     idempotent: false,

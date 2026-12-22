@@ -12,7 +12,7 @@ export const getFieldUniqueValuesAction = createAction({
   displayName: 'Get Field Unique Values',
   description: 'Lists the distinct values stored in a field.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the distinct values stored in a Baserow field, most frequent first. Use to discover valid values before filtering rows or to profile a column without paging through rows. Requires an Email & Password connection. Read-only and idempotent.',
     idempotent: true,

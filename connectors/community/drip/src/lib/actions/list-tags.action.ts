@@ -12,7 +12,7 @@ export const listTagsAction = createAction({
   description: 'Lists every tag used in the Drip account.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every tag name used in a Drip account. Use to check the exact spelling of a tag before tagging, filtering or removing it. Read-only and idempotent.',
     idempotent: true,
   },

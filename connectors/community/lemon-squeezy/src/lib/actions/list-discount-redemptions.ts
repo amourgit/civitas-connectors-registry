@@ -11,7 +11,7 @@ export const listDiscountRedemptions = createAction({
   description: 'List the orders that used a discount.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Lemon Squeezy discount redemptions (one per order that used a code, with the amount saved in cents), optionally filtered by discount ID or order ID, with page-based pagination. Use to measure how a promotion performed or to check which code an order used. Read-only and idempotent.',
     idempotent: true,

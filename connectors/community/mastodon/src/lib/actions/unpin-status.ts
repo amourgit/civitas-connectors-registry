@@ -11,7 +11,7 @@ export const unpinStatus = createAction({
   displayName: 'Unpin Status from Profile',
   description: 'Remove a pinned status from your profile.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Unpins one of the connected account\'s statuses from its profile. Safe to retry. Returns the updated status.',
     idempotent: true,

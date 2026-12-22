@@ -13,7 +13,7 @@ export const createGroupAction = createAction({
   displayName: 'Create Group',
   description: 'Creates a group, optionally inside a parent group.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a group with a name and optional description, parent group ID, initial member emails and isolated/joinable settings, and returns the new group. Use for cohorts, stages or access control. Not idempotent: each call creates another group even with the same name.',
     idempotent: false,
   },

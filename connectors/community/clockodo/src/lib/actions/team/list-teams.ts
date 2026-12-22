@@ -11,7 +11,7 @@ export default createAction({
   description: 'Fetches teams from Clockodo',
   audience: 'both',
   outputSchema: clockodoOutputSchemas.teams,
-  aiMetadata: { description: 'List all Clockodo teams. Read-only, repeatable, and takes no filters. Use to discover teams or resolve a team ID by name before assigning a user or another call.', idempotent: true },
+  usageHints: { description: 'List all Clockodo teams. Read-only, repeatable, and takes no filters. Use to discover teams or resolve a team ID by name before assigning a user or another call.', idempotent: true },
   props: {},
   async run({ auth }) {
     const teams = await makeClient(auth.props).listTeams();

@@ -13,7 +13,7 @@ export const deleteTagAction = createAction({
 	description: 'Permanently deletes a tag from the account.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a tag (by name, from List Tags) from the account and from every contact that carries it. Use Remove Tag from Contact to untag one contact. Cannot be undone.',
 		idempotent: false,

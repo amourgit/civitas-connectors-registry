@@ -13,7 +13,7 @@ export const attioQueryListEntriesAction = createAction({
 	description: 'Lists entries in a list, with optional filter and sort.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists entries of one list, optionally filtered and sorted by list or parent-record attributes, e.g. {"stage": "Won"}. Paginate with Limit and Offset.',
 		idempotent: true,
 	},

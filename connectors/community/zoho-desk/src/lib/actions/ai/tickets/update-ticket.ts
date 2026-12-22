@@ -14,7 +14,7 @@ export const zohoDeskUpdateTicketAction = createAction({
 	description: 'Updates fields on a ticket.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates only the fields you set on one ticket (status, priority, assignee, due date, custom fields, …); fields left empty are not changed and cannot be cleared here. Use Move Ticket to change its department and Close Tickets to close several at once.',
 		idempotent: true,

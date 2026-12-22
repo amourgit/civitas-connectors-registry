@@ -11,7 +11,7 @@ export default createAction({
   displayName: 'Create Folder',
   description: 'Creates a new folder.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a folder, optionally inside a parent folder picked from a dropdown. Creates a new folder with a new ID on every call, so it is not idempotent. Needs an API key in the Pastefy connection.',
     idempotent: false,
   },

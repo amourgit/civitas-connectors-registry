@@ -12,7 +12,7 @@ export const listWorkspaceUsersAction = createAction({
   displayName: 'List Workspace Users',
   description: 'Lists the members of a workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the members of a Baserow workspace with user ID, name, email and role. Use to find the user ID needed for collaborator fields ([{"id": <user_id>}]). Only workspace admins can call it, with an Email & Password connection. Read-only and idempotent.',
     idempotent: true,

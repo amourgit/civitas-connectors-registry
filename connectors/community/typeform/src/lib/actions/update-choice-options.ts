@@ -11,7 +11,7 @@ export const updateChoiceOptionsAction = createAction({
   displayName: 'Update Choice Options',
   description: 'Replaces the options of a choice question in a form.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replace the list of options of one dropdown, multiple choice, ranking or picture choice question in a Typeform form; the question is found by field ID or ref from Get Form, including inside question groups. Options whose label already exists keep their id, so their past answers stay linked. The rest of the form is unchanged, but an edit made in Typeform at the same moment can be lost. Returns the updated form.',
     idempotent: true,

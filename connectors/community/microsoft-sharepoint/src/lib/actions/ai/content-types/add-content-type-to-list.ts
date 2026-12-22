@@ -14,7 +14,7 @@ export const addContentTypeToListAction = createAction({
   description: 'Adds a copy of a site content type to a SharePoint list.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Attaches a copy of a site content type to one list or document library. List Applicable Content Types returns the content types that fit the list; use Add Hub Content Type to List for a Content Type Hub content type.',
     idempotent: false,

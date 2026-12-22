@@ -9,7 +9,7 @@ export const aiExtractStructuredDataAction = createAction({
   displayName: 'Extract Structured Data',
   description: 'Pulls fields described by a JSON Schema out of a document at a public link, with citations showing where each value was found.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Extracts named fields from a document at a public URL into JSON that follows the JSON Schema you give, plus citations and per-field checks keyed by field path. Pick it for specific values such as an invoice number, totals or line items; use Convert Document to get the whole text. Each run spends Datalab credits; if Datalab is still working after about 4 minutes it returns completed=false and a request_id to pass to Get Result instead of running again.',
     idempotent: true,

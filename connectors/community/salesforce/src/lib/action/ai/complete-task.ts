@@ -13,7 +13,7 @@ export const completeTask = createAction({
 	displayName: 'Complete Task',
 	description: 'Mark a task as completed.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Marks an existing Salesforce Task as done by setting its status to the org's first closed task status (usually Completed), optionally appending a closing note to its description. Use Update Task for other changes. Safe to retry, but a closing note is appended again on every call.",
 		idempotent: true,

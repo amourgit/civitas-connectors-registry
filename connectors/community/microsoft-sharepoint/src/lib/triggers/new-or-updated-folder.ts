@@ -4,7 +4,7 @@ import {
 	TriggerStrategy,
 	Property,
 	DropdownOption,
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { getGraphBaseUrl } from '../common/microsoft-cloud';
@@ -20,7 +20,7 @@ type Props = {
 	parentFolderId: string;
 };
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof microsoftSharePointAuth>, Props> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof microsoftSharePointAuth>, Props> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	items: async ({ auth, propsValue, lastFetchEpochMS }) => {
 		const { siteId, driveId, parentFolderId } = propsValue;
@@ -95,7 +95,7 @@ export const newOrUpdatedFolderTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New or Updated Folder',
 	description: 'Triggers when a subfolder is created or renamed.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a subfolder is created or modified (such as a rename) directly inside one monitored parent folder of a SharePoint drive, based on its last-modified time (polling). Each event represents one new or changed folder.',
 	},
 	props: {

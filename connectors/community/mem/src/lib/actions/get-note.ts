@@ -11,7 +11,7 @@ export const getNoteAction = createAction({
   displayName: 'Get Note',
   description: 'Get the full content and details of a note by ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Reads one Mem note by ID and returns its full Markdown content, title, current version, collection IDs, timestamps, attachment metadata and trashed_at (set when the note is in trash). Use before Update Note to get the current version, or after List/Search Notes to read a note in full. Read-only.',
     idempotent: true,
   },

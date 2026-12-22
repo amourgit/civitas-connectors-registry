@@ -16,7 +16,7 @@ export const rowsDeletedTrigger = createTrigger({
   auth: baserowAuth,
   displayName: 'Deleted Rows (Batch)',
   description: 'Triggers once with the IDs of all the rows deleted together.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when one or more rows are deleted from the selected Baserow table, delivering all deleted row IDs from a single delete event together as one batch. Use to process bulk deletions at once; for one event per row use Deleted Row.',
   },

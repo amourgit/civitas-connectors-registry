@@ -11,7 +11,7 @@ export const downloadAgentResponseFileAction = createAction({
   description: 'Download a file an Agent API response produced.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads one file an Agent API response delivered with the share_file tool and returns it as a file reference. Get the file id and name from List Agent Response Files.',
     idempotent: true,

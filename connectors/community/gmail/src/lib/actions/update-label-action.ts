@@ -14,7 +14,7 @@ export const gmailUpdateLabelAction = createAction({
   displayName: 'Update Label',
   description: 'Rename, recolor, or change the visibility of a user label.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a user label (rename, change list visibility, or recolor). Only system labels like INBOX or UNREAD cannot be updated. Any field left unset here is left unchanged on the label. Obtain the label ID from List Labels or Get or Create Label. Idempotent: true — re-applying the same field values converges on the same label state.',
     idempotent: true,

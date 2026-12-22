@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -21,7 +21,7 @@ interface User {
   deactivatedAt: string | null;
 }
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof timeOpsAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof timeOpsAuth>, Record<string, never>> = {
   strategy: DedupeStrategy.LAST_ITEM,
   items: async ({ auth }) => {
     const response = await httpClient.sendRequest<User[]>({
@@ -48,7 +48,7 @@ export const newUser = createTrigger({
   name: 'new_user',
   displayName: 'New User',
   description: 'Triggers when a new user has been created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new user is added to the TimeOps account. Polls the user list and emits each newly seen user record, including name, email, and access level. Use to automate team-member onboarding such as welcome messages or provisioning.',
   },
   type: TriggerStrategy.POLLING,

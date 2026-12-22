@@ -13,7 +13,7 @@ export const refreshSheetsCharts = createAction({
   displayName: 'Refresh Sheets Charts',
   description: 'Refresh every linked Google Sheets chart in the presentation.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Re-sync every embedded Google Sheets chart in a presentation (including charts inside groups) to its source spreadsheet's current data, in a single batch update. Use this after the underlying Sheets data changes to bring the slide charts up to date. Not idempotent: each call issues a fresh refresh against live spreadsheet data, so repeated calls can pull different chart contents. Accepts the presentation ID or URL; returns success false (not an error) when the deck has no linked charts.",
     idempotent: false,

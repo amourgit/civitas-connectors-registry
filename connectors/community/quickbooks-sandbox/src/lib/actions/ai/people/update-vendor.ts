@@ -13,7 +13,7 @@ export const updateVendorAction = createAction({
 	description: 'Changes fields of an existing vendor.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes the fields you set on one vendor: reads the vendor, applies your changes and sends the whole record back, so unset fields keep their values. Vendors cannot be deleted in QuickBooks: set Active to No to deactivate one. Get the id from List Vendors.',
 		idempotent: true,

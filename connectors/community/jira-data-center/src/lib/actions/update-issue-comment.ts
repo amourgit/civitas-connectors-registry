@@ -12,7 +12,7 @@ export const updateIssueCommentAction = createAction({
 	displayName: 'Update Issue Comment',
 	description: 'Updates a comment on an issue.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Replaces the body of an existing comment on a Jira Data Center/Server issue, identified by issue and comment ID. Use to edit a previously posted comment rather than add a new one. Idempotent — re-running with the same body leaves the comment unchanged.',
 		idempotent: true,

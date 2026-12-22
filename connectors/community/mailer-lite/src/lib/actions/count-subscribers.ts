@@ -11,7 +11,7 @@ export const countSubscribersAction = createAction({
 	displayName: 'Count Subscribers',
 	description: 'Get the total number of subscribers in the account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Get the total number of subscribers in the MailerLite account without listing them. Read-only and idempotent.',
 		idempotent: true,

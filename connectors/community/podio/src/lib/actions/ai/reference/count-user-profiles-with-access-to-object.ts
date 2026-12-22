@@ -13,7 +13,7 @@ export const countUserProfilesWithAccessToObjectAction = createAction({
   description: 'Counts the other users who can access an object.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Counts the users other than the connected user who can access one Podio object, through a grant or as members of its workspace. Use Get User Profiles With Access to Object to see who they are.',
     idempotent: true,

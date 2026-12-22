@@ -12,7 +12,7 @@ export const listMilestonesAction = createAction({
   description: 'Lists the milestones of a project, one page at a time.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists GitLab project milestones with optional state (active or closed), exact title and text search filters. Returns one page plus nextPage/hasMore. Each item has the global id (used by Get Milestone, Update Milestone and Update Issue) and the iid.',
     idempotent: true,
   },

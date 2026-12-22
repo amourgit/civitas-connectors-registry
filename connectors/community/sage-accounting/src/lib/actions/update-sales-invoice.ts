@@ -12,7 +12,7 @@ export const updateSalesInvoiceAction = createAction({
   displayName: 'Update Sales Invoice',
   description: 'Updates an existing sales invoice in Sage Accounting.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update fields on an existing Sage Accounting sales invoice, identified by its ID. Only the fields you provide are changed. Providing line items replaces the entire line list. Safe to retry with the same values.',
     idempotent: true,

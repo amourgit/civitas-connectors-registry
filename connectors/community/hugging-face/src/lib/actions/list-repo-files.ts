@@ -14,7 +14,7 @@ export const listRepoFiles = createAction({
   displayName: 'List Repo Files',
   description: 'List the files and folders of a model, dataset or Space repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the files and folders under a path of a Hub repository at a revision, one page per call with a next_cursor; each entry carries its type, path, size and LFS info. Use it to discover file paths before Read Repo File or Get File/Folder Info; set Recursive to walk sub-folders. Read-only and safe to retry.',
     idempotent: true,

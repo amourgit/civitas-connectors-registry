@@ -14,7 +14,7 @@ export const createTableField = createAction({
 	displayName: 'Create Table Field',
 	description: 'Adds a field to a Softr table.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a column to a Softr table. Needs a name and a Softr field type; options are optional JSON, e.g. select choices or {"precision":"DATE"} for a date-only DATETIME. Returns the new field with its ID. Each call adds another column.',
 		idempotent: false,

@@ -14,7 +14,7 @@ export const zohoDeskSearchTasksAction = createAction({
 	description: 'Searches tasks by text, subject, ticket number, status or time range.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches tasks by free text (supports a trailing * wildcard), subject, ticket number, assignee, status, priority or time range. Page with From and Limit.',
 		idempotent: true,

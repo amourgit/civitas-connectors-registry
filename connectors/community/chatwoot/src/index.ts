@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { sendMessage } from './lib/actions/send-message';
 import { newMessage } from './lib/triggers/new-message';
 import { chatwootAuth } from './lib/auth';
@@ -6,11 +6,10 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 import { getChatwootAuth } from './lib/common/types';
 import { CHATWOOT_AUTH_HEADER } from './lib/common/constants';
 
-export const chatwoot = createPiece({
+export const chatwoot = createConnector({
   displayName: 'Chatwoot',
   description: 'Receive and reply to customer messages with Chatwoot',
   auth: chatwootAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl:
     'https://cdn.activepieces.com/pieces/chatwoot.png',
   authors: ['AhmadTash'],

@@ -14,7 +14,7 @@ export const zohoDeskCountTasksAction = createAction({
 	description: 'Counts the tasks in a view.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns the number of tasks in one task view and department.',
 		idempotent: true,
 	},

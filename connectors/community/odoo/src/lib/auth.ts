@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { OdooClient, OdooRequestError } from './common/client';
 
 function urlPort(value: unknown): string | null {
@@ -9,7 +9,7 @@ function urlPort(value: unknown): string | null {
   return port === '' ? null : port;
 }
 
-export const odooAuth = PieceAuth.CustomAuth({
+export const odooAuth = ConnectorAuth.CustomAuth({
   description: `Connect with an Odoo API key.
 
 1. In Odoo, click your avatar (top right) → **My Profile** (or **Preferences**) → **Account Security** tab.
@@ -34,7 +34,7 @@ Odoo Online allows the external API only on the Custom plan. API keys can expire
       description: 'The login of the Odoo user, usually an email address',
       required: true,
     }),
-    api_key: PieceAuth.SecretText({
+    api_key: ConnectorAuth.SecretText({
       displayName: 'Odoo API Key',
       description: 'The API key created under My Profile → Account Security → New API Key',
       required: true,

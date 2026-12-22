@@ -12,7 +12,7 @@ export const createFormReport = createAction({
   displayName: 'Create Form Report',
   description: 'Create a new report (grid/table/rss) for a form.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new report for a form, e.g. a grid, table or RSS export of its submissions. Returns the new report ID. Not idempotent — each call creates a new report.',
     idempotent: false,

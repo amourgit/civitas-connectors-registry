@@ -10,7 +10,7 @@ export const aiListUsers = createAction({
   displayName: 'List Users',
   description: 'Lists users of the Capsule account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the users of the Capsule CRM account with their numeric IDs. Use an id as Owner User ID in other tools. Read-only.',
     idempotent: true,
   },

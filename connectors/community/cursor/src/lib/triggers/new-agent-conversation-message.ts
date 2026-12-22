@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy, PiecePropValueSchema, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, ConnectorPropValueSchema, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper, HttpMethod } from '@civitas/connector-common';
 import { cursorAuth } from '../common/auth';
 import { makeCursorRequest } from '../common/client';
@@ -15,7 +15,7 @@ interface AgentConversationResponse {
 }
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof cursorAuth>,
+  CredentialValueForAuthProperty<typeof cursorAuth>,
   { agentId: string }
 > = {
   strategy: DedupeStrategy.LAST_ITEM,
@@ -50,7 +50,7 @@ export const newAgentConversationMessageTrigger = createTrigger({
   name: 'new_agent_conversation_message',
   displayName: 'New Agent Conversation Message',
   description: 'Triggers when a new message appears in a specific agent\'s conversation',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new message (from the user or the assistant) is added to a specific Cursor agent\'s conversation, identified by agent id.',
   },
   type: TriggerStrategy.POLLING,

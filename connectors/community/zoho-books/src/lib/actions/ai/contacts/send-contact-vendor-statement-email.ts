@@ -16,7 +16,7 @@ export const sendContactVendorStatementEmailAction = createAction({
   description: 'Emails a statement of account to a Zoho Books vendor.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Emails the statement of account for a date range to a vendor. Each call sends another email. Get Contact Vendor Statement Email Content gives the default recipients, subject and body. For customers use Email Contact Statement.',
     idempotent: false,

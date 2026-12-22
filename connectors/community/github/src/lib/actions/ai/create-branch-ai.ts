@@ -11,7 +11,7 @@ export const githubCreateBranchAiAction = createAction({
   displayName: 'Create Branch (Agent)',
   description: 'Creates a new branch from the tip of a source branch.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new branch pointing at the tip of a source branch. It first reads the source branch tip (GET /repos/{owner}/{repo}/branches/{source}) then creates the ref (POST /repos/{owner}/{repo}/git/refs with ref=refs/heads/<new_branch_name>). Resolve branch names via List Branches. Not idempotent: a second call with the same branch name fails because the ref already exists.',
     idempotent: false,

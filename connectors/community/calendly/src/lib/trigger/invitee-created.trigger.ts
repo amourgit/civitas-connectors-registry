@@ -17,7 +17,7 @@ export const calendlyInviteeCreated = createTrigger({
   classification: 'READ',
   displayName: 'Event Scheduled',
   description: 'Triggers when someone books a Calendly event.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an invitee schedules a new Calendly event (a booking is created). Emits the new event including the invitee details (name, email), the event URI, scheduling timestamps, and the event status set to "active".',
   },

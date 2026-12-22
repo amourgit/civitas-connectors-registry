@@ -13,7 +13,7 @@ export const createVendorAiAction = createAction({
 	description: 'Creates a vendor.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a vendor (a supplier you pay). Display Name must be unique across all customers, vendors and employees, so check List Vendors first. Not idempotent: each call creates a new vendor.',
 		idempotent: false,

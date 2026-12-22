@@ -13,7 +13,7 @@ export const replyToConversationByIdAction = createAction({
 	displayName: 'Reply to Conversation (by ID)',
 	description: 'Posts an admin reply that the customer sees in a conversation.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Posts a customer-visible admin reply in an existing conversation; Intercom may also email it to the contact. Use Add Note to Conversation (by ID) for internal remarks and Send Message to Contact to start a new thread. Each call posts a new reply, so retries duplicate.',
 		idempotent: false,

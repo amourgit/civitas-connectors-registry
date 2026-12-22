@@ -13,7 +13,7 @@ export const getBadgeOfItemAction = createAction({
   description: 'Gets an item rendered in its app\'s badge or relationship layout.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Podio item as shown in its app\'s badge or relationship layout: the compact summary with header, content, details and footer values. For all of the item\'s values use Get Item. The item id comes from Filter Items or Get Item.',
     idempotent: true,

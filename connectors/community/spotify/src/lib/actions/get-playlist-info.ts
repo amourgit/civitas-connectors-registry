@@ -9,7 +9,7 @@ export default createAction({
   displayName: 'Get Playlist Info',
   description: 'Retrieves details of a playlist',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Retrieves the details of a single playlist (name, description, owner, visibility, snapshot id and the first page of items) by its playlist id, URI or link. Use it to inspect playlist metadata once you have the id. Development-mode Spotify apps only return the items for playlists the user owns or collaborates on. Read-only and repeatable.',
     idempotent: true,
   },

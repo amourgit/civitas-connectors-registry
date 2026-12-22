@@ -12,7 +12,7 @@ export const listSequenceSubscriptions = createAction({
   displayName: 'List Sequence Subscriptions',
   description: 'List sequence subscriptions for a sequence, contact or lead.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Close sequence subscriptions filtered by at least one of sequence id (seq_...), contact id (cont_...) or lead id (lead_...). Returns subscription id (sub_...), sequence, contact, lead, sender and status (active, paused, finished, ...). Use the id with Pause Sequence Subscription. Paged with limit (1-100) and skip (use nextSkip). Read-only.',
     idempotent: true,
   },

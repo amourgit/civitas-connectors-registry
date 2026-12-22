@@ -14,7 +14,7 @@ export const moxieCRMRegisterTrigger = ({
   name,
   displayName,
   description,
-  aiMetadata,
+  usageHints,
   eventType,
   sampleData,
   autoRegister,
@@ -22,7 +22,7 @@ export const moxieCRMRegisterTrigger = ({
   name: string;
   displayName: string;
   description: string;
-  aiMetadata?: AiMetadata;
+  usageHints?: AiMetadata;
   eventType: string;
   sampleData: unknown;
   autoRegister?: boolean;
@@ -35,7 +35,7 @@ export const moxieCRMRegisterTrigger = ({
       classification: 'READ',
       displayName,
       description,
-      aiMetadata,
+      usageHints,
       props: {
         md: Property.MarkDown({
           value: `This trigger registers its webhook in Moxie automatically when the flow is published, and removes it when the flow is turned off. There is nothing to set up in Moxie.`,
@@ -69,7 +69,7 @@ export const moxieCRMRegisterTrigger = ({
     classification: 'READ',
     displayName,
     description,
-    aiMetadata,
+    usageHints,
     props: {
       md: Property.MarkDown({
         value: `

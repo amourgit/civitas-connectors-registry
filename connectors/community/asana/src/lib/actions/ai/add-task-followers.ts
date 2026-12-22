@@ -11,7 +11,7 @@ export const asanaAddTaskFollowersAction = createAction({
   displayName: 'Add Task Followers',
   description: 'Add followers (collaborators) to an Asana task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds users as followers of a task so they get its notifications, and returns the updated task. Users already following are unaffected, so repeating the call converges and is safe to retry.',
     idempotent: true,

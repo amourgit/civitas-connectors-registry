@@ -14,7 +14,7 @@ export const sendImageToGroupAction = createAction({
   displayName: 'Send an Image to a Group',
   description: 'Send an image to a WhatsApp group selected from the dropdown.',
   audience: 'human',
-  aiMetadata: { description: 'Sends an image to a WhatsApp group whose chat ID is chosen from the session group list, with an optional caption. Pick this when the recipient is a known group; use the manual-entry image action to target a raw group ID, or the contact/CRM/channel variants for other recipient types. Takes either a directly downloadable image URL or a file from a previous step. Not idempotent: each call delivers another image.', idempotent: false },
+  usageHints: { description: 'Sends an image to a WhatsApp group whose chat ID is chosen from the session group list, with an optional caption. Pick this when the recipient is a known group; use the manual-entry image action to target a raw group ID, or the contact/CRM/channel variants for other recipient types. Takes either a directly downloadable image URL or a file from a previous step. Not idempotent: each call delivers another image.', idempotent: false },
   outputSchema: sendMessageResultOutputSchema,
   props: {
     session: whatsscaleProps.session,

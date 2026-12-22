@@ -10,7 +10,7 @@ export const driveUpdatePermission = createAction({
   displayName: 'Update Permission Role',
   description: 'Change an existing collaborator\'s role on a Drive file or folder.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes an existing collaborator\'s role in place (e.g. reader to writer), resolving the permission by their email internally. Use to upgrade or downgrade access without unsharing; to grant net-new access use drive_share_file. If the user has no existing grant it is a no-op (it never silently creates one). Safe to retry.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const shopifyAiCountCustomerSegments = createAction({
   displayName: 'Count Customer Segments',
   description: 'Count the customer segments defined in the store.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns how many customer segments (saved customer groups) the store has. precision is AT_LEAST when Shopify stopped counting at its limit. Read-only.',
     idempotent: true,

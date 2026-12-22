@@ -1,5 +1,5 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, Property } from '@civitas/connector-sdk';
 import { medullarAuth } from '../auth';
 
 export const medullarCommon = {
@@ -9,7 +9,7 @@ export const medullarCommon = {
   aiUrl: 'https://api.medullar.com/ai/v1',
 };
 
-export async function getUser(authentication: AppConnectionValueForAuthProperty<typeof medullarAuth>) {
+export async function getUser(authentication: CredentialValueForAuthProperty<typeof medullarAuth>) {
   const userResponse = await httpClient.sendRequest({
     method: HttpMethod.GET,
     url: `${medullarCommon.authUrl}/users/me/`,
@@ -31,7 +31,7 @@ export async function getUser(authentication: AppConnectionValueForAuthProperty<
   return userData;
 }
 
-export async function getUserSpaces(authentication: AppConnectionValueForAuthProperty<typeof medullarAuth>) {
+export async function getUserSpaces(authentication: CredentialValueForAuthProperty<typeof medullarAuth>) {
   const userData = await getUser(authentication);
 
   const spaceListResponse = await httpClient.sendRequest({

@@ -1,16 +1,15 @@
 
-    import { createPiece } from "@civitas/connector-sdk";
-import { PieceCategory } from '@civitas/connector-sdk';
+    import { createConnector } from "@civitas/connector-sdk";
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { phoneValidatorAuth } from './lib/common/auth';
 import { validatePhone } from './lib/actions';
 
-export const phoneValidator = createPiece({
+export const phoneValidator = createConnector({
   displayName: "Phone Validator",
   description: "Validate phone numbers and retrieve line type, carrier, and location information",
   auth: phoneValidatorAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/phone-validator.png",
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   authors: ['onyedikachi-david'],
   actions: [validatePhone],
   triggers: [],

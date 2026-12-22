@@ -11,7 +11,7 @@ export const createHeader = createAction({
   displayName: 'Create Header',
   description: 'Create a header section in a Google Docs document',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a header section in a Google Docs document and returns the new headerId. Use this when you need to add a header to a document before inserting header text — the headerId returned here is required by any subsequent Insert Text call targeting the header segment. Each call creates a new header; not idempotent.',
     idempotent: false,

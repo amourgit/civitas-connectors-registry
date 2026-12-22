@@ -13,7 +13,7 @@ export const senderGetWorkflowAction = createAction({
 	description: 'Gets an automation workflow by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one automation workflow by ID, with its status, description and email performance.',
 		idempotent: true,

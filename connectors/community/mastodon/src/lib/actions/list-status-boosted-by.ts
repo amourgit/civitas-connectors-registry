@@ -11,7 +11,7 @@ export const listStatusBoostedBy = createAction({
   displayName: 'List Accounts That Boosted a Status',
   description: 'List the accounts that boosted (reblogged) a status.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of accounts that boosted a given status, with cursors for further pages (pass next_max_id as Max ID, prev_since_id as Since ID). Use List Accounts That Favourited a Status for favourites. Needs the read:accounts scope. Read-only and safe to retry.',
     idempotent: true,

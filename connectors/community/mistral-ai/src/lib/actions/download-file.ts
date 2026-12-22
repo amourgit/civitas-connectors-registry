@@ -12,7 +12,7 @@ export const downloadFile = createAction({
 	displayName: 'Download File',
 	description: 'Download the content of an uploaded file.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Downloads the content of one Mistral file by UUID and returns it as a file the flow can pass on, together with its name and size. Use it to fetch batch results or error files (their ids come from Get Batch Job) or anything else in List Files. Read-only; safe to retry.',
 		idempotent: true,

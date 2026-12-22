@@ -13,7 +13,7 @@ export const updateProductAction = createAction({
   displayName: 'Update Product',
   description: 'Changes the details, prices or stock of a product, found by product or SKU. Use Add Product Image to add an image.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates one Salla product, found by numeric product ID or by SKU, and changes only the fields you fill. Use Update Product Price for a quick price change by SKU, Change Product Status for the status alone, Adjust Stock to add or remove units, and Add Product Image to add an image. Sending the same values again gives the same result, so it is safe to retry.',
     idempotent: true,

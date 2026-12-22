@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   Property,
   StaticPropsValue,
@@ -55,7 +55,7 @@ interface QueryResultsResponse {
 }
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof bigQueryAuth>,
+  CredentialValueForAuthProperty<typeof bigQueryAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -153,7 +153,7 @@ export const queryJobCompletedTrigger = createTrigger({
   displayName: 'Query Job Completed',
   description:
     'Triggers when a query run by this connection succeeds, with its rows.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a successful (non-errored) QUERY-type job completes in the BigQuery project, detected by polling the project job history. Each event represents one finished query job and carries its metadata plus the fetched result rows. Only query jobs are surfaced; load, copy, and extract jobs are ignored.',
   },

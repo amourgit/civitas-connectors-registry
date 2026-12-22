@@ -11,7 +11,7 @@ export const aiUpdateRecordAction = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: fireberryOutputSchemas['updateRecord'],
-  aiMetadata: {
+  usageHints: {
     description: 'Updates one Fireberry record by object type and record id. fields is a JSON object of only the fields to change, keyed by field system names, e.g. {"telephone1": "+972..."}; send null to clear a field. Fields you leave out are not sent. Idempotent: repeating the same update leaves the record in the same state.',
     idempotent: true,
   },

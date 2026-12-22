@@ -10,7 +10,7 @@ export const githubDeleteBranchAiAction = createAction({
   displayName: 'Delete Branch (Agent)',
   description: 'Deletes a branch from a repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a branch ref (DELETE /repos/{owner}/{repo}/git/refs/heads/{branch}). Use to clean up a merged or stale branch. Resolve branch names via List Branches. Not idempotent: a repeat call on an already-deleted branch returns a not-found error.',
     idempotent: false,

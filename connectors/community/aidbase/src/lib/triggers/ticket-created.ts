@@ -8,7 +8,7 @@ export const ticketCreated = createTrigger({
   classification: 'READ',
   displayName: 'Ticket Created',
   description: 'Fires when a new ticket is created in Aidbase.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new support ticket is submitted in Aidbase, representing a fresh customer request. Can be scoped to a specific ticket form or left open to fire for any form.',
   },

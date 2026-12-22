@@ -10,7 +10,7 @@ export const getDiscount = createAction({
   description: 'Retrieve a discount by ID.',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Lemon Squeezy discount by numeric discount ID: code, amount and type, redemption limit, start/expiry dates and status. Use before sharing a code with a customer to confirm it is published and not expired; use List Discounts to find the ID from a code. Read-only and idempotent.',
     idempotent: true,

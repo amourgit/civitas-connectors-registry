@@ -13,7 +13,7 @@ export const zendeskListSatisfactionRatings = createAction({
   description: 'List customer satisfaction (CSAT) ratings.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists customer satisfaction ratings with score, comment, reason and ticket ID, newest first. Requires an admin.',
     idempotent: true,

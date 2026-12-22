@@ -12,7 +12,7 @@ export const getRedactedAudio = createAction({
   description:
     'Get the bleeped audio of a transcript with redacted audio on.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves the PII-redacted audio result for an existing transcript by its ID; if redaction is ready it returns the redacted audio URL and can optionally download the file into Activepieces storage. Use this only for transcripts created with PII audio redaction enabled. Requires a valid transcript ID; read-only and idempotent.',
     idempotent: true,

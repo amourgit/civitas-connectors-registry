@@ -14,7 +14,7 @@ export const listPublicChannelsAction = createAction({
   description: 'Lists the public channels of a team.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a page of a team\'s active public channels, whether or not the connected user is a member. For the channels a user belongs to use List User Team Channels; to filter by text use Search Channels.',
     idempotent: true,

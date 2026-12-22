@@ -10,7 +10,7 @@ export const getChannelChatBadges = createAction({
   description: 'List the custom chat badges of a channel.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the custom chat badges (subscriber and Bits badges) of a Twitch channel (default: the connected account). Returns badges[] where each item is a badge set with set_id and versions[] (id, title, description, image_url_1x/2x/4x, click_action, click_url). Channels without custom badges return an empty list.',
     idempotent: true,

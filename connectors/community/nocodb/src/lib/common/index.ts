@@ -1,7 +1,7 @@
 import { nocodbAuth } from '../auth';
 import {
   DynamicPropsValue,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   Property,
 } from '@civitas/connector-sdk';
 import { NocoDBClient } from './client';
@@ -12,7 +12,7 @@ import {
   GetTableV3Response,
 } from './types';
 
-export function makeClient(auth: AppConnectionValueForAuthProperty<typeof nocodbAuth>) {
+export function makeClient(auth: CredentialValueForAuthProperty<typeof nocodbAuth>) {
   return new NocoDBClient(auth.props.baseUrl, auth.props.apiToken);
 }
 

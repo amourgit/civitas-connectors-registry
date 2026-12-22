@@ -11,7 +11,7 @@ export const getDomainAction = createAction({
   description: 'Get a sending domain with its verification status and the DNS records to publish.',
   audience: 'human',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Emailit sending domain: verification_status, each record\'s status and error, and the DNS records to publish. Statuses reflect the last DNS check; call Check Domain Verification to re-check now. Read-only; needs a Full Access key.',
     idempotent: true,
@@ -30,7 +30,7 @@ export const getDomainByIdAction = createAction({
   description: 'Get a sending domain by ID or name.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Emailit sending domain: verification_status, each record\'s status and error, and the DNS records to publish. Statuses reflect the last DNS check; call Check Domain Verification to re-check now. Read-only; needs a Full Access key. Takes the domain ID (dom_…) or name (acme.com); List Sending Domains finds them.',
     idempotent: true,

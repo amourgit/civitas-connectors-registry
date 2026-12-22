@@ -11,7 +11,7 @@ export const getGeneration = createAction({
   displayName: 'Get Generation',
   description: "Get a generation's status and, once ready, its link and files.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Fetches the current status, outputs, and metadata of a Gamma generation job by its generation ID (returned from "Generate Gamma"). Use to poll an in-progress generation until it completes and to retrieve the resulting URLs/files. Read-only and idempotent — safe to call repeatedly while waiting for the job to finish.',
     idempotent: true,
   },

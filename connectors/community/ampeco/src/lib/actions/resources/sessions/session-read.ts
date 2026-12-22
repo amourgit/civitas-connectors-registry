@@ -16,7 +16,7 @@ export const sessionReadAction = createAction({
   displayName: 'Resources - Sessions - Read',
   description: 'Session / Read.',
   audience: 'both',
-  aiMetadata: { description: 'Fetch a single AMPECO charging session by its session ID, with optional embeds for authorization, price breakdown, charging periods, and clock-aligned energy consumption. Use when you already know the session ID; to search across sessions use the sessions listing action. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Fetch a single AMPECO charging session by its session ID, with optional embeds for authorization, price breakdown, charging periods, and clock-aligned energy consumption. Use when you already know the session ID; to search across sessions use the sessions listing action. Read-only and idempotent.', idempotent: true },
   props: {
         
   session: Property.ShortText({

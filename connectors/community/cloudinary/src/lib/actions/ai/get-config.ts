@@ -12,7 +12,7 @@ export const cloudinaryGetConfig = createAction({
   description: 'Gets the product environment configuration, such as the folder mode.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the cloud name and environment settings, notably folder_mode ("dynamic" or "fixed"). Check it before folder operations: asset folders, Rename Folder and List Resources by Asset Folder need dynamic mode; on fixed mode, folders are public ID prefixes.',
     idempotent: true,

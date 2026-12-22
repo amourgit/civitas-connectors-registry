@@ -13,7 +13,7 @@ export const deleteSegment = createAction({
   outputSchema: deleteSegmentOutputSchema,
   description: 'Permanently delete a segment',
   audience: 'ai',
-  aiMetadata: { description: 'Permanently deletes a segment by its ID; contacts themselves are not deleted, only their membership in this segment. Effectively idempotent — once deleted, repeating the call has no further effect.', idempotent: true },
+  usageHints: { description: 'Permanently deletes a segment by its ID; contacts themselves are not deleted, only their membership in this segment. Effectively idempotent — once deleted, repeating the call has no further effect.', idempotent: true },
   props: {
     segment_id: resendProps.segmentId,
   },

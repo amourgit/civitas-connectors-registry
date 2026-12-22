@@ -12,7 +12,7 @@ export const deleteRefundReceiptAction = createAction({
 	description: 'Permanently deletes a refund receipt.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one refund receipt; it cannot be restored. Reads the latest SyncToken first. Get the id from List Refund Receipts.',
 		idempotent: false,

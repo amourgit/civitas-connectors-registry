@@ -12,7 +12,7 @@ export const leaveRoom = createAction({
   displayName: 'Leave Room',
   description: 'Leave a room (or reject an invite), optionally forgetting it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Leaves a room, or rejects a pending invite, by roomId (!...). With forget true the room is also removed from this account\'s room list and history. Rejoining a private room afterwards needs a new invite. Leaving again succeeds.',
     idempotent: true,
   },

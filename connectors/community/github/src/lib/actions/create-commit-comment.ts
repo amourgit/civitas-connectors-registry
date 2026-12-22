@@ -15,7 +15,7 @@ export const githubCreateCommitCommentAction = createAction({
   displayName: 'Create Commit Comment',
   description: 'Comments on a commit, or on one line of its diff.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a comment on a specific commit identified by its SHA, optionally anchored to a file path and diff position. Use to leave feedback on a committed change directly on the commit. Not idempotent: each call adds a new comment.',
     idempotent: false,

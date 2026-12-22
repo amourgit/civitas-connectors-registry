@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { runQuery } from './lib/actions/run-query';
 import { findRows } from './lib/actions/find-rows';
 import { insertRow } from './lib/actions/insert-row';
@@ -12,11 +12,10 @@ import { postgresAiActions } from './lib/actions/ai';
 
 export { postgresAuth };
 
-export const postgres = createPiece({
+export const postgres = createConnector({
   displayName: 'Postgres',
   description: "The world's most advanced open-source relational database",
-  minimumSupportedRelease: '0.88.2',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   logoUrl: 'https://cdn.activepieces.com/pieces/postgres.png',
   authors: ["AbdullahBitar", "Willianwg", "dentych", "kishanprmr", "AbdulTheActivePiecer", "khaledmashaly", "abuaboud", "OdaiAhmed99"],
   auth: postgresAuth,

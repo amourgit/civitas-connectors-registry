@@ -12,7 +12,7 @@ export const listCommentsAction = createAction({
 	displayName: 'List Comments',
 	description: 'Lists footer and/or inline comments on a page.',
 	audience: 'human',
-	aiMetadata: { description: 'Lists comments on a Confluence page; a comment-type selector controls whether it returns footer comments, inline comments, or both (fetched separately and returned under footer/inline keys). Body representation (storage or atlas doc) is selectable. Use to read or enumerate a page\'s comments. Read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'Lists comments on a Confluence page; a comment-type selector controls whether it returns footer comments, inline comments, or both (fetched separately and returned under footer/inline keys). Body representation (storage or atlas doc) is selectable. Use to read or enumerate a page\'s comments. Read-only and idempotent.', idempotent: true },
 	propertyGroups: [
 		{ key: 'page', display: 'section', label: 'Page', icon: 'file', props: ['spaceId', 'pageId'] },
 		{ key: 'comments', display: 'section', label: 'Comments', icon: 'reply', props: ['commentType', 'bodyFormat'] },

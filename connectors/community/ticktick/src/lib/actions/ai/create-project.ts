@@ -13,7 +13,7 @@ export const createProjectAction = createAction({
 	description: 'Creates a new TickTick project (list).',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a project and returns it with its new id. Not idempotent: calling twice creates two projects, so check ticktick_list_projects first when unsure. Use viewMode "kanban" if you plan to add columns.',
 		idempotent: false,

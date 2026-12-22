@@ -12,7 +12,7 @@ export const notionGetPage = createAction({
   description:
     "Fetches a single page's metadata and property values by id (a database row is a page).",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fetches a single page's metadata and property values by id (a database row is a page — use this for either). Use when you have a page id (from notion_search) and need its current properties; to read the body blocks use notion_get_block_children. Read-only and safe to retry.",
     idempotent: true,

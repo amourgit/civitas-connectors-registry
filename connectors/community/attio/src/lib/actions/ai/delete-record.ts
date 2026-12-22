@@ -13,7 +13,7 @@ export const attioDeleteRecordAction = createAction({
 	description: 'Permanently deletes a record.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a record by object and record ID. This cannot be undone.',
 		idempotent: false,
 	},

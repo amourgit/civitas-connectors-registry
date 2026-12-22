@@ -11,7 +11,7 @@ export const listForms = createAction({
   displayName: 'List Forms',
   description: 'List the forms of a site with their submission counts.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Netlify Forms detected on one site with their ID, name, field names and submission count. Use a form ID with List Form Submissions. Read-only.',
     idempotent: true,
@@ -30,7 +30,7 @@ export const listFormsById = createAction({
   displayName: 'List Forms by Site ID',
   description: 'List the forms of a site given its ID or domain.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Netlify Forms detected on one site with their ID, name, field names and submission count. Use a form ID with List Form Submissions. Read-only. Get the site ID from List Sites.',
     idempotent: true,

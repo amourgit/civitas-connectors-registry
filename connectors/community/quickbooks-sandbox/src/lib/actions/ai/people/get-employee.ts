@@ -12,7 +12,7 @@ export const getEmployeeAction = createAction({
 	description: 'Gets one employee by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Reads one employee with its name, contact details, hire date and SyncToken. Get the id from List Employees or Create Employee.',
 		idempotent: true,
 	},

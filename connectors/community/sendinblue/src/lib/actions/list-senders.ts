@@ -12,7 +12,7 @@ export const listSenders = createAction({
 	displayName: 'List Senders',
 	description: 'List the verified senders in the Brevo account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every verified sender configured in the Brevo account, optionally filtered by dedicated IP or sender domain. This is the standalone way to see all senders; the Send Transactional Email action uses this same endpoint internally to populate its sender dropdown. Read-only and idempotent.',
 		idempotent: true,

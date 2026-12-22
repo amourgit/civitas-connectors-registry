@@ -15,7 +15,7 @@ export const getPagePreviewAction = createAction({
   description: 'Gets a short text preview of a OneNote page.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets a short plain-text preview (up to about 300 characters) and preview image link of a OneNote page (ID from List Pages). Cheaper than Get Page Content when you only need to tell pages apart.',
     idempotent: true,

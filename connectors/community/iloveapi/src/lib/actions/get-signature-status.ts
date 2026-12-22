@@ -12,7 +12,7 @@ export const getSignatureStatusAction = createAction({
     'Look up the current status of a signature request, including each signer.',
   audience: 'both',
   outputSchema: iloveSchemas.signature,
-  aiMetadata: {
+  usageHints: {
     description:
       'Look up the current status of a signature request by its requester token, including the per-signer state. Read-only and safe to poll repeatedly; use this to check whether a request is completed before downloading signed files or the audit trail.',
     idempotent: true,

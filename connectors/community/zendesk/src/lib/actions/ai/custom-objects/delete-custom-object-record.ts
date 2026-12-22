@@ -13,7 +13,7 @@ export const zendeskDeleteCustomObjectRecord = createAction({
   description: 'Delete a custom object record.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one custom object record. Cannot be undone.',
     idempotent: false,

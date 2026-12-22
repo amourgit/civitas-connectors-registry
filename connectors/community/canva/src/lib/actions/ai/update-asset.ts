@@ -12,7 +12,7 @@ export const canvaUpdateAssetAi = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: canvaOutputSchemas.aiAsset,
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the name and/or tags of an image or video in the Canva library. tags REPLACES all existing tags (send the full list); set clearTags to remove every tag. Omitted fields are left unchanged. Returns the updated asset. Repeating the same update gives the same result.',
     idempotent: true,

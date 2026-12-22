@@ -13,7 +13,7 @@ export const listPageDescendantsAction = createAction({
 	description: 'Lists all content below a page, up to a depth.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every piece of content below a Confluence page (children, grandchildren and so on) up to the given depth, each with its type, depth and parent ID. Use List Child Content for direct children only. Pass nextCursor back as Cursor for the next page.',
 		idempotent: true,

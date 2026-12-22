@@ -12,7 +12,7 @@ export const getLinkByPathAction = createAction({
   displayName: 'Get Link by Path',
   description: "Get a short link's details from its domain and path.",
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up one short link and its details by domain plus path/slug (rather than by link ID). Requires a domain and the bare slug. Read-only and idempotent.',
     idempotent: true,

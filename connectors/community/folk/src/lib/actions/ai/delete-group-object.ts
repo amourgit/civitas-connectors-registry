@@ -13,7 +13,7 @@ export const deleteGroupObject = createAction({
   audience: 'ai',
   classification: 'DESTRUCTIVE',
   outputSchema: folkOutputSchemas.deletedObject,
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one Folk group object (for example a deal) by ID. Cannot be undone; confirm the ID with List Group Objects first. A second call fails with not found.',
     idempotent: false,

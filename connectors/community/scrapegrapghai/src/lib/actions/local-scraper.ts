@@ -10,7 +10,7 @@ export const localScraperAction = createAction({
   displayName: 'Extract Data from HTML',
   description: 'Use AI to pull the information you describe from HTML you already have.',
   audience: 'human',
-  aiMetadata: { description: 'Uses AI to extract information described in a natural-language prompt from raw HTML you supply directly (max 2MB); optionally pass an output schema to shape the result into structured fields. Choose this when you already have the page HTML in hand and do not want the service to fetch a URL — for a live URL use Extract Data from Webpage instead. Read-only and safe to retry.', idempotent: true },
+  usageHints: { description: 'Uses AI to extract information described in a natural-language prompt from raw HTML you supply directly (max 2MB); optionally pass an output schema to shape the result into structured fields. Choose this when you already have the page HTML in hand and do not want the service to fetch a URL — for a live URL use Extract Data from Webpage instead. Read-only and safe to retry.', idempotent: true },
   auth: scrapegraphaiAuth,
   props: {
     info: Property.MarkDown({

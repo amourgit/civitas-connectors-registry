@@ -14,7 +14,7 @@ export const listProjectsAction = createAction({
 	description: 'Lists the projects in a workspace or folder, optionally filtered by name.',
 	classification: 'SEARCH',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists all projects in one Taskade workspace or folder (a workspace ID lists its home folder), with ID, name, archived state and link. Optionally keeps only names containing some text (case-insensitive) and can hide archived projects. Use to find a project ID by name. Read-only and idempotent.',
 		idempotent: true,

@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { getCallAction } from './lib/actions/get-call';
 import { queryCallsAction } from './lib/actions/query-calls';
@@ -12,12 +12,11 @@ import { newCallCreatedTrigger } from './lib/triggers/new-call-created';
 import { leexiAuth } from './lib/common/auth';
 import { BASE_URL } from './lib/common/constants';
 
-export const leexi = createPiece({
+export const leexi = createConnector({
   displayName: 'Leexi',
   description: 'AI Notetaker',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE, PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE, ConnectorCategory.PRODUCTIVITY],
   auth: leexiAuth,
-  minimumSupportedRelease: '0.86.4',
   logoUrl: 'https://cdn.activepieces.com/pieces/leexi.png',
   authors: ['kishanprmr', 'OdaiAhmed99'],
   actions: [

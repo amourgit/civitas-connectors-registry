@@ -34,6 +34,6 @@ describe('new call created output schema', () => {
 
 describe('list call notes metadata', () => {
   it('tells the agent only the first locale is returned', () => {
-    expect(listCallNotesAction.aiMetadata?.description).toContain('first locale of each note only');
+    expect(listCallNotesAction.usageHints?.description).toContain('first locale of each note only');
   });
 });

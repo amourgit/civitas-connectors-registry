@@ -14,7 +14,7 @@ export const deleteAppFieldAction = createAction({
   description: 'Deletes a field from an app, optionally deleting the values stored in it.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a field from a Podio app so new items and edits no longer have it; existing items still show their old value unless Delete Values is "true", which removes those values for good. Returns the new app revision. The app id comes from List Apps or Get App, the field id from the fields of Get App.',
     idempotent: false,

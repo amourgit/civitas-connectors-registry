@@ -14,7 +14,7 @@ export const mailjetListSubscriptionsAction = createAction({
 	description: 'Lists contact-in-list subscription records.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists subscription records (one per contact per list) with their IDs and unsubscribed state. Filter by contact list, contact or email. Page with Limit and Offset.',
 		idempotent: true,

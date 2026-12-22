@@ -1,8 +1,8 @@
 import {
   TriggerStrategy,
   createTrigger,
-  PiecePropValueSchema,
-  AppConnectionValueForAuthProperty,
+  ConnectorPropValueSchema,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { quickbooksAuth } from '../lib/auth';
 import {
@@ -15,7 +15,7 @@ import dayjs from 'dayjs';
 import { QuickbooksCustomer } from '../lib/types';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof quickbooksAuth>,
+  CredentialValueForAuthProperty<typeof quickbooksAuth>,
   Record<string, unknown>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -54,7 +54,7 @@ export const newCustomer = createTrigger({
   classification: 'READ',
   displayName: 'New Customer',
   description: 'Triggers when a new customer is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new customer is created in the connected QuickBooks company, emitting the newly created customer record. Use to react to a new customer being added to the books.',
   },
   props: {},

@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { googleChatApiAuth } from './lib/common/constants';
 import { newMessage } from './lib/triggers/new-message';
 import { newMention } from './lib/triggers/new-mention';
@@ -8,15 +8,14 @@ import { addASpaceMember } from './lib/actions/add-a-space-member';
 import { getMessageDetails } from './lib/actions/get-message';
 import { searchMessages } from './lib/actions/search-messages';
 import { findMember } from './lib/actions/find-member';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const googlechat = createPiece({
+export const googlechat = createConnector({
   displayName: 'Google Chat',
   auth: googleChatApiAuth,
-  minimumSupportedRelease: '0.36.1',
   description: 'Google Chat is a messaging app that allows you to send and receive messages, create spaces, and more.',
   logoUrl: 'https://cdn.activepieces.com/pieces/googlechat.png',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   authors: ["gs03-dev", "onyedikachi-david"],
   actions: [
     sendAMessage,

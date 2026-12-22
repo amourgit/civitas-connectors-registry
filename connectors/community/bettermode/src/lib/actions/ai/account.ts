@@ -12,7 +12,7 @@ export const getCurrentMemberAction = createAction({
   displayName: 'Get Current Member',
   description: 'Get the member the connection is logged in as.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the Bettermode member this connection acts as (ID, name, email, role). Use first to learn your own member ID or check whether the connection has an admin role. Read-only, safe to retry.',
     idempotent: true,
@@ -40,7 +40,7 @@ export const getNetworkAction = createAction({
   displayName: 'Get Community',
   description: 'Get the community (network) details.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the connected Bettermode community: ID, name, domain, plan and member count. Use to confirm which community you are working in or check the plan before plan-gated actions (events, chat, badges). Read-only, safe to retry.',
     idempotent: true,

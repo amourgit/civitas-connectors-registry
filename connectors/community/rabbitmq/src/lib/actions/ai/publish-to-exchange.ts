@@ -10,7 +10,7 @@ export const publishToExchange = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: publishOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Publishes one message to an existing RabbitMQ exchange with a routing key, and waits for the broker to confirm it. The exchange routes it to every bound queue whose binding matches; a message that matches no binding is dropped silently. Use List Exchanges and List Bindings to find the exchange and a matching routing key. Use Publish to Queue to target one queue directly. Not idempotent: every call publishes a new message.',
     idempotent: false,

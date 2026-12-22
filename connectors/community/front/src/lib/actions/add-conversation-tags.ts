@@ -10,7 +10,7 @@ export const addConversationTags = createAction({
   displayName: 'Add Conversation Tags',
   description: 'Add one or more tags to a conversation.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Apply one or more existing tags (by tag ID) to a Front conversation for categorization or routing. Use to label a thread; tags must already exist. Effectively idempotent: re-applying a tag already present leaves the conversation tag set unchanged.',
     idempotent: true,

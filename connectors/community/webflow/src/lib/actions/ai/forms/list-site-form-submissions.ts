@@ -13,7 +13,7 @@ export const listSiteFormSubmissionsAction = createAction({
 	description: 'Lists the form submissions of a site.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the form submissions across a whole site, optionally only those of one form element, which also gathers every component instance of that form. Pages with limit and offset. Get the site id from List Sites and the element id (formElementId) from List Forms. Webflow answers 409 until the site has been published, so run Publish Site first if it does.',
 		idempotent: true,

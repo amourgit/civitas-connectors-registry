@@ -1,18 +1,5 @@
-import {
-  AppConnectionType,
-  AppConnectionValue,
-  ExecutionType,
-  RespondResponse,
-  ResumePayload,
-  TriggerPayload,
-  TriggerStrategy,
-  DelayPauseMetadata,
-  PauseMetadata,
-  WebhookPauseMetadata,
-} from '@civitas/connector-types';
-import type { SeekPage } from '@civitas/connector-utils';
-import type { FlowRunId, ProjectId } from '@civitas/connector-utils';
-import type { Readable } from 'node:stream'
+import { CredentialType, CredentialValue, TriggerPayload, TriggerStrategy } from '@civitas/connector-types';
+import type { Readable } from 'node:stream';
 
 import {
   BasicAuthProperty,
@@ -23,25 +10,41 @@ import {
   SecretTextProperty,
   StaticPropsValue,
 } from '../property';
-import { PieceAuthProperty } from '../property/authentication';
-import type { PopulatedFlowSummary } from '@civitas/connector-types';
+import { ConnectorAuthProperty } from '../property/authentication';
+import type { LogPort } from '../ports';
 
-export type BaseContext<
-  PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined,
-  Props extends InputPropertyMap
-> = {
-  flows: FlowsContext;
-  step: StepContext;
-    auth: AppConnectionValueForAuthProperty<PieceAuth>;
-  propsValue: StaticPropsValue<Props>;
-  store: Store;
-  project: {
-    id: ProjectId;
-    externalId: () => Promise<string | undefined>;
-  };
-  connections: ConnectionsManager;
+/** Ce que l'hôte met à disposition du connecteur (voir docs/spec/ports.md). */
+export type ServerContext = {
+  /** URL publique du registre (webhooks, redirections). */
+  publicUrl: string;
+  /** Présent seulement si l'hôte fournit le port `identity` : jeton d'identité fédéré (OIDC). */
+  mintOidcToken?: (params: { audience: string }) => Promise<string>;
 };
 
+export class HostContextError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'HostContextError';
+  }
+}
+
+export function isHostContextError(error: unknown): error is HostContextError {
+  return error instanceof Error && error.name === 'HostContextError';
+}
+
+export type BaseContext<
+  ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined,
+  Props extends InputPropertyMap
+> = {
+  auth: CredentialValueForAuthProperty<ConnectorAuth>;
+  propsValue: StaticPropsValue<Props>;
+  /** Port `kv`. */
+  store: Store;
+  server: ServerContext;
+  /** Identifiant de corrélation de la requête. */
+  requestId: string;
+  log: LogPort;
+};
 
 type ExtractCustomAuthProps<T> = T extends CustomAuthProperty<infer Props> ? Props : never;
 
@@ -49,24 +52,26 @@ type ExtractOIDCProps<T> = T extends OIDCProperty<infer Props> ? Props : never;
 
 type ExtractOAuth2Props<T> = T extends OAuth2Property<infer Props> ? Props : never;
 
-
-export type AppConnectionValueForAuthProperty<T extends PieceAuthProperty | PieceAuthProperty[] | undefined> = 
-  T extends PieceAuthProperty[] ? AppConnectionValueForSingleAuthProperty<T[number]> :
-  T extends PieceAuthProperty ? AppConnectionValueForSingleAuthProperty<T> :
+export type CredentialValueForAuthProperty<T extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined> =
+  T extends ConnectorAuthProperty[] ? CredentialValueForSingleAuthProperty<T[number]> :
+  T extends ConnectorAuthProperty ? CredentialValueForSingleAuthProperty<T> :
   T extends undefined ? undefined : never;
 
-type AppConnectionValueForSingleAuthProperty<T extends PieceAuthProperty | undefined> =
-  T extends SecretTextProperty<boolean> ? AppConnectionValue<AppConnectionType.SECRET_TEXT> :
-  T extends BasicAuthProperty ? AppConnectionValue<AppConnectionType.BASIC_AUTH> :
-  T extends CustomAuthProperty<any> ? AppConnectionValue<AppConnectionType.CUSTOM_AUTH, StaticPropsValue<ExtractCustomAuthProps<T>>> :
-  T extends OIDCProperty<any> ? AppConnectionValue<AppConnectionType.OIDC, StaticPropsValue<ExtractOIDCProps<T>>> :
-  T extends OAuth2Property<any> ? AppConnectionValue<AppConnectionType.OAUTH2, StaticPropsValue<ExtractOAuth2Props<T>>> :
+type CredentialValueForSingleAuthProperty<T extends ConnectorAuthProperty | undefined> =
+  T extends SecretTextProperty<boolean> ? CredentialValue<CredentialType.SECRET_TEXT> :
+  T extends BasicAuthProperty ? CredentialValue<CredentialType.BASIC_AUTH> :
+  T extends CustomAuthProperty<any> ? CredentialValue<CredentialType.CUSTOM_AUTH, StaticPropsValue<ExtractCustomAuthProps<T>>> :
+  T extends OIDCProperty<any> ? CredentialValue<CredentialType.OIDC, StaticPropsValue<ExtractOIDCProps<T>>> :
+  T extends OAuth2Property<any> ? CredentialValue<CredentialType.OAUTH2, StaticPropsValue<ExtractOAuth2Props<T>>> :
   T extends undefined ? undefined : never;
+
 type AppWebhookTriggerHookContext<
-  PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined,
+  ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined,
   TriggerProps extends InputPropertyMap
-> = BaseContext<PieceAuth, TriggerProps> & {
+> = BaseContext<ConnectorAuth, TriggerProps> & {
   webhookUrl: string;
+  /** Identifiant stable de l'abonnement (fourni par l'appelant). */
+  subscriptionId: string;
   payload: TriggerPayload;
   app: {
     createListeners({
@@ -80,203 +85,60 @@ type AppWebhookTriggerHookContext<
 };
 
 type PollingTriggerHookContext<
-  PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined,
+  ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined,
   TriggerProps extends InputPropertyMap
-> = BaseContext<PieceAuth, TriggerProps> & {
-  server: ServerContext;
+> = BaseContext<ConnectorAuth, TriggerProps> & {
+  subscriptionId: string;
+  /** Vrai si l'abonnement est réactivé alors qu'un état précédent existe dans le kv. */
+  isResubscribe?: boolean;
+  /** Suggestion de planification renvoyée à l'appelant, qui orchestre la fréquence. */
   setSchedule(schedule: SetScheduleRequest): void;
-  isRepublish?: boolean;
 };
 
 type WebhookTriggerHookContext<
-  PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined,
+  ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined,
   TriggerProps extends InputPropertyMap,
-> = BaseContext<PieceAuth, TriggerProps> & {
+> = BaseContext<ConnectorAuth, TriggerProps> & {
   webhookUrl: string;
+  subscriptionId: string;
+  isResubscribe?: boolean;
   payload: TriggerPayload;
-  server: ServerContext;
-  isRepublish?: boolean;
 };
+
 export type TriggerHookContext<
-  PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined,
+  ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined,
   TriggerProps extends InputPropertyMap,
   S extends TriggerStrategy,
 > = S extends TriggerStrategy.APP_WEBHOOK
-  ? AppWebhookTriggerHookContext<PieceAuth, TriggerProps>
+  ? AppWebhookTriggerHookContext<ConnectorAuth, TriggerProps>
   : S extends TriggerStrategy.POLLING
-  ? PollingTriggerHookContext<PieceAuth, TriggerProps>
+  ? PollingTriggerHookContext<ConnectorAuth, TriggerProps>
   : S extends TriggerStrategy.WEBHOOK
-  ? WebhookTriggerHookContext<PieceAuth, TriggerProps> & {
-    server: ServerContext;
-  }
+  ? WebhookTriggerHookContext<ConnectorAuth, TriggerProps>
   : never;
 
 export type TestOrRunHookContext<
-  PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined,
+  ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined,
   TriggerProps extends InputPropertyMap,
   S extends TriggerStrategy
-> = TriggerHookContext<PieceAuth, TriggerProps, S> & {
+> = TriggerHookContext<ConnectorAuth, TriggerProps, S> & {
   files: FilesService;
 };
-
-export type StopHookParams = {
-  response: RespondResponse;
-};
-
-export type RespondHookParams = {
-  response: RespondResponse;
-};
-
-export type StopHook = (params?: StopHookParams) => void;
-
-export type RespondHook = (params?: RespondHookParams) => void;
-
-/** @deprecated Since 2026-04-12. Use {@link CreateWaitpointHook} and {@link WaitForWaitpointHook} instead. */
-export type PauseHookParams = {
-  pauseMetadata: PauseMetadata;
-};
-
-/** @deprecated Since 2026-04-12. Use {@link CreateWaitpointHook} and {@link WaitForWaitpointHook} instead. */
-export type PauseHook = (params: {
-  pauseMetadata: Omit<DelayPauseMetadata, 'requestIdToReply'> | Omit<WebhookPauseMetadata, 'requestId' | 'requestIdToReply'>
-}) => void;
-
-export type FlowsContext = {
-  list(params?: ListFlowsContextParams): Promise<SeekPage<PopulatedFlowSummary>>
-  current: {
-    id: string;
-    version: {
-      id: string;
-    };
-  };
-}
-
-export type StepContext = {
-  name: string;
-}
-
-export type ListFlowsContextParams = {
-  externalIds?: string[]
-}
-
 
 export type PropertyContext = {
   server: ServerContext;
-  project: {
-    id: ProjectId;
-    externalId: () => Promise<string | undefined>;
-  };
   searchValue?: string;
-  flows: FlowsContext;
-  connections: ConnectionsManager;
-};
-
-export type ServerContext = {
-  apiUrl: string;
-  publicUrl: string;
-  token: string;
-};
-
-export type AuthValidationServerContext = Omit<ServerContext, 'token'> & {
-  mintOidcToken: (params: { audience: string }) => Promise<string>;
-};
-
-export class PieceServerContextError extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = 'PieceServerContextError';
-  }
-}
-
-export function isPieceServerContextError(error: unknown): error is PieceServerContextError {
-  return error instanceof Error && error.name === 'PieceServerContextError';
-}
-
-export type CreateWaitpointParams = {
-  type: 'DELAY' | 'WEBHOOK';
-  version?: 'V0' | 'V1';
-  resumeDateTime?: string;
-  responseToSend?: RespondResponse;
-  maxTestWaitMs?: number;
-};
-
-export type CreateWaitpointResult = {
-  id: string;
-  resumeUrl: string;
-  publicResumeUrl?: string;
-  buildResumeUrl: (params: { queryParams: Record<string, string>, sync?: boolean }) => string;
-};
-
-export type CreateWaitpointHook = (params: CreateWaitpointParams) => Promise<CreateWaitpointResult>;
-export type WaitForWaitpointHook = (waitpointId: string) => void;
-
-export type RunContext = {
-  id: FlowRunId;
-  canPause: boolean;
-  stop: StopHook;
-  /** @deprecated Use createWaitpoint + waitForWaitpoint instead */
-  pause?: PauseHook;
-  respond: RespondHook;
-  createWaitpoint: CreateWaitpointHook;
-  waitForWaitpoint: WaitForWaitpointHook;
-}
-
-export type OnStartContext<
-  PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined,
-  TriggerProps extends InputPropertyMap
-> = Omit<BaseContext<PieceAuth, TriggerProps>, 'flows'> & {
-  run: Pick<RunContext, 'id'>;
-  payload: unknown;
-}
-
-
-export type OutputContext = {
-  update: (params: {
-    data: {
-      [key: string]: unknown;
-    };
-  }) => Promise<void>;
-}
-
-type BaseActionContext<
-  ET extends ExecutionType,
-  PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined,
-  ActionProps extends InputPropertyMap
-> = BaseContext<PieceAuth, ActionProps> & {
-  executionType: ET;
-  tags: TagsManager;
-  server: ServerContext;
-  files: FilesService;
-  output: OutputContext;
-  run: RunContext;
-  /** @deprecated Use waitpoint.buildResumeUrl() from createWaitpoint result instead */
-  generateResumeUrl?: (params: {
-    queryParams: Record<string, string>,
-    sync?: boolean
-  }) => string;
-};
-
-type BeginExecutionActionContext<
-  PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined = undefined,
-  ActionProps extends InputPropertyMap = InputPropertyMap
-> = BaseActionContext<ExecutionType.BEGIN, PieceAuth, ActionProps>;
-
-type ResumeExecutionActionContext<
-  PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined = undefined,
-  ActionProps extends InputPropertyMap = InputPropertyMap
-> = BaseActionContext<ExecutionType.RESUME, PieceAuth, ActionProps> & {
-  resumePayload: ResumePayload;
 };
 
 export type ActionContext<
-  PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined = undefined,
+  ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined = undefined,
   ActionProps extends InputPropertyMap = InputPropertyMap
-> =
-  | BeginExecutionActionContext<PieceAuth, ActionProps>
-  | ResumeExecutionActionContext<PieceAuth, ActionProps>;
-
-
-
+> = BaseContext<ConnectorAuth, ActionProps> & {
+  /** Port `files`. */
+  files: FilesService;
+  /** Clé d'idempotence fournie par l'appelant, le cas échéant. */
+  idempotencyKey?: string;
+};
 
 export interface FilesService {
   write({
@@ -300,16 +162,6 @@ export type UploadedFile = {
   url: string;
 };
 
-export interface ConnectionsManager {
-  get(
-    key: string
-  ): Promise<AppConnectionValue | Record<string, unknown> | string | null>;
-}
-
-export interface TagsManager {
-  add(params: { name: string }): Promise<void>;
-}
-
 export interface Store {
   put<T>(key: string, value: T, scope?: StoreScope): Promise<T>;
   get<T>(key: string, scope?: StoreScope): Promise<T | null>;
@@ -317,9 +169,10 @@ export interface Store {
 }
 
 export enum StoreScope {
-  // Collection were deprecated in favor of project
-  PROJECT = 'COLLECTION',
-  FLOW = 'FLOW',
+  /** Partagé entre tous les abonnements d'un même registre. */
+  SHARED = 'SHARED',
+  /** Propre à l'abonnement (trigger) courant. */
+  SUBSCRIPTION = 'SUBSCRIPTION',
 }
 
 export type SetScheduleRequest =

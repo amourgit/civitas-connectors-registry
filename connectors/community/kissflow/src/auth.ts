@@ -1,6 +1,6 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
-export const kissflowAuth = PieceAuth.CustomAuth({
+export const kissflowAuth = ConnectorAuth.CustomAuth({
   description: `
 You can generate your Access Key following these instructions:
 https://community.kissflow.com/t/35h4az8/api-authentication#access-keys
@@ -36,7 +36,7 @@ https://community.kissflow.com/t/35h4az8/api-authentication#access-keys
       displayName: 'Access Key ID',
       required: true,
     }),
-    accessKeySecret: PieceAuth.SecretText({
+    accessKeySecret: ConnectorAuth.SecretText({
       displayName: 'Access Key Secret',
       required: true,
     }),

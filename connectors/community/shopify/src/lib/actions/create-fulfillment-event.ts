@@ -10,7 +10,7 @@ export const createFulfillmentEventAction = createAction({
   displayName: 'Create Fulfillment Event',
   description: 'Add a tracking status to a fulfillment.',
   audience: 'both',
-  aiMetadata: { description: 'Record a tracking-status event (e.g. in transit, delivered) on an existing fulfillment within an order. Use to post shipment progress updates; requires the order ID, fulfillment ID, and a status. Each call appends a new event, so repeating it adds duplicate events.', idempotent: false },
+  usageHints: { description: 'Record a tracking-status event (e.g. in transit, delivered) on an existing fulfillment within an order. Use to post shipment progress updates; requires the order ID, fulfillment ID, and a status. Each call appends a new event, so repeating it adds duplicate events.', idempotent: false },
   propertyGroups: [
     {
       key: 'shipment',

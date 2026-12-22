@@ -12,7 +12,7 @@ export const editRedditComment = createAction({
   displayName: 'Edit Comment',
   description: 'Replace the text of one of your comments.',
   audience: 'human',
-  aiMetadata: { description: 'Replaces the text of an existing comment owned by the authenticated account, identified by comment ID. Use it to update a comment you previously posted. Requires the comment ID (with or without the t1_ prefix) and the new content. Idempotent — repeating with the same content leaves the comment in the same state.', idempotent: true },
+  usageHints: { description: 'Replaces the text of an existing comment owned by the authenticated account, identified by comment ID. Use it to update a comment you previously posted. Requires the comment ID (with or without the t1_ prefix) and the new content. Idempotent — repeating with the same content leaves the comment in the same state.', idempotent: true },
   props: {
     ownership_note: Property.MarkDown({
       value: "Only your own comments can be edited.",

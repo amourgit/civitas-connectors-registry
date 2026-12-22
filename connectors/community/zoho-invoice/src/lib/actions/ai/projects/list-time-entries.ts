@@ -13,7 +13,7 @@ export const listTimeEntriesAction = createAction({
 	description: 'Lists the time entries logged in Zoho Invoice.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists time entries with time_entry_id, project, task, user, date, duration and billed status, one page at a time. Filter by project, user, a date range or a period/billing filter. Use List Projects and List Users to find the filter IDs.',
 		idempotent: true,

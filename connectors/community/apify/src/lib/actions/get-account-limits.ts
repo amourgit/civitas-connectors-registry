@@ -11,7 +11,7 @@ export const apifyGetAccountLimits = createAction({
   description: 'Retrieves the authenticated account\'s plan limits and current usage.',
   audience: 'ai',
   outputSchema: getAccountLimitsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Get the account\'s plan limits and current usage (e.g. max concurrent runs, monthly compute). Use this to decide whether a run will fit the plan before starting it with Run Actor, or to explain a usage-limit error. Use Get Account for the profile. Read-only and idempotent.',
     idempotent: true,

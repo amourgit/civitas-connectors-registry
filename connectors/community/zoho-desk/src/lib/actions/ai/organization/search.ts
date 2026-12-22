@@ -14,7 +14,7 @@ export const zohoDeskSearchAction = createAction({
 	description: 'Searches tickets, contacts, accounts and other records in one query.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches across modules (tickets, contacts, accounts, tasks and more) with one text query and returns the matches with their module. Use the module-specific search actions for field filters.',
 		idempotent: true,

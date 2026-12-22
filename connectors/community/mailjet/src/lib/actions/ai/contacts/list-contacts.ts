@@ -14,7 +14,7 @@ export const mailjetListContactsAction = createAction({
 	description: 'Lists Mailjet contacts, optionally filtered by list or campaign.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists contacts with their IDs and emails. Filter by Contact List ID (from List Contact Lists) or Campaign ID. Page with Limit and Offset; the response has Total.',
 		idempotent: true,

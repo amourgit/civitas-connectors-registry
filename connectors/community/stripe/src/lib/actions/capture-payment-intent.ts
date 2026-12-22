@@ -15,7 +15,7 @@ export const stripeCapturePaymentIntent = createAction({
   displayName: 'Capture Payment Intent (Agent)',
   description: 'Capture funds from an authorized PaymentIntent.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Captures the funds of a PaymentIntent that was authorized with manual capture (status requires_capture). Optionally capture a partial amount (in the smallest currency unit, e.g. cents). The capture is final and releases the rest of the hold unless final_capture is false, which only PaymentIntents with multicapture accept. Use to settle a held authorization. Money-moving and not idempotent.',
     idempotent: false,

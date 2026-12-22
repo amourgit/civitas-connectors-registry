@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import dayjs from 'dayjs';
 import { quickbooksAuth } from '../auth';
@@ -6,7 +6,7 @@ import { quickbooksApi } from '../common/api';
 import type { QuickbooksBill } from '../common/types';
 import { newBillOutputSchema } from '../output-schemas';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof quickbooksAuth>, Record<string, unknown>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof quickbooksAuth>, Record<string, unknown>> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, lastFetchEpochMS }) {
 		const records = await quickbooksApi.listChangedEntities<QuickbooksBill>({
@@ -29,7 +29,7 @@ export const newBill = createTrigger({
 	outputSchema: newBillOutputSchema,
 	displayName: 'New Bill',
 	description: 'Triggers when a new bill (accounts payable) is created in QuickBooks.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new vendor bill is created in the connected QuickBooks company, emitting the bill record. Use to react to new accounts-payable obligations, e.g. to route bills for approval.',
 	},
 	props: {},

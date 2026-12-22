@@ -13,7 +13,7 @@ export const getChannel = createAction({
   description: 'Gets one channel of a team by its ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one channel of a team by its ID, with its name, description, membership type and web URL. Team IDs come from List Joined Teams and channel IDs from List Channels or List All Channels.',
     idempotent: true,

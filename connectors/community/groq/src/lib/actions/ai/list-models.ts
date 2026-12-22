@@ -11,7 +11,7 @@ export const listModelsAction = createAction({
   description: 'List the models available to your Groq account.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every model the account can call, with its ID, owner, context window and active flag. Call it first to get the model IDs every other Groq action takes; use Get Model for one model.',
     idempotent: true,

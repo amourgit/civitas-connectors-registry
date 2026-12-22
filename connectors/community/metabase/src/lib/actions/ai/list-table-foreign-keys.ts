@@ -12,7 +12,7 @@ export const listTableForeignKeysAction = createAction({
   description: 'List the foreign keys that point to a table.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the foreign keys in other tables that reference this table, with origin and destination field ids, to plan joins.',
     idempotent: true,

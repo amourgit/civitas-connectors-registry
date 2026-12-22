@@ -11,7 +11,7 @@ export const aiListPaymentMethodsAction = createAction({
   displayName: 'List Payment Methods',
   description: 'Lists the payment methods available to the store.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the payment methods Salla offers the store, each with id, slug (for example mada, credit_card, cod, bank, apple_pay) and name. Call it to get valid slugs for the payment_methods filter of List Orders and the payment_method field of Update Order; Create Order accepts only credit_card, mada, bank, cod and subscription.',
     idempotent: true,

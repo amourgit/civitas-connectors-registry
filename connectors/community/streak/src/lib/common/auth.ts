@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { streakApiCall } from './client';
 
-export const streakAuth = PieceAuth.SecretText({
+export const streakAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `Your personal Streak API key.
 

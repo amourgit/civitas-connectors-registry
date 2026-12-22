@@ -9,7 +9,7 @@ export const createUser = createAction({
     displayName: 'Create User',
     description: 'Creates a user in Supabase Auth. Requires the Service Role Key.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description: 'Creates a new user in Auth with an email/phone and password that can sign in immediately, skipping the invite/confirmation email flow. Requires the Service Role Key. Use for programmatic account provisioning; use Invite User by Email instead if the user should set their own password via an email link. Not idempotent: calling twice with the same email creates a conflict error, not a second identical user.',
         idempotent: false,
     },

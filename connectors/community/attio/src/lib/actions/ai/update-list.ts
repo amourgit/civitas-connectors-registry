@@ -13,7 +13,7 @@ export const attioUpdateListAction = createAction({
 	description: 'Updates the name, slug or access of a list.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Updates only the supplied fields of a list; omitted fields keep their current value.',
 		idempotent: true,
 	},

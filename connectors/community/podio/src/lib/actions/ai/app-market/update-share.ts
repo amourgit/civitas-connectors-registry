@@ -14,7 +14,7 @@ export const updateShareAction = createAction({
   description: 'Updates the listing details of an app market share.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates the listing of a Podio app market share (name, abstract, description, language, categories, screenshots, video); only the props given are sent. The share id comes from Get Own Shares, category ids from List App Market Categories, file ids from Upload File.',
     idempotent: true,

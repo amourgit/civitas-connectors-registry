@@ -1,5 +1,5 @@
 import { httpClient, HttpMethod, AuthenticationType } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 export interface PinchPaymentsAuthCredentials {
   username: string;
@@ -37,7 +37,7 @@ export async function getPinchPaymentsToken(
   return response.body;
 }
 
-export const pinchPaymentsAuth = PieceAuth.CustomAuth({
+export const pinchPaymentsAuth = ConnectorAuth.CustomAuth({
   description: `Connect your Pinch Payments account
 
 This connector requires Pinch Payments API credentials. (Application ID and Secret Key)

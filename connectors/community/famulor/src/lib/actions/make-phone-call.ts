@@ -10,7 +10,7 @@ export const makePhoneCall = createAction({
   displayName: 'Make Phone Call',
   description: 'Initiate an AI-powered phone call to a customer.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Place a single outbound AI-assistant phone call to one customer number, using the chosen assistant and optional template variables. Use for one-off calls; for bulk outbound calling use a campaign (Start/Stop Campaign) instead. Each invocation dials a new call, so it is not idempotent.',
     idempotent: false,

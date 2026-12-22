@@ -13,7 +13,7 @@ export const attioReplaceMeetingRecordsAction = createAction({
 	description: 'Replaces all records linked to a meeting.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Sets the meeting linked records to exactly the given list; any record not in it is unlinked, including ones linked automatically.',
 		idempotent: true,
 	},

@@ -13,7 +13,7 @@ export const resumeRecurringInvoiceAction = createAction({
 	description: 'Resumes a stopped recurring invoice profile.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Resumes a stopped recurring invoice profile so it generates invoices again on its schedule. Use List Recurring Invoices to find the ID.',
 		idempotent: true,

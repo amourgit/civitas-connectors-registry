@@ -20,7 +20,7 @@ export const shopifyAiListScriptTags = createAction({
   displayName: 'List Script Tags',
   description: 'List the script tags that load JavaScript on the online store.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists script tags: remote JavaScript files that the storefront loads on every page of a vintage (non-Online Store 2.0) theme, each with its src URL, display scope and cache flag. Script tags are a legacy surface; themes built on Online Store 2.0 ignore them. Filter by exact script URL with src, or with Shopify search syntax such as "src:https://cdn.example.com/widget.js" or "created_at:>2026-01-01". Paged: pass end_cursor back as the cursor while has_next_page is true. Needs the read_script_tags access scope. Read-only.',
     idempotent: true,

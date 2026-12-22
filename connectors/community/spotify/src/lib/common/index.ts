@@ -2,7 +2,7 @@ import { getAccessTokenOrThrow, HttpMethod } from '@civitas/connector-common';
 import {
   OAuth2PropertyValue,
   MarkdownVariant,
-  PieceAuth,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { SpotifyWebApi } from './client';
@@ -208,7 +208,7 @@ export const spotifyPolling = {
 };
 
 export const spotifyCommon = {
-  authentication: PieceAuth.OAuth2({
+  authentication: ConnectorAuth.OAuth2({
     description: markdownDescription,
     required: true,
     authUrl: 'https://accounts.spotify.com/authorize',

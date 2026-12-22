@@ -10,7 +10,7 @@ export const updateChatSettings = createAction({
   description: 'Turn chat modes on or off (slow, follower-only, subscriber-only and so on).',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Change chat settings of a Twitch channel (default: the connected account). Requires moderator:manage:chat_settings; the connected account acts as the moderator and must have moderator rights. Each mode is "yes" (on), "no" (off) or left empty (unchanged): emote_mode, follower_mode (+ follower_mode_duration 0-129600 minutes), slow_mode (+ slow_mode_wait_time 3-120 seconds), subscriber_mode, unique_chat_mode, non_moderator_chat_delay (+ duration 2, 4 or 6 seconds). Setting a duration also turns its mode on. Returns the full updated settings. Repeating the same call leaves chat unchanged.',
     idempotent: true,

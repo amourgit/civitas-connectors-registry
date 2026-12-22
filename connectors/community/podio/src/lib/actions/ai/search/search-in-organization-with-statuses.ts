@@ -14,7 +14,7 @@ export const searchInOrganizationWithStatusesAction = createAction({
   description: 'Searches an organization, with statuses as a searchable type.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the items, statuses and non-private tasks of one Podio organization, up to 20 per call. This is the older search; it exists because it accepts the object type "status", which the v2 search actions do not. Prefer Search In Organization otherwise. The organization id comes from List Organizations.',
     idempotent: true,

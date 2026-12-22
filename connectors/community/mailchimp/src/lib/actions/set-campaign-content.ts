@@ -12,7 +12,7 @@ export const setCampaignContent = createAction({
   displayName: 'Set Campaign Content',
   description: 'Replace the content of a draft campaign with HTML, a template, or a web page URL.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Replaces the whole body of a draft campaign (campaign_id with status save). Give exactly one source: HTML (optionally with plain text), a template ID (from List Templates), or a public URL whose page Mailchimp imports. Idempotent: the same input sets the same content again.',
     idempotent: true,
   },

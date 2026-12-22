@@ -11,7 +11,7 @@ export const unstarNotificationAction = createAction({
   description: 'Removes the star from a notification.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the star from one Podio notification; Star Notification reverses it. The notification id comes from Get Notifications.',
     idempotent: true,

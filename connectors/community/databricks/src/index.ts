@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 
 import { askGenieAction } from './lib/actions/ask-genie';
 import { findRowsAction } from './lib/actions/find-rows';
@@ -12,15 +12,14 @@ import { upsertRowAction } from './lib/actions/upsert-row';
 import { databricksAuth } from './lib/auth';
 import { databricksClient } from './lib/common/client';
 
-export const databricks = createPiece({
+export const databricks = createConnector({
   displayName: 'Databricks',
   description:
     'Data and AI platform: query and load Unity Catalog tables, upload files to volumes and ask Genie questions.',
-  minimumSupportedRelease: '0.86.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/databricks.png',
   categories: [
-    PieceCategory.DEVELOPER_TOOLS,
-    PieceCategory.BUSINESS_INTELLIGENCE,
+    ConnectorCategory.DEVELOPER_TOOLS,
+    ConnectorCategory.BUSINESS_INTELLIGENCE,
   ],
   auth: databricksAuth,
   authors: ['kishanprmr'],

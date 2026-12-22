@@ -11,7 +11,7 @@ export const aiListBranchesAction = createAction({
   displayName: 'List Branches',
   description: 'Lists the store branches and warehouses.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Salla store\'s branches and warehouses with id, name, type, status, default flag and whether pickup, shipping and cash on delivery are available. Call it to get the branch_id that Create Order and Update Order need and the branch IDs that List Orders filters by. Returns up to 200 branches and truncated=true when more exist.',
     idempotent: true,

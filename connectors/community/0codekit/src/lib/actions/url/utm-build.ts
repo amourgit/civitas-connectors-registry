@@ -10,7 +10,7 @@ export const utmBuildAction = createAction({
     displayName: 'UTM Build',
     description: 'Add UTM tracking parameters to a URL.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Build a campaign tracking link by adding UTM parameters (utm_source, utm_medium, utm_campaign, utm_content, utm_term) to a base URL, and return the resulting URL. Empty parameters are left out. Pure transformation with no side effects; safe to retry.',
         idempotent: true,

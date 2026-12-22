@@ -14,7 +14,7 @@ export const createHolidayAction = createAction({
 	description: 'Adds a holiday to a workspace.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a holiday (one day or a date range) for everyone or for chosen users and groups, optionally repeating every year. Needs workspace admin and a Clockify plan with time off (Standard or higher). Not idempotent.',
 		idempotent: false,

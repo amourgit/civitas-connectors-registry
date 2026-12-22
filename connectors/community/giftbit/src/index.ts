@@ -1,17 +1,16 @@
-import { createPiece } from "@civitas/connector-sdk";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from "@civitas/connector-sdk";
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { giftbitAuth } from "./lib/common/auth";
 import { sendReward } from "./lib/actions/send-reward";
 
 export { giftbitAuth };
 
-export const giftbit = createPiece({
+export const giftbit = createConnector({
   displayName: "Giftbit",
   description: "Send digital gift cards and rewards to recipients via email.",
   auth: giftbitAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/giftbit.png",
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ["onyedikachi-david"],
   actions: [sendReward],
   triggers: [],

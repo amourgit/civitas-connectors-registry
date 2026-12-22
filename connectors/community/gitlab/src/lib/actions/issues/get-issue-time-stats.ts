@@ -11,7 +11,7 @@ export const getIssueTimeStatsAction = createAction({
   description: 'Gets the time estimate and time spent of an issue.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the time estimate and total time spent on a GitLab issue, in seconds and in human-readable form.',
     idempotent: true,

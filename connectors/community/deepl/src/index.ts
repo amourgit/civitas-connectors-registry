@@ -1,10 +1,10 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import {
-  createPiece,
-  PieceAuth,
+  createConnector,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { translateText } from './lib/actions/translate-text';
 
 const markdownDescription = `
@@ -16,7 +16,7 @@ To get your DeepL API key:
 
 Free plan keys end in \`:fx\`.
 `;
-export const deeplAuth = PieceAuth.CustomAuth({
+export const deeplAuth = ConnectorAuth.CustomAuth({
   description: markdownDescription,
   props: {
     key: Property.ShortText({
@@ -48,11 +48,10 @@ export const deeplAuth = PieceAuth.CustomAuth({
   required: true,
 });
 
-export const deepl = createPiece({
+export const deepl = createConnector({
   displayName: 'DeepL',
   description: 'AI-powered language translation',
   auth: deeplAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/deepl.png',
   categories: [],
   authors: ["BBND","kishanprmr","MoShizzle","abuaboud"],

@@ -11,7 +11,7 @@ export const searchAccounts = createAction({
   displayName: 'Search Accounts',
   description: 'Search for accounts by name or handle.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches accounts by display name, username or handle and returns matching profiles with their local IDs. Use Lookup Account for an exact handle, or Search to find statuses and hashtags too. Set Resolve to fetch an unknown remote user@domain via WebFinger. Page with Offset. Read-only and safe to retry.',
     idempotent: true,

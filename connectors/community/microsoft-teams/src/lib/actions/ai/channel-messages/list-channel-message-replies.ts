@@ -16,7 +16,7 @@ export const listChannelMessageReplies = createAction({
   description: 'Lists the replies in the thread of a channel message, one page at a time.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the replies in the thread of one top-level channel message, one page at a time; pass @odata.nextLink back as Next Page Link for the next page. Message IDs come from List Channel Messages; team IDs from List Joined Teams and channel IDs from List Channels.',
     idempotent: true,

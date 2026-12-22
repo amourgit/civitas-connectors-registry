@@ -11,7 +11,7 @@ export const acceptFollowRequest = createAction({
   displayName: 'Accept Follow Request',
   description: 'Accept a pending follow request.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Accepts a pending follow request so the requesting account becomes a follower of the connected (locked) account. Get the account ID from List Follow Requests. Repeating the call fails with not found once the request is handled. Returns the updated relationship.',
     idempotent: false,

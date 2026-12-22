@@ -12,7 +12,7 @@ export const attioListWorkspaceMembersAction = createAction({
 	description: 'Lists the members of the workspace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists workspace members with ID, name, email and access level. Use it to resolve a person to the member ID or email that tasks, comments and actor attributes need.',
 		idempotent: true,
 	},

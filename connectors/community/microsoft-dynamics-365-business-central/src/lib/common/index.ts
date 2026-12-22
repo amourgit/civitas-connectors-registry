@@ -2,7 +2,7 @@ import { businessCentralAuth } from '../auth';
 import {
   DropdownOption,
   DynamicPropsValue,
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
   Property,
 } from '@civitas/connector-sdk';
 import { makeClient } from './client';

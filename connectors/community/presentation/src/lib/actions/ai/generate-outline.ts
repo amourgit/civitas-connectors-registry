@@ -12,7 +12,7 @@ export const generateOutline = createAction({
   description: 'Generate slide outlines for a topic without creating a deck.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Generates an array of slide outlines from content using a paid LLM call; no presentation is created. Output differs on every call. Use to draft or review structure before presentation_generate_presentation.',
     idempotent: false,

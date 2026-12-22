@@ -13,7 +13,7 @@ export const attioUpdateSelectOptionAction = createAction({
 	description: 'Renames or archives a select option.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Renames or archives a select option; omitted fields are unchanged.',
 		idempotent: true,
 	},

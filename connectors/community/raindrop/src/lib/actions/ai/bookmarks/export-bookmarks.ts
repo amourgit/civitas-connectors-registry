@@ -14,7 +14,7 @@ export const raindropExportBookmarksAction = createAction({
   description: 'Exports the bookmarks of a collection as a CSV, HTML or ZIP file.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Exports all bookmarks of a collection (0 = all), optionally filtered by search, as a CSV, HTML or ZIP file and returns the file. Use List Bookmarks to read bookmarks as data instead.',
     idempotent: true,

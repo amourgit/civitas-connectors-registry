@@ -13,7 +13,7 @@ export const setUserStatusAction = createAction({
   displayName: 'Set User Status',
   description: "Sets the connected user's status. Needs a user token.",
   audience: 'human',
-  aiMetadata: { description: "Set the authenticated user's custom status text and optional emoji, optionally with a Unix-timestamp expiration; requires a user token, not a bot token. This overwrites any existing status, so re-running with the same input is idempotent. Status text is capped at 100 characters.", idempotent: true },
+  usageHints: { description: "Set the authenticated user's custom status text and optional emoji, optionally with a Unix-timestamp expiration; requires a user token, not a bot token. This overwrites any existing status, so re-running with the same input is idempotent. Status text is capped at 100 characters.", idempotent: true },
   outputSchema: updateProfileActionOutputSchema,
   propertyGroups: [
     {

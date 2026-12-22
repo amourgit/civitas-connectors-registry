@@ -6,12 +6,12 @@ import {
   httpClient,
 } from '@civitas/connector-common';
 import { tidyCalAuth } from '../auth';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 export async function calltidycalapi<T extends HttpMessageBody>(
   method: HttpMethod,
   apiUrl: string,
-  accessToken: AppConnectionValueForAuthProperty<typeof tidyCalAuth>,
+  accessToken: CredentialValueForAuthProperty<typeof tidyCalAuth>,
   body: HttpMessageBody | undefined
 ): Promise<HttpResponse<T>> {
   return await httpClient.sendRequest<T>({

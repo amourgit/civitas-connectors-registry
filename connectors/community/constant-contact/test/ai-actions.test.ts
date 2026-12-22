@@ -33,15 +33,15 @@ afterEach(() => {
 });
 
 describe('AI action metadata', () => {
-  test('21 ai atomics with outputSchema, aiMetadata and no dynamic or checkbox props', () => {
+  test('21 ai atomics with outputSchema, usageHints and no dynamic or checkbox props', () => {
     expect(constantContactAiActions).toHaveLength(21);
     expect(new Set(constantContactAiActions.map((action) => action.name)).size).toBe(21);
     for (const action of constantContactAiActions) {
       expect(action.audience).toBe('ai');
       expect(action.name.endsWith('_ai')).toBe(true);
       expect(action.outputSchema?.fields.length).toBeGreaterThan(0);
-      expect(action.aiMetadata?.description).toBeTruthy();
-      expect(typeof action.aiMetadata?.idempotent).toBe('boolean');
+      expect(action.usageHints?.description).toBeTruthy();
+      expect(typeof action.usageHints?.idempotent).toBe('boolean');
       for (const prop of Object.values(action.props)) {
         expect(['CHECKBOX', 'DROPDOWN', 'DYNAMIC', 'MULTI_SELECT_DROPDOWN']).not.toContain(prop.type);
       }
@@ -49,7 +49,7 @@ describe('AI action metadata', () => {
   });
 
   test('creates, deletes and sends are not idempotent', () => {
-    const flags = Object.fromEntries(constantContactAiActions.map((action) => [action.name, action.aiMetadata?.idempotent]));
+    const flags = Object.fromEntries(constantContactAiActions.map((action) => [action.name, action.usageHints?.idempotent]));
     expect(flags['create_contact_list_ai']).toBe(false);
     expect(flags['create_tag_ai']).toBe(false);
     expect(flags['delete_contact_ai']).toBe(false);

@@ -2,7 +2,7 @@ import dayjs from 'dayjs';
 
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import {
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	TriggerStrategy,
 	createTrigger,
 } from '@civitas/connector-sdk';
@@ -12,7 +12,7 @@ import { workdayApi } from '../common/api';
 import { workdayUtils } from '../common/utils';
 
 const polling: Polling<
-	AppConnectionValueForAuthProperty<typeof workdayAuth>,
+	CredentialValueForAuthProperty<typeof workdayAuth>,
 	Record<string, never>
 > = {
 	strategy: DedupeStrategy.TIMEBASED,
@@ -41,7 +41,7 @@ export const newSupplierInvoiceTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Supplier Invoice',
 	description: 'Triggers when a new supplier invoice is created in Workday.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new supplier invoice is created in Workday, detected by polling Supplier Invoice Event business process transactions by their initiation time. Represents a supplier-invoice creation event. Use to route invoices into approval, accounting, or payment automation.',
 	},

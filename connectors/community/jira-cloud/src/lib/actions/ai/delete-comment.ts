@@ -12,7 +12,7 @@ export const deleteCommentAiAction = createAction({
 	displayName: 'Delete Comment',
 	description: 'Permanently deletes a comment from an issue.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently delete one comment from an issue. This cannot be undone; to change the text use Update Comment instead. Comment IDs come from List Comments. Not idempotent: a retry returns not found.',
 		idempotent: false,

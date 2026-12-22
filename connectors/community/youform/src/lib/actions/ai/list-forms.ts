@@ -13,7 +13,7 @@ export const youformListFormsAction = createAction({
   description: 'Lists one page of forms in the account.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists one page of the account's forms with their ID, slug, name, closed state and submission count. Use it to find the form slug that Get Form and List Submissions take. Page through with Page.",
     idempotent: true,

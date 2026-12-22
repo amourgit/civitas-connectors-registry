@@ -14,7 +14,7 @@ export const addTagToContactAction = createAction({
   description: 'Tag a SendFox contact',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Attaches an existing tag to a contact and returns all of the contact\'s tags. Tagging a contact that already has the tag leaves it unchanged. Tag IDs come from List Tags; contact IDs from Create Contact.',
     idempotent: true,

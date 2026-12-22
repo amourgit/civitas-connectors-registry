@@ -14,7 +14,7 @@ export const zohoDeskListTicketTasksAction = createAction({
 	description: 'Lists the tasks on a ticket.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists the tasks linked to one ticket, optionally only completed or open ones.',
 		idempotent: true,
 	},

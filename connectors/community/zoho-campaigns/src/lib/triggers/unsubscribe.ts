@@ -4,7 +4,7 @@ import {
   pollingHelper,
 } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   Property,
   TriggerStrategy,
@@ -17,7 +17,7 @@ import type { ZohoCampaignsContactStatus } from '../common/types';
 import { zohoCampaignsContactOutputSchema } from '../output-schemas';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof zohoCampaignsAuth>,
+  CredentialValueForAuthProperty<typeof zohoCampaignsAuth>,
   {
     listkey: string | undefined;
     status: ZohoCampaignsContactStatus | undefined;
@@ -52,7 +52,7 @@ export const unsubscribeTrigger = createTrigger({
   displayName: 'Unsubscribe',
   description:
     'Fires when a contact is removed from a mailing list or unsubscribed.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a contact in the selected mailing list reaches the unsubscribed status, representing a subscriber who has opted out or been removed. Polls the list for contacts with that status.',
   },

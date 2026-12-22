@@ -12,7 +12,7 @@ export const aiSendLink = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: pushbulletOutputSchemas.push,
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a link push through Pushbullet: the recipient sees the title and body and opens the URL on click. With no target it goes to all of the account owner\'s devices; set exactly one of deviceIden (from List Devices), email or channelTag to narrow it. Returns the created push, whose iden works with Dismiss Push and Delete Push. Every call creates a new push, so it is not idempotent.',
     idempotent: false,

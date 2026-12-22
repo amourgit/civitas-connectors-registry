@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy, Property, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, Property, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { teamworkAuth } from '../common/auth';
 import { teamworkRequest } from '../common/client';
 import { HttpMethod } from '@civitas/connector-common';
@@ -8,7 +8,7 @@ export const newFile = createTrigger({
 	classification: 'READ',
 	displayName: 'New File',
 	description: 'Fires when a new file is added.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a file is added in Teamwork (FILE.CREATED webhook), optionally filtered to a single project. Each event represents one newly uploaded file.',
 	},
 	auth: teamworkAuth,

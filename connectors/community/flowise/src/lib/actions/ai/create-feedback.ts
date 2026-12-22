@@ -13,7 +13,7 @@ export const createFeedbackAction = createAction({
 	description: 'Leaves feedback on a chat message.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Rates one bot message thumbs up or down, with an optional comment. The Chat ID and Message ID come from Make Prediction (`chatId`, `chatMessageId`) or List Chat Messages.',
 		idempotent: false,

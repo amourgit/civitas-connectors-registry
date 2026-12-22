@@ -11,7 +11,7 @@ export const searchCertificationFolder = createAction({
     displayName: 'Rechercher un ou plusieurs dossiers de certification',
     description: 'Liste les dossiers de certification correspondant aux critères choisis.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
       description:
         'Search and list Wedof certification folders matching filters such as free-text query, folder/training state, period, funding type, SIRET, tags, CDC accrochage status, and survey status, with sorting, pagination, and JSON or CSV output. Pick this to discover folders or find a folder id; it is read-only and idempotent. Use the get-certification-folder action when you already have a single folder externalId.',
       idempotent: true,

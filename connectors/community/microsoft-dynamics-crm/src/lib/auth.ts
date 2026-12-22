@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { DynamicsApiError, makeClient } from './common/client';
 import { microsoftCloudProperty } from './common/microsoft-cloud';
 
@@ -7,7 +7,7 @@ const authDesc = `
 2. Under **API permissions**, add **Dynamics CRM > user_impersonation (Delegated)**.
 3. Copy your environment URL from **Power Platform admin center > Environments > (your environment) > Environment URL**. It must start with **https://**, for example **https://yourorg.crm.dynamics.com**, with no trailing slash.`;
 
-export const dynamicsCRMAuth = PieceAuth.OAuth2({
+export const dynamicsCRMAuth = ConnectorAuth.OAuth2({
   description: authDesc,
   props: {
     cloud: microsoftCloudProperty,

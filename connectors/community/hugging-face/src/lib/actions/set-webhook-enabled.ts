@@ -11,7 +11,7 @@ export const setWebhookEnabled = createAction({
   displayName: 'Enable or Disable Webhook',
   description: 'Turn a Hugging Face webhook on or off without deleting it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Enables or disables a webhook by its 24-character ID without changing its configuration: a disabled webhook keeps its URL, watched items and secret but receives no deliveries. Use it to pause or resume a webhook, including one the Hub suspended after repeated failures; prefer it over Delete Webhook. Find the ID with List Webhooks. Needs a 'write' role token or a fine-grained token with webhook permission. Safe to retry: setting the same state again converges.",
     idempotent: true,

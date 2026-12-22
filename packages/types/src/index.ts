@@ -1,22 +1,20 @@
-export { PackageType, PieceType, PieceCategory, MAX_KEY_LENGTH_FOR_CORWDIN } from './lib/piece'
+export { ConnectorCategory } from './lib/connector'
 
 export {
-    AppConnectionType,
+    CredentialType,
     OAuth2GrantType,
     BOTH_CLIENT_CREDENTIALS_AND_AUTHORIZATION_CODE,
-} from './lib/app-connection'
+} from './lib/credential'
 export type {
-    AppConnectionValue,
-    SecretTextConnectionValue,
-    BasicAuthConnectionValue,
-    BaseOAuth2ConnectionValue,
-    CustomAuthConnectionValue,
-    OIDCConnectionValue,
-    CloudOAuth2ConnectionValue,
-    PlatformOAuth2ConnectionValue,
-    OAuth2ConnectionValueWithApp,
-    NoAuthConnectionValue,
-} from './lib/app-connection'
+    CredentialValue,
+    SecretTextCredentialValue,
+    BasicAuthCredentialValue,
+    BaseOAuth2CredentialValue,
+    CustomAuthCredentialValue,
+    OIDCCredentialValue,
+    OAuth2CredentialValueWithApp,
+    NoAuthCredentialValue,
+} from './lib/credential'
 
 export {
     TriggerStrategy,
@@ -26,34 +24,7 @@ export {
     AUTHENTICATION_PROPERTY_NAME,
 } from './lib/trigger'
 
-export {
-    ExecutionType,
-    PauseType,
-    StreamStepProgress,
-    RespondResponse,
-    DelayPauseMetadata,
-    WebhookPauseMetadata,
-    PauseMetadata,
-} from './lib/execution'
-
 export { MarkdownVariant } from './lib/markdown'
 
-export { TriggerPayload } from './lib/engine'
-export type { EventPayload, ParseEventResponse, ResumePayload } from './lib/engine'
-
-export * from './lib/agents'
-
-export * from './lib/ai-providers'
-
-export * from './lib/forms'
-
-export * from './lib/tables'
-
-export * from './lib/flow-contracts'
-
-export * from './lib/mcp-piece'
-
-export * from './lib/engine-tools'
-
-export type { PopulatedFlowSummary } from './lib/flows'
-
+export { TriggerPayload } from './lib/trigger-payload'
+export type { EventPayload, ParseEventResponse } from './lib/trigger-payload'

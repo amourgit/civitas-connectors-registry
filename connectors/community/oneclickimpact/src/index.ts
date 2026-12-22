@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { captureCarbon } from './lib/actions/capture-carbon';
 import { cleanOcean } from './lib/actions/clean-ocean';
 import { donateMoney } from './lib/actions/donate-money';
@@ -6,10 +6,9 @@ import { plantTrees } from './lib/actions/plant-trees';
 import { oneclickimpactAuth } from './lib/common/auth';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const oneclickimpact = createPiece({
+export const oneclickimpact = createConnector({
   displayName: '1ClickImpact',
   auth: oneclickimpactAuth,
-  minimumSupportedRelease: '0.36.1',
   description: 'Make a positive environmental impact with every transaction.',
   logoUrl: 'https://cdn.activepieces.com/pieces/oneclickimpact.png',
   authors: ['sanket-a11y'],

@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
-export const simplybookAuth = PieceAuth.CustomAuth({
+export const simplybookAuth = ConnectorAuth.CustomAuth({
   description:
     'Enter your Simplybook admin credentials to access the Admin API.',
   props: {

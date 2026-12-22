@@ -12,7 +12,7 @@ export const redditSetInboxReplies = createAction({
   description: 'Turns inbox notifications for replies to one of your posts or comments on or off.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Enables or disables inbox notifications for replies to a post (t3_) or comment (t1_) you authored. The id must carry its type prefix.',
     idempotent: true,

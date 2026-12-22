@@ -13,7 +13,7 @@ export const deleteRecordsAction = createAction({
   displayName: 'Delete Records',
   description: 'Permanently deletes multiple records from a Teable table by their IDs.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently removes up to 1000 records from a Teable table in one call, by their record IDs. Refuses an empty ID list. Deleting the same IDs again still succeeds, so a retry is safe.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const attioCreateFolderAction = createAction({
 	description: 'Creates a folder on a record.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a native folder in the files of a record. Not idempotent.',
 		idempotent: false,
 	},

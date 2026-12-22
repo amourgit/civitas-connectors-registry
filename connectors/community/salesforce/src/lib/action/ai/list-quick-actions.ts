@@ -12,7 +12,7 @@ export const listQuickActions = createAction({
 	displayName: 'List Quick Actions',
 	description: 'List global quick actions, or the quick actions of one object.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists quick actions (e.g. LogACall, NewTask, custom create/update actions) either globally or for one object. Pass the returned names unchanged to Get Quick Action Defaults and Run Quick Action. Read-only; safe to retry.',
 		idempotent: true,

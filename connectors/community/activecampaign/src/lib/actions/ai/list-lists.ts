@@ -11,7 +11,7 @@ export const listListsAction = createAction({
 	displayName: 'List Lists',
 	description: 'Lists or searches mailing lists.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the mailing lists, optionally filtered by name, one page at a time. Use it to find the list ID that Subscribe Contact to List, Unsubscribe Contact from List and List Contacts need. Read-only and safe to repeat.',
 		idempotent: true,

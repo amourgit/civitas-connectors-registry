@@ -13,7 +13,7 @@ export const updateFooterCommentAction = createAction({
 	description: 'Replaces the body of a footer comment.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Replaces the body of a Confluence footer comment by ID, saving it as the next version. Idempotent: sending the same body again leaves the text unchanged (the version still advances).',
 		idempotent: true,

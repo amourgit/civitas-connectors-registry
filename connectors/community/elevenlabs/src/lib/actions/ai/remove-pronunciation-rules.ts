@@ -12,7 +12,7 @@ export const removePronunciationRules = createAction({
   description: 'Remove rules from a pronunciation dictionary',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Removes rules from a pronunciation dictionary by their string_to_replace values and returns the new version_id. Removing rules that are already gone changes nothing.',
     idempotent: true,
   },

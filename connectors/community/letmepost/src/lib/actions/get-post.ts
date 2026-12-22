@@ -11,7 +11,7 @@ export const getPost = createAction({
   displayName: 'Get a Post',
   description: 'Retrieve a single post and its publish attempts',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one per-account post by its letmepost post id, including status, scheduled and published times, the account it went to, the platform URI and every publish attempt. Use results[].postId (or postIds) from Publish or Schedule a Post or an id from List Posts; the batch id returned at the top level of a publish is not fetchable and returns 404. Idempotent, a read-only lookup.',
     idempotent: true,

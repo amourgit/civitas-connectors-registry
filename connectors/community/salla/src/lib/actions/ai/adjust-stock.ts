@@ -12,7 +12,7 @@ export const aiAdjustStockAction = createAction({
   displayName: 'Adjust Stock',
   description: 'Adds, removes or sets stock for one or more products or variants.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds to, removes from or sets the stock count of one or more Salla products or variants in one request, found by product ID, variant ID or SKU, optionally per branch. Use it for stock changes rather than Update Product or Update Variant; find ids with List Products or Get Product and branch IDs with List Branches. Salla queues the change, so new counts can take a few minutes to show, and a retry of increment or decrement lines changes stock again.',
     idempotent: false,

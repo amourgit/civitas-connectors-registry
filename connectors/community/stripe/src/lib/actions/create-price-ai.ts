@@ -15,7 +15,7 @@ export const stripeCreatePriceAi = createAction({
   displayName: 'Create Price (Agent)',
   description: 'Create a one-time or recurring price for a product.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a price for an existing Stripe product, one-time or recurring depending on the chosen billing interval. Amount is a decimal in the major currency unit. Use after Create Product to define what to charge before building a subscription or payment link. Requires the product ID. Not idempotent: each call creates a new price.',
     idempotent: false,

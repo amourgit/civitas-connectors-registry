@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { addOrUpdateContactAction } from './lib/actions/add-or-update-contact';
 import { addTagToContactAction } from './lib/actions/add-tag-to-contact';
 import { createListAction } from './lib/actions/create-list';
@@ -16,14 +16,13 @@ import { emailClickedTrigger } from './lib/triggers/email-clicked';
 import { emailOpenedTrigger } from './lib/triggers/email-opened';
 import { newContactTrigger } from './lib/triggers/new-contact';
 
-export const emailoctopus = createPiece({
+export const emailoctopus = createConnector({
   displayName: 'EmailOctopus',
   description:
     'Email marketing platform for list management, campaign sending, tagging & unsubscribes. Automate contact management and campaign engagement tracking.',
   auth: emailOctopusAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/emailoctopus.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ['Pranith124'],
   actions: [
     addOrUpdateContactAction,

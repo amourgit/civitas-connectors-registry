@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod, AuthenticationType } from '@civitas/connector-common';
 
-export const frillAuth = PieceAuth.SecretText({
+export const frillAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `To get your Frill API key:
 1. Log in to your Frill dashboard at https://app.frill.co

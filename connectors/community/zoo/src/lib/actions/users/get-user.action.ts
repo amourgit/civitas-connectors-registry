@@ -8,7 +8,7 @@ export const getUserAction = createAction({
   displayName: 'Get User',
   description: 'Retrieve your user information',
   audience: 'both',
-  aiMetadata: { description: 'Fetch the profile of the currently authenticated Zoo user (name, email, and core account fields). Read-only and repeatable. Use the get extended user info action when you need additional metadata beyond the basic profile.', idempotent: true },
+  usageHints: { description: 'Fetch the profile of the currently authenticated Zoo user (name, email, and core account fields). Read-only and repeatable. Use the get extended user info action when you need additional metadata beyond the basic profile.', idempotent: true },
   auth: zooAuth,
   // category: 'Users',
   props: {},

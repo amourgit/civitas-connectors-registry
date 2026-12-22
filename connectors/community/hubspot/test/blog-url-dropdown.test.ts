@@ -1,7 +1,7 @@
 import { HttpRequest, HttpResponse, httpClient } from '@civitas/connector-common';
 import {
-	AppConnectionType,
-	AppConnectionValueForAuthProperty,
+	CredentialType,
+	CredentialValueForAuthProperty,
 	PropertyContext,
 } from '@civitas/connector-sdk';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -10,8 +10,8 @@ import { blogUrlDropdown } from '../src/lib/common/props';
 
 const PAGE_SIZE = 100;
 
-const CUSTOM_AUTH: AppConnectionValueForAuthProperty<typeof hubspotAuth> = {
-	type: AppConnectionType.CUSTOM_AUTH,
+const CUSTOM_AUTH: CredentialValueForAuthProperty<typeof hubspotAuth> = {
+	type: CredentialType.CUSTOM_AUTH,
 	props: { access_token: 'test-token' },
 };
 

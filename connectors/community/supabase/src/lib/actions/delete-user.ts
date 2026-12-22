@@ -9,7 +9,7 @@ export const deleteUser = createAction({
     displayName: 'Delete User',
     description: 'Permanently deletes a user from the project\'s Auth system. Requires the Service Role Key.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description: "Permanently deletes a user from Auth by ID, removing their ability to sign in. Requires the Service Role Key. Use only once you have confirmed the user ID (Get User or List Users first) — this cannot be undone. Idempotent: deleting an already-deleted user ID errors without further effect.",
         idempotent: true,
     },

@@ -16,7 +16,7 @@ export const kitCreateWebhook = createAction({
   displayName: 'Create Webhook',
   description: 'Register a webhook that Kit calls when an event happens.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Registers a webhook rule that POSTs to a target URL when the chosen event fires. Form, sequence, tag, product and link-click events need their matching parameter (Form ID, Sequence ID, Tag ID, Product ID or Link URL). Each call registers another rule, so check List Webhooks first and keep the returned rule ID for Delete Webhook.',
     idempotent: false,

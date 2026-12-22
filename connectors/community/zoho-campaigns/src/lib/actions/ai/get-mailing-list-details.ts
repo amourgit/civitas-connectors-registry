@@ -14,7 +14,7 @@ export const getMailingListDetailsAction = createAction({
 	description: 'Gets the contact stats and campaign history of a mailing list.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets the advanced details of a mailing list (key from List Mailing Lists): contact stats (active, unsubscribed, bounced), subscriber locations, email clients and devices, and the campaigns sent or scheduled to it, filtered by Campaign Filter.',
 		idempotent: true,

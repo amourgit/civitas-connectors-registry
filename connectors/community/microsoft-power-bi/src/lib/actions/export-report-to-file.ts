@@ -11,7 +11,7 @@ export const exportReportToFileAction = createAction({
   displayName: 'Export Report to File',
   description: 'Exports a Power BI report to a PDF, PPTX, or PNG file.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Exports a Power BI report to a PDF, PowerPoint, or PNG file and returns the downloaded file. This is an asynchronous job under the hood: the action polls until the export finishes before returning, so it can take a while for large reports. Requires the report\'s workspace to be on Premium, Embedded, or Fabric capacity (not supported on Premium Per User). Read-only and idempotent.',
     idempotent: true,
   },

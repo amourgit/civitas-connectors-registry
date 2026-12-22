@@ -11,7 +11,7 @@ export const listDocumentFolders = createAction({
   displayName: 'List Document Folders',
   description: 'Lists document folders, optionally inside a parent folder.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'List PandaDoc document folders at the top level or inside a parent folder ID. Returns folder IDs for Move Document to Folder and search filters. Up to 100 per page. Read-only.',
     idempotent: true,
   },

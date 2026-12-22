@@ -12,7 +12,7 @@ export const getCreditMemoPdfAction = createAction({
 	description: 'Downloads a credit memo as a PDF file.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Downloads one credit memo as a PDF and returns it as a file reference. Get the id from List Credit Memos.',
 		idempotent: true,
 	},

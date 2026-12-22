@@ -9,7 +9,7 @@ export const getBroadcasterSubscriptions = createAction({
   description: 'List the subscribers of your channel.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List subscribers of the connected account\'s own Twitch channel, optionally only up to 100 user_ids (to check whether they subscribe). Requires channel:read:subscriptions. Channels that are not Affiliate or Partner have no subscribers and return an empty list. Returns subscriptions[] (user_id, user_login, user_name, tier 1000/2000/3000, plan_name, is_gift, gifter_id/login/name), total, count and next_cursor.',
     idempotent: true,

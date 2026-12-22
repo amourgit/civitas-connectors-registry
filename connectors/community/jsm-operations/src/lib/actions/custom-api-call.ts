@@ -32,7 +32,7 @@ function withCloudId<Props extends InputPropertyMap>(base: IAction<typeof jsmOps
         displayName: base.displayName,
         description: 'Call any JSM Operations endpoint with this connection.',
         audience: 'human',
-        aiMetadata: {
+        usageHints: {
             description:
                 'Sends a raw HTTP request to the JSM Operations API with the connection credentials: /jsm/ops/api/{cloudId}/v1 for account connections, the /v2 alert API for API keys. Use only when no dedicated action fits. Whether a retry is safe depends on the method and endpoint.',
             idempotent: false,

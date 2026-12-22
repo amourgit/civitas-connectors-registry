@@ -14,7 +14,7 @@ export const getListItemAction = createAction({
   description: 'Gets a SharePoint list item with its column values.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one SharePoint list item with its column values (fields), content type and dates. List List Items or Search returns the item IDs; use Get List Item File for the file behind a document library item.',
     idempotent: true,

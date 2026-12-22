@@ -1,18 +1,17 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { robollyAiActions } from './lib/actions/ai';
 import { generateImageAction } from './lib/actions/generate-image';
 import { robollyAuth } from './lib/auth';
 import { robollyClient } from './lib/common/client';
 
-export const robolly = createPiece({
+export const robolly = createConnector({
   displayName: 'Robolly',
   description: 'Robolly is the all‑in‑one service for personalized image, video & PDF generation with API',
 
   auth: robollyAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/robolly.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ['pfernandez98', 'kishanprmr', 'MoShizzle', 'abuaboud'],
   actions: [
     generateImageAction,

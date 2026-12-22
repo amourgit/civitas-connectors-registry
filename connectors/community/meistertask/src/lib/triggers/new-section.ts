@@ -1,8 +1,8 @@
 import {
   createTrigger,
   TriggerStrategy,
-  PiecePropValueSchema,
-  AppConnectionValueForAuthProperty,
+  ConnectorPropValueSchema,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -19,7 +19,7 @@ const getToken = (auth: any): string => {
 };
 
 const newSectionPolling: Polling<
-  AppConnectionValueForAuthProperty<typeof meistertaskAuth>,
+  CredentialValueForAuthProperty<typeof meistertaskAuth>,
   Record<string, any>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -45,7 +45,7 @@ export const newSection = createTrigger({
   classification: 'READ',
   displayName: 'New Section',
   description: 'Triggers when a new section is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new section (board column) is created in MeisterTask. Represents a newly added grouping that tasks can belong to.',
   },
   props: {

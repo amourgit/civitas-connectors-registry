@@ -13,7 +13,7 @@ export const listBlogPostFooterCommentsAction = createAction({
 	description: 'Lists the footer on a blog post.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the top-level footer (bottom-of-page) comments on a Confluence blog post with their bodies. Use the comment IDs to reply, update or delete. Pass nextCursor back as Cursor for the next page.',
 		idempotent: true,

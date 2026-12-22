@@ -11,7 +11,7 @@ export const canvaListFolderItemsAi = createAction({
   audience: 'ai',
   classification: 'SEARCH',
   outputSchema: canvaOutputSchemas.listFolderItems,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the items in a Canva folder, one page at a time: each item has type (design, folder, image), id and name. Use folderId "root" for the top level of Projects and "uploads" for the Uploads folder; pass a returned folder id to go deeper. Video assets are not listed by Canva. Use the continuation token for the next page.',
     idempotent: true,

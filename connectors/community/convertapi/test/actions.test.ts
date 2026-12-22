@@ -1,7 +1,7 @@
 import { HttpError } from '@civitas/connector-common';
 import {
     ApFile,
-    AppConnectionType,
+    CredentialType,
     createMockActionContext,
     InputPropertyMap,
     PropertyContext,
@@ -25,7 +25,7 @@ vi.mock('@civitas/connector-common', async (importOriginal) => {
     };
 });
 
-const AUTH = { type: AppConnectionType.SECRET_TEXT, secret_text: 'token_123' } satisfies AuthValue;
+const AUTH = { type: CredentialType.SECRET_TEXT, secret_text: 'token_123' } satisfies AuthValue;
 const BASE = 'https://v2.convertapi.com';
 
 function pdf(name: string): ApFile {
@@ -853,7 +853,7 @@ type Request = {
 
 type ConversionReply = { status?: number; body: unknown };
 
-type AuthValue = { type: AppConnectionType.SECRET_TEXT; secret_text: string };
+type AuthValue = { type: CredentialType.SECRET_TEXT; secret_text: string };
 
 type OptionalKeys<Value> = {
     [Key in keyof Value]-?: undefined extends Value[Key] ? Key : never;

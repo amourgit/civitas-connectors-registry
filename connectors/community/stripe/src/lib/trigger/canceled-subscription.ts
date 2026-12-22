@@ -24,7 +24,7 @@ export const stripeCanceledSubscription = createTrigger({
   classification: 'READ',
   displayName: 'Canceled Subscription',
   description: 'Fires when a subscription ends.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a subscription is canceled in Stripe (the customer.subscription.deleted event), emitting the canceled subscription including any cancellation details. An optional customer ID filter narrows firing to one customer. Use to react to churn, such as revoking access or sending a win-back flow.',
   },

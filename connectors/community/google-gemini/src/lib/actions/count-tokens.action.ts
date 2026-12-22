@@ -11,7 +11,7 @@ export const countTokensAction = createAction({
   auth: googleGeminiAuth,
   displayName: 'Count Tokens',
   description: 'Counts how many tokens a prompt will consume for a given Gemini model.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Counts the tokens a piece of text will consume for a given Gemini model, without generating any content. Use it before generate_content or chat_gemini to check a prompt fits the model\'s input limit or to estimate cost. Idempotent: same text and model always return the same count.',
     idempotent: true,

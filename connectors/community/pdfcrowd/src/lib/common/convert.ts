@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, OutputSchema } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, OutputSchema } from '@civitas/connector-sdk';
 import { httpClient, HttpError, HttpMethod } from '@civitas/connector-common';
 import FormData from 'form-data';
 import { pdfcrowdAuth } from './auth';
@@ -186,7 +186,7 @@ const CONVERT_TIMEOUT_MS = 480000;
 type PdfcrowdAttachment = { field: string; data: Buffer; filename: string };
 
 type PdfcrowdConvertParams = {
-  auth: AppConnectionValueForAuthProperty<typeof pdfcrowdAuth>;
+  auth: CredentialValueForAuthProperty<typeof pdfcrowdAuth>;
   files: { write: (params: { fileName: string; data: Buffer }) => Promise<string> };
   fields: Record<string, unknown>;
   attachments?: PdfcrowdAttachment[];

@@ -12,7 +12,7 @@ export const getPermittedProjectsAiAction = createAction({
 	displayName: 'Get Permitted Projects',
 	description: 'Lists the projects where the user has all given permissions.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the projects in which the connected user holds every one of the given project permissions, e.g. the projects where they can create issues. Returns project IDs and keys only; use Get Project for details. Read-only.',
 		idempotent: true,

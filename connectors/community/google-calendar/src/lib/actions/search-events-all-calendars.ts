@@ -20,7 +20,7 @@ export const searchEventsAllCalendars = createAction({
   description:
     'Searches every calendar the account can access for events matching a keyword within a required time window.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search all of the user\'s calendars at once for events matching a text query within a required time window, returning each match tagged with its owning calendarId so you can then get/update/delete it. Use this instead of Get all Events when you know a keyword and time range but do NOT know which calendar the event lives in (Get all Events searches a single calendar). A start and end time are mandatory to bound the cross-calendar scan; matching uses Google\'s native q= filter, not semantic search. Read-only and idempotent.',
     idempotent: true,

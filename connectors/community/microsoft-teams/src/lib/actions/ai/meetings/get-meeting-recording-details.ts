@@ -13,7 +13,7 @@ export const getMeetingRecordingDetails = createAction({
   audience: 'ai',
   outputSchema: microsoftTeamsGetMeetingRecordingDetailsOutputSchema,
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Gets one recording's metadata (ID, creation and end time, organizer, content URL) for an online meeting the signed-in user organized. Recording IDs come from List Meeting Recordings; the video itself is not downloaded.",
     idempotent: true,

@@ -9,7 +9,7 @@ export const resubscribeUser = createAction({
   displayName: 'Resubscribe User',
   description: 'Globally resubscribe a user to all communications',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Globally resubscribes a Vero user, identified by user ID, restoring their consent to receive all communications. Use to reverse a prior unsubscribe. Repeating the call leaves the user subscribed, so it is idempotent.',
     idempotent: true,

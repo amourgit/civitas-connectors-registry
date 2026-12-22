@@ -12,7 +12,7 @@ export const gristCreateDocumentAction = createAction({
   description: 'Creates an empty document in a workspace.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new empty Grist document in a workspace and returns its document ID. The workspace ID comes from **List Workspaces**. Not idempotent: each call creates another document.',
     idempotent: false,

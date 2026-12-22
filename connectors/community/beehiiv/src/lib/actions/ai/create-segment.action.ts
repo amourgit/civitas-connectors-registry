@@ -11,7 +11,7 @@ export const createSegmentAiAction = createAction({
 	displayName: 'Create Segment',
 	description: 'Creates a manual segment from a list of emails or subscription IDs.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a manual (fixed-membership) segment in a beehiiv publication from up to 1,000 existing subscriber emails or subscription IDs (give one list, not both). Emails that are not subscribers are ignored. Each call creates a new segment.',
 		idempotent: false,

@@ -12,7 +12,7 @@ export const lettaSendMessage = createAction({
   classification: 'WRITE',
   audience: 'ai',
   outputSchema: lettaSchemas.sendMessage,
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a user message to a Letta agent and waits for the full (non-streaming) response. Returns assistant_text (the agent reply), every message the step produced (reasoning, tool calls, tool returns, assistant messages), the stop reason and token usage. Do not send to the same agent concurrently; Letta treats parallel requests to one agent as undefined behaviour. Not idempotent: each call adds to the agent\'s memory.',
     idempotent: false,

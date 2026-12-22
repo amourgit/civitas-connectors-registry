@@ -12,7 +12,7 @@ export const deleteTableField = createAction({
 	displayName: 'Delete Table Field',
 	description: 'Permanently deletes a field and all its values.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a column from a Softr table, including its value in every record. Only use when the user clearly asked for it: this cannot be undone. A second call fails with not found.',
 		idempotent: false,

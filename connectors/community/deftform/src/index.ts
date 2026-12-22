@@ -1,6 +1,6 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { deftformAuth } from './lib/auth';
 import { getWorkspaceDetails } from './lib/actions/get-workspace';
 import { getAllForms } from './lib/actions/get-all-forms';
@@ -13,12 +13,11 @@ import { newFormResponseTrigger } from './lib/triggers/new-form-response';
 
 export { deftformAuth };
 
-export const deftform = createPiece({
+export const deftform = createConnector({
     displayName: 'Deftform',
     description: 'Build powerful forms and automate your workflow with Deftform.',
-    minimumSupportedRelease: '0.36.1',
     logoUrl: 'https://cdn.activepieces.com/pieces/deftform.png',
-    categories: [PieceCategory.FORMS_AND_SURVEYS],
+    categories: [ConnectorCategory.FORMS_AND_SURVEYS],
     auth: deftformAuth,
     authors: ['cumonvip1'],
     actions: [

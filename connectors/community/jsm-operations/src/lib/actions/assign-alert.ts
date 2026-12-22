@@ -12,7 +12,7 @@ export const assignAlertAction = createAction({
     displayName: 'Assign Alert',
     description: 'Make a user the owner of an alert. Not available on the JSM Free plan.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Sets the owner of a JSM Operations alert to one Atlassian user, picked by account. Use Add Responder to Alert to notify more people without changing the owner. Needs an Atlassian account connection and a paid JSM plan (the Free plan rejects assignment). Safe to retry.',
         idempotent: true,

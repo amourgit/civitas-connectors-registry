@@ -11,7 +11,7 @@ export const listTeamsAction = createAction({
 	displayName: 'List Teams',
 	description: 'Lists the teams in the workspace.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the teams with ID, name and member admin IDs. Use to find a team ID before assigning a conversation to a team. Read-only.',
 		idempotent: true,

@@ -1,5 +1,5 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import {
   equalsFilter,
@@ -75,7 +75,7 @@ describe('klaviyo client', () => {
 
   test('oauth connections send a bearer token', async () => {
     const seen = stub({ replies: [{ status: 200, body: { data: [] } }] });
-    await klaviyoApi.send({ auth: { type: AppConnectionType.OAUTH2, access_token: 'tok', data: {}, props: {} }, method: HttpMethod.GET, path: '/lists' });
+    await klaviyoApi.send({ auth: { type: CredentialType.OAUTH2, access_token: 'tok', data: {}, props: {} }, method: HttpMethod.GET, path: '/lists' });
     expect(seen[0].headers.get('authorization')).toBe('Bearer tok');
   });
 
@@ -184,7 +184,7 @@ describe('klaviyo client', () => {
 
 const DISPATCHER = { fake: true };
 
-const AUTH: { type: AppConnectionType.SECRET_TEXT; secret_text: string } = { type: AppConnectionType.SECRET_TEXT, secret_text: ' pk_test ' };
+const AUTH: { type: CredentialType.SECRET_TEXT; secret_text: string } = { type: CredentialType.SECRET_TEXT, secret_text: ' pk_test ' };
 
 type Reply = { status: number; body?: unknown; headers?: Record<string, string>; network?: boolean };
 

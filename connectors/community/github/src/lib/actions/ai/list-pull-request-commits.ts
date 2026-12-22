@@ -12,7 +12,7 @@ export const githubListPullRequestCommitsAction = createAction({
   displayName: 'List Pull Request Commits (Agent)',
   description: 'Lists the commits in a pull request.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the commits contained in a pull request (GET /repos/{owner}/{repo}/pulls/{pull_number}/commits). Returns all pages. Read-only and idempotent.',
     idempotent: true,

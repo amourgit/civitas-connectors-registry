@@ -15,7 +15,7 @@ export const addChatMember = createAction({
   audience: 'ai',
   outputSchema: microsoftTeamsHideChatOutputSchema,
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a user (user ID from List Users) to a group chat (chat ID from List Chats), optionally sharing chat history from a given time. Group chats only; one-on-one and meeting chats are rejected. Use List Chat Members afterwards for the new membership ID.',
     idempotent: false,

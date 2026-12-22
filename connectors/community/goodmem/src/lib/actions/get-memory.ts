@@ -11,7 +11,7 @@ export const getMemory = createAction({
   displayName: 'Get Memory',
   description: 'Fetch a specific memory record by its ID, including metadata, processing status, and optionally the original content.',
   audience: 'both',
-  aiMetadata: { description: 'Looks up a single GoodMem memory by its ID and returns its metadata and processing status, optionally including the original document content. Use it when you already have a memory ID (from Store Memory, List Memories or a retrieval result) and need its full details. Fails if the memory does not exist. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Looks up a single GoodMem memory by its ID and returns its metadata and processing status, optionally including the original document content. Use it when you already have a memory ID (from Store Memory, List Memories or a retrieval result) and need its full details. Fails if the memory does not exist. Read-only and idempotent.', idempotent: true },
   outputSchema: goodmemOutputSchemas.getMemory,
   props: {
     memoryId: Property.ShortText({

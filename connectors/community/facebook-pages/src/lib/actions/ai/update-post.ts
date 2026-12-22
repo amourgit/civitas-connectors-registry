@@ -11,7 +11,7 @@ export const updatePostAction = createAction({
   displayName: 'Update Post',
   description: 'Changes the message of a Facebook Page post.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replace the message text of an existing Facebook Page post. Facebook only allows this on posts created through this same app, such as with Create Page Post; posts made on facebook.com or by other tools cannot be edited here. Photos, videos and links on the post cannot be changed.',
     idempotent: true,

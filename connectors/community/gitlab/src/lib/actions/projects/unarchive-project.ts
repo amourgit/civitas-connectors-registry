@@ -11,7 +11,7 @@ export const unarchiveProjectAction = createAction({
   description: 'Unarchives a project so it can be changed again.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Unarchives an archived GitLab project so pushes, issues, merge requests and pipelines work again. Requires Maintainer or Owner role. Unarchiving an active project changes nothing. Reverses Archive Project.',
     idempotent: true,
   },

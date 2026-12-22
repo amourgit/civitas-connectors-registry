@@ -12,7 +12,7 @@ export const validateContent = createAction({
   displayName: 'Validate Content',
   description: 'Check if content meets platform requirements before publishing',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Checks a post (text plus optional media) against the selected platforms without publishing anything. Returns valid (boolean), errors and warnings per platform (e.g. "Instagram requires media"), and platformLimits per platform (text limit, media required, max images). Use before Publish Post or Schedule Post. Read-only and idempotent.',
     idempotent: true,

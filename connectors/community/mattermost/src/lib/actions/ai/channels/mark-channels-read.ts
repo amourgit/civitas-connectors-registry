@@ -13,7 +13,7 @@ export const markChannelsReadAction = createAction({
   description: 'Marks channels as read for a user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks one or more channels as read up to now for a user, clearing their unread and mention counts; pass "me" for the connected account.',
     idempotent: true,

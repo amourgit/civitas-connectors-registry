@@ -12,7 +12,7 @@ export const amazonBedrockListEnforcedGuardrailConfigurations = createAction({
   description: 'Lists the guardrails the account enforces on every model call.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the account-level enforced guardrail configurations for the connection\'s region: guardrails AWS applies automatically to every inference call in the account, on top of any guardrail a call names. An empty list means none is enforced. Read-only; this piece cannot change them. Pass nextToken to continue.',
     idempotent: true,

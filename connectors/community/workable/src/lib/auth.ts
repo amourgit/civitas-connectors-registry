@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { listAccounts, tokenOf, WorkableApiError } from './common/client';
 
-export const workableAuth = PieceAuth.SecretText({
+export const workableAuth = ConnectorAuth.SecretText({
   displayName: 'API Access Token',
   description: `
 1. In Workable, click your profile icon in the upper right and open **Settings → Integrations**.

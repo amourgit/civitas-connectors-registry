@@ -12,7 +12,7 @@ export const listTablesAction = createAction({
   description: 'Lists the tables defined in the connected database.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns every table defined in the connection\'s database with its kind (normal or relation), whether it is schemafull, and its permissions. Use Describe Table for a table\'s fields and indexes. Read-only.',
     idempotent: true,
   },

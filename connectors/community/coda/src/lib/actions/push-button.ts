@@ -12,7 +12,7 @@ export const pushButtonAction = createAction({
 	displayName: 'Push Button',
 	description: 'Presses a button in a table row. A disabled button does nothing.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Presses the button in one row\'s button column, which runs the action the doc owner configured (it can edit rows, send notifications or call Packs). Use only when the user asks to press that button. A button disabled for that row is accepted but does nothing; check the row afterwards if the outcome matters. Not idempotent: each press runs the action again.',
 		idempotent: false,
 	},

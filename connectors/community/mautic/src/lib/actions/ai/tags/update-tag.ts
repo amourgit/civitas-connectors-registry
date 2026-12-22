@@ -13,7 +13,7 @@ export const mauticUpdateTagAction = createAction({
 	description: 'Updates fields of a Mautic tag.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Updates an existing tag, e.g. to rename it. Only the fields given are changed.',
 		idempotent: true,
 	},

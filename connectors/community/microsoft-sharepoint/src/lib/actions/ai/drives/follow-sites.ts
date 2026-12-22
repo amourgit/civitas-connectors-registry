@@ -14,7 +14,7 @@ export const followSitesAction = createAction({
   description: 'Follows one or more SharePoint sites for the signed-in user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one or more SharePoint sites to the sites the signed-in user follows, shown by List Followed Sites. If some sites fail, the error names the ones that failed and the rest stay followed. Find Site returns site IDs; Unfollow Sites reverses it.',
     idempotent: true,

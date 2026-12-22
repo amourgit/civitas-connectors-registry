@@ -12,7 +12,7 @@ export const listResponsesAction = createAction({
   displayName: 'List Responses',
   description: 'Lists survey responses, newest first, with optional survey and date filters.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'List Formbricks responses for a survey picked from a dropdown, with date filters. Read-only, safe to retry.',
     idempotent: true,
   },

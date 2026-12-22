@@ -16,7 +16,7 @@ export const outlookCalendarListRemindersAction = createAction({
   description: "Lists event reminders in the signed-in user's calendar between two times.",
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the reminders of events in the signed-in user's calendar between a start and end time, each with its event ID, subject, start, end and fire time. Use the event ID with Snooze Reminder or Dismiss Reminder. Start and end are read in the Output Time Zone when it is set, else in UTC. Returns every reminder in the window in one response, so keep the window narrow.",
     idempotent: true,

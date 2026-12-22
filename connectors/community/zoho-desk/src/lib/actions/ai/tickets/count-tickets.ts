@@ -14,7 +14,7 @@ export const zohoDeskCountTicketsAction = createAction({
 	description: 'Counts tickets matching filters.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the number of tickets matching the filters (department, contact, assignee, category, created or modified time range), without returning the tickets.',
 		idempotent: true,

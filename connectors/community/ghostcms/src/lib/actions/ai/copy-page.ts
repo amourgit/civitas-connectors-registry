@@ -13,7 +13,7 @@ export const ghostCopyPage = createAction({
   displayName: 'Copy Page',
   description: 'Duplicate a page as a new draft.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Duplicates a static page into a new draft with the same content and returns the copy. Each call creates another copy.',
     idempotent: false,

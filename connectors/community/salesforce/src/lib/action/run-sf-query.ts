@@ -12,7 +12,7 @@ export const runQuery = createAction({
   displayName: 'Run Query',
   description: 'Runs a SOQL query in Salesforce.',
   audience: 'human',
-  aiMetadata: { description: 'Run an arbitrary SOQL query string and return the matching records (read-only). Use this for any read needing multiple conditions, field selection, relationships, ordering, or aggregation that the simpler Find Record lookup cannot express; the caller must supply valid SOQL.', idempotent: true },
+  usageHints: { description: 'Run an arbitrary SOQL query string and return the matching records (read-only). Use this for any read needing multiple conditions, field selection, relationships, ordering, or aggregation that the simpler Find Record lookup cannot express; the caller must supply valid SOQL.', idempotent: true },
   outputSchema: runQueryOutputSchema,
   props: {
     query: Property.ShortText({

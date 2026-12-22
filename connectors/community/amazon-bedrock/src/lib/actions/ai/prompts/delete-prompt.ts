@@ -12,7 +12,7 @@ export const amazonBedrockDeletePrompt = createAction({
   description: 'Deletes a prompt, or one published version of it.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes an Amazon Bedrock prompt by the id or ARN from Create Prompt or List Prompts, with its DRAFT and every published version; give a version number from Create Prompt Version or List Prompts to delete only that version. There is no undo.',
     idempotent: false,

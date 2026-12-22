@@ -12,7 +12,7 @@ export const listContactCustomFieldsAction = createAction({
 	displayName: 'List Contact Custom Fields',
 	description: 'Lists the contact custom fields and their options.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every contact custom field with its ID, type and allowed option values. Use it to build the Custom Fields object of Create or Update Contact (AI). Read-only and safe to repeat.',
 		idempotent: true,

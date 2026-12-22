@@ -16,7 +16,7 @@ export const createDatabaseItem = createAction({
   displayName: 'Create Database Item',
   description: 'Add an item to a database and set its fields.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new row (page) in a specific Notion database, setting its property fields and optionally appending body content. Use when an agent must add a structured record (task, contact, ticket) to a known database; requires the target database_id and field values matching that database schema. Not idempotent: each call creates a separate item, so guard against duplicates.',
     idempotent: false,

@@ -1,9 +1,9 @@
 import {
   createTrigger,
   TriggerStrategy,
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
   Property,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -15,7 +15,7 @@ import { shippoAuth } from '../auth';
 import { ShippoClient } from '../client';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof shippoAuth>,
+  CredentialValueForAuthProperty<typeof shippoAuth>,
   { test_mode?: boolean }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -51,7 +51,7 @@ export const newShippingLabel = createTrigger({
   classification: 'READ',
   displayName: 'New Shipping Label',
   description: 'Trigger when a new shipping label is created',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new shipping label (transaction) is created in the connected Shippo account, polling for labels created since the last check. By default test-mode labels are excluded; enable the option to include them.',
   },
   type: TriggerStrategy.POLLING,

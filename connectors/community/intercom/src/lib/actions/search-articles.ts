@@ -12,7 +12,7 @@ export const searchArticlesAction = createAction({
 	displayName: 'Search Help Center Articles',
 	description: 'Searches Help Center articles for a phrase.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches Help Center articles for a phrase and returns matching articles with title, description, body, URL and state. Use to find an answer to send a customer. Searches published articles unless another state is chosen. Read-only.',
 		idempotent: true,

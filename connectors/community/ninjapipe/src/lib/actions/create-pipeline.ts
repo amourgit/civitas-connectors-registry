@@ -13,7 +13,7 @@ export const createPipeline = createAction({
   displayName: 'Create Pipeline',
   description: 'Creates a pipeline (board) with its stages.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Create a NinjaPipe pipeline of type deals, contacts or general with an ordered list of stages (each needs a name; id and hex color are optional and generated when missing). Not idempotent: each call creates another pipeline.',
     idempotent: false,
   },

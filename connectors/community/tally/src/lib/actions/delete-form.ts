@@ -11,7 +11,7 @@ export const deleteFormAction = createAction({
 	displayName: 'Delete Form',
 	description: 'Permanently delete a form',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a form and its submissions — Tally has no trash/undo for this endpoint, so confirm the caller genuinely wants the whole form removed. A repeat call errors once the form is gone, so this is not idempotent.',
 		idempotent: false,

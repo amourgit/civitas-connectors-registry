@@ -13,7 +13,7 @@ export const attioCreateSelectOptionAction = createAction({
 	description: 'Adds an option to a select attribute.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Adds a new option to a select or multiselect attribute. Options cannot be deleted, only archived with Update Select Option. Not idempotent.',
 		idempotent: false,
 	},

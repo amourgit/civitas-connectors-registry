@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { jotformAuth } from './lib/auth';
 import { jotformCommon } from './lib/common';
 import { getUserDetails } from './lib/actions/ai/get-user-details';
@@ -49,13 +49,12 @@ import { removeLabelResources } from './lib/actions/ai/remove-label-resources';
 import { deleteLabel } from './lib/actions/ai/delete-label';
 import { newSubmission } from './lib/triggers/new-submission';
 
-export const jotform = createPiece({
+export const jotform = createConnector({
   displayName: 'Jotform',
   description: 'Create online forms and surveys',
 
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/jotform.svg',
-  categories: [PieceCategory.FORMS_AND_SURVEYS],
+  categories: [ConnectorCategory.FORMS_AND_SURVEYS],
   authors: ["kishanprmr","MoShizzle","khaledmashaly","abuaboud", "PFernandez98", "Talaljaber"],
   auth: jotformAuth,
   actions: [

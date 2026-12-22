@@ -1,100 +1,33 @@
-import { ExecutionType, ResumePayload, TriggerStrategy } from '@civitas/connector-types';
-import {
-  ActionContext,
-  CreateWaitpointParams,
-  CreateWaitpointResult,
-  SetScheduleRequest,
-  TriggerHookContext,
-} from '../context';
+import { TriggerStrategy } from '@civitas/connector-types';
+import { ActionContext, SetScheduleRequest, TriggerHookContext } from '../context';
 import { InputPropertyMap, StaticPropsValue } from '../property';
 
+/** Contexte d'action de test : kv vide, fichiers factices, aucune capacité d'hôte réelle. */
 export function createMockActionContext<
   Props extends InputPropertyMap
 >(params: {
   propsValue: StaticPropsValue<Props>;
-  resumePayload?: ResumePayload;
-  canPause?: boolean;
-  onCreateWaitpoint?: (waitpoint: CreateWaitpointParams) => void;
-  onWaitForWaitpoint?: (waitpointId: string) => void;
+  auth?: unknown;
 }): ActionContext<undefined, Props> {
   return {
-    executionType: params.resumePayload ? ExecutionType.RESUME : ExecutionType.BEGIN,
-    resumePayload: params.resumePayload,
-    auth: undefined,
+    auth: params.auth,
     propsValue: params.propsValue,
     store: {
-      put: async <T>(key: string, value: T) => value,
+      put: async <T>(_key: string, value: T) => value,
       get: async () => null,
       delete: async () => {
         return;
       },
     },
-    connections: {
-      get: async () => null,
-    },
-    tags: {
-      add: async () => {
-        return;
-      },
-    },
     server: {
-      apiUrl: 'http://localhost:3000',
-      publicUrl: 'http://localhost:4200',
-      token: 'test-token',
+      publicUrl: 'http://localhost:4100',
     },
     files: {
       write: async () => 'test-file-url',
       upload: async () => ({ id: 'test-file-id', url: 'test-file-url' }),
     },
-    output: {
-      update: async () => {
-        return;
-      },
-    },
-    agent: {
-      tools: async () => ({}),
-    },
-    run: {
-      id: 'test-run-id' as string,
-      canPause: params.canPause ?? true,
-      stop: () => {
-        return;
-      },
-      pause: () => {
-        return;
-      },
-      respond: () => {
-        return;
-      },
-      createWaitpoint: async (waitpoint: CreateWaitpointParams): Promise<CreateWaitpointResult> => {
-        params.onCreateWaitpoint?.(waitpoint);
-        return {
-          id: 'test-waitpoint-id',
-          resumeUrl: 'http://localhost:3000/resume',
-          buildResumeUrl: () => 'http://localhost:3000/resume',
-        };
-      },
-      waitForWaitpoint: (waitpointId: string) => {
-        params.onWaitForWaitpoint?.(waitpointId);
-      },
-    },
-    project: {
-      id: 'test-project-id',
-      externalId: async () => undefined,
-    },
-    flows: {
-      list: async () => ({ data: [], next: null, previous: null }),
-      current: {
-        id: 'test-flow-id',
-        version: {
-          id: 'test-flow-version-id',
-        },
-      },
-    },
-    step: {
-      name: 'test-step',
-    },
-    generateResumeUrl: () => 'http://localhost:3000/resume',
+    requestId: 'test-request-id',
+    log: { info: () => undefined, warn: () => undefined, error: () => undefined },
   } as unknown as ActionContext<undefined, Props>;
 }
 
@@ -106,6 +39,7 @@ export function createMockPollingTriggerContext<
 }): TriggerHookContext<undefined, Props, TriggerStrategy.POLLING> {
   return {
     ...createMockActionContext({ propsValue: params.propsValue }),
+    subscriptionId: 'test-subscription',
     setSchedule: (schedule: SetScheduleRequest) => {
       params.onSetSchedule?.(schedule);
     },

@@ -14,7 +14,7 @@ export const listCollectionItemsAction = createAction({
     'List the questions, dashboards and sub-collections inside a collection.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists what is inside a collection (questions, models, dashboards, sub-collections, snippets), one page at a time; leave Collection ID empty for the root. Use Offset with the returned total to page.',
     idempotent: true,

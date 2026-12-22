@@ -256,7 +256,7 @@ async function readSavedChannels({ store, key, since }: { store: Store; key: str
 
 async function getSavedChannels({ store, key }: { store: Store; key: string }): Promise<SavedChannels | undefined> {
   try {
-    const saved = await store.get<unknown>(key, StoreScope.PROJECT);
+    const saved = await store.get<unknown>(key, StoreScope.SHARED);
     if (!sallaApi.isRecord(saved) || typeof saved['by'] !== 'string' || typeof saved['at'] !== 'number') {
       return undefined;
     }
@@ -285,7 +285,7 @@ async function trackChannels({
   const by = randomUUID();
   const save = async (next: SavedChannelsState): Promise<void> => {
     try {
-      await store.put<SavedChannels>(key, { channels, state: next, by, at: Date.now() }, StoreScope.PROJECT);
+      await store.put<SavedChannels>(key, { channels, state: next, by, at: Date.now() }, StoreScope.SHARED);
     } catch {
       return;
     }
@@ -433,13 +433,13 @@ async function changeProductStatus({
   const channelsBefore = channelsOf(before);
   const key = hiddenChannelsKey(id);
   if (store && target === 'hidden' && before?.['status'] !== 'hidden' && channelsBefore !== undefined && channelsBefore.length > 0) {
-    await store.put<HiddenChannels>(key, { channels: channelsBefore, at: Date.now() }, StoreScope.PROJECT);
+    await store.put<HiddenChannels>(key, { channels: channelsBefore, at: Date.now() }, StoreScope.SHARED);
   }
   const wasHidden = before?.['status'] === 'hidden' || channelsBefore === undefined || channelsBefore.length === 0;
   const saved = store && target !== 'hidden' ? await readHiddenChannels({ store, key }) : undefined;
   const wanted = wasHidden || saved?.restoring ? saved?.channels : channelsBefore;
   if (store && target !== 'hidden' && wanted !== undefined && wanted.length > 0 && !saved?.restoring) {
-    await store.put<HiddenChannels>(key, { channels: wanted, at: saved?.at ?? Date.now(), restoring: true }, StoreScope.PROJECT);
+    await store.put<HiddenChannels>(key, { channels: wanted, at: saved?.at ?? Date.now(), restoring: true }, StoreScope.SHARED);
   }
   const message = await postProductStatus({ auth, productId: id, status: target });
   const result: ProductStatusResult = { product_id: Number(id), status: target, message };
@@ -499,7 +499,7 @@ async function postProductStatus({ auth, productId, status }: { auth: SallaAuth;
 
 async function readHiddenChannels({ store, key }: { store: Store; key: string }): Promise<HiddenChannels | undefined> {
   try {
-    const saved = await store.get<unknown>(key, StoreScope.PROJECT);
+    const saved = await store.get<unknown>(key, StoreScope.SHARED);
     if (!sallaApi.isRecord(saved)) {
       return undefined;
     }
@@ -516,10 +516,10 @@ async function readHiddenChannels({ store, key }: { store: Store; key: string })
 
 async function forgetHiddenChannels({ store, key }: { store: Store; key: string }): Promise<void> {
   try {
-    await store.delete(key, StoreScope.PROJECT);
+    await store.delete(key, StoreScope.SHARED);
   } catch {
     try {
-      await store.put<HiddenChannels>(key, { channels: [], at: Date.now() }, StoreScope.PROJECT);
+      await store.put<HiddenChannels>(key, { channels: [], at: Date.now() }, StoreScope.SHARED);
     } catch {
       return;
     }

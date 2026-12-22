@@ -1,6 +1,6 @@
-import { OAuth2AuthorizationMethod, PieceAuth } from '@civitas/connector-sdk';
+import { OAuth2AuthorizationMethod, ConnectorAuth } from '@civitas/connector-sdk';
 
-export const hootsuiteAuth = PieceAuth.OAuth2({
+export const hootsuiteAuth = ConnectorAuth.OAuth2({
   description:
     'Connect your Hootsuite account. Create an OAuth2 app and get your client credentials at https://developer.hootsuite.com.',
   required: true,

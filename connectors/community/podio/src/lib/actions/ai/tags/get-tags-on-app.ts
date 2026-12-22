@@ -14,7 +14,7 @@ export const getTagsOnAppAction = createAction({
   description: 'Lists the tags used in an app with their usage counts.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tags used on the items of an app, with how often each is used: the most used tags, sorted alphabetically. Use Get Top Tags On App for the most used tags only, and Get Objects On App With Tag to find what carries a tag. The app id comes from List Apps In Space.',
     idempotent: true,

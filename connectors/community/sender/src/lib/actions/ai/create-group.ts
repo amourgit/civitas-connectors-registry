@@ -12,7 +12,7 @@ export const senderCreateGroupAction = createAction({
 	description: 'Creates a subscriber group.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new, empty subscriber group with the given title and returns it with its ID. Each call creates a separate group, even with the same title.',
 		idempotent: false,

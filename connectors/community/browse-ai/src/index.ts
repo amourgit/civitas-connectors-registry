@@ -1,19 +1,18 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { browseAiAuth } from './lib/common/auth';
 import { getTaskDetailsAction } from './lib/actions/get-task-details';
 import { listRobotsAction } from './lib/actions/list-robots';
 import { runRobotAction } from './lib/actions/run-robot';
 import { taskFinishedWithErrorTrigger } from './lib/triggers/task-finished-with-error';
 import { taskFinishedSuccessfullyTrigger } from './lib/triggers/task-finished-successfully';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const browseAi = createPiece({
+export const browseAi = createConnector({
   displayName: 'Browse AI',
   auth: browseAiAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/browse-ai.png',
-  categories:[PieceCategory.PRODUCTIVITY],
+  categories:[ConnectorCategory.PRODUCTIVITY],
   authors: ['aryel780'],
   actions: [
     getTaskDetailsAction,

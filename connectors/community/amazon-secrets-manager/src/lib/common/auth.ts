@@ -1,4 +1,4 @@
-import { isPieceServerContextError, PieceAuth, Property } from '@civitas/connector-sdk';
+import { isHostContextError, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import {
   SecretsManagerClient,
   ListSecretsCommand,
@@ -162,14 +162,14 @@ const SECRETS_AWS_REGIONS = [
   },
 ];
 
-export const awsSecretsManagerAuth = PieceAuth.CustomAuth({
+export const awsSecretsManagerAuth = ConnectorAuth.CustomAuth({
   description: '',
   props: {
-    accessKeyId: PieceAuth.SecretText({
+    accessKeyId: ConnectorAuth.SecretText({
       displayName: 'Access Key ID',
       required: true,
     }),
-    secretAccessKey: PieceAuth.SecretText({
+    secretAccessKey: ConnectorAuth.SecretText({
       displayName: 'Secret Access Key',
       required: true,
     }),
@@ -206,7 +206,7 @@ export const awsSecretsManagerAuth = PieceAuth.CustomAuth({
   required: true,
 });
 
-export const awsSecretsManagerOidcAuth = PieceAuth.OIDC({
+export const awsSecretsManagerOidcAuth = ConnectorAuth.OIDC({
   displayName: 'AWS Secrets Manager (IAM Role / OIDC)',
   description: secretsOidcDescription,
   props: {
@@ -233,7 +233,7 @@ export const awsSecretsManagerOidcAuth = PieceAuth.OIDC({
       await getTemporaryCredentials({ auth: { roleArn: auth.roleArn, region: auth.region }, server });
       return { valid: true };
     } catch (error) {
-      if (isPieceServerContextError(error)) throw error;
+      if (isHostContextError(error)) throw error;
       return { valid: false, error: formatAssumeRoleError(error) };
     }
   },

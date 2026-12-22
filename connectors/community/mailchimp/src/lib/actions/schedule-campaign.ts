@@ -12,7 +12,7 @@ export const scheduleCampaign = createAction({
   displayName: 'Schedule Campaign',
   description: 'Schedule a draft campaign to send at a set time. Requires a paid Mailchimp plan.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Schedules a draft campaign (campaign_id) to send to its audience at a future time, which must be on a quarter hour (:00, :15, :30, :45) in UTC. Scheduling needs a paid Mailchimp plan; free accounts get an error. Not idempotent: scheduling an already scheduled campaign fails, unschedule it first.',
     idempotent: false,
   },

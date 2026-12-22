@@ -10,7 +10,7 @@ export const driveListSharedDrives = createAction({
   displayName: 'List Shared Drives',
   description: 'List the shared drives the account can access.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the shared drives the account can access, with each drive\'s id and name. Use to discover a driveId before creating or listing content in a shared drive or before drive_get_shared_drive, drive_update_shared_drive, or drive_delete_shared_drive. Read-only.',
     idempotent: true,

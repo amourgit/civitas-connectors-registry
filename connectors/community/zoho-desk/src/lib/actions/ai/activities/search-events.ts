@@ -14,7 +14,7 @@ export const zohoDeskSearchEventsAction = createAction({
 	description: 'Searches events by text, subject, ticket number or time range.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches events by free text, subject, linked ticket number, assignee, status, priority or time range. Page with From and Limit.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const listSubitemsAction = createAction({
   displayName: 'List Subitems',
   description: 'Lists the subitems of an item with their column values.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List all subitems of a monday.com item with their column values and the subitems board ID (needed to update subitem columns). Use Get Items when you already hold subitem IDs. Read-only and safe to retry.',
     idempotent: true,

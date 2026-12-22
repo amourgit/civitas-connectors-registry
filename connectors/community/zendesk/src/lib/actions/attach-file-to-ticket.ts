@@ -16,7 +16,7 @@ export const attachFileToTicketAction = createAction({
   displayName: 'Attach File to Ticket',
   description: 'Attach a file to a ticket.',
   audience: 'both',
-  aiMetadata: { description: 'Attaches a file to an existing ticket. File must be provided as a file object (from file upload or previous action output). The attachment becomes visible in the ticket timeline and is available to agents and end-users.', idempotent: false },
+  usageHints: { description: 'Attaches a file to an existing ticket. File must be provided as a file object (from file upload or previous action output). The attachment becomes visible in the ticket timeline and is available to agents and end-users.', idempotent: false },
   props: {
     ticket_id: ticketIdDropdown,
     file: Property.File({

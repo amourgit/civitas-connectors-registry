@@ -12,7 +12,7 @@ export const getTemplateExample = createAction({
   description: 'Get an example deck for a standard template.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads an example set of slides for a standard template, showing populated content for each layout. Use as a model when writing slides for presentation_create_presentation_from_json. Get the template id from presentation_list_standard_templates.',
     idempotent: true,

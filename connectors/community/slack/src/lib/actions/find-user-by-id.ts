@@ -11,7 +11,7 @@ export const findUserByIdAction = createAction({
 	displayName: 'Find User by ID',
 	description: 'Returns the profile of a user by ID.',
 	audience: 'human',
-	aiMetadata: { description: 'Fetch a user profile directly by their Slack user ID; read-only and repeatable. Pick this when you already have the user ID (the fastest, exact lookup); use Find User by Handle when you only know the display-name handle.', idempotent: true },
+	usageHints: { description: 'Fetch a user profile directly by their Slack user ID; read-only and repeatable. Pick this when you already have the user ID (the fastest, exact lookup); use Find User by Handle when you only know the display-name handle.', idempotent: true },
 	outputSchema: getUserByIdActionOutputSchema,
 	props: {
 		id: Property.ShortText({

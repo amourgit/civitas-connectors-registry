@@ -11,7 +11,7 @@ export const getCampaignStatsAi = createAction({
   displayName: 'Get Campaign Stats',
   description: 'Get the headline performance numbers of a sent campaign.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the headline numbers of a sent campaign (campaign_id from List Campaigns with status sent): emails sent, opens, unique opens, open rate, clicks, unique clicks, click rate, unsubscribes and bounces. Rates are fractions between 0 and 1. Fails if the campaign was never sent. Read-only.',
     idempotent: true,
   },

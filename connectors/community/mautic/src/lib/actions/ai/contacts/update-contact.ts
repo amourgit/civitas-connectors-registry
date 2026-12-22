@@ -13,7 +13,7 @@ export const mauticUpdateContactAction = createAction({
 	description: 'Updates fields of a Mautic contact.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates only the fields given on an existing contact; fields left empty are not changed. Fails if the contact id does not exist. Tags are added, and a tag prefixed with "-" is removed.',
 		idempotent: true,

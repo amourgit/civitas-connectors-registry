@@ -13,7 +13,7 @@ export const ghostUpdatePost = createAction({
   displayName: 'Update Post',
   description: 'Update the content or settings of a post.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edits a post by ID; only the inputs you supply change. Tags and Authors replace the whole list, so pass the full list you want; an empty Tags list removes every tag, and Authors can never be empty. Clear Fields blanks the excerpt, feature image or SEO fields. It cannot change status: use Publish Post, Schedule Post or Unpublish Post for that.',
     idempotent: true,

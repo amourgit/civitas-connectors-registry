@@ -11,7 +11,7 @@ export const aiListObjectTypesAction = createAction({
   audience: 'ai',
   classification: 'READ',
   outputSchema: fireberryOutputSchemas['listObjectTypes'],
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every Fireberry object type the token can see, with its display name, systemName and numeric objectType. Call this first to learn the systemName that every other Fireberry tool expects (e.g. Account, Contact, CustomObject1001).',
     idempotent: true,
   },

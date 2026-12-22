@@ -11,7 +11,7 @@ export const deleteOpportunity = createAction({
     displayName: 'Delete Opportunity',
     description: 'Deletes an opportunity. It goes to the Recycle Bin.',
     audience: 'human',
-    aiMetadata: { description: 'Delete a single Opportunity by its ID. Destructive and irreversible; not idempotent, since deleting an already-removed Opportunity errors. For other object types use the generic Delete Record.', idempotent: false },
+    usageHints: { description: 'Delete a single Opportunity by its ID. Destructive and irreversible; not idempotent, since deleting an already-removed Opportunity errors. For other object types use the generic Delete Record.', idempotent: false },
     outputSchema: successOutputSchema,
     props: {
         recycle_info: Property.MarkDown({

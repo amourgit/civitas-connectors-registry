@@ -13,7 +13,7 @@ export const biginListRecordsAi = createAction({
   description: 'List one page of records from a Bigin module.',
   audience: 'ai',
   outputSchema: biginOutputSchemas.aiRecordPage,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists one page (up to 200) of records from a Bigin module, optionally sorted. Returns more_records and, past 2000 records, a next_page_token to pass back as Page Token. Use to browse records or pick ids when you have no search term; use Search Records (Agent) to find records by name, email or phone. Read-only and idempotent.',
     idempotent: true,

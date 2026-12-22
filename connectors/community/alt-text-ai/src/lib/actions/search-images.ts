@@ -11,7 +11,7 @@ export const searchImagesAction = createAction({
   description: 'Searches your AltText.ai library by alt text, image URL or asset ID.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the AltText.ai library by alt text words, an exact asset ID, or part of an image URL, and returns matching images (asset ID, URL, alt text, tags). Use to find an image by what it shows, or to look it up by asset ID or URL. Results are paged: call again with page = next_page to continue (next_page is empty on the last page). Read-only and idempotent.',
     idempotent: true,

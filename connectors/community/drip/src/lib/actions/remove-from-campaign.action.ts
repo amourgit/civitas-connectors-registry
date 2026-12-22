@@ -12,7 +12,7 @@ export const removeFromCampaignAction = createAction({
   description: 'Removes a subscriber from one Email Series, or from all of them when no ID is given.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a subscriber (by email or ID) from one Drip Email Series Campaign, or from every email series when Campaign ID is empty, so they stop receiving those sequences; they stay subscribed to other mailings. Returns the subscriber. Repeating it changes nothing more, so it is idempotent.',
     idempotent: true,

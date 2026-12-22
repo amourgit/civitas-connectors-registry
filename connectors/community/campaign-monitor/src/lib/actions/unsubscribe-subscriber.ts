@@ -13,7 +13,7 @@ export const unsubscribeSubscriberAction = createAction({
   description: 'Remove a subscriber from a list.',
   outputSchema: subscriptionResultOutputSchema,
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Unsubscribes a subscriber, identified by email, from a specific Campaign Monitor list under a client, marking them as opted out. Choose this to record an opt-out and suppress further sends on that list; use Delete Subscriber instead to remove the contact without recording an opt-out. Not idempotent: calling it again for an email that is already unsubscribed, or not on the list, fails with Campaign Monitor error 203.',
     idempotent: false,

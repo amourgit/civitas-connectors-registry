@@ -9,7 +9,7 @@ export const getInvoice = createAction({
     displayName: 'Get Invoice',
     description: 'Retrieves details of a specific payables invoice by ID.',
     audience: 'both',
-    aiMetadata: { description: 'Fetch one payables (supplier) invoice by its InvoiceId. Read-only and idempotent. Use when you already have the payables invoice ID; to look one up by number, supplier, or status use Find Invoices first. Distinct from Get Receivables Invoice, which retrieves customer-billing (AR) invoices.', idempotent: true },
+    usageHints: { description: 'Fetch one payables (supplier) invoice by its InvoiceId. Read-only and idempotent. Use when you already have the payables invoice ID; to look one up by number, supplier, or status use Find Invoices first. Distinct from Get Receivables Invoice, which retrieves customer-billing (AR) invoices.', idempotent: true },
     props: {
         invoiceId: Property.ShortText({
             displayName: 'Invoice ID',

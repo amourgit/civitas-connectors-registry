@@ -5,7 +5,7 @@ import {
   TriggerStrategy,
   Property,
   DropdownOption,
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
 } from '@civitas/connector-sdk';
 import { getGraphBaseUrl } from '../common/microsoft-cloud';
 import { microsoftSharePointCommon } from '../common';
@@ -22,7 +22,7 @@ export const newFileInFolderTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New File in Folder',
   description: 'Fires when a new file is created or added in a specific folder.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new file appears directly inside one specific monitored folder of a SharePoint drive (the folder itself, not its subfolders). Each event represents a single newly created or added file with its metadata.',
   },
   props: {
@@ -42,7 +42,7 @@ export const newFileInFolderTrigger = createTrigger({
             options: [],
           };
         }
-        const authValue = auth as PiecePropValueSchema<
+        const authValue = auth as ConnectorPropValueSchema<
           typeof microsoftSharePointAuth
         >;
         const cloud = (authValue as OAuth2PropertyValue).props?.['cloud'] as string | undefined;

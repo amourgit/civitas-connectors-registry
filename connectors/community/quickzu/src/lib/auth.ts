@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { QuickzuAPIClient } from './common/client';
 
 function authHelpDescription() {
@@ -8,7 +8,7 @@ function authHelpDescription() {
 3. Copy **API Token** to the clipboard and paste it.`;
 }
 
-export const quickzuAuth = PieceAuth.SecretText({
+export const quickzuAuth = ConnectorAuth.SecretText({
   displayName: 'API Token',
   description: authHelpDescription(),
   required: true,

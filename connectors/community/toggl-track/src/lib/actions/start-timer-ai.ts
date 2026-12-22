@@ -12,7 +12,7 @@ export const startTimerAi = createAction({
   displayName: 'Start Timer (Agent)',
   description: 'Starts a running timer using a project name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts a running timer now. Agents: use this instead of Start Time Entry, and Log Time (Agent) when the work is already done. Needs a description; the project is optional, by name or ID (ambiguous or unknown names fail with the candidates listed). Returns the running entry; stop it with Stop Time Entry. Each call starts a new timer (on Toggl 2.0 it also stops the previous one).',
     idempotent: false,

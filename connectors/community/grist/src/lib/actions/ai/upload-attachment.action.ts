@@ -14,7 +14,7 @@ export const gristUploadAttachmentAction = createAction({
   description: 'Uploads a file to a document.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a file into a Grist document and returns its attachment ID and metadata. To show it in a table, set an Attachments column cell to `["L", <attachmentId>]` with **Update Records**. Not idempotent: each call stores a new attachment.',
     idempotent: false,

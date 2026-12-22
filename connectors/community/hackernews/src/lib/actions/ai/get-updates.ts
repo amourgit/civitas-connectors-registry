@@ -10,7 +10,7 @@ export const getUpdatesAction = createAction({
 	description: 'Gets the items and user profiles that changed recently on Hacker News.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the ids of recently changed items and the usernames of recently changed profiles on Hacker News. Use it to monitor activity; pass the ids to Get Item and the usernames to Get User for details.',
 		idempotent: true,

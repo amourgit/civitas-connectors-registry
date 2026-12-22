@@ -1,6 +1,6 @@
 import {
   createAction,
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
   Property,
 } from '@civitas/connector-sdk';
 import { wordpressCommon, WordPressMedia } from '../common';
@@ -19,7 +19,7 @@ export const getWordPressPost = createAction({
   classification: 'READ',
   description: 'Fetch one post by its ID',
   audience: 'human',
-  aiMetadata: { description: 'Fetches a single WordPress post by its numeric post ID via the REST API. Use it to read the current content, status, or metadata of a known post before acting on it. Requires the post ID; read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Fetches a single WordPress post by its numeric post ID via the REST API. Use it to read the current content, status, or metadata of a known post before acting on it. Requires the post ID; read-only and idempotent.', idempotent: true },
   displayName: 'Get Post Details',
   outputSchema: getPostActionOutputSchema,
   props: {

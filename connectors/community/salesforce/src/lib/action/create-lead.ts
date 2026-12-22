@@ -11,7 +11,7 @@ export const createLead = createAction({
     displayName: 'Create Lead',
     description: 'Creates a lead.',
     audience: 'human',
-    aiMetadata: { description: 'Create a new Lead; Last Name and Company are required. Not idempotent — each call adds another Lead, so dedup beforehand if needed. Use Update Lead to modify an existing one.', idempotent: false },
+    usageHints: { description: 'Create a new Lead; Last Name and Company are required. Not idempotent — each call adds another Lead, so dedup beforehand if needed. Use Update Lead to modify an existing one.', idempotent: false },
     outputSchema: sobjectCreateResponseOutputSchema,
     propertyGroups: [
         { key: 'name', display: 'section', label: 'Name', icon: 'user', props: ['FirstName', 'LastName'] },

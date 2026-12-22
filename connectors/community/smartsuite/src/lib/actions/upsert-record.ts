@@ -60,7 +60,7 @@ export const upsertRecord = createAction({
 	displayName: 'Create or Update Record',
 	description: 'Updates the record whose field matches a value, or creates it when none matches.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Builder version with solution, table and field pickers; agents should use Create or Update Record (by ID). One match: patches it. No match: creates a record with the match value (formatted for the field type, for example an array for email fields) plus the fields. More than one match: fails without changing anything. Not atomic: two runs at the same moment can both create. Idempotent for sequential runs with the same input.',
 		idempotent: true,
 	},
@@ -98,7 +98,7 @@ export const upsertRecordById = createAction({
 	displayName: 'Create or Update Record (by ID)',
 	description: 'Updates the record whose field matches a value, or creates it when none matches, by table ID and field slug.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Looks for a record in the table (Table ID from List Tables) whose Match Field (slug from Get Table Schema (by ID)) equals Match Value. One match: patches it. No match: creates a record with the match value plus the fields. More than one match: fails without changing anything. Not atomic: two runs at the same moment can both create. Idempotent for sequential runs with the same input. If the match field needs another value format, such as an array for email fields, put it in Fields too; Fields wins. Returns action (created/updated) and the record; use its id with Get Record (by ID) or Add Comment (by ID).',
 		idempotent: true,
 	},

@@ -12,7 +12,7 @@ export const forwardEmailAction = createAction({
 	displayName: 'Forward Email',
 	description: 'Forward an email to new recipients with an optional note.',
 	audience: 'human',
-	aiMetadata: { description: 'Forwards an existing Outlook message (by message ID) to new recipients, preserving the original body and attachments and prepending an optional comment. Use this to pass an existing email along rather than composing a new one. Not idempotent: each call sends a new forwarded email.', idempotent: false },
+	usageHints: { description: 'Forwards an existing Outlook message (by message ID) to new recipients, preserving the original body and attachments and prepending an optional comment. Use this to pass an existing email along rather than composing a new one. Not idempotent: each call sends a new forwarded email.', idempotent: false },
 	outputSchema: forwardEmailActionOutputSchema,
 	propertyGroups: [
 		{

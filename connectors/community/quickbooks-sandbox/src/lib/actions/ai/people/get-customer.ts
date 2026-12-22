@@ -12,7 +12,7 @@ export const getCustomerAction = createAction({
 	description: 'Gets one customer by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Reads one customer with its contact details, addresses, balance and SyncToken. Get the id from List Customers or Create Customer.',
 		idempotent: true,
 	},

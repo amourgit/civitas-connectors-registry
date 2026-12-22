@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { omniAuth } from './lib/common/auth';
 import { createADocument } from './lib/actions/create-a-document';
 import { createASchedule } from './lib/actions/create-a-schedule';
@@ -11,12 +11,11 @@ import { editSchedule } from './lib/actions/edit-schedule';
 import { generateQuery } from './lib/actions/generate-query';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const omniCo = createPiece({
+export const omniCo = createConnector({
   displayName: 'Omni',
   auth: omniAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/omni-co.png',
-  categories: [PieceCategory.BUSINESS_INTELLIGENCE],
+  categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   authors: ['sanket-a11y'],
   actions: [
     createADocument,

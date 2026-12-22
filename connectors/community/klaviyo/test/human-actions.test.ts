@@ -1,4 +1,4 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { createMockActionContext } from '@civitas/connector-sdk';
 import { klaviyoTransport } from '../src/lib/common/client';
@@ -320,9 +320,9 @@ describe('klaviyo human actions', () => {
   });
 });
 
-const OAUTH: { type: AppConnectionType.OAUTH2; access_token: string; data: Record<string, unknown>; props: Record<string, unknown> } = { type: AppConnectionType.OAUTH2, access_token: 'tok', data: {}, props: {} };
+const OAUTH: { type: CredentialType.OAUTH2; access_token: string; data: Record<string, unknown>; props: Record<string, unknown> } = { type: CredentialType.OAUTH2, access_token: 'tok', data: {}, props: {} };
 
-const AUTH: { type: AppConnectionType.SECRET_TEXT; secret_text: string } = { type: AppConnectionType.SECRET_TEXT, secret_text: 'pk_test' };
+const AUTH: { type: CredentialType.SECRET_TEXT; secret_text: string } = { type: CredentialType.SECRET_TEXT, secret_text: 'pk_test' };
 
 type Reply = { status: number; body?: unknown };
 

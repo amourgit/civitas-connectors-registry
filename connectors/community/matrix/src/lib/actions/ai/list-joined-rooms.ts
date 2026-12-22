@@ -11,7 +11,7 @@ export const listJoinedRooms = createAction({
   displayName: 'List Joined Rooms',
   description: 'List the rooms this account has joined, with their names.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists rooms the account is joined to, with room ID and name (null when the room has no name, e.g. most direct chats). Returns up to limit (1-100, default 50) rooms starting at offset; total is the number of joined rooms and nextOffset the offset of the next page (null at the end). Read-only.',
     idempotent: true,
   },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { teableAuthUtil, TeableAuthValue } from '../src/lib/auth';
 
 describe('normalizeBaseUrl', () => {
@@ -57,9 +57,7 @@ describe('normalizeBaseUrl', () => {
 
 describe('getToken / getBaseUrl', () => {
 	const oauthTypes = [
-		AppConnectionType.OAUTH2,
-		AppConnectionType.CLOUD_OAUTH2,
-		AppConnectionType.PLATFORM_OAUTH2,
+		CredentialType.OAUTH2,
 	] as const;
 
 	it.each(oauthTypes)('reads access_token and cloud URL for %s connections', (type) => {
@@ -70,7 +68,7 @@ describe('getToken / getBaseUrl', () => {
 
 	it('reads the PAT and normalized base URL for CUSTOM_AUTH connections', () => {
 		const auth: TeableAuthValue = {
-			type: AppConnectionType.CUSTOM_AUTH,
+			type: CredentialType.CUSTOM_AUTH,
 			props: { token: ' pat-token ', baseUrl: 'https://teable.example.com/' },
 		};
 		expect(teableAuthUtil.getToken(auth)).toBe('pat-token');
@@ -79,7 +77,7 @@ describe('getToken / getBaseUrl', () => {
 
 	it('defaults CUSTOM_AUTH without a base URL to Teable Cloud', () => {
 		const auth: TeableAuthValue = {
-			type: AppConnectionType.CUSTOM_AUTH,
+			type: CredentialType.CUSTOM_AUTH,
 			props: { token: 'pat-token' },
 		};
 		expect(teableAuthUtil.getBaseUrl(auth)).toBe('https://app.teable.ai');

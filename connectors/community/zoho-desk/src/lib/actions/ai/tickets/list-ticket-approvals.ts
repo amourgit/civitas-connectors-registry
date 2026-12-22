@@ -14,7 +14,7 @@ export const zohoDeskListTicketApprovalsAction = createAction({
 	description: 'Lists approval requests on a ticket.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the approval requests on one ticket, optionally only Pending, Approved or Rejected ones.',
 		idempotent: true,

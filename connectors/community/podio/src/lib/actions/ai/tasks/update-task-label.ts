@@ -12,7 +12,7 @@ export const updateTaskLabelAction = createAction({
   description: 'Renames or recolors a task label.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the name or color of one of the connected user\'s task labels; set at least one. The label id comes from List Task Labels or Create Task Label.',
     idempotent: true,

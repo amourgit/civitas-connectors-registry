@@ -13,7 +13,7 @@ export const bulkCreateIssuesAiAction = createAction({
 	displayName: 'Bulk Create Issues',
 	description: 'Creates up to 50 issues in one request.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Create up to 50 issues in one project in a single request, each with its own summary, issue type and optional fields. Use it instead of repeated Create Issue with Fields calls when adding many issues; failures are reported per issue while the rest are still created. Not idempotent: each run creates new issues.',
 		idempotent: false,

@@ -11,7 +11,7 @@ export const listChannelsAction = createAction({
   displayName: 'List Channels',
   description: 'Lists channels in the workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Enumerate the channels in the workspace, paging through all results and returning each id, name, privacy and archived state. Use this to browse or list channels; use Find Channel when you already know the name and just need its ID, or List User Conversations to list only the channels a specific user belongs to. Read-only and repeatable.',
     idempotent: true,

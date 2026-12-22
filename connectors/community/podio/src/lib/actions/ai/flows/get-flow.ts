@@ -13,7 +13,7 @@ export const getFlowAction = createAction({
   description: 'Gets one flow with its cause and effects.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Podio flow: its name, type, cause config and effects with their effect ids, as needed by Update Flow. The flow id comes from List Flows.',
     idempotent: true,

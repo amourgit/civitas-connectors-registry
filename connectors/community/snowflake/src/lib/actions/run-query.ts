@@ -16,7 +16,7 @@ export const runQuery = createAction({
   displayName: 'Run Query',
   description: 'Run a SQL statement and return the rows it produces.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs one arbitrary SQL statement (SELECT, DML or DDL) and returns all result rows. Human-only escape hatch; agents should use Run Select Query for reads and the dedicated row actions for writes. Re-running repeats any change the statement makes.',
     idempotent: false,

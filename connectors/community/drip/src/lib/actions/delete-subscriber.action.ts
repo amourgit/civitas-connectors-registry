@@ -12,7 +12,7 @@ export const deleteSubscriberAction = createAction({
   description: 'Permanently deletes a subscriber and their history. This cannot be undone.',
   classification: 'DESTRUCTIVE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a subscriber and all their history from Drip, by email or subscriber ID; this cannot be undone. Use only when the user asks to erase a contact; to stop emails use Unsubscribe From All Emails instead. A repeat call finds them gone and reports alreadyDeleted=true, so it is idempotent.',
     idempotent: true,

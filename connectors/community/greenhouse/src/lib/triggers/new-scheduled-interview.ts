@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   Property,
 } from '@civitas/connector-sdk';
 import {
@@ -30,7 +30,7 @@ type GreenhouseInterview = {
 };
 
 type TriggerProps = { days_ahead: number };
-type GreenhouseAuth = AppConnectionValueForAuthProperty<typeof greenhouseAuth>;
+type GreenhouseAuth = CredentialValueForAuthProperty<typeof greenhouseAuth>;
 
 const polling: Polling<GreenhouseAuth, TriggerProps> = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -83,7 +83,7 @@ export const newScheduledInterviewTrigger = createTrigger({
   name: 'new_scheduled_interview',
   displayName: 'New Scheduled Interview',
   description: 'Triggers when a new scheduled interview is created within the configured time window.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a newly created interview is scheduled to start within a configurable look-ahead window (in days), representing an upcoming interview for an application. Use for interview reminders or prep; only interviews starting within the time window are emitted.',
   },

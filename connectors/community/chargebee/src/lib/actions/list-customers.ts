@@ -19,7 +19,7 @@ export const listCustomers = createAction({
   description:
     'Find Chargebee customers by email, name or company, one page at a time.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Chargebee customers with exact-match filters on email, first name, last name and company (all optional, combined with AND). Use to find a customer ID from an email before calling Get Customer, Update Customer or Create Subscription. Returns one page of up to Limit customers (1-100, default 25) under items, plus next_offset; pass next_offset back as Offset to read the next page, and stop when it is null. Read-only and idempotent.',
     idempotent: true,

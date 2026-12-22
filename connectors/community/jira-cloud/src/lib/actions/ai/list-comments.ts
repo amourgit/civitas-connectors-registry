@@ -13,7 +13,7 @@ export const listCommentsAiAction = createAction({
 	displayName: 'List Comments',
 	description: 'Lists the comments on an issue.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the comments on an issue, oldest or newest first, with each comment ID, author, timestamps and body as Atlassian Document Format plus rendered HTML. Use it to read a discussion or to find comment IDs for Update Comment and Delete Comment. Paginated with Start At. Read-only.',
 		idempotent: true,

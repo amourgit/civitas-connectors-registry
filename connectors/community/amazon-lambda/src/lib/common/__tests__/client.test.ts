@@ -62,7 +62,7 @@ const {
   listFunctions,
 } = await import('../client');
 
-const server = { apiUrl: 'http://localhost/api/', publicUrl: 'http://localhost', token: 'worker-token' };
+const server = { publicUrl: 'http://localhost' };
 const accessKey = { accessKeyId: 'AKIA', secretAccessKey: 'secret', region: 'us-east-1' };
 
 describe('invokeLambda', () => {
@@ -429,21 +429,15 @@ describe('IAM role credentials', () => {
   beforeEach(() => {
     send.mockReset();
     stsSend.mockReset();
-    vi.stubGlobal('fetch', vi.fn<(input: string, init?: RequestInit) => Promise<{ ok: boolean; json: () => Promise<{ token: string }> }>>());
   });
 
   afterEach(() => {
-    vi.unstubAllGlobals();
-    vi.useRealTimers();
     clearCredentialsCache();
   });
 
   describe('when a role connection runs', () => {
-    it('given a worker token, should request an OIDC token and assume the role before calling Lambda', async () => {
-      vi.mocked(fetch).mockResolvedValue({
-        ok: true,
-        json: async () => ({ token: 'web-identity-token' }),
-      });
+    it('given a host identity, should mint an OIDC token and assume the role before calling Lambda', async () => {
+      const mintOidcToken = vi.fn(async () => 'web-identity-token');
       stsSend.mockResolvedValue({
         Credentials: {
           AccessKeyId: 'ASIA',
@@ -454,59 +448,23 @@ describe('IAM role credentials', () => {
       });
       send.mockResolvedValue({ Functions: [] });
 
-      await listFunctions({ auth: role, server });
+      await listFunctions({ auth: role, server: { publicUrl: 'http://localhost', mintOidcToken } });
 
-      expect(fetch).toHaveBeenCalledWith('http://localhost/api/v1/worker/oidc-token', {
-        method: 'POST',
-        headers: {
-          Authorization: 'Bearer worker-token',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ audience: 'sts.amazonaws.com' }),
-      });
+      expect(mintOidcToken).toHaveBeenCalledWith({ audience: 'sts.amazonaws.com' });
       const assumed = stsSend.mock.calls[0][0] as { input: Record<string, unknown> };
       expect(assumed.input).toMatchObject({
         RoleArn: role.roleArn,
-        RoleSessionName: 'activepieces-execution',
+        RoleSessionName: 'connector-execution',
         WebIdentityToken: 'web-identity-token',
         DurationSeconds: 3600,
       });
       expect(send).toHaveBeenCalledOnce();
     });
 
-    it('given an expired cache entry, should drop it before caching the next token', async () => {
-      vi.useFakeTimers({ toFake: ['Date'] });
-      vi.setSystemTime(new Date('2026-01-01T00:00:00Z'));
-      vi.mocked(fetch).mockResolvedValue({
-        ok: true,
-        json: async () => ({ token: 'web-identity-token' }),
-      });
-      stsSend.mockResolvedValue({
-        Credentials: {
-          AccessKeyId: 'ASIA',
-          SecretAccessKey: 'temporary-secret',
-          SessionToken: 'session',
-          Expiration: new Date('2026-01-01T01:00:00Z'),
-        },
-      });
-      send.mockResolvedValue({ Functions: [] });
-
-      await listFunctions({ auth: role, server });
-      expect(cachedCredentialCount()).toBe(1);
-
-      vi.setSystemTime(new Date('2026-01-01T00:56:00Z'));
-      stsSend.mockResolvedValue({
-        Credentials: {
-          AccessKeyId: 'ASIA',
-          SecretAccessKey: 'temporary-secret',
-          SessionToken: 'session-2',
-          Expiration: new Date('2026-01-01T02:00:00Z'),
-        },
-      });
-      await listFunctions({ auth: role, server: { ...server, token: 'next-worker-token' } });
-
-      expect(cachedCredentialCount()).toBe(1);
-      expect(fetch).toHaveBeenCalledTimes(2);
+    it('given a host without identity, should fail before calling AWS', async () => {
+      await expect(listFunctions({ auth: role, server })).rejects.toThrow(/OIDC/);
+      expect(stsSend).not.toHaveBeenCalled();
+      expect(send).not.toHaveBeenCalled();
     });
   });
 });

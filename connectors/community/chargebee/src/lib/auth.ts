@@ -1,9 +1,9 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 import { chargebeeRequest } from './common/client';
 
-export const chargebeeAuth = PieceAuth.CustomAuth({
+export const chargebeeAuth = ConnectorAuth.CustomAuth({
   displayName: 'Chargebee',
   description:
     'Go to Settings > Configure Chargebee > API Keys and Webhooks > API Keys tab. Click Add an API Key, select Full-Access Key, and copy the generated key.',
@@ -15,7 +15,7 @@ export const chargebeeAuth = PieceAuth.CustomAuth({
         'Your Chargebee site subdomain. For acme.chargebee.com, enter acme.',
       required: true,
     }),
-    api_key: PieceAuth.SecretText({
+    api_key: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description:
         'Go to Settings > Configure Chargebee > API Keys and Webhooks > API Keys tab. Click Add an API Key, select Full-Access Key, and copy the generated key.',

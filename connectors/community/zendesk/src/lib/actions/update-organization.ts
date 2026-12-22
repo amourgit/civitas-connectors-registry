@@ -20,7 +20,7 @@ export const updateOrganizationAction = createAction({
   displayName: 'Update Organization',
   description: 'Update existing organization fields.',
   audience: 'human',
-  aiMetadata: { description: 'Updates an existing organization identified by organization ID, changing fields such as name, details, notes, domain names, tags, group, visibility settings, or custom fields. Use to edit an account record already in Zendesk. Note that the domain names and tags arrays REPLACE all existing values rather than appending. At least one field must be provided. Idempotent: re-applying the same field values leaves the organization in the same state.', idempotent: true },
+  usageHints: { description: 'Updates an existing organization identified by organization ID, changing fields such as name, details, notes, domain names, tags, group, visibility settings, or custom fields. Use to edit an account record already in Zendesk. Note that the domain names and tags arrays REPLACE all existing values rather than appending. At least one field must be provided. Idempotent: re-applying the same field values leaves the organization in the same state.', idempotent: true },
   props: {
     changes_info: Property.MarkDown({
       value: 'Fields left empty keep their current value. The sharing switches and custom checkbox fields are always saved.',

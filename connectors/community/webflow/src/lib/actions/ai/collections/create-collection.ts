@@ -13,7 +13,7 @@ export const createCollectionAction = createAction({
 	description: 'Creates a CMS collection on a site.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a CMS collection on a site, optionally with its custom fields. Webflow adds the Name and Slug fields itself. Add more fields later with Create Collection Field. Collection names must be unique on the site. Get the site id from List Sites.',
 		idempotent: false,

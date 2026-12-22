@@ -13,7 +13,7 @@ export const getLayoutAction = createAction({
   description: 'Gets the badge or relationship layout an app currently uses.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the badge or relationship layout a Podio app currently uses: which field, rating or virtual value fills the header, content, details and footer slots, and whether it is the default. Read it before Update Layout. The app id comes from List Apps or Get App.',
     idempotent: true,

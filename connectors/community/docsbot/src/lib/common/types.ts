@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty } from "@civitas/connector-sdk";
+import { CredentialValueForAuthProperty } from "@civitas/connector-sdk";
 import { docsbotAuth } from ".";
 
 export type createSourceUrlParams = {
@@ -7,7 +7,7 @@ export type createSourceUrlParams = {
 };
 
 export interface AuthenticationParams {
-  apiKey: AppConnectionValueForAuthProperty<typeof docsbotAuth>;
+  apiKey: CredentialValueForAuthProperty<typeof docsbotAuth>;
 }
 
 export interface askQuestionRequestParams extends AuthenticationParams {

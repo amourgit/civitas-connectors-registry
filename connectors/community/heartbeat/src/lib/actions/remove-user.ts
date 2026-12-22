@@ -11,7 +11,7 @@ export const removeUserAction = createAction({
   displayName: 'Remove Member',
   description: 'Deactivates a member by email. Reactivate Member undoes it.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Deactivates a member by email so they can no longer access the community; their threads, comments and messages stay, and Reactivate Member undoes it. Use only when asked to remove someone. Fails if no member has that email. Repeating it on a deactivated member succeeds again, so it is idempotent.',
     idempotent: true,
   },

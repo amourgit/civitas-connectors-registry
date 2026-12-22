@@ -18,7 +18,7 @@ Toujours présents : `ports.log` (journal structuré) et `ports.clock`.
 
 ## Déclaration et disponibilité
 
-- Un connecteur déclare `requires: Capability[]` dans `createPiece({ ... })` (champ optionnel, renommé en P3).
+- Un connecteur déclare `requires: Capability[]` dans `createConnector({ ... })` .
 - Sans déclaration explicite, le catalogue déduit `requires` par analyse statique du code (`inferCapabilities`). La valeur est stockée dans `catalog/index.json` et dans chaque fiche.
 - Statuts, calculés à chaque requête contre les ports de l'hôte :
   - `available` : tous les ports requis sont fournis ;

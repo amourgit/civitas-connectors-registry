@@ -11,7 +11,7 @@ export const getCreditBalance = createAction({
 	description: 'Get the number of PDF.co credits left on the account.',
 	audience: 'both',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the remaining PDF.co credits of the connected account. Use before a large batch to avoid "not enough credits" (402) failures. Read-only and idempotent.',
 		idempotent: true,

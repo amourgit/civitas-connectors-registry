@@ -12,7 +12,7 @@ export const deleteFieldAction = createAction({
   displayName: 'Delete Field',
   description: 'Deletes a field and its data from a table.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a Baserow field and every value stored in it; the field moves to the Baserow trash and can be restored there. The primary field cannot be deleted. Requires an Email & Password connection. Not idempotent — a repeat call fails because the field is gone.',
     idempotent: false,

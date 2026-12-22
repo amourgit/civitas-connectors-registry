@@ -10,7 +10,7 @@ export const updateRowAction = createAction({
 	classification: 'WRITE',
 	description: 'Overwrite the values of a worksheet row.',
 	audience: 'both',
-	aiMetadata: { description: 'Overwrite the cells of a specific worksheet row, identified by its row number, with the provided values starting at column A, or at the first header column when the first row holds headers. Use to edit an existing row in place; to add a new row use the append actions, or Delete Row to remove one. Idempotent for a given row number and values — re-running writes the same cells. Values can be keyed by header when the first row holds headers.', idempotent: true },
+	usageHints: { description: 'Overwrite the cells of a specific worksheet row, identified by its row number, with the provided values starting at column A, or at the first header column when the first row holds headers. Use to edit an existing row in place; to add a new row use the append actions, or Delete Row to remove one. Idempotent for a given row number and values — re-running writes the same cells. Values can be keyed by header when the first row holds headers.', idempotent: true },
 	displayName: 'Update Row',
 	propertyGroups: [
 		{

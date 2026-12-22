@@ -12,7 +12,7 @@ export const listEmailTemplates = createAction({
 	displayName: 'List Email Templates',
 	description: 'List email templates in your Brevo account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists Brevo email templates, optionally filtered to only active or only inactive ones. Use Get Email Template to fetch the full details of one template once you have its id from this list. Read-only and idempotent.',
 		idempotent: true,

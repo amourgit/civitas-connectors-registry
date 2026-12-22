@@ -13,7 +13,7 @@ export const cloudinaryUploadAsset = createAction({
   description: 'Uploads a file to Cloudinary from a public URL or a data URI.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads one file from a remote URL (http/https/s3/gs) or a base64 data URI, with resource type auto-detected by default. Optionally sets the public ID, asset folder, tags, contextual metadata, display name or an upload preset. Returns the new asset_id, public_id and delivery URLs. Not idempotent: each call creates a new asset unless a fixed Public ID is given with Overwrite.',
     idempotent: false,

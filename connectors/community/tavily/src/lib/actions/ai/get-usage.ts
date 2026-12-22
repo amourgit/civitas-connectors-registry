@@ -11,7 +11,7 @@ export const getUsageAction = createAction({
 	displayName: 'Get Usage',
 	description: 'Get API key and account credit usage for the connected Tavily account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Read the connected API key and account-level credit usage, broken down by endpoint (search, extract, crawl, map, research). Use to check remaining credits or usage against plan limits before running a costly operation. Read-only and idempotent.',
 		idempotent: true,

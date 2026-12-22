@@ -15,7 +15,7 @@ export const shopifyAiGetMetaobject = createAction({
   displayName: 'Get Metaobject Entry',
   description: 'Get one metaobject entry with all its field values.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one metaobject entry by id: type, handle, display name, publish status (DRAFT or ACTIVE when the type is publishable), online store template suffix, its definition, every field value (fields and a values map keyed by field key) and dates. Needs the read_metaobjects access scope. Read-only.',
     idempotent: true,

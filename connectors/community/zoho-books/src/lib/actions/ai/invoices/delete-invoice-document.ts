@@ -15,7 +15,7 @@ export const deleteInvoiceDocumentAction = createAction({
   description: 'Deletes a document attached to an invoice in Zoho Books.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently removes one document from an invoice; it cannot be undone. System-generated documents cannot be deleted.',
     idempotent: false,

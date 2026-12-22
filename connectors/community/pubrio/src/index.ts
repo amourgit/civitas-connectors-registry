@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { searchCompanies } from './lib/actions/search-companies';
 import { lookupCompany } from './lib/actions/lookup-company';
 import { enrichCompany } from './lib/actions/enrich-company';
@@ -33,7 +33,7 @@ import {
 } from '@civitas/connector-common';
 import { pubrioRequest } from './lib/common';
 
-export const pubrioAuth = PieceAuth.SecretText({
+export const pubrioAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description:
     'Go to dashboard.pubrio.com → Settings → API Keys → Create New Key → copy the key here.',
@@ -50,12 +50,11 @@ export const pubrioAuth = PieceAuth.SecretText({
   },
 });
 
-export const pubrio = createPiece({
+export const pubrio = createConnector({
   displayName: 'Pubrio',
   description:
     'Enrich company and people data, monitor changes, and get notified with Pubrio.',
   auth: pubrioAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/pubrio.png',
   authors: ['pubrio', 'sanket-a11y'],
   actions: [

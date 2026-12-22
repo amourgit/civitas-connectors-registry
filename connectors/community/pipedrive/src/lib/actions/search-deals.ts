@@ -12,7 +12,7 @@ export const searchDealsAction = createAction({
 	displayName: 'Search Deals',
 	description: 'Searches deals by title, notes or custom field text.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fuzzy text search over deal titles, notes and custom fields, ranked by relevance, optionally narrowed to a person, organization or status; returns one page with next_cursor. Use this to find a deal by name; Find Deal instead does an exact match on one chosen field. The term needs at least 2 characters (1 with Exact Match). Read-only and safe to retry.',
 		idempotent: true,

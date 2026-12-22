@@ -13,7 +13,7 @@ export const createCardAction = createAction({
   description: 'Create a saved question, model or metric.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Saves a new question (card), model or metric from a query definition. For SQL pass a native query; get database IDs from List Databases. Each call creates a new card.',
     idempotent: false,

@@ -11,7 +11,7 @@ export const telegramForwardMessage = createAction({
   displayName: 'Forward Message',
   description: 'Forward a message from one chat to another.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Forwards an existing message from a source chat (from_chat_id) to a target chat (chat_id), preserving original sender attribution. chat_id and from_chat_id are each a numeric id or @channelusername the bot can reach; message_id comes from the New Message trigger or a prior send action. Use to relay content the bot can access between chats; the bot must be able to read the source and post to the target. Not idempotent: each call creates a new forwarded message.',
     idempotent: false,

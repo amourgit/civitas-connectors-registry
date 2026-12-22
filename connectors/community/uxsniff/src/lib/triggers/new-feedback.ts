@@ -1,13 +1,13 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper, HttpMethod } from '@civitas/connector-common';
 import { uxsniffAuth } from '../../';
 import { uxsniffCommon, UxsniffFeedback } from '../common';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof uxsniffAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof uxsniffAuth>, Record<string, never>> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ auth, lastFetchEpochMS }) => {
     const response = await uxsniffCommon.apiCall<UxsniffFeedback[]>({
@@ -49,7 +49,7 @@ export const newFeedbackTrigger = createTrigger({
   name: 'new_feedback',
   displayName: 'New Feedback',
   description: 'Triggers when a visitor submits new feedback on your website.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a website visitor submits new feedback via the UXsniff feedback widget. Each event represents one feedback submission and includes the question shown, the visitor\'s comment and numeric rating, the page URL, an optional screenshot, and visitor context such as email, device, browser, operating system, and country.',
   },

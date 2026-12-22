@@ -11,7 +11,7 @@ export const removeSubscriptionTagsAiAction = createAction({
 	displayName: 'Remove Tags from Subscription',
 	description: 'Removes tags from a subscriber.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes one or more tags from a beehiiv subscriber, found by Subscription ID or exact Email (exactly one). Tags the subscriber does not have are ignored, so repeating the call changes nothing. The tags themselves stay in the publication.',
 		idempotent: true,

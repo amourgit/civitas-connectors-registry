@@ -1,4 +1,4 @@
-import { PieceCategory, createPiece } from '@civitas/connector-sdk';
+import { ConnectorCategory, createConnector } from '@civitas/connector-sdk';
 import {
 	addBlockedTimeAction,
 	createAppointmentAction,
@@ -13,12 +13,11 @@ import { API_URL } from './lib/common';
 import { appointmentCanceledTrigger, appointmentScheduledTrigger } from './lib/triggers';
 import { acuitySchedulingAuth } from './lib/auth';
 
-export const acuityScheduling = createPiece({
+export const acuityScheduling = createConnector({
 	displayName: 'Acuity Scheduling',
 	logoUrl: 'https://cdn.activepieces.com/pieces/acuity-scheduling.png',
 	auth: acuitySchedulingAuth,
-	categories: [PieceCategory.PRODUCTIVITY, PieceCategory.SALES_AND_CRM],
-	minimumSupportedRelease: '0.88.2',
+	categories: [ConnectorCategory.PRODUCTIVITY, ConnectorCategory.SALES_AND_CRM],
 	authors: ['onyedikachi-david', 'kishanprmr'],
 	actions: [
 		addBlockedTimeAction,

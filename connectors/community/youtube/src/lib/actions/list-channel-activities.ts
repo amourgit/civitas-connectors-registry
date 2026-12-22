@@ -13,7 +13,7 @@ export const youtubeListChannelActivitiesAction = createAction({
   description:
     'List recent activity events on a channel, such as uploads and playlist additions.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists recent activity events (uploads, playlist additions and similar) for a channel via activities.list, optionally bounded by a published date range. Use List Channel Videos when only uploads are wanted; this returns the mixed activity feed. Provide a channel ID, or leave it blank to read the authenticated account own activity. Read-only and idempotent.',
     idempotent: true,

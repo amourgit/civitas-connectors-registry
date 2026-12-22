@@ -13,7 +13,7 @@ export const uploadFileToColumnAction = createAction({
   displayName: 'Upload File to Column',
   description: "Attaches a file to an item's file column.",
   audience: 'human',
-  aiMetadata: { description: 'Uploads a file (from URL or base64) and attaches it to a file-type column on a monday.com item, identified by board, item, and file column id. Use to add an attachment to an item. Not idempotent: each call uploads and attaches another copy.', idempotent: false },
+  usageHints: { description: 'Uploads a file (from URL or base64) and attaches it to a file-type column on a monday.com item, identified by board, item, and file column id. Use to add an attachment to an item. Not idempotent: each call uploads and attaches another copy.', idempotent: false },
   outputSchema: uploadFileToColumnActionOutputSchema,
   propertyGroups: [
     {

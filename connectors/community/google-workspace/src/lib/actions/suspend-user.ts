@@ -12,7 +12,7 @@ export const suspendUser = createAction({
   displayName: 'Suspend User',
   description: 'Suspend a directory user (blocks sign-in, keeps data), or lift the suspension',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Suspends a Google Workspace user (blocks sign-in and access while keeping the account and its data) or, with Suspended off, reactivates a suspended user. Prefer this over Delete Record when offboarding. Sets the user to the requested state, so retries are safe.',
     idempotent: true,

@@ -1,5 +1,5 @@
-import { createPiece } from "@civitas/connector-sdk";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from "@civitas/connector-sdk";
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { qwilrAuth } from "./lib/common/auth";
 import { createPageAction } from "./lib/actions/create-page";
 import { createCustomApiCallAction } from "@civitas/connector-common";
@@ -11,14 +11,13 @@ import { pageFirstViewedTrigger } from "./lib/triggers/page-first-viewed";
 import { pageSetLiveTrigger } from "./lib/triggers/page-set-live";
 import { pageRevivedLiveTrigger } from "./lib/triggers/page-revived-live";
 
-export const qwilr = createPiece({
+export const qwilr = createConnector({
   displayName: "Qwilr",
   description: "Create beautiful, interactive sales documents and proposals with Qwilr. Automate page creation, track views, and handle acceptance events.",
   auth: qwilrAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/qwilr.png",
   authors: ["onyedikachi-david"],
-  categories: [PieceCategory.SALES_AND_CRM, PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.SALES_AND_CRM, ConnectorCategory.CONTENT_AND_FILES],
   actions: [
     createPageAction,
     createCustomApiCallAction({

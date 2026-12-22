@@ -11,7 +11,7 @@ export const searchNotesAction = createAction({
   displayName: 'Search Notes',
   description: 'Search notes by text, ranked by relevance, with optional filters.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Runs a relevance-ranked free-text search over Mem notes, optionally filtered by collection IDs, date range (inclusive) and contains filters (ORed). Results come from a bounded snapshot of at most 100 matches; for later pages pass the returned snapshot_id with a higher offset. Returns results, total, offset, limit, has_next_page and snapshot_id. Use List Notes instead for chronological listing. Read-only.',
     idempotent: true,
   },

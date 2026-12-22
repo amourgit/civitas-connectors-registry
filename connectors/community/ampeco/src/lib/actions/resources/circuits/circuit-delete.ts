@@ -14,7 +14,7 @@ export const circuitDeleteAction = createAction({
   displayName: 'Resources - Circuits - Delete',
   description: 'Delete a circuit.',
   audience: 'both',
-  aiMetadata: { description: 'Permanently delete an AMPECO load-balancing circuit by its numeric ID. Destructive and not reversible; re-running on an already-deleted circuit will fail. Confirm the correct circuit ID before deleting.', idempotent: false },
+  usageHints: { description: 'Permanently delete an AMPECO load-balancing circuit by its numeric ID. Destructive and not reversible; re-running on an already-deleted circuit will fail. Confirm the correct circuit ID before deleting.', idempotent: false },
   props: {
         
   circuit: Property.Number({

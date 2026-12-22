@@ -1,7 +1,7 @@
 
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { cloudconvertAuth } from './lib/common/auth';
 import { newJob } from './lib/triggers/new-job';
 import { jobFinished } from './lib/triggers/job-finished';
@@ -13,12 +13,11 @@ import { downloadFile } from './lib/actions/download-file';
 import { archiveFile } from './lib/actions/archive-file';
 import { optimizeFile } from './lib/actions/optimize-file';
 
-export const cloudconvert = createPiece({
+export const cloudconvert = createConnector({
     displayName: 'CloudConvert',
     description: 'File conversion and processing platform supporting 200+ formats',
-    minimumSupportedRelease: '0.36.1',
     logoUrl: 'https://cdn.activepieces.com/pieces/cloudconvert.png',
-    categories: [PieceCategory.DEVELOPER_TOOLS, PieceCategory.CONTENT_AND_FILES],
+    categories: [ConnectorCategory.DEVELOPER_TOOLS, ConnectorCategory.CONTENT_AND_FILES],
     authors: ['owuzo'],
     auth: cloudconvertAuth,
     actions: [

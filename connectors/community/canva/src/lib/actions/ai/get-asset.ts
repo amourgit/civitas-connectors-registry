@@ -12,7 +12,7 @@ export const canvaGetAssetAi = createAction({
   audience: 'ai',
   classification: 'READ',
   outputSchema: canvaOutputSchemas.aiAsset,
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one image or video from the Canva library: name, type, tags, timestamps and thumbnail. Needs the asset ID (from canva_list_folder_items or canva_upload_asset_from_url). Assets are media, not designs; use canva_get_design for designs.',
     idempotent: true,

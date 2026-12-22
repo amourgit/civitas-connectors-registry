@@ -11,7 +11,7 @@ export const createWebhookAction = createAction({
 	displayName: 'Create Webhook',
 	description: 'Create a webhook that posts MailerLite events to a URL.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Create a MailerLite webhook that POSTs the chosen events (for example subscriber.created) to a URL. The signing secret is never returned. Optionally set enabled and batchable. Not idempotent: each call creates another webhook, so check list_webhooks first.',
 		idempotent: false,

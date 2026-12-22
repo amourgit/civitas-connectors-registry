@@ -12,7 +12,7 @@ export const deleteDocAction = createAction({
 	displayName: 'Delete Doc',
 	description: 'Permanently deletes a doc. This cannot be undone through the API.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a whole Coda doc with all its pages and tables. Use only when the user explicitly asks to delete the doc. A repeat call finds it gone and reports Already Deleted instead of failing, so it is idempotent.',
 		idempotent: true,
 	},

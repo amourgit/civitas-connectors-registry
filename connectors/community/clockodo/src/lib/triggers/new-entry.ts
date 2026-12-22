@@ -51,7 +51,7 @@ export default createTrigger({
   displayName: 'New Entry',
   description:
     'Triggers when a new time entry is created (entries dated within the last 90 days or the next 30 days). Only entries of users the connection user can see in Clockodo are included.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each new time entry created in Clockodo, including back-dated entries whose start time is within the last 90 days and running clock entries. Emits the entry record with its customer, project, service, user, start/end time and billing flag.',
   },
@@ -77,10 +77,10 @@ export default createTrigger({
   },
   onEnable: async (context) => {
     const adopting =
-      context.isRepublish === true &&
+      context.isResubscribe === true &&
       isNil(await context.store.get<number>(STORE_KEY)) &&
       typeof (await context.store.get<unknown>(LEGACY_KEY)) === 'number';
-    if (await keepStoredCheckpoint({ store: context.store, storeKey: STORE_KEY, isRepublish: context.isRepublish, adoptLegacy: true })) {
+    if (await keepStoredCheckpoint({ store: context.store, storeKey: STORE_KEY, isResubscribe: context.isResubscribe, adoptLegacy: true })) {
       const checkpoint = await context.store.get<number>(STORE_KEY);
       if (adopting && !isNil(checkpoint)) {
         const client = makeClient(context.auth.props);

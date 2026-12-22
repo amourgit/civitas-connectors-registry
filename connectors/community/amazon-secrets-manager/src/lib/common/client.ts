@@ -1,6 +1,6 @@
 import { SecretsManagerClient } from '@aws-sdk/client-secrets-manager';
 import { AssumeRoleWithWebIdentityCommand, STSClient } from '@aws-sdk/client-sts';
-import { AuthValidationServerContext, ServerContext } from '@civitas/connector-sdk';
+import { ServerContext } from '@civitas/connector-sdk';
 import { SecretsAuthProps, SecretsOidcAuthProps } from './auth';
 
 const AWS_STS_AUDIENCE = 'sts.amazonaws.com';
@@ -32,7 +32,7 @@ export async function getTemporaryCredentials({
   durationSeconds = DEFAULT_STS_DURATION_SECONDS,
 }: {
   auth: SecretsOidcAuthProps;
-  server: ServerContext | AuthValidationServerContext;
+  server: ServerContext;
   durationSeconds?: number;
 }) {
   if (!auth.roleArn) {
@@ -43,13 +43,6 @@ export async function getTemporaryCredentials({
   }
   const clampedDuration = Math.min(Math.max(durationSeconds, MIN_STS_DURATION_SECONDS), MAX_STS_DURATION_SECONDS);
 
-  const cacheKey = 'token' in server ? `${server.token}:${auth.roleArn}:${auth.region}:${clampedDuration}` : undefined;
-  if (cacheKey) {
-    const cached = credentialsCache.get(cacheKey);
-    if (cached && cached.expiresAtMS - Date.now() > CREDENTIALS_EXPIRY_MARGIN_MS) {
-      return cached.credentials;
-    }
-  }
 
   const token = await resolveOidcToken({ server });
 
@@ -61,7 +54,7 @@ export async function getTemporaryCredentials({
   const { Credentials } = await sts.send(
     new AssumeRoleWithWebIdentityCommand({
       RoleArn: auth.roleArn,
-      RoleSessionName: 'activepieces-execution',
+      RoleSessionName: 'connector-execution',
       WebIdentityToken: token,
       DurationSeconds: clampedDuration,
     }),
@@ -74,31 +67,14 @@ export async function getTemporaryCredentials({
     secretAccessKey: Credentials.SecretAccessKey,
     sessionToken: Credentials.SessionToken,
   };
-  if (cacheKey) {
-    const expiresAtMS = Credentials.Expiration?.getTime() ?? Date.now() + clampedDuration * 1000;
-    sweepExpiredCredentials();
-    credentialsCache.set(cacheKey, { credentials, expiresAtMS });
-  }
   return credentials;
 }
 
-async function resolveOidcToken({ server }: { server: ServerContext | AuthValidationServerContext }): Promise<string> {
-  if ('mintOidcToken' in server) {
+async function resolveOidcToken({ server }: { server: ServerContext }): Promise<string> {
+  if (server.mintOidcToken) {
     return server.mintOidcToken({ audience: AWS_STS_AUDIENCE });
   }
-  const response = await fetch(`${server.apiUrl}v1/worker/oidc-token`, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${server.token}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ audience: AWS_STS_AUDIENCE }),
-  });
-  if (!response.ok) {
-    throw new Error(`Failed to get OIDC token: ${response.statusText}`);
-  }
-  const { token } = (await response.json()) as { token: string };
-  return token;
+  throw new Error("L'authentification OIDC est indisponible : l'hôte ne fournit pas de jeton d'identité (capacité identity:oidc).");
 }
 
 function sweepExpiredCredentials() {

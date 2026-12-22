@@ -11,7 +11,7 @@ export const resetIssueSpentTimeAction = createAction({
   description: 'Clears all time spent logged on an issue.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes every time-spent entry on a GitLab issue and sets the total to zero; the logged history cannot be restored. Calling it again leaves the total at zero.',
     idempotent: true,

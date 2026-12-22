@@ -15,7 +15,7 @@ export const listContactAddressesAction = createAction({
   description: 'Lists the billing, shipping and additional addresses of a Zoho Books contact.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the billing, shipping and additional addresses of one contact with their address_id, which Update Contact Address and Delete Contact Address take. Use List All Contact Addresses for every contact.',
     idempotent: true,

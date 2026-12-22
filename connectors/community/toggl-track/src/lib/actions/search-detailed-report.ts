@@ -18,7 +18,7 @@ export const searchDetailedReport = createAction({
   description:
     'Search every time entry in a workspace over a date range.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of all members\' time entries between two dates, with project, user, client, and description filters (the client filter is Classic only). Agents: use Time Summary (Agent) for totals. Returns { rows, next_cursor, has_more }; pass next_cursor back for the next page. Read-only.',
     idempotent: true,

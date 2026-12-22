@@ -11,7 +11,7 @@ export const getServerHealth = createAction({
   displayName: 'Get Server Health',
   description: 'Get the health and version of the Gotify server.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Checks the connected Gotify server: health and database status ("green" when fine; an unhealthy server returns "orange"/"red" instead of failing) plus version, commit and build date. Needs no token. Read-only.',
     idempotent: true,
   },

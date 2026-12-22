@@ -1,4 +1,4 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import sql from 'mssql';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { MssqlAuth, mssqlCommon } from '../common';
@@ -14,7 +14,7 @@ const enabled = Boolean(connectionString ?? host);
 const TABLE_PREFIX = 'ap_poll_test_';
 
 const auth = {
-  type: AppConnectionType.CUSTOM_AUTH,
+  type: CredentialType.CUSTOM_AUTH,
   props: connectionString
     ? { connection_string: connectionString }
     : {
@@ -62,7 +62,7 @@ function harness(props: Props) {
     auth,
     propsValue: props,
     store,
-    isRepublish: false,
+    isResubscribe: false,
   };
 
   const poll = async (): Promise<Row[]> =>
@@ -77,7 +77,7 @@ function harness(props: Props) {
     republish: () =>
       newOrUpdatedRowTrigger.onEnable({
         ...context,
-        isRepublish: true,
+        isResubscribe: true,
       } as unknown as HookContext),
     preview: async () =>
       (await newOrUpdatedRowTrigger.test(

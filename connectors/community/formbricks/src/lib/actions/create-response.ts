@@ -12,7 +12,7 @@ export const createResponseAction = createAction({
   displayName: 'Create Response',
   description: 'Adds a response to a survey, for example to import answers collected elsewhere.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Create a Formbricks response for a survey picked from a dropdown. Each call adds a new response.',
     idempotent: false,
   },

@@ -11,7 +11,7 @@ export const getRangeAction = createAction({
   displayName: 'Get Cells in Range',
   description: 'Retrieve the cells in a range.',
   audience: 'both',
-  aiMetadata: { description: 'Read a specific rectangular cell range from a worksheet using A1 notation (e.g. "A1:C10" or a single cell "B2"). Use when you know the exact addresses to fetch; for full-sheet or header-keyed reads use Get Worksheet Rows. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Read a specific rectangular cell range from a worksheet using A1 notation (e.g. "A1:C10" or a single cell "B2"). Use when you know the exact addresses to fetch; for full-sheet or header-keyed reads use Get Worksheet Rows. Read-only and idempotent.', idempotent: true },
   propertyGroups: [
     {
       key: 'workbook',

@@ -15,7 +15,7 @@ export const approveMergeRequestAction = createAction({
   description: 'Approves a merge request as the connected user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Adds the connected user's approval to a GitLab merge request. GitLab answers 401 if this user already approved it or may not approve it (on gitlab.com authors usually cannot approve their own merge request), so check user_can_approve with Get Merge Request Approvals first. Undo with Unapprove Merge Request.",
     idempotent: false,

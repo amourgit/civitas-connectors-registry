@@ -10,7 +10,7 @@ export const discordSendMessageWebhook = createAction({
   classification: 'WRITE',
   description: 'Post a message to a channel through a Discord webhook URL.',
   audience: 'both',
-  aiMetadata: { description: 'Posts a message to a Discord channel through an incoming webhook URL, with optional custom username, avatar, and rich embeds. Use when you have a webhook URL rather than a bot connection; no Discord auth is needed. Each call posts a new message, so it is not idempotent.', idempotent: false },
+  usageHints: { description: 'Posts a message to a Discord channel through an incoming webhook URL, with optional custom username, avatar, and rich embeds. Use when you have a webhook URL rather than a bot connection; no Discord auth is needed. Each call posts a new message, so it is not idempotent.', idempotent: false },
   displayName: 'Send Message via Webhook',
   requireAuth: false,
   propertyGroups: [

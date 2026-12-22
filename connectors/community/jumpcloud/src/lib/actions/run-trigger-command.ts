@@ -13,7 +13,7 @@ export const runTriggerCommandAction = createAction({
     displayName: 'Run Trigger Command',
     description: 'Run the JumpCloud commands launched by a trigger name, and optionally wait for their results.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Launches every JumpCloud command whose launch event is "Run on Trigger" with the given trigger name, passing optional JSON variables, and returns the launched command IDs; with Wait For Results it also returns each device result (exit code, output) reported within the wait time. Each call runs the commands again on their devices.',
         idempotent: false,

@@ -13,7 +13,7 @@ export const upsertSiteCustomCodeAction = createAction({
 	description: 'Applies registered scripts to a site, replacing the scripts applied before.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets the registered scripts applied to a site. The PUT replaces the whole list, so include every script that should stay applied (read them first with Get Site Custom Code); a script left out is removed. Register a script first with Register Hosted Script or Register Inline Script. Get the site id from List Sites.',
 		idempotent: true,

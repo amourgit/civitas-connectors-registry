@@ -1,13 +1,13 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { GristAPIClient } from './common/helpers';
 
-export const gristAuth = PieceAuth.CustomAuth({
+export const gristAuth = ConnectorAuth.CustomAuth({
   required: true,
   description: `
 	Log in to your Grist account. Navigate to the account menu at the top right, and select **Profile Settings** to manage or create your API Key.
 	In the **Domain URL** field, enter the domain URL of your Grist instance. For example, if you have a team site it will be "https://team.getgrist.com".`,
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       required: true,
     }),

@@ -10,7 +10,7 @@ export const findContactAi = createAction({
   displayName: 'Find Contact (AI)',
   description: 'Finds one contact by email or contact ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up one Tarvent contact in an audience by email or by contact ID (give exactly one). Returns found=false and contact=null when nothing matches. With a custom identifier the email lookup returns the first match. To list many contacts use List Contacts. Read-only.',
     idempotent: true,

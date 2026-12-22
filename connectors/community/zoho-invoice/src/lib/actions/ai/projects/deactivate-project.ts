@@ -13,7 +13,7 @@ export const deactivateProjectAction = createAction({
 	description: 'Marks a project as inactive.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Marks a project as inactive so no new time is logged against it, keeping its history; undo with Activate Project. Use List Projects to find the ID. Repeating it leaves the project inactive.',
 		idempotent: true,

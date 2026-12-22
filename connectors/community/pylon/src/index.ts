@@ -1,15 +1,14 @@
 
-import { createPiece, PieceAuth } from "@civitas/connector-sdk";
+import { createConnector, ConnectorAuth } from "@civitas/connector-sdk";
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-const auth = PieceAuth.SecretText({
+const auth = ConnectorAuth.SecretText({
   displayName: "API Key",
   required: true,
 })
-export const pylon = createPiece({
+export const pylon = createConnector({
   displayName: "Pylon",
   auth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/pylon.png",
   authors: [],
   actions: [

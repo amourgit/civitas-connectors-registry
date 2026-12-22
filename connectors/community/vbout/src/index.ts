@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { addContactAction } from './lib/actions/add-contact';
 import { addTagToContactAction } from './lib/actions/add-tag-to-contact';
 import { createEmailMarketingCampaignAction } from './lib/actions/create-campaign';
@@ -12,14 +12,13 @@ import { unsubscribeContactAction } from './lib/actions/unsubscribe-contact';
 import { updateContactAction } from './lib/actions/update-contact';
 import { vboutAuth } from './lib/auth';
 
-export const vbout = createPiece({
+export const vbout = createConnector({
   displayName: 'VBOUT',
   description: 'Marketing automation platform for agencies',
   auth: vboutAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/vbout.png',
   authors: ["kishanprmr","abuaboud"],
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   actions: [
     addContactAction,
     addTagToContactAction,

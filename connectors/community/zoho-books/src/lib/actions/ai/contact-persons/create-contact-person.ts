@@ -16,7 +16,7 @@ export const createContactPersonAction = createAction({
   description: 'Adds a contact person to a Zoho Books customer or vendor.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a contact person to an existing contact and returns it with its contact_person_id. Each call creates a new person; use List Contact Persons first to avoid duplicates. Use Mark Contact Person as Primary to make the person primary.',
     idempotent: false,

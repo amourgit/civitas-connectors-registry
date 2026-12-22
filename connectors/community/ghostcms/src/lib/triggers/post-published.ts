@@ -11,7 +11,7 @@ export const postPublished = createTrigger({
   classification: 'READ',
   displayName: 'Post Published',
   description: 'Triggers when a post is published',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a post is published in the Ghost publication (post.published), i.e. a post transitions to published status and goes live. Payload carries the published post record.',
   },
   type: TriggerStrategy.WEBHOOK,

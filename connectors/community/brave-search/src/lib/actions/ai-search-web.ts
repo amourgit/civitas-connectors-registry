@@ -10,7 +10,7 @@ export const aiSearchWebAction = createAction({
   displayName: 'Search the Web',
   description: 'Search the web with Brave and get a compact list of results.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs a Brave web search for general information, facts or current topics and returns a compact list of web results (title, url, description, age, extra_snippets) plus the query Brave actually ran (spell-corrected when it changed it). Use count (1-20, default 10) and offset (0-9, pages of count) to page; more_results_available says whether another page exists. Filter with country, search_lang, safesearch and freshness (pd, pw, pm, py or YYYY-MM-DDtoYYYY-MM-DD). Returns links and short snippets only; use Get LLM Context when you need page content. Read-only; each call is one billed Brave request.',
     idempotent: true,

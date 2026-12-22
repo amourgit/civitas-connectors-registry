@@ -11,7 +11,7 @@ export const stripeCreateCustomer = createAction({
   displayName: 'Create Customer',
   description: 'Create a customer with contact details and an address.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new customer record in Stripe from an email and name, with optional contact and address fields. Use when onboarding a new payer before charging, invoicing, or subscribing them. Not idempotent: each call creates a distinct customer even with identical input.',
     idempotent: false,

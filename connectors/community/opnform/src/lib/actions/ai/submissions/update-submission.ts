@@ -13,7 +13,7 @@ export const opnformUpdateSubmissionAction = createAction({
 	description: "Changes some of a submission's answers.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Changes some of a submission's answers; answers not passed keep their value. Answers are keyed by field id from Get Form, and the submission id comes from List Submissions.",
 		idempotent: true,

@@ -21,7 +21,7 @@ export const generateReport = createAction({
   description:
     'Generate Custom Report. For Snapshot report templates, optionally generate the report as of a past date',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Generates the data for an existing OmniHR custom report template and returns the rows as an array of objects. The fields present on each row depend on the columns configured in the selected template. For Snapshot report templates, an optional as-of date (DD/MM/YYYY, must not be in the future) can be provided to generate the report using data as of that date; if omitted, the latest data is used. Optionally, row keys can be mapped from field IDs to their human-readable names as defined in the report template; any field that cannot be mapped keeps its ID, and if two fields share the same name only one will appear in the output. Read-only and idempotent.',
     idempotent: true,

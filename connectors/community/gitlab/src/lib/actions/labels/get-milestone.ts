@@ -12,7 +12,7 @@ export const getMilestoneAction = createAction({
   description: 'Gets one project milestone by its ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one GitLab project milestone by its global id (not the iid shown in the UI): title, description, state, start and due dates, expired flag and URL. Find the id with List Milestones.',
     idempotent: true,
   },

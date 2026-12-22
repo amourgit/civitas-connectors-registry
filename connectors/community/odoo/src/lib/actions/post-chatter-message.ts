@@ -13,7 +13,7 @@ export const postChatterMessageAction = createAction({
   displayName: 'Post Chatter Message',
   description: 'Log a note or send a message in the chatter of a record.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts in the chatter of one Odoo record: an internal note (no email) or a message sent to followers. Works on models with a chatter (contacts, leads, orders, invoices, tasks). Not idempotent: each call posts another message.',
     idempotent: false,

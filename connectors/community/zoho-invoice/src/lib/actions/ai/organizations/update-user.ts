@@ -14,7 +14,7 @@ export const updateUserAction = createAction({
 	description: "Changes a user's name, email or role.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Changes a user's name, email or role. Fields left empty keep their current value. Use List Users to find the ID. Needs the Admin role.",
 		idempotent: true,

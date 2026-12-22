@@ -11,7 +11,7 @@ export const getAccountAction = createAction({
   displayName: 'Get Account',
   description: 'Get plan and credit usage for this API key.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read the Bannerbear plan, credit quota and usage for the connected key. Use to check remaining credits before rendering. Read-only.',
     idempotent: true,

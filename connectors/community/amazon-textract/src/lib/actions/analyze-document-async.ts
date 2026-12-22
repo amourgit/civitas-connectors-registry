@@ -29,7 +29,7 @@ export const analyzeDocumentAsync = createAction({
   description:
     'Extract text, forms, tables and signatures from a multi-page PDF or TIFF, uploaded here or already in S3.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Analyze a multi-page or single-page PDF, TIFF, JPEG or PNG with AWS Textract and return its text, forms, tables, signatures and answers to optional questions: one queryResults row per question with the answer from the first page that has one, and the answer from every page, with its confidence, in its answers list. Use it for multi-page documents, which the synchronous Analyze Document action cannot handle. Set source to "file" and pass the file, or to "s3" and pass the path of an object already in the bucket. With a file, the step uploads a temporary copy to the bucket under activepieces-textract-uploads/, analyzes it, then deletes the copy; if the delete fails, the copy stays and warnings names it. It waits up to 5 minutes for the job. Safe to retry. For an S3 file, the same deduplication token with the same inputs within 7 days returns the first job; the token cannot be combined with a file upload.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const listListItemVersionsAction = createAction({
   description: 'Lists the versions of a SharePoint list item.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the versions of a SharePoint list item with their version IDs and modification details, one page at a time. Use Get List Item Version for the field values of one version.',
     idempotent: true,

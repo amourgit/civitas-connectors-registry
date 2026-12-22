@@ -14,7 +14,7 @@ export const createFormAction = createAction({
   description: 'Creates a web form that adds items to an app.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Podio web form on an app; each submission creates an item in that app. Returns the new form id for Get Form, Update Form and the other form actions. The app id comes from List Apps and the field ids from Get App.',
     idempotent: false,

@@ -11,7 +11,7 @@ export const deletePostPermanentlyAction = createAction({
   displayName: 'Delete Post Permanently',
   description: 'Permanently deletes a blog post, skipping the trash. This cannot be undone.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a WordPress blog post in any status, bypassing the trash; it cannot be restored. Use trash_post instead when the post may need to come back. Returns the deleted post; a repeat call fails because the post no longer exists.',
     idempotent: false,

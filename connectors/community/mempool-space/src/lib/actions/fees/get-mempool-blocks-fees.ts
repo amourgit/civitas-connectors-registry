@@ -1,14 +1,14 @@
-import { createAction, PieceAuth } from '@civitas/connector-sdk';
+import { createAction, ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { MEMPOOL_API_BASE_URL } from '../../common';
 
 export const getMempoolBlocksFees = createAction({
- auth:PieceAuth.None(),
+ auth:ConnectorAuth.None(),
     name: 'get_mempool_blocks_fees',
     displayName: 'Get Mempool Blocks Fees',
     description: 'Returns current mempool as projected blocks with fee rates and sizes',
     audience: 'both',
-    aiMetadata: { description: 'Returns the current mempool modeled as a series of projected upcoming blocks, each with its fee-rate range, median fee, size, and transaction count. Takes no input and is read-only and idempotent, but reflects a live snapshot that shifts every few seconds. Use this for detailed fee-tier/congestion analysis; use Get Recommended Fees for simple confirmation-target fee picks.', idempotent: true },
+    usageHints: { description: 'Returns the current mempool modeled as a series of projected upcoming blocks, each with its fee-rate range, median fee, size, and transaction count. Takes no input and is read-only and idempotent, but reflects a live snapshot that shifts every few seconds. Use this for detailed fee-tier/congestion analysis; use Get Recommended Fees for simple confirmation-target fee picks.', idempotent: true },
     // category: 'Fees',
     props: {},
     async run() {

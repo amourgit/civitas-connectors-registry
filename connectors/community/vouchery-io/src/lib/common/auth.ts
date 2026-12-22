@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const voucheryIoAuth = PieceAuth.SecretText({
+export const voucheryIoAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Vouchery-io API Key',
   required: true,

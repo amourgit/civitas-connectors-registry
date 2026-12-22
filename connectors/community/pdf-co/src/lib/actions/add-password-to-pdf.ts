@@ -15,7 +15,7 @@ export const addPasswordToPdf = createAction({
 	description: 'Create a password-protected copy of a PDF and choose what readers may do.',
 	audience: 'both',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a password-protected copy of a PDF (public URL or file) with an owner password, an optional password to open it, and permission flags (print, copy, edit, fill forms, annotate, assemble). Costs 3 credits per page. Not idempotent: each call runs a new job and creates a new output.',
 		idempotent: false,

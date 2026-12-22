@@ -12,7 +12,7 @@ export const updateVariableAction = createAction({
 	description: 'Updates a workspace variable. Only the fields you set are changed.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates a workspace variable by ID: name, value or type. Fields left empty stay as they are.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const checkJobStatus = createAction({
 	description: 'Check a PDF.co background job and get its result link when it is done.',
 	audience: 'both',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the status (working, success, failed or aborted) and result link of a background PDF.co job started with "Run in Background", optionally saving the finished result as a file. Use when an earlier PDF.co step returned status "working" and a job ID. Each check costs 2 credits; read-only and idempotent.',
 		idempotent: true,

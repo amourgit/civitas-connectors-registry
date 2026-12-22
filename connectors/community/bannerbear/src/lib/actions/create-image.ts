@@ -20,7 +20,7 @@ export const bannerbearCreateImageAction = createAction({
   displayName: 'Create Image',
   description: 'Create image from Bannerbear template',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renders a new image (or PDF) from a Bannerbear template picked from a dropdown, with one input group per template layer. Agents should use Create Image from JSON instead. Each call submits a new render and uses a credit.',
     idempotent: false,

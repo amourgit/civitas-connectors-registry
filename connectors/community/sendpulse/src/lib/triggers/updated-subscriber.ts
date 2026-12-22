@@ -31,7 +31,7 @@ export const updatedSubscriberTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Updated Subscriber',
   description: 'Fires when subscriber details change (polling)',
-  aiMetadata: {
+  usageHints: {
     description: 'Polls the selected SendPulse mailing list (address book) and fires when an existing subscriber\'s details or variables change between checks. Each event represents one changed contact and includes the previous data, current data, and a diff of the changed fields.',
   },
   type: TriggerStrategy.POLLING,
@@ -40,7 +40,7 @@ export const updatedSubscriberTrigger = createTrigger({
   },
 
   async onEnable(context) {
-    if (context.isRepublish && !isNil(await context.store.get('last_check'))) {
+    if (context.isResubscribe && !isNil(await context.store.get('last_check'))) {
       return;
     }
     await context.store.put('mailing_list_id', String(context.propsValue.mailingListId));
@@ -48,7 +48,7 @@ export const updatedSubscriberTrigger = createTrigger({
   },
 
   async onDisable(context) {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       return;
     }
     await context.store.delete('mailing_list_id');

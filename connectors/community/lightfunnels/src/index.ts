@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { OAuth2GrantType, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { OAuth2GrantType, ConnectorCategory } from '@civitas/connector-sdk';
 import { newOrderTrigger } from './lib/triggers/new-order';
 import { newLeadTrigger } from './lib/triggers/new-lead';
 import { listProducts } from './lib/actions/list-products';
@@ -14,12 +14,11 @@ import { listCustomers } from './lib/actions/list-customers';
 import { getFunnel } from './lib/actions/get-funnel';
 import { lightfunnelsAuth } from './lib/auth';
 
-export const lightfunnels = createPiece({
+export const lightfunnels = createConnector({
   displayName: 'Lightfunnels',
   auth: lightfunnelsAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/lightfunnels.png',
-  categories: [PieceCategory.SALES_AND_CRM, PieceCategory.COMMERCE],
+  categories: [ConnectorCategory.SALES_AND_CRM, ConnectorCategory.COMMERCE],
   authors: ['aminefrira','sanket-a11y'],
   actions: [
     listProducts,

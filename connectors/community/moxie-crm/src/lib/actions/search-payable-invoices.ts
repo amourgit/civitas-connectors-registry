@@ -13,7 +13,7 @@ export const moxieSearchPayableInvoicesAction = createAction({
   displayName: 'Search Open Invoices',
   description: 'List outstanding invoices, for one client or by invoice id.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists outstanding (sent and not fully paid) Moxie invoices with totals, payments and line items: every one, those of the client whose exact name is given (an unknown name returns an empty list), or the one invoice with an exact Invoice ID. Use to find an invoice number before recording a payment or chasing a balance. Read-only and idempotent.',
     idempotent: true,

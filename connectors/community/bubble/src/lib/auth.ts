@@ -1,6 +1,6 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
-export const bubbleAuth = PieceAuth.CustomAuth({
+export const bubbleAuth = ConnectorAuth.CustomAuth({
   description: `Enter Bubble Connection Details
   In the bubble editor click Settings > API 
   1. Your app name is https://appname.bubbleapps.io
@@ -12,7 +12,7 @@ export const bubbleAuth = PieceAuth.CustomAuth({
       description: 'Enter the app name',
       required: true,
     }),
-    token: PieceAuth.SecretText({
+    token: ConnectorAuth.SecretText({
       displayName: 'API Token',
       description: 'Enter the access token',
       required: true,

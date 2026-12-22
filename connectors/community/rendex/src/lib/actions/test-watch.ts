@@ -13,7 +13,7 @@ export const testWatch = createAction({
   displayName: 'Test Watch Settings',
   description: 'Dry-run watch settings on a page to see whether it can be captured, without creating a watch.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Dry-runs watch settings against a page without creating anything: reports whether the page is reachable and readable, with a screenshot link and the extracted text, or the reason it cannot be monitored. Use it before Create Watch. Costs one Rendex credit, refunded when the page is unreadable; changes nothing, so retries only spend credits.',
     idempotent: true,

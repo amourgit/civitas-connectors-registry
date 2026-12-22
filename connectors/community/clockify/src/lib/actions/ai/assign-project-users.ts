@@ -13,7 +13,7 @@ export const assignProjectUsersAction = createAction({
 	description: 'Adds or removes users on a project.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds the given users to a project as members, or removes them when Remove is set. Other members are untouched. Returns the updated project.',
 		idempotent: true,

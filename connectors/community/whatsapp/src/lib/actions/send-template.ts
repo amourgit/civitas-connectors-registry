@@ -14,7 +14,7 @@ export const sendTemplate = createAction({
 	displayName: 'Send Template',
 	description: 'Sends an approved template by name with positional parameters.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a pre-approved WhatsApp message template identified by its name and language code, filling the numbered {{1}}, {{2}} placeholders from plain parameter lists for the header, body and URL button. Use this to start a conversation outside the 24-hour window or for notifications; resolve the template name, language and placeholder count with List Message Templates first. Only text parameters are supported. Not idempotent — each call sends a new message.',
 		idempotent: false,

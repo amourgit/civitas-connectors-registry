@@ -12,7 +12,7 @@ export const createTaskAction = createAction({
 	description: 'Creates a task against a CRM record.',
 	audience: 'ai',
 	outputSchema: createTaskOutputSchema,
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a task attached to a contact, company, deal or ticket, with a subject, an optional body, a due date and an owner. Use it to schedule follow-up work; use Create Note to record something that already happened. The due date is an ISO 8601 timestamp and defaults to now if omitted, and the owner id comes from List Owners. Each call creates another task, so it is not idempotent.',
 		idempotent: false,

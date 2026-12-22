@@ -13,7 +13,7 @@ export const groupRecordsAction = createAction({
 	description: 'Groups records by fields and computes aggregates per group.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Groups the records of one object by one or more fields and returns aggregate values per group, e.g. the number of opportunities and total amount per stage, or people created per month. Use it for counts and totals instead of paging through List Records. Returns up to 50 groups by default; each group lists its group-by values in groupByDimensionValues and each aggregate under its name, as a string (e.g. "countNotEmptyId": "3").',
 		idempotent: true,

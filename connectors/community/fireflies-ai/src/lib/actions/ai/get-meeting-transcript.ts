@@ -12,7 +12,7 @@ export const getMeetingTranscriptAction = createAction({
   displayName: 'Get Meeting Transcript',
   description: 'Gets the spoken sentences of one meeting, a page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the transcript of one Fireflies meeting by ID as sentences with speaker name and start/end seconds, up to 2000 sentences per call. Page with offset/next_offset while has_more is true. Use Get Meeting Summary for a short version. Read-only and safe to retry.',
     idempotent: true,

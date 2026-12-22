@@ -13,7 +13,7 @@ export const listSpacesAction = createAction({
 	description: 'Lists spaces, optionally filtered by key, type, status or label.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the Confluence spaces the connected user can see, one page of results at a time, filtered by space keys, type, status or labels. Each result has the numeric space ID other actions need and the space key. Pass nextCursor back as Cursor, with the same filters, to get the next page.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const getPaper = createAction({
   displayName: 'Get Paper',
   description: 'Get the details of one research paper on Hugging Face.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns one research paper on Hugging Face Papers by its arXiv ID: title, authors, summary, publish date, upvotes and linked resources, plus its discussion comments (with comment IDs) when Include Comments is on. Get the ID from Search Papers or List Daily Papers. Read-only and safe to retry.",
     idempotent: true,

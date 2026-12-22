@@ -12,7 +12,7 @@ const updateAnnotation = createAction({
   displayName: 'Update Annotation',
   description: 'Change the content, date or scope of an annotation.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates one PostHog annotation by numeric annotation id. Only the fields you pass change: content (text), dateMarker (ISO 8601), scope (project or organization). Pass at least one. Returns the updated annotation.',
     idempotent: true,
   },

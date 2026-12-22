@@ -15,7 +15,7 @@ export const driveCreateFileFromText = createAction({
   displayName: 'Create File from Text',
   description: 'Create a new text file in your Google Drive from text',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Drive file from inline text content as plain text, CSV, or XML. Use when an agent has generated text it needs to persist as a Drive file; for binary or existing files use `drive_upload_file` instead. Each call creates a new file.',
     idempotent: false,

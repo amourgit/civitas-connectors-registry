@@ -14,7 +14,7 @@ export const getPageWebPartAction = createAction({
   description: 'Gets a web part on a SharePoint site page by its ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one web part on a SharePoint site page by its ID, with its type and content. List Page Web Parts returns the web part IDs.',
     idempotent: true,

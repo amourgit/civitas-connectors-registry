@@ -11,7 +11,7 @@ export const listBoardViewsAction = createAction({
   displayName: 'List Board Views',
   description: 'Lists the views of a board.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the views (table, kanban, form, dashboard, etc.) configured on a monday.com board, with their type and access level. Use to discover a board’s views or find a form view. Read-only and safe to retry.',
     idempotent: true,

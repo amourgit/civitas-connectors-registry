@@ -12,7 +12,7 @@ export const zohoDeskListUserLabelsAction = createAction({
 	description: 'Lists the labels on a help-center user.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: { description: 'Lists the labels on one help-center user.', idempotent: true },
+	usageHints: { description: 'Lists the labels on one help-center user.', idempotent: true },
 	props: {
 		orgId: zohoDeskProps.orgId({
 			required: true,

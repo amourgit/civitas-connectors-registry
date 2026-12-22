@@ -15,7 +15,7 @@ export const listFilesAction = createAction({
   description: 'Lists bulk verification files, newest first, with optional filters.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists bulk verification files with their status and result counts, one page at a time (up to 50). Filter by file IDs, name, status, dates or progress; page with offset. Use it to find a file_id for Get Bulk File, Download Bulk Report, Stop Bulk File or Delete Bulk File.',
     idempotent: true,
   },

@@ -28,7 +28,7 @@ export const stripeSearchSubscriptions = createAction({
   displayName: 'Search Subscriptions',
   description: 'Find subscriptions by status, customer, price or creation date.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists and filters Stripe subscriptions by price ID, status, customer ID, and creation date range, optionally expanding full customer details for each. Use to find subscriptions matching criteria or to audit a customer\'s subscriptions; supports paging through all results. Read-only and idempotent.',
     idempotent: true,

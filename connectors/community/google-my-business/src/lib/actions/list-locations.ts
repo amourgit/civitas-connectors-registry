@@ -12,7 +12,7 @@ export const listLocations = createAction({
   displayName: 'List Locations',
   description: 'Lists the business locations of an account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the business locations under a Google Business Profile account, with title, address, phone, website, hours, categories, description and placeId. Each location name has the form locations/{id}; pass it (or the bare id) as Location ID to the location, review, media and post actions. Read-only and safe to repeat.',
     idempotent: true,

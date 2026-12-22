@@ -13,7 +13,7 @@ export const reprocessDocumentAction = createAction({
   description:
     'Send an existing document back through parsing (e.g. after updating template).',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Re-runs Parseur parsing on an existing document by its ID, typically after a template change so the document is re-evaluated. Requires the document ID and its parser/mailbox. Each call re-triggers processing (and any downstream exports/webhooks), so it is not idempotent.',
     idempotent: false,

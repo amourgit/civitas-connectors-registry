@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { HttpError, httpClient } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { jsmAuth, jsmCloudAuth, jsmConnection, jsmDataCenterAuth } from '../src/lib/auth';
 
 afterEach(() => {
@@ -23,7 +23,7 @@ describe('jsmConnection.toProps', () => {
 	it('reads a Cloud connection from its fields', () => {
 		expect(
 			jsmConnection.toProps({
-				type: AppConnectionType.CUSTOM_AUTH,
+				type: CredentialType.CUSTOM_AUTH,
 				props: { instanceUrl: 'https://acme.atlassian.net', email: 'agent@acme.test', apiToken: 'tok' },
 			}),
 		).toEqual({ deployment: 'cloud', instanceUrl: 'https://acme.atlassian.net', email: 'agent@acme.test', apiToken: 'tok' });
@@ -31,7 +31,7 @@ describe('jsmConnection.toProps', () => {
 
 	it('reads a Data Center connection from the URL and token slots', () => {
 		expect(
-			jsmConnection.toProps({ type: AppConnectionType.BASIC_AUTH, username: 'https://jira.acme.test', password: 'pat' }),
+			jsmConnection.toProps({ type: CredentialType.BASIC_AUTH, username: 'https://jira.acme.test', password: 'pat' }),
 		).toEqual({ deployment: 'data_center', instanceUrl: 'https://jira.acme.test', apiToken: 'pat' });
 	});
 });

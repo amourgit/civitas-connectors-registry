@@ -14,7 +14,7 @@ export const onedriveDownloadFileAsFormat = createAction({
   audience: 'ai',
   outputSchema: onedriveDownloadFileAsFormatOutputSchema,
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Have OneDrive convert one file to another format and download the converted copy; the stored file is not changed. Typical use is Word, Excel or PowerPoint to PDF; HTML works only for Loop, Fluid and whiteboard files, and JPG needs both Width and Height. Provide the item ID (from Search Files and Folders or List Folder Contents) or a path; use Download File for the original bytes. Read-only and safe to retry.',
     idempotent: true,

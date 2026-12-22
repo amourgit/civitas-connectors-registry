@@ -17,7 +17,7 @@ export default createAction({
   description: 'Updates an absence in Clockodo',
   audience: 'human',
   outputSchema: clockodoOutputSchemas.absence,
-  aiMetadata: {
+  usageHints: {
     description:
       'Modifies an existing Clockodo absence identified by absence_id, changing its date range, type, status (e.g. approve or decline a request), half-day flag, note, or sick-note flag. Use to amend or approve an absence rather than creating a new one (use Create Absence for new records). Idempotent: applying the same field values to the same absence_id converges to the same state.',
     idempotent: true,

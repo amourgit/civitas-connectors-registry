@@ -9,12 +9,12 @@ import {
 
 async function onEnable({
   store,
-  isRepublish,
+  isResubscribe,
 }: {
   store: Store;
-  isRepublish: boolean | undefined;
+  isResubscribe: boolean | undefined;
 }): Promise<void> {
-  if (isRepublish) {
+  if (isResubscribe) {
     return;
   }
   const cursor = await store.get<number>(CURSOR_KEY);

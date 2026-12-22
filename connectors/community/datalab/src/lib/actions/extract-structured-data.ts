@@ -9,7 +9,7 @@ export const extractStructuredDataAction = createAction({
   displayName: 'Extract Structured Data',
   description: 'Pulls the fields you list, such as an invoice number or total, out of a document.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Extracts named fields from a document (an uploaded file or a public link) into JSON that follows a field list or JSON Schema, with citations and per-field checks. Pick it for specific values such as an invoice number or line items; use Convert Document to get the whole text as Markdown, HTML or JSON. Each run spends Datalab credits; it waits up to 4 minutes, then fails with a request ID that Get Result can collect.',
     idempotent: true,

@@ -16,7 +16,7 @@ export const stripeSearchCustomers = createAction({
   displayName: 'Search Customers (Agent)',
   description: 'Search for Stripe customers by email or a raw search query.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Searches Stripe customers using the Stripe Search Query Language. Pass an email to match customers with that exact email, or supply a raw query for richer filters (e.g. \"name:'Jane' OR metadata['plan']:'gold'\"). Use to find an existing customer before creating/charging one; use Get Customer when you already have the cus_ ID. Read-only and idempotent.",
     idempotent: true,

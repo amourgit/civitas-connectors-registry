@@ -12,7 +12,7 @@ export const getAgentRunAction = createAction({
   description:
     'Gets the status and result of an Exa Agent run. Use it after Start Agent Run, for example behind a Delay step.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Exa Agent run by id and returns its status (queued, running, completed, failed, cancelled), the text answer, the structured output when a schema was given, flattened citations and the cost. Use to poll a run started with exa_create_agent_run; it is a single read, so call it again while status is queued or running. Read-only and idempotent.',
     idempotent: true,

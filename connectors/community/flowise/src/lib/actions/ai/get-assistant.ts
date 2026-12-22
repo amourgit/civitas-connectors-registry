@@ -12,7 +12,7 @@ export const getAssistantAction = createAction({
 	description: 'Gets one assistant by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one assistant by ID. Its `details` field is a JSON string with the name, model and instructions.',
 		idempotent: true,

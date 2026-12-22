@@ -13,7 +13,7 @@ export const mailerooDeleteTemplate = createAction({
   description: 'Deletes an email template.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a template; sends that reference it will fail. Get the template ID from maileroo_list_templates. Hard delete. Requires an Account Key connection.',
     idempotent: true,
   },

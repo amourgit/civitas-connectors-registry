@@ -12,7 +12,7 @@ export const getRefundReceiptAction = createAction({
 	description: 'Gets one refund receipt by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one refund receipt with its lines, total, refund account and SyncToken. Get the id from List Refund Receipts or Create Refund Receipt.',
 		idempotent: true,

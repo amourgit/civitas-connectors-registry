@@ -12,7 +12,7 @@ export const createPronunciationDictionaryFromRules = createAction({
   description: 'Create a pronunciation dictionary from rules',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a pronunciation dictionary from a list of alias or phoneme rules and returns its id and version_id. Not idempotent: each call creates another dictionary.',
     idempotent: false,
   },

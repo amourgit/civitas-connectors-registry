@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { openmicAiAuth } from './lib/common/auth';
 import { createPhoneCall } from './lib/actions/create-phone-call';
 import { findBot } from './lib/actions/find-bot';
@@ -7,18 +7,17 @@ import { getBots } from './lib/actions/get-bots';
 import { getCalls } from './lib/actions/get-calls';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { newPostCallSummary } from './lib/triggers/new-post-call-summary';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { BASE_URL } from './lib/common/client';
 
-export const openmicAi = createPiece({
+export const openmicAi = createConnector({
   displayName: 'OpenMic AI',
   auth: openmicAiAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/openmic-ai.png',
   authors: ['sanket-a11y'],
   description:
     'An AI-powered platform that automates phone calls using advanced language models.',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   actions: [
     createPhoneCall,
     findBot,

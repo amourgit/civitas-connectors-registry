@@ -30,7 +30,7 @@ export const asanaDuplicateProjectAction = createAction({
   displayName: 'Duplicate Project',
   description: 'Start copying an Asana project into a new project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts an asynchronous copy of a project (tasks, views and rules are always copied) and returns a job (gid, status, new_project). The copy may not be finished yet: poll Get Job with the returned job gid until status is succeeded. Choose extra parts with Include. Each call starts a new copy, so retries duplicate.',
     idempotent: false,

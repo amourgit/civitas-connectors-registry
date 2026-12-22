@@ -12,7 +12,7 @@ export const getFieldsAiAction = createAction({
 	displayName: 'Get Fields',
 	description: 'Lists all system and custom issue fields.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List every system and custom issue field with its ID (e.g. customfield_10016), name and schema type. Use it to translate a field name into the ID that Create Issue, Edit Issue and JQL need; for the fields allowed on one project and issue type use Get Issue Type Create Fields instead. Read-only.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const addNoteAction = createAction({
   displayName: 'Add Note',
   description: 'Adds a note to a record.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a note (optional title plus content) to one Zoho CRM record in any module. Use to log a call summary or context on a lead, contact, deal or account. Not idempotent: each call adds another note.',
     idempotent: false,

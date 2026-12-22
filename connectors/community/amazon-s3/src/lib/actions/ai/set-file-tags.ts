@@ -13,7 +13,7 @@ export const amazonS3SetFileTags = createAction({
 	description: 'Replaces all tags on a file with the given set.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Replaces the whole tag set on a file in the connected S3 bucket with the given key-value pairs (1–10 tags; keys up to 128 and values up to 256 characters). Tags not in the input are removed, so to add one, read the current tags with Get File Tags and send them all. Use Delete File Tags to clear every tag.',
 		idempotent: true,

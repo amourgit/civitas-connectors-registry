@@ -10,7 +10,7 @@ export const getAccount = createAction({
   displayName: 'Get an Account',
   description: 'Retrieve one connected social account',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one connected account by its letmepost account id, including platform, display name, profile, token expiry and the Pinterest default board when present. Use List Accounts to find account ids. Idempotent, a read-only lookup.',
     idempotent: true,

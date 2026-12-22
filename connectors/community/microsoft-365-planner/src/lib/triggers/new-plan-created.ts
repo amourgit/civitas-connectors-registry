@@ -4,7 +4,7 @@ import {
   pollingHelper,
 } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -14,7 +14,7 @@ import { microsoft365PlannerApi } from '../common/api';
 import { microsoft365PlannerPlanOutputSchema } from '../output-schemas';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof microsoft365PlannerAuth>,
+  CredentialValueForAuthProperty<typeof microsoft365PlannerAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -36,7 +36,7 @@ export const newPlanCreatedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Plan Created',
   description: 'Triggers when a new Plan is created in Microsoft 365 Planner.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new plan is created in Microsoft 365 Planner across the authenticated user\'s accessible plans. Polls periodically and emits each newly created plan.',
   },
   props: {},

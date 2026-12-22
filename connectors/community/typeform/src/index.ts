@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { typeformAuth } from './lib/auth';
 import { typeformCommon } from './lib/common';
 import { typeformNewSubmission } from './lib/trigger/new-submission';
@@ -33,13 +33,12 @@ import { uploadImageAction } from './lib/actions/upload-image';
 
 export { typeformAuth };
 
-export const typeform = createPiece({
+export const typeform = createConnector({
   displayName: 'Typeform',
   description: 'Create beautiful online forms and surveys',
 
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/typeform.png',
-  categories: [PieceCategory.FORMS_AND_SURVEYS],
+  categories: [ConnectorCategory.FORMS_AND_SURVEYS],
   actions: [
     getMeAction,
     listFormsAction,

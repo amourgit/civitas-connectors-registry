@@ -7,7 +7,7 @@ import {
 	QueryParams,
 	httpClient,
 } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 import { workdayUtils } from './utils';
 
@@ -26,7 +26,7 @@ function baseUrl({ auth, service = 'v1' }: { auth: WorkdayAuthValue; service?: s
 }
 
 function bearerToken({ auth }: { auth: WorkdayAuthValue }): string {
-	if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+	if (auth.type === CredentialType.CUSTOM_AUTH) {
 		throw new Error(
 			"This action uses Workday's REST API, which needs the OAuth 2.0 connection. Select a Workday OAuth 2.0 connection for this step.",
 		);
@@ -232,7 +232,7 @@ function isuCredentials({ auth }: { auth: WorkdayAuthValue }): {
 	username: string;
 	password: string;
 } {
-	if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+	if (auth.type === CredentialType.CUSTOM_AUTH) {
 		return { username: auth.props.username.trim(), password: auth.props.password };
 	}
 	const username = readConnectionProp({ auth, key: 'isuUsername' })?.trim();
@@ -246,7 +246,7 @@ function isuCredentials({ auth }: { auth: WorkdayAuthValue }): {
 }
 
 function reportAuthentication({ auth }: { auth: WorkdayAuthValue }): HttpRequest['authentication'] {
-	if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+	if (auth.type === CredentialType.CUSTOM_AUTH) {
 		return {
 			type: AuthenticationType.BASIC,
 			username: auth.props.username.trim().split('@')[0],

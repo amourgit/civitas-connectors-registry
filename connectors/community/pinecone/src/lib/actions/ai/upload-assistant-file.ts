@@ -13,7 +13,7 @@ export const pineconeUploadAssistantFileAction = createAction({
 	description: "Adds a file to an assistant's knowledge.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Uploads a file to an assistant and returns the processing operation. The file is usable once processing finishes: poll Get Assistant Operation or Get Assistant File.',
 		idempotent: false,

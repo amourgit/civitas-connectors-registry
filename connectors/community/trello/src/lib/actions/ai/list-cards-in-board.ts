@@ -18,7 +18,7 @@ export const listCardsInBoard = createAction({
   description: 'List all cards on a Trello board.',
   audience: 'ai',
   outputSchema: listCardsInBoardActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every card on a Trello board identified by board_id, returning each card id and fields. Use it to enumerate all cards across a board. Obtain board_id from List Boards. Read-only and idempotent.',
     idempotent: true,

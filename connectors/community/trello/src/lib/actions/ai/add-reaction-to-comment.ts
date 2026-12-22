@@ -17,7 +17,7 @@ export const addReactionToComment = createAction({
   description: 'React (emoji) to a Trello comment.',
   audience: 'ai',
   outputSchema: addReactionToCommentActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds an emoji reaction to a comment action on a Trello card. Provide the comment id (action_id) from List Card Comments and identify the emoji by its shortName (e.g. "thumbsup"). Each call adds a reaction, so it is not idempotent.',
     idempotent: false,

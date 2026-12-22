@@ -14,7 +14,7 @@ export const discordDeleteScheduledEvent = createAction({
   displayName: 'Delete Scheduled Event',
   description: 'Delete a scheduled event.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a scheduled event by guild ID and event ID (DELETE /guilds/{guild_id}/scheduled-events/{event_id}). Idempotent: deleting an already-removed event returns success (alreadyAbsent). Requires the bot to have Manage Events permission.',
     idempotent: true,

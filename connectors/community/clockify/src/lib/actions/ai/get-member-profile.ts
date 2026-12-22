@@ -13,7 +13,7 @@ export const getMemberProfileAction = createAction({
 	description: "Gets a workspace member's profile.",
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Returns a workspace member's profile: name, email, week start, daily work capacity, working days and user custom field values.",
 		idempotent: true,

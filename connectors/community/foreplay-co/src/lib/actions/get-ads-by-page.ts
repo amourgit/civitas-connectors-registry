@@ -12,7 +12,7 @@ const getAdsByPage = createAction({
   displayName: 'Get Ads by Page',
   description: 'Get ads for a Facebook Page ID with filtering and pagination. Costs 1 Foreplay credit per ad returned.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'List the ads of one advertiser by numeric Facebook page ID, with optional filters and cursor pagination. Returns raw ad objects. Costs 1 credit per ad returned.',
     idempotent: true,
   },

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
-import { AppConnectionType, AppConnectionValueForAuthProperty, StaticPropsValue, TriggerStrategy } from '@civitas/connector-sdk';
+import { CredentialType, CredentialValueForAuthProperty, StaticPropsValue, TriggerStrategy } from '@civitas/connector-sdk';
 import { googleTasksAuth } from '../src/lib/auth';
 import { createMockActionContext, createMockPollingTriggerContext } from '@civitas/connector-sdk';
 import { newTaskTrigger } from '../src/lib/triggers/new-task';
@@ -138,8 +138,8 @@ function memoryStore() {
 
 type HookStore = ReturnType<typeof memoryStore>['store'];
 
-const auth: AppConnectionValueForAuthProperty<typeof googleTasksAuth> = {
-  type: AppConnectionType.OAUTH2,
+const auth: CredentialValueForAuthProperty<typeof googleTasksAuth> = {
+  type: CredentialType.OAUTH2,
   access_token: 'ya29.test',
   refresh_token: 'refresh',
   token_type: 'Bearer',
@@ -155,12 +155,12 @@ const auth: AppConnectionValueForAuthProperty<typeof googleTasksAuth> = {
 
 function hookContext({
   store,
-  isRepublish,
+  isResubscribe,
   runOn,
   list = 'list-1',
 }: {
   store: HookStore;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
   runOn?: string | null;
   list?: string;
 }) {
@@ -170,7 +170,7 @@ function hookContext({
     auth,
     store,
     files: createMockActionContext({ propsValue: {} }).files,
-    isRepublish,
+    isResubscribe,
   };
 }
 
@@ -292,8 +292,8 @@ describe('QA: upgraded flows with only lastPoll stored match main poll by poll',
         await pollingHelper.poll(mainPolling, mainContext({ store: mainStore.store }));
         newStore.data.set('lastPoll', mainStore.data.get('lastPoll') ?? 'null');
         if (variant.republish) {
-          await trigger.onDisable(hookContext({ store: newStore.store, isRepublish: true, runOn: variant.runOn }));
-          await trigger.onEnable(hookContext({ store: newStore.store, isRepublish: true, runOn: variant.runOn }));
+          await trigger.onDisable(hookContext({ store: newStore.store, isResubscribe: true, runOn: variant.runOn }));
+          await trigger.onEnable(hookContext({ store: newStore.store, isResubscribe: true, runOn: variant.runOn }));
         }
         let fired = 0;
         for (let poll = 0; poll < 12; poll += 1) {

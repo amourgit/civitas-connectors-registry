@@ -12,7 +12,7 @@ export const listGroups = createAction({
   audience: 'ai',
   classification: 'SEARCH',
   outputSchema: folkOutputSchemas.groups,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Folk groups (id grp_..., name, visibility) one page at a time with hasMore and nextCursor. Use the IDs for Group IDs, Custom Field Values, List Group Custom Fields and group objects such as deals. Read-only.',
     idempotent: true,

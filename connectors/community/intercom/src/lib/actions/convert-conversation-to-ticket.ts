@@ -13,7 +13,7 @@ export const convertConversationToTicketAction = createAction({
 	displayName: 'Convert Conversation to Ticket',
 	description: 'Turns a conversation into a ticket of the chosen ticket type.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Turns an existing conversation into a ticket of the given ticket type (only Customer-category types), optionally setting ticket attributes. The customer may be notified. Converting is a one-off change, so retries fail or duplicate; it is not idempotent.',
 		idempotent: false,

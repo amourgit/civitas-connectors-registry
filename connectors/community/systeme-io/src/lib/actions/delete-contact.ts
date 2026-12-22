@@ -12,7 +12,7 @@ export const deleteContact = createAction({
   displayName: 'Delete Contact',
   description: 'Permanently delete a contact. This cannot be undone.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Systeme.io contact by id, including its tags, course enrollments and history; there is no trash or undo. Use only when the user explicitly asks to delete the contact; to stop emailing someone, remove a tag instead. Idempotent: deleting an already-deleted id returns not_found instead of failing.',
     idempotent: true,

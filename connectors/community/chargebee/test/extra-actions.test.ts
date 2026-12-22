@@ -37,7 +37,7 @@ afterEach(() => {
 const base = 'https://acme-test.chargebee.com/api/v2';
 
 describe('extra actions', () => {
-  it('registers the new actions with outputSchema and aiMetadata', () => {
+  it('registers the new actions with outputSchema and usageHints', () => {
     for (const name of [
       'pause_subscription',
       'resume_subscription',
@@ -48,7 +48,7 @@ describe('extra actions', () => {
     ]) {
       const action = chargebee.getAction(name);
       expect(action?.outputSchema).toBeDefined();
-      expect(action?.aiMetadata?.description).toBeTruthy();
+      expect(action?.usageHints?.description).toBeTruthy();
     }
   });
 

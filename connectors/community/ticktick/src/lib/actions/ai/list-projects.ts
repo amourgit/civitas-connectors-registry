@@ -12,7 +12,7 @@ export const listProjectsAction = createAction({
 	description: 'Lists the TickTick projects (lists) of the connected account.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the account\'s projects with their ids, names, view modes and group ids. Use first to resolve a project name to the projectId other actions need. The Inbox is not returned; task actions accept "inbox" as a projectId. Read-only.',
 		idempotent: true,

@@ -14,7 +14,7 @@ export const zohoDeskMoveTicketAction = createAction({
 	description: 'Moves a ticket to another department.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Moves one ticket to another department (from List Departments). Moving to the department it is already in changes nothing.',
 		idempotent: true,

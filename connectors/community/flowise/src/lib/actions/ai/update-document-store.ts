@@ -13,7 +13,7 @@ export const updateDocumentStoreAction = createAction({
 	description: 'Renames a document store or changes its description.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes the name or description of a document store. Fields left empty stay as they are.',
 		idempotent: true,

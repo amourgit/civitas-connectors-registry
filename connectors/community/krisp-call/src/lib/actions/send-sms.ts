@@ -1,7 +1,7 @@
 import { createAction } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { krispcallAuth } from '../auth';
-import { Property, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { Property, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 
 interface Item {
   name: string;
@@ -16,7 +16,7 @@ export const sendSms = createAction({
   auth: krispcallAuth,
   description: 'Send a text message from one of your KrispCall numbers.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Send a text-only SMS message from one of the connected KrispCall account numbers to a destination phone number. Use when an agent needs to send a plain SMS; the from number must be one provisioned on the account and the message content is required. Not idempotent — each call dispatches a new message.',
     idempotent: false,

@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { isLemlistStatus, lemlistApiCall } from './client';
 
-export const lemlistAuth = PieceAuth.SecretText({
+export const lemlistAuth = ConnectorAuth.SecretText({
   displayName: 'Lemlist API Key',
   description: `To get your API key:
 

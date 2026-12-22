@@ -168,7 +168,7 @@ describe('New or Updated Event: upgrade from older stored state', () => {
     const backlog = range({ from: 600_000, count: 40_300 });
     backlog.forEach((id) => upsert({ id }));
     tick();
-    await eventTrigger.onEnable(eventContext({ store, isRepublish: true }));
+    await eventTrigger.onEnable(eventContext({ store, isResubscribe: true }));
     expect(await store.get('lastPoll')).toBeNull();
     const { fired } = await pollUntilQuiet({ store, maxPolls: 40, between: (poll) => { if (poll === 2) upsert({ id: '700001' }); } });
     expect(new Set(fired)).toEqual(new Set([...backlog, '700001']));

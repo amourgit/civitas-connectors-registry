@@ -10,7 +10,7 @@ export const driveListComments = createAction({
   displayName: 'List Comments',
   description: 'List the comments on a Drive file.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the comments on a file with each comment\'s id, author, content, and resolved state. Use to read discussion on a file or to resolve a commentId before replying (drive_create_reply) or listing its replies (drive_list_replies). Read-only.',
     idempotent: true,

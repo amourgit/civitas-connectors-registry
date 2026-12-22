@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import {
   HttpMethod,
   createCustomApiCallAction,
@@ -10,16 +10,15 @@ import { createPresentationAction } from './lib/actions/create-presentation';
 import { editPresentationAction } from './lib/actions/edit-presentation';
 import { getTaskStatusAction } from './lib/actions/get-task-status';
 import { newPresentationTrigger } from './lib/triggers/new-presentation';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { slidespeakAuth } from './lib/auth';
 
-export const slidespeak = createPiece({
+export const slidespeak = createConnector({
   displayName: 'SlideSpeak',
   auth: slidespeakAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/slidespeak.png',
   authors: ['rimjhimyadav'],
-  categories:[PieceCategory.CONTENT_AND_FILES,PieceCategory.PRODUCTIVITY],
+  categories:[ConnectorCategory.CONTENT_AND_FILES,ConnectorCategory.PRODUCTIVITY],
   actions: [
     createPresentationAction,
     editPresentationAction,

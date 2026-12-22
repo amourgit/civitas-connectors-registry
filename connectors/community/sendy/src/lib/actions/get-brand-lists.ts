@@ -9,7 +9,7 @@ export const getListsAction = createAction({
   displayName: 'Get Lists',
   description: "List the email lists of the connection's brand.",
   audience: 'both',
-  aiMetadata: { description: 'Retrieves the email lists belonging to the brand configured in the connection, optionally including hidden lists. Use to discover available list IDs before subscribing, unsubscribing, or sending a campaign. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Retrieves the email lists belonging to the brand configured in the connection, optionally including hidden lists. Use to discover available list IDs before subscribing, unsubscribing, or sending a campaign. Read-only and idempotent.', idempotent: true },
   props: {
     includeHidden: Property.Checkbox({
       displayName: 'Include Hidden Lists',

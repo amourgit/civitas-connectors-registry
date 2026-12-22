@@ -11,7 +11,7 @@ export const acknowledgeAlertAction = createAction({
     displayName: 'Acknowledge Alert',
     description: 'Acknowledge an alert so responders know someone is on it.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Acknowledges an open JSM Operations or Opsgenie alert by ID or alias, optionally adding a note, and waits briefly for the result. Works with both connection types. Acknowledging an already acknowledged alert has no further effect, so it is safe to retry. If the optional note cannot be added, the alert is still acknowledged and note_added is false with the reason in note_error; retrying would add the note again.',
         idempotent: true,

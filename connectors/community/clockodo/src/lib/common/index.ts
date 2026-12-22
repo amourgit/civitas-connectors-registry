@@ -1,10 +1,10 @@
-import { PiecePropValueSchema, Property, Store } from '@civitas/connector-sdk';
+import { ConnectorPropValueSchema, Property, Store } from '@civitas/connector-sdk';
 import { ClockodoClient } from './client';
 import { clockodoAuth } from '../auth';
 import { isNil } from '@civitas/connector-sdk';
 import { clockodoRequests } from './requests';
 
-type ClockodoAuthValue = PiecePropValueSchema<typeof clockodoAuth>;
+type ClockodoAuthValue = ConnectorPropValueSchema<typeof clockodoAuth>;
 
 export function makeClient(auth: ClockodoAuthValue): ClockodoClient {
   return new ClockodoClient({
@@ -242,23 +242,23 @@ const LEGACY_POLLING_KEY = 'lastItem';
 export async function keepStoredCheckpoint({
   store,
   storeKey,
-  isRepublish,
+  isResubscribe,
   adoptLegacy,
 }: {
   store: Store;
   storeKey: string;
-  isRepublish: boolean | undefined;
+  isResubscribe: boolean | undefined;
   adoptLegacy: boolean;
 }): Promise<boolean> {
   const stored = await store.get<number>(storeKey);
   if (!isNil(stored)) {
-    return isRepublish === true;
+    return isResubscribe === true;
   }
   const legacy = await store.get<unknown>(LEGACY_POLLING_KEY);
   if (isNil(legacy)) {
     return false;
   }
-  if (!adoptLegacy || isRepublish !== true || typeof legacy !== 'number' || !Number.isSafeInteger(legacy)) {
+  if (!adoptLegacy || isResubscribe !== true || typeof legacy !== 'number' || !Number.isSafeInteger(legacy)) {
     await store.delete(LEGACY_POLLING_KEY);
     return false;
   }

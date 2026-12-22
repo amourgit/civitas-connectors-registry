@@ -14,7 +14,7 @@ export const kitGetPurchase = createAction({
   displayName: 'Get Purchase',
   description: 'Get one purchase by purchase ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one purchase record by its Kit purchase ID: transaction ID, buyer email, status, currency, totals and product line items. Find the purchase ID with List Purchases.',
     idempotent: true,

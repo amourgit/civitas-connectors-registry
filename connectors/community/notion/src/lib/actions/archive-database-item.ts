@@ -11,7 +11,7 @@ export const archiveDatabaseItem = createAction({
   displayName: 'Archive Database Item',
   description: 'Archive a database item. It can be restored later.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Soft-deletes a Notion database item by setting its archived flag, keeping it recoverable via Restore. Use when an agent must remove a record from active views without permanent deletion; requires the database_id and item id. Idempotent: archiving an already-archived item leaves it archived.',
     idempotent: true,

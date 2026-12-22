@@ -48,7 +48,7 @@ export const drupalPollingId = createTrigger({
   classification: 'READ',
   displayName: 'Poll by ID',
   description: 'Runs for each new item a named Drupal poll returns, tracked by ID.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires for each new item pushed to a named Drupal orchestration poll, tracked by an incrementing item ID so only items newer than the last seen ID are emitted. Fires once per new item; the poll name must match the name configured on the Drupal side (e.g. an ECA poll event).',
   },
   props: {

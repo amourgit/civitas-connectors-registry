@@ -13,7 +13,7 @@ export const ghostListMembers = createAction({
   displayName: 'List Members',
   description: 'List or search members.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists members with their labels, newsletters and status and pagination totals. Narrow with an NQL filter (status:paid, label:vip, subscribed:true) or a free-text Search on name and email. Use Get Member by Email for an exact email.',
     idempotent: true,

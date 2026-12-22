@@ -12,7 +12,7 @@ export const zendeskSearchAutomations = createAction({
   description: 'Search automations by title.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds automations whose title matches the query. Requires an admin.',
     idempotent: true,

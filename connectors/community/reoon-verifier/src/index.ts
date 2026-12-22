@@ -1,9 +1,9 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { verifyEmail } from './lib/actions/verify-email';
 import { verifySingleEmail } from './lib/common/send-util';
 import { HttpError } from '@civitas/connector-common';
 import { bulkEmailVerification } from './lib/actions/bulk-email-verification';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { bulkVerificationResult } from './lib/actions/bulk-email-verification-status';
 import { verifyEmailAddress } from './lib/actions/verify-email-address';
 import { createBulkEmailVerification } from './lib/actions/create-bulk-email-verification';
@@ -16,7 +16,7 @@ To obtain a Reoon API key, follow these steps:
 3. Enter a valid title and copy the API key.
 `;
 
-export const reoonEmailVerifyAuth = PieceAuth.SecretText({
+export const reoonEmailVerifyAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description,
@@ -46,11 +46,10 @@ export const reoonEmailVerifyAuth = PieceAuth.SecretText({
   },
 });
 
-export const reoonEmailVerify = createPiece({
+export const reoonEmailVerify = createConnector({
   displayName: 'Reoon Email Verifier',
   auth: reoonEmailVerifyAuth,
-  minimumSupportedRelease: '0.88.2',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   logoUrl: 'https://cdn.activepieces.com/pieces/reoon-verifier.png',
   description:
     'Email validation service that cleans invalid, temporary & unsafe email addresses.',

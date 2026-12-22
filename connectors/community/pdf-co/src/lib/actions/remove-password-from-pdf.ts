@@ -13,7 +13,7 @@ export const removePasswordFromPdf = createAction({
 	description: 'Create an unprotected copy of a password-protected PDF.',
 	audience: 'both',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an unprotected copy of a password-protected PDF (public URL or file) given its password; the source file is not changed. Costs 3 credits per page. Not idempotent: each call runs a new job and creates a new output.',
 		idempotent: false,

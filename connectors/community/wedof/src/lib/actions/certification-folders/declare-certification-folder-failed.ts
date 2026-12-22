@@ -10,7 +10,7 @@ export const declareCertificationFolderFailed = createAction({
   displayName: 'Passer à « Échoué » le dossier de certification',
   description: "Enregistre l'échec du candidat et le résultat détaillé de l'examen.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Transition a Wedof certification folder into the 'failed' state, optionally recording the detailed result, European language level, and a comment. Pick this when the candidate did not pass and will not resit; use 'toRetake' instead if a retake is planned. Follows the certification-folder state machine and is not idempotent. Requires the folder's externalId.",
     idempotent: false,

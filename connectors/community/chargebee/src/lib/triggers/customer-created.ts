@@ -11,7 +11,7 @@ export const customerCreated = createTrigger({
   displayName: 'Customer Created',
   description:
     'Triggers when a new customer is created in Chargebee.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when Chargebee records a customer_created event — a new customer record has been created. The payload carries the created customer. Only deliveries carrying the per-trigger basic-auth credentials created on enable are accepted; Chargebee allows at most 5 webhook endpoints per site, and each enabled trigger uses one.',
   },

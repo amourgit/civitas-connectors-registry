@@ -12,7 +12,7 @@ export const getBoardActivityLogsAction = createAction({
   displayName: 'Get Board Activity Logs',
   description: 'Gets the activity log of a board.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read the activity log of a monday.com board: who changed what and when (column value changes, item creation, moves, deletes). Narrow by time range, users, items, groups or columns. Use to audit recent changes; to read comments use List Item Updates. Read-only and safe to retry.',
     idempotent: true,

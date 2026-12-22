@@ -1,9 +1,9 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { biginApiService, getBiginConnection } from './common/request';
 import { DATA_CENTER_REGIONS } from './common/constants';
 import { getZohoBiginAccountAuthorizationUrl } from './common/helpers';
 
-export const biginAuth = PieceAuth.OAuth2({
+export const biginAuth = ConnectorAuth.OAuth2({
   authUrl: '{domain}/oauth/v2/auth',
   tokenUrl: '{domain}/oauth/v2/token',
   required: true,

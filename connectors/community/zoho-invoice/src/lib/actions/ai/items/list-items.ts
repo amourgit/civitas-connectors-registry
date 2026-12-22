@@ -13,7 +13,7 @@ export const listItemsAction = createAction({
 	description: 'Lists the products and services of an organization.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists items (products and services) with item_id, name, rate, tax and status, one page at a time. Filter by status or search text. Use it to find the item IDs other actions need.',
 		idempotent: true,

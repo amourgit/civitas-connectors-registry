@@ -14,7 +14,7 @@ export const getListMembers = createAction({
   description: 'List the accounts on a Bluesky list',
   audience: 'both',
   outputSchema: listMembersOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a Bluesky list\'s details and one page of its member accounts, given the list\'s bsky.app link or AT-URI, with cursor pagination. Use List Lists to find a list first. Read-only and idempotent.',
     idempotent: true,

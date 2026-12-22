@@ -14,7 +14,7 @@ export const listPageWebPartsAction = createAction({
   description: 'Lists all web parts on a SharePoint site page.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every web part on a SharePoint site page, across all sections, with its ID, type and content. Use List Section Web Parts or List Vertical Section Web Parts for one section only.',
     idempotent: true,

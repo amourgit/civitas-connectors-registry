@@ -14,7 +14,7 @@ export const zohoDeskGetTicketCommentHistoryAction = createAction({
 	description: 'Lists the edit history of a ticket comment.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists the earlier versions of one ticket comment, with who edited it and when.',
 		idempotent: true,
 	},

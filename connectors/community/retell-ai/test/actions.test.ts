@@ -585,13 +585,13 @@ describe('knowledge base multipart actions', () => {
 });
 
 describe('piece metadata', () => {
-  it('every action declares audience, classification, aiMetadata and outputSchema', () => {
+  it('every action declares audience, classification, usageHints and outputSchema', () => {
     const actions = Object.values(retellAi.actions()).filter((action) => action.name !== 'custom_api_call');
     for (const action of actions) {
       expect(['human', 'ai', 'both']).toContain(action.audience);
       expect(['READ', 'SEARCH', 'WRITE', 'DESTRUCTIVE']).toContain(action.classification);
-      expect(action.aiMetadata?.description?.length ?? 0).toBeGreaterThan(20);
-      expect(typeof action.aiMetadata?.idempotent).toBe('boolean');
+      expect(action.usageHints?.description?.length ?? 0).toBeGreaterThan(20);
+      expect(typeof action.usageHints?.idempotent).toBe('boolean');
       expect(action.outputSchema?.fields.length ?? 0).toBeGreaterThan(0);
     }
   });
@@ -602,12 +602,12 @@ describe('piece metadata', () => {
     expect({ human: count('human'), both: count('both'), ai: count('ai') }).toEqual({ human: 5, both: 2, ai: 41 });
   });
 
-  it('triggers are READ with aiMetadata, sample data and output schema', () => {
+  it('triggers are READ with usageHints, sample data and output schema', () => {
     const triggers = Object.values(retellAi.triggers());
     expect(triggers.map((trigger) => trigger.name).sort()).toEqual(['call_analyzed', 'call_ended', 'new_call']);
     for (const trigger of triggers) {
       expect(trigger.classification).toBe('READ');
-      expect(trigger.aiMetadata?.description?.length ?? 0).toBeGreaterThan(20);
+      expect(trigger.usageHints?.description?.length ?? 0).toBeGreaterThan(20);
       expect(trigger.outputSchema?.fields.length ?? 0).toBeGreaterThan(0);
     }
   });

@@ -12,7 +12,7 @@ export const sendAlertAction = createAction({
   description: 'Send a question alert now.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends an existing alert to its recipients immediately, regardless of its schedule and condition. Each call sends again.',
     idempotent: false,

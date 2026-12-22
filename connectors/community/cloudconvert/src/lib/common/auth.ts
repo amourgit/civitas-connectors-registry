@@ -1,8 +1,8 @@
 import { OAuth2GrantType } from '@civitas/connector-sdk';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
-export const cloudconvertAuth = PieceAuth.OAuth2({
+export const cloudconvertAuth = ConnectorAuth.OAuth2({
     description: 'Connect your CloudConvert account using OAuth2',
     authUrl: 'https://cloudconvert.com/oauth/authorize',
     tokenUrl: 'https://cloudconvert.com/oauth/token',

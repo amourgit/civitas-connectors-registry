@@ -13,7 +13,7 @@ export const listLinksAction = createAction({
   displayName: 'List Links',
   description: 'Get one page of links on a domain, with optional filters.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists one page of short links on a domain, with optional folder, link ID, creation-date and sort filters. Pass the returned nextPageToken as Page Token to get the next page. Read-only and idempotent.',
     idempotent: true,

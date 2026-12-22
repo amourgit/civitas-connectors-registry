@@ -20,7 +20,7 @@ export const processDocumentAction = createAction({
 	description:
 		'Run a document through a Document AI processor and get its text, entities, form fields and tables',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Extract text, entities, form fields and tables from one document (a flow file or a gs:// Cloud Storage URI) with a Google Document AI processor of the connected project. Use for OCR, form parsing or invoice/ID extraction; online processing takes up to 15 pages (30 in imageless mode), so pick pages or use Custom API Call batchProcess for longer files. Stores nothing, but each call is billed per page; safe to retry.',
 		idempotent: true,

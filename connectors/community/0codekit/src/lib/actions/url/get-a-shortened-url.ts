@@ -11,7 +11,7 @@ export const getAShortenedUrlAction = createAction({
     displayName: 'Get a Shortened Url',
     description: 'Find out where one of your short links redirects to.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Return the destination URL of one shortened URL, identified by its identifier, from the connected 0CodeKit account, together with the full short URL. Only links created with this account are visible. Read-only and safe to retry.',
         idempotent: true,

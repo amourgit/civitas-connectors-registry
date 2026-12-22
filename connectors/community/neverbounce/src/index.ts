@@ -1,17 +1,16 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 
 import { neverbounceAuth } from './lib/common/auth';
 
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { verifyEmailAddress } from './lib/actions/verify-email-address';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const neverbounce = createPiece({
+export const neverbounce = createConnector({
   displayName: 'NeverBounce',
   auth: neverbounceAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/neverbounce.png',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   description:
     'NeverBounce is an email verification service that improves deliverability and helps businesses adhere to strict deliverability guidelines.',
   authors: ['sanket-a11y'],

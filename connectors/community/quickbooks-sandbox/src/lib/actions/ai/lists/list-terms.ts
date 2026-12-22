@@ -12,7 +12,7 @@ export const listTermsAction = createAction({
 	description: 'Lists terms, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists payment terms (e.g. Net 30) one page at a time, with an optional QuickBooks query filter (e.g. "Name LIKE \'Net%\'") and sort. Inactive terms are left out unless the filter asks for them (e.g. "Active = false"). Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

@@ -11,7 +11,7 @@ export const addSite = createAction({
   displayName: 'Add a Site',
   description: 'Adds a site to your Search Console properties.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Adds a property to the connected account's Search Console. The property stays unverified (permission siteUnverifiedUser) until someone verifies ownership in the Search Console UI; the API cannot verify it, and unverified properties return no data. Adding a property that is already there changes nothing, so it is safe to retry.",
     idempotent: true,

@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { ampecoAuth } from './lib/common/auth';
 
@@ -388,10 +388,9 @@ import { webhookTrigger } from './lib/triggers/webhook';
  * Generated from API version: 3.96.4
  * AMPECO.CHARGE Public API
  */
-export const ampeco = createPiece({
+export const ampeco = createConnector({
   displayName: 'AMPECO',
   description: 'AMPECO piece provides integrations of APIs and webhook notifications of the AMPECO platform for managing EV charging infrastructure and operations.',
-  minimumSupportedRelease: '0.60.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/ampeco.png',
   authors: ["Ampeco"],
   auth: ampecoAuth,

@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod, AuthenticationType } from '@civitas/connector-common';
 import { baseUrl } from './common/common';
 
-export const openaiAuth = PieceAuth.SecretText({
+export const openaiAuth = ConnectorAuth.SecretText({
   description: `To get your API key:
 
 1. Go to https://platform.openai.com/api-keys

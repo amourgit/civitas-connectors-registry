@@ -14,7 +14,7 @@ export const getObjectEventGroupByDataReferenceAction = createAction({
   description: 'Gets the activity group of an object that holds the event about a given comment, file or other data.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the one activity group of a Podio object, such as an item or status, that holds the event about the given data, such as a comment or file on that object. The object type and id come from a stream entry; the data type and id come from the data of an event in Get Object Event Groups or Get Stream Object.',
     idempotent: true,

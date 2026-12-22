@@ -12,7 +12,7 @@ export const sendTransactionalSms = createAction({
 	displayName: 'Send Transactional SMS',
 	description: 'Send a transactional SMS from your Brevo account.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a one-off transactional SMS through Brevo to a single mobile number. The recipient must include the country code without a leading plus or zeros, and the sender is limited to 11 alphanumeric or 15 numeric characters. Content longer than 160 characters is split into multiple messages and billed accordingly. Not idempotent — each call sends a new message.',
 		idempotent: false,

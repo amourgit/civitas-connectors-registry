@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { makeRequest } from './client';
 import { HttpMethod } from '@civitas/connector-common';
 
-export const aircallAuth = PieceAuth.BasicAuth({
+export const aircallAuth = ConnectorAuth.BasicAuth({
   description: `You can create API key by naviagting to **Integrations & API** menu.`,
   required: true,
   username: {

@@ -14,7 +14,7 @@ export const getLinkedAccountFilesAction = createAction({
   description: 'Lists the files and folders in a linked storage account.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the files and folders in an external storage account (such as Dropbox or Google Drive) linked to Podio. Needs a linked account; its id comes from Get Linked Accounts. Pass an external file id to Upload Linked Account File to bring the file into Podio.',
     idempotent: true,

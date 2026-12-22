@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth, OAuth2PropertyValue, PieceCategory } from "@civitas/connector-sdk";
+import { createConnector, ConnectorAuth, OAuth2PropertyValue, ConnectorCategory } from "@civitas/connector-sdk";
 import { httpClient, HttpMethod, AuthenticationType } from "@civitas/connector-common";
 import { newRecording } from "./lib/triggers/new-recording";
 import { newCallTranscription } from "./lib/triggers/new-call-transcription";
@@ -15,7 +15,7 @@ import { initiateCallAction } from "./lib/actions/initiate-call";
 import { sendSmsAction } from "./lib/actions/send-sms";
 import { updateCdrAction } from "./lib/actions/update-cdr";
 
-export const connectucAuth = PieceAuth.OAuth2({
+export const connectucAuth = ConnectorAuth.OAuth2({
   authUrl: "https://auth.uc-technologies.com/oauth2/authorize",
   tokenUrl: "https://auth.uc-technologies.com/oauth2/token",
   required: true,
@@ -56,12 +56,11 @@ export const connectucAuth = PieceAuth.OAuth2({
   },
 });
 
-export const connectuc = createPiece({
+export const connectuc = createConnector({
   displayName: "ConnectUC",
   description: 'Business phone system for calls, texts and contacts.',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   auth: connectucAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: "https://cdn.activepieces.com/pieces/connectuc.png",
   authors: ['dranes'],
   actions: [createContactAction, doNotDisturbAction, findCdrAction, initiateCallAction, sendSmsAction, updateCdrAction],

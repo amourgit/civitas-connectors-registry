@@ -13,7 +13,7 @@ export const findContactsAiAction = createAction({
   displayName: 'Find Contacts',
   description: 'Searches contacts by email, list, tag, status or date.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Constant Contact contacts by exact email, list IDs, tag IDs, status (active, unsubscribed, deleted, all, ...) and created/updated date ranges, returning full contacts one page at a time. Deleted contacts are excluded unless status includes deleted or all. Pass next_cursor with the same filters for the next page.',
     idempotent: true,

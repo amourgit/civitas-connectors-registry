@@ -13,7 +13,7 @@ export const zendeskAddTicketComment = createAction({
   description: 'Reply to a ticket or add an internal note.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a comment to a ticket: a public reply emailed to the requester, or an internal note when Public is false. Optionally sets the ticket status in the same update, e.g. pending after asking the customer a question. Not idempotent: every call appends another comment, so check List Ticket Comments before retrying.',
     idempotent: false,

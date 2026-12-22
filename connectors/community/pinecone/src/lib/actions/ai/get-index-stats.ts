@@ -13,7 +13,7 @@ export const pineconeGetIndexStatsAction = createAction({
 	description: 'Gets record counts per namespace and fullness for an index.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets statistics for a vector index: total record count, record count per namespace, dimension, metric and fullness. Optionally counts only records matching a metadata filter, on pod-based indexes only: serverless indexes reject a filter.',
 		idempotent: true,

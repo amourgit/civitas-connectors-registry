@@ -11,7 +11,7 @@ export const listChannels = createAction({
   displayName: 'List Channels',
   description: 'List the social channels connected to a Buffer organization.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every social channel (Facebook page, LinkedIn profile, Bluesky account, …) connected to one Buffer organization, with its Channel ID, service, type and whether it is disconnected, locked or has a paused queue. Use it to find the Channel ID for Create a Post, List Posts or Get a Channel; use Get a Channel for the posting schedule or Pinterest boards. Returns all channels in one call. Read-only.',
     idempotent: true,

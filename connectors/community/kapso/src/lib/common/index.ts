@@ -1,9 +1,9 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { WhatsAppClient } from '@kapso/whatsapp-cloud-api';
 
 export const KAPSO_BASE_URL = 'https://api.kapso.ai/meta/whatsapp';
 
-export const kapsoAuth = PieceAuth.SecretText({
+export const kapsoAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description:
     'Your Kapso API key. You can obtain it from your [Kapso dashboard](https://app.kapso.ai).',

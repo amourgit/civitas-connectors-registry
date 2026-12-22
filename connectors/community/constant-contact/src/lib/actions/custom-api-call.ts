@@ -150,7 +150,7 @@ export const constantContactCustomApiCallAction = createAction({
   propertyGroups: base.propertyGroups,
   classification: 'WRITE',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a raw authenticated request to the Constant Contact API v3 (https://api.cc.email/v3). Needs a method and a path relative to that base; absolute URLs on other hosts are refused. Returns the HTTP status, response headers and body.',
     idempotent: false,

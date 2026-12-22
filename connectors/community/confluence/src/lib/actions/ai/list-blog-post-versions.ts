@@ -13,7 +13,7 @@ export const listBlogPostVersionsAction = createAction({
 	description: 'Lists the version history of a blog post.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the versions of a Confluence blog post with their number, author, date and message. Use the version number with Get Blog Post Version or Restore Page Version. Pass nextCursor back as Cursor for the next page.',
 		idempotent: true,

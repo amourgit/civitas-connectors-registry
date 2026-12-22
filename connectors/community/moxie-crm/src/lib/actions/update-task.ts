@@ -14,7 +14,7 @@ export const moxieUpdateTaskAction = createAction({
   displayName: 'Update Task',
   description: 'Update a task, move it to another stage or change its assignees. Empty fields keep their current value.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a Moxie task picked by client, project and task, including its stage and assignees; only filled fields change. For agents use moxie_task_update. Idempotent.',
     idempotent: true,

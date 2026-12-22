@@ -11,7 +11,7 @@ export const getAccountBalance = createAction({
   displayName: 'Get Account Balance',
   description: 'Get the number of credits left on the Stability AI account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns how many Stability AI credits the connected account has left (1 credit = $0.01). Use before costly generations to check there is enough balance. Free and safe to repeat.',
     idempotent: true,

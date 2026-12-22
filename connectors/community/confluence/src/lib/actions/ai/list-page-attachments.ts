@@ -13,7 +13,7 @@ export const listPageAttachmentsAction = createAction({
 	description: 'Lists the attachments of a page.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the attachments of a Confluence page, optionally filtered by filename or media type. Use the attachment ID with Get Attachment, Download Attachment or Delete Attachment. Pass nextCursor back as Cursor for the next page.',
 		idempotent: true,

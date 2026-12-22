@@ -18,7 +18,7 @@ export const googleTasksMoveTaskAction = createAction({
   description:
     'Reposition or reparent a task within its list, or move it to another list.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Move a task to a new position within its list — reparent it under another task (parent_task_id) and/or place it after a sibling (previous_task_id); omit both to move it to the top level. Optionally move it to a different list (destination_tasklist_id). All ids come from Find Tasks, and parent/previous must reference tasks in the destination list. Use this for reordering/nesting; use Update Task to change a task\'s fields. Not idempotent — position depends on current order.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const searchChannelsAction = createAction({
   description: 'Searches a team\'s public channels by name.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds a team\'s public channels whose name or display name matches the term; users without permission to list the team\'s channels only get channels they belong to. Across all teams use Search All Channels; for an exact handle use Get Channel By Name.',
     idempotent: true,

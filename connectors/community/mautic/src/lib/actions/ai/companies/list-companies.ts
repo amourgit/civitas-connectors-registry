@@ -13,7 +13,7 @@ export const mauticListCompaniesAction = createAction({
 	description: 'Lists Mautic companies.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists companies with paging, sorting and filters. Use Search for free text or commands like "companyname:Acme", or Where for exact column conditions. Page with Start and Limit; the response has the total count.',
 		idempotent: true,

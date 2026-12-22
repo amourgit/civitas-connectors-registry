@@ -11,7 +11,7 @@ export const findRecord = createAction({
     displayName: 'Find Record',
     description: 'Finds records where a field equals a value, up to 200.',
     audience: 'human',
-    aiMetadata: { description: 'Look up records of a chosen Salesforce object where a single field equals an exact value (read-only, returns up to 200 matches). Pick this for simple equality lookups by a known field such as Email or Name; for multi-condition filters, joins, or sorting use Run Query (SOQL) instead.', idempotent: true },
+    usageHints: { description: 'Look up records of a chosen Salesforce object where a single field equals an exact value (read-only, returns up to 200 matches). Pick this for simple equality lookups by a known field such as Email or Name; for multi-condition filters, joins, or sorting use Run Query (SOQL) instead.', idempotent: true },
     outputSchema: rawQueryOutputSchema,
     props: {
         object: salesforcesCommon.object,

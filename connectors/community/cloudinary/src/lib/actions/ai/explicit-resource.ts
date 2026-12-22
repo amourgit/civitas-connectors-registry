@@ -13,7 +13,7 @@ export const cloudinaryExplicitResource = createAction({
   description: 'Runs upload-time operations (eager transformations, tags, context, metadata) on an existing asset.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Applies upload-style operations to an existing asset without re-uploading it, most often to pre-generate derived versions with eager transformations (e.g. "c_fill,w_400,h_400|f_webp,q_auto"). Can also set tags, context or structured metadata. Use eager async for videos. Returns the asset with an eager array of the generated URLs.',
     idempotent: true,

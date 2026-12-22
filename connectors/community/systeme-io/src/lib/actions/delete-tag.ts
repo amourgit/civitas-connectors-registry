@@ -12,7 +12,7 @@ export const deleteTag = createAction({
   displayName: 'Delete Tag',
   description: 'Permanently delete a tag. It is removed from every contact that has it.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Systeme.io tag by id, which also removes it from every contact that has it and can break automations that use the tag. Use only when the tag itself should no longer exist; to untag one contact use Remove Tag from Contact. Idempotent: an already-deleted id returns not_found instead of failing.',
     idempotent: true,

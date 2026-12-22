@@ -12,7 +12,7 @@ export const attioGetNoteAction = createAction({
 	description: 'Gets a note by its ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one note by ID, with its title and content in plaintext and markdown.',
 		idempotent: true,
 	},

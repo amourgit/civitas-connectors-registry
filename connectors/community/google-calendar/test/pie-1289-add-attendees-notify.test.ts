@@ -1,4 +1,4 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const calls = vi.hoisted(() => {
@@ -42,5 +42,5 @@ function context(propsValue: Record<string, unknown>) {
 }
 
 function fakeContext(propsValue: Record<string, unknown>) {
-  return { auth: { type: AppConnectionType.OAUTH2, access_token: 'token-123', data: {} }, propsValue, store: {}, files: {} };
+  return { auth: { type: CredentialType.OAUTH2, access_token: 'token-123', data: {} }, propsValue, store: {}, files: {} };
 }

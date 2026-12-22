@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { oracleDbAuth } from './lib/common/auth';
 import { insertRowAction } from './lib/actions/insert-row';
 import { insertRowsAction } from './lib/actions/insert-rows';
@@ -9,13 +9,12 @@ import { deleteRowAction } from './lib/actions/delete-row';
 import { findRowAction } from './lib/actions/find-row';
 import { newRowTrigger } from './lib/triggers/new-row';
 
-export const oracleDatabase = createPiece({
+export const oracleDatabase = createConnector({
   displayName: 'Oracle Database',
   description: 'Enterprise-grade relational database',
   auth: oracleDbAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/oracle-database.png',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   authors: ['Prabhukiran161', 'onyedikachi-david', 'sanket-a11y'],
   actions: [
     insertRowAction,

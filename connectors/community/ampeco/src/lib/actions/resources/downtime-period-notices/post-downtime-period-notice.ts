@@ -16,7 +16,7 @@ export const postDowntimePeriodNoticeAction = createAction({
   displayName: 'Resources - Downtime Period Notices - Post Downtime Period Notice',
   description: 'Create Downtime Period Notice.',
   audience: 'both',
-  aiMetadata: { description: 'Create a new downtime period notice of a given type (downtime or exempt) with a notice value and optional description. Use to register a new notice; to change an existing one use the patch action. Not idempotent — each call creates a new notice.', idempotent: false },
+  usageHints: { description: 'Create a new downtime period notice of a given type (downtime or exempt) with a notice value and optional description. Use to register a new notice; to change an existing one use the patch action. Not idempotent — each call creates a new notice.', idempotent: false },
   props: {
         
   type: Property.StaticDropdown({

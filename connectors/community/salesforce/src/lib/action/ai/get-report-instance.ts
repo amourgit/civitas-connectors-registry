@@ -13,7 +13,7 @@ export const getReportInstance = createAction({
 	displayName: 'Get Report Instance',
 	description: 'Check an async report run and get its rows when it is done.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the status of a report run started with Run Report Async (New, Running, Success or Error) and, once the status is Success, its flat rows keyed by column label. Call it again later while the status is New or Running. Read-only; safe to retry.',
 		idempotent: true,

@@ -65,7 +65,7 @@ export const profileAddedToListOrSegmentTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Profile Added to List/Segment',
   description: 'Triggers when a profile is added to a specific list or segment.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a profile joins a chosen Klaviyo list or segment, polling by the profile join timestamp. The monitored target is configurable as either a specific list or a specific segment, so each event represents one profile newly added to that particular group.',
   },
   props,
@@ -104,7 +104,7 @@ export const profileAddedToListOrSegmentTrigger = createTrigger({
     return await pollingHelper.test(polling, context);
   },
   async onEnable(context) {
-    if (!context.isRepublish) {
+    if (!context.isResubscribe) {
       await klaviyoApi.clearPollCursor(context.store);
     }
     await pollingHelper.onEnable(polling, context);

@@ -50,7 +50,7 @@ export const odooCreateInvoice = createAction({
   displayName: 'Create Invoice',
   description: 'Create a draft customer invoice, vendor bill or credit note in Odoo.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a draft Odoo invoice (account.move): customer invoice (default), vendor bill or credit note, for a partner with up to 200 lines (product ID/reference and/or description, quantity, unit price, optional tax IDs). Post it with odoo_post_invoice. Needs Invoicing. Not idempotent: each call creates a new draft. If read_back_error is set, the record was created but could not be read back: do not create it again; read it with odoo_get_records using the returned id.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const findChannelAction = createAction({
 	displayName: 'Find Channel',
 	description: 'Finds a channel in a team by its exact name.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Searches the channels of a Microsoft Teams team (by team ID) for ones whose display name exactly matches the given name. Use to resolve a channel name to its ID before posting or reading. Idempotent read-only lookup; match is exact, not a substring search.',
 		idempotent: true,
 	},

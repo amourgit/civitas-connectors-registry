@@ -11,7 +11,7 @@ export const listHostsAction = createAction({
   displayName: 'List or Search Hosts',
   description: 'Lists hosts (devices) enrolled in Fleet, or searches them by hostname, serial number, UUID, IP address or end-user email.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List Fleet hosts, or search them: the search text matches hostname, serial number, UUID, IP address or end-user email (partial matches work). Optional filters: status and fleet (a fleet ID; 0 = hosts with no fleet). Returns each host\'s numeric id and core details; to act on a host, pass that id to Get Host, Run Script, Lock Host or Unlock Host as id:<n> (for example id:42). Read-only and safe to retry.',
     idempotent: true,

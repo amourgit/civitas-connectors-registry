@@ -13,7 +13,7 @@ export const createVendorAction = createAction({
   displayName: 'Create Vendor',
   description: 'Creates a new vendor contact in Sage Accounting.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new vendor contact in Sage Accounting. Use when you need to add a vendor that does not already exist; for changing an existing vendor use Update Contact instead. Each call creates a new vendor, so retries duplicate.',
     idempotent: false,

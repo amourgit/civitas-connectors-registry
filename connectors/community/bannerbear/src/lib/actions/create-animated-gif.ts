@@ -12,7 +12,7 @@ export const createAnimatedGifAction = createAction({
   displayName: 'Create Animated GIF',
   description: 'Render an animated GIF from frames (V2 API keys only).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Render an animated GIF from a Bannerbear template where each frame is its own list of layer modifications. Only works with V2 API keys. Each call starts a new render and uses credits.',
     idempotent: false,

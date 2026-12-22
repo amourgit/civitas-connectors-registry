@@ -58,7 +58,7 @@ export const newRowTrigger = createTrigger({
   displayName: 'New Row',
   description:
     'Fires for each row whose created-at time is newer than the last check.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per row whose chosen "created at" timestamp is later than the newest one already seen, oldest first, up to 1000 rows per poll (all rows sharing one exact timestamp are sent together, up to 10,000) (the rest follow on the next poll). Rows with an empty timestamp, or inserted with a timestamp older than the last seen one, never fire.',
   },
@@ -83,7 +83,7 @@ export const newRowTrigger = createTrigger({
   },
   async onEnable(context) {
     if (
-      context.isRepublish &&
+      context.isResubscribe &&
       (await context.store.get(ROW_CURSOR_STORE_KEY))
     ) {
       return;

@@ -14,7 +14,7 @@ export const updateLeadByIdAction = createAction({
   displayName: 'Update Lead by ID',
   description: 'Update one lead by its numeric ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates one lead by numeric lead ID (from Search Leads): sets the fields you give, blanks the ones listed in clear_fields, leaves the rest unchanged, and returns the updated lead. leads_list_ids takes numeric IDs from List Leads Lists. Re-sending the same values gives the same result. Uses no credits.',
     idempotent: true,

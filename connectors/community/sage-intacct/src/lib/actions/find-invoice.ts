@@ -15,7 +15,7 @@ export const findInvoiceAction = createAction({
   description: 'Find AR invoices by invoice number or customer.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Sage Intacct AR invoices. search_by is "invoice_number" (exact invoice number) or "customer_id" (exact customer ID, returning that customer\'s invoices). Returns found, count and up to 100 records with key, invoice number, state, dates, customer, totals and created/modified timestamps. Use the key with Update Invoice. Read-only.',
     idempotent: true,

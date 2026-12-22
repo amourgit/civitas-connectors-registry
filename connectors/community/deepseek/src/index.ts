@@ -1,12 +1,11 @@
-import { createPiece, PieceCategory } from "@civitas/connector-sdk";
+import { createConnector, ConnectorCategory } from "@civitas/connector-sdk";
 import { askDeepseek } from "./lib/actions/ask-deepseek";
 import { deepseekAuth } from './lib/auth';
 
-export const deepseek = createPiece({
+export const deepseek = createConnector({
   displayName: "DeepSeek",
   auth: deepseekAuth,
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
-  minimumSupportedRelease: '0.88.2',
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   logoUrl: "https://cdn.activepieces.com/pieces/deepseek.png",
   authors: ["PFernandez98"],
   actions: [askDeepseek],

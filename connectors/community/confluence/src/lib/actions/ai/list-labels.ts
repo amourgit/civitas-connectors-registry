@@ -13,7 +13,7 @@ export const listLabelsAction = createAction({
 	description: 'Lists the labels used on the site.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists labels on the Confluence site with their IDs, optionally filtered by prefix. Use Get Label to look one up by name, and the label ID with List Pages for Label. Pass nextCursor back as Cursor for the next page.',
 		idempotent: true,

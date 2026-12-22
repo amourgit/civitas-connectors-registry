@@ -13,7 +13,7 @@ export const getAppOnSpaceByUrlLabelAction = createAction({
   description: 'Gets the app with a given URL label in a workspace.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Podio app by its URL label (the segment after "apps/" in its link) within a known workspace, returning its configuration and fields. Without a space id use Get App by Labels. The space id comes from List Organizations or Get Space.',
     idempotent: true,

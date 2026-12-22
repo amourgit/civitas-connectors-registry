@@ -1,5 +1,5 @@
 import { PGlite } from '@electric-sql/pglite';
-import { AppConnectionType, createMockPollingTriggerContext, FilesService, TriggerStrategy } from '@civitas/connector-sdk';
+import { CredentialType, createMockPollingTriggerContext, FilesService, TriggerStrategy } from '@civitas/connector-sdk';
 import type { OrderDirection } from '../../src/lib/new-row-poller';
 import type { newRow } from '../../src/lib/triggers/new-row';
 
@@ -74,7 +74,7 @@ function storeValue({ data, key }: { data: Map<string, string>; key: string }): 
   return raw === undefined ? undefined : JSON.parse(raw);
 }
 
-function hookContext({ store, table, schema, orderBy, direction, isRepublish, host, port }: Target): NewRowContext {
+function hookContext({ store, table, schema, orderBy, direction, isResubscribe, host, port }: Target): NewRowContext {
   return {
     ...createMockPollingTriggerContext<NewRowProps>({
       propsValue: {
@@ -85,12 +85,12 @@ function hookContext({ store, table, schema, orderBy, direction, isRepublish, ho
       },
     }),
     auth: {
-      type: AppConnectionType.CUSTOM_AUTH,
+      type: CredentialType.CUSTOM_AUTH,
       props: { host: host ?? 'db', port: port ?? 5432, user: 'u', password: 'p', database: 'd', enable_ssl: false, reject_unauthorized: false, certificate: undefined },
     },
     store,
     files: unusedFiles,
-    isRepublish,
+    isResubscribe,
   };
 }
 
@@ -142,7 +142,7 @@ export type Target = {
   schema?: string;
   orderBy?: string;
   direction?: OrderDirection;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
   host?: string;
   port?: number;
 };

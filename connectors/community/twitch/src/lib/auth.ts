@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const twitchAuth = PieceAuth.OAuth2({
+export const twitchAuth = ConnectorAuth.OAuth2({
   description: `
 To get your credentials, follow these steps:
 

@@ -11,7 +11,7 @@ export const findVendorAction = createAction({
 	displayName: 'Find Vendor',
 	description: 'Search for a vendor in QuickBooks by display name, email address, or account number.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Look up a single QuickBooks vendor by exact display name, email address, or account number (external ID), returning the first match. Use to resolve a vendor to its full record (including its Id) before referencing it elsewhere; the match is exact, not fuzzy. Read-only and idempotent.',
 		idempotent: true,
 	},

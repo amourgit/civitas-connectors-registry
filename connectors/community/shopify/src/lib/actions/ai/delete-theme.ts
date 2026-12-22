@@ -10,7 +10,7 @@ export const shopifyAiDeleteTheme = createAction({
   displayName: 'Delete Theme',
   description: 'Permanently delete an unpublished theme.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one theme with all its files and customizations. Shopify may refuse to delete the live (MAIN) theme (not yet confirmed on a store), so never try it: check the role with get_theme first. Cannot be undone; a repeat call fails because the theme is gone. Shopify documents that modifying themes needs the write_themes access scope AND an exemption granted by Shopify; without the exemption the call is refused with an access error, so report that instead of retrying.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const deleteTaskCommentAction = createAction({
 	description: 'Deletes a comment from a task.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a comment by its id (from ticktick_list_task_comments or ticktick_add_task_comment). Confirm the target before calling.',
 		idempotent: true,

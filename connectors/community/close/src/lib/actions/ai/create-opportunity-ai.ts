@@ -34,7 +34,7 @@ const createOpportunityAi = createAction({
   displayName: 'Create Opportunity',
   description: 'Create an opportunity (deal) on a lead.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a Close opportunity (deal) on an existing lead (lead_...). Value is a whole number of cents, e.g. 340000 for 3,400.00. Status ID (stat_...) comes from List Pipelines; when omitted Close uses the first active status. Each call creates a new opportunity.',
     idempotent: false,
   },

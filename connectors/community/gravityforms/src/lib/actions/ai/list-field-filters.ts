@@ -13,7 +13,7 @@ export const listFieldFiltersAction = createAction({
   description: 'Lists the keys, operators and values a form\'s entries can be filtered by.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every filter key a form supports (field ids, entry properties and meta), with the operators and choice values each accepts. Use it to build Field Filters for List Entries and Get Form Results. Form ids come from List Forms.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const getUserByEmailAction = createAction({
   description: 'Gets a user by email address.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one user\'s profile, including the user ID other actions take, from their exact email address. Fails when the server hides emails from the connected user; Search Users matches part of an email.',
     idempotent: true,

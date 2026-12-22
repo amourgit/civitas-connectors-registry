@@ -17,7 +17,7 @@ export const moveCard = createAction({
   description: 'Move a Trello card to a different list.',
   audience: 'ai',
   outputSchema: moveCardActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves a Trello card to a different list (the high-intent single-purpose alternative to Update Card). Obtain card_id from Search Cards and the destination list_id from List Lists. Moving to the list it is already in converges to the same state, so it is idempotent.',
     idempotent: true,

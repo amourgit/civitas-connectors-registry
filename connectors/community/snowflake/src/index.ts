@@ -1,7 +1,7 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { runMultipleQueries } from './lib/actions/run-multiple-queries';
 import { runQuery } from './lib/actions/run-query';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { insertRowAction } from './lib/actions/insert-row';
 import { updateRowAction } from './lib/actions/update-row';
 import { deleteRowAction } from './lib/actions/delete-row';
@@ -51,14 +51,13 @@ import { newViewTrigger } from './lib/triggers/new-view';
 import { newRowTrigger } from './lib/triggers/new-row';
 import { newOrUpdatedRowTrigger } from './lib/triggers/new-or-updated-row';
 
-export const snowflake = createPiece({
+export const snowflake = createConnector({
   displayName: 'Snowflake',
   description: 'Data warehouse built for the cloud',
 
   auth: snowflakeAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/snowflake.png',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   authors: [
     'AdamSelene',
     'abuaboud',

@@ -29,7 +29,7 @@ export const sendPrompt = createAction({
   classification: 'READ',
   displayName: 'Ask Bedrock',
   description: 'Send a text prompt to an Amazon Bedrock model.',
-  aiMetadata: { description: 'Sends a text prompt to a foundation model on Amazon Bedrock via the Converse API and returns the generated text, with optional system prompt, temperature, top-p, max-tokens, and stop sequences; leave Conversation Memory ID empty for a stateless one-off question or set one to persist message history across runs, and optionally attach a single file either uploaded directly or referenced by S3 bucket and key. This is the general-purpose text entry point for Bedrock - prefer Generate Content from Image for a one-off vision question, Generate Image to produce a picture, or Generate Embeddings for vectors. Requires a model id enabled in the connected AWS region. Not idempotent: each call bills a fresh non-deterministic completion and appends to the stored history whenever a memory key is set.', idempotent: false },
+  usageHints: { description: 'Sends a text prompt to a foundation model on Amazon Bedrock via the Converse API and returns the generated text, with optional system prompt, temperature, top-p, max-tokens, and stop sequences; leave Conversation Memory ID empty for a stateless one-off question or set one to persist message history across runs, and optionally attach a single file either uploaded directly or referenced by S3 bucket and key. This is the general-purpose text entry point for Bedrock - prefer Generate Content from Image for a one-off vision question, Generate Image to produce a picture, or Generate Embeddings for vectors. Requires a model id enabled in the connected AWS region. Not idempotent: each call bills a fresh non-deterministic completion and appends to the stored history whenever a memory key is set.', idempotent: false },
   props: {
     model: Property.Dropdown({
       displayName: 'Model',
@@ -152,7 +152,7 @@ export const sendPrompt = createAction({
     let messageHistory: Message[] = [];
     if (memoryKey) {
       messageHistory =
-        (await store.get<Message[]>(memoryKey, StoreScope.PROJECT)) ?? [];
+        (await store.get<Message[]>(memoryKey, StoreScope.SHARED)) ?? [];
     }
 
     const userContent: ContentBlock[] = [{ text: prompt }];
@@ -191,7 +191,7 @@ export const sendPrompt = createAction({
       }
 
       if (memoryKey) {
-        await store.put(memoryKey, messageHistory, StoreScope.PROJECT);
+        await store.put(memoryKey, messageHistory, StoreScope.SHARED);
       }
 
       return extractConverseTextResponse(response);

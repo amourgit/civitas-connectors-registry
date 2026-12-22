@@ -14,7 +14,7 @@ export const generateSummaryReportAction = createAction({
 	description: 'Totals tracked time in a period, grouped.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns total tracked time and amounts in a period, grouped by up to three levels (project, client, user, task, tag, date...), optionally filtered by project, user, client, tag or billable. Use it for "how much time did we spend on X".',
 		idempotent: true,

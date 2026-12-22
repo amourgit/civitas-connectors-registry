@@ -7,9 +7,9 @@ import { SecretTextProperty } from "./secret-text-property";
 import { PropertyType } from "../input/property-type";
 import { OAuth2Property, OAuth2Props } from "./oauth2-prop";
 import { isNil } from "@civitas/connector-utils";
-import { AppConnectionType } from "@civitas/connector-types";
+import { CredentialType } from "@civitas/connector-types";
 
-export const PieceAuthProperty = z.union([
+export const ConnectorAuthProperty = z.union([
   BasicAuthProperty,
   CustomAuthProperty,
   OIDCProperty,
@@ -18,7 +18,7 @@ export const PieceAuthProperty = z.union([
 ])
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type PieceAuthProperty = BasicAuthProperty | CustomAuthProperty<any> | OIDCProperty<any> | OAuth2Property<any> | SecretTextProperty<boolean>;
+export type ConnectorAuthProperty = BasicAuthProperty | CustomAuthProperty<any> | OIDCProperty<any> | OAuth2Property<any> | SecretTextProperty<boolean>;
 
 type AuthProperties<T> = Omit<Properties<T>, 'displayName'> & {
   displayName?: string;
@@ -30,7 +30,7 @@ type Properties<T> = Omit<
 >;
 
 export const DEFAULT_CONNECTION_DISPLAY_NAME = 'Connection';
-export const PieceAuth = {
+export const ConnectorAuth = {
   SecretText<R extends boolean>(
     request: Properties<SecretTextProperty<R>>
   ): R extends true ? SecretTextProperty<true> : SecretTextProperty<false> {
@@ -86,28 +86,26 @@ export const PieceAuth = {
   },
 };
 
-export type ExtractPieceAuthPropertyTypeForMethods<T extends PieceAuthProperty | PieceAuthProperty[] | undefined> = T extends PieceAuthProperty[] ? T[number] : T extends undefined ? undefined : T;
+export type ExtractConnectorAuthPropertyTypeForMethods<T extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined> = T extends ConnectorAuthProperty[] ? T[number] : T extends undefined ? undefined : T;
 
-export function getAuthPropertyForValue({ authValueType, pieceAuth }: GetAuthPropertyForValue) {
-  if (!Array.isArray(pieceAuth) || isNil(pieceAuth)) {
-    return pieceAuth;
+export function getAuthPropertyForValue({ authValueType, connectorAuth }: GetAuthPropertyForValue) {
+  if (!Array.isArray(connectorAuth) || isNil(connectorAuth)) {
+    return connectorAuth;
   }
 
-  return pieceAuth.find(auth => authConnectionTypeToPropertyType[authValueType] === auth.type) ?? pieceAuth.at(0);
+  return connectorAuth.find(auth => authConnectionTypeToPropertyType[authValueType] === auth.type) ?? connectorAuth.at(0);
 }
 
 type GetAuthPropertyForValue = {
-  authValueType: AppConnectionType
-  pieceAuth: PieceAuthProperty | PieceAuthProperty[] | undefined
+  authValueType: CredentialType
+  connectorAuth: ConnectorAuthProperty | ConnectorAuthProperty[] | undefined
 }
 
-const authConnectionTypeToPropertyType: Record<AppConnectionType, PropertyType | undefined> = {
-  [AppConnectionType.OAUTH2]: PropertyType.OAUTH2,
-  [AppConnectionType.CLOUD_OAUTH2]: PropertyType.OAUTH2,
-  [AppConnectionType.PLATFORM_OAUTH2]: PropertyType.OAUTH2,
-  [AppConnectionType.BASIC_AUTH]: PropertyType.BASIC_AUTH,
-  [AppConnectionType.CUSTOM_AUTH]: PropertyType.CUSTOM_AUTH,
-  [AppConnectionType.OIDC]: PropertyType.OIDC,
-  [AppConnectionType.SECRET_TEXT]: PropertyType.SECRET_TEXT,
-  [AppConnectionType.NO_AUTH]: undefined,
+const authConnectionTypeToPropertyType: Record<CredentialType, PropertyType | undefined> = {
+  [CredentialType.OAUTH2]: PropertyType.OAUTH2,
+  [CredentialType.BASIC_AUTH]: PropertyType.BASIC_AUTH,
+  [CredentialType.CUSTOM_AUTH]: PropertyType.CUSTOM_AUTH,
+  [CredentialType.OIDC]: PropertyType.OIDC,
+  [CredentialType.SECRET_TEXT]: PropertyType.SECRET_TEXT,
+  [CredentialType.NO_AUTH]: undefined,
 }

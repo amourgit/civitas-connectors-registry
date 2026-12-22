@@ -11,7 +11,7 @@ export const listFieldsAction = createAction({
 	displayName: 'List Fields',
 	description: 'List the subscriber fields in the account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List MailerLite subscriber fields (default and custom) with their IDs, keys and types. The key is what goes into a subscriber\'s fields object. Optionally filter by keyword or type. Page-paginated. Read-only.',
 		idempotent: true,

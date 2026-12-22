@@ -14,7 +14,7 @@ export const searchAction = createAction({
   displayName: 'Search',
   description: 'Full-text search across Discourse topics, posts, users and categories.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Full-text search of a Discourse forum. The query supports Discourse search syntax such as @username, #category-slug, tags:name, status:open, in:title, after:2026-01-01 and order:latest. Returns matching topics, post blurbs, users and categories, 50 posts per page starting at page 1. Read-only.',
     idempotent: true,

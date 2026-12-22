@@ -13,7 +13,7 @@ export const getOwnRatingAction = createAction({
   description: 'Gets the connected user\'s rating of one type on an object.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the rating value the connected user gave a Podio object for one rating type. For another user use Get Rating. Podio marks this endpoint deprecated.',
     idempotent: true,

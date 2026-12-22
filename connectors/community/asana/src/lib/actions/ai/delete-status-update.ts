@@ -11,7 +11,7 @@ export const asanaDeleteStatusUpdateAction = createAction({
   displayName: 'Delete Status Update',
   description: 'Delete a status update from an Asana project, portfolio or goal.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one status update. Irreversible; repeating the call on the same update fails.',
     idempotent: false,

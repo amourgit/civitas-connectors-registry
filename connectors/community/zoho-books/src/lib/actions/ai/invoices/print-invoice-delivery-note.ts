@@ -14,7 +14,7 @@ export const printInvoiceDeliveryNoteAction = createAction({
   description: 'Exports the delivery note of a Zoho Books invoice as a PDF file.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Exports the delivery note of one invoice as a PDF file and returns the file. Use Get Invoice Delivery Notes for several invoices at once.',
     idempotent: true,

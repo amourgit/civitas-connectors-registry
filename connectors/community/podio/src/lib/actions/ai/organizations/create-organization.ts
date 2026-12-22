@@ -14,7 +14,7 @@ export const createOrganizationAction = createAction({
   description: 'Creates a new Podio organization.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a whole new Podio organization with the connected user in it; use Create Space to add a workspace to an existing organization instead. There is no action to delete an organization, so it stays once created. The logo file id comes from Upload File.',
     idempotent: false,

@@ -14,7 +14,7 @@ export const addSectionWebPartAction = createAction({
   description: 'Adds a web part to a horizontal section column on a SharePoint site page.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a text or standard web part to one column of a horizontal section on a SharePoint site page, at the end or at a given index. List Section Columns returns the column IDs; changes stay in draft until Publish Page.',
     idempotent: false,

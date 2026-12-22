@@ -17,7 +17,7 @@ export const shopifyAiActivateInventoryAtLocation = createAction({
   displayName: 'Stock Item at Location',
   description: 'Start tracking an inventory item at a location, optionally with a starting quantity.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts stocking one inventory item at one location (creates its inventory level there), optionally with a starting available quantity. Activating an item that is already stocked there leaves it stocked. Generate your own idempotency_key (for example a UUID) on the first call and pass the same key on every retry; the key used is returned and is included in any error message. Undo with deactivate_inventory_at_location.',
     idempotent: true,

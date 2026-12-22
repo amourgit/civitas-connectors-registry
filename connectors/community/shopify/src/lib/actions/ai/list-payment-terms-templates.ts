@@ -15,7 +15,7 @@ export const shopifyAiListPaymentTermsTemplates = createAction({
   displayName: 'List Payment Terms Templates',
   description: 'List the payment terms Shopify offers (due on receipt, net 30, fixed date…).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the payment terms templates Shopify offers for orders and draft orders that are paid later: due on receipt, due on fulfillment, net terms (for example Net 30 with due_in_days 30) and a fixed date. Each has an id, name, translated name, description, due_in_days and type. Optionally only one type. Returns the full list in one call (no paging). Needs the read_payment_terms access scope (not stated on the query page; to be confirmed). Read-only.',
     idempotent: true,

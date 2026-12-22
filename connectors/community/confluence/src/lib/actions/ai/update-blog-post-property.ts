@@ -13,7 +13,7 @@ export const updateBlogPostPropertyAction = createAction({
 	description: 'Replaces the value of a content property on a blog post.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Replaces the JSON value of an existing content property on a Confluence blog post, saving it as the next version; the key is kept unless you set a new one. Get the property ID from List Blog Post Properties. Idempotent: setting the same value again leaves it unchanged.',
 		idempotent: true,

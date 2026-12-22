@@ -11,7 +11,7 @@ export const getEventTypeAvailabilityAction = createAction({
   displayName: 'Get Event Type Availability',
   description: 'Gets the availability schedule of an event type.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get the weekly availability schedule of one Calendly event type: timezone and rules (per weekday or per date, each with from/to intervals). Call this before Update Event Type Availability, because an update replaces every rule. Read-only.',
     idempotent: true,

@@ -17,7 +17,7 @@ export const addTextToDatastoreAction = createAction({
   description: 'Adds a block of text as a new datasource in a datastore.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds plain text as a new datasource in a specific Chaindesk (Askli) datastore so agents and datastore search can use it. Returns the datasource with its ID and sync status; ingestion is asynchronous, so check it with Get Datasource. Not idempotent: each call creates another datasource.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const updateCallMetadataAction = createAction({
   displayName: 'Update Call Metadata',
   description: 'Replaces the metadata or data storage setting of a call.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the metadata object and/or the data storage setting of one existing call (for example to tag it with a CRM ID). Metadata is replaced as a whole. Safe to retry with the same values.',
     idempotent: true,

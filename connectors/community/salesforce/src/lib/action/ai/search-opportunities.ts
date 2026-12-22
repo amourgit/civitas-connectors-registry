@@ -10,7 +10,7 @@ export const searchOpportunities = createAction({
 	displayName: 'Search Opportunities',
 	description: 'Find opportunities by name, account, stage, status, close date or amount.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Finds Salesforce Opportunities matching all the filters you give (name contains, account id, exact stage, closed / won yes-no, close date range in YYYY-MM-DD, minimum amount), newest-modified first; with no filters it lists recent opportunities. Use it to get an opportunity id before Update Opportunity or Add Opportunity Product, or to review a pipeline. Returns at most 200 rows (default 50). Read-only; safe to retry.',
 		idempotent: true,

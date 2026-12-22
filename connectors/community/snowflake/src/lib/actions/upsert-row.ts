@@ -21,7 +21,7 @@ export const upsertRowAction = createAction({
   description:
     'Insert a row, or update it if its Match Column value already exists.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'MERGE-based create-or-update on a table and match column picked from dropdowns. Human-only; agents use Upsert Row by Key. Repeating the call with the same values converges to the same row.',
     idempotent: true,

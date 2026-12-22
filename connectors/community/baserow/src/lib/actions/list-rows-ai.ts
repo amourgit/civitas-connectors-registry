@@ -12,7 +12,7 @@ export const listRowsAiAction = createAction({
   displayName: 'List Rows',
   description: 'Lists rows from a table with optional search, sorting, filters and view.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of rows from a Baserow table, optionally narrowed by free-text search, structured filters (AND/OR over field names), a view, and a field selection. Use to browse or query many rows; for one row by ID use Get Row, or for an exact single-field match use Find Row. Page size is at most 200 — follow `next` by incrementing Page. Read-only and idempotent.',
     idempotent: true,

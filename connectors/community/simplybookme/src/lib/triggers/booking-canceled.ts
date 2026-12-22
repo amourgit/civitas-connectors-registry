@@ -7,7 +7,7 @@ export const bookingCanceled = createTrigger({
   classification: 'READ',
   displayName: 'Booking Cancellation',
   description: 'Triggers when a booking is canceled in SimplyBook.me',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an existing booking is canceled in SimplyBook.me (the platform webhook with notification_type "cancel"). Represents an appointment that has been called off, by either the client or an admin.',
   },
   type: TriggerStrategy.WEBHOOK,

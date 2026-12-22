@@ -11,7 +11,7 @@ export const apifyGetActorInputSchema = createAction({
   description: 'Retrieves the input schema (fields, types, required, enums) of an Actor\'s default build.',
   audience: 'ai',
   outputSchema: getActorInputSchemaActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Get the raw input schema of an Actor\'s default build — field names, types, required flags, enums and prefill defaults. Use this before Run Actor to build a correct input JSON body and avoid HTTP 400 errors from guessed field names. Resolve the actor ID with Find Actor first. Read-only and idempotent.',
     idempotent: true,

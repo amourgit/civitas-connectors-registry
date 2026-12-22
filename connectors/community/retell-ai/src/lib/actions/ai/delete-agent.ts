@@ -12,7 +12,7 @@ export const deleteAgentAction = createAction({
   displayName: 'Delete Agent',
   description: 'Deletes a voice agent and all its versions.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a voice agent with all its versions; numbers bound to it stop answering with it. Cannot be undone. An agent that is already gone returns already_deleted=true.',
     idempotent: false,

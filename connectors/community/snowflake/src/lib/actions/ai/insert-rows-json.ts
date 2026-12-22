@@ -15,7 +15,7 @@ export const insertRowsJsonAction = createAction({
   description:
     'Insert up to 500 rows given as an array of objects with the same keys.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Inserts 1–500 rows into a table in one statement; every object must have the same column keys, and object or array values are stored as JSON. All rows are inserted or none. Each call adds the rows again, so a retry duplicates them.',
     idempotent: false,

@@ -4,7 +4,7 @@ import {
   HttpResponse,
   QueryParams,
 } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { googleGeminiAuth } from '../auth';
 
 const nonTextModelMarkers = [
@@ -137,7 +137,7 @@ export const getGeminiEmbeddingModelOptions = async ({
 
 export const defaultLLM = 'gemini-3.5-flash';
 
-type GeminiAuth = AppConnectionValueForAuthProperty<typeof googleGeminiAuth>;
+type GeminiAuth = CredentialValueForAuthProperty<typeof googleGeminiAuth>;
 
 export type GeminiModel = {
   name: string;

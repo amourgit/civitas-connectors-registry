@@ -13,7 +13,7 @@ export const organizationJobPostings = createAction({
   displayName: 'Organization Job Postings',
   description: "Get a company's current job postings.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Retrieve the current job postings for a single company in the Apollo database, useful for spotting hiring activity and growth areas. Requires the Apollo organization ID (obtained from Organization Search). Read-only and idempotent.',
     idempotent: true,
   },
@@ -45,7 +45,7 @@ export const organizationJobPostings = createAction({
     const cacheKey = `_apollo_job_postings_${propsValue.organization_id}`;
 
     if (propsValue.cacheResponse) {
-      const cachedResult = await store.get(cacheKey, StoreScope.PROJECT);
+      const cachedResult = await store.get(cacheKey, StoreScope.SHARED);
       if (cachedResult) {
         return cachedResult;
       }
@@ -65,7 +65,7 @@ export const organizationJobPostings = createAction({
     });
 
     if (propsValue.cacheResponse) {
-      await store.put(cacheKey, result.body.organization_job_postings || [], StoreScope.PROJECT);
+      await store.put(cacheKey, result.body.organization_job_postings || [], StoreScope.SHARED);
     }
 
     return result.body.organization_job_postings || [];

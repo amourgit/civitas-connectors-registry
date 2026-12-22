@@ -118,14 +118,6 @@ export const threadTs = Property.ShortText({
   required: false,
 });
 
-export const mentionOriginFlow = Property.Checkbox({
-  displayName: 'Mention Origin Flow',
-  description: 'Append a link to this flow at the end of the message.',
-  required: false,
-  defaultValue: false,
-  advanced: true,
-});
-
 export const blocks = Property.Json({
   displayName: 'Block Kit Blocks',
   description: 'JSON array of blocks from the Block Kit Builder.',

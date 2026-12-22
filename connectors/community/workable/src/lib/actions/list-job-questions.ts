@@ -14,7 +14,7 @@ export const listJobQuestions = createAction({
   displayName: 'List Job Questions',
   description: 'Lists the application form questions of a job.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'List the application form questions of one Workable job (by shortcode) with key, text, type, whether required and the choices. Read-only.',
     idempotent: true,
   },

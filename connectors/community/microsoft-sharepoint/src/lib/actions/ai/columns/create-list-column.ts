@@ -15,7 +15,7 @@ export const createListColumnAction = createAction({
   description: 'Creates a column in a SharePoint list.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a column of the given type in a SharePoint list, only for that list. Not idempotent: the name must be unique, so a repeat fails.',
     idempotent: false,

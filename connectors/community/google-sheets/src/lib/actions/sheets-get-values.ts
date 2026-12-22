@@ -10,7 +10,7 @@ export const sheetsGetValues = createAction({
 	displayName: 'Read Cell Range',
 	description: 'Read cell values from a worksheet using A1 notation.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads cell values from a worksheet using A1 notation (e.g. A1:D10), returning a 2D array of rows or columns. Use when you have explicit cell coordinates; to look up rows by a column value use sheets_find_rows, and to read by row number use sheets_get_row. The worksheet title must match the tab name exactly. Read-only.',
 		idempotent: true,

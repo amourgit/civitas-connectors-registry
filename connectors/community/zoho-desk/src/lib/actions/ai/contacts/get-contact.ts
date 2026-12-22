@@ -14,7 +14,7 @@ export const zohoDeskGetContactAction = createAction({
 	description: 'Gets a contact by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one contact by ID with all fields, including account, owner and custom fields (`cf`).',
 		idempotent: true,

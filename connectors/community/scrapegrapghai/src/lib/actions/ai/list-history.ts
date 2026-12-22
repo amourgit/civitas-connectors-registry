@@ -12,7 +12,7 @@ export const listHistoryAction = createAction({
 	description: 'Lists past API requests, newest first.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists past requests on the account, newest first, with their params, status and full result. Filter by service or by session ID (partial, case-insensitive). Page through with Page; `pagination.total` is the total match count.',
 		idempotent: true,

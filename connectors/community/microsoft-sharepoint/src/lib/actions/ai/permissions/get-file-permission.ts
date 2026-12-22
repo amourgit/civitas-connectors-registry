@@ -14,7 +14,7 @@ export const getFilePermissionAction = createAction({
   description: 'Gets one sharing permission on a file or folder.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one sharing permission on a file or folder, with its roles, grantees, sharing link and where it is inherited from. List File Permissions returns the permission IDs.',
     idempotent: true,

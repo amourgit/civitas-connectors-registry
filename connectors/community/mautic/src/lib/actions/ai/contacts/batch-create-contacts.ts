@@ -14,7 +14,7 @@ export const mauticBatchCreateContactsAction = createAction({
 	description: 'Creates several Mautic contacts in one request.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates up to 200 contacts in one request. Each record is an object of field values keyed by alias, e.g. {"email": "jane@example.com", "firstname": "Jane"}. Mautic merges records whose unique identifier (email by default) matches an existing contact. Per-record errors are in the response.',
 		idempotent: false,

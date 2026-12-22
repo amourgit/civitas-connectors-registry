@@ -12,7 +12,7 @@ export const listLabels = createAction({
   displayName: 'List Labels',
   description: 'List labels on the connected account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the labels on the connected account, each with its ID, name, color and parent label. Idempotent — a repeated call returns the same list.',
     idempotent: true,

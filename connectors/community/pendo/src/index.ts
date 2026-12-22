@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { pendoAuth } from './lib/auth';
 import { trackEvent } from './lib/actions/track-event';
@@ -7,13 +7,12 @@ import { getVisitor } from './lib/actions/get-visitor';
 import { getAccount } from './lib/actions/get-account';
 import { listGuides } from './lib/actions/list-guides';
 
-export const pendo = createPiece({
+export const pendo = createConnector({
   displayName: 'Pendo',
   description: 'Product analytics and digital adoption platform',
   auth: pendoAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/pendo.png',
-  categories: [PieceCategory.BUSINESS_INTELLIGENCE],
+  categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   authors: ['Harmatta'],
   actions: [
     trackEvent,

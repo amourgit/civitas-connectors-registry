@@ -9,7 +9,7 @@ export const taskDueTrigger = createTrigger({
 	displayName: 'Task Due',
 	description: 'Fires when a task\'s due date arrives.',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when the due date of a Taskade task arrives, with the task ID and text, its project and workspace, assignees and start/end date. Deliveries are signature-checked. Taskade sends no delivery ID, so a delivery Taskade resends can run the flow again. Needs a Taskade Pro plan.',
 	},

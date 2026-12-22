@@ -10,7 +10,7 @@ export const personRemoved = createTrigger({
   classification: 'READ',
   displayName: 'Person Removed',
   description: 'Fires when a person is removed from your Folk workspace.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a person (contact) is deleted from the connected Folk workspace, optionally scoped to a single group. The event payload carries the deleted person ID along with a snapshot of their name and emails. Deliveries are signature-checked and retried deliveries are de-duplicated.',
   },
   props: {

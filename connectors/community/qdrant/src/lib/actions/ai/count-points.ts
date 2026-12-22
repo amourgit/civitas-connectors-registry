@@ -13,7 +13,7 @@ export const countPointsAction = createAction({
 	description: 'Counts the points in a collection.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Count the points in a collection, optionally only those matching a payload filter.',
 		idempotent: true,

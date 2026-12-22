@@ -11,7 +11,7 @@ export const runFunctionAction = createAction({
   description: 'Runs a custom or built-in SurrealDB function with arguments.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Calls a function by name with positional arguments and returns its result: a custom function defined in the database ("fn::name"; Get Database Info lists them with their arguments) or a built-in one such as "string::uppercase" or "time::now". Arguments keep their JSON types. Not idempotent in general: a custom function may write data.',
     idempotent: false,
   },

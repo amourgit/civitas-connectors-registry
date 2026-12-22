@@ -11,7 +11,7 @@ export const listActivitiesAction = createAction({
   displayName: 'List Activities',
   description: 'Searches the Fleet activity feed (audit log), newest first.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search the Fleet audit activity feed newest first, filtered by activity types, a date window (start_date and end_date as ISO 8601 dates or date-times, for example 2026-12-01 or 2026-12-01T00:00:00Z; a date-only end_date covers that whole day) or text (actor name/email). Use it to answer who did what and when, or to find a script execution ID. Read-only and safe to retry.',
     idempotent: true,

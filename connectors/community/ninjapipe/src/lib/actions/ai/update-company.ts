@@ -13,7 +13,7 @@ export const aiUpdateCompany = createAction({
   displayName: 'Update Company',
   description: 'Updates a company.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Change fields of an existing NinjaPipe company by company_id. Only the fields you give change; list field names in clear_fields to empty them. Custom fields are merged into the existing ones. Repeating the same call gives the same result.',
     idempotent: true,

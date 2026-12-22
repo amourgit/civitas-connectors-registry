@@ -10,7 +10,7 @@ export const retrieveAComment = createAction({
   displayName: 'Retrieve a comment',
   description: 'Retrieve a specific comment on a key in your Lokalise project',
   audience: 'both',
-  aiMetadata: { description: 'Fetch a single comment on a translation key, identified by project ID, key ID, and comment ID. Use to read one comment\'s text and metadata. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Fetch a single comment on a translation key, identified by project ID, key ID, and comment ID. Use to read one comment\'s text and metadata. Read-only and idempotent.', idempotent: true },
   props: {
     projectId: projectDropdown,
     keyId: keyIdProp,

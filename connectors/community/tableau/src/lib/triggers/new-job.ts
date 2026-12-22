@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy, Property, PiecePropValueSchema, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, Property, ConnectorPropValueSchema, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { tableauAuth } from '../auth';
 import { getAuthToken, buildTableauUrl, getTableauHeaders } from '../common';
@@ -10,7 +10,7 @@ function ensureString(body: any): string {
   return String(body);
 }
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof tableauAuth>, { jobType?: string; status?: string }> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof tableauAuth>, { jobType?: string; status?: string }> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ auth, propsValue, lastFetchEpochMS }) => {
     const tableauAuth = auth.props;
@@ -78,7 +78,7 @@ export const newJobTrigger = createTrigger({
   name: 'new_job',
   displayName: 'New Job',
   description: 'Triggers when a job matches the specified criteria',
-  aiMetadata: {
+  usageHints: {
     description: 'Polls the Tableau site\'s background jobs and fires for each newly created job, optionally narrowed by Job Type (e.g. refresh extracts, run flow) and Status (e.g. Success, Failed, InProgress); leaving a filter empty matches all values for it. Use to watch for new or completed background jobs.',
   },
   auth: tableauAuth,

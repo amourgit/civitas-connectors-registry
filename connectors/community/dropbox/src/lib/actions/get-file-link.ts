@@ -13,7 +13,7 @@ export const dropboxGetFileLink = createAction({
   classification: 'READ',
   description: 'Get a download link that expires after 4 hours',
   audience: 'both',
-  aiMetadata: { description: 'Returns a temporary, directly downloadable URL for the file at the given Dropbox path. Use when an agent needs a shareable or fetchable link to file contents rather than downloading the bytes into the flow. Read-only lookup; safe to repeat, though the returned URL is short-lived.', idempotent: true },
+  usageHints: { description: 'Returns a temporary, directly downloadable URL for the file at the given Dropbox path. Use when an agent needs a shareable or fetchable link to file contents rather than downloading the bytes into the flow. Read-only lookup; safe to repeat, though the returned URL is short-lived.', idempotent: true },
   displayName: 'Get Temporary File Link',
   outputSchema: getFileLinkOutputSchema,
   props: {

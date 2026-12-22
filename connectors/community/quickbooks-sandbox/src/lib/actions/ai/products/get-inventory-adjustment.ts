@@ -12,7 +12,7 @@ export const getInventoryAdjustmentAction = createAction({
 	description: 'Gets one inventory adjustment by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one inventory adjustment with its account, item lines and SyncToken. Needs QuickBooks Plus or Advanced (US) with inventory tracking on. Get the id from Create Inventory Adjustment or Run Query ("SELECT * FROM InventoryAdjustment").',
 		idempotent: true,

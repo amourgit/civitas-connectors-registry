@@ -14,7 +14,7 @@ export const createDealAiAction = createAction({
 	displayName: 'Create Deal',
 	description: 'Creates a deal.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a deal in a pipeline or stage, with a value in the given currency, linked to a contact, an account or both (one is required). Get pipeline and stage IDs from List Deal Pipelines and List Deal Stages, owner IDs from List Users. Pipelines that do not auto-assign owners reject a deal without an owner (422), so set Owner User ID when unsure. Each call creates a deal, so do not repeat it; use Update Deal to change one.',
 		idempotent: false,

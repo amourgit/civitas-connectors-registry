@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { kapsoAuth, KAPSO_BASE_URL } from './lib/common';
 import { sendTextMessage } from './lib/actions/send-text-message';
@@ -19,13 +19,12 @@ import { sendTemplate } from './lib/actions/send-template';
 import { newMessage } from './lib/triggers/new-message';
 import { messageStatusUpdate } from './lib/triggers/message-status-update';
 
-export const kapso = createPiece({
+export const kapso = createConnector({
   displayName: 'Kapso',
   description: 'Send and receive WhatsApp messages, media, templates, and more using the Kapso WhatsApp API.',
   auth: kapsoAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/kapso.png',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   authors: ['onyedikachi-david'],
   actions: [
     sendTextMessage,

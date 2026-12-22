@@ -14,7 +14,7 @@ export const getItemAction = createAction({
   description: 'Gets one Podio item with its field values, comments, files and tags.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Podio item by item id: its field values, title, app, revisions, comments, files, tags and link. The item id comes from Filter Items, Find Referenceable Items or Create Item; use Get Item by App Item ID or Get Item by External ID when only those ids are known.',
     idempotent: true,

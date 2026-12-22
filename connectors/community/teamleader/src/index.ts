@@ -1,7 +1,7 @@
 
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { teamleaderAuth } from './lib/common/auth';
 import { createContact } from './lib/actions/create-contact';
 import { updateContact } from './lib/actions/update-contact';
@@ -21,11 +21,10 @@ import { newDeal } from './lib/triggers/new-deal';
 import { dealAccepted } from './lib/triggers/deal-accepted';
 import { newInvoice } from './lib/triggers/new-invoice';
 
-export const teamleader = createPiece({
+export const teamleader = createConnector({
     displayName: 'Teamleader',
-    minimumSupportedRelease: '0.36.1',
     logoUrl: 'https://cdn.activepieces.com/pieces/teamleader.png',
-    categories: [PieceCategory.SALES_AND_CRM, PieceCategory.BUSINESS_INTELLIGENCE],
+    categories: [ConnectorCategory.SALES_AND_CRM, ConnectorCategory.BUSINESS_INTELLIGENCE],
     authors: ['owuzo','onyedikachi-david'],
     auth: teamleaderAuth,
     actions: [

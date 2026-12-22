@@ -13,7 +13,7 @@ export const cloudinaryListResourcesByExternalIds = createAction({
   description: 'Fetches assets by the external IDs assigned to them.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches up to 100 assets by external ID, the caller-assigned identifier set on an asset (for example by a DAM or PIM sync). Use when the caller only knows its own IDs, not Cloudinary public IDs or asset IDs.',
     idempotent: true,

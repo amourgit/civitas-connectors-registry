@@ -12,7 +12,7 @@ export const addTaskCommentAction = createAction({
 	description: 'Adds a comment to a task.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a comment to a task by projectId and taskId and returns it with its id. Not idempotent: calling twice adds the comment twice.',
 		idempotent: false,

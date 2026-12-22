@@ -14,7 +14,7 @@ export const getFormResultsAction = createAction({
   description: 'Gets aggregated Quiz, Poll or Survey results for a form.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets aggregated results of a Quiz, Polls or Survey form: per-field choice totals with their labels, over all entries or the ones matching Field Filters. Needs the Quiz, Polls or Survey add-on. Form ids come from List Forms.',
     idempotent: true,

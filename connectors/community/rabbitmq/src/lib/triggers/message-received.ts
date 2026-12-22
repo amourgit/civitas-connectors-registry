@@ -45,7 +45,7 @@ export const messageReceived = createTrigger({
   classification: 'READ',
   displayName: 'Message Received',
   description: 'Triggers when a message is received on a RabbitMQ queue',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires for each message on a configured RabbitMQ queue. Each poll pulls up to the configured maximum and acknowledges (removes) the messages it emits. Each output is the message body itself: JSON bodies are emitted as the parsed object, other bodies as a text string. Testing the trigger only peeks: messages are put back on the queue.',
   },

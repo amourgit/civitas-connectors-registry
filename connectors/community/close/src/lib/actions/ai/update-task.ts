@@ -12,7 +12,7 @@ const updateTask = createAction({
   displayName: 'Update Task',
   description: 'Change, reassign or complete a task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates a Close task (task_...). Only the fields you pass change: text, assignee (user_...), due date (YYYY-MM-DD or ISO 8601 date-time) and complete (true or false). Use complete=true to mark it done. Repeating the same update gives the same result.',
     idempotent: true,
   },

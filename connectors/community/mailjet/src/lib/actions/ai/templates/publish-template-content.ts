@@ -13,7 +13,7 @@ export const mailjetPublishTemplateContentAction = createAction({
 	description: 'Publishes the latest draft content of a template.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Publishes the latest draft content of a template so Send Email uses it. Republishing the same draft changes nothing.',
 		idempotent: true,

@@ -14,7 +14,7 @@ export const flowluOpportunityCreate = createAction({
   displayName: 'Create Opportunity',
   description: 'Creates a CRM opportunity (deal) in Flowlu.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one Flowlu sales opportunity (deal) with a name and optional amount, pipeline and stage, source, assignee, dates and free-text contact fields, then links it to a CRM organization and/or contact when organization_id or contact_id is given. Link failures are reported in link_errors without failing the step. Not idempotent: each call creates a new opportunity.',
     idempotent: false,

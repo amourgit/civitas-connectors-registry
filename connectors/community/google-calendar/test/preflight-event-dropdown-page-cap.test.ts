@@ -1,12 +1,12 @@
 import { HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getEventsForDropdown } from '../src/lib/common/helper';
 import { googleCalendarCommon } from '../src/lib/common';
 
 afterEach(() => vi.restoreAllMocks());
 
-const auth = Reflect.apply(() => ({ type: AppConnectionType.OAUTH2, access_token: 'token-123', data: {} }), undefined, []);
+const auth = Reflect.apply(() => ({ type: CredentialType.OAUTH2, access_token: 'token-123', data: {} }), undefined, []);
 
 describe('Preflight: event dropdown page cap and partial results', () => {
   it('reads at most 10 pages even when Google keeps returning tiny pages', async () => {

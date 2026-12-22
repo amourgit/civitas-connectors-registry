@@ -12,7 +12,7 @@ export const deleteSubscriptionAction = createAction({
 	displayName: 'Delete Subscription',
 	description: 'Permanently deletes a subscription from a Beehiiv publication.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a subscription from a beehiiv publication by publication and subscription ID. This is not an unsubscribe: the record is removed. Running it again fails with not found.',
 		idempotent: false,

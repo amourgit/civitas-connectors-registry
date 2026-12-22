@@ -13,7 +13,7 @@ export const listBlogPostAttachmentsAction = createAction({
 	description: 'Lists the attachments of a blog post.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the attachments of a Confluence blog post, optionally filtered by filename or media type. Use the attachment ID with Get Attachment or Download Attachment. Pass nextCursor back as Cursor for the next page.',
 		idempotent: true,

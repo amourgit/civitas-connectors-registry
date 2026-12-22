@@ -13,7 +13,7 @@ export const getSpaceAction = createAction({
   description: 'Gets one workspace by id.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one workspace: name, url, privacy, auto-join and announcement settings, and the user\'s role and rights in it. The space id comes from List Organization Spaces, List Organizations or Get Top Spaces.',
     idempotent: true,

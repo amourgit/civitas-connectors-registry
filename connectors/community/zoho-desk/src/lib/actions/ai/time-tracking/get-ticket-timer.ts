@@ -14,7 +14,7 @@ export const zohoDeskGetTicketTimerAction = createAction({
 	description: "Gets the connected agent's timer on a ticket.",
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Gets the state (running, paused, stopped) and elapsed time of the connected agent's timer on one ticket.",
 		idempotent: true,

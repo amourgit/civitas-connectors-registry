@@ -12,7 +12,7 @@ export const listTaxAgenciesAction = createAction({
 	description: 'Lists tax agencies, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists tax agencies (the authorities sales tax is paid to), with an optional QuickBooks query filter (e.g. "DisplayName LIKE \'%State%\'") and sort. Use it to find the TaxAgencyId for Create Tax Code. Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

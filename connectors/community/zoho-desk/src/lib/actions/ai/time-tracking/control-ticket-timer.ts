@@ -14,7 +14,7 @@ export const zohoDeskControlTicketTimerAction = createAction({
 	description: 'Starts, pauses, resumes or stops the timer on a ticket.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Starts, pauses, resumes or stops the connected agent's timer on one ticket; stopping it logs a time entry. Not idempotent: the result depends on the timer's current state.",
 		idempotent: false,

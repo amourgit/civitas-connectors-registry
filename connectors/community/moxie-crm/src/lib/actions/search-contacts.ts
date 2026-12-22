@@ -11,7 +11,7 @@ export const moxieSearchContactsAction = createAction({
   displayName: 'Search Contacts',
   description: 'Find contacts by first name, last name or email, or look one up by id.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Moxie contacts whose first name, last name or email contains the query, or returns the one contact with an exact Contact ID; leave both empty to list every active contact. Each contact carries its clientId (resolve the client with Search Clients by id). Read-only and idempotent.',
     idempotent: true,

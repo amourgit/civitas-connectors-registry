@@ -15,7 +15,7 @@ export const getSiteColumnAction = createAction({
   description: 'Gets one column of a SharePoint site.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the definition of one column of a SharePoint site: its name, type and settings. List Site Columns returns the column IDs.',
     idempotent: true,

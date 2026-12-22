@@ -13,7 +13,7 @@ export const getCardQueryMetadataAction = createAction({
   description: 'Get the tables, fields and databases a saved question uses.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the databases, tables and fields (with types) behind a question (card). Use it to learn column names and IDs before editing the query or building filters.',
     idempotent: true,

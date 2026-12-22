@@ -16,7 +16,7 @@ export const newFollowerOnAccount = createTrigger({
   classification: 'READ',
   displayName: 'New Follower on Account',
   description: 'Triggers when someone new follows your Bluesky account',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new account follows the authenticated Bluesky account; each event represents one new follower and carries that follower\'s profile details. An account that unfollows and follows again does not fire twice.',
   },
@@ -60,14 +60,14 @@ export const newFollowerOnAccount = createTrigger({
           store: context.store,
           storeKey: STORE_KEY,
           fetchPage: followersPage({ agent }),
-          isRepublish: context.isRepublish,
+          isResubscribe: context.isResubscribe,
           seenCap: FOLLOWER_SEEN_CAP,
           seedPages: FOLLOWER_SEED_PAGES,
         }),
     });
   },
   async onDisable(context) {
-    await blueskyPolling.onDisable({ store: context.store, storeKey: STORE_KEY, isRepublish: context.isRepublish });
+    await blueskyPolling.onDisable({ store: context.store, storeKey: STORE_KEY, isResubscribe: context.isResubscribe });
   },
   async run(context) {
     return blueskyClient.withBluesky({

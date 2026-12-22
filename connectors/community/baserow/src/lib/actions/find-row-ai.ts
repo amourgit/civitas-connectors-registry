@@ -12,7 +12,7 @@ export const findRowAiAction = createAction({
   displayName: 'Find Row',
   description: 'Finds the first row whose field equals a value.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the first row in a Baserow table whose named field exactly equals a value, plus the total match count. Use to resolve a row ID from a known key such as an email or external ID; for partial-text or multi-condition queries use List Rows. Read-only and idempotent.',
     idempotent: true,

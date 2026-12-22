@@ -14,7 +14,7 @@ export const findDealAction = createAction({
 	displayName: 'Find Deal',
 	description: 'Finds up to 200 deals matching one or two property values.',
 	audience: 'both',
-	aiMetadata: { description: 'Search HubSpot deals by one or two property/value pairs (matched with equality) and return the matching deals. Read-only and repeatable. Use this to look up an existing deal before updating or associating it; pick a create action instead when no matching deal should exist.', idempotent: true },
+	usageHints: { description: 'Search HubSpot deals by one or two property/value pairs (matched with equality) and return the matching deals. Read-only and repeatable. Use this to look up an existing deal before updating or associating it; pick a create action instead when no matching deal should exist.', idempotent: true },
 	outputSchema: dealSearchOutputSchema,
 	propertyGroups: [
 		{

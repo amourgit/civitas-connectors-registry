@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { countAction } from './lib/actions/count-subscriber';
 import { createCampaignAction } from './lib/actions/create-campaign';
 import { deleteAction } from './lib/actions/delete-subscriber';
@@ -12,13 +12,12 @@ import { unsubscribeAction } from './lib/actions/unsubscribe';
 import { unsubscribeMultipleAction } from './lib/actions/unsubscribe-multiple';
 import { sendyAuth } from './lib/auth';
 
-export const sendy = createPiece({
+export const sendy = createConnector({
   displayName: 'Sendy',
   description: 'Self-hosted email marketing software',
   auth: sendyAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/sendy.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ["joeworkman","kishanprmr","abuaboud","Talaljaber"],
   actions: [
     countAction,

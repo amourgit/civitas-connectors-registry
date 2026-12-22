@@ -57,8 +57,8 @@ function createStore() {
     }
 }
 
-function createContext({ propsValue, isRepublish, store }: { propsValue: Record<string, unknown>, isRepublish?: boolean, store: ReturnType<typeof createStore> }) {
-    return { auth: { type: 'SECRET_TEXT', secret_text: 'token' }, propsValue, store, isRepublish, files: { write: async () => 'url' }, setSchedule: () => undefined }
+function createContext({ propsValue, isResubscribe, store }: { propsValue: Record<string, unknown>, isResubscribe?: boolean, store: ReturnType<typeof createStore> }) {
+    return { auth: { type: 'SECRET_TEXT', secret_text: 'token' }, propsValue, store, isResubscribe, files: { write: async () => 'url' }, setSchedule: () => undefined }
 }
 
 function ids(items: unknown[]): string[] {
@@ -88,7 +88,7 @@ describe('Front event triggers across several polls', () => {
         expect(ids(await trigger.run(createContext({ propsValue: {}, store })))).toEqual(['a'])
         expect(await trigger.run(createContext({ propsValue: {}, store }))).toEqual([])
         addEvent({ id: 'b' })
-        await trigger.onEnable(createContext({ propsValue: {}, store, isRepublish: true }))
+        await trigger.onEnable(createContext({ propsValue: {}, store, isResubscribe: true }))
         expect(ids(await trigger.run(createContext({ propsValue: {}, store })))).toEqual(['b'])
     })
 
@@ -172,15 +172,15 @@ describe('Front event triggers across several polls', () => {
         const trigger: PollingTrigger = newComment
         await trigger.onEnable(createContext({ propsValue: { conversation_id: 'cnv_a' }, store }))
         addEvent({ id: 'a1', type: 'comment', conversation: 'cnv_a' })
-        await trigger.onEnable(createContext({ propsValue: { conversation_id: 'cnv_a' }, store, isRepublish: true }))
+        await trigger.onEnable(createContext({ propsValue: { conversation_id: 'cnv_a' }, store, isResubscribe: true }))
         expect(ids(await trigger.run(createContext({ propsValue: { conversation_id: 'cnv_a' }, store })))).toEqual(['a1'])
         addEvent({ id: 'b_old', type: 'comment', conversation: 'cnv_b' })
-        await trigger.onEnable(createContext({ propsValue: { conversation_id: 'cnv_b' }, store, isRepublish: false }))
+        await trigger.onEnable(createContext({ propsValue: { conversation_id: 'cnv_b' }, store, isResubscribe: false }))
         addEvent({ id: 'b_new', type: 'comment', conversation: 'cnv_b' })
         expect(ids(await trigger.run(createContext({ propsValue: { conversation_id: 'cnv_b' }, store })))).toEqual(['b_new'])
     })
 
-    it('a flow off and on (isRepublish undefined) re-baselines from the newest event and replays nothing from the off period', async () => {
+    it('a flow off and on (isResubscribe undefined) re-baselines from the newest event and replays nothing from the off period', async () => {
         const store = createStore()
         const trigger: PollingTrigger & { onDisable: (ctx: unknown) => Promise<unknown> } = newInboundMessage
         await trigger.onEnable(createContext({ propsValue: {}, store }))
@@ -194,24 +194,24 @@ describe('Front event triggers across several polls', () => {
         expect(ids(await trigger.run(createContext({ propsValue: {}, store })))).toEqual(['after_on'])
     })
 
-    it('a republish with changed trigger input (isRepublish false) re-baselines and replays nothing', async () => {
+    it('a republish with changed trigger input (isResubscribe false) re-baselines and replays nothing', async () => {
         const store = createStore()
         const trigger: PollingTrigger & { onDisable: (ctx: unknown) => Promise<unknown> } = newInboundMessage
         await trigger.onEnable(createContext({ propsValue: {}, store }))
         addEvent({ id: 'during_republish' })
-        await trigger.onDisable(createContext({ propsValue: {}, store, isRepublish: false }))
-        await trigger.onEnable(createContext({ propsValue: {}, store, isRepublish: false }))
+        await trigger.onDisable(createContext({ propsValue: {}, store, isResubscribe: false }))
+        await trigger.onEnable(createContext({ propsValue: {}, store, isResubscribe: false }))
         addEvent({ id: 'after_republish' })
         expect(ids(await trigger.run(createContext({ propsValue: {}, store })))).toEqual(['after_republish'])
     })
 
-    it('a republish with the same settings (isRepublish true) keeps the cursor and its state survives onDisable', async () => {
+    it('a republish with the same settings (isResubscribe true) keeps the cursor and its state survives onDisable', async () => {
         const store = createStore()
         const trigger: PollingTrigger & { onDisable: (ctx: unknown) => Promise<unknown> } = newInboundMessage
         await trigger.onEnable(createContext({ propsValue: {}, store }))
         addEvent({ id: 'during_republish' })
-        await trigger.onDisable(createContext({ propsValue: {}, store, isRepublish: true }))
-        await trigger.onEnable(createContext({ propsValue: {}, store, isRepublish: true }))
+        await trigger.onDisable(createContext({ propsValue: {}, store, isResubscribe: true }))
+        await trigger.onEnable(createContext({ propsValue: {}, store, isResubscribe: true }))
         expect(ids(await trigger.run(createContext({ propsValue: {}, store })))).toEqual(['during_republish'])
     })
 

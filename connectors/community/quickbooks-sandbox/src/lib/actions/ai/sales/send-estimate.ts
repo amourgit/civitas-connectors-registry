@@ -12,7 +12,7 @@ export const sendEstimateAction = createAction({
 	description: 'Emails an estimate to the customer.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Emails one estimate as a PDF, to Send To or, when empty, to the billing email on the estimate. Each call sends another email. Get the id from List Estimates.',
 		idempotent: false,

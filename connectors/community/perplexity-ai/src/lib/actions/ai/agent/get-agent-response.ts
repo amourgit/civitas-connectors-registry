@@ -13,7 +13,7 @@ export const getAgentResponseAction = createAction({
   description: 'Retrieve an Agent API response by its id.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Agent API response once, with its status (queued, in_progress, completed, failed, incomplete or cancelled), output items and usage. Use it to poll a background response from Create Agent Response until the status is terminal; it never waits itself. Responses created with Store "false" are not retrievable.',
     idempotent: true,

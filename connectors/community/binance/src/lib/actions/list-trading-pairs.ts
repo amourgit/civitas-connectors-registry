@@ -13,7 +13,7 @@ export const listTradingPairs = createAction({
   displayName: 'List Trading Pairs',
   description: 'List the Binance pairs open for spot trading right now (status TRADING and spot trading allowed), optionally filtered by base or quote asset.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Binance pairs that are open for spot trading right now (status TRADING and spot trading allowed; pairs only open for margin are left out), optionally only those with a given quote asset (such as USDT) and/or base asset (such as BTC). Use to find the exact symbol to pass to the price, ticker, order book, trade or candle actions; use Get Trading Pair Rules for one pair\'s tick size and minimum order. Returns at most the requested number of pairs (default 100, max 1500) plus the total match count and a truncated flag; narrow with the asset filters when truncated. Read-only and idempotent.',
     idempotent: true,

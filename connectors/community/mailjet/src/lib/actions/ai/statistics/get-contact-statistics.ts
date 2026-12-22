@@ -13,7 +13,7 @@ export const mailjetGetContactStatisticsAction = createAction({
 	description: 'Gets the sending and engagement counts of one contact.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets how many messages one contact was sent, opened, clicked, bounced or marked spam.',
 		idempotent: true,

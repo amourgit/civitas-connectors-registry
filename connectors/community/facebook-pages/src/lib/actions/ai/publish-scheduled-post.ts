@@ -11,7 +11,7 @@ export const publishScheduledPostAction = createAction({
   displayName: 'Publish Scheduled Post',
   description: 'Publishes a scheduled Facebook Page post immediately.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Publish a scheduled or unpublished Facebook Page post right away instead of waiting for its scheduled time. Find scheduled posts with Get Scheduled Posts. Facebook only allows this on posts created through this same app.',
     idempotent: true,

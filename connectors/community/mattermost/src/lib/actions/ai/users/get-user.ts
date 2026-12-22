@@ -13,7 +13,7 @@ export const getUserAction = createAction({
   description: 'Gets a user by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one user\'s profile by ID; pass "me" for the connected account. To look up by username or email use Get User By Username or Get User By Email.',
     idempotent: true,

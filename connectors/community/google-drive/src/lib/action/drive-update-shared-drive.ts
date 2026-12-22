@@ -10,7 +10,7 @@ export const driveUpdateSharedDrive = createAction({
   displayName: 'Update Shared Drive',
   description: 'Rename or update a shared drive by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames or updates a shared drive\'s settings by ID (resolve via drive_list_shared_drives). Use to rename a shared drive; to remove it entirely use drive_delete_shared_drive. Safe to retry — re-applying the same values is a no-op.',
     idempotent: true,

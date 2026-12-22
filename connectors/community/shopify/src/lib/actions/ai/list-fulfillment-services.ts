@@ -15,7 +15,7 @@ export const shopifyAiListFulfillmentServices = createAction({
   displayName: 'List Fulfillment Services',
   description: 'List the fulfillment services installed on the store.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the store\'s fulfillment services (third-party warehouses, gift card and manual services) with handle, name, type, callback URL, whether they manage inventory or support tracking, and the location each one uses. Returns the full list in one call (no paging). Needs the read_fulfillments access scope. Read-only.',
     idempotent: true,

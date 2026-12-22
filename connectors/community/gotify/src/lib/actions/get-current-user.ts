@@ -11,7 +11,7 @@ export const getCurrentUser = createAction({
   displayName: 'Get Current User',
   description: 'Get the Gotify user of the Client Token.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the Gotify user that owns the connection\'s Client Token (id, name, admin flag). Needs the Client Token. Read-only.',
     idempotent: true,
   },

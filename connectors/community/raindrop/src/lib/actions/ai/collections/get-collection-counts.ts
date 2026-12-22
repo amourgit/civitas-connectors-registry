@@ -13,7 +13,7 @@ export const raindropGetCollectionCountsAction = createAction({
   description: 'Gets bookmark counts for the system collections (All, Unsorted, Trash).',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the bookmark count of each system collection (0 = all bookmarks, -1 = Unsorted, -99 = Trash) plus the number of duplicate and broken bookmarks. For a user collection's count use Get Collection.",
     idempotent: true,

@@ -12,7 +12,7 @@ export const getLeadConversionStatusAction = createAction({
 	displayName: 'Get Lead Conversion Status',
 	description: 'Checks the status of a lead-to-deal conversion.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads the current status of a conversion started by Convert Lead to Deal: not_started, running, completed, failed or rejected. When completed, deal_id holds the new deal (read it with Get Deal). Makes one check per call; call again after a short wait while running. Read-only and safe to retry.',
 		idempotent: true,

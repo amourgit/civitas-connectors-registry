@@ -13,7 +13,7 @@ export const outlookListChildMailFoldersAction = createAction({
 	displayName: 'List Child Mail Folders',
 	description: 'Lists the sub-folders of one mail folder.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the direct sub-folders of a given mail folder, including hidden ones, so nested hierarchies can be walked one level at a time. Use List Mail Folders for the top level; a child folder ID works anywhere a folder ID is accepted. Read-only and safe to retry.',
 		idempotent: true,

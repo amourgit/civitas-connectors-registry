@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { twentyAuth } from './lib/auth';
 import { twentyClient } from './lib/common/client';
@@ -15,13 +15,12 @@ import { newCompanyTrigger } from './lib/triggers/new-company';
 
 export { twentyAuth };
 
-export const twenty = createPiece({
+export const twenty = createConnector({
   displayName: 'Twenty',
   description: 'Open-source CRM platform.',
   auth: twentyAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/twenty.png',
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   authors: ['Akash5908'],
   actions: [
     createContactAction,

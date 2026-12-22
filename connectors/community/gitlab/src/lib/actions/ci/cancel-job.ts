@@ -12,7 +12,7 @@ export const cancelJobAction = createAction({
   description: 'Cancels a running or pending CI/CD job.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Cancels one running or pending GitLab CI/CD job; it stops and cannot be resumed (a retry is a new job run). Cancelling a finished job changes nothing. Use Cancel Pipeline to stop every job of a pipeline.',
     idempotent: true,
   },

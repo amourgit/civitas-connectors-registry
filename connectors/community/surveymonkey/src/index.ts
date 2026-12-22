@@ -1,11 +1,11 @@
 import {
-  createPiece,
+  createConnector,
   OAuth2PropertyValue,
-  PieceAuth,
+  ConnectorAuth,
 } from '@civitas/connector-sdk';
 
 import { createCustomApiCallAction, httpClient, HttpMethod } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { newResponse } from './lib/triggers/new-response';
 
 const smAuthDescription = `
@@ -18,7 +18,7 @@ To connect SurveyMonkey, create your own app:
 A new app starts as a draft that only your own SurveyMonkey account can connect, for 90 days. To keep using it, deploy it as **Private** (needs a paid plan) or **Public** (needs SurveyMonkey review).
 `;
 
-export const smAuth = PieceAuth.OAuth2({
+export const smAuth = ConnectorAuth.OAuth2({
   description: smAuthDescription,
   authUrl: 'https://api.surveymonkey.com/oauth/authorize',
   tokenUrl: 'https://api.surveymonkey.com/oauth/token',
@@ -48,13 +48,12 @@ export const smAuth = PieceAuth.OAuth2({
   },
 });
 
-export const surveymonkey = createPiece({
+export const surveymonkey = createConnector({
   displayName: 'SurveyMonkey',
   description: 'Receive survey responses from SurveyMonkey',
   auth: smAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/surveymonkey.png',
-  categories: [PieceCategory.FORMS_AND_SURVEYS],
+  categories: [ConnectorCategory.FORMS_AND_SURVEYS],
   authors: ["kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
   actions: [
     createCustomApiCallAction({

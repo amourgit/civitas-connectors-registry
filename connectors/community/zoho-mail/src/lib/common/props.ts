@@ -1,5 +1,5 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PiecePropValueSchema, Property } from '@civitas/connector-sdk';
+import { ConnectorPropValueSchema, Property } from '@civitas/connector-sdk';
 import { zohoMailApiCall } from '.';
 import { zohoMailAuth } from './auth';
 
@@ -24,7 +24,7 @@ export const accountId = (params: DropdownParams) =>
 					disabled: true,
 				};
 			}
-			const authValue = auth as PiecePropValueSchema<typeof zohoMailAuth>;
+			const authValue = auth as ConnectorPropValueSchema<typeof zohoMailAuth>;
 
 			const response = await zohoMailApiCall<{
 				data: { accountId: string; displayName: string }[];
@@ -72,7 +72,7 @@ export const folderId = (params: DropdownParams) =>
 				};
 			}
 
-			const authValue = auth as PiecePropValueSchema<typeof zohoMailAuth>;
+			const authValue = auth as ConnectorPropValueSchema<typeof zohoMailAuth>;
 
 			const response = await zohoMailApiCall<{
 				data: { folderId: string; path: string }[];
@@ -127,7 +127,7 @@ export const messageId = (params: DropdownParams) =>
 				};
 			}
 
-			const authValue = auth as PiecePropValueSchema<typeof zohoMailAuth>;
+			const authValue = auth as ConnectorPropValueSchema<typeof zohoMailAuth>;
 
 			const response = await zohoMailApiCall<{
 				data: { messageId: string; subject: string; fromAddress?: string }[];
@@ -179,7 +179,7 @@ export const fromAddress = (params: DropdownParams) =>
 					disabled: true,
 				};
 			}
-			const authValue = auth as PiecePropValueSchema<typeof zohoMailAuth>;
+			const authValue = auth as ConnectorPropValueSchema<typeof zohoMailAuth>;
 
 			const response = await zohoMailApiCall<{
 				data: { sendMailDetails: { fromAddress: string }[] };

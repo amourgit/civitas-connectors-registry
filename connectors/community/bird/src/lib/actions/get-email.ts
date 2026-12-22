@@ -12,7 +12,7 @@ export const getEmailAction = createAction({
   description: "Get an email's status and details.",
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Get a message's current status and details by its ID. Use the message ID returned by the matching send action to read its current delivery status. This is a read-only request; accepted and delivered are different states.",
     idempotent: true,

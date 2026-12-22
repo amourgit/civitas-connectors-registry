@@ -11,7 +11,7 @@ export const deleteAppUser = createAction({
 	displayName: 'Delete App User',
 	description: 'Deletes a user from a Softr app.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a user from a published Softr app. Needs the app domain and user email. This cannot be undone; to only block login, use Deactivate App User. A second call fails with not found.',
 		idempotent: false,

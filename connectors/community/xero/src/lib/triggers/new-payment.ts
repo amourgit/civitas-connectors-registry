@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   MarkdownVariant,
   Property,
   StaticPropsValue,
@@ -71,7 +71,7 @@ const triggerProps = {
 
 type PaymentProps = StaticPropsValue<typeof triggerProps>;
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof xeroAuth>, PaymentProps> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof xeroAuth>, PaymentProps> = {
   strategy: DedupeStrategy.TIMEBASED,
   async items({ auth, propsValue, lastFetchEpochMS }) {
     const records = await xeroPolling.fetchUpdated({
@@ -89,7 +89,7 @@ export const xeroNewPayment = createTrigger({
   classification: 'READ',
   displayName: 'New Payment',
   description: 'Fires once for each payment recorded or changed after turn-on.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per payment the first time it is seen after the trigger is enabled, optionally filtered by payment type (received on sales invoices or paid on bills), status, invoice, reference or date range. Xero records have no creation time, so a payment recorded before enabling but edited afterwards also fires once. Each item is one full payment with its invoice and bank account.',
   },
@@ -115,7 +115,7 @@ export const xeroNewPayment = createTrigger({
   outputSchema: xeroOutputSchemas.payment,
   sampleData: xeroSamples.payment,
   async onEnable(context) {
-    await xeroPolling.keepStateOnRepublish({ store: context.store, isRepublish: context.isRepublish, propsValue: context.propsValue });
+    await xeroPolling.keepStateOnRepublish({ store: context.store, isResubscribe: context.isResubscribe, propsValue: context.propsValue });
     await pollingHelper.onEnable(polling, context);
   },
   async onDisable(context) {

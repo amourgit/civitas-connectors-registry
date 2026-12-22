@@ -15,7 +15,7 @@ export const notionAppendToPage = createAction({
   description:
     'Appends new block content (parsed from markdown) to the end of a page or block.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Appends new block content (parsed from markdown) to the end of a page or block. Use to add to a page without altering existing content; to replace a specific block's text use notion_update_block. Each call appends again, so retries duplicate the content. Notion caps each text block at 2000 chars.",
     idempotent: false,

@@ -14,7 +14,7 @@ export const createIndexAction = createAction({
   description: 'Create an index on a collection.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates an index on one or more fields of a collection and returns its name. Repeating the call with the same keys and options is a no-op; the same keys with different options fail. A unique index fails if existing documents already hold duplicate values.',
     idempotent: true,
   },

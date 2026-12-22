@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { frameCommon } from './lib/common';
 import { triggers } from './lib/triggers';
 
@@ -12,20 +12,19 @@ To get your developer token:
 4. Submit, then copy the token and paste it here.
 `;
 
-export const frameAuth = PieceAuth.SecretText({
+export const frameAuth = ConnectorAuth.SecretText({
   displayName: 'Developer Token',
   description: markdownPropertyDescription,
   required: true,
 });
 
-export const frame = createPiece({
+export const frame = createConnector({
   displayName: 'Frame',
   description: 'Video review and collaboration platform',
 
   auth: frameAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/frameio.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ["kanarelo","kishanprmr","MoShizzle","abuaboud"],
   actions: [
     createCustomApiCallAction({

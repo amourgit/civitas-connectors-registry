@@ -10,7 +10,7 @@ export const refuseRegistrationFolder = createAction({
   displayName: 'Refuser le dossier de formation',
   description: 'Refuse le dossier de formation en indiquant le motif.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Refuses a training registration folder, recording a required refusal reason code and an optional explanatory note. Not idempotent: it advances the folder's lifecycle to a refused state and should be called once. Distinct from canceling a folder, which uses a separate action and reason set.",
     idempotent: false,

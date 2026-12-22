@@ -13,7 +13,7 @@ export const getNotificationAction = createAction({
   description: 'Gets one notification with its context.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Podio notification, grouped with its context (the item, task, status or conversation it is about) the same way Get Notifications groups them. The notification id comes from Get Notifications.',
     idempotent: true,

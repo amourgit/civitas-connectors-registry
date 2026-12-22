@@ -12,7 +12,7 @@ export const airtableCreateTableAction = createAction({
   description: 'Create a new table in an existing base.',
   audience: 'human',
   outputSchema: createTableActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new table in an existing base from a JSON array of field definitions (the first field becomes the primary field), with an optional table description. Use to add a table to a base you already have. Not idempotent — each call creates a new table.',
     idempotent: false,

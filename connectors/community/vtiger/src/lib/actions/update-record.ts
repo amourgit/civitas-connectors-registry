@@ -19,7 +19,7 @@ export const updateRecord = createAction({
   displayName: 'Update Record',
   description: 'Change fields on an existing record.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing Vtiger record, identified by its id within a given module (element type), with the supplied field values using Vtiger revise (only the sent fields change). Idempotent: re-running with the same fields leaves the record in the same state.',
     idempotent: true,

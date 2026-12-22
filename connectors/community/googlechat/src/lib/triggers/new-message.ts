@@ -10,7 +10,7 @@ export const newMessage = createTrigger({
   classification: 'READ',
   displayName: 'New Message',
   description: 'Triggers when a new message is received in Google Chat.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new message is posted in Google Chat, delivered via a Pub/Sub webhook subscription. Scope it to a single space, or leave the space unset to listen across all spaces the app can access.',
   },
   props: {

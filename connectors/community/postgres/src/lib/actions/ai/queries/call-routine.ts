@@ -11,7 +11,7 @@ export const callRoutine = createAction({
   description: 'Calls a function or procedure and returns what it produces.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Calls a user-defined function (SELECT * FROM fn(...)) or procedure (CALL proc(...)) with the given arguments in order and returns the rows it produces: a function\'s result, or a procedure\'s INOUT/OUT values. Routine names and their argument lists come from List Routines. Not idempotent: the routine may change data.',
     idempotent: false,
   },

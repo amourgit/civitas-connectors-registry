@@ -10,7 +10,7 @@ export const getFormAction = createAction({
   displayName: 'Get Form',
   description: 'Gets a form with its questions, logic and settings.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get one Typeform form by ID with its questions (fields, with IDs, refs, types and choices), welcome and thank-you screens, logic, hidden fields, settings, theme and workspace. Use it before Replace Form or Update Choice Options, and to read field IDs for response answers. Read-only.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const sendInvoiceEmailAction = createAction({
   description:
     'Send (or resend) the invoice email to the customer associated with an invoice.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends (or resends) the invoice email to the customer for a given invoice UID. Use to deliver a copy of an invoice. Not idempotent: each call sends another email.',
     idempotent: false,

@@ -11,7 +11,7 @@ export const upsertMemberAi = createAction({
   displayName: 'Upsert Member',
   description: 'Create or update an audience member by email, with optional name, merge fields and tags.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates the member if the email is not in the audience (with status_if_new) or updates name/merge fields if it is; existing status is left alone (use Set Member Status for that). Needs list_id (List Audiences or Resolve Audience). merge_fields_json is a JSON object keyed by merge tag, e.g. {"PHONE":"+1 555"} (tags from List Merge Fields or Resolve Merge Field). Tags are added, never removed. status_if_new "pending" makes Mailchimp send a double opt-in email to new contacts. Idempotent: the same input converges to the same member.',
     idempotent: true,
   },

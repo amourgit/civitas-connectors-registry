@@ -10,7 +10,7 @@ export const todoistRemoveSharedLabelAction = createAction({
   displayName: 'Remove Shared Label',
   description: 'Removes a shared (workspace) label from all tasks in Todoist.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a shared (workspace) label, identified by name, from every active task that uses it. Resolve the exact name with List Shared Labels first. This affects shared labels only; to delete a personal label (and strip it from tasks) use Delete Label. Idempotent: removing a name with no remaining instances succeeds, so retries are safe.',
     idempotent: true,

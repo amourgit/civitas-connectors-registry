@@ -12,7 +12,7 @@ export const getDocumentAction = createAction({
   displayName: 'Get Document',
   description: 'Gets one community document with its Markdown content.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Returns a wiki document's title, link and full Markdown content by ID. Use to read or summarise community knowledge after List Documents. Read-only and idempotent.",
     idempotent: true,
   },

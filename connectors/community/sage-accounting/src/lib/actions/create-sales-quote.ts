@@ -12,7 +12,7 @@ export const createSalesQuoteAction = createAction({
   displayName: 'Create Sales Quote',
   description: 'Creates a new sales quote in Sage Accounting.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new sales quote for a customer, with one or more ledger account lines. Each call creates a new quote, so retries duplicate.',
     idempotent: false,

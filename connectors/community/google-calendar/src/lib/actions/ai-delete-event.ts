@@ -19,7 +19,7 @@ export const aiDeleteEvent = createAction({
   displayName: 'Delete Event',
   description: 'Permanently delete an event from a Google Calendar by its event ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently delete an event from a calendar, identified by calendar and event ID. Use to cancel or remove an existing event; this cannot be undone, so confirm the event ID first. Resolve calendarId via google_calendar_list_calendars and eventId via google_calendar_list_events / google_calendar_search_events_all_calendars. Idempotent: once deleted, re-running leaves the event absent (a repeat call may report it as already gone).',
     idempotent: true,

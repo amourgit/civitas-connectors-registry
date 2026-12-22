@@ -11,7 +11,7 @@ export const deleteImageAction = createAction({
   displayName: 'Delete Image',
   description: 'Marks an AltTextify image as deleted. It can still appear in Get Alt Text and List Images.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one AltTextify image record by asset_id. AltTextify marks the image as deleted (status DELETED); it can still appear in Get Alt Text and List Images. Does not refund credits. Repeating the call on the same ID returns the same result. Fails if no image has this asset_id.',
     idempotent: true,

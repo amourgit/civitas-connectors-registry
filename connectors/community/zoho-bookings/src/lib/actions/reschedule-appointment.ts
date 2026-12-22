@@ -15,7 +15,7 @@ export const rescheduleAppointmentAction = createAction({
   description:
     'Reschedule an appointment to a different time or to a different staff',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Move an existing Zoho Bookings appointment, identified by its booking ID, to a new start time and/or reassign it to a different staff member or group. Supply at least one of new start time, staff, or group. Use the from/to time range only to look up the booking ID to act on. Not idempotent: it mutates the booking each time, though repeating with the same target is effectively a no-op once applied.',
     idempotent: false,

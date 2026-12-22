@@ -1,12 +1,12 @@
 import {
   OAuth2AuthorizationMethod,
-  PieceAuth,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { ringcentralCommon } from './client';
 
-export const ringcentralAuth = PieceAuth.OAuth2({
+export const ringcentralAuth = ConnectorAuth.OAuth2({
   description:
     "In the [RingCentral Developer Console](https://developers.ringcentral.com/), create a REST API app using **OAuth 2.0 (Authorization Code Flow)** for a server/web app. Add the redirect URI shown here to the app, then enable the app scopes you need (for example: SMS, RingOut, Read Messages, Read Call Log, Read Accounts, TeamMessaging, Webhook Subscriptions). Copy the app's Client ID and Client Secret below, and pick the Environment that matches your app.",
   required: true,

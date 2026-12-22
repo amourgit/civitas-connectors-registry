@@ -12,7 +12,7 @@ export const deleteTask = createAction({
   audience: 'ai',
   classification: 'DESTRUCTIVE',
   outputSchema: folkOutputSchemas.deletedTask,
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes one Folk task by ID. To finish a task instead, use Update Task with Status done. A second call fails with not found.',
     idempotent: false,
   },

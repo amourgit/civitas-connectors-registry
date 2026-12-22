@@ -12,7 +12,7 @@ export const cancelOrderAction = createAction({
   displayName: 'Cancel Order',
   description: 'Cancels an order, optionally with a note.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Cancels one Salla order, identified by its internal order ID (2116149737), by moving it to the built-in canceled status, with an optional note in the order history. Use Update Order Status for every other status change. Salla may notify the customer on each call, and a repeat with Restore Stock set to yes may return the quantities to stock again, so do not retry blindly.',
     idempotent: false,

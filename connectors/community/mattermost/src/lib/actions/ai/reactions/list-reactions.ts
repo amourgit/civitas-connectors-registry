@@ -13,7 +13,7 @@ export const listReactionsAction = createAction({
   description: 'Lists the emoji reactions on a post.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns every emoji reaction on a post, one entry per user and emoji, with who reacted and when.',
     idempotent: true,

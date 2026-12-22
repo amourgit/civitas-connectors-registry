@@ -12,7 +12,7 @@ export const redactMessage = createAction({
   displayName: 'Delete (Redact) Message',
   description: 'Redact a message or reaction, removing its content for everyone.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Redacts (deletes) an event in a room: its content is stripped for every member and cannot be restored. Works on messages, edits and reactions. Needs roomId (!...) and eventId ($...); other users\' events need moderator power level. Redacting an already redacted event succeeds and changes nothing.',
     idempotent: true,
@@ -24,14 +24,14 @@ export const redactMessage = createAction({
     reason: Property.ShortText({ displayName: 'Reason', required: false }),
     transactionId: Property.ShortText({ displayName: 'Transaction ID', required: false }),
   },
-  async run({ auth, propsValue, run, step }) {
+  async run({ auth, propsValue, requestId, idempotencyKey }) {
     const roomId = matrixIds.roomId(propsValue.roomId);
     const eventId = matrixIds.eventId(propsValue.eventId);
     const reason = matrixClient.optionalText(propsValue.reason);
     return matrixIds.withTransactionId({
       value: propsValue.transactionId,
-      run,
-      step,
+      run: { id: idempotencyKey ?? requestId },
+      step: { name: "matrix" },
       parts: [roomId, eventId, reason ?? null],
       send: async (txnId) => {
         const body = await matrixClient.request({

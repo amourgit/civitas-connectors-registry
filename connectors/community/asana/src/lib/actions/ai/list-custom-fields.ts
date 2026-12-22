@@ -9,7 +9,7 @@ export const asanaListCustomFieldsAction = createAction({
   displayName: 'List Custom Fields',
   description: 'List the custom field definitions of an Asana workspace (paid Asana plans only).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the custom field definitions of a workspace with type, format and enum options. Use it to find a field gid by name, or to check that a name is free before Create Custom Field. Needs a paid Asana plan; a free workspace gets a paid-plan error. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

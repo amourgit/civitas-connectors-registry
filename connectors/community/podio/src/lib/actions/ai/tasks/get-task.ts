@@ -13,7 +13,7 @@ export const getTaskAction = createAction({
   description: 'Gets one task by its id.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Podio task with its status, text, description, due date, responsible user, reference, labels, files, reminder, recurrence and comments. The task id comes from List Tasks, List Object Tasks or Create Task.',
     idempotent: true,

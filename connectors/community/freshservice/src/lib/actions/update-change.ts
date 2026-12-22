@@ -13,7 +13,7 @@ export const updateChange = createAction({
   description: 'Updates an existing change request in Freshservice.',
   audience: 'human',
   outputSchema: freshserviceSchemas.change,
-  aiMetadata: {
+  usageHints: {
     description: 'Modifies fields on an existing Freshservice change request identified by change id (e.g. subject, status, priority, risk, planned dates, assignment). Use to progress or revise a change; at least one field must be supplied or the call errors. Idempotent — re-sending the same field values leaves the change in the same state.',
     idempotent: true,
   },

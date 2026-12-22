@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod, HttpRequest } from '@civitas/connector-common';
 
-export const weblingAuth = PieceAuth.CustomAuth({
+export const weblingAuth = ConnectorAuth.CustomAuth({
   required: true,
   props: {
     baseUrl: Property.ShortText({
@@ -9,7 +9,7 @@ export const weblingAuth = PieceAuth.CustomAuth({
       required: true,
       defaultValue: 'example.webling.ch',
     }),
-    apikey: PieceAuth.SecretText({
+    apikey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       required: true,
     }),

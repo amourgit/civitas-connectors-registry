@@ -12,7 +12,7 @@ export const newOptIn = createTrigger({
   classification: 'READ',
   displayName: 'New Opt-in',
   description: 'Fires when a contact opts in, including existing contacts',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires each time a contact opts in through a Systeme.io form, delivering the contact with its fields, tags and the source URL of the form. Unlike New Contact it can also fire for contacts that already existed, so use it to react to every form submission.',
   },

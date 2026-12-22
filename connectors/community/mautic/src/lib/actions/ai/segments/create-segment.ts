@@ -13,7 +13,7 @@ export const mauticCreateSegmentAction = createAction({
 	description: 'Creates a Mautic segment.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a segment. Name is required. Add Filters to make it dynamic, or leave them out and add contacts with Add Contact to Segment.',
 		idempotent: false,

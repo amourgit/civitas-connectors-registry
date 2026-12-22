@@ -1,12 +1,12 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import {
-  createPiece,
+  createConnector,
   OAuth2PropertyValue,
-  PieceAuth,
+  ConnectorAuth,
 } from '@civitas/connector-sdk';
 import { baseUrl, getContacts, leadConnectorHeaders } from './lib/common';
 
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { addContactToCampaignAction } from './lib/actions/add-contact-to-campaign';
 import { addContactToWorkflowAction } from './lib/actions/add-contact-to-workflow';
 import { addNoteToContactAction } from './lib/actions/add-note-to-contact';
@@ -42,7 +42,7 @@ const markdownDescription = `
 6. Create a new client key, then copy the **Client ID** and **Client Secret** into this dialog.
 `;
 
-export const leadConnectorAuth = PieceAuth.OAuth2({
+export const leadConnectorAuth = ConnectorAuth.OAuth2({
   authUrl: 'https://marketplace.gohighlevel.com/oauth/chooselocation',
   tokenUrl: 'https://services.leadconnectorhq.com/oauth/token',
   scope: [
@@ -76,13 +76,12 @@ export const leadConnectorAuth = PieceAuth.OAuth2({
   },
 });
 
-export const leadConnector = createPiece({
+export const leadConnector = createConnector({
   displayName: 'LeadConnector',
   description: 'Lead Connector - Go High Level',
   auth: leadConnectorAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/lead-connector.png',
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   authors: ['kishanprmr', 'MoShizzle', 'abuaboud'],
   actions: [
     createContact,

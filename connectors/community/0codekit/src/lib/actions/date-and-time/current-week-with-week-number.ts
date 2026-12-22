@@ -12,7 +12,7 @@ export const currentWeekWithWeekNumberAction = createAction({
     displayName: 'Current Week only with Week Number',
     description: 'Get the first and last day of a calendar week in the current year.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Return the first and last day of a calendar week number in the current year. Use "Current Week with Week Number and Year" to pick a different year. Read-only and safe to retry.',
         idempotent: true,

@@ -160,7 +160,7 @@ export const newOrUpdatedRowTrigger = createTrigger({
   name: 'new-or-updated-row',
   displayName: 'New or Updated Row',
   description: 'Fires when a row is added to, or changed in, a table',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a row appears or changes in a selected SQL Server table, detected by polling and ordering on a chosen column. Order by a created timestamp or an identity id to catch only new rows, or by a last-modified timestamp or rowversion to catch edits as well. Each event carries one row.',
   },
@@ -207,11 +207,11 @@ export const newOrUpdatedRowTrigger = createTrigger({
     }
   },
   async onEnable(context) {
-    const { store, auth, propsValue, isRepublish } = context;
+    const { store, auth, propsValue, isResubscribe } = context;
     const pool = await mssqlCommon.connect({ auth });
     try {
       const plan = await buildPlan({ pool, propsValue });
-      if (isRepublish) {
+      if (isResubscribe) {
         const stored = cursorUtils.reconcile({
           stored: await store.get<Cursor>(CURSOR_KEY),
           plan,

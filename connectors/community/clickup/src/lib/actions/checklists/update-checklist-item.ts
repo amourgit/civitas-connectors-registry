@@ -10,7 +10,7 @@ export const clickupUpdateChecklistItem = createAction({
   classification: 'WRITE',
   description: 'Edit, resolve, or nest a ClickUp checklist item',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update a single ClickUp checklist item: rename it, mark it resolved/unresolved, reassign it, or nest it under another item as a parent. Requires the checklist ID and the checklist item ID. This sets the item to the supplied end state, so repeating the same update is idempotent.',
     idempotent: true,

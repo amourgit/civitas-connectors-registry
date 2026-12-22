@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { BlobServiceClient } from '@azure/storage-blob';
 
-export const azureBlobStorageAuth = PieceAuth.CustomAuth({
+export const azureBlobStorageAuth = ConnectorAuth.CustomAuth({
   displayName: 'Azure Blob Storage Auth',
   description:
     'Authenticate with Azure Blob Storage using Account Name and Account Key',

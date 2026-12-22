@@ -15,7 +15,7 @@ export const shopifyAiListShopPolicies = createAction({
   displayName: 'List Store Policies',
   description: 'List the store\'s legal policies (refund, shipping, privacy, terms).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the store\'s legal policies (refund, shipping, privacy, terms of service, terms of sale, legal notice, subscription, contact information) with their type, title, public URL and full HTML body. Policies the merchant never filled in may be missing from the list. Returns the full list in one call (no paging). Needs the read_legal_policies access scope. Read-only.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const sendAnnouncement = createAction({
   description: 'Send a highlighted announcement to a channel\'s chat where you are broadcaster or moderator. Requires the moderator:manage:announcements scope.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Post a highlighted announcement (max 500 characters) into a Twitch channel\'s chat as the connected account, which must be the broadcaster or a moderator of that channel. broadcaster_id is the numeric channel ID (from Get Users); leave empty for your own channel. color is primary (channel accent), blue, green, orange or purple. Returns success, broadcaster_id and moderator_id. Not idempotent: each call posts a new announcement.',
     idempotent: false,

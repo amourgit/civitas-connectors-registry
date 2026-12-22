@@ -10,7 +10,7 @@ export const modifyTestimonialAction = createAction({
   displayName: 'Modify Testimonial',
   description: 'Approve, unapprove, or update tags on an existing testimonial.',
   audience: 'ai',
-  aiMetadata: { description: 'Updates an existing Senja testimonial by ID — change its approval status (publish/unpublish) and/or add or remove tags. Requires the testimonial ID (resolve via Find Testimonials) plus at least one of approval status, tags to add, or tags to remove, or it fails. Applying the same change again converges to the same state.', idempotent: true },
+  usageHints: { description: 'Updates an existing Senja testimonial by ID — change its approval status (publish/unpublish) and/or add or remove tags. Requires the testimonial ID (resolve via Find Testimonials) plus at least one of approval status, tags to add, or tags to remove, or it fails. Applying the same change again converges to the same state.', idempotent: true },
   outputSchema: testimonialActionOutputSchema,
   props: {
     id: Property.ShortText({

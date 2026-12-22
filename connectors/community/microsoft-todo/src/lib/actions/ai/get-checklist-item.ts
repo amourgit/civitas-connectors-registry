@@ -14,7 +14,7 @@ export const microsoftTodoGetChecklistItemAction = createAction({
   description: 'Get one checklist item of a task.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read one checklist item (step) of a Microsoft To Do task: its text, checked state and dates. Get the checklist item ID from List Checklist Items. Read-only.',
     idempotent: true,

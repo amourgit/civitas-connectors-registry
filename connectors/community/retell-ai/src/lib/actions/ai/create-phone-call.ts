@@ -14,7 +14,7 @@ export const createPhoneCallAction = createAction({
   displayName: 'Create Phone Call',
   description: 'Places an outbound phone call handled by a Retell voice agent.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Places a real outbound phone call from a Retell number to a person, handled by a Retell voice agent. Billed per minute; each run dials again, so never retry blindly. Returns the call ID; use Get Call by ID after it ends to read the outcome and transcript.',
     idempotent: false,

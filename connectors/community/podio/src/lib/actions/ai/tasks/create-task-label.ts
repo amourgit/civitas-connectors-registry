@@ -14,7 +14,7 @@ export const createTaskLabelAction = createAction({
   description: 'Creates a personal task label.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a task label for the connected user and returns its id, for use in Create Task, Update Task and Replace Task Labels. Each call creates a new label; check List Task Labels first to reuse one.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const createThreadAction = createAction({
   displayName: 'Create Thread',
   description: 'Posts a new thread in a posts channel.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Posts a new thread in a posts channel as the API-key admin or another admin, with HTML-subset text; @<user or group ID> mentions notify those people. Use for announcements; get the channel ID from List Channels (type POSTS). Not idempotent: each call posts again.',
     idempotent: false,
   },

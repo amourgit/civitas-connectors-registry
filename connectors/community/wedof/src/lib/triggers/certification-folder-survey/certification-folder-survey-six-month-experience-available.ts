@@ -9,7 +9,7 @@ export const certificationFolderSurveySixMonthExperienceAvailable =
     classification: 'READ',
     displayName: 'Enquête « Situation professionnelle de 6 mois » disponible',
     description: 'Se déclenche quand une enquête de 6 mois est disponible.',
-    aiMetadata: {
+    usageHints: {
       description:
         "Fires when the Wedof six-month professional-situation survey (enquête de situation professionnelle à 6 mois) becomes available for a certification folder, meaning it can now be sent to or answered by the candidate. Emits the certification-folder survey record.",
     },
@@ -71,16 +71,7 @@ export const certificationFolderSurveySixMonthExperienceAvailable =
     },
 
     async onEnable(context) {
-      const flows = await context.flows.list();
-      const flow = flows.data.find(
-        (flow) => flow.id === context.flows.current.id
-      );
-      const name = `<a href="${context.webhookUrl
-        .split('/')
-        .slice(0, 3)
-        .join('/')}/projects/${context.project.id}/flows/${
-        context.flows.current.id
-      }">${flow?.version.displayName}</a>`;
+      const name = `Subscription ${context.subscriptionId}`;
 
       await wedofCommon.handleWebhookSubscription(
         ['certificationFolderSurvey.sixMonthExperienceAvailable'],

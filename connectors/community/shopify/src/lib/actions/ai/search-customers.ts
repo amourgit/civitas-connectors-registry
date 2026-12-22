@@ -20,7 +20,7 @@ export const shopifyAiSearchCustomers = createAction({
   displayName: 'Search Customers',
   description: 'Search customers with Shopify search syntax, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches customers with Shopify search syntax (for example "email:jane@example.com", "phone:+16135551111", "tag:vip" or a plain name) and returns one page of customer profiles. Use get_customer_profile when you already have the id. Paged: pass end_cursor back as the cursor while has_next_page is true. Contact fields may be null on stores without protected customer data access (see redacted_fields).',
     idempotent: true,

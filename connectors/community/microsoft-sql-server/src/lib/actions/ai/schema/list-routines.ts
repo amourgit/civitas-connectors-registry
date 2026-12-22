@@ -11,7 +11,7 @@ export const listRoutines = createAction({
   description: 'Lists stored procedures and functions with their parameters.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the stored procedures and user-defined functions in the connection database, optionally filtered by schema, kind and name pattern: schema, name, kind (PROCEDURE, SCALAR_FUNCTION, TABLE_FUNCTION) and the parameters in order with type and whether each is OUTPUT. Procedures run through Call Procedure; functions are used inside Run Select Query. Read-only.',
     idempotent: true,
   },

@@ -14,7 +14,7 @@ export const mailjetListBouncesAction = createAction({
 	description: 'Lists bounce events.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists bounce events with the message, contact, hard/soft flag and error. Filter by campaign, list or period. Page with Limit and Offset.',
 		idempotent: true,

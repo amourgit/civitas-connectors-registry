@@ -11,7 +11,7 @@ export const createOpportunity = createAction({
     displayName: 'Create Opportunity',
     description: 'Creates an opportunity.',
     audience: 'human',
-    aiMetadata: { description: 'Create a new sales Opportunity; Name, Close Date (YYYY-MM-DD), and Stage are required, with an optional Account link and Amount. Not idempotent — each call creates another Opportunity.', idempotent: false },
+    usageHints: { description: 'Create a new sales Opportunity; Name, Close Date (YYYY-MM-DD), and Stage are required, with an optional Account link and Amount. Not idempotent — each call creates another Opportunity.', idempotent: false },
     outputSchema: sobjectCreateResponseOutputSchema,
     propertyGroups: [
         { key: 'opportunity', display: 'section', label: 'Opportunity', icon: 'tag', props: ['Name', 'AccountId'] },

@@ -12,7 +12,7 @@ export const newTask = createTrigger({
   displayName: 'New Task',
   description: 'Triggers when a task is created, in one project or in any project you can see.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per newly created Nifty task, either in one chosen project or across every project the connection can see; subtasks are only seen when a project is chosen. Polls the task list and remembers the newest creation time, so tasks created while the flow was off are not replayed.',
   },
@@ -39,7 +39,7 @@ export const newTask = createTrigger({
   async onEnable(context) {
     const fp = fingerprintOf({ propsValue: context.propsValue });
     const stored = niftyPolling.readTimeState({ value: await context.store.get<unknown>(CURSOR_KEY), fp });
-    if (context.isRepublish && stored) {
+    if (context.isResubscribe && stored) {
       return;
     }
     await context.store.put(CURSOR_KEY, await seed({ auth: context.auth, propsValue: context.propsValue }));

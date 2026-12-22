@@ -12,7 +12,7 @@ const getAdById = createAction({
   displayName: 'Get Ad by ID',
   description: 'Get detailed information about a specific ad by its public ad library ID. Costs 1 Foreplay credit.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Fetch one Foreplay ad by its public ad library ID (the ad_id field of ads returned by other Foreplay steps, not the internal id) and return the raw ad object. Costs 1 credit.',
     idempotent: true,
   },

@@ -14,7 +14,7 @@ export const zohoDeskListAgentTimeEntriesAction = createAction({
 	description: 'List Agent Time Entries.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: { description: 'Lists the time entries one agent has logged.', idempotent: true },
+	usageHints: { description: 'Lists the time entries one agent has logged.', idempotent: true },
 	props: {
 		orgId: zohoDeskProps.orgId({
 			required: true,

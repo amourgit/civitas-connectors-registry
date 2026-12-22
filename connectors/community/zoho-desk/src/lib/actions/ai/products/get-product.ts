@@ -14,7 +14,7 @@ export const zohoDeskGetProductAction = createAction({
 	description: 'Gets a product by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one product by ID with its code, price, category, departments and custom fields.',
 		idempotent: true,

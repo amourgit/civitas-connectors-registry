@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { ntfyClient, NtfyAuthValue, NtfyMessage } from '../src/lib/common/client';
 
 const decode = (v: unknown) => {
@@ -198,7 +198,7 @@ describe('validateTopicList / baseUrl', () => {
 
   it('trims trailing slashes and refuses non-http URLs', () => {
     const auth = (base_url: string): NtfyAuthValue => ({
-      type: AppConnectionType.CUSTOM_AUTH,
+      type: CredentialType.CUSTOM_AUTH,
       props: { base_url, access_token: undefined },
     });
     expect(ntfyClient.baseUrl(auth(' https://ntfy.example.com/sub/ '))).toBe('https://ntfy.example.com/sub');
@@ -208,7 +208,7 @@ describe('validateTopicList / baseUrl', () => {
 
   it('refuses a query, fragment or credentials that would swallow the API path', () => {
     const auth = (base_url: string): NtfyAuthValue => ({
-      type: AppConnectionType.CUSTOM_AUTH,
+      type: CredentialType.CUSTOM_AUTH,
       props: { base_url, access_token: undefined },
     });
     expect(() => ntfyClient.baseUrl(auth('https://ntfy.example.com/?tenant=a'))).toThrow(/"\?" or "#"/);

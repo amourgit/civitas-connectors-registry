@@ -13,7 +13,7 @@ export const updateTemplate = createAction({
   outputSchema: updateTemplateOutputSchema,
   description: "Update an existing email template's content or metadata",
   audience: 'ai',
-  aiMetadata: { description: 'Updates the name, alias, sender, subject, reply-to, or body of an existing email template, identified by ID or alias. Only supplied fields change. If the template was already published, changes apply as a new unpublished version until Publish Template is called again. Idempotent — re-applying the same values leaves the template unchanged.', idempotent: true },
+  usageHints: { description: 'Updates the name, alias, sender, subject, reply-to, or body of an existing email template, identified by ID or alias. Only supplied fields change. If the template was already published, changes apply as a new unpublished version until Publish Template is called again. Idempotent — re-applying the same values leaves the template unchanged.', idempotent: true },
   props: {
     template_id: resendProps.templateId,
     name: Property.ShortText({ displayName: 'Name', required: false }),

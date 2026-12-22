@@ -10,7 +10,7 @@ export const searchForm = createAction({
   displayName: 'Search form by keyword(s)',
   description: 'Search forms by keyword(s) within the organization',
   audience: 'both',
-  aiMetadata: { description: 'Search an organization\'s VideoAsk forms by keyword matched against form titles, returning up to a configurable limit. Use to resolve a form name to its ID or discover available forms before referencing one. Read-only and idempotent. The search term is required.', idempotent: true },
+  usageHints: { description: 'Search an organization\'s VideoAsk forms by keyword matched against form titles, returning up to a configurable limit. Use to resolve a form name to its ID or discover available forms before referencing one. Read-only and idempotent. The search term is required.', idempotent: true },
   props: {
     organizationId: organizationIdDropdown,
     limit: Property.Number({

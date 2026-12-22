@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { ManychatApiError, manychatClient, manychatUtils } from './common/client';
 
 async function validateApiKey({ apiKey }: { apiKey: string }): Promise<{ valid: true } | { valid: false; error: string }> {
@@ -19,7 +19,7 @@ async function validateApiKey({ apiKey }: { apiKey: string }): Promise<{ valid: 
 	}
 }
 
-export const manychatAuth = PieceAuth.SecretText({
+export const manychatAuth = ConnectorAuth.SecretText({
 	displayName: 'API Key',
 	required: true,
 	description: `The ManyChat API needs a **Pro** plan. To get your API key:

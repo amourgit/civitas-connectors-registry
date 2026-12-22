@@ -15,7 +15,7 @@ export const generateAiCaptions = createAction({
   displayName: 'Generate AI Captions',
   description: 'Generates AI captions for a video.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds AI-generated captions to an existing video on Vadoo and waits (polls up to ~5 minutes) for processing to finish, returning the completed captioned video URL. Requires the source video URL; optional theme and language control caption styling and language. Each call starts a new captioning job, so it is not idempotent.',
     idempotent: false,

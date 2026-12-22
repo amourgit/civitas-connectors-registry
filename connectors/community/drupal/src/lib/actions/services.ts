@@ -17,7 +17,7 @@ export const drupalCallServiceAction = createAction({
   displayName: 'Call Service',
   description: 'Run a service exposed by the Drupal Orchestration module.',
   audience: 'both',
-  aiMetadata: { description: 'Executes a named server-side service (e.g. an ECA/orchestration action) exposed by the Drupal site, passing a dynamic configuration object whose fields are defined by the chosen service. Use to invoke custom Drupal-side logic that has no dedicated action here. The service must be discoverable via the site\'s orchestration endpoint; because it runs arbitrary server logic, treat each call as potentially side-effecting and not idempotent.', idempotent: false },
+  usageHints: { description: 'Executes a named server-side service (e.g. an ECA/orchestration action) exposed by the Drupal site, passing a dynamic configuration object whose fields are defined by the chosen service. Use to invoke custom Drupal-side logic that has no dedicated action here. The service must be discoverable via the site\'s orchestration endpoint; because it runs arbitrary server logic, treat each call as potentially side-effecting and not idempotent.', idempotent: false },
   propertyGroups: [
     { key: 'service', display: 'section', label: 'Service to Run', icon: 'code', props: ['requirements', 'service'] },
     { key: 'settings', display: 'section', label: 'Service Settings', icon: 'sliders', props: ['config'] },

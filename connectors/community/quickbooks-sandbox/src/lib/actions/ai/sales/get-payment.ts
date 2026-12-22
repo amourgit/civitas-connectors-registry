@@ -12,7 +12,7 @@ export const getPaymentAction = createAction({
 	description: 'Gets one payment by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one received payment with its total, unapplied amount, the invoices it is applied to and its SyncToken. Get the id from List Payments or Create Payment.',
 		idempotent: true,

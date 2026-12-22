@@ -62,7 +62,7 @@ export default createTrigger({
   classification: 'READ',
   displayName: 'Playlist Items Changed',
   description: 'Triggers when items are added to, removed from or moved in a playlist.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once when the list of items in the watched playlist changes between polls (items added, removed, or reordered), emitting the full current item list. Works on playlists of up to 10,000 items and fails loudly on larger ones. Development-mode Spotify apps can only watch playlists the user owns or collaborates on.',
   },
   auth: spotifyCommon.authentication,
@@ -102,24 +102,24 @@ export default createTrigger({
       },
     ],
   },
-  onEnable: async ({ store, auth, propsValue, isRepublish }) => {
+  onEnable: async ({ store, auth, propsValue, isResubscribe }) => {
     const playlistId = playlistOf(propsValue.playlist_id);
-    const existing = await store.get(HASH_KEY, StoreScope.FLOW);
-    if (isRepublish && isStoredHash(existing) && existing.playlistId === playlistId) {
+    const existing = await store.get(HASH_KEY, StoreScope.SUBSCRIPTION);
+    if (isResubscribe && isStoredHash(existing) && existing.playlistId === playlistId) {
       return;
     }
     const client = makeClient({ auth });
     const snapshotId = await client.getPlaylistSnapshotId({ playlistId });
     const items = await fetchAll({ client, playlistId });
-    await store.put(HASH_KEY, toStored({ playlistId, items, snapshotId }), StoreScope.FLOW);
-    await store.delete(LEGACY_HASH_KEY, StoreScope.FLOW);
+    await store.put(HASH_KEY, toStored({ playlistId, items, snapshotId }), StoreScope.SUBSCRIPTION);
+    await store.delete(LEGACY_HASH_KEY, StoreScope.SUBSCRIPTION);
   },
   onDisable: async () => {
     return;
   },
   run: async ({ store, auth, propsValue }) => {
     const playlistId = playlistOf(propsValue.playlist_id);
-    const old = await store.get(HASH_KEY, StoreScope.FLOW);
+    const old = await store.get(HASH_KEY, StoreScope.SUBSCRIPTION);
     const current = isStoredHash(old) && old.playlistId === playlistId ? old : null;
     const client = makeClient({ auth });
     const snapshotId = await client.getPlaylistSnapshotId({ playlistId });
@@ -129,11 +129,11 @@ export default createTrigger({
     const items = await fetchAll({ client, playlistId });
     const stored = toStored({ playlistId, items, snapshotId });
     if (current === null) {
-      await store.put(HASH_KEY, stored, StoreScope.FLOW);
+      await store.put(HASH_KEY, stored, StoreScope.SUBSCRIPTION);
       return [];
     }
     if (current.hash !== stored.hash || current.snapshotId !== snapshotId) {
-      await store.put(HASH_KEY, stored, StoreScope.FLOW);
+      await store.put(HASH_KEY, stored, StoreScope.SUBSCRIPTION);
     }
     return current.hash === stored.hash ? [] : [{ total: items.length, items }];
   },

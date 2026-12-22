@@ -11,7 +11,7 @@ export const getFolder = createAction({
   displayName: 'Get Folder',
   description: 'Get the details of a folder, including name, dates and thumbnail.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Gets one Canva folder by ID. Human step; agents use canva_list_folder_items. Read-only.',
     idempotent: true,
   },

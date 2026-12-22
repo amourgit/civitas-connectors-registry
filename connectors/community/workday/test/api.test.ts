@@ -1,14 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { HttpMethod, HttpRequest, HttpResponse, httpClient } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 import { workdayApi } from '../src/lib/common/api';
 import { workdayClient } from '../src/lib/common/client';
 import { workdayUtils } from '../src/lib/common/utils';
 
 const AUTH = {
-	type: AppConnectionType.OAUTH2,
+	type: CredentialType.OAUTH2,
 	access_token: 'tok',
 	props: {
 		apiHost: 'wd2-impl-services1.workday.com',
@@ -17,7 +17,7 @@ const AUTH = {
 } as const;
 
 const ISU_AUTH = {
-	type: AppConnectionType.CUSTOM_AUTH,
+	type: CredentialType.CUSTOM_AUTH,
 	props: {
 		apiHost: 'wd2-impl-services1.workday.com',
 		tenant: 'mytenant',

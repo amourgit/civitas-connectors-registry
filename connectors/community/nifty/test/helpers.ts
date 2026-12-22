@@ -1,9 +1,9 @@
-import { AppConnectionType, InputPropertyMap, StaticPropsValue } from '@civitas/connector-sdk';
+import { CredentialType, InputPropertyMap, StaticPropsValue } from '@civitas/connector-sdk';
 import { createMockActionContext, createMockPollingTriggerContext } from '@civitas/connector-sdk';
 
 export function testAuth() {
   return {
-    type: AppConnectionType.OAUTH2 as const,
+    type: CredentialType.OAUTH2 as const,
     access_token: 'tok_test',
     client_id: 'client',
     client_secret: 'secret',
@@ -31,16 +31,16 @@ export function runAction<Props extends InputPropertyMap>({
 export function triggerContext({
   propsValue,
   store,
-  isRepublish = false,
+  isResubscribe = false,
 }: {
   propsValue: Record<string, unknown>;
   store: Map<string, string>;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
 }) {
   return {
     ...createMockPollingTriggerContext({ propsValue: {} }),
     propsValue,
-    isRepublish,
+    isResubscribe,
     auth: testAuth(),
     store: {
       put: async <T>(key: string, value: T) => {

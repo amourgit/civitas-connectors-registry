@@ -445,8 +445,8 @@ describe('waiting', () => {
 
 describe('action metadata', () => {
   it('pairs the human action and its AI twin', () => {
-    expect(convertDocumentAction).toMatchObject({ name: 'convert_document', displayName: 'Convert Document', audience: 'human', classification: 'READ', aiMetadata: { idempotent: true } });
-    expect(aiConvertDocumentAction).toMatchObject({ name: 'ai_convert_document', displayName: 'Convert Document', audience: 'ai', classification: 'READ', aiMetadata: { idempotent: true } });
+    expect(convertDocumentAction).toMatchObject({ name: 'convert_document', displayName: 'Convert Document', audience: 'human', classification: 'READ', usageHints: { idempotent: true } });
+    expect(aiConvertDocumentAction).toMatchObject({ name: 'ai_convert_document', displayName: 'Convert Document', audience: 'ai', classification: 'READ', usageHints: { idempotent: true } });
     expect(aiConvertDocumentAction.props['file_url'].required).toBe(true);
     for (const prop of Object.values(aiConvertDocumentAction.props)) {
       expect(prop.defaultValue).toBeUndefined();

@@ -13,7 +13,7 @@ export const resumeSubscription = createAction({
   displayName: 'Resume Subscription',
   description: 'Resume a paused Chargebee subscription now or on a specific date.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Resume a paused Chargebee subscription immediately or on a specific date so billing restarts; Chargebee may raise an invoice and charge the customer. Use only for subscriptions in paused status or with a scheduled pause (check with Get Subscription first). Not idempotent: Chargebee rejects resuming a subscription that is not paused.',
     idempotent: false,

@@ -88,7 +88,7 @@ export const issueAssigned = createTrigger({
   classification: 'READ',
   displayName: 'Issue Assigned',
   description: 'Triggers when an issue is assigned to someone.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when the assignee of a Jira issue changes, optionally filtered to a specific assignee, the connected user, or a JQL scope. Each event represents one assignment change and includes the issue plus the previous/new assignee, who made the change, and when. Polling-based; events arrive on the next poll, not instantly.',
   },

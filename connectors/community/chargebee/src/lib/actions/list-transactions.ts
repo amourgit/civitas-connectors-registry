@@ -18,7 +18,7 @@ export const listTransactions = createAction({
   displayName: 'List Transactions',
   description: 'Find Chargebee transactions by customer, subscription or status, newest first.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Chargebee transactions (payments, refunds, authorizations), newest first, optionally filtered by exact customer ID, subscription ID and status. Amounts are in minor currency units (e.g. cents). Returns one page of up to Limit transactions (1-100, default 25) plus next_offset; pass next_offset back as Offset for the next page, and stop when it is null. Read-only and idempotent.',
     idempotent: true,

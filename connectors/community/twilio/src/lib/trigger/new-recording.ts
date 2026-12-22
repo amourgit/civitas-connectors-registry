@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
 import { AuthenticationType, DedupeStrategy, httpClient, HttpMethod, Polling, pollingHelper } from '@civitas/connector-common';
 import { twilioAuth } from '../..';
 
@@ -21,7 +21,7 @@ interface RecordingsResponse {
 
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof twilioAuth>,
+  CredentialValueForAuthProperty<typeof twilioAuth>,
   Record<string, unknown>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -84,7 +84,7 @@ export const twilioNewRecording = createTrigger({
     classification: 'READ',
     displayName: 'New Recording',
     description: 'Triggers when a new call recording is added to your account.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a new call recording becomes available on the Twilio account. Each event represents one completed recording, including its call SID, duration, and status.',
     },
     props: {},

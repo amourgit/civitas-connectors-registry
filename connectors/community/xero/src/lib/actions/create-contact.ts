@@ -16,7 +16,7 @@ export const xeroCreateContact = createAction({
   description: 'Creates a contact, or updates one when Contact ID is filled.',
   displayName: 'Create or Update Contact',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new Xero contact (customer or supplier) or update an existing one when a contact ID is supplied. Pick this to maintain the contact record that invoices, bills, and payments attach to. Supplying an existing contact ID updates that record in place (idempotent on a fixed ID); omitting it creates a new contact each call, so de-duplicate by looking the contact up first.',
     idempotent: false,

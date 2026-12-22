@@ -11,7 +11,7 @@ export const asanaAddTaskCommentAction = createAction({
   displayName: 'Add Task Comment',
   description: 'Post a comment on an Asana task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a comment on a task as the connected user, in plain text or Asana rich text (one of the two), optionally pinned. Followers of the task are notified. Each call posts a new comment, so retries duplicate.',
     idempotent: false,

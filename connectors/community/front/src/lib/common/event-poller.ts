@@ -1,5 +1,5 @@
 import { HttpMethod, httpClient } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty, Store } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, Store } from '@civitas/connector-sdk';
 import { frontAuth } from './auth';
 import { BASE_URL } from './client';
 
@@ -227,19 +227,19 @@ async function writeState({ store, state }: { store: Store; state: FrontState })
   }
 }
 
-async function onEnable({ auth, store, filter, isRepublish }: {
+async function onEnable({ auth, store, filter, isResubscribe }: {
   auth: FrontAuthValue;
   store: Store;
   filter: FrontEventFilter;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
 }): Promise<void> {
   const propsKey = buildPropsKey(filter);
-  const existing = isRepublish === true ? await readState({ store, propsKey, adoptAnyProps: true }) : null;
+  const existing = isResubscribe === true ? await readState({ store, propsKey, adoptAnyProps: true }) : null;
   await writeState({ store, state: existing ?? (await baselineState({ auth, filter, propsKey })) });
 }
 
-async function onDisable({ store, isRepublish }: { store: Store; isRepublish?: boolean }): Promise<void> {
-  if (isRepublish === false) {
+async function onDisable({ store, isResubscribe }: { store: Store; isResubscribe?: boolean }): Promise<void> {
+  if (isResubscribe === false) {
     await store.delete(STATE_KEY);
     for (const key of OLD_STATE_KEYS) {
       await store.delete(key);
@@ -461,7 +461,7 @@ async function test({ auth, filter }: { auth: FrontAuthValue; filter: FrontEvent
   return [];
 }
 
-type FrontAuthValue = AppConnectionValueForAuthProperty<typeof frontAuth>;
+type FrontAuthValue = CredentialValueForAuthProperty<typeof frontAuth>;
 
 type FrontEvent = {
   id: string;

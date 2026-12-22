@@ -12,7 +12,7 @@ export const listUsers = createAction({
   audience: 'ai',
   classification: 'SEARCH',
   outputSchema: folkOutputSchemas.users,
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Folk workspace users (id usr_..., full name, email) one page at a time with hasMore and nextCursor; use the IDs or emails as task assignees. Read-only.',
     idempotent: true,
   },

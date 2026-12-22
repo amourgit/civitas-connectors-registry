@@ -12,7 +12,7 @@ export const taskCompleted = createTrigger({
   displayName: 'Task Completed',
   description: 'Triggers when a task is marked complete.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per Nifty task completion, in one chosen project or across every project the connection can see; subtasks are only seen when a project is chosen. A task that is reopened and completed again fires again. Completions that happened while the flow was off are not replayed.',
   },
@@ -39,7 +39,7 @@ export const taskCompleted = createTrigger({
   async onEnable(context) {
     const fp = fingerprintOf({ propsValue: context.propsValue });
     const stored = niftyPolling.readTimeState({ value: await context.store.get<unknown>(CURSOR_KEY), fp });
-    if (context.isRepublish && stored) {
+    if (context.isResubscribe && stored) {
       return;
     }
     await context.store.put(CURSOR_KEY, await seed({ auth: context.auth, propsValue: context.propsValue }));

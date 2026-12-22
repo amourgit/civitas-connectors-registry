@@ -12,7 +12,7 @@ export const deleteToolAction = createAction({
 	description: 'Permanently deletes a custom tool.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a custom tool by ID. Flows that use it stop working. This cannot be undone.',
 		idempotent: false,

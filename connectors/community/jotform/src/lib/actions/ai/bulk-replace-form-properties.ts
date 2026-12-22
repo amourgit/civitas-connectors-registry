@@ -12,7 +12,7 @@ export const bulkReplaceFormProperties = createAction({
   displayName: 'Bulk Replace Form Properties',
   description: "Bulk-replace all of a form's properties from a JSON object.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Replaces a form's properties from a JSON object keyed by property name. Not a merge — read the form's current properties first if any should be kept. Not idempotent — every call rewrites the property set.",
     idempotent: false,

@@ -13,7 +13,7 @@ export const deleteAttachmentAction = createAction({
   displayName: 'Delete Attachment',
   description: 'Deletes an attachment from an issue.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete a single attachment from an issue, given the issue ID and the attachment database ID (e.g. "134-31", found via List Attachments). Not idempotent: a second call fails with HTTP 404 because the attachment no longer exists.',
     idempotent: false,

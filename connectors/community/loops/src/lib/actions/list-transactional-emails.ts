@@ -11,7 +11,7 @@ export const listTransactionalEmails = createAction({
   description: 'Lists the transactional emails in your Loops account, one page at a time.',
   audience: 'both',
   outputSchema: loopsSchemas.transactionalEmails,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists one page of Loops transactional emails, newest first, with ID, name, data variables, published message ID and timestamps. Use the ID as transactionalId and the dataVariables names in send_transactional_email; only emails with a publishedEmailMessageId can be sent. Pass the returned nextCursor as cursor to get the next page; nextCursor is null on the last page. Read-only.',
     idempotent: true,

@@ -15,7 +15,7 @@ export const sheetsGetRow = createAction({
 	displayName: 'Get Row by Number',
 	description: 'Retrieve a single row by its row number.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads a single row by its row number, optionally keyed by header names instead of column letters. Use when you already know the exact row number (e.g. from sheets_find_rows); to search by value use sheets_find_rows, and to read an arbitrary cell range use sheets_get_values. Returns {found:false} if the row is past the grid. Read-only.',
 		idempotent: true,

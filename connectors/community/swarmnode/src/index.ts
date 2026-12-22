@@ -1,15 +1,14 @@
 
-import { createPiece } from "@civitas/connector-sdk";
+import { createConnector } from "@civitas/connector-sdk";
 import { swarmnodeAuth } from "./lib/common/auth";
 import { getExecutionAction } from "./lib/actions/get-execution";
 import { createCustomApiCallAction } from "@civitas/connector-common";
 import { BASE_URL } from "./lib/common/constants";
 import { executeAgentAction } from "./lib/actions/execute-agent";
 
-export const swarmnode = createPiece({
+export const swarmnode = createConnector({
   displayName: "SwarmNode",
   auth: swarmnodeAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/swarmnode.png",
   authors: ['kishanprmr'],
   actions: [

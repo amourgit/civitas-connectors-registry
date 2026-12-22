@@ -13,7 +13,7 @@ export const updateAppointment = createAction({
   description: 'Change an existing appointment',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing Freshsales appointment by numeric ID (reschedule, rename, move, relink). Only the fields you provide are changed. Idempotent: repeating the call with the same values gives the same result.',
     idempotent: true,

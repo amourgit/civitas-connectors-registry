@@ -26,7 +26,6 @@ describe('piece metadata', () => {
     expect(actions.filter((a) => a.audience === 'human')).toHaveLength(4);
     expect(actions.filter((a) => a.audience === 'ai')).toHaveLength(8);
     expect(actions.every((a) => a.outputSchema !== undefined)).toBe(true);
-    expect(fireberry.minimumSupportedRelease).toBe('0.86.4');
   });
 });
 

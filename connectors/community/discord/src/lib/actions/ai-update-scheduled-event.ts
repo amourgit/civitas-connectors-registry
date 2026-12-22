@@ -14,7 +14,7 @@ export const discordUpdateScheduledEvent = createAction({
   displayName: 'Update Scheduled Event',
   description: 'Edit, start, or cancel a scheduled event.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a scheduled event by guild ID and event ID (PATCH /guilds/{guild_id}/scheduled-events/{event_id}) — edit fields or change status to start (ACTIVE) or cancel (CANCELED) it. Idempotent: setting the same values yields the same state. Requires the bot to have Manage Events permission.',
     idempotent: true,

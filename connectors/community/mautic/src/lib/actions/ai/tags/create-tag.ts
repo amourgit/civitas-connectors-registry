@@ -12,7 +12,7 @@ export const mauticCreateTagAction = createAction({
 	description: 'Creates a Mautic tag.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a tag. Tag is required; the Mautic tag API accepts only the name. To tag a contact, use Update Contact with Tags instead.',
 		idempotent: false,

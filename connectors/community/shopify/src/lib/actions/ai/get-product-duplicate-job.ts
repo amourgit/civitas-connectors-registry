@@ -10,7 +10,7 @@ export const shopifyAiGetProductDuplicateJob = createAction({
   displayName: 'Get Product Duplicate Job',
   description: 'Check whether a product duplication job has finished.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the status of a product duplication job by its id, for duplication jobs started elsewhere (for example in the Shopify admin or by another app). duplicate_product does not need it: it waits and returns the copy directly, and its image copy (image_job_id) is polled with get_job. Returns done=true once Shopify has finished; call it again later while done is false. Shopify also reports done=true for a job id it does not know, so done=true alone does not prove the id was right. One status read, it never waits.',
     idempotent: true,

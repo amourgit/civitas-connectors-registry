@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, PieceAuth, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { canvaClient } from './client';
 
@@ -14,7 +14,7 @@ To connect Canva, follow these steps:
 5. Copy the **Client ID** and **Client secret** and paste them above.
 `;
 
-const canvaAuth = PieceAuth.OAuth2({
+const canvaAuth = ConnectorAuth.OAuth2({
   description: canvaAuthDescription,
   authUrl: 'https://www.canva.com/api/oauth/authorize',
   tokenUrl: 'https://api.canva.com/rest/v1/oauth/token',
@@ -481,7 +481,7 @@ export const DEFAULT_WAIT_SECONDS = 120;
 export const MAX_WAIT_SECONDS = 300;
 export const AI_WAIT_SECONDS = 25;
 
-export type CanvaAuthValue = AppConnectionValueForAuthProperty<typeof canvaAuth>;
+export type CanvaAuthValue = CredentialValueForAuthProperty<typeof canvaAuth>;
 
 export type DropdownOptionList = { options: Array<{ label: string; value: string }>; truncated: boolean };
 

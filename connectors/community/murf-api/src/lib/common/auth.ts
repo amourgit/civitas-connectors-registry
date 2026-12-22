@@ -1,8 +1,8 @@
-import { PieceAuth } from "@civitas/connector-sdk";
+import { ConnectorAuth } from "@civitas/connector-sdk";
 import { makeRequest } from "./client";
 import { HttpMethod } from "@civitas/connector-common";
 
-export const murfAuth = PieceAuth.SecretText({
+export const murfAuth = ConnectorAuth.SecretText({
   displayName: "API Key",
   description: "Enter your API key from https://murf.ai",
   required: true,

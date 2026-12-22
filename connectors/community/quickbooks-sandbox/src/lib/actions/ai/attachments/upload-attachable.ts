@@ -14,7 +14,7 @@ export const uploadAttachableAction = createAction({
 	description: 'Uploads a file, optionally attached to a transaction or contact.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Uploads one file (receipt, contract, image) to QuickBooks as an attachable, linked to one record when Linked Entity Type and Linked Entity ID are both set (e.g. Bill and an id from List Bills). For a text-only note, use Create Attachable Note. Not idempotent: each call uploads another copy.',
 		idempotent: false,

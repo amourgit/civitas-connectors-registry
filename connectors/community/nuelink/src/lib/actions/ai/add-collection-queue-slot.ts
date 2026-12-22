@@ -13,7 +13,7 @@ export const aiAddCollectionQueueSlot = createAction({
   displayName: 'Add Queue Time Slot',
   description: 'Adds a weekly time slot (weekday and time, brand timezone) to a collection\'s queue.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one weekly queue slot to a collection, given as weekday plus 24-hour time in the BRAND timezone (from nuelink_list_brands), e.g. "Tue 09:00"; do not convert time zones. Queued posts publish at these slots. Nuelink does not reject duplicates, so check nuelink_get_schedule or nuelink_list_collections first, and after a timeout check again before retrying.',
     idempotent: false,

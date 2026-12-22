@@ -14,7 +14,7 @@ export const getDealAction = createAction({
 	displayName: 'Get Deal',
 	description: 'Retrieves a deal by its ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one deal by its numeric ID, including activity/product counters and custom fields by their names. Use when you already hold the deal ID; to locate a deal by text use Search Deals, and for an exact single-field match use Find Deal. Read-only and safe to retry.',
 		idempotent: true,

@@ -14,7 +14,7 @@ export const updateClientAction = createAction({
 	description: 'Updates or archives a client.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates a client name, email, address or note, or archives / unarchives it. Only the fields you set change: the action reads the client and sends the rest back unchanged. Archiving is required before Delete Client. Not safe against a concurrent edit of the same client.',
 		idempotent: true,

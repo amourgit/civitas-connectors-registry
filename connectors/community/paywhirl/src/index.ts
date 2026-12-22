@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { paywhirlAuth } from './lib/common/auth';
 import { cancelSubscription } from './lib/actions/cancel-subscription';
 import { createCustomer } from './lib/actions/create-customer';
@@ -7,16 +7,15 @@ import { subscribeCustomer } from './lib/actions/subscribe-customer';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { searchCustomersSubscription } from './lib/actions/search-customers-subscription';
 import { BASE_URL } from './lib/common/client';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const paywhirl = createPiece({
+export const paywhirl = createConnector({
   displayName: 'Paywhirl',
   auth: paywhirlAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/paywhirl.png',
   description:
     'PayWhirls intuitive tools make recurring billing easy. Sell subscriptions, pre-orders, payment plans, or whatever billing arrangements you can dream up.',
-  categories: [PieceCategory.ACCOUNTING, PieceCategory.PAYMENT_PROCESSING],
+  categories: [ConnectorCategory.ACCOUNTING, ConnectorCategory.PAYMENT_PROCESSING],
   authors: ['sanket-a11y'],
   actions: [
     cancelSubscription,

@@ -12,7 +12,7 @@ export const odooCountRecords = createAction({
   displayName: 'Count Records',
   description: 'Count the records of an Odoo model that match a domain.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Counts records of any Odoo model matching an Odoo domain (search_count) without reading them. Use for totals, since search results are paged. Read-only and idempotent.',
     idempotent: true,

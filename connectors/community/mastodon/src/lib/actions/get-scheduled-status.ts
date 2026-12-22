@@ -11,7 +11,7 @@ export const getScheduledStatus = createAction({
   displayName: 'Get Scheduled Status',
   description: 'Get a scheduled status by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one scheduled (not yet published) status by ID, including its scheduled time and parameters. Use List Scheduled Statuses to find IDs. Read-only and safe to retry.',
     idempotent: true,

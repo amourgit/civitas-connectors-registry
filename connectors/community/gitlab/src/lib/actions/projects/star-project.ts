@@ -36,7 +36,7 @@ export const starProjectAction = createAction({
   description: 'Stars a project for the connected user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Stars a GitLab project for the connected user. If it is already starred the call succeeds with unchanged true. Undo with Unstar Project.',
     idempotent: true,
   },

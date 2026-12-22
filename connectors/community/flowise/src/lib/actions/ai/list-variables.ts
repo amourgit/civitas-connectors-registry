@@ -12,7 +12,7 @@ export const listVariablesAction = createAction({
 	description: 'Lists the variables in the workspace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the workspace variables (used in flows as `$vars.<name>`) with their ids, names, values and types.',
 		idempotent: true,

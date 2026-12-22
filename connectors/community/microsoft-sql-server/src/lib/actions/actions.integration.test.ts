@@ -1,4 +1,4 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import sql from 'mssql';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mssqlCommon } from '../common';
@@ -17,7 +17,7 @@ const TABLE_PREFIX = 'ap_action_test_';
 const DATABASE = process.env['AP_MSSQL_TEST_DATABASE'] ?? 'ap_action_test';
 
 const auth = {
-  type: AppConnectionType.CUSTOM_AUTH as const,
+  type: CredentialType.CUSTOM_AUTH as const,
   props: {
     connection_string: connectionString,
     host,

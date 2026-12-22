@@ -12,7 +12,7 @@ export const listCollectionsAction = createAction({
 	description: 'Lists all collections in the Qdrant instance.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the names of all collections in the connected Qdrant instance. Use first to find the collection name every other action needs. Read-only.',
 		idempotent: true,

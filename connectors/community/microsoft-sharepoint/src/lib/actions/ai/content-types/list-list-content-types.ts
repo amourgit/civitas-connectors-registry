@@ -14,7 +14,7 @@ export const listListContentTypesAction = createAction({
   description: 'Lists the content types attached to a SharePoint list.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the content types attached to one SharePoint list or document library, with their IDs, names and groups, one page at a time. Use List Content Types for the content types of the whole site.',
     idempotent: true,

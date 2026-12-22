@@ -13,7 +13,7 @@ export const getContactByPhoneAction = createAction({
   displayName: 'Get Contact by Phone',
   description: 'Finds the contact for a phone number.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up the Retell contact for a phone number (at most one exists) with name, do-not-call flag, memory notes, custom fields and conversation count. Returns found=false when there is none. Read-only.',
     idempotent: true,

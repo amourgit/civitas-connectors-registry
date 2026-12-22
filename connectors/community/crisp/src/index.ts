@@ -1,4 +1,4 @@
-import { createPiece, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { createConnector, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { crispAuth } from './lib/common/auth';
 import { createConversationAction } from './lib/actions/create-conversation';
 import { createCustomApiCallAction } from '@civitas/connector-common';
@@ -10,15 +10,14 @@ import { updateConversationStateAction } from './lib/actions/update-conversation
 import { findConversationAction } from './lib/actions/find-conversation';
 import { newContactTrigger } from './lib/triggers/new-contact';
 import { newConversationTrigger } from './lib/triggers/new-conversation';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const crisp = createPiece({
+export const crisp = createConnector({
 	displayName: 'Crisp',
 	auth: crispAuth,
-	minimumSupportedRelease: '0.36.1',
 	logoUrl: 'https://cdn.activepieces.com/pieces/crisp.png',
 	authors: ['kishanprmr','Ani-4x'],
-	categories:[PieceCategory.CUSTOMER_SUPPORT],
+	categories:[ConnectorCategory.CUSTOMER_SUPPORT],
 	actions: [
 		addNoteToConversationAction,
 		createConversationAction,

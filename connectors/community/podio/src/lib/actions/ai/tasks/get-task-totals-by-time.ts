@@ -14,7 +14,7 @@ export const getTaskTotalsByTimeAction = createAction({
   description: 'Counts the tasks of the connected user that are overdue, due, due today or all.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns how many tasks of the connected user match one time bucket ("overdue", "due", "today" or "all"), optionally only in one workspace. Use Get Task Totals for all buckets at once. The space id comes from List Org Spaces.',
     idempotent: true,

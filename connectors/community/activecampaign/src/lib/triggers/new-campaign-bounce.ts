@@ -11,7 +11,7 @@ export const newCampaignBounceTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Campaign Bounce',
 	description: 'Triggers when a campaign email to a contact bounces.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a contact email address bounces from a sent campaign. Represents the bounce event with the affected contact and the campaign that triggered it.',
 	},
 	outputSchema: campaignBounceTriggerOutputSchema,

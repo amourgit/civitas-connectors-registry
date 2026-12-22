@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { bufferAuth } from './lib/common/auth';
 import { bufferCustomApiCall } from './lib/actions/custom-api-call';
 import { createPost } from './lib/actions/create-post';
@@ -20,14 +20,13 @@ import { newChannel } from './lib/triggers/new-channel';
 import { newQueueItem } from './lib/triggers/new-queue-item';
 import { newSentItem } from './lib/triggers/new-sent-item';
 
-export const buffer = createPiece({
+export const buffer = createConnector({
   displayName: 'Buffer',
   description:
     'Schedule, publish and analyze social media posts across multiple channels with Buffer.',
   auth: bufferAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/buffer.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ['sanket-a11y', 'OdaiAhmed99', 'Talaljaber'],
   actions: [
     createPost,

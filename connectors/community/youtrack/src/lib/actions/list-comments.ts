@@ -12,7 +12,7 @@ export const listCommentsAction = createAction({
   displayName: 'List Comments',
   description: 'Lists all comments on an issue with author details and timestamps.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the comments on an issue, given its ID, with author and timestamp details (up to Limit, default 100). Use to read the discussion on an issue or to find a comment ID for Update Comment or Delete Comment. Read-only and idempotent.',
     idempotent: true,

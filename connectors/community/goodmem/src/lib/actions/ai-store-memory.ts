@@ -10,7 +10,7 @@ export const aiStoreMemory = createAction({
   displayName: 'Store Memory',
   description: 'Store text as a new memory in a space.',
   audience: 'ai',
-  aiMetadata: { description: 'Stores a piece of text as a new memory in a GoodMem space; it is chunked and embedded in the background and becomes searchable with Retrieve Memories after a short delay. Needs a space ID (from List Spaces or Create Space). Optional source, author, tags and extra metadata are saved with it and can be used in List Memories filters. Not idempotent: every call creates a separate memory.', idempotent: false },
+  usageHints: { description: 'Stores a piece of text as a new memory in a GoodMem space; it is chunked and embedded in the background and becomes searchable with Retrieve Memories after a short delay. Needs a space ID (from List Spaces or Create Space). Optional source, author, tags and extra metadata are saved with it and can be used in List Memories filters. Not idempotent: every call creates a separate memory.', idempotent: false },
   outputSchema: goodmemOutputSchemas.memory,
   props: {
     spaceId: Property.ShortText({

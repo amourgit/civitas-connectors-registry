@@ -18,7 +18,7 @@ export const listRecurringEventInstances = createAction({
   description:
     'Lists the individual occurrences of one recurring event series, each with its own instance event ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the individual occurrences of a single recurring event series, identified by its recurring-event ID, each returned with its own distinct instance event ID. Use this when you need to inspect, reschedule, or cancel ONE occurrence of a series rather than the whole series; Get all Events expands recurring events only across a whole-calendar window and cannot target one series by ID. Requires the recurring series\' event ID; optionally bound by a time range. Returns up to Max Results instances per call; when nextPageToken is not null, call again with it as page_token for the next page. Read-only and idempotent.',
     idempotent: true,

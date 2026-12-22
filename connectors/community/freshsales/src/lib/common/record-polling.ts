@@ -3,7 +3,7 @@ import {
   HttpMethod,
   Polling,
 } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty, Store } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, Store } from '@civitas/connector-sdk';
 import { freshsalesAuth } from '../auth';
 import { freshsalesClient } from './client';
 import { freshsalesProps } from './props';
@@ -24,7 +24,7 @@ function buildPolling({
 }: {
   entity: RecordEntity;
   timestampField: 'created_at' | 'updated_at';
-}): Polling<AppConnectionValueForAuthProperty<typeof freshsalesAuth>, Record<string, never>> {
+}): Polling<CredentialValueForAuthProperty<typeof freshsalesAuth>, Record<string, never>> {
   return {
     strategy: DedupeStrategy.TIMEBASED,
     items: async ({ auth, store, lastFetchEpochMS }) => {
@@ -118,7 +118,7 @@ async function lookupViewId({
   entity,
   viewKey,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof freshsalesAuth>;
+  auth: CredentialValueForAuthProperty<typeof freshsalesAuth>;
   store: Store;
   entity: RecordEntity;
   viewKey: string;
@@ -136,7 +136,7 @@ async function fetchViewPage({
   page,
   perPage,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof freshsalesAuth>;
+  auth: CredentialValueForAuthProperty<typeof freshsalesAuth>;
   entity: RecordEntity;
   viewId: string;
   timestampField: 'created_at' | 'updated_at';

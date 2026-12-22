@@ -12,7 +12,7 @@ export const getUserDetailsAction = createAction({
   displayName: 'Get User Details',
   description: "Gets a Fireflies user's profile by user ID.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Fireflies teammate profile (name, email, admin flag, transcript count, integrations, user groups) by exact user ID. Use Get Current User for the API key owner and List Users to find IDs. Read-only and safe to retry.',
     idempotent: true,

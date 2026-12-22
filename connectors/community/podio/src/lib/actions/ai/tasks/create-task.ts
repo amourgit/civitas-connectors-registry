@@ -14,7 +14,7 @@ export const createTaskAction = createAction({
   description: 'Creates a task, standalone or linked to an item, status or other object.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one Podio task, standalone or linked to an object given by Reference Type and Reference ID together (an item id from the item actions, a status id from Create Status). Each call creates a new task. User ids come from List Space Members, label ids from List Task Labels, file ids from Upload File.',
     idempotent: false,

@@ -10,7 +10,7 @@ export const googleDriveCreateNewTextFile = createAction({
   classification: 'WRITE',
   description: 'Create a text, CSV or XML file from text you enter.',
   audience: 'human',
-  aiMetadata: { description: 'Creates a new file in Google Drive from inline text content as plain text, CSV, or XML, optionally inside a parent folder. Use when an agent has generated text it needs to persist as a Drive file. Not idempotent: each call creates a new file.', idempotent: false },
+  usageHints: { description: 'Creates a new file in Google Drive from inline text content as plain text, CSV, or XML, optionally inside a parent folder. Use when an agent has generated text it needs to persist as a Drive file. Not idempotent: each call creates a new file.', idempotent: false },
   displayName: 'Create File from Text',
   propertyGroups: [
     {

@@ -11,7 +11,7 @@ export const getListTimeline = createAction({
   displayName: 'Get List Timeline',
   description: 'Get statuses from the members of one of your lists.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of statuses from the members of one of the connected account\'s lists, newest first, with cursors for further pages. Read-only and safe to retry.',
     idempotent: true,

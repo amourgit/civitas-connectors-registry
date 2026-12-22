@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
-export const pipedriveAuth = PieceAuth.OAuth2({
+export const pipedriveAuth = ConnectorAuth.OAuth2({
 	description: '',
 	authUrl: 'https://oauth.pipedrive.com/oauth/authorize',
 	tokenUrl: 'https://oauth.pipedrive.com/oauth/token',

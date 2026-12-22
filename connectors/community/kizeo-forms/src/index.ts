@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { CreateListItem } from './lib/actions/create-list-item';
 import { deleteListItem } from './lib/actions/delete-list-item';
 import { downloadCustomExportInItsOriginalFormat } from './lib/actions/download-custom-export-in-its-original-format';
@@ -23,20 +23,19 @@ const markdownDescription = `
 To connect to Kizeo Forms, you need an API Token provided by their support team.
 `;
 
-export const kizeoFormsAuth = PieceAuth.SecretText({
+export const kizeoFormsAuth = ConnectorAuth.SecretText({
   displayName: 'Kizeo Forms API Key',
   required: true,
   description: markdownDescription,
 });
 
-export const kizeoForms = createPiece({
+export const kizeoForms = createConnector({
   displayName: 'Kizeo Forms',
   description: 'Create custom mobile forms',
 
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/kizeo-forms.png',
   authors: ["BastienMe","kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
-  categories: [PieceCategory.FORMS_AND_SURVEYS],
+  categories: [ConnectorCategory.FORMS_AND_SURVEYS],
   auth: kizeoFormsAuth,
   actions: [
     getDataDefinition,

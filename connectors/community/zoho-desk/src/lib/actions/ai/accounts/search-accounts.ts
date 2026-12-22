@@ -14,7 +14,7 @@ export const zohoDeskSearchAccountsAction = createAction({
 	description: 'Searches accounts by text or name.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches accounts by free text (supports a trailing * wildcard), account name or time range. Page with From and Limit.',
 		idempotent: true,

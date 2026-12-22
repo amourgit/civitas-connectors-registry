@@ -13,7 +13,7 @@ export const enableInvoicePaymentReminderAction = createAction({
 	description: 'Turns on automated payment reminders for an invoice.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Turns on the organization automated payment reminders for one invoice. Reminders only go out if they are configured in the organization settings. Use List Invoices to find the ID.',
 		idempotent: true,

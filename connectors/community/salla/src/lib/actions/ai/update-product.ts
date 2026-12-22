@@ -25,7 +25,7 @@ export const aiUpdateProductAction = createAction({
   displayName: 'Update Product',
   description: 'Changes the details of an existing product, found by ID or SKU. Use Add Product Image to add an image.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes an existing Salla product found by product_id or product_sku; only the fields you fill are sent and the rest stay as they are. For a price-only change by SKU use Update Product Price, for status only use Change Product Status, for stock counts use Adjust Stock and to add an image use Add Product Image. The product type cannot be changed.',
     idempotent: true,

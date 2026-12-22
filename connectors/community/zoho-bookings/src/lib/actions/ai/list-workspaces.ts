@@ -13,7 +13,7 @@ export const zohoBookingsListWorkspacesAction = createAction({
 	description: 'List the workspaces in the account.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List every workspace in the Zoho Bookings account with its ID and name, or get one workspace by ID. Workspace IDs are needed by List Services, Create Service and Create Resource.',
 		idempotent: true,

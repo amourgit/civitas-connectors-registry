@@ -18,7 +18,7 @@ export const shopifyAiUpdateCollection = createAction({
   displayName: 'Update Collection',
   description: 'Change a collection\'s title, description, handle, sort order, image or SEO, and add or remove its rule conditions.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes one collection; fields left empty are not sent and keep their values. Rule conditions change only through explicit edits on one conditions source: conditions_to_add adds new conditions, condition_ids_to_delete removes conditions by id, match_type switches ALL/ANY; the source id and condition ids come from get_collection. Nothing is replaced implicitly. Manual product picks are changed with add_products_to_collection and remove_products_from_collection. Membership changes can finish in the background (job_id, poll get_job). Re-running the same field values is safe; adding the same condition twice creates a duplicate condition. A shared conditions source (shareable=true in get_collection, reused by other collections) is refused, so editing one collection never changes another.',
     idempotent: false,

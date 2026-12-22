@@ -13,7 +13,7 @@ export const getTagAction = createAction({
   description: 'Get one SendFox contact tag',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one contact tag by ID with its name, color and contact count. Tag IDs come from List Tags.',
     idempotent: true,

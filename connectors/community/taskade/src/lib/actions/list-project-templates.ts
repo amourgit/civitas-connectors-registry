@@ -14,7 +14,7 @@ export const listProjectTemplatesAction = createAction({
 	description: 'Lists the project templates saved in a workspace or folder.',
 	classification: 'SEARCH',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the project templates saved in one Taskade workspace or folder, with ID and name, one page at a time. Use to get a template ID for Create Project from Template; pass nextPage to continue. Read-only and idempotent.',
 		idempotent: true,

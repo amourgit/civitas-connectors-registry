@@ -12,7 +12,7 @@ export const linearAttachmentCreateAtomic = createAction({
   displayName: 'Attach Link to Issue (AI)',
   description: 'Attach a URL to an issue, or update the existing attachment with the same URL.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Attaches an external URL (pull request, support ticket, document) to a Linear issue with a title and optional subtitle, shown in the issue sidebar. Use to link records in other tools to an issue; this does not upload files. Idempotent: attaching the same URL to the same issue again updates the existing attachment instead of adding another.',
     idempotent: true,

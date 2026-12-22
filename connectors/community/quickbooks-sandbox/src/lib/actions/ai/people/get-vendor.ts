@@ -12,7 +12,7 @@ export const getVendorAction = createAction({
 	description: 'Gets one vendor by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Reads one vendor with its contact details, addresses, balance and SyncToken. Get the id from List Vendors or Create Vendor.',
 		idempotent: true,
 	},

@@ -12,7 +12,7 @@ export const listClassesAction = createAction({
 	description: 'Lists classes, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists classes one page at a time, with an optional QuickBooks query filter (e.g. "Name LIKE \'East%\'") and sort. Needs QuickBooks Online Plus or Advanced with class tracking on. Inactive classes are left out unless the filter asks for them (e.g. "Active = false"). Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

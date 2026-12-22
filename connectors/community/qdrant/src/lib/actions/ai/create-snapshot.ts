@@ -13,7 +13,7 @@ export const createSnapshotAction = createAction({
 	description: 'Creates a snapshot of a collection.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Create a snapshot (a full backup file stored on the Qdrant server) of a collection and wait until it is written. Returns the snapshot name that Delete Snapshot takes. Each call creates a new snapshot.',
 		idempotent: false,

@@ -10,7 +10,7 @@ export const me = createAction({
     displayName: "Récupérer mes informations",
     description: "Récupère le profil de l'utilisateur propriétaire de la clé API.",
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
       description:
         "Retrieve the profile and account details of the currently authenticated Wedof user (the owner of the API key). Takes no input; useful for confirming which account/connection is active or reading the user's identity. Read-only and idempotent.",
       idempotent: true,

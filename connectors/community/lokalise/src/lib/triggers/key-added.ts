@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -14,7 +14,7 @@ import { projectDropdown } from '../common/props';
 import { makeRequest } from '../common/client';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof lokaliseAuth>,
+  CredentialValueForAuthProperty<typeof lokaliseAuth>,
   { projectId: string }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -42,7 +42,7 @@ export const keyAdded = createTrigger({
   name: 'keyAdded',
   displayName: 'Key Added',
   description: 'Trigger when a new key is added to your Lokalise project',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new translation key is created in the selected Lokalise project, emitting that key. Polls the project keys list and detects keys by creation timestamp.',
   },
   props: {

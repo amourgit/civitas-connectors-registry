@@ -12,7 +12,7 @@ export const getServerLimitsAction = createAction({
   description: 'Gets the server\'s user limits and active user count.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the server\'s registered and active user counts and the user limits that apply to it. Needs a system admin connection.',
     idempotent: true,

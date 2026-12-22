@@ -14,7 +14,7 @@ export const mailjetListContactDataAction = createAction({
 	description: 'Lists contact property values for many contacts.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the property values of contacts, filtered by contact list, campaign or email. Page with Limit and Offset. For one contact use Get Contact Data.',
 		idempotent: true,

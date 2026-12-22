@@ -13,7 +13,7 @@ export const createFileAction = createAction({
   description: 'Upload a new file to Bexio',
   audience: 'human',
   outputSchema: bexioOutputSchemas.fileArrayOutputSchema,
-  aiMetadata: { description: 'Uploads a file to the Bexio file manager via multipart form data, returning the stored file metadata. Use to add a document or attachment to Bexio storage; requires the file contents. Not idempotent: each call stores another copy of the file.', idempotent: false },
+  usageHints: { description: 'Uploads a file to the Bexio file manager via multipart form data, returning the stored file metadata. Use to add a document or attachment to Bexio storage; requires the file contents. Not idempotent: each call stores another copy of the file.', idempotent: false },
   props: {
     file: Property.File({
       displayName: 'File',

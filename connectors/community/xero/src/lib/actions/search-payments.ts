@@ -12,7 +12,7 @@ export const xeroSearchPayments = createAction({
   displayName: 'Search Payments',
   description: 'Searches payments, one page at a time.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches payments recorded against invoices, bills and credit notes, filtered by invoice ID, status, payment type, reference or payment date range, newest first; returns one page with a hasMore flag. Use it to check whether an invoice was paid or to find a PaymentID before Delete Payment. Read-only and idempotent.',
     idempotent: true,

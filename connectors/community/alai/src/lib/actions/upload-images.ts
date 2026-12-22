@@ -66,7 +66,7 @@ export const uploadImages = createAction({
   description: 'Upload up to 10 images (PNG, JPEG, WebP, GIF, AVIF or SVG, 10 MB each) to use in a new presentation.',
   audience: 'human',
   outputSchema: alaiOutputSchemas.uploadImages,
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads 1-10 image files (png, jpeg, webp, gif, avif, svg; 10 MB each) to Alai and returns image_ids to pass to Generate Presentation. Not idempotent: each call stores new copies.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const amazonBedrockListPromptRouters = createAction({
   description: 'Lists the prompt routers in the connected region.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Amazon Bedrock prompt routers one page at a time: AWS default routers and custom ones the account created. A router picks the cheaper or stronger model per request; pass its promptRouterArn as the model id in Converse. Pass nextToken to continue.',
     idempotent: true,

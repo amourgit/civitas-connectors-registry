@@ -17,7 +17,7 @@ export const moveListToBoard = createAction({
   description: 'Move a whole list, with its cards, to another board.',
   audience: 'ai',
   outputSchema: moveListToBoardActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves an entire list, and every card on it, to a different board. Use it to reorganise across boards; use Move All Cards In List to move the cards while leaving the list where it is, and Move Card for a single card. Labels and members that do not exist on the destination board may be dropped from the moved cards, so check the result. Moving a list that already sits on that board is a no-op, so it is idempotent.',
     idempotent: true,

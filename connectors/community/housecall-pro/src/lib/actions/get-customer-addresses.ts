@@ -9,7 +9,7 @@ export const getCustomerAddresses = createAction({
   displayName: "Get All of a Customer's Addresses",
   description: "Retrieves all of a customer's addresses.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "List all addresses belonging to a given Housecall Pro customer, with pagination and sorting by created/updated time. Read-only and repeatable. Requires a known customer ID.",
     idempotent: true,
   },

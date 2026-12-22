@@ -24,7 +24,7 @@ function key({ custom, runId, stepName, action, input }: { custom: unknown; runI
 }
 
 async function execute<T>({ context, action, input, send }: { context: IdempotencyContext; action: string; input: unknown; send: (params: { idempotencyKey: string }) => Promise<T> }): Promise<T> {
-  const idempotencyKey = key({ custom: context.propsValue['idempotency_key'], runId: context.run?.id, stepName: context.step?.name, action, input });
+  const idempotencyKey = key({ custom: context.propsValue['idempotency_key'], runId: context.requestId, stepName: undefined, action, input });
   return send({ idempotencyKey });
 }
 
@@ -45,6 +45,5 @@ export const squareIdempotency = { key, execute, customKey, canonical, MAX_CUSTO
 
 type IdempotencyContext = {
   propsValue: Record<string, unknown>;
-  run?: { id: string };
-  step?: { name: string };
+  requestId?: string;
 };

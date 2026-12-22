@@ -15,8 +15,8 @@ import {
 } from './support/fake-airtable'
 import { newRecordContext, newRecordTrigger as trigger } from './support/context'
 
-function ctx({ store, viewId, isRepublish }: { store: ReturnType<typeof memoryStore>['store'], viewId?: string, isRepublish?: boolean }) {
-    return newRecordContext({ store, isRepublish, propsValue: { base: BASE_ID, tableId: TABLE_ID, viewId } })
+function ctx({ store, viewId, isResubscribe }: { store: ReturnType<typeof memoryStore>['store'], viewId?: string, isResubscribe?: boolean }) {
+    return newRecordContext({ store, isResubscribe, propsValue: { base: BASE_ID, tableId: TABLE_ID, viewId } })
 }
 
 function storedState({ data }: { data: Map<string, string> }): { seen: unknown[] } {
@@ -57,8 +57,8 @@ describe.each([
         expect(ids(await trigger.run(ctx({ store, viewId })))).toEqual(['recNew1'])
         expect(await trigger.run(ctx({ store, viewId }))).toEqual([])
         addRecord({ id: 'recBetween' })
-        await trigger.onDisable(ctx({ store, viewId, isRepublish: true }))
-        await trigger.onEnable(ctx({ store, viewId, isRepublish: true }))
+        await trigger.onDisable(ctx({ store, viewId, isResubscribe: true }))
+        await trigger.onEnable(ctx({ store, viewId, isResubscribe: true }))
         expect(ids(await trigger.run(ctx({ store, viewId })))).toEqual(['recBetween'])
         expect(await trigger.run(ctx({ store, viewId }))).toEqual([])
         addRecord({ id: 'recNew2' })
@@ -169,8 +169,8 @@ describe('Airtable New Record with a view: late view entrants', () => {
         editRecord({ id: 'recDraft', status: 'Ready' })
         expect(ids(await trigger.run(ctx({ store, viewId: VIEW_ID })))).toEqual(['recDraft'])
         expect(await trigger.run(ctx({ store, viewId: VIEW_ID }))).toEqual([])
-        await trigger.onDisable(ctx({ store, viewId: VIEW_ID, isRepublish: true }))
-        await trigger.onEnable(ctx({ store, viewId: VIEW_ID, isRepublish: true }))
+        await trigger.onDisable(ctx({ store, viewId: VIEW_ID, isResubscribe: true }))
+        await trigger.onEnable(ctx({ store, viewId: VIEW_ID, isResubscribe: true }))
         expect(await trigger.run(ctx({ store, viewId: VIEW_ID }))).toEqual([])
     })
 

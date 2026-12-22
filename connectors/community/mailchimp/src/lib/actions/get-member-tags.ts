@@ -11,7 +11,7 @@ export const getMemberTags = createAction({
   displayName: 'Get Member Tags',
   description: 'Get every tag applied to an audience member.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns every tag currently applied to one member, identified by list_id and email, with tag ID, name and when it was added. Fails if the member is not in the audience. Read-only.',
     idempotent: true,
   },

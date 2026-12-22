@@ -13,7 +13,7 @@ export const zendeskGetJobStatus = createAction({
   description: 'Check the progress of a background job.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the status of a background job started by Create Many Tickets, Update Many Tickets, Merge Tickets or Mark Tickets as Spam: queued, working, completed, failed or killed, with per-item results once completed. Call again later while the status is queued or working; job statuses expire after about an hour.',
     idempotent: true,

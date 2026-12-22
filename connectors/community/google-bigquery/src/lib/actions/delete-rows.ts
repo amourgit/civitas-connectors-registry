@@ -21,7 +21,7 @@ export const deleteRowsAction = createAction({
   description:
     'Deletes one or more rows from a BigQuery table using a SQL WHERE condition.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes every row matching a SQL WHERE condition from a BigQuery table by running a DELETE DML statement (supply only the condition body, without the WHERE keyword). Use it to remove records that meet a filter. Effectively idempotent on the same data — a repeat matches no remaining rows — but it is a destructive mutation, so an overly broad condition can remove far more than intended.',
     idempotent: false,

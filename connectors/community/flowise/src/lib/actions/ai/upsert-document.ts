@@ -13,7 +13,7 @@ export const upsertDocumentAction = createAction({
 	description: 'Loads, splits and upserts a document into a document store.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Loads a document into a document store and upserts its chunks into the vector store. Pass a Loader ID to re-run an existing loader (optionally with new config), or a loader config to add one. The store needs an embedding and vector store config, either already saved on it or passed here.',
 		idempotent: false,

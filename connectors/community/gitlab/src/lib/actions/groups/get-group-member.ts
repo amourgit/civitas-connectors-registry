@@ -12,7 +12,7 @@ export const getGroupMemberAction = createAction({
   description: 'Gets the direct membership and access level of one user in a group.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one user direct membership in a GitLab group with the access level (10 Guest, 20 Reporter, 30 Developer, 40 Maintainer, 50 Owner). Members inherited from a parent group are not found here; use List Group Members with Include Inherited for those.',
     idempotent: true,
   },

@@ -54,7 +54,7 @@ export const newComment = createTrigger({
 	classification: 'READ',
 	displayName: 'New Comment',
 	description: 'Triggers when a comment is added to an issue.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new comment is posted on a Jira issue, optionally limited to issues matching a JQL filter. Each event represents one comment and includes the comment body, author, timestamps, and the parent issue. Polling-based; events arrive on the next poll, not instantly.',
 	},

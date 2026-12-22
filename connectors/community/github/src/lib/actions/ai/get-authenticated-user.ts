@@ -12,7 +12,7 @@ export const githubGetAuthenticatedUserAction = createAction({
   displayName: 'Get Authenticated User (Agent)',
   description: 'Returns the profile of the connected account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the profile of the connected account (GET /user) — the "who am I" call whose login feeds self-scoped operations. Under GitHub App auth this reflects the bot identity (e.g. "app-name[bot]"), not a human user. Read-only and idempotent.',
     idempotent: true,

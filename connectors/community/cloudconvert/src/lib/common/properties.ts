@@ -128,7 +128,6 @@ export const convertFileProps = () => ({
       options: [
         { label: 'File Upload', value: 'upload' },
         { label: 'File URL', value: 'url' },
-        { label: 'Stored File ID', value: 'stored_file' },
       ]
     },
     defaultValue: 'upload'
@@ -141,11 +140,6 @@ export const convertFileProps = () => ({
   url: Property.ShortText({
     displayName: 'File URL',
     description: 'URL of the file to convert',
-    required: false,
-  }),
-  stored_file_id: Property.ShortText({
-    displayName: 'Stored File ID',
-    description: 'ID of a previously stored file in Activepieces to convert',
     required: false,
   }),
   input_format: Property.StaticDropdown({

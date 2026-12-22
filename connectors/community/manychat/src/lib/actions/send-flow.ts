@@ -11,7 +11,7 @@ export const sendFlowAction = createAction({
 	displayName: 'Send Flow to Subscriber',
 	description: 'Starts a published ManyChat flow for a subscriber.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Starts a published ManyChat flow for one subscriber by subscriber ID and flow namespace (ns from "List Flows"). Use to run a prepared multi-step conversation; for a single ad-hoc message use "Send Content to Subscriber". The subscriber must be inside the 24-hour messaging window, and ManyChat caps sends at 100 per subscriber per hour. The flow must be published in ManyChat; drafts appear in the list but can\'t be sent. Each call starts the flow again.',
 		idempotent: false,

@@ -11,7 +11,7 @@ export const deleteWebhook = createAction({
   displayName: 'Delete Webhook',
   description: 'Permanently delete a webhook from the connected Hugging Face account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Permanently deletes a webhook by its 24-character ID; the Hub stops calling its URL and the configuration, including any signing secret, is lost. To pause deliveries reversibly, prefer Enable or Disable Webhook. Find the ID with List Webhooks. Needs a 'write' role token or a fine-grained token with webhook permission. Cannot be undone, and a retry after success fails with 404.",
     idempotent: false,

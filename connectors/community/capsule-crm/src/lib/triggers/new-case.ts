@@ -5,7 +5,7 @@ export const newCaseTrigger = capsuleCrmCreateTrigger({
   name: 'new_case',
   displayName: 'New Case',
   description: 'Fires when a new case (project) is created in Capsule CRM. Same event as New Project; kept for existing flows.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new case (project) is created in Capsule CRM, delivering the created case record. Use to react to newly opened cases.',
   },

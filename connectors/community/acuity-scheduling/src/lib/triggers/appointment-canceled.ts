@@ -18,7 +18,7 @@ export const appointmentCanceledTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Appointment Canceled',
 	description: 'Triggers when an appointment is canceled.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when an appointment is canceled in Acuity, emitting the canceled appointment details. Can be scoped to a specific calendar and/or appointment type; events outside the configured scope are ignored.',
 	},

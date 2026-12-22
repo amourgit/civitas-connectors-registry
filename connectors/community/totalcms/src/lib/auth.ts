@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, PieceAuth, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
 
@@ -6,7 +6,7 @@ export function totalcmsBaseUrl(domain: string): string {
   return domain.trim().replace(/\/+$/, '');
 }
 
-export const cmsAuth = PieceAuth.CustomAuth({
+export const cmsAuth = ConnectorAuth.CustomAuth({
   displayName: 'Total CMS Connection',
   description: `Connect a Total CMS 3 site.
 
@@ -23,7 +23,7 @@ API keys need the Pro edition of Total CMS (local development domains such as lo
       placeholder: 'https://www.example.com',
       required: true,
     }),
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'A Total CMS API key, starting with tcms_',
       required: true,
@@ -102,4 +102,4 @@ function hasDataList(body: unknown): boolean {
   return Array.isArray(Reflect.get(body, 'data'));
 }
 
-export type TotalCMSAuthType = AppConnectionValueForAuthProperty<typeof cmsAuth>;
+export type TotalCMSAuthType = CredentialValueForAuthProperty<typeof cmsAuth>;

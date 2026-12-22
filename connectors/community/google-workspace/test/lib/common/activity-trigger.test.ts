@@ -66,7 +66,7 @@ const trigger = createActivityTrigger({
   classification: 'READ',
   displayName: 'Test',
   description: 'Test',
-  aiMetadata: { description: 'Test' },
+  usageHints: { description: 'Test' },
   props: {},
   query: () => ({ application: 'admin', eventName: 'CREATE_USER' }),
   accept: ({ event }) => event.eventName !== 'IGNORED',
@@ -89,7 +89,7 @@ function ctx({
     propsValue: {},
     store,
     webhookUrl: WEBHOOK_URL,
-    flows: { current: { id: FLOW_ID, version: { id: version } } },
+    subscriptionId: version,
     payload: { headers: {}, body: undefined, queryParams: {}, ...payload },
   };
 }
@@ -693,16 +693,16 @@ describe('createActivityTrigger()', () => {
     });
   });
 
-  describe('flow versions', () => {
-    it('should read the flow version id from the context in every hook', async () => {
+  describe('subscription ids', () => {
+    it('should read the subscription id from the context in every hook', async () => {
       const store = memoryStore();
       const reads: string[] = [];
       const tracked = ({ hook, payload }: { hook: string; payload?: { headers: Record<string, string>; body: unknown } }) => {
         const context = ctx({ store, payload });
-        Object.defineProperty(context.flows.current, 'version', {
+        Object.defineProperty(context, 'subscriptionId', {
           get: () => {
             reads.push(hook);
-            return { id: VERSION };
+            return VERSION;
           },
         });
         return context;
@@ -720,7 +720,7 @@ describe('createActivityTrigger()', () => {
       expect([...store.data.keys()]).toEqual([DISABLED_KEY]);
     });
 
-    it('should keep every key of a version under its flow version id', async () => {
+    it('should keep every key of a version under its subscription id', async () => {
       const { store } = await renewed();
       store.data.set(PENDING_KEY, 'pending');
 

@@ -13,7 +13,7 @@ export const opnformCreateSubmissionAction = createAction({
 	description: 'Submits answers to a public form.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Submits answers to a public form, as if someone filled it in, so the form's active integrations may fire. Answers are keyed by field id from Get Form. Draft, closed, password- or captcha-protected forms may reject it. Not idempotent: each call adds a submission.",
 		idempotent: false,

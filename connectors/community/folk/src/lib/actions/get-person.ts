@@ -12,7 +12,7 @@ export const getPerson = createAction({
   description: 'Retrieve detailed information about a person from your Folk workspace.',
   audience: 'human',
   outputSchema: folkOutputSchemas.legacyPersonWrite,
-  aiMetadata: {
+  usageHints: {
     description: 'Fetches the full record of a single Folk person (contact) by their person ID. Use when you already have the person ID and need their current details; if you only have a name or email, find the ID first with List People. Read-only and idempotent.',
     idempotent: true,
   },

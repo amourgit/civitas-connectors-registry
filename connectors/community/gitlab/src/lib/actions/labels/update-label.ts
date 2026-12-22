@@ -13,7 +13,7 @@ export const updateLabelAction = createAction({
   description: 'Renames or recolors a project label. Fields left empty are not changed.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Changes a GitLab project label: new name, color, description or priority. Only the fields you set are sent; use the Clear options to remove the description or priority. Renaming updates the label on every issue and merge request that has it. Group labels cannot be changed here.',
     idempotent: true,
   },

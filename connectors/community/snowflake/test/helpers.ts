@@ -1,6 +1,6 @@
 import { Readable } from 'stream';
 import { vi } from 'vitest';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 export type Call = { sql: string; binds: unknown[] | undefined };
 type Responder = { match: RegExp; rows: Record<string, unknown>[] | Error };
@@ -81,7 +81,7 @@ export const fakeSdk = {
 };
 
 export const customAuth = {
-  type: AppConnectionType.CUSTOM_AUTH,
+  type: CredentialType.CUSTOM_AUTH,
   props: {
     account: 'org-acct',
     username: 'AP_TEST',
@@ -92,7 +92,7 @@ export const customAuth = {
 };
 
 export const oauthAuth = {
-  type: AppConnectionType.OAUTH2,
+  type: CredentialType.OAUTH2,
   access_token: 'token-123',
   props: { account: 'org-acct', role: 'AP_ROLE' },
 };

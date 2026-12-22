@@ -11,7 +11,7 @@ export const aiGetRecordingTranscript = createAction({
   displayName: 'Get Recording Transcript (AI)',
   description: 'Gets the transcript of one recording by its recording ID. Built for AI agents.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the full speaker-attributed transcript of one Fathom recording, each line with speaker name, matched invitee email and HH:MM:SS timestamp. Use when exact wording or who-said-what matters; prefer Get Recording Summary for a recap. Heavy-request limit applies. Read-only and idempotent.',
     idempotent: true,

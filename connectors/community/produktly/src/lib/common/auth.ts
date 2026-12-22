@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { AuthenticationType, HttpMethod, httpClient } from '@civitas/connector-common';
 
-export const produktlyAuth = PieceAuth.SecretText({
+export const produktlyAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `**How to get your Produktly API key:**
 

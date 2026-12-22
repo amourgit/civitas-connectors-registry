@@ -13,7 +13,7 @@ export const zohoDeskGetContractCommentAction = createAction({
 	description: 'Gets one comment on a contract.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one comment on a contract, with its author and content.',
 		idempotent: true,
 	},

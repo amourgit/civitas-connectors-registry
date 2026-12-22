@@ -30,7 +30,7 @@ export const aiGetCalendar = createAction({
   description:
     'Fetch one calendar\'s metadata (summary, time zone, description, location) by its calendar ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch one calendar\'s metadata — summary, timeZone, description, and location — by its calendar ID. Use this to read a calendar\'s time zone, which is load-bearing when constructing correct event start/end windows. Resolve calendarId via google_calendar_list_calendars (default "primary"). Read-only and idempotent.',
     idempotent: true,

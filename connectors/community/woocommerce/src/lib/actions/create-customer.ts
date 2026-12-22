@@ -19,7 +19,7 @@ export const wooCreateCustomer = createAction({
   displayName: 'Create Customer',
   description: 'Create a customer account in your store',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new customer account in a WooCommerce store with email, name, username, password, and a billing/shipping address (the same address is applied to both). Use when an agent needs to register a shopper. Not idempotent: each call creates a new customer, and email and username must be unique in the store.',
     idempotent: false,

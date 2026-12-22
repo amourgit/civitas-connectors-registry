@@ -1,8 +1,8 @@
 import {
   createTrigger,
   TriggerStrategy,
-  PiecePropValueSchema,
-  AppConnectionValueForAuthProperty,
+  ConnectorPropValueSchema,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -19,7 +19,7 @@ const getToken = (auth: any): string => {
 };
 
 const newTaskPolling: Polling<
-  AppConnectionValueForAuthProperty<typeof meistertaskAuth>,
+  CredentialValueForAuthProperty<typeof meistertaskAuth>,
   Record<string, any>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -45,7 +45,7 @@ export const newTask = createTrigger({
   classification: 'READ',
   displayName: 'New Task',
   description: 'Triggers when a task is created or changed.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a task is created or updated in the connected MeisterTask account; deduplication is keyed on the task\'s last-updated time, so it re-fires whenever a task changes, not only on creation. Represents the latest create-or-edit event across the account\'s tasks.',
   },
   props: {

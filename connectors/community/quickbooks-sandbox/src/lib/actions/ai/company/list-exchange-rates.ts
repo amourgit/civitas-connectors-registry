@@ -12,7 +12,7 @@ export const listExchangeRatesAction = createAction({
 	description: 'Lists exchange rates, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists currency exchange rates against the home currency, with an optional QuickBooks query filter (e.g. "SourceCurrencyCode = \'EUR\'" or "AsOfDate = \'2025-01-01\'") and sort. Needs multicurrency on, which can\'t be turned off once enabled; use Get Exchange Rate for one currency on one date. Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

@@ -27,7 +27,7 @@ export const getDocumentPlaintext = createAction({
 	displayName: 'Get Document Plain Text',
 	description: 'Get the plain text content of a Google Docs document.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns just the body prose of a Google Docs document as a plain string, flattened from the document.get response. Pick this over Read Document when you only need the text to summarize/extract/classify and want to avoid the large nested structural JSON. Only top-level paragraph text is included — tables, headers, footers, footnotes, and tabs are omitted. Read-only and idempotent.',
 		idempotent: true,

@@ -18,7 +18,7 @@ export const stripeNewPaymentLink = createTrigger({
   classification: 'READ',
   displayName: 'New Payment Link',
   description: 'Fires when a payment link is created.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new payment link is created in Stripe (the payment_link.created event), emitting the new payment link including its shareable URL. Use to react to payment-link creation, such as distributing the URL or logging it.',
   },

@@ -14,7 +14,7 @@ export const updateFeatureFlag = createAction({
   displayName: 'Update Feature Flag',
   description: 'Turn a flag on/off, rename it or change its rollout.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates a PostHog feature flag by numeric flag id. Only the fields you pass change: active (true/false) turns the flag on or off, name changes the description, rolloutPercentage (0-100) sets the rollout of a flag that has exactly one release condition (fails on flags with several conditions or variants, to avoid wiping them). At least one field is required. Safe to repeat with the same values.',
     idempotent: true,
   },

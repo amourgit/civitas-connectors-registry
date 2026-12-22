@@ -13,7 +13,7 @@ export const getChannelMembersByIdsAction = createAction({
   description: 'Gets the channel memberships of several users.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the memberships in one channel of the given users; users not in the channel are left out, so it doubles as a membership check. For one user use Get Channel Member.',
     idempotent: true,

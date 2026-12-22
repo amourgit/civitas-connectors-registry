@@ -11,7 +11,7 @@ export const createTagAction = createAction({
   displayName: 'Create Tag',
   description: 'Creates a post tag, or returns the existing one with the same name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets or creates a WordPress post tag by name. If a tag with that name already exists it is returned unchanged with created=false; otherwise a new one is created with created=true. Use the returned ID in create_blog_post. Safe to retry.',
     idempotent: true,

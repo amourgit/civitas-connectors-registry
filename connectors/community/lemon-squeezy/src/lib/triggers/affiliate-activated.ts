@@ -9,7 +9,7 @@ export const affiliateActivatedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Affiliate Activated',
   description: 'Triggers when an affiliate is activated',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an affiliate is activated in a Lemon Squeezy store. Represents the activated affiliate record, marking them eligible to earn commissions.',
   },
   type: TriggerStrategy.WEBHOOK,

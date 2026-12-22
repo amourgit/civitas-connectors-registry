@@ -16,7 +16,7 @@ export const outlookCalendarUpdateCalendarPermissionAction = createAction({
   description: "Changes a share recipient's or delegate's role on a calendar.",
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the role of an existing share recipient or delegate on a calendar; only the role can change. Calendar ID comes from List Calendars or Get Calendar; Permission ID from List Calendar Permissions, whose allowedRoles lists the roles this person can get.',
     idempotent: true,

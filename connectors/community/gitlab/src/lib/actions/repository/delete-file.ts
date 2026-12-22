@@ -15,7 +15,7 @@ export const deleteFileAction = createAction({
   description: 'Deletes a file from a branch with a commit.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one file from a branch of a GitLab repository as a new commit. The file stays in history but is gone from the branch. A second call fails because the file no longer exists.',
     idempotent: false,

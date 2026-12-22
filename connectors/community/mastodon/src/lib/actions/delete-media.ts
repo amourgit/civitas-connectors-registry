@@ -11,7 +11,7 @@ export const deleteMedia = createAction({
   displayName: 'Delete Media',
   description: 'Delete an uploaded media file that is not attached to a status.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes an uploaded media attachment that has not been attached to a status yet (attached media is removed by deleting the status). Requires Mastodon 4.4 or later. Irreversible; repeating the call fails with not found.',
     idempotent: false,

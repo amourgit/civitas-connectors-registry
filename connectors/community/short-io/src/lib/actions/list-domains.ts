@@ -10,7 +10,7 @@ export const listDomainsAction = createAction({
   description: 'List every domain on the Short.io account.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all branded domains on the connected Short.io account with their numeric ID and hostname. Use first to learn which domain to pass to other Short.io steps. Read-only.',
     idempotent: true,

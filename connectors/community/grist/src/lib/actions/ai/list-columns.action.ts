@@ -13,7 +13,7 @@ export const gristListColumnsAction = createAction({
   description: 'Lists the columns of a table.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns each column's ID, type, label and formula flag for a table. Use it to learn the column IDs and types needed by record actions.",
     idempotent: true,

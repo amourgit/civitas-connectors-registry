@@ -12,7 +12,7 @@ const createContactAi = createAction({
   displayName: 'Create Contact',
   description: 'Add a contact person to a lead.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a Close contact (a person) on an existing lead given its lead id (lead_...), with optional title, email, phone and website. If no lead id is passed, Close creates a new lead named after the contact. Custom fields take cf_ ids from List Custom Fields. Calling it twice creates two contacts, so check with Search Contacts first.',
     idempotent: false,
   },

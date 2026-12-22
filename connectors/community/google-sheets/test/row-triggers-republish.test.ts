@@ -9,13 +9,13 @@ const newOrUpdated = webhookTrigger({ trigger: newOrUpdatedRowTrigger });
 
 const CHANGE = { 'x-goog-resource-state': 'update', 'x-goog-changed': 'content' };
 
-function ctx<T>({ store, isRepublish }: { store: ReturnType<typeof memoryStore>['store']; isRepublish?: boolean }): T {
+function ctx<T>({ store, isResubscribe }: { store: ReturnType<typeof memoryStore>['store']; isResubscribe?: boolean }): T {
 	return engineContext({
 		context: {
 			auth: { type: 'OAUTH2', access_token: 'tok', props: {}, data: {} },
 			propsValue: { includeTeamDrives: false, spreadsheetId: 'ss1', sheetId: 0, trigger_column: 'all_columns' },
 			store,
-			isRepublish,
+			isResubscribe,
 			webhookUrl: 'https://cloud.example/v1/webhooks/flow-1',
 			payload: { headers: CHANGE, body: {}, queryParams: {} },
 		},
@@ -49,7 +49,7 @@ describe('Google Sheets row triggers on republish', () => {
 
 		rows().push(cells({ values: ['c@x.com', 'new'] }));
 		await rowAdded.onDisable(ctx({ store }));
-		await rowAdded.onEnable(ctx({ store, isRepublish: true }));
+		await rowAdded.onEnable(ctx({ store, isResubscribe: true }));
 		rows().push(cells({ values: ['d@x.com', 'new'] }));
 
 		expect(await fired({ value: rowAdded.run(ctx({ store })) })).toEqual([4, 5]);
@@ -72,7 +72,7 @@ describe('Google Sheets row triggers on republish', () => {
 
 		rows()[1] = cells({ values: ['a@x.com', 'paid'] });
 		await newOrUpdated.onDisable(ctx({ store }));
-		await newOrUpdated.onEnable(ctx({ store, isRepublish: true }));
+		await newOrUpdated.onEnable(ctx({ store, isResubscribe: true }));
 		rows()[2] = cells({ values: ['b@x.com', 'paid'] });
 
 		expect(await fired({ value: newOrUpdated.run(ctx({ store })) })).toEqual([2, 3]);
@@ -88,7 +88,7 @@ describe('Google Sheets row triggers on republish', () => {
 		fakeGoogle.tabs.splice(0, 1);
 		await trigger.onDisable(ctx({ store }));
 
-		await expect(trigger.onEnable(ctx({ store, isRepublish: true }))).rejects.toThrow();
+		await expect(trigger.onEnable(ctx({ store, isResubscribe: true }))).rejects.toThrow();
 	});
 
 	it('New or Updated Row starts from the current rows when the flow is turned off and on', async () => {

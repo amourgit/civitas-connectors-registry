@@ -10,7 +10,7 @@ export const updateLead = createAction({
   displayName: 'Update Lead',
   description: 'Update an existing lead\'s details.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update fields on an existing lead identified by lead ID — campaign assignment, phone number, status, and/or custom variables. At least one field must be supplied or the action errors. Idempotent: re-sending the same values leaves the lead in the same state.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const uploadFile = createAction({
 	description: 'Upload a file to PDF.co and get a link other PDF.co steps can use.',
 	audience: 'both',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Uploads a file to PDF.co temporary storage (kept for 1 hour) and returns a URL that any PDF.co action accepts as its source. Use when a PDF.co action only takes a URL and the file is not public. Costs 7 credits. Not idempotent: each call stores a new copy.',
 		idempotent: false,

@@ -13,7 +13,7 @@ export const listCampaignsAction = createAction({
   description: 'List the email campaigns in your SendFox account',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of campaigns with their IDs, titles, subjects, senders and scheduled and sent times. Use it to find a campaign ID for Get Campaign or Get Campaign Stats.',
     idempotent: true,

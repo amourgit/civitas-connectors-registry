@@ -12,7 +12,7 @@ export const listGroupBillableMembersAction = createAction({
   description: 'Lists the members who count toward the paid seats of a top-level group.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the billable members (used seats) of a top-level GitLab group, including members of its subgroups and projects, with last activity. Only works on a top-level group and requires the Owner role. Returns one page plus nextPage/hasMore.',
     idempotent: true,
   },

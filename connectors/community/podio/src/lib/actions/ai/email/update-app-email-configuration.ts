@@ -13,7 +13,7 @@ export const updateAppEmailConfigurationAction = createAction({
   description: 'Changes how emails sent to an app become items.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the email-to-item configuration of one Podio app: whether attachments are kept and which app field receives the subject, body, contact or sender. A setting left unset keeps its current value; Field Mappings, when set, replaces all mappings. The app id comes from List Apps, the field ids from Get App.',
     idempotent: true,

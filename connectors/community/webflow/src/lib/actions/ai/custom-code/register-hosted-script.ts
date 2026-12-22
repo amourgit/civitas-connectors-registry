@@ -13,7 +13,7 @@ export const registerHostedScriptAction = createAction({
 	description: 'Registers an externally hosted script to a site.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Registers a script hosted at an external URL to a site and returns its id and version. Registering does not apply it: pass the id and version to Upsert Site Custom Code or Upsert Page Custom Code. For code Webflow should host, use Register Inline Script. Get the site id from List Sites.',
 		idempotent: false,

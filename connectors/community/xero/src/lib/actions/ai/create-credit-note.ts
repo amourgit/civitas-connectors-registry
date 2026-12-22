@@ -12,7 +12,7 @@ export const xeroCreateCreditNoteAi = createAction({
   displayName: 'Create Credit Note',
   description: 'Creates a customer or supplier credit note for a contact ID with line items.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a credit note for an existing ContactID: ACCRECCREDIT for a customer (reduces what they owe) or ACCPAYCREDIT for a supplier, with JSON line items; saved as DRAFT unless Status is SUBMITTED or AUTHORISED. Use Allocate Credit Note to Invoice afterwards to apply it. Not idempotent: each call creates another credit note.',
     idempotent: false,

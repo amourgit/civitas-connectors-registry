@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { zendeskAuth } from './lib/auth';
 import { getZendeskAuthorizationHeader, getZendeskBaseUrl } from './lib/common/client';
 import { newTicketInView } from './lib/trigger/new-ticket-in-view';
@@ -130,14 +130,13 @@ import { zendeskSearchUsers } from './lib/actions/ai/users/search-users';
 import { zendeskUpdateUserIdentity } from './lib/actions/ai/users/update-user-identity';
 import { zendeskUpdateUser } from './lib/actions/ai/users/update-user';
 
-export const zendesk = createPiece({
+export const zendesk = createConnector({
   displayName: 'Zendesk',
   description: 'Customer service software and support ticket system',
 
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/zendesk.png',
   authors: ["kishanprmr","MoShizzle","khaledmashaly","abuaboud","aryel780","onyedikachi-david","murex971","Talaljaber"],
-  categories: [PieceCategory.CUSTOMER_SUPPORT],
+  categories: [ConnectorCategory.CUSTOMER_SUPPORT],
   auth: zendeskAuth,
   actions: [
     createTicketAction,

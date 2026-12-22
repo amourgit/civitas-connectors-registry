@@ -1,7 +1,7 @@
 import { HttpError, httpClient, HttpMethod } from '@civitas/connector-common';
 import {
-    AppConnectionType,
-    AppConnectionValueForAuthProperty,
+    CredentialType,
+    CredentialValueForAuthProperty,
     createMockActionContext,
     InputPropertyMap,
     OutputSchema,
@@ -512,8 +512,8 @@ const ROUTE_CASES: [ObjectTypeKey, string, ObjectTypeKey, string, string, Object
     ['system_group', 'g2', 'user_group', 'g1', '/systemgroups/g2/associations', 'user_group', 'g1'],
 ];
 
-const CONNECTION: AppConnectionValueForAuthProperty<typeof jumpcloudAuth> = {
-    type: AppConnectionType.CUSTOM_AUTH,
+const CONNECTION: CredentialValueForAuthProperty<typeof jumpcloudAuth> = {
+    type: CredentialType.CUSTOM_AUTH,
     props: { apiKey: 'key', region: 'us', orgId: undefined },
 };
 

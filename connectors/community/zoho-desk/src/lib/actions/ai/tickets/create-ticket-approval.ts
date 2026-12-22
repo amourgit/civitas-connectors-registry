@@ -15,7 +15,7 @@ export const zohoDeskCreateTicketApprovalAction = createAction({
 	description: 'Requests approval on a ticket from agents.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an approval request on one ticket, sent to the given approver agents (from List Agents). Not idempotent: each call creates a new request.',
 		idempotent: false,

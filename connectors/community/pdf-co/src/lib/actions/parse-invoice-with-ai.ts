@@ -13,7 +13,7 @@ export const parseInvoiceWithAi = createAction({
 	description: 'Extract vendor, customer, totals, dates and line items from an invoice of any layout.',
 	audience: 'both',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Uses PDF.co\'s AI Invoice Parser to extract vendor, customer, invoice number, dates, totals, tax and line items from an invoice PDF of any layout (public URL or file), no template needed. The job runs in the background and is checked for up to 4 minutes; if still running, status "working" and the job ID are returned: call this action again with only that Job ID to get the fields without starting a new parse. Costs 100 credits per page. Not idempotent: AI output can differ between runs.',
 		idempotent: false,

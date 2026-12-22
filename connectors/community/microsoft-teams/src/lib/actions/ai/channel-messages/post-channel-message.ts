@@ -14,7 +14,7 @@ export const postChannelMessage = createAction({
   description: 'Posts a new top-level message to a channel.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a new top-level message to a channel; use Post Channel Message Reply to answer an existing thread. To @mention users, set Content Type to html, add each user to Mentions (user ID from List Team Members or List Users) and write mention N as <at id="N">displayName</at> in Content, N being its index in Mentions starting at 0; the action rejects mentions with text content or a missing tag. Team IDs come from List Joined Teams and channel IDs from List Channels.',
     idempotent: false,

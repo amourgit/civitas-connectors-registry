@@ -11,7 +11,7 @@ export const runUserVerificationProfileAction = createAction({
   description:
     'Kicks off a new identity check for a person. AiPrise will run the checks defined in your chosen template (e.g. ID document scan, liveness, address).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts a server-side identity (KYC) verification for an existing user profile by running the checks bundled in a given AiPrise template (ID scan, liveness, address, etc.). Use when you want to programmatically begin verifying a person you have already created a profile for, rather than sending them a hosted link. Requires a template ID and your user_profile_id. Not idempotent — each call launches a new verification session.',
     idempotent: false,

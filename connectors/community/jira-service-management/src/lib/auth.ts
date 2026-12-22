@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { AppConnectionType, AppConnectionValueForAuthProperty, PieceAuth, Property, isNil } from '@civitas/connector-sdk';
+import { CredentialType, CredentialValueForAuthProperty, ConnectorAuth, Property, isNil } from '@civitas/connector-sdk';
 import { JSM_DEPLOYMENT, JsmApiError, JsmAuthProps, JsmUser, jsmClient } from './common/client';
 
-export const jsmCloudAuth = PieceAuth.CustomAuth({
+export const jsmCloudAuth = ConnectorAuth.CustomAuth({
 	displayName: 'Jira Cloud',
 	description: `
 Use this when your Jira site ends with \`atlassian.net\`. For Jira hosted by your company, click **Try another method** below and pick Jira Data Center.
@@ -24,7 +24,7 @@ Connect an account that is an agent or admin of the service desk.
 			description: 'The email you use to log in to Jira.',
 			required: true,
 		}),
-		apiToken: PieceAuth.SecretText({
+		apiToken: ConnectorAuth.SecretText({
 			displayName: 'API Token',
 			description: 'Your Jira API token.',
 			required: true,
@@ -34,7 +34,7 @@ Connect an account that is an agent or admin of the service desk.
 	getConnectionIdentifier: async ({ auth }) => describeConnection(cloudProps(auth)),
 });
 
-export const jsmDataCenterAuth = PieceAuth.BasicAuth({
+export const jsmDataCenterAuth = ConnectorAuth.BasicAuth({
 	displayName: 'Jira Data Center',
 	description: `
 Use this when Jira is hosted by your company. For a site ending with \`atlassian.net\`, click **Try another method** below and pick Jira Cloud.
@@ -64,7 +64,7 @@ export const jsmConnection = {
 };
 
 function toProps(auth: JsmAuthValue): JsmAuthProps {
-	return auth.type === AppConnectionType.BASIC_AUTH ? dataCenterProps(auth) : cloudProps(auth.props);
+	return auth.type === CredentialType.BASIC_AUTH ? dataCenterProps(auth) : cloudProps(auth.props);
 }
 
 function cloudProps({ instanceUrl, email, apiToken }: { instanceUrl: string; email: string; apiToken: string }): JsmAuthProps {
@@ -119,4 +119,4 @@ function isValidUrl(value: string): boolean {
 	}
 }
 
-export type JsmAuthValue = AppConnectionValueForAuthProperty<typeof jsmAuth>;
+export type JsmAuthValue = CredentialValueForAuthProperty<typeof jsmAuth>;

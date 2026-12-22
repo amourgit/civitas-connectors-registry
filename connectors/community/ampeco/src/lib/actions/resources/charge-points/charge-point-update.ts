@@ -16,7 +16,7 @@ export const chargePointUpdateAction = createAction({
   displayName: 'Resources - Charge Points - Charge Point Update',
   description: 'Update a charge point.',
   audience: 'both',
-  aiMetadata: { description: 'Update an existing charge point by its numeric ID, changing fields such as name, type (public/private/personal), status, location, network, capabilities, partner, and smart-charging settings. Only the fields you supply are modified. Note tags are replaced wholesale on PATCH: any tag you omit is removed from the charge point.', idempotent: false },
+  usageHints: { description: 'Update an existing charge point by its numeric ID, changing fields such as name, type (public/private/personal), status, location, network, capabilities, partner, and smart-charging settings. Only the fields you supply are modified. Note tags are replaced wholesale on PATCH: any tag you omit is removed from the charge point.', idempotent: false },
   props: {
         
   chargePoint: Property.Number({

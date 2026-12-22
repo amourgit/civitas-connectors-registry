@@ -11,7 +11,7 @@ export const searchDuckduckgo = createAction({
   displayName: 'Search DuckDuckGo',
   description: 'Run a DuckDuckGo web search for a query.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search the web with DuckDuckGo and get ranked organic results for a query. Use as a privacy-oriented alternative web search engine to cross-check or supplement Google and Bing web results. Scope results to a region with the Region code.',
     idempotent: true,

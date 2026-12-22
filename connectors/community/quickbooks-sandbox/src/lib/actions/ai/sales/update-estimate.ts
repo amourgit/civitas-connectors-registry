@@ -13,7 +13,7 @@ export const updateEstimateAction = createAction({
 	description: 'Changes fields of an existing estimate.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you set on one estimate (a sparse update); the latest SyncToken is read first. Setting Lines replaces all existing lines, so pass the full list (from Get Estimate) with your changes. Set TxnStatus (Pending, Accepted, Closed, Rejected) through Additional Fields. Get the id from List Estimates.',
 		idempotent: true,

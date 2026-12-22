@@ -11,7 +11,7 @@ export const mapWebsiteAction = createAction({
 	displayName: 'Map Website',
 	description: 'Crawl a website starting from a root URL and return the URL structure discovered, without page content.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Explore a website starting from a root URL, following links up to a depth and breadth limit, and return the list of URLs discovered — no page content. Use to discover a site's structure or find candidate URLs to pass to `tavily_extract` or `tavily_crawl_website`. Not idempotent: the set of URLs discovered can change between runs.",
 		idempotent: false,

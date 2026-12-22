@@ -11,7 +11,7 @@ export const aiGetMe = createAction({
   displayName: 'Get Profile',
   description: 'Returns the Nuelink user the API key belongs to.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the user the API key acts as (opaque id, name, joinedAt, timezone), to confirm whose account is in use. The user timezone may be null or an internal UUID: never use it for scheduling; scheduled times use the brand timezone from nuelink_list_brands. Read-only.',
     idempotent: true,

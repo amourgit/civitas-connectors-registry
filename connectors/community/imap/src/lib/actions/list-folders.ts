@@ -9,7 +9,7 @@ export const listFolders = createAction({
   displayName: 'List Folders',
   description: 'Lists every folder in the mailbox.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all IMAP folders with their full path, delimiter, parent and detected special-use role (Trash, Drafts, Sent, Junk, Archive, All). Call first to learn exact folder paths for every other IMAP tool. special_use_source "name" means the role was guessed from the folder name. Set include_counts only when counts are needed: it costs one STATUS per folder. Read-only, safe to retry.',
     idempotent: true,

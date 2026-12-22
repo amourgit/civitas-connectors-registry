@@ -12,7 +12,7 @@ export const silenceUserAction = createAction({
   displayName: 'Silence User',
   description: 'Stops a Discourse user from posting until a date.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Silence a Discourse user by numeric user ID: they can still read and log in but cannot post or message until the date (or indefinitely if empty). Moderation action with real impact on a person: only call on an explicit request from a moderator. Needs an admin or moderator key. Optional Message is emailed to the user. Reversible with Unsilence User.',
     idempotent: true,

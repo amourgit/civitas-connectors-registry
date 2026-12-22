@@ -12,7 +12,7 @@ export default createAction({
   description: 'Fetches subprojects from Clockodo',
   audience: 'both',
   outputSchema: clockodoOutputSchemas.subprojects,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Clockodo subprojects (id, name, parent project id), optionally only those of one project given by its numeric project id from Get Projects, following every page. Read-only and idempotent.',
     idempotent: true,

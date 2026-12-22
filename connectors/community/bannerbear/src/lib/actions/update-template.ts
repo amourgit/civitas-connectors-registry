@@ -11,7 +11,7 @@ export const updateTemplateAction = createAction({
   displayName: 'Update Template',
   description: 'Rename a template or change its tags.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update a Bannerbear template name, tags, or metadata (V2) / description (V5). Fields left empty are not changed; tags replace the full list. Setting the same values again changes nothing.',
     idempotent: true,

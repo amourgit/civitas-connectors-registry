@@ -15,7 +15,7 @@ export const stripeGetDispute = createAction({
   displayName: 'Get Dispute (Agent)',
   description: 'Retrieve a dispute by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single Stripe dispute (chargeback) by its ID (e.g., dp_...), including its status, reason, and evidence due date. Use List Disputes to discover IDs. Read-only and idempotent.',
     idempotent: true,

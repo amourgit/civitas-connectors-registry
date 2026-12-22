@@ -12,7 +12,7 @@ export const attioGetCallRecordingAction = createAction({
 	description: 'Gets a call recording with its transcript.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one call recording, including its transcript when processing has finished (status `completed`).',
 		idempotent: true,
 	},

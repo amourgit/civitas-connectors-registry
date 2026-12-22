@@ -13,7 +13,7 @@ export const getChannelUnreadAction = createAction({
   description: 'Gets a user\'s unread message and mention counts in a channel.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns how many unread messages and mentions a user has in one channel; pass "me" for the connected account. Clear them with Mark Channels Read.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const createBoard = createAction({
   displayName: 'Create Board',
   description: 'Create a new Pinterest board for organizing Pins.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Pinterest board to organize Pins, with a name and optional description and privacy level. Use before adding Pins when no suitable board exists. Each call creates a separate board even with identical input, so it is not idempotent.',
     idempotent: false,

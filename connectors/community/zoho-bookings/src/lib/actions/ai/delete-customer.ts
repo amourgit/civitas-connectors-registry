@@ -12,7 +12,7 @@ export const zohoBookingsDeleteCustomerAction = createAction({
 	description: 'Permanently delete a customer.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Permanently delete a customer by customer ID. Fails while the customer has upcoming appointments. The ID comes from Create Customer or from the customer's page URL in Zoho Bookings.",
 		idempotent: false,

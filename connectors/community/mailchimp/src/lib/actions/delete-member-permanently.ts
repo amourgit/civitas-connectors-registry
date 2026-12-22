@@ -12,7 +12,7 @@ export const deleteMemberPermanently = createAction({
   displayName: 'Delete Member Permanently',
   description: 'Permanently delete a member and their data from an audience. This cannot be undone and the address cannot be re-imported later.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently erases one member (list_id + email) and all their data from the audience, for privacy or GDPR requests. It cannot be undone, and Mailchimp blocks re-importing the address afterwards (the person must re-subscribe themselves). To stop emailing someone but keep the record, use Archive Subscriber or set status to unsubscribed instead. Not idempotent: a second call fails because the member is gone.',
     idempotent: false,
   },

@@ -11,7 +11,7 @@ export const newIssue = createTrigger({
 	classification: 'READ',
 	displayName: 'New Issue',
 	description: 'Triggers when a new issue is created.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new issue is created in Jira Data Center/Server, optionally limited to issues matching a JQL filter. Each event is one newly created issue with its full field data (summary, project, type, status, reporter, etc.). Polling-based; events arrive on the next poll, not instantly.',
 	},

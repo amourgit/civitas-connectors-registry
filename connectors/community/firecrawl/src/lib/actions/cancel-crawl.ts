@@ -12,7 +12,7 @@ export const cancelCrawl = createAction({
   description: 'Cancel an in-flight crawl job by its ID.',
   audience: 'ai',
   outputSchema: cancelCrawlActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Cancels an in-flight crawl job by its ID, stopping further page discovery and fetching. Pick this to abort a running Crawl Website (this is also the delete verb — Firecrawl has one DELETE for cancel and delete); use Get Crawl Results to inspect what completed first, or List Active Crawls to find the ID. Cancelling an already-finished or unknown job errors, so this is not safe to repeat.',
     idempotent: false,

@@ -10,7 +10,7 @@ export const getChannelEmotes = createAction({
   description: 'List the custom emotes of a channel.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the custom emotes (subscriber, follower and Bits tier emotes) of a Twitch channel (default: the connected account). Channels that are not affiliate or partner return an empty list. Returns emotes[] with id, name, images {url_1x,url_2x,url_4x}, tier, emote_type, emote_set_id, format, scale and theme_mode, plus template (the URL template for other sizes/formats).',
     idempotent: true,

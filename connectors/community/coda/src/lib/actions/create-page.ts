@@ -12,7 +12,7 @@ export const createPageAction = createAction({
 	displayName: 'Create Page',
 	description: 'Adds a page to a doc, optionally as a subpage, with Markdown or HTML content.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Adds a new page (or subpage, with Parent Page ID) to a Coda doc, optionally filled with Markdown or HTML, and by default waits until Coda has created it. Use Update Page to change an existing page. Requires the Doc Maker role. Not idempotent: each call adds another page.',
 		idempotent: false,
 	},

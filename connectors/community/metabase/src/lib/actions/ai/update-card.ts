@@ -13,7 +13,7 @@ export const updateCardAction = createAction({
   description: 'Update a saved question, model or metric.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you set on a question (card): name, query, display, collection, archive state or static embedding. Archive (recoverable) is preferred over Delete Card. Embedding fields need an admin key and embedding enabled on the instance.',
     idempotent: true,

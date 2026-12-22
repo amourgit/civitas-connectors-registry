@@ -11,7 +11,7 @@ export const attachFileByIdAi = createAction({
 	displayName: 'Attach File to Record (by ID)',
 	description: 'Uploads a file into a Files & Images field of a record, by IDs and field slug.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Uploads one file (a file URL or file from an earlier step, up to 100 MB) into a Files & Images field of a SmartSuite record, given Table ID, Record ID and the field slug (field_type filefield in Get Table Schema (by ID)). Returns the files now in that field with their handles. Not idempotent: each call adds another attachment.',
 		idempotent: false,
 	},

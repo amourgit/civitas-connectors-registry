@@ -13,7 +13,7 @@ export const getDashboardAction = createAction({
   description: 'Get a dashboard with its cards, tabs and filters.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one dashboard with its dashcards (each with its own id and card_id), tabs and filter parameters. Use the dashcard ids with Run Dashboard Card Query.',
     idempotent: true,

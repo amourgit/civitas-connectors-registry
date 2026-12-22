@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   Property,
 } from '@civitas/connector-sdk';
 import {
@@ -53,7 +53,7 @@ interface ConversationFilters {
 }
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof heymarketSmsAuth>,
+  CredentialValueForAuthProperty<typeof heymarketSmsAuth>,
   { userId?: number; inboxId?: string }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -115,7 +115,7 @@ export const chatStarted = createTrigger({
   displayName: 'Conversation Started',
   description:
     'Trigger when a new conversation is started or an existing conversation is updated',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a conversation in the monitored Heymarket inbox(es) is started or updated (e.g. a new message arrives or its status changes). Polls for conversations updated since the last run, scoped to the configured Inbox IDs and verifying User ID. Emits each new or changed conversation.',
   },

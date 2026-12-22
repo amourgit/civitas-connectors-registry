@@ -12,7 +12,7 @@ export const newMessage = createTrigger({
   description:
     'Triggers for each new message in a queue. Messages are deleted from the queue once received by this trigger.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per message that arrives in an Amazon SQS queue. Each poll receives up to 100 messages, emits each one, then deletes them from the queue, so the queue should be dedicated to this flow. Delivery is at-least-once: a message whose delete fails is still emitted, is not remembered as seen, and fires again when SQS makes it visible again. Recent message IDs that were deleted are remembered to suppress repeats. A failed flow run does not put the message back.',
   },

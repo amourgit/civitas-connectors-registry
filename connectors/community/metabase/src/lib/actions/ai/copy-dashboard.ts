@@ -13,7 +13,7 @@ export const copyDashboardAction = createAction({
   description: 'Duplicate a dashboard.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a copy of a dashboard and returns it. A deep copy also duplicates its questions; a shallow copy reuses them. Each call creates another copy.',
     idempotent: false,

@@ -1,8 +1,8 @@
 import { zuoraAuth } from '../auth';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   DropdownOption,
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
   Property,
 } from '@civitas/connector-sdk';
 import {
@@ -14,7 +14,7 @@ import {
 } from '@civitas/connector-common';
 
 export async function queryAccounts(
-  auth: AppConnectionValueForAuthProperty<typeof zuoraAuth>
+  auth: CredentialValueForAuthProperty<typeof zuoraAuth>
 ) {
   const token = await getAccessToken(auth);
   const result: Record<string, any>[] = [];
@@ -48,7 +48,7 @@ export async function queryAccounts(
 }
 
 export async function getAccessToken(
-  auth: AppConnectionValueForAuthProperty<typeof zuoraAuth>
+  auth: CredentialValueForAuthProperty<typeof zuoraAuth>
 ): Promise<string> {
   const request: HttpRequest = {
     method: HttpMethod.POST,
@@ -83,7 +83,7 @@ export const zuoraCommonProps = {
             placeholder: 'Please connect your account first',
           };
         }
-        const authValue = auth as AppConnectionValueForAuthProperty<typeof zuoraAuth>;
+        const authValue = auth as CredentialValueForAuthProperty<typeof zuoraAuth>;
         const accounts = await queryAccounts(authValue);
 
         const options: DropdownOption<string>[] = [];

@@ -12,7 +12,7 @@ export const removeCourseEnrollment = createAction({
   displayName: 'Remove Course Access',
   description: "Remove a contact's access to a course",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Removes a Systeme.io contact's access to a course by deleting their enrollment(s) in it; the contact and course stay. Use to revoke access after a refund or cancellation. Idempotent: if the contact is not enrolled it returns not_found=true and changes nothing.",
     idempotent: true,

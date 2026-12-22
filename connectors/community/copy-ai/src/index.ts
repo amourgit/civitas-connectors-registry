@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { runWorkflowAction } from './lib/actions/run-workflow';
 import { getWorkflowRunStatusAction } from './lib/actions/get-workflow-run-status';
@@ -16,7 +16,7 @@ To use Copy AI, you need to get an API key:
 5. Click the Copy button below WORKSPACE API KEY.
 `;
 
-export const copyAi = createPiece({
+export const copyAi = createConnector({
 	displayName: 'Copy.ai',
 	description: 'AI-powered content generation and copywriting platform',
 	logoUrl: 'https://cdn.activepieces.com/pieces/copy-ai.png',
@@ -24,5 +24,5 @@ export const copyAi = createPiece({
 	auth: copyAiAuth,
 	actions: [runWorkflowAction, getWorkflowRunStatusAction, getWorkflowRunOutputsAction],
 	triggers: [workflowRunCompletedTrigger],
-	categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+	categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
 });

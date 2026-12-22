@@ -11,7 +11,7 @@ export const deleteAssociationAction = createAction({
     displayName: 'Delete Association',
     description: "Unlink two JumpCloud objects, such as removing a user from a group or revoking a user group's access to an application or device.",
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Removes the association between two JumpCloud objects: group membership, or access between users/user groups and devices, device groups and SSO applications. Access is revoked at the next agent check-in or sign-in. Not safe to retry blindly: a second call may fail because the association is already gone.',
         idempotent: false,

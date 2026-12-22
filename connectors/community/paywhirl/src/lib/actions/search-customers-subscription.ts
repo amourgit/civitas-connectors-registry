@@ -10,7 +10,7 @@ export const searchCustomersSubscription = createAction({
   description:
     'Get a list of subscriptions associated with a given customer. Useful for determining which services a customer is currently expecting.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists a specific customer's subscriptions, filterable by status (active only by default, canceled only, or all). Requires the customer ID. Use to inspect which plans a customer is enrolled in. Read-only and idempotent.",
     idempotent: true,

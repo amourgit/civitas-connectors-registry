@@ -4,13 +4,23 @@ import { textHelper } from '@civitas/connector-text-helper'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { ConnectorRegistry, ConnectorRuntime, createRegistryServer, RegistryError } from '../src'
 import path from 'node:path'
+import { existsSync, readdirSync } from 'node:fs'
+
+function countConnectors(root: string): number {
+  let n = 0
+  for (const g of ['core', 'community', 'custom']) {
+    const d = path.join(root, 'connectors', g)
+    if (existsSync(d)) n += readdirSync(d).filter((x) => existsSync(path.join(d, x, 'package.json'))).length
+  }
+  return n
+}
 
 const repoRoot = path.resolve(__dirname, '../../..')
 
 describe('discovery', () => {
-  it('découvre les 765 connecteurs du dépôt sans les charger', () => {
+  it('découvre tous les connecteurs du dépôt sans les charger', () => {
     const registry = ConnectorRegistry.fromRepositoryRoot(repoRoot)
-    expect(registry.size).toBe(765)
+    expect(registry.size).toBe(countConnectors(repoRoot))
     expect(registry.has('slack')).toBe(true)
     expect(registry.has('math-helper')).toBe(true)
     expect(registry.list().find((e) => e.name === 'slack')?.packageName).toBe('@civitas/connector-slack')
@@ -19,8 +29,8 @@ describe('discovery', () => {
 
 describe('production (dist + catalogue statique)', () => {
   const registry = ConnectorRegistry.fromRepositoryRoot(repoRoot)
-  it('liste les 765 résumés sans charger les connecteurs', async () => {
-    expect((await registry.summaries()).length).toBe(765)
+  it('liste tous les résumés sans charger les connecteurs', async () => {
+    expect((await registry.summaries()).length).toBe(registry.size)
   })
   it('décrit depuis le catalogue et en direct de façon identique', async () => {
     const fromCatalog = await registry.describe('slack')

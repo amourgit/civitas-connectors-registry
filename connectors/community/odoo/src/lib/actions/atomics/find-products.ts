@@ -14,7 +14,7 @@ export const odooFindProducts = createAction({
   displayName: 'Find Products',
   description: 'Search Odoo products.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Odoo product variants (product.product) by name, internal reference or barcode, optionally only sellable ones, with offset paging. Returns the variant IDs that sales order and invoice lines need. Read-only and idempotent.',
     idempotent: true,

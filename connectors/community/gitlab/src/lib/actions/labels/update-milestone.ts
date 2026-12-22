@@ -12,7 +12,7 @@ export const updateMilestoneAction = createAction({
   description: 'Updates, closes or reopens a project milestone. Fields left empty are not changed.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Changes a GitLab project milestone: title, description, start and due dates, or closes / reactivates it. Takes the global milestone id. Only the fields you set are sent; use the Clear options to blank the description or a date.',
     idempotent: true,
   },

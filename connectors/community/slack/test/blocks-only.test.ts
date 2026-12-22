@@ -1,4 +1,4 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const sent: Record<string, unknown>[] = [];
@@ -44,7 +44,7 @@ const CONTEXT_BLOCK = {
 };
 
 const auth = {
-  type: AppConnectionType.CUSTOM_AUTH,
+  type: CredentialType.CUSTOM_AUTH,
   props: { botToken: 'xoxb-test' },
 };
 
@@ -136,42 +136,3 @@ describe.each([
   });
 });
 
-describe('mentionOriginFlow footer', () => {
-  it('appends the footer below a blocks-only update', async () => {
-    await updateMessage.run(
-      ctx({ ...updateBase, blocks: [CONTEXT_BLOCK], mentionOriginFlow: true })
-    );
-
-    const blocks = lastCall().blocks as { type: string }[];
-    expect(blocks).toHaveLength(2);
-    expect(blocks[0]).toEqual(CONTEXT_BLOCK);
-    expect(blocks[1].type).toBe('context');
-  });
-
-  it('cannot satisfy the content requirement on its own', async () => {
-    await expect(
-      updateMessage.run(ctx({ ...updateBase, mentionOriginFlow: true }))
-    ).rejects.toThrow(/Either Message or Block Kit blocks must be provided/);
-    expect(sent).toHaveLength(0);
-  });
-
-  it('appends the footer below a blocks-only DM', async () => {
-    await slackSendDirectMessageAction.run(
-      ctx({ userId: 'U0123ABCD', blocks: [CONTEXT_BLOCK], mentionOriginFlow: true })
-    );
-
-    const blocks = lastCall().blocks as { type: string }[];
-    expect(blocks).toHaveLength(2);
-    expect(blocks[0]).toEqual(CONTEXT_BLOCK);
-    expect(blocks[1].type).toBe('context');
-  });
-
-  it('cannot satisfy the content requirement on its own for a DM', async () => {
-    await expect(
-      slackSendDirectMessageAction.run(
-        ctx({ userId: 'U0123ABCD', mentionOriginFlow: true })
-      )
-    ).rejects.toThrow(/Either Message or Block Kit blocks must be provided/);
-    expect(sent).toHaveLength(0);
-  });
-});

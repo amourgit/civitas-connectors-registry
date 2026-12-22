@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -24,7 +24,7 @@ interface ZendeskGroup {
   updated_at: string;
 }
 
-type ZendeskAuthValue = AppConnectionValueForAuthProperty<typeof zendeskAuth>;
+type ZendeskAuthValue = CredentialValueForAuthProperty<typeof zendeskAuth>;
 
 const polling: Polling<ZendeskAuthValue, Record<string, never>> = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -57,7 +57,7 @@ export const newGroup = createTrigger({
   classification: 'READ',
   displayName: 'New Group',
   description: 'Fires when a new group is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new support group is created in Zendesk. Represents a newly added team or support department. Polls for newly created groups since Zendesk does not emit a webhook event for group creation.',
   },
   auth: zendeskAuth,

@@ -12,7 +12,7 @@ export const findTaskAction = createAction({
 	displayName: 'Find Task',
 	description: 'Finds tasks by name in a project.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches for tasks by name within a specific Clockify project and returns matches. Toggle Exact Match for strict name matching versus a looser substring search. Use to resolve a task id or confirm a task exists before creating time entries. Read-only and idempotent.',
 		idempotent: true,

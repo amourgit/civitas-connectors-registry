@@ -12,7 +12,7 @@ export const getEventAttendanceAction = createAction({
   displayName: 'Get Event Attendance',
   description: 'Gets who attended the last 10 occurrences of an event.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns attendance for the last 10 occurrences of an event (one for a one-off event): start/end time and attendees with name, email and whether they are a member. For an event that has not happened yet it returns happened=false with no occurrences instead of failing. Read-only and idempotent.',
     idempotent: true,
   },

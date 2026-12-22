@@ -12,7 +12,7 @@ export const updateSecret = createAction({
   description: 'Change a workspace secret',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Replaces the name and value of a secret. Both are required. Re-applying the same values is safe.',
     idempotent: true,
   },

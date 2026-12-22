@@ -13,7 +13,7 @@ export const createOrUpdateEmailTemplate = createAction({
 	displayName: 'Create or Update Email Template',
 	description: 'Create a new Brevo email template, or update an existing one by id.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Provide template_id for a safe, idempotent update of an existing template; omitting it creates a new template on every call. Creating requires template_name, subject, sender_email and either html_content or html_url. Updating only changes the fields supplied — omitted fields keep their current value.',
 		idempotent: false,

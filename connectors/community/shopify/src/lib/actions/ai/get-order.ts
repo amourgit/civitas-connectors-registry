@@ -15,7 +15,7 @@ export const shopifyAiGetOrder = createAction({
   displayName: 'Get Order',
   description: 'Get one order with its totals, addresses and line items.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one order by id: status, money totals, customer, shipping and billing address, the first 100 line items, and the fulfillment and transaction counts. Use search_orders to find an order by name, email or date first. Customer contact fields may be null on stores without protected customer data access; such fields are listed in redacted_fields.',
     idempotent: true,

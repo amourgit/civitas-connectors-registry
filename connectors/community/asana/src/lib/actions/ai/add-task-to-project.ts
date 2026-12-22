@@ -11,7 +11,7 @@ export const asanaAddTaskToProjectAction = createAction({
   displayName: 'Add Task to Project',
   description: 'Add an existing task to another Asana project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds an existing task to a project (a task can live in several projects), optionally into a section or next to another task; also reorders a task already in the project. Use Move Task to Section to move it between sections of one project. Adding it again converges, so it is safe to retry.',
     idempotent: true,

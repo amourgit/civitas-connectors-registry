@@ -11,7 +11,7 @@ export const asanaGetProjectAction = createAction({
   displayName: 'Get Project',
   description: 'Get the details of an Asana project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one project by gid with its name, description, archived and completed state, dates, owner, team, privacy, latest status update, members, followers and link. Use Get Project Task Counts for task totals. Read-only and safe to retry.',
     idempotent: true,

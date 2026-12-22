@@ -12,7 +12,7 @@ export const getAssetAction = createAction({
 	description: 'Gets the details of an asset.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Returns one asset's details: file name, display name, alt text, hosted URL, size, content type, folder and image variants. Get the asset id from List Assets or Upload Asset.",
 		idempotent: true,

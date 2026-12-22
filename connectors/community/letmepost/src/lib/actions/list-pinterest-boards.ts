@@ -12,7 +12,7 @@ export const listPinterestBoards = createAction({
   displayName: 'List Pinterest Boards',
   description: 'List the boards of a connected Pinterest account',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the boards of one connected Pinterest account, with each board id, name and privacy, plus the account default board id. Use to pick the Pinterest board id for Publish or Schedule a Post. Only works on Pinterest accounts. Idempotent, a read-only lookup.',
     idempotent: true,

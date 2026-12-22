@@ -9,8 +9,8 @@ function row({ id, createdAt }: { id: string; createdAt: string }) {
 	return { id, createdAt, name: id, values: {} };
 }
 
-function context({ store = memoryStore(), isRepublish = false }: { store?: MemoryStore; isRepublish?: boolean } = {}): HookContext {
-	return { auth: codaConnection(), propsValue: { docId: 'd', tableId: 't' }, store, isRepublish };
+function context({ store = memoryStore(), isResubscribe = false }: { store?: MemoryStore; isResubscribe?: boolean } = {}): HookContext {
+	return { auth: codaConnection(), propsValue: { docId: 'd', tableId: 't' }, store, isResubscribe };
 }
 
 beforeEach(() => {
@@ -26,7 +26,7 @@ afterEach(() => {
 describe('new-row-created', () => {
 	test('republish keeps the stored lastPoll', async () => {
 		const store = memoryStore({ lastPoll: 1234 });
-		await runStep(trigger.onEnable(context({ store, isRepublish: true })));
+		await runStep(trigger.onEnable(context({ store, isResubscribe: true })));
 		expect(store.read('lastPoll')).toBe(1234);
 	});
 	test('first enable sets lastPoll to now', async () => {
@@ -58,7 +58,7 @@ type HookContext = {
 	auth: ReturnType<typeof codaConnection>;
 	propsValue: { docId: string; tableId: string };
 	store: Store;
-	isRepublish?: boolean;
+	isResubscribe?: boolean;
 };
 
 type PollingHooks = {

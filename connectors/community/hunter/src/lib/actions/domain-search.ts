@@ -12,7 +12,7 @@ export const domainSearchAction = createAction({
   displayName: 'Domain Search',
   description: 'Find the email addresses Hunter knows for a company domain. Uses 1 credit per 1-10 emails returned.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the email addresses Hunter knows at a domain or company (with names, positions, departments, confidence and sources), plus the email pattern and organization. Filter by type, seniority, department or required field. results is the total known, emails holds this page. Costs 1 Hunter credit per call that returns 1-10 emails. On the Free plan limit + offset must stay at 10 or below. Read-only.',
     idempotent: true,

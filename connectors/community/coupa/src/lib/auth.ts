@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { CoupaClient } from './common/client';
 
-export const coupaAuth = PieceAuth.CustomAuth({
+export const coupaAuth = ConnectorAuth.CustomAuth({
   description:
     'Connect using an OAuth 2.0 OpenID Connect client with the **Client Credentials** grant. In Coupa, go to **Setup → Integrations → OAuth2/OpenID Connect Clients**, create a client, and copy the Client ID and Client Secret. Scopes use the form `core.accounting.read` — list yours at `https://{your-instance}/oauth2/scopes`.',
   required: true,
@@ -12,11 +12,11 @@ export const coupaAuth = PieceAuth.CustomAuth({
         'Your Coupa hostname only, e.g. `company.coupahost.com` (without `https://`).',
       required: true,
     }),
-    clientId: PieceAuth.SecretText({
+    clientId: ConnectorAuth.SecretText({
       displayName: 'Client ID',
       required: true,
     }),
-    clientSecret: PieceAuth.SecretText({
+    clientSecret: ConnectorAuth.SecretText({
       displayName: 'Client Secret',
       required: true,
     }),

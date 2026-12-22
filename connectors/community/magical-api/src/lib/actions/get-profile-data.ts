@@ -10,7 +10,7 @@ export const getProfileData = createAction({
   displayName: 'Get Profile Data',
   description: 'Get public data from a LinkedIn profile.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves public LinkedIn profile data (name, bio, location, experience, education, certifications, languages, skills-related sections) for a profile username: the slug after /in/ in the profile URL, e.g. "williamhgates". A full linkedin.com/in/ URL is also accepted and reduced to its slug; a display name is not. Use to enrich a person record. Each new lookup costs about 150 MagicalAPI credits. Either supply the username, or pass the Request ID from a prior timed-out run to fetch that result; the call polls up to 60 seconds. Idempotent: a read-only lookup (but every new lookup spends credits).',
     idempotent: true,

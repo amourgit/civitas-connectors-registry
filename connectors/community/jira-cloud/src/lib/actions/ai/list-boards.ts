@@ -12,7 +12,7 @@ export const listBoardsAiAction = createAction({
 	displayName: 'List Boards',
 	description: 'Lists the Scrum and Kanban boards visible to the user.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the Jira Software boards visible to the connected user, optionally filtered by name, type (scrum or kanban) and project, with their numeric board IDs. Board IDs are required by List Sprints and Create Sprint. Requires Jira Software on the site. Read-only.',
 		idempotent: true,

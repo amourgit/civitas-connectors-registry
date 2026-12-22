@@ -31,7 +31,7 @@ export const linkIssuesAction = createAction({
   displayName: 'Link Issues',
   description: 'Creates a relationship between two issues (e.g. "relates to", "depends on", "is duplicated by").',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a directional relationship from a source issue (ID like "2-38" or "APT-5") to one or more target issues (readable IDs like "NP-92", several separated by spaces) with a link type phrase (relates to, depends on, duplicates, is duplicated by, parent for, subtask of, or another phrase from List Link Types). Each target is looked up first, one command clause is sent per target, and the links are read back afterwards; the step fails if YouTrack did not create them. Idempotent: re-creating an existing link of the same type leaves the relationship unchanged.',
     idempotent: true,

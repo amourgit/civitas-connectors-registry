@@ -12,7 +12,7 @@ export const runToolingQuery = createAction({
 	displayName: 'Run Tooling Query',
 	description: 'Run a SOQL query against the Tooling API for setup metadata.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs a SOQL query against the Tooling API to read setup metadata such as ApexClass, ApexTrigger, CustomField, Flow, ValidationRule or FieldDefinition. Use it for questions about org configuration and code; for business records use Run SOQL Query, and for a single object\'s fields Describe Object is simpler. Requires a user with View Setup permission; always add a LIMIT and page with Get Next Query Page. Read-only; safe to retry.',
 		idempotent: true,

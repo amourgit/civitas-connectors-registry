@@ -8,7 +8,7 @@ export const linearRawGraphqlQuery = createAction({
   displayName: 'Raw GraphQL Query',
   description: 'Send any GraphQL query or mutation to the Linear API.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Sends an arbitrary GraphQL query or mutation directly to the Linear API with optional variables. Use as an escape hatch when no dedicated action covers the needed operation. Idempotency depends entirely on the supplied query; a read query is safe to repeat, a mutation is not.',
     idempotent: false,
   },

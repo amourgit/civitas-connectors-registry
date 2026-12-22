@@ -12,7 +12,7 @@ export const getFilterAiAction = createAction({
 	displayName: 'Get Filter',
 	description: 'Gets a saved filter, including its JQL.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetch one saved filter by ID, including its name, owner, JQL, sharing permissions and view URL. Use it to reuse the filter JQL in Search Issues by JQL or Count Issues. Read-only.',
 		idempotent: true,

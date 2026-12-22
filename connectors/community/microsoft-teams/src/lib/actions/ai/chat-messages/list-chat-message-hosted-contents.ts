@@ -13,7 +13,7 @@ export const listChatMessageHostedContents = createAction({
   description: 'Lists the images and code snippets hosted inside a chat message.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the hosted contents (inline images, code snippets) of one chat message, without their bytes; read the bytes with Get Chat Message Hosted Content. Chat IDs come from List Chats; message IDs from List Chat Messages.',
     idempotent: true,

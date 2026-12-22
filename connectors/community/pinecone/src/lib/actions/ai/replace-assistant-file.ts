@@ -12,7 +12,7 @@ export const pineconeReplaceAssistantFileAction = createAction({
 	description: 'Replaces the content of an assistant file, keeping its ID.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Replaces an existing assistant file with new content under the same file ID (or creates it with that ID), and returns the processing operation. Poll Get Assistant Operation until it finishes.',
 		idempotent: true,

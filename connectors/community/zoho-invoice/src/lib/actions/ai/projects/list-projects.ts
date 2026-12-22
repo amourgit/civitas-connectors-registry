@@ -13,7 +13,7 @@ export const listProjectsAction = createAction({
 	description: 'Lists the projects of a Zoho Invoice organization.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists projects with project_id, name, customer, billing method and status, one page at a time. Filter by status or customer. Use it to find the project ID other project, task and time entry actions need.',
 		idempotent: true,

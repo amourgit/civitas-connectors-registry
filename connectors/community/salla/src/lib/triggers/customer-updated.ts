@@ -11,7 +11,7 @@ export const customerUpdatedTrigger = createTrigger({
   displayName: 'Customer Updated',
   description: "Triggers when a customer's profile changes in the Salla store.",
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fires each time a customer's profile changes in the connected Salla store (Salla event customer.updated), once per change. One payload is the whole customer record after the change (ID, name, mobile, email, gender, city, country, groups), not only the changed fields, so it does not say which field changed. Use New Customer for sign-ups.",
   },

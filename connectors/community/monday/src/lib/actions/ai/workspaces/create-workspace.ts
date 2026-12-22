@@ -10,7 +10,7 @@ export const createWorkspaceAction = createAction({
   displayName: 'Create Workspace',
   description: 'Creates a new workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new monday.com workspace, open to the whole account or closed to invited members. Use before creating boards or folders for a new team or project. Account admins may restrict who can create workspaces. Each call creates another workspace, so retries duplicate.',
     idempotent: false,

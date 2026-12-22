@@ -10,7 +10,7 @@ export const getYoutubeChannelAction = createAction({
   description: 'Fetches metadata of a YouTube channel.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns metadata of a YouTube channel (name, handle, description, subscriber, video and view counts) by channel URL, handle or id. Read-only.',
     idempotent: true,
   },

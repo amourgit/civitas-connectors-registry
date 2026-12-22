@@ -14,7 +14,7 @@ export const updateItemAction = createAction({
 	description: 'Changes the details of an item.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Changes an item's name, rate, description, SKU, type or tax. Fields left empty keep their current value. Use List Items to find the ID.",
 		idempotent: true,

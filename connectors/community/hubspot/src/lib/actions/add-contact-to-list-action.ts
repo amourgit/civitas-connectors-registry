@@ -10,7 +10,7 @@ export const hubSpotListsAddContactAction = createAction({
 	displayName: 'Add Contact to List',
 	description: 'Adds a contact to a static list by email.',
 	audience: 'both',
-	aiMetadata: { description: 'Adds a contact, identified by email, to a chosen HubSpot static contact list. Use to enroll a known contact into a list for segmentation or workflow targeting; the list must be static (not dynamic/active). Idempotent: a contact already on the list stays a single member.', idempotent: true },
+	usageHints: { description: 'Adds a contact, identified by email, to a chosen HubSpot static contact list. Use to enroll a known contact into a list for segmentation or workflow targeting; the list must be static (not dynamic/active). Idempotent: a contact already on the list stays a single member.', idempotent: true },
 	propertyGroups: [
 		{
 			key: 'list',

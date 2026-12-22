@@ -19,7 +19,7 @@ export const listProceduresAction = createAction({
   displayName: 'List Procedures',
   description: 'List stored procedures in a schema or database.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists stored procedures (SHOW PROCEDURES) in a schema, a whole database, or the connection default schema, with their signature (argument types) and description; filter with a LIKE name pattern. Use before Call Procedure. Safe to retry.',
     idempotent: true,

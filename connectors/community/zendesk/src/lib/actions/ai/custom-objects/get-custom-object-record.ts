@@ -13,7 +13,7 @@ export const zendeskGetCustomObjectRecord = createAction({
   description: 'Get a custom object record by its ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one custom object record with its name, external ID and field values.',
     idempotent: true,

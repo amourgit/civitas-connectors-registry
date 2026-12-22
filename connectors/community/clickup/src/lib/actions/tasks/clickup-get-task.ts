@@ -10,7 +10,7 @@ export const clickupGetTaskAi = createAction({
   classification: 'READ',
   description: 'Gets a task in a ClickUp list',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieve a single ClickUp task by its task ID, optionally including its subtasks. Pick this when you already know the task ID; to find a task without an ID use List Tasks or List List Tasks. Read-only and idempotent.',
     idempotent: true,

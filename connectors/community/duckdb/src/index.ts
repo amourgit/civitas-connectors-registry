@@ -1,16 +1,15 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 
 import { createAndQueryDB } from './lib/actions/create-and-query-db';
 import { duckdbAiActions } from './lib/actions/ai';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const duckdb = createPiece({
+export const duckdb = createConnector({
   displayName: 'DuckDB',
-  auth: PieceAuth.None(),
-  minimumSupportedRelease: '0.88.2',
+  auth: ConnectorAuth.None(),
   logoUrl: 'https://cdn.activepieces.com/pieces/duckdb.png',
   description: 'Run SQL queries on an in-memory DuckDB database.',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   authors: ['danielpoonwj'],
   actions: [createAndQueryDB, ...duckdbAiActions],
   triggers: [],

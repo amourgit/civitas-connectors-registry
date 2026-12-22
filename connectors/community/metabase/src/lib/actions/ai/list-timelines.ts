@@ -11,7 +11,7 @@ export const listTimelinesAction = createAction({
   description: 'List event timelines.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists event timelines (the annotations shown on time-series charts), optionally with their events.',
     idempotent: true,

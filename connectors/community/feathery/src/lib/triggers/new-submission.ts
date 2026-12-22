@@ -2,7 +2,7 @@ import {
   createTrigger,
   Property,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -14,7 +14,7 @@ import dayjs from 'dayjs';
 import { featheryAuth } from '../common/auth';
 import { featheryCommon } from '../common/client';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof featheryAuth>, { form_id: string }> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof featheryAuth>, { form_id: string }> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ auth, propsValue, lastFetchEpochMS }) => {
     const { form_id } = propsValue;
@@ -62,7 +62,7 @@ export const newSubmissionTrigger = createTrigger({
   name: 'new_submission',
   displayName: 'New Form Submission',
   description: 'Triggers when a user submits data through your form.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new submission is received for the selected Feathery form, including partial/incomplete submissions. Each event represents one submission record with its field values and user ID. Polls the form for submissions updated since the last check.',
   },
   props: {

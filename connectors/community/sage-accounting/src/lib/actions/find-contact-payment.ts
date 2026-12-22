@@ -11,7 +11,7 @@ export const findContactPaymentAction = createAction({
   displayName: 'Find Contact Payment',
   description: 'Searches for contact payments in Sage Accounting by contact or date range.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Sage Accounting contact payments by contact or payment date range. Returns zero or more matches. Read-only, safe to retry.',
     idempotent: true,

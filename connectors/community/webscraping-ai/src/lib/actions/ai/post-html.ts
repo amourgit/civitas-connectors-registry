@@ -13,7 +13,7 @@ export const postHtmlAction = createAction({
 	description: 'Sends a POST request to a web page and returns the rendered HTML response.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends Request Body to the target URL as a POST (form submission, login, POST API) and returns the rendered HTML response in result. Use Get Page HTML for a plain GET. Optional JavaScript Code runs on the response page. The body is sent to the target site as a POST, so it can change state there (log in, submit a form); not idempotent.',
 		idempotent: false,

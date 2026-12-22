@@ -14,7 +14,7 @@ export const listCommandsAction = createAction({
   description: 'Lists the slash commands of a team.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the slash commands available in a team: the built-in system commands plus the custom ones the connection may manage, or only the custom ones with Custom Only set to "true". Listing custom commands needs the manage_slash_commands permission.',
     idempotent: true,

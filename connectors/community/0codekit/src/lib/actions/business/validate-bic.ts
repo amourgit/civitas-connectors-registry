@@ -10,7 +10,7 @@ export const validateBicAction = createAction({
     displayName: 'Validate a bic',
     description: 'Check whether a BIC (SWIFT code) is valid.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Check whether a BIC / SWIFT bank identifier code (8 or 11 characters) is valid. Returns only a true/false result. Read-only and safe to retry.',
         idempotent: true,

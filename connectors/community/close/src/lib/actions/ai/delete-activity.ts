@@ -13,7 +13,7 @@ const deleteActivity = createAction({
   displayName: 'Delete Activity',
   description: 'Permanently delete a note, call, email, SMS or meeting.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes one Close activity by activityId (acti_...) and its type: note, call, email, sms or meeting. It cannot be undone and does not unsend an email or SMS that already went out. Repeating it on a deleted activity returns not found. Returns deleted true and the ID.',
     idempotent: false,
   },

@@ -12,7 +12,7 @@ export const getTicketAction = createAction({
 	displayName: 'Get Ticket',
 	description: 'Gets one ticket by its ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one ticket by its API ID (the ticket "id", not the inbox ticket number shown to teammates). Use Search Tickets when you only know the contact, type or title. Read-only and safe to retry.',
 		idempotent: true,

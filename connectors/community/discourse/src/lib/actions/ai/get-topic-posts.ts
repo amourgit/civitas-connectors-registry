@@ -14,7 +14,7 @@ export const getTopicPostsAction = createAction({
   displayName: 'Get Topic Posts',
   description: 'Returns the posts of a Discourse topic in order.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get the posts (replies) of a Discourse topic in reading order, by numeric topic ID, with Offset and Limit (max 100) for paging; next_offset is set when more posts remain. Read-only.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const listTestInvocations = createAction({
   description: 'List agent test runs',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists past test runs, optionally for one agent. Page with next_cursor.',
     idempotent: true,
   },

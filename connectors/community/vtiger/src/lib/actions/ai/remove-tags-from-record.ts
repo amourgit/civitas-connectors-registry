@@ -13,7 +13,7 @@ export const removeTagsFromRecordAction = createAction({
   description: 'Removes tags from one Vtiger record.',
   classification: 'WRITE',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one or more tags from a single record only; the tags stay on other records and can be re-added with Add Tags to Record. Removing a tag the record does not have changes nothing.',
     idempotent: true,

@@ -6,8 +6,8 @@ import {
 } from '@civitas/connector-common';
 import {
   Action,
-  AppConnectionType,
-  AppConnectionValueForAuthProperty,
+  CredentialType,
+  CredentialValueForAuthProperty,
   createMockActionContext,
   InputPropertyMap,
   PropertyType,
@@ -20,8 +20,8 @@ import { clickupUpdateComment } from '../src/lib/actions/comments/clickup-update
 import { clickupUpdateSpace } from '../src/lib/actions/spaces/ai-update-space';
 import { clickupUpdateTimeEntry } from '../src/lib/actions/time-tracking/update-time-entry';
 
-const AUTH: AppConnectionValueForAuthProperty<typeof clickupAuth> = {
-  type: AppConnectionType.OAUTH2,
+const AUTH: CredentialValueForAuthProperty<typeof clickupAuth> = {
+  type: CredentialType.OAUTH2,
   access_token: 'test-token',
   client_id: 'client',
   client_secret: 'secret',

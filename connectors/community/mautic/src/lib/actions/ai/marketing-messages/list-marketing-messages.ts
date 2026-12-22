@@ -13,7 +13,7 @@ export const mauticListMarketingMessagesAction = createAction({
 	description: 'Lists Mautic marketing messages.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists marketing messages, which send through the channel each contact prefers. Page with Start and Limit; the response has the total count.',
 		idempotent: true,

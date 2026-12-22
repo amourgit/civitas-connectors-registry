@@ -12,7 +12,7 @@ export const listCollectionsAction = createAction({
 	description: 'Lists the CMS collections on a site.',
 	displayName: 'List Collections',
 	audience: 'human',
-	aiMetadata: { description: 'Lists all CMS collections within a given Webflow site, identified by site ID, returning their IDs and metadata. Use to discover a collection ID before reading, creating, or updating collection items. Read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'Lists all CMS collections within a given Webflow site, identified by site ID, returning their IDs and metadata. Use to discover a collection ID before reading, creating, or updating collection items. Read-only and idempotent.', idempotent: true },
 	props: {
 		site_id: webflowProps.siteId({ required: true }),
 	},

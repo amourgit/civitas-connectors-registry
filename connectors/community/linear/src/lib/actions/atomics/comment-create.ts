@@ -12,7 +12,7 @@ export const linearCommentCreateAtomic = createAction({
   displayName: 'Create Comment (AI)',
   description: 'Post a comment on an issue, or reply inside an existing comment thread.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a markdown comment on a Linear issue (UUID or identifier like ENG-123) as the API key owner, optionally as a reply in the thread of an existing comment. Use to add notes or updates to an issue; use Update Comment to edit one. Not idempotent: each call posts a new comment.',
     idempotent: false,

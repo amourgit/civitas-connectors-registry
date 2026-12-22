@@ -133,7 +133,7 @@ describe('piece metadata', () => {
 			expect(action.audience, action.name).toBeDefined();
 			expect(action.classification, action.name).toBeDefined();
 			if (action.name !== 'custom_api_call') {
-				expect(action.aiMetadata?.description, action.name).toBeTruthy();
+				expect(action.usageHints?.description, action.name).toBeTruthy();
 				expect(action.outputSchema, action.name).toBeDefined();
 			}
 		}

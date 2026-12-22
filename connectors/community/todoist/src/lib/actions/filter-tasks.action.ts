@@ -11,7 +11,7 @@ export const todoistFilterTasksAction = createAction({
   displayName: 'Filter Tasks',
   description: 'Query active tasks using Todoist filter syntax.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns active tasks matching a Todoist filter query (e.g. "today | overdue", "p1 & !#Work", "search: meeting", "no due date"). Use this to find tasks by date, priority, label, or project rather than by exact name; for a single task whose exact title you already know use Find Task instead. Read-only and idempotent.',
     idempotent: true,

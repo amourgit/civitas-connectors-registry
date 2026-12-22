@@ -10,7 +10,7 @@ export const urlExpanderAction = createAction({
     displayName: 'URL Expander',
     description: 'Find the full URL behind a short link from any URL shortener.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Follow a shortened URL from any URL shortener (bit.ly, lyl.ai, t.co and similar) and return the full URL it redirects to. Does not change anything. Safe to retry, though the result can change if the short link is re-pointed.',
         idempotent: true,

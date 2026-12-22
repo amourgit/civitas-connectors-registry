@@ -11,7 +11,7 @@ export const searchIndexAction = createAction({
   displayName: 'Find Indexes',
   description: 'List your indexes, or look one up by its exact name.',
   audience: 'human',
-  aiMetadata: { description: 'Discovers indexes in the connected Pinecone project, operating in one of two modes: list all indexes (optionally narrowed by a case-insensitive partial name filter) or describe one specific index by its exact name. Use to enumerate available indexes or confirm an index exists and inspect its configuration before other operations. Idempotent read-only lookup.', idempotent: true },
+  usageHints: { description: 'Discovers indexes in the connected Pinecone project, operating in one of two modes: list all indexes (optionally narrowed by a case-insensitive partial name filter) or describe one specific index by its exact name. Use to enumerate available indexes or confirm an index exists and inspect its configuration before other operations. Idempotent read-only lookup.', idempotent: true },
   props: {
     searchMode: Property.StaticDropdown({
       displayName: 'Search Mode',

@@ -13,7 +13,7 @@ export const linearUsersListAtomic = createAction({
   displayName: 'List Users (AI)',
   description: 'List workspace members, optionally find one by email or name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists members of the Linear workspace with ID, name, email and role flags, optionally matching an exact email (case-insensitive) or a name fragment. Use to turn a person\'s email or name into the Assignee ID other actions need; use Get Current User for the key owner. Read-only and idempotent.',
     idempotent: true,

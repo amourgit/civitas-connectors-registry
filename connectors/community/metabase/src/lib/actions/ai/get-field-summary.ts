@@ -12,7 +12,7 @@ export const getFieldSummaryAction = createAction({
   description: 'Get the row count and distinct-value count of a field.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns quick statistics for a field: its row count and number of distinct values.',
     idempotent: true,

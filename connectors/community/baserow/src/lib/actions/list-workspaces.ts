@@ -11,7 +11,7 @@ export const listWorkspacesAction = createAction({
   displayName: 'List Workspaces',
   description: 'Lists the workspaces the user belongs to.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Baserow workspaces the connected user belongs to, with ID, name and the user\'s permission level. Use to get the Workspace ID for Create Database, List Workspace Users or Search Workspace. Requires an Email & Password connection. Read-only and idempotent.',
     idempotent: true,

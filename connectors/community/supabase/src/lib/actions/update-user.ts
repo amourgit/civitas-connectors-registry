@@ -9,7 +9,7 @@ export const updateUser = createAction({
     displayName: 'Update User',
     description: 'Updates a user\'s email, phone, password, or metadata. Requires the Service Role Key.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description: "Updates an existing user's email, phone, password, or metadata by user ID. Requires the Service Role Key. Only the fields provided are changed; leave the rest empty to keep them as-is. Idempotent: setting the same values again has no further effect.",
         idempotent: true,
     },

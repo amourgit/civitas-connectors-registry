@@ -17,7 +17,7 @@ export const createTimeEntry = createAction({
   displayName: 'Create Time Entry',
   description: 'Create a new time entry in a workspace.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a time entry with a start time and a duration in seconds (a negative duration with no stop starts a running timer). Returns the created entry. A retry creates a duplicate.',
     idempotent: false,

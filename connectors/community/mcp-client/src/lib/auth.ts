@@ -1,8 +1,7 @@
+import { McpAuthType, McpProtocol } from './common/mcp-auth';
 import {
-  McpAuthType,
-  McpProtocol,
   OAuth2GrantType,
-  PieceAuth,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 
@@ -28,7 +27,7 @@ function serverConnectionProps() {
   };
 }
 
-export const mcpClientAuth = PieceAuth.CustomAuth({
+export const mcpClientAuth = ConnectorAuth.CustomAuth({
   displayName: 'API Key / Headers',
   description:
     'Connect to an external MCP server. Fill only the fields relevant to the chosen authentication method.',
@@ -48,12 +47,12 @@ export const mcpClientAuth = PieceAuth.CustomAuth({
         ],
       },
     }),
-    accessToken: PieceAuth.SecretText({
+    accessToken: ConnectorAuth.SecretText({
       displayName: 'Bearer Token',
       description: 'Used when Authentication is "Bearer Token".',
       required: false,
     }),
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Used when Authentication is "API Key".',
       required: false,
@@ -73,7 +72,7 @@ export const mcpClientAuth = PieceAuth.CustomAuth({
   },
 });
 
-export const mcpOAuth2Auth = PieceAuth.OAuth2({
+export const mcpOAuth2Auth = ConnectorAuth.OAuth2({
   displayName: 'OAuth2',
   description: `Connect to an external MCP server that authenticates via OAuth2.
 

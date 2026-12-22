@@ -11,7 +11,7 @@ const deleteOpportunity = createAction({
   displayName: 'Delete Opportunity',
   description: 'Permanently delete a opportunity.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a Close opportunity by ID (oppo_...). This cannot be undone. Repeating it on a deleted opportunity returns not found.',
     idempotent: false,
   },

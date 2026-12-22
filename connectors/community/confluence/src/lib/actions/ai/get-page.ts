@@ -13,7 +13,7 @@ export const getPageAction = createAction({
 	description: 'Gets a page by ID, with its body.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one Confluence page by its numeric ID, including the body in the chosen format and optionally its labels, properties and versions. Use Get Page by URL when you only have a link, and List Page Descendants to read its sub-pages.',
 		idempotent: true,

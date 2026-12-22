@@ -133,9 +133,9 @@ async function upgradeRun({
   const props = trigger === 'ends' ? ENDS_PROPS : TIME_BEFORE_PROPS;
   const current: string[] = [];
   if (trigger === 'ends') {
-    await eventEnds.onEnable(context({ store, props, isRepublish: true }));
+    await eventEnds.onEnable(context({ store, props, isResubscribe: true }));
   } else {
-    await eventStartTimeBefore.onEnable(context({ store, props, isRepublish: true }));
+    await eventStartTimeBefore.onEnable(context({ store, props, isResubscribe: true }));
   }
   for (let nowMs = upgradeAtMs + NEW_POLL_MS; nowMs <= DAY_START_MS + 40 * HOUR_MS; nowMs += NEW_POLL_MS) {
     vi.setSystemTime(nowMs);
@@ -187,13 +187,13 @@ function countProblems({ hour, result }: { hour: number; result: UpgradeResult }
 function context({
   store,
   props,
-  isRepublish,
+  isResubscribe,
 }: {
   store: Store;
   props: Record<string, unknown>;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
 }): Parameters<typeof eventEnds.run>[0] & Parameters<typeof eventStartTimeBefore.run>[0] {
-  return triggerContext({ value: { auth: fakeAuth, store, propsValue: props, isRepublish, files: {} } });
+  return triggerContext({ value: { auth: fakeAuth, store, propsValue: props, isResubscribe, files: {} } });
 }
 
 type PreviousItem = {

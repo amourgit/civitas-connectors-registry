@@ -13,7 +13,7 @@ export const setCreditNoteTemplateAction = createAction({
 	description: 'Changes the PDF template of a credit note.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets which PDF template a credit note uses. Use List Credit Notes for the credit note ID and List Credit Note Templates for the template ID.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const mailerooGetInboundRoute = createAction({
   description: 'Gets one inbound route.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns a single inbound route of a domain. Get the route ID from maileroo_list_inbound_routes. Requires an Account Key connection.',
     idempotent: true,
   },

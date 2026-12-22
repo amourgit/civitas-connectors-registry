@@ -13,7 +13,7 @@ export const createPageAction = createAction({
 	displayName: 'Create Page',
 	description: 'Creates a page in section.',
 	audience: 'human',
-	aiMetadata: { description: 'Creates a new OneNote page in a chosen notebook section with a title and optional HTML body content. Functionally similar to Create Note in Section; pick either to add a text page. Content accepts basic HTML tags. Not idempotent: each call creates a new page.', idempotent: false },
+	usageHints: { description: 'Creates a new OneNote page in a chosen notebook section with a title and optional HTML body content. Functionally similar to Create Note in Section; pick either to add a text page. Content accepts basic HTML tags. Not idempotent: each call creates a new page.', idempotent: false },
 	propertyGroups: [
 		{ key: 'location', display: 'section', label: 'Location', icon: 'location', props: ['notebook_id', 'section_id'] },
 		{ key: 'page', display: 'section', label: 'Page', icon: 'text', props: ['title', 'content'] },

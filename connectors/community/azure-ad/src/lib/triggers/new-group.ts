@@ -4,7 +4,7 @@ import {
   pollingHelper,
 } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   TriggerStrategy,
   createTrigger,
 } from '@civitas/connector-sdk';
@@ -22,7 +22,7 @@ export const newGroupTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Group',
   description: 'Triggers when a new group is created in Microsoft Entra ID.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new group (security or Microsoft 365) is created in the Microsoft Entra ID (Azure AD) directory, detected by polling the Microsoft Graph groups delta endpoint. Each event represents one newly created group with its display name, mail settings, visibility, and creation timestamp; updates to existing groups do not re-fire it.',
   },
   type: TriggerStrategy.POLLING,
@@ -40,7 +40,7 @@ export const newGroupTrigger = createTrigger({
     await pollingHelper.onEnable(polling, context);
   },
   async onDisable(context) {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       return;
     }
     await pollingHelper.onDisable(polling, context);
@@ -59,7 +59,7 @@ export const newGroupTrigger = createTrigger({
 });
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof azureAdAuth>,
+  CredentialValueForAuthProperty<typeof azureAdAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,

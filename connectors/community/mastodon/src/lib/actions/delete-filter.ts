@@ -11,7 +11,7 @@ export const deleteFilter = createAction({
   displayName: 'Delete Filter',
   description: 'Delete one of your content filters.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one of the connected account\'s content filters with all its keywords. Requires Mastodon 4.0 or later. Irreversible; repeating the call fails with not found.',
     idempotent: false,

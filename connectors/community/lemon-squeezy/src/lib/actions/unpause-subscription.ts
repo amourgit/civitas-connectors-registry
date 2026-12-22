@@ -10,7 +10,7 @@ export const unpauseSubscription = createAction({
   description: 'Resume payment collection on a paused subscription.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Ends the pause on a paused Lemon Squeezy subscription so payment collection restarts. Idempotent: unpausing a subscription that is not paused changes nothing.',
     idempotent: true,

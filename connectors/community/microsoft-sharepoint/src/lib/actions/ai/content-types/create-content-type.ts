@@ -14,7 +14,7 @@ export const createContentTypeAction = createAction({
   description: 'Creates a content type in a SharePoint site.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a site content type that inherits from a base content type, such as Item (0x01), Document (0x0101) or Document Set (0x0120D520). List Content Types returns base content type IDs; use Add Content Type to List to attach the new one to a list.',
     idempotent: false,

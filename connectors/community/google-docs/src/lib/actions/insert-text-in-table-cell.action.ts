@@ -11,7 +11,7 @@ export const insertTextInTableCell = createAction({
   displayName: 'Insert Text in Table Cell',
   description: 'Insert text into a specific table cell in a Google Docs document',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Inserts text at the start of a specific table cell in a Google Docs document. The action reads the document to resolve the correct character index for the target cell, then inserts text there. Requires the table start index (from Read Document — cannot be guessed), plus the zero-based row and column index of the target cell. Not idempotent: each call inserts the text again.',
     idempotent: false,

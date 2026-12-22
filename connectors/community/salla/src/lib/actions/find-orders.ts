@@ -12,7 +12,7 @@ export const findOrdersAction = createAction({
   displayName: 'Find Orders',
   description: 'Searches the store orders; with no filters it returns the latest orders.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Salla orders by status, payment method, creation date, customer, reference number, keyword or branch and returns the matching orders. Use it to find order IDs before Get Order or Update Order Status. Read-only and safe to retry; Max Results caps the list (1 to 1000).',
     idempotent: true,

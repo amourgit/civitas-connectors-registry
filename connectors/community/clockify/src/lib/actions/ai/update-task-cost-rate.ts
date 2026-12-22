@@ -13,7 +13,7 @@ export const updateTaskCostRateAction = createAction({
 	description: 'Sets the cost rate of a task.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets the cost rate of one task, in cents, overriding the project and user rates for time on that task. Needs workspace admin and a Clockify plan with cost rates (Pro or higher). Returns the updated task.',
 		idempotent: true,

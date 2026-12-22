@@ -13,7 +13,7 @@ export const mauticGetPageAction = createAction({
 	description: 'Gets one Mautic landing page by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a single landing page by its numeric id, with its HTML and URL.',
 		idempotent: true,
 	},

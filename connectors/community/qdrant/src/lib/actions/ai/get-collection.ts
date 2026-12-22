@@ -13,7 +13,7 @@ export const getCollectionAction = createAction({
 	description: 'Gets the configuration and status of a collection.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Get one collection's configuration and status: vector size and distance (or named vectors), point count, indexing status and payload schema (indexed fields). Use before writing to learn the vector sizes and names the collection expects.",
 		idempotent: true,

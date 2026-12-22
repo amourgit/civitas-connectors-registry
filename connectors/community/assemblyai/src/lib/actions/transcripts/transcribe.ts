@@ -1,11 +1,9 @@
 import {
   ActionContext,
-  CreateWaitpointResult,
   createAction,
   MarkdownVariant,
   Property,
 } from '@civitas/connector-sdk';
-import { ExecutionType } from '@civitas/connector-sdk';
 import { TranscriptParams } from 'assemblyai';
 import { assemblyaiAuth } from '../../auth';
 import { getAssemblyAIClient } from '../../client';
@@ -42,7 +40,7 @@ export const transcribe = createAction({
   displayName: 'Transcribe',
   description: 'Turn an audio or video file into text.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Submits an audio or video file (by URL or prior upload) to AssemblyAI for speech-to-text transcription, optionally with extra speech models like speaker diarization, PII redaction, and sentiment. Can either wait synchronously until the transcript is ready or return immediately and continue via webhook (the wait-until-ready and webhook-URL modes are mutually exclusive). Use this to start a new transcription job; each call creates a new transcript, so it is not idempotent.',
     idempotent: false,
@@ -118,31 +116,17 @@ export const transcribe = createAction({
   ],
   async run(context: TranscribeContext) {
     const client = getAssemblyAIClient(context);
-    if (context.executionType === ExecutionType.BEGIN) {
-      const transcriptParams = createTranscriptParams(context);
-      const waitpoint = await handleWebhookUrl(context, transcriptParams);
-      handlePiiAudio(context);
-      handleEmptyArrays(transcriptParams);
-      const transcript = await client.transcripts.submit(transcriptParams) as any;
-      if (waitpoint) {
-        context.run.waitForWaitpoint(waitpoint.id);
-      }
-
-      return transcript;
-    } else if (context.executionType === ExecutionType.RESUME) {
-      const webhookBody = context.resumePayload.body as {
-        transcript_id: string;
-      };
-      const transcript = await client.transcripts.get(
-        webhookBody.transcript_id
-      );
-      if (context.propsValue.throw_on_error && transcript.status === 'error') {
-        throw new Error(transcript.error);
-      }
-      return transcript;
-    } else {
-      throw new Error('Invalid Execution Type');
+    const transcriptParams = createTranscriptParams(context);
+    handlePiiAudio(context);
+    handleEmptyArrays(transcriptParams);
+    if (!context.propsValue.wait_until_ready) {
+      return await client.transcripts.submit(transcriptParams);
     }
+    const transcript = await client.transcripts.transcribe(transcriptParams);
+    if (context.propsValue.throw_on_error && transcript.status === 'error') {
+      throw new Error(transcript.error);
+    }
+    return transcript;
   },
 });
 function createTranscriptParams(context: TranscribeContext): TranscriptParams {
@@ -156,28 +140,6 @@ function createTranscriptParams(context: TranscribeContext): TranscriptParams {
   if ('auth' in transcriptParams) delete transcriptParams['auth'];
   return transcriptParams as TranscriptParams;
 }
-async function handleWebhookUrl(
-  context: TranscribeContext,
-  transcriptParams: TranscriptParams,
-): Promise<CreateWaitpointResult | undefined> {
-  if (context.propsValue.wait_until_ready) {
-    const isWebhookUrlConfigured = transcriptParams.webhook_url?.trim();
-    if (isWebhookUrlConfigured) {
-      throw new Error(
-        `Wait for Transcript and Webhook URL cannot be used together. Turn off Wait for Transcript to use your own webhook URL.`
-      );
-    }
-    const waitpoint = await context.run.createWaitpoint({
-      type: 'WEBHOOK',
-    });
-    transcriptParams.webhook_url = waitpoint.buildResumeUrl({
-      queryParams: {},
-    });
-    return waitpoint;
-  }
-  return undefined;
-}
-
 function handlePiiAudio(context: TranscribeContext) {
   if (
     context.propsValue.wait_until_ready === true &&

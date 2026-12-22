@@ -1,5 +1,5 @@
 
-import { createTrigger, TriggerStrategy, PiecePropValueSchema, Property, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, ConnectorPropValueSchema, Property, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper, HttpMethod } from '@civitas/connector-common';
 import { smooveAuth } from '../common/auth';
 import { makeRequest } from '../common/client';
@@ -36,7 +36,7 @@ interface ContactData {
     [key: string]: any;
 }
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof smooveAuth>, {
+const polling: Polling<CredentialValueForAuthProperty<typeof smooveAuth>, {
     fields?: string;
     includeCustomFields?: boolean;
     includeLinkedLists?: boolean;
@@ -166,7 +166,7 @@ export const newSubscriber = createTrigger({
     classification: 'READ',
     displayName: 'New Subscriber',
     description: 'Fires when a new subscriber is added to your Smoove account',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a new contact signs up in the connected Smoove account, detected by polling contacts for recent signup timestamps; can be filtered to a specific join source (e.g. landing page, form, API, import).',
     },
     props: {

@@ -15,7 +15,7 @@ export const partnerSettlementReportPartnerSettlementRecordDeleteAction = create
   displayName: 'Resources - Partner Settlement Reports - Delete Partner Settlement Record',
   description: 'Delete a single Partner Settlement Record.',
   audience: 'both',
-  aiMetadata: { description: 'Permanently delete one settlement record from a partner settlement report, identified by the report id plus the record id. Destructive and not reversible; deleting an already-removed record will error. Do not retry blindly.', idempotent: false },
+  usageHints: { description: 'Permanently delete one settlement record from a partner settlement report, identified by the report id plus the record id. Destructive and not reversible; deleting an already-removed record will error. Do not retry blindly.', idempotent: false },
   props: {
         
   partnerSettlementReport: Property.Number({

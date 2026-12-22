@@ -13,7 +13,7 @@ export const addSlide = createAction({
   displayName: 'Add Slide',
   description: 'Add a new slide with a layout, and optionally fill its title and body.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Insert a new slide using one of the theme's standard layouts (e.g. TITLE_AND_BODY, TITLE, SECTION_HEADER, BLANK) at a 1-based position or at the end, optionally writing a title and body into the layout's placeholders (the TITLE layout uses its subtitle as the body). Use it to build or extend a deck; to reuse an existing slide's design use Duplicate Slide. Fails without changes if the theme lacks the layout or a needed placeholder. Not idempotent: each call adds another slide.",
     idempotent: false,

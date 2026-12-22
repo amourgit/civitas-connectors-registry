@@ -12,7 +12,7 @@ export const getJournalEntryAction = createAction({
 	description: 'Gets one journal entry by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Reads one journal entry with its debit and credit lines, total and SyncToken. Get the id from List Journal Entries or Create Journal Entry.',
 		idempotent: true,
 	},

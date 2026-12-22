@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   ActionContext,
-  AppConnectionType,
+  CredentialType,
   createMockActionContext,
   InputPropertyMap,
 } from '@civitas/connector-sdk';
@@ -21,7 +21,7 @@ vi.mock('@civitas/connector-common', async (importOriginal) => {
 });
 
 const customAuth: ZendeskAuthValue = {
-  type: AppConnectionType.CUSTOM_AUTH,
+  type: CredentialType.CUSTOM_AUTH,
   props: {
     email: 'agent@example.com',
     token: 'my-api-token',

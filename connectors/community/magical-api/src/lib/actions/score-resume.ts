@@ -10,7 +10,7 @@ export const scoreResume = createAction({
   displayName: 'Score Resume',
   description: 'Score how well a resume matches a job description.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Scores how well a publicly accessible resume file (PDF/DOC/DOCX) at an http(s) URL matches a job description: overall score 0-100 (-1 if the resume is empty), summary, strengths, improvements, and job, skill and education match details. Use to rank or screen candidates for a specific role. Both the resume URL and the job description text are required to start a job; each new job costs about 250 MagicalAPI credits. Alternatively pass the Request ID from a prior timed-out run to fetch that result; the call polls up to 60 seconds. Idempotent in effect (no data changes), but every new job spends credits.',
     idempotent: true,

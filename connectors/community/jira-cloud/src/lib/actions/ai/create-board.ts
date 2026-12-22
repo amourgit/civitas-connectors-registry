@@ -11,7 +11,7 @@ export const createBoardAiAction = createAction({
 	displayName: 'Create Board',
 	description: 'Creates a Scrum or Kanban board from a saved filter.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Create a Scrum or Kanban board whose issues come from an existing saved filter, optionally placing it in a project. The filter ID comes from Search Filters, and the user must be able to see that filter. Requires Jira Software. Not idempotent: each call creates another board.',
 		idempotent: false,

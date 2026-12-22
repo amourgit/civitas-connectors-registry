@@ -14,7 +14,7 @@ export const addInvoiceCommentAction = createAction({
 	description: 'Adds a comment to an invoice.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a comment to an invoice, optionally visible to the customer and with an expected payment date. Use List Invoices to find the ID. Not idempotent: each call adds another comment.',
 		idempotent: false,

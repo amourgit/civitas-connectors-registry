@@ -13,7 +13,7 @@ export const gristCreateTableAction = createAction({
   description: 'Creates a table with columns in a document.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a new table with the given columns to a Grist document and returns its table ID. Not idempotent: Grist renames the table if the ID already exists, so repeating the call creates another table.',
     idempotent: false,

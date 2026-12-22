@@ -11,7 +11,7 @@ export const uploadEmailDocumentAction = createAction({
   description: 'Sends an email or text document into a mailbox for parsing.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends an email or plain-text document to a Parseur mailbox, which parses it and uses one credit. The mailbox is picked by Recipient: its email address, "<email_prefix>@in.parseur.com" with email_prefix from Get Mailbox. Returns the new document\'s ID in DocumentID; parsing is asynchronous, so read the result later with Get Document. Every call creates another document.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const onedriveGetSpecialFolder = createAction({
   audience: 'ai',
   outputSchema: onedriveItemOutputSchema,
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Resolve a well-known OneDrive folder (Documents, Photos, Camera Roll, Music, Recordings) to its folder ID, whatever its localized name is. Use it before listing or uploading into one of these folders instead of guessing a path. If the folder does not exist yet, OneDrive creates it on first access; later calls return the same folder, so it is safe to retry.',
     idempotent: true,

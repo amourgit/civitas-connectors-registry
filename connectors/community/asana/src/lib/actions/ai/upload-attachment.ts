@@ -55,7 +55,7 @@ export const asanaUploadAttachmentAction = createAction({
   displayName: 'Upload Attachment',
   description: 'Upload a file, or attach a link, to an Asana task, project or project brief.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one attachment to a task, a project (its Key resources) or a project brief. Either upload a file (up to 100 MB; files from Dropbox, Box, Vimeo or Google Drive cannot be pulled in by URL, download them first) or attach an external link with a URL and a display name; set exactly one. Returns the new attachment with its gid, host and view/download URLs. Use List Attachments to see what is already attached. Not idempotent: every call creates another attachment, so check List Attachments before retrying.',
     idempotent: false,

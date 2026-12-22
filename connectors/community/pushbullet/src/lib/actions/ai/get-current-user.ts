@@ -12,7 +12,7 @@ export const aiGetCurrentUser = createAction({
   audience: 'ai',
   classification: 'READ',
   outputSchema: pushbulletOutputSchemas.currentUser,
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the profile of the connected Pushbullet account: iden, email, name and max upload size. Use it to learn whose account is connected, e.g. to tell pushes sent by the owner (sender_email equals this email) from incoming ones.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const zohoDeskListAccountsAction = createAction({
 	description: 'Lists accounts.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists accounts (customer companies) in an organization, optionally from a view. Use Search Accounts to find one by name. Page with From and Limit.',
 		idempotent: true,

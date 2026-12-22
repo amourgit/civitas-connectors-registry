@@ -45,7 +45,7 @@ export const findOrCreateRecordAction = createAction({
   description: 'Returns the record whose field equals a value, or creates it when none exists.',
   classification: 'WRITE',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up a record in a module by one field (exact match, e.g. email) and returns the first match; only when nothing matches it creates a record with that value plus the given fields. Safe to retry only when the match field is unique in Vtiger; two concurrent calls can both create.',
     idempotent: false,

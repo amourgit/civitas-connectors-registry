@@ -11,7 +11,7 @@ export const likeUpdateAction = createAction({
   displayName: 'Like Update',
   description: 'Likes an update as the connected user.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Add a like from the connected user to a monday.com update. Use to acknowledge an update without replying; undo with Unlike Update. Liking an already-liked update is a no-op, so it is safe to retry.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const outlookBatchUpdateMessagesAction = createAction({
 	displayName: 'Batch Update Messages',
 	description: 'Applies the same property changes to several messages at once.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Applies the same read state, flag, importance and category changes to many messages through Microsoft Graph batching, in chunks of 20 sub-requests. Fields left empty are never sent, and categories are merged per message against that message current categories, so tags on other messages are not wiped. Individual items can fail while others succeed, so always read the failed list. Idempotent: re-applying the same field values converges on the same state and creates no new entities.',
 		idempotent: true,

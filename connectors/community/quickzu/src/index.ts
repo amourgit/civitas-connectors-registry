@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { updateBusinessTimeAction } from './lib/actions/business-settings/update-business-time';
 import { createCategoryAction } from './lib/actions/categories/create-category';
 import { deleteCategoryAction } from './lib/actions/categories/delete-category';
@@ -19,12 +19,11 @@ import { updateProductAction } from './lib/actions/products/update-product';
 import { orderCreatedTrigger } from './lib/triggers/order-created';
 import { quickzuAuth } from './lib/auth';
 
-export const quickzu = createPiece({
+export const quickzu = createConnector({
   displayName: 'Quickzu',
   description: 'Streamline ordering from whatsapp',
 
   auth: quickzuAuth,
-  minimumSupportedRelease: '0.86.4',
   logoUrl: 'https://cdn.activepieces.com/pieces/quickzu.png',
   authors: ["kishanprmr","abuaboud","OdaiAhmed99"],
   actions: [

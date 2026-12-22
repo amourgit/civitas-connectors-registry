@@ -16,7 +16,7 @@ export const xeroCreatePurchaseOrder = createAction({
   displayName: 'Create Purchase Order',
   description: 'Creates a new purchase order for a contact.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new Xero purchase order for a supplier contact, with at least one line item (Description required) and optional delivery, reference, and status details. Pick this to raise a new order to a supplier; to change an existing one use Update Purchase Order. Not idempotent: each call creates another purchase order.',
     idempotent: false,

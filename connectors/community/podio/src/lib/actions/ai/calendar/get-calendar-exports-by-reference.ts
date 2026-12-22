@@ -13,7 +13,7 @@ export const getCalendarExportsByReferenceAction = createAction({
   description: 'Lists the external calendar exports configured for an app or workspace calendar.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every export of one app or workspace calendar to linked external calendar accounts, with the target calendar, minimum priority and whether tasks are exported. The app id comes from Get App, the space id from Get Space or List Org Spaces.',
     idempotent: true,

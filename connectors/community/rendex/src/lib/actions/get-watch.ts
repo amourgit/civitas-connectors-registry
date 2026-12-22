@@ -12,7 +12,7 @@ export const getWatch = createAction({
   displayName: 'Get Watch',
   description: 'Get one website change watch with its settings, status and last check.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Rendex watch by its Watch ID: URL, name, status (active or paused), schedule, change-detection settings, baseline image and the time and result of the last and next check. Use List Watch Runs for the check history. Read-only and safe to retry.',
     idempotent: true,

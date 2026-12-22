@@ -12,7 +12,7 @@ export const getRenderAction = createAction({
 	description: 'Gets one render by ID, with its status and file URL.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one render by ID with its status, file URL and preview URL. Use it to check a past render found with List Renders. Fails when no render has that ID.',
 		idempotent: true,

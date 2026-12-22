@@ -20,7 +20,7 @@ export const shopifyAiListCustomerAddresses = createAction({
   displayName: 'List Customer Addresses',
   description: 'List the saved addresses of one customer.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the saved addresses of one customer, marking the default one. Use the address id with update_customer_address, delete_customer_address or set_default_customer_address. Paged: pass end_cursor back as the cursor while has_next_page is true. Address fields may be null on stores without protected customer data access (see redacted_fields).',
     idempotent: true,

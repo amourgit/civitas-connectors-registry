@@ -11,7 +11,7 @@ export const findUserByCustomFieldAction = createAction({
 	displayName: 'Find Subscriber by Custom Field',
 	description: 'Finds subscribers whose text or number custom field equals a value. ManyChat returns at most 100 matches.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches ManyChat subscribers whose text or number custom field equals a value and returns whether any matched plus up to 100 matches (ManyChat limit, no paging). Use when you know a stored attribute but not the subscriber ID; for email or phone use "Find Subscriber by Email or Phone". Read-only.',
 		idempotent: true,

@@ -1,4 +1,4 @@
-import { OAuth2PropertyValue, PieceAuth, Property } from '@civitas/connector-sdk';
+import { OAuth2PropertyValue, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { getDodAccessModeMismatch, microsoftCloudProperty, microsoftScopeProperty } from './microsoft-cloud';
 import { outlookCommon } from './client';
 
@@ -19,7 +19,7 @@ This connection supports two access modes. Pick the matching **Grant Type** and 
 For app-only, Microsoft grants tenant-wide mailbox access by default — scope it to specific mailboxes with an [ApplicationAccessPolicy](https://learn.microsoft.com/en-us/graph/auth-limit-mailbox-access).
 `;
 
-export const microsoftOutlookAuth = PieceAuth.OAuth2({
+export const microsoftOutlookAuth = ConnectorAuth.OAuth2({
   description: authDesc,
   grantType: 'both_client_credentials_and_authorization_code',
   props: {

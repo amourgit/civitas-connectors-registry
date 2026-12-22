@@ -12,7 +12,7 @@ export const getProjectAction = createAction({
 	displayName: 'Get List',
 	description: 'Gets the name, color and view settings of a list.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetches the details of a single TickTick task list (project) by its list ID. Use when you have a list ID and need its metadata. Read-only and idempotent.',
 		idempotent: true,

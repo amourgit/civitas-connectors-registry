@@ -14,7 +14,7 @@ export const getCandidateActivities = createAction({
   displayName: 'Get Candidate Activities',
   description: "Gets a candidate's timeline: comments, stage moves, ratings and more.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Get the activity timeline of one Workable candidate by candidate ID: comments, stage moves, ratings, disqualifications, each with member and time. Read-only.",
     idempotent: true,
   },

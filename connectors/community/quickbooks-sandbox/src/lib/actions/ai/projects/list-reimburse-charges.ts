@@ -12,7 +12,7 @@ export const listReimburseChargesAction = createAction({
 	description: 'Lists reimburse charges, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists reimburse charges, the billable expenses waiting to be added to a customer invoice, with an optional QuickBooks query filter (e.g. "CustomerRef = \'58\'") and sort. Needs billable expense tracking on. Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

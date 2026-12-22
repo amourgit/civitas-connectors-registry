@@ -11,7 +11,7 @@ export const wooAiListOrders = createAction({
   displayName: 'List Orders',
   description: 'List orders, filtered by status, customer, product, text or date range.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches orders and returns them with totals, line items and addresses. Use it to find orders by status, customer id, product id, free text (such as an email or name) or creation date range; use get_order when you already have the order id. Paged: if a page returns exactly per_page items, request the next page.',
     idempotent: true,

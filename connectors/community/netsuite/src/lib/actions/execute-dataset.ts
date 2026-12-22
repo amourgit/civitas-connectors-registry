@@ -10,7 +10,7 @@ export const executeDataset = createAction({
   displayName: 'Execute Dataset',
   description: 'Execute Dataset on NetSuite.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs a saved NetSuite dataset (workbook query) by its dataset ID and returns all result rows, auto-paginating across them. Use when a predefined dataset already captures the query you need, rather than writing raw SuiteQL. The dataset ID is selected from the datasets available on the connected account. This is a read-only execution and is safe to repeat.',
     idempotent: true,

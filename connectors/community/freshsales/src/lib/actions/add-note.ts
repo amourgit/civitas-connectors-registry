@@ -13,7 +13,7 @@ export const addNote = createAction({
   description: 'Add a note to a contact, account or deal',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a text note to a Freshsales contact, account or deal (Related To + Related Record ID). Returns the note with its ID. Not idempotent: each call adds another note.',
     idempotent: false,

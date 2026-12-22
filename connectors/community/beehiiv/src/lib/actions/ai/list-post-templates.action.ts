@@ -11,7 +11,7 @@ export const listPostTemplatesAiAction = createAction({
 	displayName: 'List Post Templates',
 	description: 'Lists the post templates of a publication.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the post templates of a beehiiv publication with their IDs and names. Use an ID as Post Template ID in "Create Draft Post". Read-only.',
 		idempotent: true,

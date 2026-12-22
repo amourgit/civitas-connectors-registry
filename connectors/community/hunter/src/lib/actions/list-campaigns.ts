@@ -11,7 +11,7 @@ export const listCampaignsAction = createAction({
   displayName: 'List Campaigns',
   description: 'List the campaigns (sequences) in your Hunter account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Hunter campaigns, also called sequences (id, name, recipients_count, started, archived, paused), optionally only started or archived ones, with limit (1-100, default 20) and offset; Hunter gives no total, so when count equals limit request the next offset. Use the id for Add Campaign Recipients or Remove Campaign Recipients. Uses no credits. Read-only and idempotent.',
     idempotent: true,

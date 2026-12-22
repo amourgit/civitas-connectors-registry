@@ -32,7 +32,7 @@ export const tagAddedToTicket = createTrigger({
   classification: 'READ',
   displayName: 'Tag Added to Ticket',
   description: 'Fires when an updated ticket carries a tag.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a ticket update carries a tag, delivered via a registered webhook. If a specific tag is configured, fires only when that tag is present on the updated ticket; if left empty, fires on any ticket update that has at least one tag. Requires a Zendesk Trigger configured to notify the active webhook.',
   },
   auth: zendeskAuth,

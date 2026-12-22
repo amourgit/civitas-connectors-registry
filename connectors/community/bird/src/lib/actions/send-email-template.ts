@@ -13,7 +13,7 @@ export const sendEmailTemplateAction = createAction({
   description: 'Send an email using a template saved in Bird.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Send an email from an active Bird email template, filling in its variables. The sender must be on a domain verified in Bird. The response confirms acceptance, not delivery; use Get Email with the returned ID. This sends a message and may incur charges. A stable Idempotency key is needed for deliberate retries; do not assume repeated calls are idempotent.',
     idempotent: false,

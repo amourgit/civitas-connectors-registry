@@ -10,7 +10,7 @@ export const addContactToWorkflowAction = createAction({
     displayName:'Add Contact to Workflow',
     description:'Adds a contact to a specified workflow in your HubSpot account.',
     audience: 'both',
-    aiMetadata: { description: 'Enroll a contact (identified by email) into a specific HubSpot automation workflow. Only works with API-enrollable workflows. Re-enrolling an already-enrolled contact does not duplicate the enrollment, so it is effectively idempotent.', idempotent: true },
+    usageHints: { description: 'Enroll a contact (identified by email) into a specific HubSpot automation workflow. Only works with API-enrollable workflows. Re-enrolling an already-enrolled contact does not duplicate the enrollment, so it is effectively idempotent.', idempotent: true },
     propertyGroups: [
         {
             key: 'workflow',

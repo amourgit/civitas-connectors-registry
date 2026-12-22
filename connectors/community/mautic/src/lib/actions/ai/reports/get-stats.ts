@@ -13,7 +13,7 @@ export const mauticGetStatsAction = createAction({
 	description: 'Reads raw rows from a Mautic stats table.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads raw rows from a Mautic stats table, e.g. "email_stats", "page_hits", "form_submissions", "lead_points_change_log", "campaign_lead_event_log". Leave Table empty to list the available tables and their columns. Filter with Where; page with Start and Limit. Each table needs its own view permission.',
 		idempotent: true,

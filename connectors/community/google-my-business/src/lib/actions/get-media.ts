@@ -11,7 +11,7 @@ export const getMedia = createAction({
   displayName: 'Get Media',
   description: 'Gets one photo or video of a location.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one photo or video of a Google Business Profile location with its format, Google URL, thumbnail, category and view count. Read-only and safe to repeat.',
     idempotent: true,

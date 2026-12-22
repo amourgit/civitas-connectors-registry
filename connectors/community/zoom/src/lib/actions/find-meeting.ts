@@ -11,7 +11,7 @@ export const zoomFindMeeting = createAction({
   displayName: 'Find Zoom Meeting',
   description: 'Retrieve the details of an existing meeting.',
   audience: 'human',
-  aiMetadata: { description: 'Fetches the full details of an existing Zoom meeting by its meeting ID. Use to look up a meeting before acting on it; optionally target a specific occurrence of a recurring meeting or include all previous occurrences. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Fetches the full details of an existing Zoom meeting by its meeting ID. Use to look up a meeting before acting on it; optionally target a specific occurrence of a recurring meeting or include all previous occurrences. Read-only and idempotent.', idempotent: true },
   outputSchema: getMeetingOutputSchema,
   props: {
     meeting_id: zoomMeetingDropdown,

@@ -12,7 +12,7 @@ export const createFormSubmission = createAction({
   displayName: 'Create Form Submission',
   description: 'Submit a form on behalf of a user.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Submits a form with the given answers, keyed by question ID, e.g. {"3":"John Doe"}. Returns the new submission ID. Not idempotent — each call creates a new submission.',
     idempotent: false,

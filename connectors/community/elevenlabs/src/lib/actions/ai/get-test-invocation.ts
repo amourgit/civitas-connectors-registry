@@ -12,7 +12,7 @@ export const getTestInvocation = createAction({
   description: 'Get the results of a test run',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns a test invocation with the result of each test run. Poll this after Run Agent Tests.',
     idempotent: true,
   },

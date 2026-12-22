@@ -11,7 +11,7 @@ export const uploadFileAction = createAction({
   displayName: 'Upload File',
   description: 'Uploads a file to an item\'s file column or to an update.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Upload a file (URL or base64, max 500 MB) to monday.com, attaching it either to a file-type column on an item (Target "column" with Item ID and Column ID) or to an existing update (Target "update" with Update ID). Resolve file column IDs with List Columns. Each call uploads another copy, so retries duplicate.',
     idempotent: false,

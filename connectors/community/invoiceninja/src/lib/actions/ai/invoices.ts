@@ -15,7 +15,7 @@ export const getInvoice = createAction({
   displayName: 'Get Invoice',
   description: 'Get one invoice by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Invoice Ninja invoice by its ID: status, amounts, balance, line items and client portal links. Read-only.',
     idempotent: true,
   },
@@ -33,7 +33,7 @@ export const listInvoices = createAction({
   displayName: 'List Invoices',
   description: 'List invoices with filters, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Invoice Ninja invoices, optionally for one client, by payment state (paid, unpaid, overdue) and free-text search (number, PO, notes). Returns {items, page, perPage, total, hasMore}; ask for the next page while hasMore is true. Read-only.',
     idempotent: true,
   },
@@ -82,7 +82,7 @@ export const createInvoiceAi = createAction({
   displayName: 'Create Invoice (from line items)',
   description: 'Create a draft invoice for a client from explicit line items.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a draft Invoice Ninja invoice for client_id with the given line_items (each: product_key and/or notes, cost, quantity, optional discount and tax). Dates are YYYY-MM-DD; date defaults to today. Does not send it: use Email Invoice or Mark Invoice Sent afterwards. Not idempotent: every call creates a new invoice.',
     idempotent: false,
   },
@@ -111,7 +111,7 @@ export const updateInvoice = createAction({
   displayName: 'Update Invoice',
   description: 'Change fields of an invoice. Empty fields are left unchanged.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates an Invoice Ninja invoice by ID. Only fields you pass change; clear_fields blanks the listed ones. line_items, when given, REPLACES all existing lines. Returns the updated invoice. Idempotent.',
     idempotent: true,
   },
@@ -145,7 +145,7 @@ export const emailInvoice = createAction({
   displayName: 'Email Invoice',
   description: 'Email the invoice to the client\'s contacts and mark it sent.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Emails an Invoice Ninja invoice to the client contacts that receive email, using the company template, and marks a draft as sent. Not idempotent: each call sends another email.',
     idempotent: false,
   },
@@ -163,7 +163,7 @@ export const markInvoiceSent = createAction({
   displayName: 'Mark Invoice Sent',
   description: 'Mark a draft invoice as sent without emailing it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Marks an Invoice Ninja draft invoice as sent (status 2) without sending email, which makes its balance due. Idempotent.',
     idempotent: true,
   },
@@ -181,7 +181,7 @@ export const markInvoicePaid = createAction({
   displayName: 'Mark Invoice Paid',
   description: 'Record a payment for the full balance and mark the invoice paid.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Marks an Invoice Ninja invoice as paid by creating a manual payment for its whole remaining balance (status 4). Use Create Payment for partial amounts. Calling it on an invoice that is already paid fails with "cannot be marked as paid" and creates nothing.',
     idempotent: false,
   },
@@ -199,7 +199,7 @@ export const archiveInvoice = createAction({
   displayName: 'Archive Invoice',
   description: 'Archive an invoice (can be restored).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Archives an Invoice Ninja invoice by ID; restore it with Restore Invoice. Idempotent.',
     idempotent: true,
   },
@@ -217,7 +217,7 @@ export const restoreInvoice = createAction({
   displayName: 'Restore Invoice',
   description: 'Restore an archived or deleted invoice.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Restores an archived or deleted Invoice Ninja invoice by ID back to active. Idempotent.',
     idempotent: true,
   },
@@ -235,7 +235,7 @@ export const deleteInvoice = createAction({
   displayName: 'Delete Invoice',
   description: 'Delete an invoice (soft delete).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Deletes an Invoice Ninja invoice by ID (soft delete, is_deleted true). Restore Invoice brings it back. Ask the user before calling. Deleting an already deleted invoice fails.',
     idempotent: false,
   },

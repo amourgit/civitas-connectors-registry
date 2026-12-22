@@ -11,7 +11,7 @@ export const declareCertificationFolderToControl = createAction({
   displayName: 'Passer à « À contrôler » le dossier de certification',
   description: "Enregistre que l'examen a eu lieu et attend un contrôle.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Transition a Wedof certification folder into the 'toControl' (to-be-reviewed) state, requiring the exam date and exam type plus optional enrollment/end dates, place, and comment. Pick this when the exam has been taken and the folder awaits review before a success/failure decision. Follows the certification-folder state machine and is not idempotent. Requires the folder's externalId.",
     idempotent: false,

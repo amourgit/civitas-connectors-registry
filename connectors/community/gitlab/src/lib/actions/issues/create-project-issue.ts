@@ -20,7 +20,7 @@ export const createProjectIssueAction = createAction({
   description: 'Creates an issue in a project given by ID or path.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new issue in a GitLab project identified by numeric ID or full path, with optional labels, assignees, milestone, due date and confidentiality. Use to open a bug, task or feature request. Not idempotent: each call creates a separate issue.',
     idempotent: false,

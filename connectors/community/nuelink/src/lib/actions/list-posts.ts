@@ -13,7 +13,7 @@ export const listPosts = createAction({
   displayName: 'List Posts',
   description: 'Lists a brand\'s drafts, queued, scheduled and published posts, one page at a time.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists a brand\'s posts (drafts, queued, scheduled, published), optionally for one collection, with type and creation-date filters, one page at a time (hasMore says whether to ask for the next page). Use it to find a post ID or to check what is queued. Use List Published Posts for delivery status and engagement. Read-only.',
     idempotent: true,

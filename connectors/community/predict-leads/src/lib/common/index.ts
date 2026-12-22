@@ -1,8 +1,8 @@
-import { AppConnectionValueForAuthProperty, PiecePropValueSchema, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, ConnectorPropValueSchema, Property } from '@civitas/connector-sdk';
 import { PredictLeadsAuth } from '../auth';
 import { PredictLeadsClient } from './client';
 
-export function makeClient(auth: AppConnectionValueForAuthProperty<typeof PredictLeadsAuth>) {
+export function makeClient(auth: CredentialValueForAuthProperty<typeof PredictLeadsAuth>) {
 	const client = new PredictLeadsClient(auth.props.apiKey, auth.props.apiToken);
 	return client;
 }

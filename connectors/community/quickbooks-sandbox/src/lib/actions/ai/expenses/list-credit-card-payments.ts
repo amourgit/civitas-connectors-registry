@@ -12,7 +12,7 @@ export const listCreditCardPaymentsAction = createAction({
 	description: 'Lists credit card payments, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists credit card payments one page at a time, with an optional QuickBooks query filter (e.g. "TxnDate >= \'2025-01-01\'") and sort. Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

@@ -10,7 +10,7 @@ export const findTeam = createAction({
   displayName: 'Find Team',
   description: 'List the teams in your Fathom account, one page at a time.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the teams in the connected Fathom account, one page per call; pass the returned cursor to get the next page. Use to get exact team names for the team filters of List Meetings or List Team Members. Read-only and idempotent.',
     idempotent: true,

@@ -1,7 +1,7 @@
 import { HttpRequest, HttpResponse, httpClient } from '@civitas/connector-common';
 import {
     ActionContext,
-    AppConnectionType,
+    CredentialType,
     createMockActionContext,
     InputPropertyMap,
     StaticPropsValue,
@@ -10,7 +10,7 @@ import { vi } from 'vitest';
 import { ShopifyAuth, shopifyAuth } from '../src/lib/common/auth';
 
 export const TEST_AUTH: ShopifyAuth = {
-    type: AppConnectionType.CUSTOM_AUTH,
+    type: CredentialType.CUSTOM_AUTH,
     props: { shopName: 'test-shop', adminToken: 'shpat_test' },
 };
 

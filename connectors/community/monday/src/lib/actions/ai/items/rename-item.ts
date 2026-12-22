@@ -12,7 +12,7 @@ export const renameItemAction = createAction({
   displayName: 'Rename Item',
   description: 'Changes the name of an item.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Rename an existing monday.com item or subitem (its name column) without touching other columns. Use Set Item Column Values to change other fields. Safe to retry: setting the same name leaves the item unchanged.',
     idempotent: true,

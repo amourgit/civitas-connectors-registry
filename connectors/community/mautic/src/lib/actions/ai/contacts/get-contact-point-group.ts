@@ -13,7 +13,7 @@ export const mauticGetContactPointGroupAction = createAction({
 	description: 'Gets the score of a Mautic contact in one point group.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Gets the contact's score in one point group. The group id comes from List Contact Point Groups. Needs Mautic 5.1 or later.",
 		idempotent: true,

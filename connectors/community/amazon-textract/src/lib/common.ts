@@ -1,4 +1,4 @@
-import { ApFile, AuthValidationServerContext, ServerContext } from '@civitas/connector-sdk';
+import { ApFile, ServerContext } from '@civitas/connector-sdk';
 import { AssumeRoleWithWebIdentityCommand, STSClient } from '@aws-sdk/client-sts';
 import type { S3Client } from '@aws-sdk/client-s3';
 import {
@@ -113,7 +113,7 @@ export async function createTextractClient({
   server,
 }: {
   auth: TextractAuth;
-  server: ServerContext | AuthValidationServerContext;
+  server: ServerContext;
 }): Promise<TextractClient> {
   return new TextractClient({
     credentials: await resolveAwsCredentials({ auth, server }),
@@ -140,7 +140,7 @@ async function resolveAwsCredentials({
   server,
 }: {
   auth: TextractAuth;
-  server: ServerContext | AuthValidationServerContext;
+  server: ServerContext;
 }) {
   if ('roleArn' in auth) {
     await getTemporaryCredentials({ auth, server });
@@ -157,7 +157,7 @@ export async function getTemporaryCredentials({
   server,
 }: {
   auth: TextractOidcAuth;
-  server: ServerContext | AuthValidationServerContext;
+  server: ServerContext;
 }): Promise<TemporaryCredentials> {
   if (!auth.roleArn) {
     throw new Error('Role ARN is required for IAM Role authentication');
@@ -166,13 +166,6 @@ export async function getTemporaryCredentials({
     throw new Error(`Invalid AWS region: ${auth.region}`);
   }
 
-  const cacheKey = 'token' in server ? `${server.token}:${auth.roleArn}:${auth.region}` : undefined;
-  if (cacheKey) {
-    const cached = credentialsCache.get(cacheKey);
-    if (cached && cached.expiresAtMS - Date.now() > CREDENTIALS_EXPIRY_MARGIN_MS) {
-      return cached.credentials;
-    }
-  }
 
   const token = await resolveOidcToken({ server });
 
@@ -184,7 +177,7 @@ export async function getTemporaryCredentials({
   const { Credentials } = await sts.send(
     new AssumeRoleWithWebIdentityCommand({
       RoleArn: auth.roleArn,
-      RoleSessionName: 'activepieces-execution',
+      RoleSessionName: 'connector-execution',
       WebIdentityToken: token,
       DurationSeconds: STS_DURATION_SECONDS,
     }),
@@ -199,10 +192,6 @@ export async function getTemporaryCredentials({
     sessionToken: Credentials.SessionToken,
     expiration: new Date(expiresAtMS),
   };
-  if (cacheKey) {
-    sweepExpiredCredentials();
-    credentialsCache.set(cacheKey, { credentials, expiresAtMS });
-  }
   return credentials;
 }
 
@@ -608,27 +597,11 @@ export function formatTextractError(error: unknown): string {
   }
 }
 
-async function resolveOidcToken({ server }: { server: ServerContext | AuthValidationServerContext }): Promise<string> {
-  if ('mintOidcToken' in server) {
+async function resolveOidcToken({ server }: { server: ServerContext }): Promise<string> {
+  if (server.mintOidcToken) {
     return server.mintOidcToken({ audience: AWS_STS_AUDIENCE });
   }
-  const response = await fetch(`${server.apiUrl}v1/worker/oidc-token`, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${server.token}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ audience: AWS_STS_AUDIENCE }),
-    signal: AbortSignal.timeout(OIDC_TOKEN_REQUEST_TIMEOUT_MS),
-  });
-  if (!response.ok) {
-    throw new Error(`Failed to get OIDC token: ${response.status} ${response.statusText}`.trim());
-  }
-  const body: unknown = await response.json();
-  if (!isOidcTokenResponse(body)) {
-    throw new Error('Failed to get OIDC token: the response did not include a token');
-  }
-  return body.token;
+  throw new Error("L'authentification OIDC est indisponible : l'hôte ne fournit pas de jeton d'identité (capacité identity:oidc).");
 }
 
 function isOidcTokenResponse(body: unknown): body is { token: string } {

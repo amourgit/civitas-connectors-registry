@@ -11,7 +11,7 @@ export const wooAiDeleteOrder = createAction({
   displayName: 'Delete Order',
   description: 'Move an order to the trash, or delete it permanently.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one order by id; to stop an order without removing it, set its status to cancelled with update_order instead. By default it goes to the trash, which a person can restore from the WordPress admin; with permanent it is deleted for good. Trashing an already-trashed order fails, so a retry is not safe.',
     idempotent: false,

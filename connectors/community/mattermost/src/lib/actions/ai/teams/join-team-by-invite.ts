@@ -12,7 +12,7 @@ export const joinTeamByInviteAction = createAction({
   description: 'Joins a team as the connected user with an invite ID or email invite token.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds the connected user to a team using exactly one of: a team invite ID (from Get Team or Regenerate Team Invite ID) or the token from an email invitation link.',
     idempotent: false,

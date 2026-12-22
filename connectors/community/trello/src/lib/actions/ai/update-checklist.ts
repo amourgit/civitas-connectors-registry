@@ -18,7 +18,7 @@ export const updateChecklist = createAction({
   description: "Rename a checklist or change its position on the card.",
   audience: 'ai',
   outputSchema: updateChecklistActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames a checklist or moves it up or down among the checklists on its card. Anything left unset keeps its current value, so the name can be corrected without touching the position. Use Update Checklist Item to change an entry inside the checklist rather than the checklist itself. Re-sending the same values converges on the same state, so it is idempotent.',
     idempotent: true,

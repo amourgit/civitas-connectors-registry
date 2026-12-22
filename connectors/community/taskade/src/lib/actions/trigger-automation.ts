@@ -11,7 +11,7 @@ export const triggerAutomationAction = createAction({
 	description: 'Starts a Taskade automation that has a Webhook trigger.',
 	classification: 'WRITE',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Starts a Taskade automation whose trigger is a Webhook, by POSTing a JSON object to the automation\'s https://www.taskade.com/webhooks/... URL; the payload fields become automation variables. Use when the user gives that URL. Not idempotent: each call runs the automation again.',
 		idempotent: false,

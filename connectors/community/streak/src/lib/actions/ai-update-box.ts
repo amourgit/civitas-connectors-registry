@@ -14,7 +14,7 @@ export const aiUpdateBoxAction = createAction({
   description:
     'Update the name, notes, stage, or custom field values of an existing box by its box key.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update an existing Streak box identified by box_key. Only the inputs you provide change: name, notes (set clear_notes to remove them), stage_key (from List Stages), and field_updates, a list of {field_key, value} pairs where field_key comes from List Pipeline Fields. For DROPDOWN fields pass the option key, for DATE fields an ISO date or epoch milliseconds, for CHECKBOX fields "true" or "false". Returns the box as it is after the update. Idempotent: repeating with the same values leaves the box in the same state.',
     idempotent: true,

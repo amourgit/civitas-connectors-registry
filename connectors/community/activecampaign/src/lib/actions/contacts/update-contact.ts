@@ -11,7 +11,7 @@ export const updateContactAction = createAction({
 	displayName: 'Update Contact',
 	description: "Updates a contact's details and custom fields.",
 	audience: 'human',
-	aiMetadata: { description: 'Updates an existing ActiveCampaign contact identified by contact ID, changing its email, name, phone, and/or custom field values. Use when you already have the contact ID and want to modify its details. Idempotent: re-running with the same input leaves the contact in the same state.', idempotent: true },
+	usageHints: { description: 'Updates an existing ActiveCampaign contact identified by contact ID, changing its email, name, phone, and/or custom field values. Use when you already have the contact ID and want to modify its details. Idempotent: re-running with the same input leaves the contact in the same state.', idempotent: true },
 	outputSchema: updateContactOutputSchema,
 	props: {
 		contactId: activecampaignCommon.contactId,

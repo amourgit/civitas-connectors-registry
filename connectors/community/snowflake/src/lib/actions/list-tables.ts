@@ -11,7 +11,7 @@ export const listTablesAction = createAction({
   displayName: 'List Tables',
   description: 'List all tables in a Snowflake schema.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every table in a database and schema chosen from dropdowns, with kind, row and byte counts, owner and creation time. For free-text names or a name pattern use List Tables (by name). Read-only.',
     idempotent: true,

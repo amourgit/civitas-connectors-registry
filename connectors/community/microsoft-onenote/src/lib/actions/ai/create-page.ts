@@ -15,7 +15,7 @@ export const createPageAiAction = createAction({
   description: 'Creates a OneNote page.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a OneNote page with a title and an HTML body and returns it with its ID. Set Section ID (from List Sections) to choose the section; without it the page goes to the default section of your default notebook. Use Update Page Content to change an existing page.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const listPhoneNumbers = createAction({
 	displayName: 'List Phone Numbers',
 	description: 'Lists the phone numbers registered on the business account.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every phone number on the WhatsApp Business Account with its id, verified display name, formatted number and quality rating. Use it to resolve the phone number id that every send action requires. Idempotent — a pure read.',
 		idempotent: true,

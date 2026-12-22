@@ -18,7 +18,7 @@ export const clickupListTasksAi = createAction({
   description:
     'Retrieves the tasks that meet specific criteria from a Workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List tasks across an entire ClickUp workspace, filtered by space, folder, list, assignees, and tags, with paging and ordering. Pick this to search or browse tasks broadly across the workspace when you do not know a task ID; to list only the tasks of one specific list use List List Tasks, and for a known ID use Get Task. Read-only and idempotent; results are paginated (page starts at 0).',
     idempotent: true,

@@ -12,7 +12,7 @@ export const getListStatsAction = createAction({
   displayName: 'Get List Stats',
   description: 'Returns subscriber growth and totals for a list.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns statistics for a Campaign Monitor list: total active, unsubscribed, deleted and bounced subscribers, plus new subscribers, unsubscribes, deletes and bounces today, yesterday, this week, this month and this year. Read-only and idempotent.',
     idempotent: true,

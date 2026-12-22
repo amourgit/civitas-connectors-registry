@@ -15,7 +15,7 @@ export const getNotebookAction = createAction({
   description: 'Gets a OneNote notebook by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one OneNote notebook (ID from List Notebooks) with its name, owner, sharing state and links.',
     idempotent: true,

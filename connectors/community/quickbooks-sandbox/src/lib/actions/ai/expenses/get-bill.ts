@@ -12,7 +12,7 @@ export const getBillAction = createAction({
 	description: 'Gets one bill by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one bill with its lines, balance, due date and SyncToken. Get the id from List Bills or Create Bill.',
 		idempotent: true,

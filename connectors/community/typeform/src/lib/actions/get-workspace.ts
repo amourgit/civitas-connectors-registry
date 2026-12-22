@@ -11,7 +11,7 @@ export const getWorkspaceAction = createAction({
   displayName: 'Get Workspace',
   description: 'Gets a workspace with its members.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get one Typeform workspace by ID with its name, account ID, default and shared flags, form count and members with their roles. Use List Forms with this workspace to see its forms. Read-only.',
     idempotent: true,

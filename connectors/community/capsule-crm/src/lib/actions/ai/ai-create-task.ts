@@ -11,7 +11,7 @@ export const aiCreateTask = createAction({
   displayName: 'Create Task',
   description: 'Creates a task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a Capsule CRM task (to-do) with a due date and returns it with its id. Link it to at most one record by giving one of Party ID, Opportunity ID or Project ID; giving more than one is rejected. Owner defaults to the connected user. Not idempotent: each call creates another task.',
     idempotent: false,
   },

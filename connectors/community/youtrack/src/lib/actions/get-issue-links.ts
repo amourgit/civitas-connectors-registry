@@ -12,7 +12,7 @@ export const getIssueLinksAction = createAction({
   displayName: 'Get Issue Links',
   description: 'Lists the issues linked to an issue, one row per linked issue.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read the links of one issue: one row per linked issue with the link type, the relation phrase seen from this issue (e.g. "depends on", "subtask of"), and the linked issue\'s ID, readable ID, summary and resolved time. Use to check dependencies or subtasks; create links with Link Issues. Read-only and idempotent.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const createPronunciationDictionaryFromFile = createAction({
   description: 'Create a pronunciation dictionary from a PLS file',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a pronunciation dictionary from an uploaded PLS file and returns its id and version_id. Not idempotent: each call creates another dictionary.',
     idempotent: false,
   },

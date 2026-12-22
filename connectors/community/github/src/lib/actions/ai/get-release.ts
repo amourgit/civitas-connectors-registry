@@ -12,7 +12,7 @@ export const githubGetReleaseAction = createAction({
   displayName: 'Get Release (Agent)',
   description: 'Fetches a single release by its id.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single release by its numeric id (GET /repos/{owner}/{repo}/releases/{release_id}). Resolve the id via List Releases. For the latest published release use Get Latest Release. Read-only and idempotent.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const dropboxStartMoveBatch = createAction({
   displayName: 'Start Move Batch',
   description: 'Move many files or folders in one job',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts a job moving up to 1000 Dropbox files or folders in one call. Small batches complete immediately; larger ones return an async job id that Get Move Batch Status polls. Not idempotent: once an entry has moved, repeating the call fails because the source path no longer exists.',
     idempotent: false,

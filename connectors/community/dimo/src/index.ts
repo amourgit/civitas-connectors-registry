@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth, Property } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import {
 	attestationApiActions,
 	deviceDefinitionApiActions,
@@ -20,12 +20,11 @@ import {
 } from './lib/triggers';
 import { dimoAuth } from './lib/auth';
 
-export const dimo = createPiece({
+export const dimo = createConnector({
 	displayName: 'DIMO',
 	description:
 		'DIMO is an open protocol using blockchain to establish universal digital vehicle identity, permissions, data transmission, vehicle control, and payments. Developers use DIMO to build apps based on connected vehicles around the world while the vehicle owners benefit from monetizing their vehicle data.',
 	auth: dimoAuth,
-	minimumSupportedRelease: '0.36.1',
 	logoUrl: 'https://cdn.activepieces.com/pieces/dimo.png',
 	authors: ['yusuf-cirak', 'kishanprmr'],
 	actions: [

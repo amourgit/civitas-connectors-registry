@@ -13,7 +13,7 @@ export const deleteMessageTemplate = createAction({
 	displayName: 'Delete Message Template',
 	description: 'Deletes a message template from the business account.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes one WhatsApp message template, selected by id, from the business account. Deleting an approved template blocks reuse of its name for 30 days, and templates with messages still in flight move to PENDING_DELETION first. Not idempotent — a second call for the same template fails because it no longer exists.',
 		idempotent: false,

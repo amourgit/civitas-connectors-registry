@@ -12,7 +12,7 @@ export const reopenTaskAction = createAction({
   description: 'Marks a completed task as not completed.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks one completed Podio task as active again, undoing Complete Task. The task id comes from List Tasks, List Object Tasks or Create Task.',
     idempotent: true,

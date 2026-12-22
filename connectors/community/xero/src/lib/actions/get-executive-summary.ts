@@ -12,7 +12,7 @@ export const xeroGetExecutiveSummary = createAction({
   displayName: 'Get Executive Summary',
   description: 'Runs the Executive Summary report: cash, profitability, balance sheet and performance ratios for a month.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs the Executive Summary report for the month containing a date (defaults to the current month), comparing it with the previous month: cash, income, expenses, receivables, payables and ratios. Needs a connection created with Xero piece 0.8.0 or later. Read-only and idempotent.',
     idempotent: true,

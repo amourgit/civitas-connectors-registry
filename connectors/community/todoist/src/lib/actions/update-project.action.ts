@@ -12,7 +12,7 @@ export const todoistUpdateProjectAction = createAction({
   displayName: 'Update Project',
   description: 'Update an existing Todoist project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates fields (name, color, view style, description, favorite flag) on an existing Todoist project identified by project_id. Use to edit a project once you have its ID (resolve via List Projects or Search Projects); only the fields you pass change. Idempotent: re-sending the same values overwrites to the same end state. Cannot reparent a project — use Move Task for tasks, not this.',
     idempotent: true,

@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { blueskyAtproto } from './atproto';
 import { blueskyClient } from './client';
 
@@ -12,7 +12,7 @@ To connect Bluesky:
 Bluesky limits sign-ins to 30 per 5 minutes and 300 per day per account.
 `;
 
-export const blueskyAuth = PieceAuth.CustomAuth({
+export const blueskyAuth = ConnectorAuth.CustomAuth({
   description: description,
   required: true,
   props: {
@@ -27,7 +27,7 @@ export const blueskyAuth = PieceAuth.CustomAuth({
       description: 'Your Bluesky handle or email address',
       required: true,
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       description: 'A Bluesky app password (recommended) or your account password',
       required: true,

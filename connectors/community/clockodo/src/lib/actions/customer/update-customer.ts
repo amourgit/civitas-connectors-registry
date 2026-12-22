@@ -12,7 +12,7 @@ export default createAction({
   description: 'Updates a customer in Clockodo',
   audience: 'human',
   outputSchema: clockodoOutputSchemas.customer,
-  aiMetadata: { description: 'Update an existing Clockodo customer identified by their numeric customer ID, changing only the fields you supply (name, number, active flag, billable default, note, color). Idempotent: re-sending the same values leaves the customer unchanged. Requires a customer ID; use Create Customer to add a new one.', idempotent: true },
+  usageHints: { description: 'Update an existing Clockodo customer identified by their numeric customer ID, changing only the fields you supply (name, number, active flag, billable default, note, color). Idempotent: re-sending the same values leaves the customer unchanged. Requires a customer ID; use Create Customer to add a new one.', idempotent: true },
   props: {
     customer_id: clockodoCommon.customer_id(true, null),
     name: Property.ShortText({

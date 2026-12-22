@@ -8,7 +8,7 @@ import {
   AuthenticationType,
   HttpHeaders,
 } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 
 const BUSINESS_CENTRAL_HOSTS: Record<string, string> = {
   'login.microsoftonline.com': 'api.businesscentral.dynamics.com',
@@ -120,7 +120,7 @@ export class BusinessCentralAPIClient {
 }
 
 export function makeClient(
-  auth: AppConnectionValueForAuthProperty<typeof businessCentralAuth>
+  auth: CredentialValueForAuthProperty<typeof businessCentralAuth>
 ) {
   const client = new BusinessCentralAPIClient(
     auth.props?.['environment'] as string ?? '',

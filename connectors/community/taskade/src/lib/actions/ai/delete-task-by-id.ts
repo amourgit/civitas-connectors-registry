@@ -12,7 +12,7 @@ export const deleteTaskByIdAction = createAction({
 	description: 'Permanently deletes a task and its subtasks, given the project and task ID.',
 	classification: 'DESTRUCTIVE',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one Taskade task and all its subtasks by project ID and task ID; it cannot be undone. Use only when the user asks to remove a task. A repeat call finds it gone and reports alreadyDeleted=true, so it is idempotent.',
 		idempotent: true,

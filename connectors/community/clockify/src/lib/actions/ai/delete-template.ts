@@ -13,7 +13,7 @@ export const deleteTemplateAction = createAction({
 	description: 'Deletes a timesheet template.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a timesheet template. Time entries made from it are untouched.',
 		idempotent: false,

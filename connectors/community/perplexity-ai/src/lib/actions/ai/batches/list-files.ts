@@ -13,7 +13,7 @@ export const listFilesAction = createAction({
   description: 'List batch input, output and error files.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the organization's batch files, uploads and the output and error files batches write, with each file id, name, purpose and size. For the next page pass last_id as After ID. Deleted and expired files are not listed.",
     idempotent: true,

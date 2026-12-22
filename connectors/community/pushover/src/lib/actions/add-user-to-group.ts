@@ -11,7 +11,7 @@ export const addUserToGroup = createAction({
   displayName: 'Add User to Delivery Group',
   description: 'Add a user key as a member of a Pushover delivery group',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Add one user key to a delivery group so the group key also delivers to them. Resolve the group key with List Delivery Groups and validate the user key with Validate User or Group Key first. Not idempotent: adding a user who is already a member fails, so check the members with Get Delivery Group before retrying. To restore a suspended member use Enable Group User instead.',
     idempotent: false,

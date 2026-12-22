@@ -10,7 +10,7 @@ export const findTeamMember = createAction({
   displayName: 'Find Team Member',
   description: 'List the members of your Fathom account, or of one team.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists members (name, email, join date) of the Fathom account, optionally only those of one team given by exact team name, one page per call with a cursor. Use Find Team Member by Email for a single-person lookup. Read-only and idempotent.',
     idempotent: true,

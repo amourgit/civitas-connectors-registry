@@ -12,7 +12,7 @@ export const listTemplatesAction = createAction({
 	description: 'Lists the templates in your Robolly account.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the templates in the Robolly account with their IDs and names. Use it to find the template ID that Render Template, Create Hidden Render Link, List Template Elements and Update Template need.',
 		idempotent: true,

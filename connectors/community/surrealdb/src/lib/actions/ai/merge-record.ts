@@ -13,7 +13,7 @@ export const mergeRecordAction = createAction({
   description: 'Updates some fields of an existing record.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Merges the given fields into an existing record, leaving other fields as they are; nested objects are merged too. Fails when the record does not exist. Use Patch Record to remove fields or edit arrays, Replace Record to overwrite everything.',
     idempotent: true,
   },

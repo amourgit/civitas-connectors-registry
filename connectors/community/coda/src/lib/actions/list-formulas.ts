@@ -12,7 +12,7 @@ export const listFormulasAction = createAction({
 	displayName: 'List Named Formulas',
 	description: 'Lists the named formulas in a doc, one page at a time.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists the named formulas of a Coda doc (ID, name, page) one page at a time. Use to find a formula before Get Named Formula reads its current value. Read-only and idempotent.',
 		idempotent: true,
 	},

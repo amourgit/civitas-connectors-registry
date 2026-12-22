@@ -13,7 +13,7 @@ export const updateCustomFontAction = createAction({
 	description: "Updates a custom font's family, weight, style or font-display.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Changes a custom font's metadata; only the fields set are sent and at least one is required. The font file itself is not changed. Get the site id from List Sites and the font id from List Custom Fonts.",
 		idempotent: true,

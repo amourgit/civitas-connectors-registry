@@ -17,7 +17,7 @@ export const listBoardCustomFields = createAction({
   description: "List the custom fields defined on a board.",
   audience: 'ai',
   outputSchema: listBoardCustomFieldsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the custom fields defined on a board, returning each field id, name and type. Use it to resolve a custom_field_id before reading or writing a card value with List Card Custom Field Values or Set Card Custom Field Value. Custom fields need the Custom Fields Power-Up enabled on the board; obtain board_id from List Boards. Read-only and idempotent.',
     idempotent: true,

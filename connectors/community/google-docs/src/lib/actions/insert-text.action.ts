@@ -11,7 +11,7 @@ export const insertText = createAction({
   displayName: 'Insert Text',
   description: 'Insert text into a Google Docs document at a position or at the end',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Inserts text into a Google Docs document. If "index" is omitted the text is appended to the end of the document body; if "index" is provided the text is inserted at that character index — obtain a valid index from Get Document End Index first (indices cannot be guessed, must fall inside an existing paragraph, and must be below the body end index). Not idempotent: each call inserts the text again.',
     idempotent: false,

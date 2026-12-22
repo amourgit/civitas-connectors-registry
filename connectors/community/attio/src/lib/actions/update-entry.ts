@@ -12,7 +12,7 @@ export const updateEntryAction = createAction({
 	displayName: 'Update List Entry',
 	description: 'Updates a list entry. Fields left empty keep their current value.',
 	audience: 'human',
-	aiMetadata: { description: 'Updates the list-specific attribute values of an existing list entry, identified by its list and entry ID (multiselect values are appended). Choose this to change an entry already on a list rather than to add a record to a list. Idempotent for scalar values — re-applying the same values leaves the entry unchanged.', idempotent: true },
+	usageHints: { description: 'Updates the list-specific attribute values of an existing list entry, identified by its list and entry ID (multiselect values are appended). Choose this to change an entry already on a list rather than to add a record to a list. Idempotent for scalar values — re-applying the same values leaves the entry unchanged.', idempotent: true },
 	auth: attioAuth,
 	props: {
 		listId: listIdDropdown({

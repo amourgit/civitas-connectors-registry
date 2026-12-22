@@ -12,7 +12,7 @@ export const getFeatureFlag = createAction({
   displayName: 'Get Feature Flag',
   description: 'Get one feature flag by its numeric ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one PostHog feature flag by numeric flag id (from Get Feature Flags): key, name (description), active, rolloutPercentage (null when the flag has several release conditions or variants), raw filters, tags and URL. Read-only.',
     idempotent: true,
   },

@@ -10,7 +10,7 @@ export const asanaListProjectTasksAction = createAction({
   displayName: 'List Project Tasks',
   description: 'List the tasks in an Asana project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tasks of one project in project order, optionally only incomplete ones. This is the free-plan way to browse tasks; use List Section Tasks for one board column or List Assigned Tasks for one person. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

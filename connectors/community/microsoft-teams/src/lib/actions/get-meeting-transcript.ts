@@ -14,7 +14,7 @@ export const getMeetingTranscriptAction = createAction({
 	description: "Gets a transcript's text, or lists all transcripts.",
 	audience: 'human',
 	outputSchema: microsoftTeamsGetMeetingTranscriptOutputSchema,
-	aiMetadata: {
+	usageHints: {
 		description: 'Retrieves transcripts for a Microsoft Teams online meeting belonging to the authenticated user, resolved from a meeting identifier (join URL or ID). Operates in two modes: with a transcript ID it fetches that transcript\'s text content (VTT); without one it lists all available transcripts for the meeting. Idempotent read-only operation.',
 		idempotent: true,
 	},

@@ -14,7 +14,7 @@ export const raindropListCollaboratorsAction = createAction({
   description: 'Lists the people a collection is shared with.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the collaborators of a shared collection (ID from List Collections) with their user ID, name, email and role. Use it to get the User ID that Update Collaborator and Remove Collaborator take.',
     idempotent: true,

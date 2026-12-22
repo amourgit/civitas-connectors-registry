@@ -10,7 +10,7 @@ export const getTranscriptFromUrlAction = createAction({
   description: 'Fetches the transcript of a video on YouTube, TikTok, Instagram, X or Facebook, or of a public media file.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Retrieves the transcript of a video from YouTube, TikTok, Instagram, X (Twitter), Facebook or a public file URL; falls back to AI generation when no native transcript exists. Large videos return a jobId instead of content: pass it to supadata_get_transcript_job. Works for any platform; the existing get_transcript is YouTube-only. Read-only.',
     idempotent: true,
   },

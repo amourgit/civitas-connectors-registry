@@ -8,7 +8,7 @@ export const certificationFolderSuccess = createTrigger({
   classification: 'READ',
   displayName: 'Dossier de certification réussi',
   description: 'Se déclenche quand un dossier de certification est réussi.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fires when a Wedof certification folder (dossier de certification) transitions to the 'success' (réussi) state, meaning the candidate passed the certification. Emits the full certification-folder record.",
   },
@@ -194,16 +194,7 @@ export const certificationFolderSuccess = createTrigger({
   type: TriggerStrategy.WEBHOOK,
 
   async onEnable(context) {
-    const flows = await context.flows.list();
-    const flow = flows.data.find(
-      (flow) => flow.id === context.flows.current.id
-    );
-    const name = `<a href="${context.webhookUrl
-      .split('/')
-      .slice(0, 3)
-      .join('/')}/projects/${context.project.id}/flows/${
-      context.flows.current.id
-    }">${flow?.version.displayName}</a>`;
+    const name = `Subscription ${context.subscriptionId}`;
 
     await wedofCommon.handleWebhookSubscription(
       ['certificationFolder.success'],

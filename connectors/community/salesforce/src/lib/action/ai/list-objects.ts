@@ -11,7 +11,7 @@ export const listObjects = createAction({
 	displayName: 'List Objects',
 	description: 'List the objects available in the org.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the standard and custom objects in the Salesforce org with their API name, label and what the current user may do with them (query, create, update, delete). Use it to discover the right object API name before calling other tools; for one object\'s fields and relationships use Describe Object. Narrow the list with Search or Custom Only, since orgs often have hundreds of objects. Read-only; safe to retry.',
 		idempotent: true,

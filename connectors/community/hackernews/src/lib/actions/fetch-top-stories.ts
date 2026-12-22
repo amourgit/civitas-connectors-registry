@@ -10,7 +10,7 @@ export const fetchTopStoriesAction = createAction({
 	displayName: 'Fetch Top Stories',
 	description: 'Get the current top stories on Hacker News.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Retrieves the current top stories from Hacker News, returning the first N stories (N set by the number-of-stories input) with their full item details. Use to surface or summarize what is trending on Hacker News right now. Read-only and idempotent; a larger N simply fetches more of the same ranked list.',
 		idempotent: true,

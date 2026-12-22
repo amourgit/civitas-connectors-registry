@@ -10,7 +10,7 @@ export const aiListEmailAccountsAction = createAction({
   displayName: 'List Email Accounts',
   description: 'List the sending email accounts connected to SmartLead.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists sending mailboxes connected to SmartLead with id, from_name, from_email, type, daily limit, sent today and SMTP/IMAP health. Paginated: limit 1-100 (default 100), offset starts at 0; fewer than limit results means the last page. Read-only.',
     idempotent: true,

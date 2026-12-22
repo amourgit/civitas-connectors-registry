@@ -106,7 +106,7 @@ export const commitFiles = createAction({
   displayName: 'Commit Files',
   description: 'Create, update or delete text files in a Hub repository in a single commit, optionally as a pull request.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Writes one commit to a branch of a model, dataset or Space repository: adds or overwrites small inline text files (utf-8 or base64 text, 1 MiB total) and can delete paths in the same commit, which is destructive for the deleted files. Binary or large files are refused (LFS uploads are not supported). Turn on Open as Pull Request to propose the change instead of writing to the branch (the safe mode on repositories the user does not own; returns pullRequestUrl); set Parent Commit to fail rather than overwrite a concurrent edit. Each call creates a new commit, so retries duplicate. Requires a write-role token.",
     idempotent: false,

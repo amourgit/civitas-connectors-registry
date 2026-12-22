@@ -73,7 +73,7 @@ export const getInsight = createAction({
   displayName: 'Get Insight',
   description: 'Get a saved insight (chart) and its computed result.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Gets one saved PostHog insight by numeric id or by its shortId (the code in the insight URL /insights/{shortId}), both from List Insights. Returns name, description, the query definition, dashboardIds, a link and the computed result. refresh: cache (default) returns the cached result if one exists (result may be null), blocking recalculates now (slower, uses query quota), none skips the result. Results larger than about 20,000 characters are cut and resultTruncated is true. Read-only.',
     idempotent: true,
   },

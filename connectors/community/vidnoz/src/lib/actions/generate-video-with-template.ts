@@ -25,7 +25,7 @@ export const generateVideoWithTemplate = createAction({
   displayName: 'Generate Video with Template',
   description: 'Generate a video using a template.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Submits a Vidnoz job to generate a video from a pre-built template, returning a task id for the queued generation (poll separately for the finished video). Choose this when starting from one of the account templates rather than composing an avatar scene yourself. Requires a template id and a per-scene voices array, where each scene picks a voice source — text-to-speech, an audio file, or silence. Not idempotent: each call queues a new video generation task.',
     idempotent: false,
   },

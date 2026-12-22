@@ -12,7 +12,7 @@ export const microsoftTodoGetCurrentUserAction = createAction({
   description: 'Get the profile of the connected Microsoft account.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Return the profile (ID, name, email, user principal name) of the Microsoft account this connection uses, so you can confirm whose tasks you are working with. Takes no input. Read-only.',
     idempotent: true,

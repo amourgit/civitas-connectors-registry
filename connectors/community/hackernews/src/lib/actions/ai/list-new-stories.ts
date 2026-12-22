@@ -11,7 +11,7 @@ export const listNewStoriesAction = createAction({
 	description: 'Lists the newest Hacker News stories, with full details.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the newest Hacker News stories, newest first (up to 500), with full details for the first `limit` stories (default 10, max 100). Use to see what was just submitted, before it is ranked. Use Get Item with a story id from here to read a single story again later.',
 		idempotent: true,

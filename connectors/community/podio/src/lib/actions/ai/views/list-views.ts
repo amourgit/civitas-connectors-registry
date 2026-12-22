@@ -14,7 +14,7 @@ export const listViewsAction = createAction({
   description: 'Lists the views of an app.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the saved views of a Podio app with their ids, names, creators and item counts; standard views are included only when Include Standard Views is "true". The app id comes from List Apps or Get App.',
     idempotent: true,

@@ -1,7 +1,7 @@
 
-import { createPiece } from "@civitas/connector-sdk";
+import { createConnector } from "@civitas/connector-sdk";
 import { createCustomApiCallAction } from "@civitas/connector-common";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { manusAuth } from "./lib/common/auth";
 import { createTask } from "./lib/actions/create-task";
 import { getTask } from "./lib/actions/get-task";
@@ -10,13 +10,12 @@ import { deleteTask } from "./lib/actions/delete-task";
 import { newTaskCreated } from "./lib/triggers/new-task-created";
 import { taskStopped } from "./lib/triggers/task-stopped";
 
-export const manus = createPiece({
+export const manus = createConnector({
   displayName: "Manus",
   description: "AI-powered automation and task execution platform",
   auth: manusAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/manus.png",
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ["onyedikachi-david"],
   actions: [
     createTask,

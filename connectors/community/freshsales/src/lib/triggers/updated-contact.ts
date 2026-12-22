@@ -10,7 +10,7 @@ export const updatedContact = createTrigger({
   displayName: 'Updated Contact',
   description: 'Triggers when a contact is created or updated',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a Freshsales contact is updated (new contacts also count as an update). Polls the All contacts view sorted by update time; each event is the contact as it is now.',
   },

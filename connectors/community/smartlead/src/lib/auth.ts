@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { smartleadRequest, SmartleadApiError } from './common/client';
 
@@ -11,7 +11,7 @@ To obtain your API key:
 The API key is passed as a query parameter to all API requests.
 `;
 
-export const smartleadAuth = PieceAuth.SecretText({
+export const smartleadAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: markdownDescription,
   required: true,

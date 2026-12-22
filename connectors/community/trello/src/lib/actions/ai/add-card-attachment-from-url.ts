@@ -18,7 +18,7 @@ export const addCardAttachmentFromUrl = createAction({
   description: 'Attach a link to a card by URL.',
   audience: 'ai',
   outputSchema: addCardAttachmentFromUrlActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Attaches a link to a card by URL, optionally naming it and making it the card cover. Use it to attach a document, image or page that is already hosted somewhere; the file-upload variant of this action takes binary content and is meant for people working in the flow builder, not agents. The URL must start with http:// or https://, and Trello stores the link without downloading it, so a private URL stays unreachable to anyone who cannot already open it. Each call adds another attachment, so it is not idempotent.',
     idempotent: false,

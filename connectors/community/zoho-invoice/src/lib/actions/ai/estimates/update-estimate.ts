@@ -16,7 +16,7 @@ export const updateEstimateAction = createAction({
 	description: 'Changes an estimate.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes an estimate: customer, lines, number, reference, dates, notes, terms or custom fields (via Additional Fields). Fields left empty keep their current value; Line Items, when given, replace all current lines (pass Line Item ID to keep an existing line). Use List Estimates to find the ID.',
 		idempotent: true,

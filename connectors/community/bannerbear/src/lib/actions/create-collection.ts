@@ -12,7 +12,7 @@ export const createCollectionAction = createAction({
   displayName: 'Create Collection',
   description: 'Render every template in a template set (V2 API keys only).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Render one image per template in a Bannerbear template set, applying the same layer modifications to all. Only works with V2 API keys. Each call starts new renders and uses one credit per template.',
     idempotent: false,

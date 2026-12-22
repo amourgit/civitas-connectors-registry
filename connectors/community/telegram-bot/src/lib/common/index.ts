@@ -5,7 +5,7 @@ import {
 } from '@civitas/connector-common';
 import { telegramBotAuth } from '../..';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   MarkdownVariant,
   Property,
 } from '@civitas/connector-sdk';
@@ -228,7 +228,7 @@ export type SetWebhookRequest = {
 };
 
 export const telegramCommons = {
-  getApiUrl: (auth: AppConnectionValueForAuthProperty<typeof telegramBotAuth>, methodName: string) => {
+  getApiUrl: (auth: CredentialValueForAuthProperty<typeof telegramBotAuth>, methodName: string) => {
     return `https://api.telegram.org/bot${auth.secret_text}/${methodName}`;
   },
   subscribeWebhook: async (

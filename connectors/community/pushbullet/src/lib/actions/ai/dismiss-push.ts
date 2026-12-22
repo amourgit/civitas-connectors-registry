@@ -12,7 +12,7 @@ export const aiDismissPush = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: pushbulletOutputSchemas.push,
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks a Pushbullet push as dismissed, which clears its notification on all devices but keeps it in history (use Delete Push to remove it). Needs the push iden from List Pushes. Dismissing an already dismissed push succeeds and changes nothing, so repeat calls are safe. Returns the updated push.',
     idempotent: true,

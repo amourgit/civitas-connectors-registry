@@ -13,7 +13,7 @@ export const zendeskListAutomations = createAction({
   description: 'List the time-based automations.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists automations, the time-based business rules that act on tickets hourly (e.g. close solved tickets after 4 days). Requires an admin.',
     idempotent: true,

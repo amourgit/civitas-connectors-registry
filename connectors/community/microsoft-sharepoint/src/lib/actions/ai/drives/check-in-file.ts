@@ -14,7 +14,7 @@ export const checkInFileAction = createAction({
   description: 'Checks in a checked-out file so its changes become visible to others.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Checks in a file previously checked out with Check Out File, saving the changes as a new version with your comment and releasing the lock. Use Discard Checkout to drop the changes instead; checking in a file that is not checked out fails.',
     idempotent: false,

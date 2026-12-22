@@ -10,7 +10,7 @@ export const gmailSendDraftAction = createAction({
   displayName: 'Send Draft',
   description: 'Send an existing draft email by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends an existing draft email identified by its draft ID, delivering it to its recipients. Use this after creating or editing a draft with Create Draft / Update Draft; obtain the draft ID from List Drafts. Not idempotent: each call sends the draft as a message.',
     idempotent: false,

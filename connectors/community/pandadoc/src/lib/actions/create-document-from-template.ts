@@ -20,7 +20,7 @@ export const createDocumentFromTemplate = createAction({
   displayName: 'Create Document from Template',
   description: 'Creates a document from a PandaDoc Template.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new PandaDoc document from a template, with recipients, merge-field values, variables, folder, tags and metadata. Not idempotent: each call creates another document.',
     idempotent: false,

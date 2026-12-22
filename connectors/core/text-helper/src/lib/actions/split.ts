@@ -3,7 +3,7 @@ import { Property, createAction } from '@civitas/connector-sdk';
 export const split = createAction({
   audience: 'both',
   description: 'Split a text into a list at every delimiter.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Breaks a text into an array of parts at every occurrence of a delimiter. Use it when you need the segments of a string (lines, CSV fields, the halves of a key/value pair); use Concatenate to rejoin them, or Find All when you want the matches themselves rather than the segments between them. The delimiter is required and matched as a literal string, not as a regex; deterministic and idempotent.',
     idempotent: true,

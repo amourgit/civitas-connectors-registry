@@ -15,7 +15,7 @@ export const shopifyAiGetRefund = createAction({
   displayName: 'Get Refund',
   description: 'Get one refund by id.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one refund by id with its amount, note, refunded line items, refund transactions and the order it belongs to. Use list_order_refunds when you only know the order. Read-only.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const zohoDeskFindAgentByEmailAction = createAction({
 	description: 'Finds an agent by email address.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Gets the agent with this email address, for when you know an agent's email but not their ID.",
 		idempotent: true,

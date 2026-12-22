@@ -14,7 +14,7 @@ export const listListOperationsAction = createAction({
   description: 'Lists the long-running operations on a SharePoint list.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the long-running operations on a SharePoint list, such as column indexing, with their IDs and status, one page at a time. Use Get List Operation to check one operation again.',
     idempotent: true,

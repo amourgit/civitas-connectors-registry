@@ -10,7 +10,7 @@ export const aiListCustomersAction = createAction({
   displayName: 'List Customers',
   description: 'Lists store customers that match the given filters.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Salla customers matching an optional keyword (mobile, email or name) and date bounds, returning each customer with its id, name, mobile, email and groups. Use it to find the customer_id that Get Customer, Update Customer and Add Customers to Group need, or to check a customer exists before Create Customer. Returns at most max_results customers (cap 200) and truncated=true when more exist; Salla allows 500 customer requests per 10 minutes, and large result sets use more of that budget.',
     idempotent: true,

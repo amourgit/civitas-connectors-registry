@@ -11,7 +11,7 @@ export const aiListContactActivities = createAction({
   displayName: 'List Contact Activities',
   description: "Lists a contact's activity timeline.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "List a NinjaPipe contact's timeline (notes, tasks, list changes and other events) by contact_id, newest first, optionally only one type such as note or task. Returns one page with items, total, hasMore and nextPage. Read-only.",
     idempotent: true,

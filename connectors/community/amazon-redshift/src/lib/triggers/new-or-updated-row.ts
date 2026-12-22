@@ -83,7 +83,7 @@ export const newOrUpdatedRow = createTrigger({
   classification: 'READ',
   displayName: 'New or Updated Row',
   description: 'Triggers when a row is added or its timestamp column changes.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once for each row in an Amazon Redshift table whose chosen timestamp column (such as updated_at) moved past the last check, so it covers both new and updated rows. Each event carries one row.',
   },
   props,

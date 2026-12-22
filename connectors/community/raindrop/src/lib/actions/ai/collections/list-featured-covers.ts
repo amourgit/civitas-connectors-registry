@@ -13,7 +13,7 @@ export const raindropListFeaturedCoversAction = createAction({
   description: 'Lists the featured cover icon sets.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the featured cover icon sets, each with its icon image URLs. Pass a returned URL as a cover to Create Collection or Update Collection. Use Search Covers to find icons by keyword.',
     idempotent: true,

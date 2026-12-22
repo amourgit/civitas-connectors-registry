@@ -20,7 +20,7 @@ export const deletePost = createAction({
   displayName: 'Delete Post',
   description: 'Permanently delete a LinkedIn post by its URN',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a LinkedIn post, together with its comments, reactions and statistics. This cannot be undone and the post cannot be recovered, so confirm the URN is the intended post before calling; to fix wording instead, use Update Post Commentary. Safe to retry: deleting an already deleted post reports success without changing anything.',
     idempotent: true,

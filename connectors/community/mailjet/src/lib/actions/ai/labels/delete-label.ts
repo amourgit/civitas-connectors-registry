@@ -13,7 +13,7 @@ export const mailjetDeleteLabelAction = createAction({
 	description: 'Deletes a label.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Deletes a label and removes it from every template or image. Cannot be undone.',
 		idempotent: false,
 	},

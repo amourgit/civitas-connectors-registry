@@ -13,7 +13,7 @@ export const findTimeEntryAction = createAction({
 	displayName: 'Find Time Entry',
 	description: 'Finds your time entries by description, time, project or task.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Searches the authenticated user's time entries on a workspace, optionally filtered by description, start/end datetime, project, or task. With no filters it returns recent entries; supplied filters narrow the results. Use to locate an existing entry or verify logged time. Read-only and idempotent.",
 		idempotent: true,

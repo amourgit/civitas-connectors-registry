@@ -13,7 +13,7 @@ export const listExpenseHistoryAction = createAction({
 	description: 'Lists the history and comments of an expense.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the history entries and comments recorded on one expense. Use List Expenses to find the ID.',
 		idempotent: true,

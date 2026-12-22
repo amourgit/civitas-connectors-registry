@@ -12,7 +12,7 @@ export const createChatCompletionAction = createAction({
 	description: 'Sends a conversation to a text model and returns its reply.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends an OpenAI-format list of chat messages to the chosen ImageRouter text model and returns the completion: choices (reply text in choices[0].message.content, finish reason, tool calls), token usage and the credits charged. Pick a model whose output_modalities include text from List Models; text models are paid, so check Get Credits first. Use Create Response for the Responses format with a single input. Not idempotent: each call runs and bills a new completion.',
 		idempotent: false,

@@ -14,7 +14,7 @@ export const createRegistrationFolder = createAction({
   displayName: 'Créer un dossier de formation hors CPF',
   description: 'Crée un dossier de formation hors CPF.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Creates a new non-CPF training registration folder for a given session and learner, with a price and funding type (individual, OPCO, Pôle Emploi, or company). Not idempotent: each call creates a separate folder. The Pôle Emploi fields are required only when the funding type is poleEmploi.",
     idempotent: false,

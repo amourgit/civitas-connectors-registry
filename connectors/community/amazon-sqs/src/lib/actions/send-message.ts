@@ -16,7 +16,7 @@ export const sendMessage = createAction({
   auth: amazonSqsAuth,
   description: 'Sends a message to an Amazon SQS queue.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends one message to an Amazon SQS queue (standard or FIFO), given the full queue URL in "Queue URL (manual)" or the Queue dropdown. Supports an optional delay, string message attributes, and the message group ID (required for FIFO) and deduplication ID (FIFO without content-based deduplication). Returns the message ID. For 2 to 10 messages in one call, use Send Message Batch. Not idempotent on standard queues: each call enqueues a new message; on FIFO queues a repeat with the same deduplication ID within 5 minutes is dropped by SQS.',
     idempotent: false,

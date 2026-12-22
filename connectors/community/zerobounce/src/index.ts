@@ -1,8 +1,8 @@
 
-import { createPiece, PieceAuth } from "@civitas/connector-sdk";
+import { createConnector, ConnectorAuth } from "@civitas/connector-sdk";
 import { validateEmail } from "./lib/actions/validate-email";
 
-export const zerobounceAuth = PieceAuth.SecretText({
+export const zerobounceAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `To get your API key:
 1. Sign in to [ZeroBounce](https://www.zerobounce.net/members/signin).
@@ -11,11 +11,10 @@ export const zerobounceAuth = PieceAuth.SecretText({
   required: true,
 });
 
-export const zerobounce = createPiece({
+export const zerobounce = createConnector({
   displayName: "ZeroBounce",
   auth: zerobounceAuth,
   description: "Validate email addresses to reduce bounces and improve deliverability.",
-  minimumSupportedRelease: '0.30.0',
   logoUrl: "https://cdn.activepieces.com/pieces/zerobounce.png",
   authors: ["abuaboud"],
   actions: [validateEmail],

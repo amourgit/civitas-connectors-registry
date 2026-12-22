@@ -55,7 +55,7 @@ function makeContext(store: Store): Parameters<typeof gmailNewLabelTrigger.run>[
     auth: {},
     propsValue: {},
     store,
-    isRepublish: false,
+    isResubscribe: false,
   } as unknown as Parameters<typeof gmailNewLabelTrigger.run>[0];
 }
 

@@ -14,7 +14,7 @@ export const searchGloballyWithStatusesAction = createAction({
   description: 'Searches everything the user can see, with statuses as a searchable type.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the items, statuses, profiles, files and non-private tasks the user can see across Podio, up to 20 per call. This is the older search; it exists because it accepts the object type "status", which the v2 search actions do not. Prefer Search Globally otherwise.',
     idempotent: true,

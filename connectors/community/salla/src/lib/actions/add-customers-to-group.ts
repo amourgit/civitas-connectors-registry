@@ -11,7 +11,7 @@ export const addCustomersToGroupAction = createAction({
   displayName: 'Add Customers to Group',
   description: 'Adds one or more customers to a customer group. Their other groups stay as they are.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one or more Salla customers, by numeric customer ID, to one customer group and leaves their other groups alone. Use it instead of Update Customer when you only need to put customers in a group; use Find Customers to get the IDs first. Adding a customer who is already in the group changes nothing, so it is safe to retry.',
     idempotent: true,

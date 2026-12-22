@@ -12,7 +12,7 @@ export const suspendUserAction = createAction({
   displayName: 'Suspend User',
   description: 'Suspends a Discourse user until a date.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Suspend a Discourse user by numeric user ID until a date, which logs them out and blocks login; the reason is shown to them and logged. Moderation action with real impact on a person: only call on an explicit request from a moderator. Needs an admin or moderator key. Optional Message is emailed to the user. Reversible with Unsuspend User; repeating sets the same end date.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const aiSearchDeals = createAction({
   displayName: 'Search Deals',
   description: 'Searches deals page by page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search NinjaPipe deals by name and filter by status (Open, In Progress, Won, Lost) or owner_id; sort by value to find the biggest. Returns one page: items, total, hasMore and nextPage. Read-only.',
     idempotent: true,

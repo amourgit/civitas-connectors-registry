@@ -13,7 +13,7 @@ export const createStatusAction = createAction({
   displayName: 'Create Status Update',
   description: 'Add a status to an item or workspace stream.',
   audience: 'human',
-  aiMetadata: { description: 'Posts a status update to a Podio workspace (space) stream, optionally with file/embed attachments or an attached poll. Use to share an announcement or post to a space feed; requires the space id and a status message. Not idempotent — each call posts a new status update.', idempotent: false },
+  usageHints: { description: 'Posts a status update to a Podio workspace (space) stream, optionally with file/embed attachments or an attached poll. Use to share an announcement or post to a space feed; requires the space id and a status message. Not idempotent — each call posts a new status update.', idempotent: false },
   props: {
     orgId: podioProps.orgId({ required: true }),
     spaceId: podioProps.spaceId({ required: true }),

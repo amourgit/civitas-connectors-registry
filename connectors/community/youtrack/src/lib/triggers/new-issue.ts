@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { youtrackAuth } from '../auth';
 import { flattenIssue, getYoutrackUserTimeZoneId, formatYoutrackDateTimeLiteral } from '../common';
@@ -7,7 +7,7 @@ import { issuePolling } from '../common/issue-polling';
 import { newIssueTriggerOutputSchema } from '../output-schemas';
 
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof youtrackAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof youtrackAuth>, Record<string, never>> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ auth, lastFetchEpochMS }) => {
     youtrackClient.connectionOf(auth);
@@ -31,7 +31,7 @@ export const newIssueTrigger = createTrigger({
   outputSchema: newIssueTriggerOutputSchema,
   displayName: 'New Issue',
   description: 'Triggers when a new issue is created in any project you can access.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new issue is created in any YouTrack project the connected account can access. Each event represents one newly created issue with its summary, project, reporter, tags and field values.',
   },
   props: {},

@@ -13,7 +13,7 @@ export const createDashboardPublicLinkAction = createAction({
   description: 'Create a public, no-login link to a dashboard.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Makes a dashboard viewable by anyone with the link and returns its public UUID; the link is {base URL}/public/dashboard/{uuid}. Returns the existing UUID if already shared. Needs an admin key and public sharing enabled.',
     idempotent: true,

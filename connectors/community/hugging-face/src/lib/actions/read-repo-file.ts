@@ -12,7 +12,7 @@ export const readRepoFile = createAction({
   displayName: 'Read Repo File',
   description: 'Read a text file (such as README.md or config.json) from a Hub repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads one UTF-8 text file from a model, dataset or Space repository at a revision and returns its content, for example README.md, config.json or a training script. Files over 1 MiB or binary files (weights, images, parquet) fail with FILE_TOO_LARGE or BINARY_FILE and the download URL instead; check sizes first with Get File/Folder Info. Read-only and safe to retry.',
     idempotent: true,

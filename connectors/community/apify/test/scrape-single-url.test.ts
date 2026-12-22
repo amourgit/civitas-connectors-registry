@@ -1,6 +1,6 @@
 /// <reference types="vitest/globals" />
 
-import { AppConnectionType, createMockActionContext, InputPropertyMap } from '@civitas/connector-sdk';
+import { CredentialType, createMockActionContext, InputPropertyMap } from '@civitas/connector-sdk';
 import '../src';
 import { scrapeSingleUrl } from '../src/lib/actions/scrape-single-url';
 
@@ -61,7 +61,7 @@ function runScrape(url: string): Promise<unknown> {
   const base = createMockActionContext<InputPropertyMap>({ propsValue });
   return scrapeSingleUrl.run({
     ...base,
-    auth: { type: AppConnectionType.CUSTOM_AUTH, props: { apikey: 'test-key' } },
+    auth: { type: CredentialType.CUSTOM_AUTH, props: { apikey: 'test-key' } },
     propsValue,
   });
 }

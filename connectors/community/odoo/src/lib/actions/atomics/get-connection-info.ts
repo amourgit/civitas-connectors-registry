@@ -57,7 +57,7 @@ export const odooGetConnectionInfo = createAction({
   displayName: 'Get Connection Info',
   description: 'Get the Odoo version, the connected user and which apps can be used.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the Odoo server version, the connected user (id, name, company, language, time zone) and which apps this user can use (contacts, CRM, sales, invoicing, products, project, inventory). Call it first to learn which app-specific actions will work and how field names differ by version. Read-only and idempotent.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const getConversationMessages = createAction({
 	displayName: 'Get Conversation Messages',
 	description: 'Get the user and assistant messages of a conversation (Beta).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns only the user and assistant messages of a stored conversation (Beta), in order, as role and text. Use it to read the transcript; use Get Conversation History when you also need tool calls or entry ids. Read-only; safe to retry.',
 		idempotent: true,

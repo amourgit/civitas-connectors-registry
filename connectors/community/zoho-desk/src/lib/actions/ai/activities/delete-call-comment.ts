@@ -13,7 +13,7 @@ export const zohoDeskDeleteCallCommentAction = createAction({
 	description: 'Deletes a comment from a call.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: { description: 'Permanently deletes one comment from a call.', idempotent: false },
+	usageHints: { description: 'Permanently deletes one comment from a call.', idempotent: false },
 	props: {
 		orgId: zohoDeskProps.orgId({
 			required: true,

@@ -11,7 +11,7 @@ export const getRecordByIdAction = createAction({
   displayName: 'Get Record (by ID)',
   description: 'Gets one record by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one Bika.ai record, given its space, database and record IDs, with its cell values keyed by field name. Use Find Records (by ID) when you do not know the record ID. Read-only.',
     idempotent: true,

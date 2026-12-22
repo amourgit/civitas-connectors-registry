@@ -14,7 +14,7 @@ export const listNotifications = createAction({
   description: 'List your likes, reposts, follows, mentions and replies',
   audience: 'both',
   outputSchema: notificationListOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the connected account\'s notifications (likes, reposts, follows, mentions, replies, quotes and more), newest first, optionally filtered by type or to unread ones, with cursor pagination. Use Get Unread Count for only the number. Read-only and idempotent; it does not mark anything as seen.',
     idempotent: true,

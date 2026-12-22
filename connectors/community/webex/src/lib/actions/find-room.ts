@@ -10,7 +10,7 @@ export const findRoom = createAction({
   displayName: 'Find room',
   description: 'Retrieve details for a specific room by room id',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves the details of a single Webex room (space) by its room ID. Use it to look up a known room\'s metadata. Read-only and idempotent; requires the exact room ID (this is not a search across rooms).',
     idempotent: true,

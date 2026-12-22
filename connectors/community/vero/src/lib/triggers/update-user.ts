@@ -9,7 +9,7 @@ export const updateUser = createTrigger({
   name: 'updateUser',
   displayName: 'Update User',
   description: '',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an existing user profile is updated in Vero, representing a change to a contact such as edited properties or added/removed tags.',
   },

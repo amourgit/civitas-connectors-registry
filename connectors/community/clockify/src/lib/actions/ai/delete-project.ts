@@ -13,7 +13,7 @@ export const deleteProjectAction = createAction({
 	description: 'Deletes an archived project.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a project with its tasks. Clockify only deletes archived projects, so archive it first with Update Project. Time entries on it lose their project.',
 		idempotent: false,

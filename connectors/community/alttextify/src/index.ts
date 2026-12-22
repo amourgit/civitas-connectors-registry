@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { alttextifyAuth } from './lib/common/auth';
 import { generateAltTextAction } from './lib/actions/generate-alt-text';
 import { getImageAction } from './lib/actions/get-image';
@@ -7,11 +7,10 @@ import { deleteImageAction } from './lib/actions/delete-image';
 import { customApiCallAction } from './lib/actions/custom-api-call';
 import { newAltTextGeneratedTrigger } from './lib/triggers/new-alt-text-generated';
 
-export const alttextify = createPiece({
+export const alttextify = createConnector({
   displayName: 'AltTextify',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   auth: alttextifyAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/alttextify.png',
   authors: ['kishanprmr'],
   actions: [

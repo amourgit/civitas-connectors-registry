@@ -12,7 +12,7 @@ export const githubListCommitsAction = createAction({
   displayName: 'List Commits (Agent)',
   description: 'Lists commits in a repository with optional filters.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists commits in a repository (GET /repos/{owner}/{repo}/commits) filtered by sha (branch or ref to start from), path, author, and since/until ISO 8601 timestamps. Returns all pages. Read-only and idempotent.',
     idempotent: true,

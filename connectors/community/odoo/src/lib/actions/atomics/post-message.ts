@@ -13,7 +13,7 @@ export const odooPostMessage = createAction({
   displayName: 'Post Message on Record',
   description: 'Post an internal note or a message in the chatter of an Odoo record.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts in the chatter of one Odoo record (message_post): an internal note (default, no email) or a message emailed to the followers and to extra partners. Works on models with a chatter such as res.partner, crm.lead, sale.order, account.move, project.task. Not idempotent: each call posts another message.',
     idempotent: false,

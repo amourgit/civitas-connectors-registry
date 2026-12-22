@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const signrequestAuth = PieceAuth.SecretText({
+export const signrequestAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Signrequest API Key',
   required: true,

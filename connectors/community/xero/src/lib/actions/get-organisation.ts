@@ -12,7 +12,7 @@ export const xeroGetOrganisation = createAction({
   displayName: 'Get Organisation',
   description: "Gets an organisation's settings, such as base currency and year end.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the selected Xero organisation\'s settings: name, base currency, country, timezone, tax defaults and financial year end. Use it before creating documents to pick the right currency or report period. Read-only and idempotent.',
     idempotent: true,

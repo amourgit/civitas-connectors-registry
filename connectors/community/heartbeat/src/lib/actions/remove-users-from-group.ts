@@ -12,7 +12,7 @@ export const removeUsersFromGroupAction = createAction({
   displayName: 'Remove Members from Group',
   description: 'Removes members from a group by email. They stay in the community.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Removes members (by email) from a group; they stay in the community and keep their other groups. Use for offboarding from a cohort or stage. Removing someone who is not in the group changes nothing, so it is idempotent.',
     idempotent: true,
   },

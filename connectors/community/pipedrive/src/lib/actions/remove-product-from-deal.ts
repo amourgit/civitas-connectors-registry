@@ -12,7 +12,7 @@ export const removeProductFromDealAction = createAction({
 	displayName: 'Remove Product From Deal',
 	description: 'Removes a product line from a deal.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes one product line from a deal; the product itself stays in the catalog. Needs the row id returned by List Deal Products (the attachment ID), not the product_id. Not safe to retry blindly.',
 		idempotent: false,

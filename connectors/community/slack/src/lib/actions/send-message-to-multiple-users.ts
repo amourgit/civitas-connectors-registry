@@ -5,12 +5,11 @@ import { getBotToken, SlackAuthValue } from '../common/auth-helpers';
 import {
   blocks,
   iconEmoji,
-  mentionOriginFlow,
   getUsers,
   profilePicture,
   username,
 } from '../common/props';
-import { buildFlowOriginContextBlock, slackSendMessage, textToSectionBlocks } from '../common/utils';
+import { slackSendMessage, textToSectionBlocks } from '../common/utils';
 import {
   DEFAULT_ACTION_CONCURRENCY_LIMIT,
   MAX_ACTION_CONCURRENCY_LIMIT,
@@ -35,7 +34,7 @@ export const slackSendMessageToMultipleUsersAction = createAction({
   description: 'Send a direct message to many users at once, in parallel.',
   audience: 'human',
   outputSchema: sendMessageToMultipleUsersOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a direct message to many Slack users in parallel and reports which sends succeeded and which failed. Replaces a loop of single Send Message To A User steps. Either one shared message for everyone, or a personal message per user. Each call posts new DMs, so it is not idempotent, and a retry re-sends to everyone.',
     idempotent: false,
@@ -132,7 +131,6 @@ export const slackSendMessageToMultipleUsersAction = createAction({
     username,
     profilePicture,
     iconEmoji,
-    mentionOriginFlow,
     blocks,
     unfurlLinks: Property.Checkbox({
       displayName: 'Unfurl Links',
@@ -154,7 +152,7 @@ export const slackSendMessageToMultipleUsersAction = createAction({
   async run(context) {
     const startedAt = Date.now();
     const token = getBotToken(context.auth as SlackAuthValue);
-    const { mode, recipients, blocks: extraBlocks, unfurlLinks, mentionOriginFlow: mentionFlow } = context.propsValue;
+    const { mode, recipients, blocks: extraBlocks, unfurlLinks } = context.propsValue;
 
     const rawText = recipients?.['text'];
     const sharedText = typeof rawText === 'string' ? rawText : undefined;
@@ -170,12 +168,11 @@ export const slackSendMessageToMultipleUsersAction = createAction({
 
     slackBulkDm.validateSendPlan({ recipients: plan, limit });
 
-    const originBlock = mentionFlow ? buildFlowOriginContextBlock(context) : undefined;
 
     const payloads = plan.map((recipient) => {
       slackBulkDm.validateMessagePayload({ text: recipient.text, blocks: extraBlocks });
 
-      const blockList = assembleBlocks({ text: recipient.text, extraBlocks, originBlock });
+      const blockList = assembleBlocks({ text: recipient.text, extraBlocks });
       slackBulkDm.assertBlockCountWithinLimit(blockList);
 
       return { recipient, blockList };
@@ -228,16 +225,14 @@ export const slackSendMessageToMultipleUsersAction = createAction({
 function assembleBlocks({
   text,
   extraBlocks,
-  originBlock,
 }: {
   text?: string;
   extraBlocks?: unknown;
-  originBlock?: KnownBlock | Block;
 }): (KnownBlock | Block)[] {
   const textBlocks = text ? textToSectionBlocks(text) : [];
   const userBlocks: (KnownBlock | Block)[] = Array.isArray(extraBlocks) ? extraBlocks : [];
 
-  return [...textBlocks, ...userBlocks, ...(originBlock ? [originBlock] : [])];
+  return [...textBlocks, ...userBlocks];
 }
 
 async function sendOne({

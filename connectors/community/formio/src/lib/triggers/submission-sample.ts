@@ -1,5 +1,5 @@
 import { DedupeStrategy, Polling } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { formioAuth } from '../auth';
 import { FormioSubmission, formioCommon } from '../common/client';
 
@@ -57,6 +57,6 @@ function timestampOf({
 
 export type SubmissionTimestamp = 'created' | 'modified';
 
-export type FormioAuthValue = AppConnectionValueForAuthProperty<
+export type FormioAuthValue = CredentialValueForAuthProperty<
   typeof formioAuth
 >;

@@ -13,7 +13,7 @@ export const gristDownloadAttachmentAction = createAction({
   description: 'Downloads one attachment as a file.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Downloads the contents of one attachment by ID and returns a file reference plus its name. Get the ID from **List Attachments** or a record's Attachments cell.",
     idempotent: true,

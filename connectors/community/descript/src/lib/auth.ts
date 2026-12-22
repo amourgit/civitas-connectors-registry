@@ -1,10 +1,10 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
-  PieceAuth,
+  CredentialValueForAuthProperty,
+  ConnectorAuth,
 } from '@civitas/connector-sdk';
 
-export const descriptAuth = PieceAuth.SecretText({
+export const descriptAuth = ConnectorAuth.SecretText({
   displayName: 'API Token',
   description: [
     'To create an API token:',
@@ -34,7 +34,7 @@ export const descriptAuth = PieceAuth.SecretText({
 });
 
 export function getAuthToken(
-  auth: string | AppConnectionValueForAuthProperty<typeof descriptAuth>
+  auth: string | CredentialValueForAuthProperty<typeof descriptAuth>
 ): string {
   const raw = typeof auth === 'string' ? auth : auth.secret_text;
   return raw.trim();

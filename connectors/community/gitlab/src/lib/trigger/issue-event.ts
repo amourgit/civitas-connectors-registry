@@ -110,7 +110,7 @@ export const issuesEventTrigger = createTrigger({
   displayName: 'New Project Issue Event',
   description:
     'Starts the flow when an issue is opened, closed, reopened or updated.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an issue event, including on confidential issues, occurs in the configured GitLab project via webhook. The Event prop scopes which actions fire: All, or only Opened, Closed, Reopened, or Updated. Represents the issue and its change set at the moment of the event.',
   },

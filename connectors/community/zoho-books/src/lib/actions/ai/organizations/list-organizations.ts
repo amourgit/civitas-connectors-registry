@@ -13,7 +13,7 @@ export const listOrganizationsAction = createAction({
   description: 'Lists the Zoho Books organizations the connection can access.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every organization the connected user belongs to, with organization_id and is_default_org. Use it to find the Organization ID other actions take; they use the default organization when it is left empty.',
     idempotent: true,

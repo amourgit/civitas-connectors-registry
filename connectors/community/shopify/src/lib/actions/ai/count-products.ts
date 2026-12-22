@@ -15,7 +15,7 @@ export const shopifyAiCountProducts = createAction({
   displayName: 'Count Products',
   description: 'Count products, optionally filtered.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Counts products, optionally filtered with search syntax such as "status:active" or "vendor:Nike". precision is AT_LEAST when Shopify stopped counting at its limit. Use search_products to see them. Read-only.',
     idempotent: true,

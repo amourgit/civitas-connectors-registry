@@ -11,7 +11,7 @@ export const posthogGetFeatureFlags = createAction({
   displayName: 'Get Feature Flags',
   description: 'List all feature flags in your PostHog project',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists feature flags in the connected PostHog project (deleted flags excluded), up to limit (1-200, default 100). Returns each flag id, key, name (description), active, tags and creator. Use the numeric id with Get, Update or Delete Feature Flag. Read-only.',
     idempotent: true,
   },

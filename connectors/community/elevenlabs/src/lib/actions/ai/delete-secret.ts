@@ -12,7 +12,7 @@ export const deleteSecret = createAction({
   description: 'Delete a workspace secret',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a workspace secret. A second call on the same id fails.',
     idempotent: false,
   },

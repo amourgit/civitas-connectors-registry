@@ -15,7 +15,7 @@ export const addUpdateContactAction = createAction({
   description:
     'Add a new contact or update an existing one. Confirmation email sent based on mailing list settings.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a contact to a mailing list or updates the existing contact matched by email, setting standard and custom fields. Use to create or keep a subscriber record current. Effectively an upsert keyed on email, so repeating with the same input converges to the same state and is idempotent; note a confirmation email may be sent depending on the list settings.',
     idempotent: true,

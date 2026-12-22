@@ -1,7 +1,7 @@
 import http from 'node:http'
 import { AddressInfo } from 'node:net'
 import { afterAll, beforeAll, beforeEach, afterEach, describe, expect, it, vi } from 'vitest'
-import { AppConnectionType, AppConnectionValueForAuthProperty, TriggerStrategy } from '@civitas/connector-sdk'
+import { CredentialType, CredentialValueForAuthProperty, TriggerStrategy } from '@civitas/connector-sdk'
 import { createMockActionContext, createMockPollingTriggerContext } from '@civitas/connector-sdk'
 import { APITableAuth } from '../src/lib/auth'
 import { newRecordTrigger } from '../src/lib/triggers/new-record'
@@ -111,16 +111,16 @@ function pollingTrigger() {
     return newRecordTrigger
 }
 
-function ctx({ store, isRepublish }: { store: ReturnType<typeof memoryStore>, isRepublish?: boolean }) {
-    const auth: AppConnectionValueForAuthProperty<typeof APITableAuth> = {
-        type: AppConnectionType.CUSTOM_AUTH,
+function ctx({ store, isResubscribe }: { store: ReturnType<typeof memoryStore>, isResubscribe?: boolean }) {
+    const auth: CredentialValueForAuthProperty<typeof APITableAuth> = {
+        type: CredentialType.CUSTOM_AUTH,
         props: { token: 'tok', apiTableUrl: baseUrl },
     }
     return {
         ...createMockPollingTriggerContext<typeof newRecordTrigger.props>({ propsValue: { space_id: 'spc1', datasheet_id: 'dst1' } }),
         auth,
         store,
-        isRepublish,
+        isResubscribe,
         files: createMockActionContext({ propsValue: {} }).files,
     }
 }
@@ -146,8 +146,8 @@ describe('APITable New Record behaviour', () => {
         expect(ids(await trigger.run(ctx({ store })))).toEqual([first])
         expect(await trigger.run(ctx({ store }))).toEqual([])
         const between = addRecord()
-        await trigger.onDisable(ctx({ store, isRepublish: true }))
-        await trigger.onEnable(ctx({ store, isRepublish: true }))
+        await trigger.onDisable(ctx({ store, isResubscribe: true }))
+        await trigger.onEnable(ctx({ store, isResubscribe: true }))
         expect(ids(await trigger.run(ctx({ store })))).toEqual([between])
         expect(await trigger.run(ctx({ store }))).toEqual([])
     })

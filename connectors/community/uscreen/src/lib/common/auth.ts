@@ -1,10 +1,10 @@
 
 
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { uscreenPublisherApiUrl } from './client';
 
-export const uscreenAuth = PieceAuth.SecretText({
+export const uscreenAuth = ConnectorAuth.SecretText({
     displayName: 'API Key',
     description: `
     To get your API key:

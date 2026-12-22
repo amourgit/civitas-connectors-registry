@@ -10,7 +10,7 @@ export const driveDownloadFile = createAction({
   displayName: 'Download File Content',
   description: 'Read a selected file from google drive file',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Downloads a Drive file's bytes by ID and returns a file reference; native Google files (Docs/Sheets/Slides) are auto-exported to their default Office format. Use to retrieve content of a file you have the ID for (obtain it from `drive_search_files` or `drive_get_file`). Read-only.",
     idempotent: true,

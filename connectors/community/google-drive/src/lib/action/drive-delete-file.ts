@@ -9,7 +9,7 @@ export const driveDeleteFile = createAction({
   displayName: 'Delete File Permanently',
   description: 'Permanently delete a Drive file by ID, bypassing the trash.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a file by ID, bypassing the trash — unrecoverable. Use only when permanent removal is intended; for reversible deletion prefer drive_trash_file. A repeat call fails because the file no longer exists.',
     idempotent: false,

@@ -14,7 +14,7 @@ export const deletePayloadKeysAction = createAction({
 	description: 'Removes payload keys from points.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Remove the given payload keys from the points selected by exactly one of Point IDs or Filter. Other keys and the vectors stay.',
 		idempotent: false,

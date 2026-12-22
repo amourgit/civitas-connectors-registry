@@ -11,7 +11,7 @@ export const listDatasetParquetFiles = createAction({
   displayName: 'List Parquet Files',
   description: 'List the auto-converted Parquet files of a dataset, with their download URLs and sizes.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the Parquet files the dataset viewer converted a dataset into (under the refs/convert/parquet revision), one entry per file with its subset (config), split, filename, size in bytes and download URL, optionally narrowed to one subset. The URLs are binary download URLs for external tools, not readable with Read Repo File; to read rows use Get Dataset Rows. If unsure the viewer serves this dataset, call Check Dataset Viewer Support first. Read-only and safe to retry.",
     idempotent: true,

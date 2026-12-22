@@ -9,7 +9,7 @@ export const createDocument = createAction({
   classification: 'WRITE',
   description: 'Create a document on Google Docs.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a brand-new Google Docs document with the given title and writes the provided text into it. Use when an agent needs to generate a fresh document from content it has produced; to add to an existing document use Append Text instead. Not idempotent: every call creates a separate new document.',
     idempotent: false,

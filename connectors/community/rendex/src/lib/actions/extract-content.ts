@@ -13,7 +13,7 @@ export const extractContent = createAction({
   displayName: 'Extract Page Content',
   description: 'Load a web page in a real browser and return its main content as Markdown, JSON or HTML, with title and excerpt.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Loads a public web page in a browser (JavaScript runs) and returns its main readable content as Markdown, JSON or HTML plus title, byline and excerpt; use it to read or summarise a page. Use Render Screenshot when you need an image of the page. Fails with EXTRACTION_FAILED when the page has no readable article content. Changes nothing, but each call spends one Rendex credit.',
     idempotent: true,

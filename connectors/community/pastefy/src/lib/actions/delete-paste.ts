@@ -11,7 +11,7 @@ export default createAction({
   displayName: 'Delete Paste',
   description: 'Deletes a paste. Returns deleted: false when it was already gone.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a paste you own by its ID. Returns {deleted: true, id}; if the paste does not exist (already deleted) it returns {deleted: false, id} instead of failing, so repeat calls are safe and idempotent. Needs an API key in the Pastefy connection.',
     idempotent: true,
   },

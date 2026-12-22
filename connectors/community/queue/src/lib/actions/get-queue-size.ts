@@ -11,7 +11,7 @@ export const getQueueSize = createAction({
   classification: 'READ',
   displayName: 'Get Queue Size',
   description: 'Count the items waiting in a queue',
-  aiMetadata: {
+  usageHints: {
     description:
       'Counts the items currently waiting in a named project-scoped FIFO queue without reading or removing them. Use it as a guard before Pull Items from Queue or to branch on backlog size; use Peek at Queue when the items themselves are needed. Requires the exact queue name used by Push to Queue. Read-only and idempotent.',
     idempotent: true,

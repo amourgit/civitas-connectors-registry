@@ -16,7 +16,7 @@ export const listTeams = createAction({
   description: 'Lists teams in the organization, one page at a time.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists teams across the whole organization, not only the ones the signed-in user belongs to, one page at a time; pass @odata.nextLink back as Next Page Link for the next page. Use List Joined Teams for the user\'s own teams.',
     idempotent: true,

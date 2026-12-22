@@ -8,7 +8,7 @@ export const findUploadedFile = createAction({
   displayName: 'Find Uploaded File',
   description: 'Finds uploaded files by name.',
   audience: 'both',
-  aiMetadata: { description: 'Lists files previously uploaded to TimelinesAI, optionally filtered by filename; with no filename it returns all uploaded files. Use to find a file and its uid before attaching it to a chat message. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Lists files previously uploaded to TimelinesAI, optionally filtered by filename; with no filename it returns all uploaded files. Use to find a file and its uid before attaching it to a chat message. Read-only and idempotent.', idempotent: true },
   props: {
     filename: Property.ShortText({
       displayName: 'Filename',

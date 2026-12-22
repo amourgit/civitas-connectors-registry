@@ -9,7 +9,7 @@ export const googleDriveDeleteFile = createAction({
   classification: 'DESTRUCTIVE',
   description: 'Permanently delete a file, skipping the bin.',
   audience: 'human',
-  aiMetadata: { description: 'Permanently deletes a file from Google Drive by its ID, bypassing the trash and making it unrecoverable. Use only when permanent removal is intended; prefer Trash file for reversible deletion. Requires the file ID. Not idempotent: a repeat call fails because the file no longer exists.', idempotent: false },
+  usageHints: { description: 'Permanently deletes a file from Google Drive by its ID, bypassing the trash and making it unrecoverable. Use only when permanent removal is intended; prefer Trash file for reversible deletion. Requires the file ID. Not idempotent: a repeat call fails because the file no longer exists.', idempotent: false },
   displayName: 'Delete File',
   props: {
     fileId: Property.ShortText({

@@ -10,7 +10,7 @@ export const asanaListUsersAction = createAction({
   displayName: 'List Users',
   description: 'List the users in an Asana workspace or team.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists users (gid, name, email) in a workspace or in a team, sorted by user gid. Set Workspace GID, Team GID or both. Use it to find a user gid for assignees, followers or memberships; to look up one known email use Get User instead. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

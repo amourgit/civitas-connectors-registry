@@ -13,7 +13,7 @@ export const zohoDeskCountAgentsByTypeAction = createAction({
 	description: 'Counts agents by type.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns agent counts by type: active, deactivated, unconfirmed, light, imported and deleted.',
 		idempotent: true,

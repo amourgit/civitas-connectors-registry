@@ -12,7 +12,7 @@ export const addLabelAction = createAction({
 	displayName: 'Add Label to Page',
 	description: 'Adds one or more labels to a page.',
 	audience: 'human',
-	aiMetadata: { description: 'Adds one or more labels to a Confluence page, with a selectable prefix (global, personal/my, or team) applied to all labels in the call. Use to tag or categorize a page. Requires the page ID and at least one label name. Effectively idempotent — re-adding an existing label leaves the page\'s label set unchanged.', idempotent: true },
+	usageHints: { description: 'Adds one or more labels to a Confluence page, with a selectable prefix (global, personal/my, or team) applied to all labels in the call. Use to tag or categorize a page. Requires the page ID and at least one label name. Effectively idempotent — re-adding an existing label leaves the page\'s label set unchanged.', idempotent: true },
 	propertyGroups: [
 		{ key: 'page', display: 'section', label: 'Page', icon: 'file', props: ['spaceId', 'pageId'] },
 		{ key: 'labels', display: 'section', label: 'Labels to Add', icon: 'tag', props: ['labels', 'prefix'] },

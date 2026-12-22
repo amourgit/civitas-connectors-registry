@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { digitalOceanAuth, DigitalOceanAuthValue } from './lib/common/auth';
 import {
   listDomains,
@@ -15,13 +15,12 @@ import {
   listDatabaseEvents,
 } from './lib/actions';
 
-export const digitalOcean = createPiece({
+export const digitalOcean = createConnector({
   displayName: 'DigitalOcean',
   auth: digitalOceanAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/digital-ocean.png',
   description: 'Cloud infrastructure provider for developers.',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   authors: ['onyedikachi-david'],
   actions: [
     listDomains,

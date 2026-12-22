@@ -37,8 +37,8 @@ function epochOf(text: string): number {
 	return Number.isNaN(parsed) ? 0 : parsed;
 }
 
-async function onEnable({ store, isRepublish, config, now = Date.now }: { store: Store; isRepublish: boolean | undefined; config: ContactPollConfig; now?: () => number }): Promise<void> {
-	if (isRepublish === true && readState(await store.get<unknown>(config.storeKey)) !== undefined) {
+async function onEnable({ store, isResubscribe, config, now = Date.now }: { store: Store; isResubscribe: boolean | undefined; config: ContactPollConfig; now?: () => number }): Promise<void> {
+	if (isResubscribe === true && readState(await store.get<unknown>(config.storeKey)) !== undefined) {
 		return;
 	}
 	const enabledAt = new Date(now()).toISOString();

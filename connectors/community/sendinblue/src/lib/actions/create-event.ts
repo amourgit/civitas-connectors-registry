@@ -10,7 +10,7 @@ export const createEvent = createAction({
 	displayName: 'Create Event',
 	description: 'Track a custom event for a contact.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Records a custom event against a Brevo contact so automations and segments can react to it. Identify the contact by email, contact id or external id, and attach arbitrary event properties. Brevo answers with an empty body, so this returns a success flag rather than the stored event. Not idempotent — each call records another occurrence.',
 		idempotent: false,

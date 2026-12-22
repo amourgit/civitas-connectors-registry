@@ -10,7 +10,7 @@ export const getTestimonialAction = createAction({
   displayName: 'Get Testimonial',
   description: 'Retrieve a specific testimonial by its ID.',
   audience: 'human',
-  aiMetadata: { description: 'Fetches a single Senja testimonial by its unique ID. Use when you already have a testimonial ID (e.g. from List Testimonials or a trigger) and need its full details. Requires the testimonial ID; read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Fetches a single Senja testimonial by its unique ID. Use when you already have a testimonial ID (e.g. from List Testimonials or a trigger) and need its full details. Requires the testimonial ID; read-only and idempotent.', idempotent: true },
   outputSchema: testimonialActionOutputSchema,
   props: {
     id: Property.ShortText({

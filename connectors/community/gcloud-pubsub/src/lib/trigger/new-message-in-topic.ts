@@ -14,7 +14,7 @@ export const newMessageInTopic = createTrigger({
   classification: 'READ',
   displayName: 'New Message',
   description: 'Triggers when a message is published to a topic.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new message is published to the configured Google Cloud Pub/Sub topic. On enable it creates a push subscription pointing at the flow webhook, so each delivered message represents one event published to that topic.',
   },
   props: {

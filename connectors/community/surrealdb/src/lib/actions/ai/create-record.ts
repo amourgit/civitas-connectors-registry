@@ -13,7 +13,7 @@ export const createRecordAction = createAction({
   description: 'Creates a record in a table.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates one record in a table, with a generated id or the given one, and returns it with its full "table:id" id. Fails if a record with that id already exists; use Upsert Record to create-or-update. Creates the table if it does not exist (unless the database is strict). Repeating it without an id creates duplicates.',
     idempotent: false,
   },

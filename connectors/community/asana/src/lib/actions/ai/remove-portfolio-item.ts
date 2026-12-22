@@ -11,7 +11,7 @@ export const asanaRemovePortfolioItemAction = createAction({
   displayName: 'Remove Portfolio Item',
   description: 'Take a project or portfolio out of an Asana portfolio (Advanced Asana plans and up).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a project (or nested portfolio) from a portfolio. The project itself is kept and nobody loses access to it; to delete a project use Delete Project. Portfolios need an Advanced or higher Asana plan. Removing an item that is already gone converges, so it is safe to retry.',
     idempotent: true,

@@ -1,6 +1,6 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
-export const roeAiAuth = PieceAuth.CustomAuth({
+export const roeAiAuth = ConnectorAuth.CustomAuth({
   displayName: 'Roe AI Auth',
   description: 'Authenticate with Roe AI using your API key',
   props: {

@@ -27,7 +27,7 @@ export const getDisposableEmailCheck = createAction({
   audience: 'both',
   classification: 'READ',
   outputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Check whether an email address belongs to a disposable/temporary email provider. Read-only, free, and safe to retry. Use to validate or filter sign-up and lead emails before further enrichment; this only flags disposability and does not return profile data.',
     idempotent: true,

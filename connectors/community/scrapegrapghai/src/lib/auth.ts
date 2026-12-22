@@ -1,4 +1,4 @@
-import { AppConnectionType, PieceAuth, tryCatch } from '@civitas/connector-sdk';
+import { CredentialType, ConnectorAuth, tryCatch } from '@civitas/connector-sdk';
 import { scrapegraphaiApi } from './common/api';
 
 const markdownDescription = `
@@ -9,14 +9,14 @@ Follow these steps to obtain your ScrapeGraphAI API Key:
 3. Locate and copy your API key from the dashboard.
 `;
 
-export const scrapegraphaiAuth = PieceAuth.SecretText({
+export const scrapegraphaiAuth = ConnectorAuth.SecretText({
   description: markdownDescription,
   displayName: 'API Key',
   required: true,
   validate: async ({ auth }) => {
     const { error } = await tryCatch(() =>
       scrapegraphaiApi.validateApiKey({
-        auth: { type: AppConnectionType.SECRET_TEXT, secret_text: auth },
+        auth: { type: CredentialType.SECRET_TEXT, secret_text: auth },
       }),
     );
     return error ? { valid: false, error: 'Invalid API Key' } : { valid: true };

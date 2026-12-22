@@ -12,7 +12,7 @@ export const onedriveInviteToItem = createAction({
   audience: 'ai',
   outputSchema: onedriveInviteToItemOutputSchema,
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Grants read or write access on a file or folder to specific people by email, keeping existing inherited access and requiring them to sign in. Use it for per-person sharing; for a link anyone or the organization can open use Create Sharing Link. No email is sent unless Send Invitation Email is true, and the root folder of a personal drive cannot be shared.',
     idempotent: false,

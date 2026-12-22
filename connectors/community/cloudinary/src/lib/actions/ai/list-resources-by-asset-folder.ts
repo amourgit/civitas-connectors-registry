@@ -13,7 +13,7 @@ export const cloudinaryListResourcesByAssetFolder = createAction({
   description: 'Lists the assets stored in an asset folder.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the assets placed directly in an asset folder (dynamic folder mode), across all resource types unless one is given. Folder paths come from List Root Folders or List Subfolders. On fixed-folder accounts, use List Resources with a public ID prefix instead. Pages with next_cursor.',
     idempotent: true,

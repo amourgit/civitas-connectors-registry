@@ -10,7 +10,7 @@ export const generateImage = createAction({
   displayName: 'Generate Image',
   description: 'Generate a new image from a text prompt with Photoroom AI',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Generates a brand new image from a text prompt with the Photoroom Image Editing API and writes it to a file; no input image is needed. Use this to create an image from scratch; to modify an existing photo use edit_image instead. Reuse the returned seed to get a similar-looking result for the same prompt. Not idempotent: each call produces a new file and consumes Photoroom account credits.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const getFormAction = createAction({
 	description: 'Get a single form by id, including its blocks and settings',
 	audience: 'ai',
 	outputSchema: getFormActionOutputSchema,
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetches one form by id with its full definition — blocks (the form content/fields) and settings — in addition to the summary fields List Forms already returns. Use to inspect a form\'s exact block shape before calling Update Form or Create Form. Read-only, safe to retry.',
 		idempotent: true,

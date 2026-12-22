@@ -13,7 +13,7 @@ export const getExpenseCategoryAction = createAction({
 	description: 'Gets one expense category by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one expense category by ID: name, description and status. Use List Expense Categories to find the ID.',
 		idempotent: true,

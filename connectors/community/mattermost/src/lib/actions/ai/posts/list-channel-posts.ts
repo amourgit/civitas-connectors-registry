@@ -14,7 +14,7 @@ export const listChannelPostsAction = createAction({
   description: 'Lists the posts in a channel, newest first.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a page of posts in a channel, newest first, or with Since every post changed after that time (up to 1000). Since cannot be combined with Before, After, Page or Per Page. Use Search Posts to find posts by text.',
     idempotent: true,

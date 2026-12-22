@@ -21,7 +21,7 @@ export const getSolution = createAction({
 	displayName: 'Get Solution',
 	description: 'Gets the details of one solution.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Builder version with a solution picker; agents should use Get Solution (by ID). Returns the solution name, status, permissions and counts. Read-only and idempotent.',
 		idempotent: true,
 	},
@@ -41,7 +41,7 @@ export const getSolutionById = createAction({
 	displayName: 'Get Solution (by ID)',
 	description: 'Gets the details of one solution, by solution ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns one SmartSuite solution by its Solution ID from List Solutions (name, status, permissions, counts). Next: List Tables (by ID) for its tables. Read-only and idempotent.',
 		idempotent: true,
 	},

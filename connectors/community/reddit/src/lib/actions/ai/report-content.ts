@@ -12,7 +12,7 @@ export const redditReportContent = createAction({
   description: 'Reports a post, comment or message to the subreddit moderators.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Files a report on a post (t3_), comment (t1_) or private message (t4_) for the subreddit\'s moderators, with a reason (often one of the subreddit\'s rule names from Get Subreddit Rules). Only report when a human asked to. Not idempotent: each call files a report. Needs the `report` scope: older connections must reconnect.',
     idempotent: false,

@@ -15,7 +15,7 @@ export const disableContactPortalAction = createAction({
   description: 'Turns off customer portal access for a Zoho Books contact.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Turns off customer portal access for a contact; Enable Contact Portal turns it back on. Needs the customer portal enabled in Zoho Books settings.',
     idempotent: true,

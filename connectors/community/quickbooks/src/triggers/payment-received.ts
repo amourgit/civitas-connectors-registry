@@ -15,7 +15,7 @@ export const paymentReceived = createTrigger({
 	classification: 'READ',
 	displayName: 'Payment Received',
 	description: 'Triggers when a customer payment is recorded.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new payment from a customer is recorded in the connected QuickBooks company, emitting the payment record. Use to react to money coming in, e.g. to send a receipt or update a CRM.',
 	},
 	props: {},

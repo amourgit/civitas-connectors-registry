@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createRecord } from './lib/actions/create-record';
 import { deleteRecord } from './lib/actions/delete-record';
 import { getRecord } from './lib/actions/get-record';
@@ -34,13 +34,12 @@ import { vtigerAuth } from './lib/auth';
 import { newOrUpdatedRecord } from './lib/triggers/new-or-updated-record';
 import { vtigerCustomApiCall } from './lib/actions/custom-api-call';
 
-export const vtiger = createPiece({
+export const vtiger = createConnector({
   displayName: 'Vtiger',
   description: 'CRM software for sales, marketing, and support teams',
   auth: vtigerAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/vtiger.png',
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   authors: ['kanarelo', 'kishanprmr', 'abuaboud', 'privatestefans', 'Talaljaber'],
   actions: [
     createRecord,

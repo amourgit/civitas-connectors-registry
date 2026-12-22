@@ -14,7 +14,7 @@ export const microsoftTodoListTasksAction = createAction({
   description: 'List the tasks in a task list, optionally filtered by title and status.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the tasks in one Microsoft To Do task list (ID from List Task Lists), optionally filtered by title (contains, starts with or exact match) and status. Use it to find a task ID by title before reading, updating, completing or deleting the task. Checklist items, linked resources and attachments are not included; use their own list actions. Returns one page; pass nextPageToken back as Page Token for more.',
     idempotent: true,

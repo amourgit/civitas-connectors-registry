@@ -11,7 +11,7 @@ export default createAction({
   description: 'Creates a service in Clockodo',
   audience: 'both',
   outputSchema: clockodoOutputSchemas.service,
-  aiMetadata: { description: 'Create a new Clockodo service (a billable activity type) with a name and optional number, active flag, and note. Not idempotent: each call adds another service even with identical input, so guard against duplicates. To edit an existing service use Update Service.', idempotent: false },
+  usageHints: { description: 'Create a new Clockodo service (a billable activity type) with a name and optional number, active flag, and note. Not idempotent: each call adds another service even with identical input, so guard against duplicates. To edit an existing service use Update Service.', idempotent: false },
   props: {
     name: Property.ShortText({
       displayName: 'Name',

@@ -354,7 +354,7 @@ describe('New Message trigger', () => {
 
   it('keeps the cursor on republish', async () => {
     const store = new Map<string, string>([['ntfy_new_message_cursor', JSON.stringify({ lastTime: 5, seen: [] })]]);
-    const ctx = { ...triggerContext({ propsValue: { topics: 't' }, store }), isRepublish: true };
+    const ctx = { ...triggerContext({ propsValue: { topics: 't' }, store }), isResubscribe: true };
     await newMessage.onEnable(ctx);
     expect(sendRequest).not.toHaveBeenCalled();
     expect(JSON.parse(store.get('ntfy_new_message_cursor') ?? 'null')).toEqual({ lastTime: 5, seen: [] });

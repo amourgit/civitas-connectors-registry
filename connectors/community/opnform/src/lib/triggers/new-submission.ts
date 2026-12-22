@@ -12,7 +12,7 @@ export const newSubmissionTrigger = createTrigger({
     classification: 'READ',
     displayName: 'New Submission',
     description: 'Triggers when someone submits the selected form.',
-    aiMetadata: {
+    usageHints: {
         description: 'Fires whenever the specified OpnForm form receives a new submission (someone fills out and submits the form). The event payload contains the form title, slug, and the submitted answers keyed by field id, each with its value and field name. Use it to react to incoming form responses such as contact requests, signups, or survey answers.',
     },
     props: {
@@ -48,9 +48,7 @@ export const newSubmissionTrigger = createTrigger({
             throw new Error('Form is required');
         }
 
-        const flowUrl = `${new URL(context.server.publicUrl).origin}/projects/${
-            context.project.id
-        }/flows/${context.flows.current.id}`;
+        const flowUrl = `${new URL(context.server.publicUrl).origin}/subscriptions/${context.subscriptionId}`;
 
         const integrationId = await createOrUpdateIntegration({
             auth: context.auth,

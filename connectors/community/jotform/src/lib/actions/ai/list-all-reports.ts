@@ -12,7 +12,7 @@ export const listAllReports = createAction({
   displayName: 'List All Reports',
   description: 'List reports across every form owned by the connected account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists reports (analytics/exports) across all of the connected account\'s forms, each with its report ID, title, type and the form it belongs to.',
     idempotent: true,

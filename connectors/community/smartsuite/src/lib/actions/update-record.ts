@@ -12,7 +12,7 @@ export const updateRecord = createAction({
 	displayName: 'Update a Record',
 	description: 'Updates an existing record in the specified table',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Patches an existing SmartSuite record using form fields built from the table schema; only filled-in fields are sent and the output is keyed by field label. Agents should use Update Record Fields (by ID) instead. Idempotent: re-applying the same values leaves the record unchanged.',
 		idempotent: true,
 	},

@@ -33,8 +33,8 @@ function setFeed({ path, items }: { path: string; items: Entry[] }): void {
   server.set(path, { body: rss({ items }) });
 }
 
-function singleContext({ store, path, isRepublish }: { store: MemoryStore; path: string; isRepublish?: boolean }) {
-  return fakeFeeds.triggerContext({ trigger: single, propsValue: { rss_feed_url: server.url(path) }, store, isRepublish });
+function singleContext({ store, path, isResubscribe }: { store: MemoryStore; path: string; isResubscribe?: boolean }) {
+  return fakeFeeds.triggerContext({ trigger: single, propsValue: { rss_feed_url: server.url(path) }, store, isResubscribe });
 }
 
 function multiContext({ store, paths }: { store: MemoryStore; paths: string[] }) {
@@ -97,7 +97,7 @@ describe('Review item 1: a no-guid feed whose links rotate on every fetch (Bing 
 });
 
 describe('Review item 2: onDisable keeps the cursors (older servers call it on every republish)', () => {
-  it('a post published between the last poll and a republish without isRepublish still fires', async () => {
+  it('a post published between the last poll and a republish without isResubscribe still fires', async () => {
     const path = '/review2/feed.xml';
     const store = fakeFeeds.memoryStore();
     setFeed({ path, items: [{ title: 'A', link: 'https://x.test/a', at: '2026-11-09T08:00:00Z' }] });
@@ -111,7 +111,7 @@ describe('Review item 2: onDisable keeps the cursors (older servers call it on e
       ],
     });
     await single.onDisable(singleContext({ store, path }));
-    await single.onEnable(singleContext({ store, path, isRepublish: true }));
+    await single.onEnable(singleContext({ store, path, isResubscribe: true }));
     expect(titlesOf({ items: await single.run(singleContext({ store, path })) })).toEqual(['B']);
   });
 
@@ -128,7 +128,7 @@ describe('Review item 2: onDisable keeps the cursors (older servers call it on e
       ],
     });
     await single.onDisable(singleContext({ store, path }));
-    await single.onEnable(singleContext({ store, path, isRepublish: false }));
+    await single.onEnable(singleContext({ store, path, isResubscribe: false }));
     expect(await single.run(singleContext({ store, path }))).toEqual([]);
   });
 });

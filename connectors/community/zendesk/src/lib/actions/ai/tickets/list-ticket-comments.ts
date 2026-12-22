@@ -13,7 +13,7 @@ export const zendeskListTicketComments = createAction({
   description: 'List the comments on a ticket.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the public replies and internal notes on one ticket, with author, body, attachments and public flag. Set Sort Order to newest first with Limit 1 to read the latest comment. Pass next_page back as Page while has_more is true. Comment IDs feed Make Comment Private and Redact Comment; attachment IDs feed Get Attachment.',
     idempotent: true,

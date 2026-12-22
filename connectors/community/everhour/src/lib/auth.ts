@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { everhourApiCall } from './common/client';
 
-export const everhourAuth = PieceAuth.SecretText({
+export const everhourAuth = ConnectorAuth.SecretText({
     displayName: 'API Key',
     description: `You can find your API key by going to **Settings -> API** in Everhour.`,
     required: true,

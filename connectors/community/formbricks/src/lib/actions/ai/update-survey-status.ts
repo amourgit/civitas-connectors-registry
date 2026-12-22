@@ -11,7 +11,7 @@ export const updateSurveyStatusAiAction = createAction({
   displayName: 'Update Survey Status (AI)',
   description: 'Sets a Formbricks survey status by survey ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Change a Formbricks survey status: paused stops new responses temporarily, completed closes the survey, inProgress resumes it. Only changes the status, nothing else on the survey. Setting the same status again is safe.',
     idempotent: true,

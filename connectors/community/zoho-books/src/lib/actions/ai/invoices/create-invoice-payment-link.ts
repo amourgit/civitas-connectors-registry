@@ -15,7 +15,7 @@ export const createInvoicePaymentLinkAction = createAction({
   description: 'Generates a payment link for a Zoho Books invoice.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Generates a shareable payment link for an invoice that expires on the given date. Each call generates a new link. Needs an online payment gateway connected in Zoho Books.',
     idempotent: false,

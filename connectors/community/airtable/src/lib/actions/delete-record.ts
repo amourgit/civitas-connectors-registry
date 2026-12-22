@@ -11,7 +11,7 @@ export const airtableDeleteRecordAction = createAction({
   description: 'Deletes a record from a table.',
   audience: 'human',
   outputSchema: deleteRecordActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a single record from a table by its record ID. Use to remove a row when you have its ID. Effectively idempotent: once the record is gone, repeating the call has no further effect (later calls error on the missing ID).',
     idempotent: true,

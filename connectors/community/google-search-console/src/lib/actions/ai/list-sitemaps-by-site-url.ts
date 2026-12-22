@@ -13,7 +13,7 @@ export const listSitemapsBySiteUrl = createAction({
   displayName: 'List Sitemaps (by Site URL)',
   description: 'Lists the sitemaps submitted for a property.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the sitemaps submitted for a property with their health: errors, warnings, pending state, last download and submitted URL counts. Use Get Sitemap when you already know the sitemap URL; pass sitemap_index to list the children of a sitemap index. Read-only and safe to retry.',
     idempotent: true,

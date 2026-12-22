@@ -13,7 +13,7 @@ export const updateDeal = createAction({
   description: 'Update a deal or move it to another stage',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing Freshsales deal by numeric ID, including moving it to another stage. Only the fields you provide are changed. Returns the updated deal. Idempotent: repeating the call with the same values gives the same result.',
     idempotent: true,

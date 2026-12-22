@@ -18,7 +18,7 @@ export const folkCustomApiCall = createAction({
   audience: 'human',
   classification: 'WRITE',
   outputSchema: folkOutputSchemas.customApiCall,
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends any request to the Folk API at https://api.folk.app with the connection API key, for endpoints the other actions do not cover. Returns the status, headers and body. Can change data depending on the method.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const deleteTimeEntryAction = createAction({
 	description: 'Deletes a time entry.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes one time entry. Locked (approved) entries cannot be deleted.',
 		idempotent: false,
 	},

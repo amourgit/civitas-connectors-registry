@@ -14,7 +14,7 @@ export const getResultOfVotingOnItemAction = createAction({
   description: 'Gets the result of one voting on an item.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the result of one voting on one Podio item, with the votes per value and some voters. For every voting of the app at once use Get Item Voting Results. The item id comes from Filter Items and the voting id from Get App Votings.',
     idempotent: true,

@@ -1,7 +1,7 @@
 /// <reference types="vitest/globals" />
 import path from 'path';
 import { HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const NEW_EVENT_TRIGGER = path.resolve(
@@ -10,7 +10,7 @@ const NEW_EVENT_TRIGGER = path.resolve(
 );
 
 const AUTH = {
-  type: AppConnectionType.OAUTH2 as const,
+  type: CredentialType.OAUTH2 as const,
   access_token: 'token-123',
   data: {},
 };

@@ -11,7 +11,7 @@ export const listBoardUpdatesAction = createAction({
   displayName: 'List Board Updates',
   description: 'Lists updates across all items of a board, optionally within a date range.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List updates (comments) posted across a whole monday.com board, optionally limited to a date range, each tagged with its item ID. Use for board-wide activity digests; for one item\'s conversation with replies use List Item Updates. Updates posted in the last ~30 seconds may not appear yet. Read-only and safe to retry.',
     idempotent: true,

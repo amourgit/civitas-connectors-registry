@@ -1,11 +1,11 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import {
   exchangeAppJwtForInstallationToken,
   signGithubAppJwt,
 } from './common/auth-helpers';
 
-export const githubOAuth2Auth = PieceAuth.OAuth2({
+export const githubOAuth2Auth = ConnectorAuth.OAuth2({
   description:
     "Authenticate to GitHub. Platform admins can configure this with either OAuth App credentials or GitHub App credentials (Apps use the same authorize/token endpoints — only the client_id differs). When using a GitHub App, the listed scopes are ignored and the App's installation permissions apply instead.",
   required: true,
@@ -31,7 +31,7 @@ export const githubOAuth2Auth = PieceAuth.OAuth2({
   },
 });
 
-export const githubAppAuth = PieceAuth.CustomAuth({
+export const githubAppAuth = ConnectorAuth.CustomAuth({
   displayName: 'GitHub App',
   description:
     "Authenticate as a GitHub App installation. Calls are made by the App's bot identity (e.g. `app-name[bot]`). The App must be installed on the target repos with the permissions required by the actions you intend to run (e.g. Issues: Read & write, Contents: Read & write, Administration: Read & write for webhook triggers).",
@@ -49,7 +49,7 @@ export const githubAppAuth = PieceAuth.CustomAuth({
         'The installation ID for the org/user where the App is installed. Visible in the installation URL: `…/installations/{id}`.',
       required: true,
     }),
-    privateKey: PieceAuth.SecretText({
+    privateKey: ConnectorAuth.SecretText({
       displayName: 'Private Key',
       description:
         'The PEM-encoded RSA private key generated for your GitHub App (paste the contents of the `.pem` file).',
@@ -69,7 +69,7 @@ export const githubAppAuth = PieceAuth.CustomAuth({
   },
 });
 
-export const githubPatAuth = PieceAuth.SecretText({
+export const githubPatAuth = ConnectorAuth.SecretText({
   displayName: 'Personal Access Token',
   description:
     'Authenticate with a GitHub personal access token (classic or fine-grained). Generate one at Settings → Developer settings → Personal access tokens. Grant it the scopes/permissions required by the actions and triggers you intend to run (e.g. `repo` and `admin:repo_hook` for a classic token).',

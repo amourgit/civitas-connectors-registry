@@ -11,7 +11,7 @@ export const getIssueAttachmentAction = createAction({
     displayName: 'Get Issue Attachment',
     description: "Gets an attachment's details and downloads its file.",
     audience: 'human',
-    aiMetadata: {
+    usageHints: {
         description:
             'Download a Jira attachment by its attachment ID, fetching both its metadata and the file content itself for use in later steps. Use when you already have the attachment ID (e.g. from Get Issue) and need the actual file, not just a link. Read-only and idempotent.',
         idempotent: true,

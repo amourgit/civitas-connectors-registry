@@ -10,7 +10,7 @@ export const deleteGroupAction = createAction({
     displayName: 'Delete Group',
     description: 'Deletes an Azure AD group by ID.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Permanently deletes an Azure AD group by its object ID, removing its memberships with it. Destructive and not idempotent — a repeat call fails with 404 once the group is gone, so confirm the target with Get Group by ID before deleting.',
         idempotent: false,

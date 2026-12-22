@@ -17,7 +17,7 @@ export const xeroFindContact = createAction({
   displayName: 'Find Contact',
   description: 'Finds contacts by name, account number or a broad search.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read-only lookup of Xero contacts in a tenant; pick when you need to locate a contact or its ID before invoicing or other operations. Choose the search mode via Search By: exact Name or Account Number, or a broad Search Term for fuzzy matching across fields. Returns matching contacts without modifying anything; supply the tenant ID and use Summary Only / Page for large result sets.',
     idempotent: true,

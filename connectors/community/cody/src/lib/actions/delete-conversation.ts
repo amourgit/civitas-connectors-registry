@@ -9,7 +9,7 @@ export const deleteConversationAction = createAction({
     displayName: 'Delete Conversation',
     description: 'Permanently delete a Cody conversation by its ID.',
     audience: 'ai',
-    aiMetadata: {
+    usageHints: {
         description:
             'Permanently deletes a Cody conversation by its ID, including its message history. This is destructive and cannot be undone (Cody has no archive). Resolve the conversation ID via List Conversations and confirm it is the correct one before calling. A retry on an already-deleted conversation returns a 404, so it is not idempotent.',
         idempotent: false,

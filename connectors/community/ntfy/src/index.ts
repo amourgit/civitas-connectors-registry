@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { ntfyAuth } from './lib/auth';
 import { ntfyClient } from './lib/common/client';
 import { sendNotification } from './lib/actions/send-notification';
@@ -19,13 +19,12 @@ import { newMessage } from './lib/triggers/new-message';
 
 export { ntfyAuth };
 
-export const ntfy = createPiece({
+export const ntfy = createConnector({
   displayName: 'ntfy',
   description: 'Send and manage push notifications on ntfy.',
 
   logoUrl: 'https://cdn.activepieces.com/pieces/ntfy.png',
-  minimumSupportedRelease: '0.88.2',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   auth: ntfyAuth,
   authors: ["MyWay","facferreira","la3rence","kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
   actions: [

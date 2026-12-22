@@ -13,7 +13,7 @@ const searchContacts = createAction({
   displayName: 'Search Contacts',
   description: 'Find contacts by text and/or lead.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Searches Close contacts (people), newest first. Text matches all words (or the exact phrase) across contact names, titles, emails, phones and other text fields. Optionally limit to one lead by lead id (lead_...). Returns up to Limit contacts (max 100); pass nextCursor back as Cursor within 30 seconds for the next page. Read-only.',
     idempotent: true,
   },

@@ -9,7 +9,7 @@ export const listLocationsAction = createAction({
   description: 'List the locations of the Sage Intacct company.',
   classification: 'READ',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the locations (sites) of the connected Sage Intacct company, up to 1000, with key, id and name. Use it to discover the location_id to put on invoice or bill lines when a GL account requires a location. Read-only.',
     idempotent: true,

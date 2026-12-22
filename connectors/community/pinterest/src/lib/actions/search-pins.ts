@@ -12,7 +12,7 @@ export const searchPins = createAction({
   displayName: 'Search Pins',
   description: "Search the account's Pins by text.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Searches the connected account's own Pins by text matched against titles, descriptions and tags, and returns the matches with their pin ids. Use it to resolve a Pin before reading, updating or deleting it; use List Pins on Board when the board is known. Only this account's Pins are searched, and paging uses an opaque bookmark cursor rather than a page size. Read-only and idempotent.",
     idempotent: true,

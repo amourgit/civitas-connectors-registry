@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { appendNoteAction } from './lib/actions/append-note';
 import { createImageNoteAction } from './lib/actions/create-image-note';
 import { createNoteInSectionAction } from './lib/actions/create-note-in-section';
@@ -12,13 +12,12 @@ import { microsoftOneNoteAuth } from './lib/auth';
 import { microsoftOneNoteClient } from './lib/common/client';
 import { newNoteInSectionTrigger } from './lib/triggers/new-note-in-section';
 
-export const microsoftOnenote = createPiece({
+export const microsoftOnenote = createConnector({
   displayName: 'Microsoft OneNote',
   description:
     'Microsoft OneNote is a note-taking app that allows you to create, edit, and share notes with others.',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   auth: microsoftOneNoteAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-onenote.png',
   authors: ['fortunamide', 'onyedikachi-david', 'Talaljaber'],
   actions: [

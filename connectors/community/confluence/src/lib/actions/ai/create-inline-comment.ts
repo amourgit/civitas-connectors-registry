@@ -13,7 +13,7 @@ export const createInlineCommentAction = createAction({
 	description: 'Adds an inline comment on highlighted text, or replies to one.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds an inline comment that highlights text on a Confluence page or blog post, or replies to an existing inline comment. For a new comment set Page ID or Blog Post ID plus Text Selection (text that appears in the body); for a reply set only Parent Comment ID. Not idempotent: each call adds another comment.',
 		idempotent: false,

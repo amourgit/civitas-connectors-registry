@@ -1,18 +1,17 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createContact } from './lib/actions/create-contact';
 import { createExpense } from './lib/actions/create-expence';
 import { createInvoice } from './lib/actions/create-invoice';
 import { findContact } from './lib/actions/find-contact';
 import { quadernoAuth } from './lib/common/auth';
 
-export const quaderno = createPiece({
+export const quaderno = createConnector({
   displayName: 'Quaderno',
   auth: quadernoAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/quaderno.png',
-  categories: [PieceCategory.COMMERCE],
+  categories: [ConnectorCategory.COMMERCE],
   description:
     'Quaderno is a tax software that handles sales tax, VAT, and GST for your online business. Automatically calculates tax, sends receipts and invoices, and provides instant multi-channel tax reports for your sales around the world.',
   authors: ['sanket-a11y'],

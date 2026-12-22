@@ -12,7 +12,7 @@ const createTask = createAction({
   displayName: 'Create Task',
   description: 'Create a to-do task on a lead.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a Close to-do task on a lead (lead_...). Assignee (user_...) defaults to the API key user. Due date is a date (YYYY-MM-DD) or an ISO 8601 date-time; omit it for a task due today. Each call creates a new task.',
     idempotent: false,
   },

@@ -12,7 +12,7 @@ export const getAccountAction = createAction({
   description:
     'Read the workspace plan, remaining credits, and subscription status. Free — never consumes credits.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches the FileToPDF workspace account status: plan, remaining credits, and subscription status. Use this to check available credits before queuing conversion calls or to report quota. Read-only and free — never consumes credits; idempotent.',
     idempotent: true,

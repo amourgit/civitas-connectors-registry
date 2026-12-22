@@ -12,7 +12,7 @@ export const aiAddCollectionChannel = createAction({
   displayName: 'Add Channel to Collection',
   description: 'Connects one of the brand\'s channels to a collection, so the collection\'s posts publish there too.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a brand channel (from nuelink_list_channels) to a collection. The channel then receives ALL of the collection\'s posts, including ones already queued and scheduled, not only future ones: call nuelink_list_collections first and confirm its postsCount.queued and scheduled with the user. To stage a channel without publishing, pause the collection first with nuelink_update_collection status PAUSED. Adding a channel that is already assigned changes nothing.',
     idempotent: true,

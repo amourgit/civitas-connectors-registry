@@ -12,7 +12,7 @@ export const createTaxCodeAction = createAction({
 	description: 'Creates a tax code with its tax rates.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a tax code and its tax rates in one call, through the tax service. Only for companies without automated sales tax. Each rate names an existing tax rate (from List Tax Rates) or a new one with a TaxAgencyId from List Tax Agencies or Create Tax Agency. Not idempotent: each call creates a new tax code.',
 		idempotent: false,

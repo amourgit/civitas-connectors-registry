@@ -14,7 +14,7 @@ export const getTopSpacesAction = createAction({
   description: 'Lists the workspaces you use most.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the workspaces the connected user uses most, each with its organization; a quick source of space ids.',
     idempotent: true,

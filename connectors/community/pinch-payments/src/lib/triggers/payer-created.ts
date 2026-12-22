@@ -8,7 +8,7 @@ export const payerCreatedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Payer Created',
   description: 'Triggers when a new payer record is created',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new payer (customer/contact) record is created in Pinch Payments. Use to react to newly onboarded payers, such as syncing them to another system.',
   },
   type: TriggerStrategy.WEBHOOK,

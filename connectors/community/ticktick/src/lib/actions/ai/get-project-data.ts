@@ -12,7 +12,7 @@ export const getProjectDataAction = createAction({
 	description: 'Retrieves a TickTick project together with its incomplete tasks and kanban columns.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns { project, tasks, columns } for a projectId from ticktick_list_projects. Only incomplete tasks are included; use ticktick_list_completed_tasks for finished ones. Columns are present for kanban projects only. Read-only.',
 		idempotent: true,

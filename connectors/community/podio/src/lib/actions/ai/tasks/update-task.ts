@@ -14,7 +14,7 @@ export const updateTaskAction = createAction({
   description: 'Changes one or more fields of a task.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the fields that are set on one Podio task and leaves the rest; set at least one. Labels and files given replace the current ones. Reference Type and Reference ID go together. The task id comes from List Tasks, List Object Tasks or Create Task; user ids from List Space Members; label ids from List Task Labels.',
     idempotent: true,

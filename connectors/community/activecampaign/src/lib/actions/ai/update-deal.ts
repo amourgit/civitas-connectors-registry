@@ -14,7 +14,7 @@ export const updateDealAiAction = createAction({
 	displayName: 'Update Deal',
 	description: 'Updates a deal.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes a deal\'s title, value, currency, pipeline, stage, owner, contact, account, description or status (open, won, lost); fields you leave empty are not sent. Find the deal with List Deals. Safe to repeat with the same input.',
 		idempotent: true,

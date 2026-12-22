@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy, Property, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, Property, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { bexioAuth } from '../auth';
 import { BexioClient } from '../common/client';
@@ -6,7 +6,7 @@ import dayjs from 'dayjs';
 import { bexioOutputSchemas } from '../common/output-schemas';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof bexioAuth>,
+  CredentialValueForAuthProperty<typeof bexioAuth>,
   { status_id?: number }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -79,7 +79,7 @@ export const newOrderTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Order',
   description: 'Triggers when an Order is created or updated with the chosen status',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a sales order is created or its updated timestamp changes in Bexio, optionally filtered to a chosen order status. Emits each matching order with its document number, contact, totals (gross, net, taxes), valid-from date, and status. Use to react to new or modified orders.',
   },
   outputSchema: bexioOutputSchemas.orderSummaryOutputSchema,

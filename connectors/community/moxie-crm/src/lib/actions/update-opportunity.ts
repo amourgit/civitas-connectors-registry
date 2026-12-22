@@ -14,7 +14,7 @@ export const moxieUpdateOpportunityAction = createAction({
   displayName: 'Update Opportunity',
   description: 'Move a deal to another pipeline stage or update its details. Empty fields keep their current value.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a Moxie opportunity by id with stage and client picked from lists; only filled fields change. For agents use moxie_opportunity_update. Idempotent.',
     idempotent: true,

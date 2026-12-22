@@ -13,7 +13,7 @@ export const raindropSearchCoversAction = createAction({
   description: 'Searches cover icons by keyword.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the cover icon library by keyword and returns icon image URLs grouped by source. Pass a returned URL as a cover to Create Collection or Update Collection. Use List Featured Covers to browse without a keyword.',
     idempotent: true,

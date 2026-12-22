@@ -13,7 +13,7 @@ export const listInvoiceCommentsAction = createAction({
 	description: 'Lists the comments and history of an invoice.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the comments and activity history of an invoice with comment_id, author, date and text. Use List Invoices to find the ID.',
 		idempotent: true,

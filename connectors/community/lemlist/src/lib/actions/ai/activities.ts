@@ -14,7 +14,7 @@ export const listActivitiesAction = createAction({
   displayName: 'List Activities',
   description: 'Lists campaign activities (emails sent, opened, replied, ...).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists lemlist activities (emails sent/opened/clicked/replied/bounced, LinkedIn steps, interest changes...), newest first. Filters: Type (exact activity type such as emailsReplied), Campaign ID, Lead ID, Min/Max Date (ISO 8601). Limit 1-100 (default 100) and Offset; has_more=true means call again with Offset + Limit. Read-only.',
     idempotent: true,

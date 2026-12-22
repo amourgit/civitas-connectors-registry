@@ -17,7 +17,7 @@ export const findMemberByEmailAction = createAction({
   displayName: 'Find Member by Email',
   description: 'Find the member with an exact email address.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up the one member whose email equals the given address (case-insensitive exact match, never a partial match). Returns found false when nobody matches. Use before badge, space or member actions that need a Member ID. Needs an admin connection to see emails. Read-only, safe to retry.',
     idempotent: true,
@@ -41,7 +41,7 @@ export const getMemberAction = createAction({
   displayName: 'Get Member',
   description: 'Get a member by ID, username or external ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one member by member ID, username or external ID (give exactly one). Use Find Member by Email when you only have an email. Read-only, safe to retry.',
     idempotent: true,
@@ -84,7 +84,7 @@ export const listMembersAction = createAction({
   displayName: 'List Members',
   description: 'List community members.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists community members one page at a time, optionally by status or a name search (search is fuzzy; use Find Member by Email for an exact email). Read-only, safe to retry.',
     idempotent: true,
@@ -138,7 +138,7 @@ export const updateMemberAction = createAction({
   displayName: 'Update Member',
   description: 'Change the name, tagline or other profile fields of a member.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates only the profile fields you give (name, username, tagline, external ID, role ID); Clear Tagline blanks the tagline. Leave Member ID empty to update the connected member; other members need an admin connection. Setting the same values again changes nothing.',
     idempotent: true,
@@ -207,7 +207,7 @@ export const inviteMembersAction = createAction({
   displayName: 'Invite Members',
   description: 'Send community invitations by email.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends invitation emails to join the community (up to 20 addresses), with an optional message. Real emails go out: only call when the user asked to invite these people. Each call sends new invitations, so retries send duplicates.',
     idempotent: false,
@@ -278,7 +278,7 @@ export const suspendMemberAction = createAction({
   displayName: 'Suspend Member',
   description: 'Suspend a member so they can no longer log in.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Suspends a member: they are logged out and cannot sign in or post until unsuspended. Admin only. Only call when the user explicitly asked to suspend this exact member.',
     idempotent: false,
@@ -311,7 +311,7 @@ export const unsuspendMemberAction = createAction({
   displayName: 'Unsuspend Member',
   description: 'Restore access for a suspended member.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lifts a suspension so the member can sign in again. Admin only.',
     idempotent: false,
@@ -344,7 +344,7 @@ export const deleteMemberAction = createAction({
   displayName: 'Delete Member',
   description: 'Permanently delete a member from the community.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a member account from the community; this cannot be undone. Admin only. Only call when the user explicitly asked to delete this exact member; prefer Suspend Member when unsure.',
     idempotent: false,
@@ -377,7 +377,7 @@ export const sendDirectMessageAction = createAction({
   displayName: 'Send Direct Message',
   description: 'Send a chat message to a member.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a private chat message from the connected member to another member. Needs chat enabled on the community plan. Each call sends a new message, so retries send duplicates.',
     idempotent: false,

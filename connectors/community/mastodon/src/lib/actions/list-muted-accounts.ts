@@ -11,7 +11,7 @@ export const listMutedAccounts = createAction({
   displayName: 'List Muted Accounts',
   description: 'List the accounts you have muted.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of accounts muted by the connected account (each with mute_expires_at for timed mutes), with Link-header cursors for further pages. Read-only and safe to retry.',
     idempotent: true,

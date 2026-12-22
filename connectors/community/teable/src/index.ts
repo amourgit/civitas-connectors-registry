@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createRecordAction } from './lib/actions/create-record';
 import { createRecordsAction } from './lib/actions/create-records';
 import { findRecordsAction } from './lib/actions/find-records';
@@ -26,13 +26,12 @@ import { updatedRecordTrigger } from './lib/triggers/updated-record';
 import { TeableAuth, teableAuthUtil } from './lib/auth';
 import { TEABLE_CLOUD_URL } from './lib/common/constants';
 
-export const teable = createPiece({
+export const teable = createConnector({
   displayName: 'Teable',
   auth: TeableAuth,
   description: 'No-code database built on PostgreSQL',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/teable.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ['codegino', 'onyedikachi-david'],
   actions: [
     createRecordAction,

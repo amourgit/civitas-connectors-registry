@@ -13,7 +13,7 @@ export const listPagesAction = createAction({
 	description: 'Lists the pages of a site.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists the pages of a site with each page's id, title, slug, parent folder and draft or archived state. Pages with limit and offset. Get the site id from List Sites.",
 		idempotent: true,

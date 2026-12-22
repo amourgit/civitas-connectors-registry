@@ -12,7 +12,7 @@ export const getAlertAction = createAction({
   description: 'Get a question alert by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one alert with its question, condition, schedule, channels and recipients.',
     idempotent: true,

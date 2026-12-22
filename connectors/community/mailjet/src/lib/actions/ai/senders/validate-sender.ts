@@ -13,7 +13,7 @@ export const mailjetValidateSenderAction = createAction({
 	description: 'Checks whether a sender can be validated.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Asks Mailjet to validate a sender through its domain DNS records or validation email, and returns the result and any errors.',
 		idempotent: true,

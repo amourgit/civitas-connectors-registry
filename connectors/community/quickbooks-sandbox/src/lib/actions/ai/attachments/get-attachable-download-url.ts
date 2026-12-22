@@ -13,7 +13,7 @@ export const getAttachableDownloadUrlAction = createAction({
 	description: 'Gets a temporary download link for an uploaded attachment.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns a temporary, pre-signed URL that downloads the file of one uploaded attachable without QuickBooks credentials; the link expires after a short time, so call again for a fresh one. Notes without a file have nothing to download. Get the id from List Attachables or Upload Attachable.',
 		idempotent: true,

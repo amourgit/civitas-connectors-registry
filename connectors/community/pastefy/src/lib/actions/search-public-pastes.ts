@@ -10,7 +10,7 @@ export default createAction({
   displayName: 'Search Public Pastes',
   description: 'Searches public pastes from everyone on the instance.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Searches PUBLIC pastes from all users on the Pastefy instance by text and tags, from all public pastes, the latest or the trending list. Returns one page {pastes, page, page_limit, count, has_more}; has_more true means request page + 1. Content is cut to 300 characters unless Shorten Content is off. Read-only and idempotent. Works without an API key.',
     idempotent: true,
   },

@@ -8,7 +8,7 @@ export const certificationFolderTotake = createTrigger({
   classification: 'READ',
   displayName: 'Dossier de certification prêt à passer',
   description: 'Se déclenche quand un dossier de certification est prêt à passer.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fires when a certification folder (dossier de certification) transitions to the 'to take' state, meaning the candidate is registered and ready to sit the certification exam. The payload contains the full certification folder, including candidate details, exam information, state history, files, and links to the related certification and organisations.",
   },
@@ -194,16 +194,7 @@ export const certificationFolderTotake = createTrigger({
   type: TriggerStrategy.WEBHOOK,
 
   async onEnable(context) {
-    const flows = await context.flows.list();
-    const flow = flows.data.find(
-      (flow) => flow.id === context.flows.current.id
-    );
-    const name = `<a href="${context.webhookUrl
-      .split('/')
-      .slice(0, 3)
-      .join('/')}/projects/${context.project.id}/flows/${
-      context.flows.current.id
-    }">${flow?.version.displayName}</a>`;
+    const name = `Subscription ${context.subscriptionId}`;
 
     await wedofCommon.handleWebhookSubscription(
       ['certificationFolder.toTake'],

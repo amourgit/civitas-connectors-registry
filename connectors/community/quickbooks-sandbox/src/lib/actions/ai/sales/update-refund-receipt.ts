@@ -13,7 +13,7 @@ export const updateRefundReceiptAction = createAction({
 	description: 'Changes fields of an existing refund receipt.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you set on one refund receipt (a sparse update); the latest SyncToken is read first. Setting Lines replaces all existing lines, so pass the full list (from Get Refund Receipt) with your changes. Get the id from List Refund Receipts.',
 		idempotent: true,

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { AppConnectionType, AppConnectionValueForAuthProperty, createMockActionContext, createMockPollingTriggerContext, TriggerStrategy } from '@civitas/connector-sdk'
+import { CredentialType, CredentialValueForAuthProperty, createMockActionContext, createMockPollingTriggerContext, TriggerStrategy } from '@civitas/connector-sdk'
 import '../src/index'
 import type { wordpressAuth } from '../src/index'
 import { wordpressNewPost } from '../src/lib/trigger/new-post.trigger'
@@ -97,7 +97,7 @@ async function fakeFetch(...[input, init]: Parameters<typeof fetch>): Promise<Re
     throw new Error('unexpected fetch ' + method + ' ' + url.href)
 }
 
-const auth: AppConnectionValueForAuthProperty<typeof wordpressAuth> = { type: AppConnectionType.CUSTOM_AUTH, props: { website_url: SITE, username: 'editor', password: 'app pass' } }
+const auth: CredentialValueForAuthProperty<typeof wordpressAuth> = { type: CredentialType.CUSTOM_AUTH, props: { website_url: SITE, username: 'editor', password: 'app pass' } }
 const store = {
     async put<T>(key: string, value: T) {
         storeRows.set(key, JSON.stringify(value))

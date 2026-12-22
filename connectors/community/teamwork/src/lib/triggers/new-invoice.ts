@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy, Property, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, Property, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { teamworkAuth } from '../common/auth';
 import { teamworkRequest } from '../common/client';
 import { HttpMethod } from '@civitas/connector-common';
@@ -8,7 +8,7 @@ export const newInvoice = createTrigger({
 	classification: 'READ',
 	displayName: 'New Invoice',
 	description: 'Fires when a new invoice is created.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when an invoice is created in Teamwork (INVOICE.CREATED webhook), optionally filtered to a single project. Each event represents one newly created invoice.',
 	},
 	auth: teamworkAuth,

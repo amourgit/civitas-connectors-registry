@@ -12,7 +12,7 @@ export const listSharedVoices = createAction({
   description: 'Search the public ElevenLabs voice library',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Searches the public voice library by text, gender, age, accent, language or category. Returns each voice with its public_owner_id and voice_id, which Add Shared Voice needs to copy it into the account.',
     idempotent: true,
   },

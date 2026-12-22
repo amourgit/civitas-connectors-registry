@@ -12,7 +12,7 @@ export const listMedia = createAction({
   displayName: 'List Media',
   description: 'List posts published by the connected Instagram account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the media (posts, reels and albums) published by the connected Instagram professional account, newest first, with caption, permalink, media type and engagement counts. Use it to find a recent post or its id before reading or commenting on it. Stories are not included — use List Stories for those. Read-only and idempotent.',
     idempotent: true,

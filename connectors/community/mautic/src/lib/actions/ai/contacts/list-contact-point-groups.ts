@@ -13,7 +13,7 @@ export const mauticListContactPointGroupsAction = createAction({
 	description: 'Lists the point group scores of a Mautic contact.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists the contact's score in every point group, with group id and name. Needs Mautic 5.1 or later.",
 		idempotent: true,

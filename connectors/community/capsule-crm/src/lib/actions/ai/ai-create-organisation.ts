@@ -11,7 +11,7 @@ export const aiCreateOrganisation = createAction({
   displayName: 'Create Organisation',
   description: 'Creates an organisation.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a new organisation (company) in Capsule CRM and returns the created party with its id. Optionally sets one work email, phone and website, an About text, owner and tags (new tag names are created). Not idempotent: every call creates another organisation, so search first to avoid duplicates.',
     idempotent: false,
   },

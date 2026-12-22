@@ -13,7 +13,7 @@ export const restoreChannelAction = createAction({
   description: 'Restores an archived channel.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Unarchives a channel archived by Archive Channel, making it active again. Find archived channels with List Archived Channels. Fails if the channel is not archived.',
     idempotent: false,

@@ -10,7 +10,7 @@ export const getOrderAi = createAction({
   description: 'Retrieve an order and its items by order ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Lemon Squeezy order by numeric order ID (not the order number shown to customers), with totals in cents, status, customer email, receipt URL and all order items. Use List Orders to find the ID by email or status. Read-only and idempotent.',
     idempotent: true,

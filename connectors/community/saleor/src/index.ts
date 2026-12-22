@@ -1,9 +1,9 @@
-import { createPiece, PieceAuth, Property } from "@civitas/connector-sdk";
+import { createConnector, ConnectorAuth, Property } from "@civitas/connector-sdk";
 import { saleorRawGraphqlQuery } from "./lib/actions/raw-graphql-query";
 import { getOrder } from "./lib/actions/get-order";
 import { addOrderNote } from "./lib/actions/add-note-to-order";
 
-export const saleorAuth = PieceAuth.CustomAuth({
+export const saleorAuth = ConnectorAuth.CustomAuth({
   description: 'Saleor',
   required: true,
   props: {
@@ -20,10 +20,9 @@ export const saleorAuth = PieceAuth.CustomAuth({
   }
 })
 
-export const saleor = createPiece({
+export const saleor = createConnector({
   displayName: "Saleor",
   auth: saleorAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/saleor.png",
   authors: ["Kevinyu-alan"],
   actions: [

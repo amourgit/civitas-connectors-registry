@@ -13,7 +13,7 @@ export const mauticCreateDeviceAction = createAction({
 	description: 'Creates a Mautic device.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Records a device for a contact. Contact Id and Device Type are required.',
 		idempotent: false,
 	},

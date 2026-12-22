@@ -14,7 +14,7 @@ export const microsoftTodoListTaskAttachmentsAction = createAction({
   description: 'List the files attached to a task.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the files attached to one Microsoft To Do task with their IDs, names, types and sizes, without their content. Identify the task by list ID and task ID from List Tasks; use Download Task Attachment for a file\'s content. Read-only.',
     idempotent: true,

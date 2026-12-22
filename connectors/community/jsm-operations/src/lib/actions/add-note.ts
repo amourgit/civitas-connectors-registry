@@ -11,7 +11,7 @@ export const addNoteAction = createAction({
     displayName: 'Add Note to Alert',
     description: 'Add a note to an alert.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Adds a text note to a JSM Operations or Opsgenie alert by ID or alias, for status updates or findings. Works with both connection types. Each call adds another note, so retries duplicate it.',
         idempotent: false,

@@ -14,7 +14,7 @@ export const createTaskAction = createAction({
 	displayName: 'Create Task',
 	description: 'Creates a new task.',
 	audience: 'human',
-	aiMetadata: { description: 'Adds a new task to a Taskade project, with the task body supplied as markdown or plain text and positioned at the start or end of the project. Use to append work items to an existing project; requires the target project id. Creates a new task on every call, so it is not idempotent.', idempotent: false },
+	usageHints: { description: 'Adds a new task to a Taskade project, with the task body supplied as markdown or plain text and positioned at the start or end of the project. Use to append work items to an existing project; requires the target project id. Creates a new task on every call, so it is not idempotent.', idempotent: false },
 	propertyGroups: [
 		{ key: 'project', display: 'section', label: 'Project', icon: 'file', props: ['workspace_id', 'folder_id', 'project_id'] },
 		{ key: 'task', display: 'section', label: 'New Task', icon: 'text', props: ['content_type', 'content', 'placement'] },

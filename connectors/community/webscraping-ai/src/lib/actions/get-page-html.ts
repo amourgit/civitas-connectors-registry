@@ -12,7 +12,7 @@ export const getPageHtmlAction = createAction({
   displayName: 'Get Page HTML',
   description: 'Gets the raw HTML of a web page.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a web page (rendering JavaScript) and returns its raw HTML markup. Choose this when you need the full document to parse yourself or feed into other tools, rather than an LLM-derived answer or extracted text. Requires the target URL; optional proxy/country/device/header controls tune the fetch, and flags can error on 404 or redirect or return JS execution results. Read-only and idempotent (a GET-style request that does not alter the target site).',
     idempotent: true,

@@ -13,7 +13,7 @@ export const addCommentAction = createAction({
   displayName: 'Add Comment',
   description: 'Adds a comment to an issue. Supports Markdown formatting.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Post a comment on an issue, given the issue ID and Markdown text; optionally restrict visibility to one group (group ID from List Groups). Use to add a note or reply on an issue. Not idempotent: each call appends a new comment.',
     idempotent: false,

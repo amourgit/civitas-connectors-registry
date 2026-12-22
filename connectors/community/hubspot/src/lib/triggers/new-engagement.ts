@@ -13,11 +13,11 @@ import {
 	Property,
 	TriggerStrategy,
 } from '@civitas/connector-sdk';
-import { AppConnectionValueForAuthProperty, isNil } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, isNil } from '@civitas/connector-sdk';
 import { hubspotPolling } from '../common/polling';
 
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof hubspotAuth>, Props> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof hubspotAuth>, Props> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, propsValue, lastFetchEpochMS }) {
 		const token = getHubspotAccessToken(auth);
@@ -96,7 +96,7 @@ export const newEngagementTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Engagement',
 	description: 'Triggers when a new engagement is created.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new engagement (interaction) is created in HubSpot, optionally filtered to a single type: Note, Task, Meeting, Email, or Call. Polls the recently created or modified engagements (HubSpot keeps the last 30 days there) and emits each engagement with its metadata and associations to contacts, companies, and deals. Represents a logged activity or touchpoint on a CRM record.',
 	},

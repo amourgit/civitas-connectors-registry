@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { AuthenticationType, httpClient, HttpMethod } from '@civitas/connector-common';
 
-export const freeAgentAuth = PieceAuth.OAuth2({
+export const freeAgentAuth = ConnectorAuth.OAuth2({
   description: 'Connect your FreeAgent account',
   authUrl: 'https://api.freeagent.com/v2/approve_app',
   tokenUrl: 'https://api.freeagent.com/v2/token_endpoint',

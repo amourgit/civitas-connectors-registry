@@ -28,7 +28,7 @@ export const updateColumnValuesOfItemAction = createAction({
   displayName: 'Update Item Column Values',
   description: 'Changes column values of an existing item.',
   audience: 'human',
-  aiMetadata: { description: 'Updates one or more column values on an existing monday.com item identified by board and item id; provided values are auto-coerced to each column\'s type. Use to edit an item\'s fields. Idempotent: re-applying the same values leaves the item in the same state.', idempotent: true },
+  usageHints: { description: 'Updates one or more column values on an existing monday.com item identified by board and item id; provided values are auto-coerced to each column\'s type. Use to edit an item\'s fields. Idempotent: re-applying the same values leaves the item in the same state.', idempotent: true },
   outputSchema: updateColumnValuesOfItemActionOutputSchema,
   props: {
     workspace_id: mondayCommon.workspace_id(true),

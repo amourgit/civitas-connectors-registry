@@ -11,7 +11,7 @@ export const getMeetingDetails = createAction({
   description:
     'Retrieves meeting details including host, participants, timestamps, and source information',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Look up the metadata for one MeetGeek meeting by its meeting ID (host, participants, timestamps, source). Use when an agent needs a meeting\'s context rather than its content. Read-only and idempotent.',
     idempotent: true,
   },

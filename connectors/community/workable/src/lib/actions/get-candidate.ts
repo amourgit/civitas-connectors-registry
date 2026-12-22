@@ -13,7 +13,7 @@ export const getCandidate = createAction({
   displayName: 'Get Candidate',
   description: "Gets a candidate's full profile.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch one Workable candidate by candidate ID, with contact details, stage, job, tags, skills, experience and education. Use before updating, moving or rating a known candidate. Read-only.',
     idempotent: true,

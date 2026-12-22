@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -25,7 +25,7 @@ interface CampaignsResponse {
 }
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof voipstudioAuth>,
+  CredentialValueForAuthProperty<typeof voipstudioAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -51,7 +51,7 @@ export const callTracking = createTrigger({
   displayName: 'Call Tracking',
   description:
     'Triggers when call associated with Call Tracking campaign visits is finished.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a call tied to a Call Tracking campaign finishes, representing a completed tracked call with its billing, duration, and source/destination details. Polls the VoIPstudio call tracking campaigns endpoint and emits each newly completed call since the last check.',
   },

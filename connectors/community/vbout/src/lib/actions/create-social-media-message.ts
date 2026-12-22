@@ -8,7 +8,7 @@ export const createSocialMediaMessageAction = createAction({
   displayName: 'Create Social Media Message',
   description: 'Posts a message to one of your social media accounts.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Publishes a message to one connected VBOUT social media account on a chosen channel (Twitter, LinkedIn, or Facebook). Use to post content to social media. Requires the message text, the channel, and the specific account/profile ID on that channel; not idempotent, as each call creates a new post.',
     idempotent: false,
   },

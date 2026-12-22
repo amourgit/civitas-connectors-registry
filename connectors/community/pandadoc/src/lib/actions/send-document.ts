@@ -12,7 +12,7 @@ export const sendDocument = createAction({
   displayName: 'Send Document',
   description: 'Sends a draft document to its recipients for viewing or signing.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Send a PandaDoc document that is in draft status to its recipients by email, with an optional subject and message. Silent sends without emailing (useful with signing links). Fails with a conflict if the document is still uploading or already sent. Not idempotent: each call sends again.',
     idempotent: false,

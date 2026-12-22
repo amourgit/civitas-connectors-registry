@@ -15,7 +15,7 @@ export const updateRaindropAction = createAction({
   displayName: 'Update Bookmark',
   description: 'Updates the details of an existing bookmark',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing Raindrop.io bookmark identified by its numeric ID, changing any of title, excerpt, note, tags, collection, or favourite flag. Only supplied fields are changed; supplying tags replaces the existing tag list. Idempotent: repeating the same update yields the same final state.',
     idempotent: true,

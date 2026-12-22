@@ -10,7 +10,7 @@ export const getRecordAction = createAction({
   displayName: 'Get Record',
   description: 'Retrieves an existing record.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single record from a chosen Dynamics 365 / Dataverse entity type by its record ID. Read-only and idempotent.',
     idempotent: true,

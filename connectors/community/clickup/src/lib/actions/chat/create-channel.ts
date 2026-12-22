@@ -11,7 +11,7 @@ export const createClickupChannel = createAction({
   classification: 'WRITE',
   description: 'Create a chat channel in a workspace.',
   audience: 'both',
-  aiMetadata: { description: 'Create a standalone Chat channel in a ClickUp workspace with a name and visibility. Each call creates a new channel, so it is not idempotent. Use this for a workspace-level channel; to tie the channel to a space, folder, or list, use Create Channel in Space/Folder/List instead.', idempotent: false },
+  usageHints: { description: 'Create a standalone Chat channel in a ClickUp workspace with a name and visibility. Each call creates a new channel, so it is not idempotent. Use this for a workspace-level channel; to tie the channel to a space, folder, or list, use Create Channel in Space/Folder/List instead.', idempotent: false },
   displayName: 'Create Channel',
   props: {
     workspace_id: clickupCommon.workspace_id(),

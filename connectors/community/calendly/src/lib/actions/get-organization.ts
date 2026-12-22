@@ -11,7 +11,7 @@ export const getOrganizationAction = createAction({
   displayName: 'Get Organization',
   description: 'Gets a Calendly organization, including its plan.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Get a Calendly organization's name, plan (basic, standard, teams, enterprise...) and stage (free, trial, paid). Leave Organization empty for the connected user's organization. Use it to check whether plan-gated features are available. Read-only.",
     idempotent: true,

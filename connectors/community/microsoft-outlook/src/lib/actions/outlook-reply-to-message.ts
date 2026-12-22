@@ -12,7 +12,7 @@ export const outlookReplyToMessageAction = createAction({
 	displayName: 'Reply to Message',
 	description: 'Replies to the sender of a message.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a reply to the sender of an existing message, quoting the original thread. Use Reply All to Message to include every original recipient, or Create Reply Draft when the reply must be reviewed before sending. Not idempotent: each call sends another reply.',
 		idempotent: false,

@@ -12,7 +12,7 @@ export const executeStoredProcedureAction = createAction({
   displayName: 'Execute Stored Procedure',
   description: 'Call a stored procedure in Snowflake and return its result.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'CALLs a stored procedure picked from dropdowns with positional arguments. Human-only; agents use Call Procedure. A procedure may change data on every call.',
     idempotent: false,

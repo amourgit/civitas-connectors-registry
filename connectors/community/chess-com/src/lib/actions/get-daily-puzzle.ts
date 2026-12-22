@@ -7,7 +7,7 @@ export const getDailyPuzzle = createAction({
   displayName: 'Get Daily Puzzle',
   description: "Retrieve today's Chess.com daily puzzle.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fetches the current Chess.com daily puzzle (title, board position/FEN, PGN, and puzzle image). Takes no input and always returns the puzzle for the current day. Read-only and idempotent within a given day.",
     idempotent: true,

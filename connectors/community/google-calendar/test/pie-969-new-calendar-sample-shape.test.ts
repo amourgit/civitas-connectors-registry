@@ -1,10 +1,10 @@
 import { HttpRequest, httpClient } from '@civitas/connector-common'
-import { AppConnectionType, Store } from '@civitas/connector-sdk'
+import { CredentialType, Store } from '@civitas/connector-sdk'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { newCalendar } from '../src/lib/triggers/new-calendar'
 import { memoryStore as sharedMemoryStore, triggerContext } from './range-fake-google'
 
-const OAUTH = { type: AppConnectionType.OAUTH2, access_token: 'token-123', data: {} }
+const OAUTH = { type: CredentialType.OAUTH2, access_token: 'token-123', data: {} }
 const CALENDAR_LIST = 'https://www.googleapis.com/calendar/v3/users/me/calendarList'
 
 type FakeCalendar = { kind: string, id: string, summary: string, accessRole: string, primary?: boolean, timeZone: string }

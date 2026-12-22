@@ -13,7 +13,7 @@ export const attioGetAttributeAction = createAction({
 	description: 'Gets an attribute of an object or list.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one attribute by slug or ID, including its type and configuration.',
 		idempotent: true,
 	},

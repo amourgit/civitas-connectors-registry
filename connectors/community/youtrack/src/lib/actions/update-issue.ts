@@ -14,7 +14,7 @@ export const updateIssueAction = createAction({
   displayName: 'Update Issue',
   description: 'Updates an existing issue - summary, description, or custom fields.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update an existing issue identified by its ID, changing summary, description and/or custom fields; only the fields you provide are modified. Pass Custom Fields (JSON) as a map of field name to value, e.g. {"State":"In Progress","Assignee":"jane.doe"}, with null to clear a field; List Project Custom Fields shows names and allowed values. Set Clear Description to "yes" to blank the description. For free-text workflow commands use Apply Command instead. Idempotent: re-applying the same values leaves the issue in the same state.',
     idempotent: true,

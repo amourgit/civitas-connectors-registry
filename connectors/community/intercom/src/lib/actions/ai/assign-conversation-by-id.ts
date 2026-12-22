@@ -13,7 +13,7 @@ export const assignConversationByIdAction = createAction({
 	displayName: 'Assign Conversation (by ID)',
 	description: 'Assigns a conversation to an admin or a team, or unassigns it.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Assigns an existing conversation to an admin or a team by ID; assignee ID 0 unassigns it. Get IDs from List Admins or List Teams. No message is posted, and assigning to the same assignee again leaves the same state, so it is safe to retry.',
 		idempotent: true,

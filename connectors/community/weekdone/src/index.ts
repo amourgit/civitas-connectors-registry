@@ -1,6 +1,6 @@
-import { createPiece, OAuth2PropertyValue } from '@civitas/connector-sdk';
+import { createConnector, OAuth2PropertyValue } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { weekdoneAuth } from './lib/auth';
 import { createItemAction } from './lib/actions/create-item';
 import { updateItemAction } from './lib/actions/update-item';
@@ -9,13 +9,12 @@ import { updateObjectiveAction } from './lib/actions/update-objective';
 import { newItemTrigger } from './lib/triggers/new-item';
 import { newObjectiveTrigger } from './lib/triggers/new-objective';
 
-export const weekdone = createPiece({
+export const weekdone = createConnector({
   displayName: 'Weekdone',
   description: 'OKR & weekly status reporting tool for teams.',
   auth: weekdoneAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/weekdone.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ['onyedikachi-david'],
   actions: [
     createItemAction,

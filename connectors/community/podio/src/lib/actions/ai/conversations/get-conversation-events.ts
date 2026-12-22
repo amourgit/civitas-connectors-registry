@@ -14,7 +14,7 @@ export const getConversationEventsAction = createAction({
   description: 'Lists the messages and other events in a conversation.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the events of one Podio conversation, newest first: its messages and changes such as participants being added. Use it to read what was said. The conversation id comes from Get Conversations, Search Conversations or Create Conversation.',
     idempotent: true,

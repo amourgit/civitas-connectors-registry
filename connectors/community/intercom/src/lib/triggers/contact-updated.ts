@@ -9,7 +9,7 @@ export const contactUpdatedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Updated Contact',
 	description: 'Triggers when a contact is updated.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when an existing contact is updated in Intercom, such as a change to their name, email, custom attributes, tags, or other profile fields. The Type input selects whether to watch user or lead contacts. Outputs the full updated contact object with its current attribute values.',
 	},
 	props: {

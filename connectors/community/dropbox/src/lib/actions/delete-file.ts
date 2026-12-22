@@ -13,7 +13,7 @@ export const dropboxDeleteFile = createAction({
   classification: 'DESTRUCTIVE',
   description: 'Delete a file; it can be restored from Dropbox',
   audience: 'human',
-  aiMetadata: { description: 'Deletes the file at the given Dropbox path, moving it to deleted files where it can still be restored. Use to remove a specific file an agent has resolved the path for. Effectively idempotent on the end state once the path is gone, but a repeat call fails because the path no longer exists; treat as a destructive mutation.', idempotent: false },
+  usageHints: { description: 'Deletes the file at the given Dropbox path, moving it to deleted files where it can still be restored. Use to remove a specific file an agent has resolved the path for. Effectively idempotent on the end state once the path is gone, but a repeat call fails because the path no longer exists; treat as a destructive mutation.', idempotent: false },
   displayName: 'Delete File',
   outputSchema: fileMetadataOutputSchema,
   props: {

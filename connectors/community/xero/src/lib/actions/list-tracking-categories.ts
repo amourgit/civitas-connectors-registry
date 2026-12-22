@@ -12,7 +12,7 @@ export const xeroListTrackingCategories = createAction({
   displayName: 'List Tracking Categories',
   description: 'Lists tracking categories (such as Region or Department) and their options.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the organisation\'s tracking categories (for example Region or Department) with their options, which line items reference as Tracking {Name, Option}. Read-only and idempotent.',
     idempotent: true,

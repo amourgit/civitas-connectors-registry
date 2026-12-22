@@ -30,7 +30,7 @@ export const getPinAnalytics = createAction({
   displayName: 'Get Pin Analytics',
   description: 'Read performance metrics for a single Pin.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads performance metrics for one Pin over a date range, such as impressions, saves, outbound clicks and video views. Use it to judge how a specific Pin performed; use Get Account Analytics for the whole profile and Get Top Pins for a ranked comparison. Start date, end date and at least one metric are all required, dates use YYYY-MM-DD, the range cannot start more than 90 days ago or span more than 90 days, and video metrics return zero on image Pins. Read-only and idempotent.',
     idempotent: true,

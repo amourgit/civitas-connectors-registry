@@ -13,7 +13,7 @@ export const zendeskGetUser = createAction({
   description: 'Get a user by their ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one user (end user, agent or admin) by numeric ID, with email, phone, role, organization, tags and user fields. Use Search Users to find a user by email or name, and Get Many Users for up to 100 IDs.',
     idempotent: true,

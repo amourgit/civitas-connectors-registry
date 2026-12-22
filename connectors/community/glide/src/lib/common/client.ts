@@ -1,5 +1,5 @@
 import { HttpMethod, httpClient } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 import {
   GlideAddRowsResponse,
@@ -40,7 +40,7 @@ async function sendRequest<TResponse>({
 
 export async function validateGlideAuth(auth: string): Promise<void> {
   await listGlideTables({
-    type: AppConnectionType.SECRET_TEXT,
+    type: CredentialType.SECRET_TEXT,
     secret_text: auth,
   });
 }

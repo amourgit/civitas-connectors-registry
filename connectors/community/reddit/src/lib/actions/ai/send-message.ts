@@ -12,7 +12,7 @@ export const redditSendMessage = createAction({
   description: 'Sends a private message to a Reddit user or a subreddit\'s moderators.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a new private message to a user, or to a subreddit\'s moderators when To is "/r/<subreddit>". To reply within an existing conversation, use Create Comment with the message\'s t4_ fullname. Reddit does not return the new message id; find it with List Messages (folder = sent). Not idempotent. Needs the `privatemessages` scope: older connections must reconnect.',
     idempotent: false,

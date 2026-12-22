@@ -11,7 +11,7 @@ export const updateCustomerAction = createAction({
   description: 'Update fields on an existing Sage Intacct customer. Empty fields are left unchanged.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing Sage Intacct customer with PATCH, sending only the fields you fill; empty fields keep their current values. customer_key is the customer record key (from Find Customer or the New Customer trigger), not the customer ID. Fields: name, status ("active" or "inactive") and the default contact fields (print_as, company_name, first_name, last_name, email, phone, address). Returns the saved customer. Idempotent: repeating the same update leaves the same values.',
     idempotent: true,

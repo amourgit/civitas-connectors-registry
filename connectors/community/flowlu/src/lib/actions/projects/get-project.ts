@@ -11,7 +11,7 @@ export const getProjectAction = createAction({
   displayName: 'Get Project',
   description: 'Gets a project by ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Flowlu project (name, manager, customer, dates, priority, archive state, planned revenue/expenses) by its numeric project_id. Use to read a project before updating it; use flowlu_find_projects to look projects up by name. Fails if it does not exist. Read-only and idempotent.',
     idempotent: true,

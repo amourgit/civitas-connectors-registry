@@ -20,7 +20,7 @@ export const renderTemplateAction = createAction({
 	description: 'Renders a template as an image, PDF or MP4 and returns the file URL.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Renders a Robolly template with the given element values and returns the rendered file URL. Get the template ID from List Templates and the modification keys from List Template Elements. Each call uses render credits.',
 		idempotent: false,

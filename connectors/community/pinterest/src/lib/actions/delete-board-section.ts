@@ -12,7 +12,7 @@ export const deleteBoardSection = createAction({
   displayName: 'Delete Board Section',
   description: 'Delete a section from a board.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a section from a board. The Pins that were in the section stay on the board and become unsectioned, so this removes the grouping rather than the content; use Delete Board to remove the Pins as well. Requires both the board id and the section id, and deleting an already-deleted section errors rather than succeeding, so it is not idempotent.',
     idempotent: false,

@@ -15,7 +15,7 @@ export const distinctValuesAction = createAction({
   description: 'Get the distinct values of a field across matching documents.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the unique values of one field across the documents that match a filter; array fields contribute each element, an explicit null counts as a value, and documents without the field are skipped. Use it to discover categories, statuses or other enumerations in a collection. Returns at most the limit (default 100, max 1000).',
     idempotent: true,
   },

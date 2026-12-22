@@ -11,7 +11,7 @@ export const aiDeleteChange = createAction({
   audience: 'ai',
   classification: 'DESTRUCTIVE',
   outputSchema: freshserviceSchemas.deleted,
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Freshservice change request by numeric change id (from List Changes). Cannot be undone. Not idempotent — a repeat call on an already-deleted change returns a 404 error.',
     idempotent: false,

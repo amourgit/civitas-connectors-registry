@@ -10,7 +10,7 @@ export const googleDriveCreateNewFolder = createAction({
   classification: 'WRITE',
   description: 'Create an empty folder in Google Drive.',
   audience: 'human',
-  aiMetadata: { description: 'Creates a new empty folder in Google Drive, optionally nested under a parent folder. Use to set up a destination before uploading or moving files. Not idempotent: each call creates a distinct folder even with the same name (Drive permits duplicate folder names).', idempotent: false },
+  usageHints: { description: 'Creates a new empty folder in Google Drive, optionally nested under a parent folder. Use to set up a destination before uploading or moving files. Not idempotent: each call creates a distinct folder even with the same name (Drive permits duplicate folder names).', idempotent: false },
   displayName: 'Create Folder',
   props: {
     folderName: Property.ShortText({

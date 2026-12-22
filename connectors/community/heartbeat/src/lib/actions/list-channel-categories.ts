@@ -11,7 +11,7 @@ export const listChannelCategoriesAction = createAction({
   displayName: 'List Channel Categories',
   description: 'Lists the channel categories in the sidebar.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every channel category (sidebar section) with ID and name. Use to get the category ID that Create Channel requires. Read-only and idempotent.',
     idempotent: true,
   },

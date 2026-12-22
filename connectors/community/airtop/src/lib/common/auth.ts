@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { airtopApiCall } from './client';
 
-export const airtopAuth = PieceAuth.SecretText({
+export const airtopAuth = ConnectorAuth.SecretText({
 	displayName: 'API Key',
 	description: `
 		Enter your Airtop API key. You can get your API key from the [Airtop Dashboard](https://portal.airtop.ai/api-keys).

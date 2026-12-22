@@ -11,7 +11,7 @@ export const outlookCreateReplyDraftAction = createAction({
 	displayName: 'Create Reply Draft',
 	description: 'Creates an unsent reply draft for a message.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an unsent draft reply to the sender of an existing message and returns the draft message ID. Use this when the reply needs editing, extra attachments or review before it goes out; use Reply to Message to send in one step, and Send Draft to dispatch the draft afterwards. Not idempotent: each call creates another draft.',
 		idempotent: false,

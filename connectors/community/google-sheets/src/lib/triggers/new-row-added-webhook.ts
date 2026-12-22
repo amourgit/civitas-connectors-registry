@@ -81,7 +81,7 @@ export const newRowAddedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Row Added',
 	description: 'Triggers when a new row is added to the bottom of a worksheet.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires for rows appended below the last row it has already seen in the selected worksheet, emitting one event per new row with its column values. Inserting rows above the bottom, sorting, deleting rows and editing existing rows do not fire this. Delivery may lag up to a few minutes due to Google notification delays.',
 	},
@@ -103,7 +103,7 @@ export const newRowAddedTrigger = createTrigger({
 		const identity = { spreadsheetId, sheetId, triggerColumn: NO_TRIGGER_COLUMN };
 		await getWorkSheetName(context.auth, spreadsheetId, sheetId);
 		const keepSnapshot =
-			context.isRepublish === true &&
+			context.isResubscribe === true &&
 			!isNil(await rowSnapshot.loadSnapshot({ store: context.store, key: SNAPSHOT_STORE_KEY, identity }));
 		if (!keepSnapshot) {
 			const { grid, readAt } = await rowRun.readRows({ auth: context.auth, spreadsheetId, sheetId });

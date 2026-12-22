@@ -17,7 +17,7 @@ export const shopifyAiUpdateScriptTag = createAction({
   displayName: 'Update Script Tag',
   description: 'Change the script URL or cache flag of a script tag.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the src URL and/or the cache flag of one script tag and returns it; what you leave empty keeps its value. A new src makes every storefront page load a different script, so only use a URL the merchant explicitly asked for and trusts. The display scope is not changed. Repeating the same update leaves the same state. Needs the write_script_tags access scope. Shopify no longer lets many apps create or update script tags: if it answers "This app can\'t create or update script tags", do not retry; a theme app extension is needed instead.',
     idempotent: true,

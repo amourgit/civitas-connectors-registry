@@ -12,7 +12,7 @@ export const updatePageAction = createAction({
 	displayName: 'Update Page',
 	description: 'Updates the title, body, or status of an existing page.',
 	audience: 'human',
-	aiMetadata: { description: 'Updates an existing Confluence page identified by page ID, changing its title, body, and/or status; blank title or body fields keep the current values. Reads the current version first and bumps the version number on save. Use to edit a known page. Not strictly idempotent: each call increments the page version even when content is unchanged.', idempotent: false },
+	usageHints: { description: 'Updates an existing Confluence page identified by page ID, changing its title, body, and/or status; blank title or body fields keep the current values. Reads the current version first and bumps the version number on save. Use to edit a known page. Not strictly idempotent: each call increments the page version even when content is unchanged.', idempotent: false },
 	propertyGroups: [
 		{ key: 'page', display: 'section', label: 'Page', icon: 'file', props: ['spaceId', 'pageId'] },
 		{ key: 'changes', display: 'section', label: 'Changes', icon: 'type', props: ['keepNote', 'title', 'bodyFormat', 'body', 'status'] },

@@ -11,7 +11,7 @@ export const listTablesAction = createAction({
   description: 'List tables across all connected databases.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tables Metabase knows about across all databases, with ids, schemas and database ids, optionally matching a name. Metabase returns the whole list in one call; use List Schema Tables to narrow by schema.',
     idempotent: true,

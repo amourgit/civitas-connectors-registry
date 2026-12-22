@@ -14,7 +14,7 @@ export const raindropGetCollectionAction = createAction({
   description: 'Gets a single collection by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one collection by ID with its title, bookmark count, cover, view, visibility, access level and parent. Get the ID from List Collections or List Child Collections.',
     idempotent: true,

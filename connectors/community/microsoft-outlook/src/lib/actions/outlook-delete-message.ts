@@ -11,7 +11,7 @@ export const outlookDeleteMessageAction = createAction({
 	displayName: 'Delete Message (to Deleted Items)',
 	description: 'Moves a message to the Deleted Items folder.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes one message by moving it to Deleted Items, where it stays recoverable. This is the safe delete to prefer; Permanently Delete Message is unrecoverable. Not idempotent: repeating the call with the same ID fails once the message has moved.',
 		idempotent: false,

@@ -13,7 +13,7 @@ export const listTemplateElementsAction = createAction({
 	description: "Lists a template's elements and the modifications each one accepts.",
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Returns a template's element names with their types, the detailed modification keys each element accepts (e.g. title.textColor) and the value catalog for them. Call it before Render Template or Create Hidden Render Link to know which modification keys to send.",
 		idempotent: true,

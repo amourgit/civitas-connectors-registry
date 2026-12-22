@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { httpClient, HttpError, HttpMethod } from '@civitas/connector-common';
 import { createMockActionContext } from '@civitas/connector-sdk';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { dittofeedAuth } from '../src/lib/auth';
 import { trackAction } from '../src/lib/actions/track';
 import { screenAction } from '../src/lib/actions/screen';
@@ -126,7 +126,7 @@ describe('admin actions', () => {
 type AuthProps = { apiKey: string; baseUrl: string; adminApiKey?: string; workspaceId?: string };
 
 function withAuth<T extends object>({ context, props }: { context: T; props: AuthProps }) {
-  return { ...context, auth: { type: AppConnectionType.CUSTOM_AUTH as const, props } };
+  return { ...context, auth: { type: CredentialType.CUSTOM_AUTH as const, props } };
 }
 
 function lastRequest(spy: ReturnType<typeof mockSend>) {
@@ -313,7 +313,7 @@ describe('admin actions: request shape', () => {
   });
 
   it('flags: delete_user is destructive + idempotent, list actions are read/search', () => {
-    expect(deleteUserAction.aiMetadata?.idempotent).toBe(true);
+    expect(deleteUserAction.usageHints?.idempotent).toBe(true);
     expect(listSegmentsAction.classification).toBe('SEARCH');
     expect(listSubscriptionGroupsAction.classification).toBe('SEARCH');
     expect(listDeliveriesAction.classification).toBe('SEARCH');

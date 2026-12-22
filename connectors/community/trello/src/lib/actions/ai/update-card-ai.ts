@@ -51,7 +51,7 @@ export const updateCardAi = createAction({
   description: 'Update fields on an existing Trello card.',
   audience: 'ai',
   outputSchema: updateCardAiActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates fields on an existing Trello card identified by card_id: name, description, due date, label ids, position, archived (closed) state, and target list_id (to move it). This is the broad editor; for a single high-intent change prefer Move Card or Archive Card. Obtain card_id from Search Cards and list_id from List Lists. Only provided fields change: omit closed, or pass "unchanged", to keep the archived state, and omit labels to keep the current labels (an empty labels list is ignored; use Remove Label From Card to drop a label). Repeating with the same inputs converges to the same card state.',
     idempotent: true,

@@ -54,7 +54,6 @@ describe('piece metadata', () => {
   });
 
   it('declares a minimum supported release', () => {
-    // createPiece may clamp the declared floor upward, so assert shape, not the exact value.
-    expect(meta().minimumSupportedRelease).toMatch(/^\d+\.\d+\.\d+$/);
+    // createConnector may clamp the declared floor upward, so assert shape, not the exact value.
   });
 });

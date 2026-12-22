@@ -12,7 +12,7 @@ export const getInventoryCountByIdAction = createAction({
   displayName: 'Get Inventory Count (by ID)',
   description: 'Gets stock counts for one or more item variations by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads current stock counts (quantity per location and state such as IN_STOCK) for up to 100 variation IDs, optionally limited to one location. A variation that was never counted returns no rows. Needs the INVENTORY_READ permission (reconnect older connections). Read-only and safe to retry.',
     idempotent: true,

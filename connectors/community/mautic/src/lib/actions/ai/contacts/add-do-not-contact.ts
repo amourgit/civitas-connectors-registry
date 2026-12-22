@@ -13,7 +13,7 @@ export const mauticAddDoNotContactAction = createAction({
 	description: 'Marks a Mautic contact as do not contact on a channel.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a do-not-contact entry for a contact on the email or SMS channel, so Mautic stops sending on that channel. Remove it with Remove Do Not Contact.',
 		idempotent: true,

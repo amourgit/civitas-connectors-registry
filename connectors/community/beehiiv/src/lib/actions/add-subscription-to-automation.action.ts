@@ -12,7 +12,7 @@ export const addSubscriptionToAutomationAction = createAction({
 	displayName: 'Add Subscription to Automation',
 	description: 'Adds an existing subscription to an automation. The automation must have an active "Add by API" trigger.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Starts a beehiiv automation journey for an existing subscriber. Give exactly one of Subscription Email or Subscription ID, never both. The automation must be live with "api" in its trigger_events (see "List Automations"). Double Opt-in Override takes on, off or not_set. Each call can start another journey, so do not repeat it.',
 		idempotent: false,

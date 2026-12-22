@@ -6,10 +6,10 @@ import {
     HttpRequest,
     HttpHeaders,
 } from '@civitas/connector-common';
-import { PiecePropValueSchema } from '@civitas/connector-sdk';
+import { ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { oracleFusionCloudErpAuth } from '../auth';
 
-type OracleAuthValue = PiecePropValueSchema<typeof oracleFusionCloudErpAuth>;
+type OracleAuthValue = ConnectorPropValueSchema<typeof oracleFusionCloudErpAuth>;
 
 interface OracleAPIResponse<T> {
     items: T[];

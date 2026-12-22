@@ -22,7 +22,7 @@ export const findTransactions = createAction({
   description:
     'Finds transactions in a date range, optionally filtered by account, payee, category, amount or text.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds transactions between start_date and end_date (YYYY-MM-DD, inclusive; end defaults to no limit), newest first. Optional filters: account_id, payee_id, category_id, min/max amount (decimal currency units, negative = expense) and search text matched against notes, payee name and imported payee. Split transactions come back once with their splits under subtransactions; filters match the parent row. Returns up to limit (default 100, max 500) with truncated=true when more matched. Each transaction has amount (integer cents) and amount_decimal. Read-only and idempotent.',
     idempotent: true,

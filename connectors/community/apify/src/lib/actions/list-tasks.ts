@@ -11,7 +11,7 @@ export const apifyListTasks = createAction({
   description: 'Lists the saved Actor tasks in the authenticated account.',
   audience: 'ai',
   outputSchema: listTasksActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'List the account\'s saved Actor tasks (id, name, actId) so you can resolve a task ID without a dropdown. Use this to find the task to run with Run Task or inspect with Get Task / Get Task Input. Read-only and idempotent.',
     idempotent: true,

@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { getCurrentMemberAction, getNetworkAction } from './lib/actions/ai/account';
 import {
   assignBadgeToMemberAction,
@@ -55,14 +55,13 @@ import { newMemberTrigger } from './lib/triggers/new-member';
 import { newPostTrigger } from './lib/triggers/new-post';
 import { newReplyTrigger } from './lib/triggers/new-reply';
 
-export const bettermode = createPiece({
+export const bettermode = createConnector({
   displayName: 'Bettermode',
   description:
     'Feature-rich engagement platform. Browse beautifully designed templates, each flexible for precise customization to your needs.',
   auth: bettermodeAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/bettermode.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ['joeworkman', 'kishanprmr', 'MoShizzle', 'abuaboud'],
   actions: [
     createDiscussionAction,

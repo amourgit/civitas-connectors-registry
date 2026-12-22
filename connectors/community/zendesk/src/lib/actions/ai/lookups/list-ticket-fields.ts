@@ -13,7 +13,7 @@ export const zendeskListTicketFields = createAction({
   description: 'List system and custom ticket fields.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists ticket fields with their IDs, types and dropdown option values. Use the IDs and option values in Custom Fields on Create Ticket and Update Ticket.',
     idempotent: true,

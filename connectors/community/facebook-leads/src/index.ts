@@ -1,20 +1,19 @@
 import crypto from 'node:crypto';
 
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 
 import { facebookLeadsAiActions } from './lib/actions/ai';
 import { facebookLeadsAuth } from './lib/auth';
 import { facebookLeadsClient } from './lib/common/client';
 import { newLeadTrigger } from './lib/triggers/new-lead';
 
-export const facebookLeads = createPiece({
+export const facebookLeads = createConnector({
 	displayName: 'Facebook Leads',
 	description: 'Capture leads from Facebook',
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/facebook.png',
 	authors: ['kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'AbdulTheActivePiecer'],
-	categories: [PieceCategory.MARKETING],
+	categories: [ConnectorCategory.MARKETING],
 	auth: facebookLeadsAuth,
 	actions: [
 		...facebookLeadsAiActions,

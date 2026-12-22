@@ -11,7 +11,7 @@ export const deleteAnswerInVotingAction = createAction({
   description: 'Deletes an answer option from a voting.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one answer option from an answer-type Podio voting. The answer id comes from Get Voting or Get App Votings.',
     idempotent: false,

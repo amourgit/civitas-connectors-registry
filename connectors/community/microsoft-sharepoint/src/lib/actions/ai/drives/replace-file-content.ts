@@ -14,7 +14,7 @@ export const replaceFileContentAction = createAction({
   description: 'Overwrites the content of an existing file in a document library.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Overwrites the content of an existing file, keeping its ID, name and sharing links; files over 4 MB are sent through an upload session. Use Upload File to add a new file by folder and name. List Folder Children, Find File and Search return item IDs.',
     idempotent: false,

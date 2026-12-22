@@ -14,7 +14,7 @@ export const twilioNewIncomingSms = createTrigger({
   classification: 'READ',
   displayName: 'New Incoming SMS',
   description: 'Triggers when the selected Twilio number receives an SMS.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an inbound SMS message is received on the specified Twilio phone number. Each event represents one incoming text message with its sender, body, and metadata.',
   },
   props: {
@@ -53,7 +53,7 @@ export const twilioNewIncomingSms = createTrigger({
   // Twilio API only allows one webhook per phone number, so we need to poll
   type: TriggerStrategy.POLLING,
   async onEnable(context) {
-    if (context.isRepublish && !isNil(await context.store.get('_new_incoming_sms_trigger'))) {
+    if (context.isResubscribe && !isNil(await context.store.get('_new_incoming_sms_trigger'))) {
       return;
     }
     const { phone_number } = context.propsValue;
@@ -73,7 +73,7 @@ export const twilioNewIncomingSms = createTrigger({
     });
   },
   async onDisable(context) {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       return;
     }
     await context.store.put('_new_incoming_sms_trigger', null);

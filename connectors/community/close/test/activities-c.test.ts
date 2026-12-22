@@ -26,13 +26,13 @@ describe('metadata', () => {
   it.each([createNote, updateNote, logCall, logEmail, sendSms, listActivities, getActivity, deleteActivity])('$name is ai with schema', (a) => {
     expect(a.audience).toBe('ai');
     expect(a.outputSchema).toBeDefined();
-    expect(a.aiMetadata?.description).toBeTruthy();
+    expect(a.usageHints?.description).toBeTruthy();
   });
   it('classifies by side effect', () => {
     expect(deleteActivity.classification).toBe('DESTRUCTIVE');
     expect(listActivities.classification).toBe('SEARCH');
     expect(sendSms.classification).toBe('WRITE');
-    expect(sendSms.aiMetadata?.description).toMatch(/real SMS/);
+    expect(sendSms.usageHints?.description).toMatch(/real SMS/);
   });
 });
 

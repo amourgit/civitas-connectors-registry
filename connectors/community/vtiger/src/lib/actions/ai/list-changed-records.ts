@@ -37,7 +37,7 @@ export const listChangedRecordsAction = createAction({
   description: 'Lists record IDs created, updated or deleted in a module since a point in time.',
   classification: 'SEARCH',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the IDs of records in one module that changed or were deleted since a timestamp, using the Vtiger sync API. When more is true, call again with lastModifiedTime as Modified Since to continue. Fetch full records with Get Record by ID.',
     idempotent: true,

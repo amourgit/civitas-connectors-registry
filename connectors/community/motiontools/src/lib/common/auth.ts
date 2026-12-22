@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const motiontoolsAuth = PieceAuth.SecretText({
+export const motiontoolsAuth = ConnectorAuth.SecretText({
   displayName: 'Motiontools API Key',
   description:
     'API Key for authenticating with Motiontools. Refer https://help.motiontools.io/en/articles/10476909-create-an-api-key',

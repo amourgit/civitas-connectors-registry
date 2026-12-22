@@ -8,7 +8,7 @@ export const convertToPdfAction = createAction({
   displayName: 'Convert File to PDF',
   description: 'Converts a Word, Excel, PowerPoint, or image file to PDF format.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Converts a single office or image file (DOCX/DOC, XLSX/XLS, PPTX/PPT, PNG/JPG/GIF/BMP/TIFF) into a PDF via the PDF4me API. Use when an agent needs a non-PDF document rendered as PDF; the input file is required. A pure conversion that is idempotent — the same input always yields the same PDF with no stored side effect.',
     idempotent: true,
   },

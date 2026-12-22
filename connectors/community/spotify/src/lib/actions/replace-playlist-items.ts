@@ -9,7 +9,7 @@ export default createAction({
   displayName: 'Replace Playlist Items',
   description: 'Replaces everything in a playlist with the given tracks or episodes, or empties it',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Overwrites the whole contents of a playlist with the given track/episode URIs (the old items are removed), or empties it when clear_all is true and no items are given. The first 100 items replace the playlist, the rest are appended in batches of 100. To add without removing, use Add items to playlist. Idempotent when it completes: the same list always gives the same playlist.",
     idempotent: true,
   },

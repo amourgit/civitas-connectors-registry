@@ -13,7 +13,7 @@ export const listContactsAction = createAction({
 	description: 'Lists or searches the customer contacts of a Zoho Invoice organization.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists customer contacts with contact_id, name, company, email and outstanding amounts, one page at a time. Filter by status, name, company, email or phone, or search by name and notes. Use it to find the contact_id other actions need.',
 		idempotent: true,

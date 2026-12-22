@@ -15,7 +15,7 @@ export const outlookCalendarUpdateEventExtensionAction = createAction({
   description: 'Changes or adds custom data in an open extension on an event.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an open extension on an event: each given property is changed or added, and properties not given keep their values; null values are not accepted, so a property cannot be removed. If the event has no extension with that name, one is created. The extension name comes from Create Event Extension.',
     idempotent: true,

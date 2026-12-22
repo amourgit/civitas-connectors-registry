@@ -12,7 +12,7 @@ const listBrandAds = createAction({
   displayName: 'List Brand Ads',
   description: 'List ads for one or more Foreplay brand IDs.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists ads of one or more brands by Foreplay brand ID (id field from Search Brands or Find Brands by Domain), with optional filters. Costs 1 credit per ad returned (default limit 10, max 250). If empty because the brand is not indexed yet, call again with collectIfEmpty true (waits up to ~30 s). When hasMore is true call again with cursor set to nextCursor.',
     idempotent: true,
   },

@@ -1,8 +1,8 @@
 import {
   TriggerStrategy,
   createTrigger,
-  PiecePropValueSchema,
-  AppConnectionValueForAuthProperty,
+  ConnectorPropValueSchema,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { quickbooksAuth } from '../lib/auth';
 import {
@@ -15,7 +15,7 @@ import dayjs from 'dayjs';
 import { QuickbooksInvoice } from '../lib/types';
 
 const polling: Polling<
- AppConnectionValueForAuthProperty<typeof quickbooksAuth>,
+ CredentialValueForAuthProperty<typeof quickbooksAuth>,
   Record<string, unknown>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -54,7 +54,7 @@ export const newInvoice = createTrigger({
   classification: 'READ',
   displayName: 'New Invoice',
   description: 'Triggers when a new invoice is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new invoice is created in the connected QuickBooks company, emitting the newly created invoice record. Use to react to billing being issued to a customer.',
   },
   props: {},

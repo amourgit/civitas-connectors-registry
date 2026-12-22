@@ -13,7 +13,7 @@ export const deleteCardPublicLinkAction = createAction({
   description: 'Turn off the public link of a saved question.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Disables a question's public link so it no longer opens without login. A new link from Create Card Public Link gets a different UUID. Needs an admin key.",
     idempotent: false,

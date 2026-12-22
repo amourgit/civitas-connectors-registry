@@ -5,7 +5,7 @@ export const taskCompletedTrigger = createPipelineWebhookTrigger({
   name: 'task_completed',
   displayName: 'Task Completed',
   description: 'Triggers when a task on a box in the selected pipeline is marked complete.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a task on a box in the selected pipeline is marked complete, representing a to-do item being finished on a CRM record.',
   },

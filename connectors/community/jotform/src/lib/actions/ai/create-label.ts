@@ -12,7 +12,7 @@ export const createLabel = createAction({
   displayName: 'Create Label',
   description: 'Create a new label.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new label with a name, optional color and optional parent label. Returns the new label ID. Not idempotent — each call creates a new label.',
     idempotent: false,

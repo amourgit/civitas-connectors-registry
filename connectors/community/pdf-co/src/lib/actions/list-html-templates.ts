@@ -11,7 +11,7 @@ export const listHtmlTemplates = createAction({
 	description: 'List the HTML-to-PDF templates on your PDF.co account.',
 	audience: 'both',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every HTML-to-PDF template (built-in system ones and your own) with ID, title, type and sample JSON data. Use to find the template ID for Create PDF from HTML Template. Costs 2 credits per call. Read-only and idempotent.',
 		idempotent: true,

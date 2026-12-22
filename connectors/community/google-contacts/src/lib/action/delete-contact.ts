@@ -11,7 +11,7 @@ export const googleContactsDeleteContactAction = createAction({
   displayName: 'Delete Contact',
   description: 'Permanently delete a contact by its resource name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one Google Contacts person by its opaque resourceName (people/{id}). Irreversible — the People API has no trash, so confirm the contact with Get Contact or List Contacts first; use Batch Delete Contacts for many at once. Not idempotent: a repeat call fails because the contact is already gone.',
     idempotent: false,

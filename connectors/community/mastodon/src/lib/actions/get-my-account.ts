@@ -11,7 +11,7 @@ export const getMyAccount = createAction({
   displayName: 'Get My Account',
   description: 'Get the profile of the connected account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the connected account\'s own profile, including its ID, username, counts and default posting settings. Call it first to learn the account ID for actions like List Account Statuses. Read-only and safe to retry.',
     idempotent: true,

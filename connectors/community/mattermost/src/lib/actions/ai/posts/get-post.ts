@@ -14,7 +14,7 @@ export const getPostAction = createAction({
   description: 'Gets a single post by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one post with its message, author, channel, thread root and metadata. Use Get Post Thread for the whole conversation around it.',
     idempotent: true,

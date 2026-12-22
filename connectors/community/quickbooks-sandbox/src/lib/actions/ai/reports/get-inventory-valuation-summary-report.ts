@@ -12,7 +12,7 @@ export const getInventoryValuationSummaryReportAction = createAction({
 	description: 'Runs the Inventory Valuation Summary report.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs the Inventory Valuation Summary report: quantity on hand, value and average cost of each inventory item as of a date. Needs QuickBooks Online Plus or Advanced (US) with inventory tracking on. Returns QuickBooks\' report body: Header, Columns and nested Rows.',
 		idempotent: true,

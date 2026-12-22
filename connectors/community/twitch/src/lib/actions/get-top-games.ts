@@ -9,7 +9,7 @@ export const getTopGames = createAction({
   description: 'List the categories (games) with the most viewers right now.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List Twitch categories (games) ordered by current viewer count, most watched first. Returns games[] with id, name, box_art_url (a {width}x{height} template) and igdb_id, plus count and next_cursor (null when there are no more).',
     idempotent: true,

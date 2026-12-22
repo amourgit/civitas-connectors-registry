@@ -15,7 +15,7 @@ export const postImageStatusAction = createAction({
   displayName: 'Post an Image Status',
   description: 'Post an image WhatsApp Status (story) with an optional caption.',
   audience: 'both',
-  aiMetadata: { description: 'Posts an image WhatsApp Status update visible to your contacts for 24 hours, with an optional caption. This broadcasts to your status feed, not to a specific recipient; the post completes asynchronously. Takes either a directly downloadable image URL or a file from a previous step. Not idempotent: each call posts another status.', idempotent: false },
+  usageHints: { description: 'Posts an image WhatsApp Status update visible to your contacts for 24 hours, with an optional caption. This broadcasts to your status feed, not to a specific recipient; the post completes asynchronously. Takes either a directly downloadable image URL or a file from a previous step. Not idempotent: each call posts another status.', idempotent: false },
   outputSchema: sendMessageResultOutputSchema,
   props: {
     session: whatsscaleProps.session,

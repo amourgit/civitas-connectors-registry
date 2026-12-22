@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { convertkitAuth } from './lib/auth';
 import { assertKitUrl } from './lib/common/custom-api-guard';
@@ -91,7 +91,7 @@ import { kitDeleteCustomField } from './lib/actions/ai/delete-custom-field';
 import { kitCreateWebhook } from './lib/actions/ai/create-webhook';
 import { kitDeleteWebhook } from './lib/actions/ai/delete-webhook';
 import { kitListWebhooks } from './lib/actions/ai/list-webhooks';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import {
   addTag,
   formSubscribed,
@@ -107,14 +107,13 @@ import {
   subscriberUnsubscribed,
 } from './lib/triggers';
 
-export const convertkit = createPiece({
+export const convertkit = createConnector({
   displayName: 'ConvertKit',
   description: 'Email marketing for creators',
 
   auth: convertkitAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/convertkit.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ["Gunther-Schulz","kishanprmr","abuaboud"],
   actions: [
     getSubscriberById,

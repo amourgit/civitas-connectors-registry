@@ -114,7 +114,7 @@ export const generateAltTextAction = createAction({
   displayName: 'Generate Image Alt Text',
   description: 'Generates alt text for an image file or image URL. Uses one credit per call.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Generates accessibility or SEO alt text for one image with AltTextify and stores it as a new image record. Provide exactly one of image (a file) or image_url (a public JPEG, PNG, GIF, WEBP or BMP URL, at least 50x50 px, at most 15 MB). Optional: lang (ISO 639-1, e.g. "fr"), max_chars, keywords and negative_keywords (English, 1-2 are used), start_with/end_with text, domain_context, and e-commerce product details. Every call consumes one credit and creates a new record, so retries are not safe. Returns asset_id (the stored record ID, usable with Get Alt Text and Delete Image), job_id and alt_text; asset_id input is currently ignored by AltTextify.',
     idempotent: false,

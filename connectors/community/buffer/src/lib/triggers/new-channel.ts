@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -13,7 +13,7 @@ import { bufferProps, bufferFetch, Channel } from '../common/props';
 import { channelTriggerOutputSchema } from '../common/output-schemas';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof bufferAuth>,
+  CredentialValueForAuthProperty<typeof bufferAuth>,
   { organizationId: string }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -37,7 +37,7 @@ export const newChannel = createTrigger({
   classification: 'READ',
   displayName: 'New Channel',
   description: 'Triggers when a new channel is connected to your Buffer organization. Each check uses one Buffer API request, which counts against your plan limit (Free: 600 a day).',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new social media channel (e.g. a Facebook page, Instagram or X account) is connected to the selected Buffer organization, representing the newly linked channel.',
   },

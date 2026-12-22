@@ -13,7 +13,7 @@ export const runWatchNow = createAction({
   displayName: 'Run Watch Check Now',
   description: 'Queue an immediate check of a website change watch, outside its schedule.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Queues an immediate check of one Rendex watch outside its schedule and returns the queued run id; the check finishes in the background, so read its result later with List Watch Runs. Fails with WATCH_PAUSED when the watch is paused (resume it with Update Watch). Each call spends one Rendex credit and queues another check.',
     idempotent: false,

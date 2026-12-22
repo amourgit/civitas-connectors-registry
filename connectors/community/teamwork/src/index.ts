@@ -1,5 +1,5 @@
 
-import { createPiece } from "@civitas/connector-sdk";
+import { createConnector } from "@civitas/connector-sdk";
 import { teamworkAuth } from "./lib/common/auth";
 import { createProject } from "./lib/actions/create-project";
 import { createTaskList } from "./lib/actions/create-task-list";
@@ -26,16 +26,15 @@ import { newMessage } from "./lib/triggers/new-message";
 import { newFile } from "./lib/triggers/new-file";
 import { newExpense } from "./lib/triggers/new-expense";
 import { newInvoice } from "./lib/triggers/new-invoice";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-  export const teamwork = createPiece({
+  export const teamwork = createConnector({
       displayName: "Teamwork",
       description: "Teamwork is a work and project management tool that helps teams improve collaboration, visibility, and accountability.",
       auth: teamworkAuth,
-      minimumSupportedRelease: '0.36.1',
       logoUrl: "https://cdn.activepieces.com/pieces/teamwork.png",
       authors: ['sparkybug', 'onyedikachi-david'],
-      categories: [PieceCategory.PRODUCTIVITY],
+      categories: [ConnectorCategory.PRODUCTIVITY],
       actions: [
         createProject,
         createTaskList,

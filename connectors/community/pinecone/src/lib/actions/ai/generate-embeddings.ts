@@ -13,7 +13,7 @@ export const pineconeGenerateEmbeddingsAction = createAction({
 	description: 'Turns text into vectors with a Pinecone-hosted embedding model.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Embeds up to 96 texts with a hosted model (from List Models) and returns one vector per input, in order. Most models (e.g. llama-text-embed-v2, multilingual-e5-large) require Input Type. Use the vectors with Upsert Vectors or Query Vectors on an index of the same dimension.',
 		idempotent: true,

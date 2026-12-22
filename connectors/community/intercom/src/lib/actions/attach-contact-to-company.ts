@@ -12,7 +12,7 @@ export const attachContactToCompanyAction = createAction({
 	displayName: 'Attach Contact to Company',
 	description: 'Links a contact to a company.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Links a contact to a company, both by Intercom ID (use Get Company to turn your own Company ID into the Intercom ID). A contact can belong to several companies; attaching an existing link leaves the same state, so it is safe to retry.',
 		idempotent: true,

@@ -10,7 +10,7 @@ export const listPhoneNumbers = createAction({
   displayName: 'List Phone Numbers',
   description: 'List all phone numbers linked to your account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the phone numbers already owned by / linked to the account. Use to discover which numbers are available to send from or assign; to find new numbers to buy use Search Available Phone Numbers instead. Read-only and idempotent.',
     idempotent: true,

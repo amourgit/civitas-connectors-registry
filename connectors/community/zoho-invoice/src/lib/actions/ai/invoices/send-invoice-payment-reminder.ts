@@ -14,7 +14,7 @@ export const sendInvoicePaymentReminderAction = createAction({
 	description: 'Emails a payment reminder for an unpaid invoice.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a real payment reminder email for one open or overdue invoice. Use Get Invoice Payment Reminder Content for the default text, and Send Bulk Invoice Reminder for several invoices. Use List Invoices to find the ID. Not idempotent: each call sends another email.',
 		idempotent: false,

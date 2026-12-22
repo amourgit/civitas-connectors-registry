@@ -11,7 +11,7 @@ export const validateVatWithCountryCodeAction = createAction({
     displayName: 'Validate vat with Countrycode and plain ID',
     description: 'Check an EU VAT number against VIES, with the country and the number given separately.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Validate an EU VAT number against the VIES service when the country code and the number part are separate values, and return the registered company name and address when available. Use "Checks validity of a VAT ID" when you have the full ID with its country prefix. Read-only and safe to retry.',
         idempotent: true,

@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { EmailitApiError, emailitClient } from './common/client';
 
-export const emailitAuth = PieceAuth.SecretText({
+export const emailitAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description:
     'Get your API key from your [Emailit Workspace Settings](https://app.emailit.com/settings/api-keys). A **Full Access** key works with every action. A **Sending Only** key can send, reschedule, cancel, retry and forward emails, but not read emails or manage domains, audiences, contacts or suppressions.',

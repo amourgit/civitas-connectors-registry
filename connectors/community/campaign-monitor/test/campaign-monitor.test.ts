@@ -142,7 +142,7 @@ describe('New Campaign Sent trigger', () => {
     campaigns.push(...makeCampaigns({ from: 4, to: 4 }));
 
     await newCampaignSentTrigger.onDisable(context);
-    await newCampaignSentTrigger.onEnable({ ...context, isRepublish: true });
+    await newCampaignSentTrigger.onEnable({ ...context, isResubscribe: true });
     const emitted = await newCampaignSentTrigger.run(context);
 
     expect(emitted.map((campaign) => campaign.CampaignID)).toEqual(['c4']);
@@ -150,7 +150,7 @@ describe('New Campaign Sent trigger', () => {
 
   it('re-seeds on republish when nothing is stored yet', async () => {
     const context = createContext();
-    await newCampaignSentTrigger.onEnable({ ...context, isRepublish: true });
+    await newCampaignSentTrigger.onEnable({ ...context, isResubscribe: true });
     expect(await context.store.get(STORE_KEY)).toEqual(['c3', 'c2', 'c1']);
   });
 });
@@ -168,7 +168,7 @@ function createContext() {
   return {
     auth: { secret_text: 'key', type: 'SECRET_TEXT' },
     propsValue: { clientId: 'client-1' },
-    isRepublish: false,
+    isResubscribe: false,
     store: {
       async get(key: string) {
         return data.get(key) ?? null;

@@ -1,9 +1,9 @@
-import { AppConnectionValueForAuthProperty } from "@civitas/connector-sdk";
+import { CredentialValueForAuthProperty } from "@civitas/connector-sdk";
 import { timelinesAiAuth } from ".";
 
 // Base Interfaces
 export interface AuthenticationParams {
-  apiKey: AppConnectionValueForAuthProperty<typeof timelinesAiAuth>;
+  apiKey: CredentialValueForAuthProperty<typeof timelinesAiAuth>;
 }
 
 export interface BaseStatusResponse {

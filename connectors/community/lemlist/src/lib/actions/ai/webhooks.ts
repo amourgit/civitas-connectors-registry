@@ -12,7 +12,7 @@ export const listWebhooksAction = createAction({
   displayName: 'List Webhooks',
   description: 'Lists the webhooks registered on the team.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every webhook registered on the lemlist team (target URL, event type, campaign, disabled flag). A team can hold 200 webhooks, disabled ones included; use this to diagnose a full quota. Read-only.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const unsubscribeByReferenceAction = createAction({
   description: 'Stops following an object such as an item, task, app or workspace.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Unsubscribes the connected user from one Podio object, such as an item, task, status, app or workspace, so they no longer get its notifications; Subscribe follows it again. Use it when you know the object but not the subscription id.',
     idempotent: true,

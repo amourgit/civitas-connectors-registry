@@ -10,7 +10,7 @@ export const getColumnTypeSchemaAction = createAction({
   displayName: 'Get Column Type Schema',
   description: 'Gets the JSON schema of the settings a column type accepts.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Return the JSON Schema (draft-07) describing the settings/defaults a monday.com column type accepts, e.g. status labels or dropdown options. Use before Add Board Column with defaults so the payload is valid. Read-only and safe to retry.',
     idempotent: true,

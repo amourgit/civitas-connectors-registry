@@ -14,7 +14,7 @@ export const getRetentionLabelAction = createAction({
   description: 'Gets the retention label applied to a file or folder.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the Purview retention label on a file or folder, with its retention settings, whether the record is locked, and who applied it when. List Folder Children, Find File or Search return the item ID.',
     idempotent: true,

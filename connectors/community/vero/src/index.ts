@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { veroAuth } from './lib/common/auth';
 import { aliasAUser } from './lib/actions/alias-a-user';
 import { createOrUpdateUser } from './lib/actions/create-or-update-user';
@@ -20,14 +20,13 @@ import { updateUser } from './lib/triggers/update-user';
 import { unsubscribeUser } from './lib/triggers/unsubscribe-user';
 import { resubscribeUserTrigger } from './lib/triggers/resubscribe-user';
 
-export const vero = createPiece({
+export const vero = createConnector({
   displayName: 'Vero',
   auth: veroAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/vero.png',
   description:
     'Vero is an event-based messaging platform. Increase conversions and customer satisfaction by sending more targeted emails.',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   authors: ['sanket-a11y'],
   actions: [
     aliasAUser,

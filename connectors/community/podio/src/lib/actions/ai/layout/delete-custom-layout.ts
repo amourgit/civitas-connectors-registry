@@ -13,7 +13,7 @@ export const deleteCustomLayoutAction = createAction({
   description: 'Removes the custom badge or relationship layout of an app, restoring the default.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes the custom badge or relationship layout of a Podio app and returns the regenerated default layout; the custom one cannot be recovered. The app id comes from List Apps or Get App.',
     idempotent: false,

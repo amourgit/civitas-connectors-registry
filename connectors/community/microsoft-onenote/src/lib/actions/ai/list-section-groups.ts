@@ -16,7 +16,7 @@ export const listSectionGroupsAction = createAction({
   description: 'Lists OneNote section groups.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists OneNote section groups with their IDs, names and parents, one page at a time. Set Notebook ID (from List Notebooks) for one notebook's top-level groups, or Parent Section Group ID for the groups nested in a group; leave both empty for every section group. Set at most one of them.",
     idempotent: true,

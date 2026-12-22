@@ -11,7 +11,7 @@ export const listOrganizations = createAction({
   displayName: 'List Organizations',
   description: 'Get the connected Buffer account, its timezone and its organizations.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the connected Buffer account (name, email, timezone) and every organization it belongs to, with each organization ID, channel count, member count and plan limits. Call it first: every other Buffer tool needs an Organization ID from here, and the timezone helps turn "tomorrow at 9am" into an ISO 8601 time with an offset. If there are several organizations, ask which one is meant. Read-only.',
     idempotent: true,

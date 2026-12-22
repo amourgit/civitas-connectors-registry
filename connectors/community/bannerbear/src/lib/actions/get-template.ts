@@ -11,7 +11,7 @@ export const getTemplateAction = createAction({
   displayName: 'Get Template',
   description: 'Get a template and its layer names.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch one Bannerbear image template by ID, including its layers (name and type). Call this before Create Image from JSON to know which layer names to modify. Read-only.',
     idempotent: true,

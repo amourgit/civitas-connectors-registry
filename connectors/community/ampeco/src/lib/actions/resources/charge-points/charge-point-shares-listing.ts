@@ -16,7 +16,7 @@ export const chargePointSharesListingAction = createAction({
   displayName: 'Resources - Charge Points - Charge Point Shares Listing',
   description: 'Get all Shares of the Charge Point.',
   audience: 'both',
-  aiMetadata: { description: 'List the shares (shared-access grants) for a given charge point. Read-only and idempotent; enable Paginate Results to fetch every page, or leave it off for a single page (up to per_page, max 100). Use to discover a share ID before deleting a specific share.', idempotent: true },
+  usageHints: { description: 'List the shares (shared-access grants) for a given charge point. Read-only and idempotent; enable Paginate Results to fetch every page, or leave it off for a single page (up to per_page, max 100). Use to discover a share ID before deleting a specific share.', idempotent: true },
   props: {
         
   chargePoint: Property.Number({

@@ -12,7 +12,7 @@ export const amazonBedrockGetInferenceProfile = createAction({
   description: 'Gets the details of one inference profile.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one Amazon Bedrock inference profile by the inferenceProfileId or ARN from List Inference Profiles: its type, status and the model ARNs in each region it routes to.',
     idempotent: true,

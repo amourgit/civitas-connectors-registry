@@ -18,7 +18,7 @@ export const eventOnDataPushed = createTrigger({
   classification: 'READ',
   displayName: 'Event On Data Pushed',
   description: 'Handle EventOnData push event via webhooks',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a data record is pushed (sent) out on the chosen Kizeo Forms form, i.e. a prefilled submission is dispatched to a device. Represents an outgoing push of data for that form.',
   },
   props: {

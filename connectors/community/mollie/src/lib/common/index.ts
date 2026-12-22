@@ -4,14 +4,14 @@ import {
   HttpRequest,
   AuthenticationType,
 } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { mollieAuth } from '../auth';
 
 export const mollieCommon = {
   baseUrl: 'https://api.mollie.com/v2',
 
   makeRequest: async <T = unknown>(
-    auth: AppConnectionValueForAuthProperty<typeof mollieAuth>,
+    auth: CredentialValueForAuthProperty<typeof mollieAuth>,
     method: HttpMethod,
     url: string,
     body?: unknown,

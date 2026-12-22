@@ -13,7 +13,7 @@ export const createWidgetAction = createAction({
   description: 'Creates a widget on an organization, space, app or user dashboard.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Podio widget on an organization, space, app or user and returns its widget id. Not every widget type fits every reference type (an "apps" widget only fits a user); the config depends on the widget type.',
     idempotent: false,

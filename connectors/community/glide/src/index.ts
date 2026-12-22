@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { addRowsAction } from './lib/actions/add-rows';
 import { deleteRowAction } from './lib/actions/delete-row';
@@ -10,12 +10,11 @@ import { updateRowAction } from './lib/actions/update-row';
 import { glideAuth } from './lib/auth';
 import { BASE_URL } from './lib/common/client';
 
-export const glide = createPiece({
+export const glide = createConnector({
   displayName: 'Glide',
   description: "Manage Glide Big Tables and rows with Glide’s API.",
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/glide.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ['veri5ied'],
   auth: glideAuth,
   actions: [

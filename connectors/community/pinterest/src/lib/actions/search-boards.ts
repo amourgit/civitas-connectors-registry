@@ -12,7 +12,7 @@ export const searchBoards = createAction({
   displayName: 'Search Boards',
   description: "Search the account's boards by text.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Searches the connected account's own boards by a text query and returns the matches with their board ids. Use it to resolve a board name into the board_id that pin and section actions need; use List Boards when the account has few boards and the whole set is wanted. The query matches board names and descriptions, only searches boards this account can see, and pages through an opaque bookmark cursor. Read-only and idempotent.",
     idempotent: true,

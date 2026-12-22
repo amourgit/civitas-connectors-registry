@@ -13,7 +13,7 @@ export const createBudget = createAction({
   displayName: 'Create Budget',
   description: 'Creates a budget.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Create a NinjaPipe budget. Required: name, allocated, category, period, and a start_date (end date derived from the period) or an end_date. Not idempotent: each call creates another budget.',
     idempotent: false,
   },

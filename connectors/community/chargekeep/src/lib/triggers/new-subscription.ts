@@ -11,7 +11,7 @@ export const newSubscription = createTrigger({
   classification: 'READ',
   displayName: 'New or Updated Subscription',
   description: 'Fires when a subscription is created, changed or replaced.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a subscription is created or updated in the ChargeKeep/Sperse CRM, emitting one item per changed subscription (subscription id, product name, dates, amount, frequency, statusId, contact id/name/email). Replacing a subscription emits two items: the old one with statusId U and the new one with statusId A.',
   },
   props: {

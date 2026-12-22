@@ -10,7 +10,7 @@ export const findLabel = createAction({
   displayName: 'Find Label',
   description: 'Finds a label by searching',
   audience: 'both',
-  aiMetadata: { description: 'Search a MeisterTask project\'s labels by name and return the first one whose name contains the given text (case-insensitive). Use to resolve a label name to its record/ID before tagging tasks. Read-only and idempotent. Requires the project and a name; returns null if no label matches.', idempotent: true },
+  usageHints: { description: 'Search a MeisterTask project\'s labels by name and return the first one whose name contains the given text (case-insensitive). Use to resolve a label name to its record/ID before tagging tasks. Read-only and idempotent. Requires the project and a name; returns null if no label matches.', idempotent: true },
   props: {
     project: meisterTaskCommon.project,
     name: Property.ShortText({

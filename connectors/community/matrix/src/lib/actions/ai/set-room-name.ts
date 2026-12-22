@@ -12,7 +12,7 @@ export const setRoomName = createAction({
   displayName: 'Set Room Name',
   description: 'Rename a room.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Sets the display name of a room (roomId !...). An empty name clears it, so clients fall back to the alias or member names. Needs state-event power level. Setting the same name again is harmless.',
     idempotent: true,
   },

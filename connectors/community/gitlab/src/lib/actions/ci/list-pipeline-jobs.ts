@@ -14,7 +14,7 @@ export const listPipelineJobsAction = createAction({
   description: 'Lists the jobs of a pipeline, one page at a time.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the jobs of one GitLab pipeline with their stage and status, optionally filtered by status. Returns one page plus nextPage/hasMore. Use to find a job ID for Get Job Log, Play Manual Job, Cancel Job or Erase Job.',
     idempotent: true,
   },

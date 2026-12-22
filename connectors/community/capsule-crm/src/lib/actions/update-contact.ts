@@ -15,7 +15,7 @@ export const updateContactAction = createAction({
   displayName: 'Update Contact',
   description: 'Update fields on an existing Person or Organisation.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates fields on an existing Capsule CRM contact. Editable fields depend on whether the contact is a person or an organisation, and nested email, phone, address, and website entries can be added or removed. Only provided fields are changed.',
     idempotent: false,

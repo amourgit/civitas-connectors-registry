@@ -19,7 +19,7 @@ export const copyFile = createAction({
   outputSchema: copyFileOutputSchema,
   description: 'Create a copy of a file in your OneDrive, optionally in a different folder or with a new name.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a copy of a OneDrive file, optionally into a different folder and/or under a new name, and returns the copied item once the asynchronous copy completes. Use to duplicate a file or stamp out copies of a template document. Not idempotent: each run creates another copy — with the default rename conflict behavior, repeated runs produce numbered duplicates.',
     idempotent: false,

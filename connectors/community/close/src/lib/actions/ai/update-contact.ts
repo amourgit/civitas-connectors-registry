@@ -12,7 +12,7 @@ const updateContact = createAction({
   displayName: 'Update Contact',
   description: 'Change the name, title, email, phone or custom fields of a contact.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates an existing Close contact by contact id (cont_...). Only the fields you pass change; an empty Title clears it. Passing an email, phone or website replaces all of that kind on the contact with the single value given. Custom fields take cf_ ids from List Custom Fields; a null value clears that field. Returns the updated contact.',
     idempotent: true,
   },

@@ -13,7 +13,7 @@ export const createPage = createAction({
   description:
     'Create a page inside another page, with a title and plain text.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new standalone page nested under an existing parent page, with a title and optional body content. Use when an agent must add free-form document pages (notes, docs) rather than database rows; requires the parent page id. Not idempotent: each call creates a new page even with identical title.',
     idempotent: false,

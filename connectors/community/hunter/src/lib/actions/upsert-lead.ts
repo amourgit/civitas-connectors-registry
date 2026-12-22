@@ -12,7 +12,7 @@ export const upsertLeadAction = createAction({
   displayName: 'Create or Update Lead',
   description: 'Create a lead, or update the existing lead with the same email.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a lead, or updates the existing lead that has the same email, with the fields you set (others unchanged). created tells which happened. leads_list_ids takes numeric IDs from List Leads Lists. Safe to repeat: the same input gives the same lead. Uses no credits.',
     idempotent: true,

@@ -15,7 +15,7 @@ export const createMemberPost = createAction({
   description:
     "Publish a post on the connected LinkedIn member's personal profile",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Publishes a post to the connected LinkedIn member's own profile and returns the created post URN. This is the only way to publish from this piece: posts always appear as the member who authorized the connection, and publishing as a company page is not available. Not idempotent — every call creates a new post, so a retry publishes a duplicate.",
     idempotent: false,

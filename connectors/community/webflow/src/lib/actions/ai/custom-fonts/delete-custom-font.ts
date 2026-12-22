@@ -13,7 +13,7 @@ export const deleteCustomFontAction = createAction({
 	description: 'Permanently deletes a custom font from a site.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one custom font from a site; it cannot be restored. To delete several at once, use Delete Custom Fonts Batch. Get the site id from List Sites and the font id from List Custom Fonts.',
 		idempotent: false,

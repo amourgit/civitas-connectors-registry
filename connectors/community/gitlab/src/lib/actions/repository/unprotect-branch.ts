@@ -12,7 +12,7 @@ export const unprotectBranchAction = createAction({
   description: 'Removes the protection from a branch or pattern.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes branch protection from a GitLab branch name or wildcard, so anyone with Developer role can push, force-push or delete it. Requires Maintainer role. If the branch is not protected the call succeeds with alreadyUnprotected true.',
     idempotent: true,

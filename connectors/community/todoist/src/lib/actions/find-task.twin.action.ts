@@ -12,7 +12,7 @@ export const todoistFindTaskAiAction = createAction({
   displayName: 'Find Task',
   description: 'Find an active task by its exact name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up a single active Todoist task by exact content match, optionally scoped to one project (all projects if blank). Use to resolve a known task name to its full record and ID before updating, moving, completing, or deleting it. For querying by date/priority/label or returning many matches, use Filter Tasks instead. Read-only and idempotent; errors if no task matches exactly.',
     idempotent: true,

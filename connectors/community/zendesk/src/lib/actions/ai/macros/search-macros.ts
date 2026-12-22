@@ -13,7 +13,7 @@ export const zendeskSearchMacros = createAction({
   description: 'Search macros by title.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds macros whose title matches the query. Use the returned macro ID with Get Macro or Preview Macro on Ticket.',
     idempotent: true,

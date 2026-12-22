@@ -10,7 +10,7 @@ export const shopifyAiStartOrderCancellation = createAction({
   displayName: 'Start Order Cancellation',
   description: 'Cancel an order asynchronously and get a job to poll.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts the irreversible, asynchronous cancellation of one order and returns only a job id; poll get_job until done is true, then read the order with get_order. A reason is required. Stock is restocked only if restock is on, and money is refunded only if a refund method is chosen; authorized (uncaptured) payments are voided either way. The customer is notified only if notify_customer is on. Not safe to repeat.',
     idempotent: false,

@@ -16,7 +16,7 @@ export const approveInvoicesAction = createAction({
   description: 'Approves several Zoho Books invoices that are pending approval.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Approves several invoices pending approval in one call; use Approve Invoice for one. Needs the invoice approval workflow enabled in Zoho Books.',
     idempotent: true,

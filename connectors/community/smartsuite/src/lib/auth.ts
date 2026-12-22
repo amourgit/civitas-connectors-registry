@@ -1,15 +1,15 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { smartSuiteClient } from './common/client';
 
-export const smartsuiteAuth = PieceAuth.CustomAuth({
+export const smartsuiteAuth = ConnectorAuth.CustomAuth({
 	description: `
   You can obtain API key by navigate to **My Profile->API Key** from top-right corner.
   
   You can obtain Account ID from browser URL.For example, if smartsuite workspace URL is https://app.smartsuite.com/xyz/home, your Account ID is **xyz**.`,
 	required: true,
 	props: {
-		apiKey: PieceAuth.SecretText({
+		apiKey: ConnectorAuth.SecretText({
 			displayName: 'API Key',
 			required: true,
 		}),

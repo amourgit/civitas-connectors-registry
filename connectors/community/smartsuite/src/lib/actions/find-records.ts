@@ -14,7 +14,7 @@ export const findRecords = createAction({
 	displayName: 'Find Records',
 	description: 'Searches for records in the specified table based on criteria.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Finds SmartSuite records where one chosen field equals a value, keyed by field label. Agents should use List Records (by Table ID) with a filter instead. Read-only and idempotent.',
 		idempotent: true,
 	},

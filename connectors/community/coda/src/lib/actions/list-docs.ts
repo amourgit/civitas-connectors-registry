@@ -12,7 +12,7 @@ export const listDocsAction = createAction({
 	displayName: 'List Docs',
 	description: 'Lists the docs you can open, one page at a time, with optional filters.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists Coda docs the account can access, optionally filtered by a name search, owner, starred state, folder or workspace, one page at a time. Use to find a doc ID before working inside a doc; pass Next Page Token to continue. Read-only and idempotent.',
 		idempotent: true,
 	},

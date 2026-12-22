@@ -16,7 +16,7 @@ export const stripeListTaxRates = createAction({
   displayName: 'List Tax Rates (Agent)',
   description: 'List Stripe tax rates.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pages through tax rates, optionally filtered by active or inclusive flags. Use to enumerate tax rates or resolve a tax rate ID; use Get Tax Rate when you have the txr_ ID. Read-only and idempotent.',
     idempotent: true,

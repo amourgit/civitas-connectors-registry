@@ -13,7 +13,7 @@ export const findOrderAction = createAction({
 	description: 'Gets the details of an e-commerce order.',
 	displayName: 'Find Order',
 	audience: 'both',
-	aiMetadata: { description: 'Retrieves a single Webflow Ecommerce order by its site ID and order ID. Use to look up order details before fulfilling, refunding, or unfulfilling it. Read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'Retrieves a single Webflow Ecommerce order by its site ID and order ID. Use to look up order details before fulfilling, refunding, or unfulfilling it. Read-only and idempotent.', idempotent: true },
 	propertyGroups: [
 		{ key: 'target', display: 'section', label: 'Order to Look Up', icon: 'inbox', props: ['site_id', 'order_id'] },
 	],

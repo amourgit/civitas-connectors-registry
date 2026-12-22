@@ -4,7 +4,7 @@ import {
     pollingHelper,
 } from '@civitas/connector-common';
 import {
-    AppConnectionValueForAuthProperty,
+    CredentialValueForAuthProperty,
     MarkdownVariant,
     Property,
     TriggerStrategy,
@@ -21,7 +21,7 @@ export const newUpdatedFile = createTrigger({
     classification: 'READ',
     displayName: 'New or Updated File',
     description: 'Fires when a file is added or changed. Classic attachments are not included.',
-    aiMetadata: {
+    usageHints: {
         description: 'Fires whenever a Salesforce Files ContentDocument is created or modified, detected by polling for records whose LastModifiedDate is later than the last poll. Sharing changes and other system-only updates that leave LastModifiedDate unchanged do not fire. Each event represents the current state of one file and includes its fields plus a Type of ContentDocument. Does not fire for classic Attachments or Notes.',
     },
     outputSchema: newUpdatedFileTriggerOutputSchema,
@@ -42,7 +42,7 @@ export const newUpdatedFile = createTrigger({
         return await pollingHelper.test(polling, ctx);
     },
     async onEnable(ctx) {
-        await salesforcePolling.resetScanCursor({ store: ctx.store, isRepublish: ctx.isRepublish });
+        await salesforcePolling.resetScanCursor({ store: ctx.store, isResubscribe: ctx.isResubscribe });
         await pollingHelper.onEnable(polling, ctx);
     },
     async onDisable(ctx) {
@@ -53,7 +53,7 @@ export const newUpdatedFile = createTrigger({
     },
 });
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof salesforceAuth>, Record<string, unknown>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof salesforceAuth>, Record<string, unknown>> = {
     strategy: DedupeStrategy.TIMEBASED,
     items: async ({ auth, store, lastFetchEpochMS }) => {
         const { items: windowItems, part } = await salesforcePolling.fetchWindow({

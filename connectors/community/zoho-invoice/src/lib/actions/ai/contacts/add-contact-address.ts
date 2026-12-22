@@ -14,7 +14,7 @@ export const addContactAddressAction = createAction({
 	description: 'Adds an additional address to a customer contact.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds an extra address to a contact, beside its billing and shipping addresses (change those with Update Contact). Use List Contacts to find the contact ID. Not idempotent: each call adds a new address.',
 		idempotent: false,

@@ -15,7 +15,7 @@ export const stripeRetrieveBalance = createAction({
   displayName: 'Retrieve Balance (Agent)',
   description: 'Get the current Stripe account balance.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches the current Stripe account balance, broken down into available and pending funds by currency. Use to check how much can be paid out. Read-only and idempotent; takes no parameters.',
     idempotent: true,

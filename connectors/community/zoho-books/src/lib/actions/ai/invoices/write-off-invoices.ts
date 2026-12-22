@@ -16,7 +16,7 @@ export const writeOffInvoicesAction = createAction({
   description: 'Writes off the balance of several Zoho Books invoices.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Writes off the unpaid balance of several invoices in one call; use Write Off Invoice for one, and Cancel Invoice Write Off to undo one.',
     idempotent: false,

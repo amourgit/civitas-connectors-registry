@@ -15,7 +15,7 @@ export const verifyContactAddressAction = createAction({
   description: 'Verifies a saved address of a Zoho Books contact.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Verifies one saved address of a contact and marks it verified. Address IDs come from List Contact Addresses, List All Contact Addresses or Add Contact Address.',
     idempotent: true,

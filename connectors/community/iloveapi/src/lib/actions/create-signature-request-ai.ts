@@ -13,7 +13,7 @@ export const createSignatureRequestAiAction = createAction({
   description: 'Send PDFs (by public URL) to signers by name and email. Signers place their own fields.',
   audience: 'ai',
   outputSchema: iloveSchemas.signature,
-  aiMetadata: {
+  usageHints: {
     description:
       'Create an iLoveSign signature request from 1 to 5 public https PDF URLs and up to 50 signers (name, email, role signer/validator/viewer). Signers place their own signature fields. Each call creates a new request, emails every signer and spends signature credits, so never call it twice for the same document. Returns the requester token for status, reminder, void and download actions.',
     idempotent: false,

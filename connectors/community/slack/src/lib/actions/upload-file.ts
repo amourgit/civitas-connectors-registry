@@ -14,7 +14,7 @@ export const uploadFile = createAction({
   displayName: 'Upload File',
   description: 'Uploads a file, optionally into a channel.',
   audience: 'both',
-  aiMetadata: { description: 'Upload a file to Slack, optionally sharing it into a channel and setting a title and filename. Each call creates a new file, so it is not idempotent. To attach a file inline with a message instead, use the attachment option on Send Message To A Channel.', idempotent: false },
+  usageHints: { description: 'Upload a file to Slack, optionally sharing it into a channel and setting a title and filename. Each call creates a new file, so it is not idempotent. To attach a file inline with a message instead, use the attachment option on Send Message To A Channel.', idempotent: false },
   outputSchema: uploadFileActionOutputSchema,
   propertyGroups: [
     {

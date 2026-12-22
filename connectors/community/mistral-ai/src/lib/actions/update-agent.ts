@@ -13,7 +13,7 @@ export const updateAgent = createAction({
 	displayName: 'Update Agent',
 	description: 'Change a Mistral agent’s name, model, instructions or tools (Beta).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates a Mistral agent (Beta) by agent id; only the fields you pass change and the rest are kept. Built-in tools and document libraries are replaced independently: passing one keeps the other as it was. Tools cannot be cleared here. Each update creates a new agent version. Get the id from List Agents. Idempotent: sending the same values again leaves the same configuration.',
 		idempotent: true,

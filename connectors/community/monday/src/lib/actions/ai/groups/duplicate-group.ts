@@ -11,7 +11,7 @@ export const duplicateGroupAction = createAction({
   displayName: 'Duplicate Group',
   description: 'Duplicates a group with its items.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Duplicate a monday.com group, including its items, on the same board, optionally with a new title and placed at the top. Limited by monday.com to 40 duplications per minute. Each call creates another copy, so retries duplicate.',
     idempotent: false,

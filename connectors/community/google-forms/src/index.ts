@@ -1,8 +1,8 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import {
-  createPiece,
+  createConnector,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { newResponse } from './lib/triggers/new-form-response';
 import { googleFormsAuth, getAccessToken } from './lib/common/common';
 import { formsGetForm } from './lib/actions/forms-get-form';
@@ -11,13 +11,12 @@ import { formsListResponses } from './lib/actions/forms-list-responses';
 
 export { googleFormsAuth, getAccessToken, GoogleFormsAuthValue } from './lib/common/common';
 
-export const googleForms = createPiece({
+export const googleForms = createConnector({
   displayName: 'Google Forms',
   description: 'Receive form responses from Google Forms',
 
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/google-forms.png',
-  categories: [PieceCategory.FORMS_AND_SURVEYS],
+  categories: [ConnectorCategory.FORMS_AND_SURVEYS],
   authors: ["kishanprmr","MoShizzle","khaledmashaly","abuaboud","Startouf","OdaiAhmed99"],
   auth: googleFormsAuth,
   actions: [

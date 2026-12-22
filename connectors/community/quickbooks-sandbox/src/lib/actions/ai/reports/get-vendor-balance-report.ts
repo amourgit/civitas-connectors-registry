@@ -12,7 +12,7 @@ export const getVendorBalanceReportAction = createAction({
 	description: 'Runs the Vendor Balance Summary report.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs the Vendor Balance Summary report: the open balance the company owes each vendor, as of a date. Pick Get Vendor Balance Detail Report for the transactions behind each balance. Returns QuickBooks\' report body: Header, Columns and nested Rows.',
 		idempotent: true,

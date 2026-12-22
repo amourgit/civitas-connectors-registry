@@ -14,7 +14,7 @@ export const updateTimeEntryAction = createAction({
 	description: "Changes a time entry's task, user, date, duration or notes.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Changes a time entry's project, task, user, date, duration, billable flag or notes. Fields left empty keep their current value. Use List Time Entries to find the ID; an invoiced entry may be locked.",
 		idempotent: true,

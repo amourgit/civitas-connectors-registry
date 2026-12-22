@@ -1,11 +1,11 @@
 import { HttpMethod, httpClient } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { openmicAiAuth } from './auth';
 
 export const BASE_URL = `https://api.openmic.ai/v1`;
 
 export async function makeRequest(
-  api_key: AppConnectionValueForAuthProperty<typeof openmicAiAuth>,
+  api_key: CredentialValueForAuthProperty<typeof openmicAiAuth>,
   method: HttpMethod,
   path: string,
   body?: unknown

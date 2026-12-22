@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const flipandoAuth = PieceAuth.SecretText({
+export const flipandoAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Flipando API Key',
   required: true,

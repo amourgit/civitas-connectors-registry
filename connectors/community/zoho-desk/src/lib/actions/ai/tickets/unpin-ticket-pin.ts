@@ -15,7 +15,7 @@ export const zohoDeskUnpinTicketPinAction = createAction({
 	description: 'Removes pins from a ticket.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Removes pins (the pin `id` from List Ticket Pins) from one ticket.',
 		idempotent: true,
 	},

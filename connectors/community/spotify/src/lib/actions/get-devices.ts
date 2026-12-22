@@ -8,7 +8,7 @@ export default createAction({
   displayName: 'Get Devices',
   description: 'Lists the Spotify devices available for playback',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the Spotify Connect devices the user has open (id, name, type, active flag, volume). Use it to find a device id for Play / Resume, Transfer Playback and the other player actions. A device only appears while Spotify is open on it. Read-only and repeatable.',
     idempotent: true,
   },

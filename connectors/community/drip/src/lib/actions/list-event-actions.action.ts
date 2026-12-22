@@ -12,7 +12,7 @@ export const listEventActionsAction = createAction({
   description: 'Lists the custom event action names recorded in the Drip account.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the custom event action names (e.g. "Logged in") recorded in a Drip account, one page at a time. Use to reuse an existing event name exactly before Record Custom Event; pass the next page while hasMore is true. Read-only and idempotent.',
     idempotent: true,

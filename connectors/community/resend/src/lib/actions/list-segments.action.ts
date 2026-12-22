@@ -12,7 +12,7 @@ export const listSegments = createAction({
   outputSchema: listSegmentsOutputSchema,
   description: 'Retrieve all segments in your Resend account',
   audience: 'ai',
-  aiMetadata: { description: 'Retrieves every segment defined on the account, including each one\'s ID and name. Use this to discover a segment ID (e.g. for Add Contact To Segment or targeting a broadcast) or to check whether a suitable segment already exists. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Retrieves every segment defined on the account, including each one\'s ID and name. Use this to discover a segment ID (e.g. for Add Contact To Segment or targeting a broadcast) or to check whether a suitable segment already exists. Read-only and idempotent.', idempotent: true },
   props: {},
   async run({ auth }) {
     const result = await resendClient.sendRequest<{ data: { id: string; name: string; created_at: string }[] }>({ auth: auth.secret_text, method: HttpMethod.GET, path: '/segments' });

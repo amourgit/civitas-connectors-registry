@@ -14,7 +14,7 @@ export const listRecentClicksAction = createAction({
   description: 'List the latest clicks on a domain, with visitor IP and user agent.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the most recent individual clicks on a Short.io domain, newest first, with time, path, country, city, referrer, browser and OS. Output includes visitor IP addresses and user agents (personal data). Optional filter by link path and human clicks only. Read-only.',
     idempotent: true,

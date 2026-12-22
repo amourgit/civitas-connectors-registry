@@ -10,7 +10,7 @@ export const deleteRecordAction = createAction({
   displayName: 'Delete Record',
   description: 'Deletes one or more records from a datasheet.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one or more records from an AITable datasheet by record ID; obtain the IDs from Find Records first. Use only when records should be removed entirely, not just updated. Not idempotent: retrying after a successful delete errors because the records no longer exist.',
     idempotent: false,

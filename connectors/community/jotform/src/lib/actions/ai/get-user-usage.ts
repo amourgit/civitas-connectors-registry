@@ -12,7 +12,7 @@ export const getUserUsage = createAction({
   displayName: 'Get User Usage',
   description: "Get the connected account's submission and upload usage against its plan limits.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the connected account's current submission, upload and form usage alongside its plan limits, e.g. to check whether the account is near its cap.",
     idempotent: true,

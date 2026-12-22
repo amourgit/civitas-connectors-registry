@@ -13,7 +13,7 @@ export const odooGetRecords = createAction({
   displayName: 'Get Records by ID',
   description: 'Read one or more records of any Odoo model by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads records of any Odoo model by their IDs (read) and returns the chosen fields, many2one values split into field and field_name. Use when the IDs are known; fails if any ID does not exist or is not readable. Read-only and idempotent.',
     idempotent: true,

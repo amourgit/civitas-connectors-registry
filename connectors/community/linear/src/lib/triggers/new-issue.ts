@@ -11,7 +11,7 @@ export const linearNewIssue = createTrigger({
   classification: 'READ',
   displayName: 'New Issue',
   description: 'Triggers when an issue is created in the selected team.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new issue is created in the selected Linear team. Represents the newly created issue with its details such as title, assignee, state, and labels.',
   },
   props: {

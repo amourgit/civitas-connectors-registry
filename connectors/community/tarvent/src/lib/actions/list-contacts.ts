@@ -11,7 +11,7 @@ export const listContacts = createAction({
   displayName: 'List Contacts',
   description: 'Lists contacts in an audience, optionally only those in one group or segment.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists contacts in a Tarvent audience one page at a time (up to 50 per call), optionally limited to one audience group or segment ID. Returns items plus hasMore and nextCursor; pass nextCursor back as Cursor to get the next page. To fetch one known contact use Find Contact. Read-only.',
     idempotent: true,

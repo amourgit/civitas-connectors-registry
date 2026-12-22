@@ -13,7 +13,7 @@ export const moxieOpportunityCreateAction = createAction({
   displayName: 'Create Opportunity',
   description: 'Creates a sales pipeline opportunity in Moxie.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a pipeline opportunity (deal) in Moxie, optionally linked to a client by exact name and placed in a stage by exact stage label. Use to log a new deal or lead; get stage labels from List Pipeline Stages. Not idempotent: each call creates a separate opportunity.',
     idempotent: false,

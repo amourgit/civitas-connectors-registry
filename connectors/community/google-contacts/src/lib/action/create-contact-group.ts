@@ -50,7 +50,7 @@ export const googleContactsCreateContactGroupAction = createAction({
   displayName: 'Create Contact Group',
   description: 'Create a contact group, or return the existing one with that name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a contact group (label) with the given name in the connected Google account, or returns the existing group when one already carries that name, reporting which happened through the created flag. Use it before Add Or Remove Contact Group Members when the target group may not exist yet. Safe to retry: the lookup runs first and a duplicate-name rejection is resolved by returning the existing group.',
     idempotent: true,

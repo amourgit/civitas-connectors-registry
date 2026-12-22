@@ -13,7 +13,7 @@ export const duplicateTimeEntryAction = createAction({
 	description: 'Copies a time entry.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a copy of an existing time entry of a user (same times, project, task, tags and description) and returns the new entry. Defaults to the connected user. Not idempotent.',
 		idempotent: false,

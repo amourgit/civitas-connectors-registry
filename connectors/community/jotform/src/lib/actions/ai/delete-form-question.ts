@@ -12,7 +12,7 @@ export const deleteFormQuestion = createAction({
   displayName: 'Delete Form Question',
   description: 'Delete a question from a form.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a question from a form. Pairs with Add Form Question. Not idempotent — deleting an already-removed question fails.',
     idempotent: false,

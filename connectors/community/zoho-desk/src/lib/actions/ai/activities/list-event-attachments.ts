@@ -14,7 +14,7 @@ export const zohoDeskListEventAttachmentsAction = createAction({
 	description: 'Lists the files attached to a event.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the files attached to one event, with name, size and download link (`href`).',
 		idempotent: true,

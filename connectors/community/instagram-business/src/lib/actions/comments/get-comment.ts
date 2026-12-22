@@ -12,7 +12,7 @@ export const getComment = createAction({
   displayName: 'Get Comment',
   description: 'Read a single comment by its id.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Instagram comment by its id, returning its text, author, timestamp, like count, hidden state and the media it belongs to. Use it after List Comments or List Comment Replies. Read-only and idempotent.',
     idempotent: true,

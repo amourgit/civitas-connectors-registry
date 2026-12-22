@@ -13,7 +13,7 @@ export const updateLeadAction = createAction({
   displayName: 'Update Lead',
   description: 'Updates an existing lead. Only the fields you fill in are changed.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates the filled-in fields of an existing Dynamics 365 lead. Fails instead of creating a record when the ID does not exist. Idempotent for the same values.',
     idempotent: true,

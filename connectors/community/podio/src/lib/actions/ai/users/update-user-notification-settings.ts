@@ -13,7 +13,7 @@ export const updateUserNotificationSettingsAction = createAction({
   description: 'Turns several notification types on or off for email or mobile.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Enables or disables several notification types for the connected user on email or mobile in one call; types not named keep their setting. Read the current values with Get User Notification Settings.',
     idempotent: true,

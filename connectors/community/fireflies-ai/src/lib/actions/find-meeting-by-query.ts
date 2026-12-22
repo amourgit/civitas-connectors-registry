@@ -12,7 +12,7 @@ export const findMeetingByQueryAction = createAction({
   displayName: 'Search Meetings',
   description: 'Finds meetings by title, host, participant or date. Returns up to 1,000; narrow the filters if more match.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Fireflies meetings by title, host email, participant email and/or the 24 hours from a given date-time and returns every match with full details, up to 1,000 meetings. Fails when more than that match. Read-only and safe to retry.',
     idempotent: true,

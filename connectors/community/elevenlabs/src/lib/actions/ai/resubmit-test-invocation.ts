@@ -12,7 +12,7 @@ export const resubmitTestInvocation = createAction({
   description: 'Re-run tests of a previous run',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Re-runs selected test runs of a previous invocation against the agent. Not idempotent: each call starts new runs.',
     idempotent: false,
   },

@@ -12,7 +12,7 @@ export const saveGalleryAction = createAction({
   displayName: 'Add Image to Gallery',
   description: 'Adds an image to a gallery object.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one image (file or public URL) to the end of a Total CMS gallery object, creating the object if the ID is new. Optional alt text is saved on the new image. Each call adds another image, so retries add duplicates.',
     idempotent: false,

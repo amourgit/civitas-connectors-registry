@@ -13,7 +13,7 @@ export const attioUpdateTaskAction = createAction({
 	description: 'Updates the deadline, completion, links or assignees of a task.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Updates only the supplied fields of a task. Linked Records and Assignee Emails replace the current ones when given; leaving them empty keeps the current ones, so links and assignees cannot be cleared to none. Content cannot be changed.',
 		idempotent: true,
 	},

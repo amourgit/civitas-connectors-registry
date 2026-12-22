@@ -13,7 +13,7 @@ export const createImageNoteAction = createAction({
 	displayName: 'Create Image Note',
 	description: 'Creates a page with an image from a public link.',
 	audience: 'human',
-	aiMetadata: { description: 'Creates a new OneNote page in a section with an embedded image referenced by a publicly accessible image URL, plus an optional title and description. Choose this over Create Page when the note is primarily an image; the image URL must be reachable by Microsoft Graph. Not idempotent: each call creates a new page.', idempotent: false },
+	usageHints: { description: 'Creates a new OneNote page in a section with an embedded image referenced by a publicly accessible image URL, plus an optional title and description. Choose this over Create Page when the note is primarily an image; the image URL must be reachable by Microsoft Graph. Not idempotent: each call creates a new page.', idempotent: false },
 	propertyGroups: [
 		{ key: 'location', display: 'section', label: 'Location', icon: 'location', props: ['notebook_id', 'section_id'] },
 		{ key: 'page', display: 'section', label: 'Page', icon: 'text', props: ['title', 'description'] },

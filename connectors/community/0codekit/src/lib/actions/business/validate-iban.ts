@@ -10,7 +10,7 @@ export const validateIbanAction = createAction({
     displayName: 'Validate an IBAN',
     description: 'Check whether an IBAN bank account number is valid.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Check whether an IBAN (International Bank Account Number) is valid. Returns only a true/false result. Read-only and safe to retry.',
         idempotent: true,

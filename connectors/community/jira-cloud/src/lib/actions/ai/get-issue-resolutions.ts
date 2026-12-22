@@ -13,7 +13,7 @@ export const getIssueResolutionsAiAction = createAction({
 	displayName: 'Get Issue Resolutions',
 	description: 'Lists the issue resolutions configured in Jira.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the issue resolutions configured on the site (e.g. Done, Won\'t Do, Duplicate) with their IDs. Use it to find the resolution ID a transition screen requires when closing an issue with Transition Issue Status. Read-only.',
 		idempotent: true,

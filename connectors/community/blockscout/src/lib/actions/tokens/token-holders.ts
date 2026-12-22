@@ -7,7 +7,7 @@ export const getTokenHolders = createAction({
   displayName: 'Get Token Holders',
   description: 'Get list of token holders',
   audience: 'both',
-  aiMetadata: { description: 'List the addresses holding one token, identified by its contract address, with their balances (largest holders first). Read-only. Use this to see who owns a token; for just the total holder count use Get Token Counters, and for NFT item IDs use Get Token Instances.', idempotent: true },
+  usageHints: { description: 'List the addresses holding one token, identified by its contract address, with their balances (largest holders first). Read-only. Use this to see who owns a token; for just the total holder count use Get Token Counters, and for NFT item IDs use Get Token Instances.', idempotent: true },
   // category: 'Tokens',
   props: {
     addressHash: Property.ShortText({

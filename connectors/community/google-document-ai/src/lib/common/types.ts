@@ -1,4 +1,4 @@
-import type { AppConnectionType } from '@civitas/connector-sdk';
+import type { CredentialType } from '@civitas/connector-sdk';
 
 export type GoogleDocumentAiServiceAccountProps = {
 	keyFile: string;
@@ -7,9 +7,9 @@ export type GoogleDocumentAiServiceAccountProps = {
 };
 
 export type GoogleDocumentAiAuthValue =
-	| { type: AppConnectionType.CUSTOM_AUTH; props: GoogleDocumentAiServiceAccountProps }
+	| { type: CredentialType.CUSTOM_AUTH; props: GoogleDocumentAiServiceAccountProps }
 	| {
-			type: AppConnectionType.OAUTH2;
+			type: CredentialType.OAUTH2;
 			access_token: string;
 			props?: Record<string, unknown>;
 	  };

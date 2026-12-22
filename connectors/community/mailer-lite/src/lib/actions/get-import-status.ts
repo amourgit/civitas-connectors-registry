@@ -11,7 +11,7 @@ export const getImportStatusAction = createAction({
 	displayName: 'Get Import Status',
 	description: 'Get the progress and report of a subscriber import.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Check the progress of a subscriber import started by import_subscribers_to_group, given its import_id. Makes one read and does not wait: if done is false, call it again later. When done, the report counts imported, updated and errored rows. Read-only and idempotent.',
 		idempotent: true,

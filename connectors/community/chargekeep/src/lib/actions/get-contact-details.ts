@@ -11,7 +11,7 @@ export const getContactDetails = createAction({
   displayName: 'Get Contact Details',
   description: 'Finds a contact by ID, external ID, affiliate code or portal user.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Looks up and returns one contact record from the ChargeKeep/Sperse CRM: name parts, contact group, emails, phones, addresses, tags, lists, XREFs and custom fields. Pass at least one identifier: Contact ID, Contact Xref, Affiliate Code, User ID (portal user, not contact) or User Email. Use Search Contacts first when you only have a name. Read-only and safe to repeat.',
     idempotent: true,
   },

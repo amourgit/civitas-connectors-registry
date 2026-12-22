@@ -13,7 +13,7 @@ export const getWidgetAction = createAction({
   description: 'Gets one widget with its title and configuration.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Podio widget: its type, title, config, reference and the rights the user has on it, without its display data (List Widgets has that). The widget id comes from List Widgets.',
     idempotent: true,

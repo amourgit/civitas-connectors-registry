@@ -12,7 +12,7 @@ export const getControlAction = createAction({
 	displayName: 'Get Control',
 	description: 'Gets the type and current value of a control.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns a Coda control\'s type and current value (for example a slider position or a selected option), by control ID or name. Use List Controls to find it. Read-only and idempotent.',
 		idempotent: true,
 	},

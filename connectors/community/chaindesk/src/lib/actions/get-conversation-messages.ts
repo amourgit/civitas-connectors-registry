@@ -21,7 +21,7 @@ export const getConversationMessagesAction = createAction({
   description: 'Gets the messages of a conversation.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the messages of one Chaindesk (Askli) conversation by conversation ID, one page at a time (up to 100), with who sent each (human or agent) and its text. Returns a next_cursor to pass back as Cursor for the next page (empty when no more). Get the conversation ID from Query Agent or List Conversations. Read-only and idempotent.',
     idempotent: true,

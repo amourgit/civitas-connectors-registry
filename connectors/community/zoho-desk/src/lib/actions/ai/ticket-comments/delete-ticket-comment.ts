@@ -14,7 +14,7 @@ export const zohoDeskDeleteTicketCommentAction = createAction({
 	description: 'Deletes a comment from a ticket.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: { description: 'Permanently deletes one comment from a ticket.', idempotent: false },
+	usageHints: { description: 'Permanently deletes one comment from a ticket.', idempotent: false },
 	props: {
 		orgId: zohoDeskProps.orgId({
 			required: true,

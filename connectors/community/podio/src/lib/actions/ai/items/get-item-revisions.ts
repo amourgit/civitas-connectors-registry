@@ -13,7 +13,7 @@ export const getItemRevisionsAction = createAction({
   description: 'Lists the last 30 revisions of an item.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the revisions of an item (Podio keeps at most the last 30): each with its number, who made it, when and through which client. Feed the numbers to Get Item Revision Difference, Undo Item Revision or Revert Item to Revision. The item id comes from Filter Items or Get Item.',
     idempotent: true,

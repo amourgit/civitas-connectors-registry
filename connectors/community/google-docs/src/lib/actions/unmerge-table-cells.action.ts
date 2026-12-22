@@ -11,7 +11,7 @@ export const unmergeTableCells = createAction({
   displayName: 'Unmerge Table Cells',
   description: 'Unmerge previously merged table cells in a Google Docs document',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Unmerges a range of previously merged table cells in a Google Docs document. The range is specified by the anchor cell (rowIndex, columnIndex) and the span (rowSpan, columnSpan) to unmerge. Requires the table start index from Read Document — cannot be guessed. Idempotent: unmerging already-unmerged cells is a no-op.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const getVoice = createAction({
   displayName: 'Get Voice',
   description: 'Retrieve details for a specific voice model or configuration by ID in Retell AI.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Retell voice (provider, accent, gender, preview URL). Read-only.',
     idempotent: true,
   },

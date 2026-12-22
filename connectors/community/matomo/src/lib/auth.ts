@@ -1,5 +1,5 @@
 import {
-  PieceAuth,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import * as z from 'zod/mini'
@@ -22,7 +22,7 @@ Your Token Auth key can be found in your Matomo account under Settings > API.
 Your Site ID can be found in your Matomo account under Administration > Websites.
 `;
 
-export const matomoAuth = PieceAuth.CustomAuth({
+export const matomoAuth = ConnectorAuth.CustomAuth({
   description: description,
   props: {
     domain: Property.ShortText({
@@ -31,7 +31,7 @@ export const matomoAuth = PieceAuth.CustomAuth({
         'The domain of your Matomo account: https://matomo.example.com',
       required: true,
     }),
-    tokenAuth: PieceAuth.SecretText({
+    tokenAuth: ConnectorAuth.SecretText({
       displayName: 'Token Auth',
       description: 'The Token Auth key from your Matomo account',
       required: true,

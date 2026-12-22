@@ -13,7 +13,7 @@ export const listPageLabelsAction = createAction({
 	description: 'Lists the labels on a page.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the labels on a Confluence page, optionally filtered by prefix. Pass nextCursor back as Cursor for the next page.',
 		idempotent: true,

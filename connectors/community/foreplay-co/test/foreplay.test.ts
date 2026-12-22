@@ -89,8 +89,8 @@ describe('metadata', () => {
   it.each(aiActions)('$name is ai, read-only, with schema', (a) => {
     expect(a.audience).toBe('ai');
     expect(a.outputSchema).toBeDefined();
-    expect(typeof a.aiMetadata?.description).toBe('string');
-    expect(a.aiMetadata?.idempotent).toBe(true);
+    expect(typeof a.usageHints?.description).toBe('string');
+    expect(a.usageHints?.idempotent).toBe(true);
     expect(['READ', 'SEARCH']).toContain(a.classification);
   });
   it.each(humanActions)('$name is human with schema', (a) => {
@@ -101,7 +101,6 @@ describe('metadata', () => {
     const actions = Object.values(foreplayCo.actions());
     expect(actions).toHaveLength(27);
     expect(actions.filter((a) => a.audience === 'ai')).toHaveLength(21);
-    expect(foreplayCo.minimumSupportedRelease).toBe('0.88.2');
   });
 });
 
@@ -255,7 +254,7 @@ describe('ai actions', () => {
     expect(listBoardAds.props).toHaveProperty('runningDurationMinDays');
   });
   it('get_brand_analytics only points agents at search_brands for pageId', () => {
-    expect(getBrandAnalytics.aiMetadata?.description).not.toContain('or ads');
+    expect(getBrandAnalytics.usageHints?.description).not.toContain('or ads');
   });
   it('get_brand_analytics', async () => {
     const spy = mock(ok([{ date: '2026-10-01', active_count: 3, inactive_count: 1, video: 2, image: 1 }]));
@@ -584,7 +583,7 @@ describe('triggers', () => {
     await store.put('foreplay_backlog_cursor', { cursor: 'c1' });
     const spy = mock(ok([rawAd('n1')]));
     await call({ target: newAdInSpyder, method: 'onDisable', args: triggerArgs({ store, propsValue: { brand_id: 'br1' } }) });
-    await call({ target: newAdInSpyder, method: 'onEnable', args: { ...triggerArgs({ store, propsValue: { brand_id: 'br1' } }), isRepublish: true } });
+    await call({ target: newAdInSpyder, method: 'onEnable', args: { ...triggerArgs({ store, propsValue: { brand_id: 'br1' } }), isResubscribe: true } });
     expect(spy).not.toHaveBeenCalled();
     expect(store.data.get('foreplay_seen_ad_ids')).toEqual(['x']);
     expect(store.data.get('foreplay_backlog_cursor')).toEqual({ cursor: 'c1' });
@@ -592,7 +591,7 @@ describe('triggers', () => {
   it('onEnable on a republish with no seen list seeds', async () => {
     const store = memoryStore();
     mock(ok([rawAd('n1')]));
-    await call({ target: newAdInSpyder, method: 'onEnable', args: { ...triggerArgs({ store, propsValue: { brand_id: 'br1' } }), isRepublish: true } });
+    await call({ target: newAdInSpyder, method: 'onEnable', args: { ...triggerArgs({ store, propsValue: { brand_id: 'br1' } }), isResubscribe: true } });
     expect(store.data.get('foreplay_seen_ad_ids')).toEqual(['n1']);
   });
   it('onEnable without republish reseeds', async () => {

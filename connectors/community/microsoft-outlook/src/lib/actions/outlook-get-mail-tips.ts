@@ -14,7 +14,7 @@ export const outlookGetMailTipsAction = createAction({
 	displayName: 'Get Mail Tips',
 	description: 'Reads pre-send mail tips for a set of recipients.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Checks recipients before sending and reports automatic replies or out-of-office messages, full mailboxes, maximum accepted message size, delivery restrictions, moderation and whether the recipient is external. Use this ahead of Send Email when a message is important or goes outside the organisation. Read-only and safe to retry.',
 		idempotent: true,

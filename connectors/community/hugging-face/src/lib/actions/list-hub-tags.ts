@@ -44,7 +44,7 @@ export const listHubTags = createAction({
   displayName: 'List Hub Tags by Type',
   description: 'List the tags available for filtering models or datasets, grouped by tag type.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the Hub's valid filter tags for models or datasets, grouped by tag type (for models: pipeline_tag, library, language, license and more; for datasets: task_categories, size_categories, modality, format and more). Call it to find the exact 'filter' values to pass to Search Models or Search Datasets. Spaces have no tag catalogue. Read-only and safe to retry.",
     idempotent: true,

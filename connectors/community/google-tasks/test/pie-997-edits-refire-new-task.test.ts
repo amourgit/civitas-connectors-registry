@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { AppConnectionType, AppConnectionValueForAuthProperty, TriggerStrategy } from '@civitas/connector-sdk'
+import { CredentialType, CredentialValueForAuthProperty, TriggerStrategy } from '@civitas/connector-sdk'
 import { googleTasksAuth } from '../src/lib/auth'
 import { createMockActionContext, createMockPollingTriggerContext } from '@civitas/connector-sdk'
 import { newTaskTrigger } from '../src/lib/triggers/new-task'
@@ -25,8 +25,8 @@ function installFetch(): void {
     }))
 }
 
-const auth: AppConnectionValueForAuthProperty<typeof googleTasksAuth> = {
-    type: AppConnectionType.OAUTH2,
+const auth: CredentialValueForAuthProperty<typeof googleTasksAuth> = {
+    type: CredentialType.OAUTH2,
     access_token: 'ya29.test',
     refresh_token: 'refresh',
     token_type: 'Bearer',

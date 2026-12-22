@@ -79,7 +79,7 @@ export const upsertCustomerAction = createAction({
   displayName: 'Upsert Customer',
   description: 'Creates a customer in QuickBooks Desktop, or updates it if one with the same name already exists.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create or update a QuickBooks Desktop customer, matched by exact name. Use this before creating an invoice or receiving a payment for a customer that may not exist yet — it looks the customer up first and updates it instead of creating a duplicate. Safe to retry: calling it again with the same name always resolves to the same customer record.',
     idempotent: true,

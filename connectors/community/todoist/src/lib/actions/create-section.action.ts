@@ -11,7 +11,7 @@ export const todoistCreateSectionAction = createAction({
   displayName: 'Create Section',
   description: 'Create a new section within a Todoist project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new section with the given name inside a specific project, identified by project_id. Use to add a column/grouping to a project; resolve the project ID via List Projects first. Not idempotent: each call creates a separate section even with an identical name.',
     idempotent: false,

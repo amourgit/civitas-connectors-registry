@@ -19,7 +19,7 @@ export const searchRecordsAction = createAction({
   displayName: 'Search Records',
   description: 'Runs a relevance-ranked search on an Algolia index.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Runs a relevance-ranked full-text search on one Algolia index and returns the matching records (hits) with total hit and page counts. Use an empty query with filters to list records matching attribute conditions. The filters string uses Algolia syntax, e.g. `category:books AND price < 20`; an attribute only filters if it is listed in attributesForFaceting (check with Get Index Settings) — otherwise the filter silently matches nothing (numeric comparisons work without it). By default Algolia only returns the first 1,000 hits in total (set by the index paginationLimitedTo setting; page × hitsPerPage beyond that comes back empty), so narrow the query or filters instead of paging further. Highlight/snippet data is removed unless includeHighlights is true. Read-only and idempotent.',
     idempotent: true,
   },

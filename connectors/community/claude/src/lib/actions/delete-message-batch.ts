@@ -10,7 +10,7 @@ export const deleteMessageBatchAction = createAction({
   classification: 'DESTRUCTIVE',
   displayName: 'Delete Message Batch',
   description: 'Deletes a message batch and its results. The batch must have finished processing first.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Permanently deletes a message batch, once its processing_status is 'ended' (an in-progress batch must be canceled first via Cancel Message Batch). This removes access to the batch's results. Not idempotent: deleting an already-deleted batch fails with not_found.",
     idempotent: false,

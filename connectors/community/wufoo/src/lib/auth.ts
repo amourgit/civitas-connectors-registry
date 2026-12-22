@@ -1,16 +1,16 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { wufooApiCall } from './common/client';
 
-export const wufooAuth = PieceAuth.CustomAuth({
+export const wufooAuth = ConnectorAuth.CustomAuth({
   description: 'Enter your Wufoo API Key and Subdomain.',
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       required: true,
     }),
-    subdomain: PieceAuth.SecretText({
+    subdomain: ConnectorAuth.SecretText({
       displayName: 'Subdomain',
       description:
         'Your Wufoo account subdomain (e.g., for fishbowl.wufoo.com, use "fishbowl")',
@@ -23,7 +23,7 @@ export const wufooAuth = PieceAuth.CustomAuth({
         method: HttpMethod.GET,
         auth: {
           props: auth,
-          type: AppConnectionType.CUSTOM_AUTH,
+          type: CredentialType.CUSTOM_AUTH,
         },
         resourceUri: '/forms.json',
       });

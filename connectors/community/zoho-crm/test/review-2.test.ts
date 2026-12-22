@@ -61,7 +61,7 @@ describe('New Contact upgraded from 0.3.x', () => {
   it('continues from the old lastPoll instead of skipping contacts created since then', async () => {
     const { store, read } = memoryStore();
     await store.put('lastPoll', T0);
-    await enableTrigger({ trigger: asPolling(newContact), propsValue: { additional_fields: undefined }, store, isRepublish: true });
+    await enableTrigger({ trigger: asPolling(newContact), propsValue: { additional_fields: undefined }, store, isResubscribe: true });
     expect(read(CURSOR_KEY)).toEqual({ time: T0 + 1, ids: [] });
     expect(read('lastPoll')).toBeUndefined();
     ok({

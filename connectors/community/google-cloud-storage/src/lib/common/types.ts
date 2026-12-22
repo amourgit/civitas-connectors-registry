@@ -1,8 +1,8 @@
-import type { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import type { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 import type { googleCloudStorageAuth } from './auth';
 
-export type GoogleCloudStorageAuthValue = AppConnectionValueForAuthProperty<typeof googleCloudStorageAuth>;
+export type GoogleCloudStorageAuthValue = CredentialValueForAuthProperty<typeof googleCloudStorageAuth>;
 
 export type GoogleCloudStorageWorkloadIdentityProps = {
   projectNumber: string;

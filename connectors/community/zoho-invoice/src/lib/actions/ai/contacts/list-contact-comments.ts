@@ -13,7 +13,7 @@ export const listContactCommentsAction = createAction({
 	description: 'Lists the comments and history of a customer contact.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the comments and activity history recorded on a contact, one page at a time. Use List Contacts to find the contact ID.',
 		idempotent: true,

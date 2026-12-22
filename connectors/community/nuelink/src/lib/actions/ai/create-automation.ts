@@ -14,7 +14,7 @@ export const aiCreateAutomation = createAction({
   displayName: 'Create Feed Automation',
   description: 'Creates an RSS or feed automation that turns new feed items into posts in a collection.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a feed importer (RSS, YouTube, WordPress, Shopify, …) that adds each new feed item as a post in a collection; those posts go to that collection\'s channels. By default posts are added as drafts and old items are not back-filled; addPostsAsDraft false makes new items publish through the queue, and loadOldPosts true with addPostsAsDraft false is refused. Automations cannot be deleted through the API: to stop one use nuelink_update_automation_status PAUSED. Nuelink fetches the feed first (400 if it cannot). Each call creates a new automation: after a timeout check nuelink_list_automations before retrying.',
     idempotent: false,

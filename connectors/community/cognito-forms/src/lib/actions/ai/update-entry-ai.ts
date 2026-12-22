@@ -13,7 +13,7 @@ export const updateEntryAiAction = createAction({
   displayName: 'Update Entry (by IDs)',
   description: 'Updates an entry from a form ID, an entry ID and a JSON object of field values.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates an existing Cognito Forms entry. Only the fields in the JSON object change; send a field as null or "" to clear it. Use "Get Form Schema" for field names. Fails for entries with a paid order. Idempotent: the same values give the same result.',
     idempotent: true,
   },

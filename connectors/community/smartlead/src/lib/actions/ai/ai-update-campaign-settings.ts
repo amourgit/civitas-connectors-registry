@@ -10,7 +10,7 @@ export const aiUpdateCampaignSettingsAction = createAction({
   displayName: 'Update Campaign Settings',
   description: 'Change tracking, stop condition and sending settings of a SmartLead campaign.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates settings of a SmartLead campaign by numeric campaign_id. Only the fields you pass change; omitted fields stay as they are. track_opens, track_clicks, enable_ai_esp_matching and send_as_plain_text take "on" or "off"; omit them to leave them unchanged. stop_lead_settings is one of REPLY_TO_AN_EMAIL, OPEN_AN_EMAIL, CLICK_ON_A_LINK. follow_up_percentage is 0-100. At least one setting is required. Idempotent.',
     idempotent: true,

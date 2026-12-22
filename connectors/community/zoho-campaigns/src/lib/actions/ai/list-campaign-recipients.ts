@@ -16,7 +16,7 @@ export const listCampaignRecipientsAction = createAction({
 		'Lists the recipients of a sent campaign by what they did, such as opened or clicked.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the recipients of a sent campaign (key from List Sent Campaigns) filtered by activity: sent, opened, unopened, clicked, opted out, marked as spam, hard or soft bounced, or not sent. Paged with From Index and Range.',
 		idempotent: true,

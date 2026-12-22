@@ -12,7 +12,7 @@ export const updateToolAction = createAction({
 	description: 'Updates a custom tool. Only the fields you set are changed.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates a custom tool by ID: name, description, color, input schema, function or icon. Fields left empty stay as they are.',
 		idempotent: true,

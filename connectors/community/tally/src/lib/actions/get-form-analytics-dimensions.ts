@@ -11,7 +11,7 @@ export const getFormAnalyticsDimensionsAction = createAction({
 	displayName: 'Get Form Analytics Dimensions',
 	description: 'Get visitor breakdowns by source, browser, OS, device, and location for a form',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns visitor counts broken down by traffic source, browser, OS, device, country, and city for a form over the given period. Use to answer "where are visitors coming from" style questions. Read-only, safe to retry.',
 		idempotent: true,

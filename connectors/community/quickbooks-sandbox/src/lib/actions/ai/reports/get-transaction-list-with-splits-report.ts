@@ -12,7 +12,7 @@ export const getTransactionListWithSplitsReportAction = createAction({
 	description: 'Runs the Transaction List with Splits report.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs the Transaction List with Splits report: every transaction in the period with each of its account lines (splits) shown. Pick Get Transaction List Report for one row per transaction. Returns QuickBooks\' report body: Header, Columns and nested Rows.',
 		idempotent: true,

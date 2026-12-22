@@ -1,9 +1,9 @@
 import {
   createTrigger,
   TriggerStrategy,
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
   StaticPropsValue,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -20,7 +20,7 @@ const props = {
   structure_id: structureIdDropdown,
 };
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof griptapeAuth>, StaticPropsValue<typeof props>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof griptapeAuth>, StaticPropsValue<typeof props>> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ auth, propsValue, lastFetchEpochMS }) => {
     const { structure_id } = propsValue;
@@ -56,7 +56,7 @@ export const structureRunSucceeds = createTrigger({
   name: 'structureRunSucceeds',
   displayName: 'Structure Run Succeeds',
   description: '',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a run for the selected Griptape Cloud structure completes with status SUCCEEDED. Polls for newly succeeded runs; use when you only want to react to successful structure runs and ignore failures or cancellations.',
   },

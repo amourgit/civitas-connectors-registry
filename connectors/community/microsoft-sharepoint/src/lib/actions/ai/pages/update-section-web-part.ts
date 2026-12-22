@@ -14,7 +14,7 @@ export const updateSectionWebPartAction = createAction({
   description: 'Updates a web part in a horizontal section column on a SharePoint site page by its index.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces the content of one web part in a column of a horizontal section on a SharePoint site page, found by its index. List Section Web Parts returns the web parts in index order; changes stay in draft until Publish Page.',
     idempotent: true,

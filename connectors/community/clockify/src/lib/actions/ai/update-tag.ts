@@ -14,7 +14,7 @@ export const updateTagAction = createAction({
 	description: 'Renames, archives or unarchives a tag.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Renames a tag or archives / unarchives it. Only the fields you set change: the action reads the tag and sends the rest back unchanged. Archiving is required before Delete Tag.',
 		idempotent: true,

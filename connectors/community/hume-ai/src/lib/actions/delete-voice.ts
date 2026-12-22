@@ -8,7 +8,7 @@ export const deleteVoice = createAction({
   displayName: 'Delete Voice',
   description: 'Delete a custom voice from your Hume account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently remove a saved custom voice from your Hume AI account, identified by its voice name. Use to clean up voices that are no longer needed. Deletion is keyed on the name and converges to the same end state, so re-running with the same name is idempotent.',
     idempotent: true,
   },

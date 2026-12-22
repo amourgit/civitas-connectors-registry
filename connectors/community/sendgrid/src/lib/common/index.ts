@@ -1,5 +1,5 @@
-import { AppConnectionValueForAuthProperty, PieceAuth, Property } from '@civitas/connector-sdk';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, ConnectorAuth, Property } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { AuthenticationType, httpClient, HttpMethod } from '@civitas/connector-common';
 
 export const sendgridCommon = {
@@ -13,14 +13,14 @@ export const sendgridCommon = {
 };
 
 export function getApiKey(auth: SendgridAuthValue): string {
-  if (auth.type === AppConnectionType.SECRET_TEXT) {
+  if (auth.type === CredentialType.SECRET_TEXT) {
     return auth.secret_text;
   }
   return auth.props['apiKey'] as string;
 }
 
 export function getBaseUrl(auth: SendgridAuthValue): string {
-  if (auth.type === AppConnectionType.SECRET_TEXT) {
+  if (auth.type === CredentialType.SECRET_TEXT) {
     return sendgridCommon.baseUrl('US');
   }
   return sendgridCommon.baseUrl(auth.props['dataResidency'] as string);
@@ -48,17 +48,17 @@ export async function fetchAllLists(auth: SendgridAuthValue): Promise<SendgridLi
 }
 
 export const sendgridAuth = [
-  PieceAuth.SecretText({
+  ConnectorAuth.SecretText({
     displayName: 'API Key',
     description: 'API key acquired from your SendGrid settings',
     required: true,
   }),
-  PieceAuth.CustomAuth({
+  ConnectorAuth.CustomAuth({
     displayName: 'API Key + Data Residency',
     description: 'Authenticate with API key and select data residency region',
     required: true,
     props: {
-      apiKey: PieceAuth.SecretText({
+      apiKey: ConnectorAuth.SecretText({
         displayName: 'API Key',
         description: 'API key acquired from your SendGrid settings',
         required: true,
@@ -79,7 +79,7 @@ export const sendgridAuth = [
   }),
 ];
 
-export type SendgridAuthValue = AppConnectionValueForAuthProperty<typeof sendgridAuth>;
+export type SendgridAuthValue = CredentialValueForAuthProperty<typeof sendgridAuth>;
 
 export type SendgridList = {
   id: string;

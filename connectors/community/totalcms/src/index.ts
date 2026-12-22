@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { adjustNumberAction } from './lib/actions/adjust-number';
 import { adjustNumberByIdAction } from './lib/actions/ai/adjust-number-by-id';
 import { cloneObjectByIdAction } from './lib/actions/ai/clone-object-by-id';
@@ -35,13 +35,12 @@ import { newBlogPost } from './lib/triggers/new-blog-post';
 import { newObjectTrigger } from './lib/triggers/new-object';
 import { updatedObjectTrigger } from './lib/triggers/updated-object';
 
-export const totalcms = createPiece({
+export const totalcms = createConnector({
   displayName: 'Total CMS',
   description: 'Flat-file content management system for websites, with collections, blogs, images and files.',
   auth: cmsAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/totalcms.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ['joeworkman', 'kishanprmr', 'MoShizzle', 'abuaboud', 'Talaljaber'],
   actions: [
     listCollectionsAction,

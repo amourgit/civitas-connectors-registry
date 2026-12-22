@@ -12,7 +12,7 @@ export const redditGetContent = createAction({
   description: 'Gets one or more posts, comments or subreddits by their Reddit fullname.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches posts (t3_), comments (t1_) or subreddits (t5_) by fullname, up to 100 at once, without the surrounding thread. Ids must carry their type prefix; the `name` field of any listed item is its fullname. Use List Post Comments to read a whole discussion.',
     idempotent: true,

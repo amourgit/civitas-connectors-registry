@@ -23,7 +23,7 @@ export const runHogqlQuery = createAction({
   displayName: 'Run HogQL Query',
   description: 'Run a read-only HogQL (SQL) query against your PostHog data.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Runs one HogQL SELECT query (PostHog SQL dialect over ClickHouse) on the connected project and returns rows as objects keyed by column name (a repeated column name gets a _2, _3 ... suffix; alias columns to control the keys). Tables: events (uuid, event, distinct_id, timestamp, properties.$current_url, person.properties.email ...), persons, sessions, groups, cohort_people. Always add a WHERE on timestamp and a LIMIT (PostHog caps results at 100 rows without LIMIT, max 10000); hasMore=true means the result was cut at the limit. Example: SELECT event, count() FROM events WHERE timestamp > now() - INTERVAL 7 DAY GROUP BY event ORDER BY count() DESC LIMIT 20. Read-only; INSERT/ALTER are rejected by PostHog.',
     idempotent: true,
   },

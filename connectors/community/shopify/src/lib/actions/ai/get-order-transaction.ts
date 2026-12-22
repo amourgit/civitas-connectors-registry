@@ -15,7 +15,7 @@ export const shopifyAiGetOrderTransaction = createAction({
   displayName: 'Get Order Transaction',
   description: 'Get one payment transaction by id.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one order transaction by its id: kind, status, amount, gateway, capturable state, parent transaction and the order it belongs to. Use list_order_transactions when you only know the order. Read-only.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const getJqlFieldSuggestionsAiAction = createAction({
 	displayName: 'Get JQL Field Suggestions',
 	description: 'Suggests valid values for a JQL field.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Suggest valid JQL values for one field, e.g. the exact names of statuses, sprints, labels or custom field options, optionally matching partially typed text. Use it to write exact values in JQL for Search Issues by JQL; field names come from Get JQL Reference Data. Read-only.',
 		idempotent: true,

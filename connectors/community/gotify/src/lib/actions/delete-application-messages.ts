@@ -11,7 +11,7 @@ export const deleteApplicationMessages = createAction({
   displayName: 'Delete Application Messages',
   description: 'Delete all messages of one application.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes every message of one Gotify application, by its numeric application id (from List Applications). The application itself is kept. Needs the Client Token. Fails if the application does not exist; repeating it on an existing application changes nothing more.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const updateClassAction = createAction({
 	description: 'Changes fields of an existing class.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you set on one class: it reads the current class and sends it back with your changes, so unset fields keep their values. Classes cannot be deleted; set Active to No to deactivate one. Needs QuickBooks Online Plus or Advanced with class tracking on. Get the id from List Classes.',
 		idempotent: true,

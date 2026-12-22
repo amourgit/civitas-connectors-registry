@@ -12,7 +12,7 @@ export const onedriveDiscardCheckout = createAction({
   audience: 'ai',
   outputSchema: onedriveItemActionOutputSchema,
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Releases the check-out on a file and permanently discards every change made while it was checked out, reverting to the last checked-in version. Use Check In File instead to keep the changes. Works on personal and business drives; a retry fails once the file is no longer checked out.',
     idempotent: false,

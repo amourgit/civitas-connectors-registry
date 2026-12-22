@@ -11,7 +11,7 @@ export const cancelEmergencyRetries = createAction({
   displayName: 'Cancel Emergency Retries',
   description: 'Stop the retry loop of one emergency notification receipt',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Stop Pushover from resending one emergency (priority 2) notification, identified by the receipt returned by Send Push Message. Use it once the underlying incident is resolved so the recipient stops being re-alerted; it deletes nothing and already-delivered notifications stay. To stop many notifications at once use Cancel Emergency Retries by Tag. Safe to retry: cancelling an already-cancelled receipt is a no-op.',
     idempotent: true,

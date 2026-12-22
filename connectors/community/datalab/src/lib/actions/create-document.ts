@@ -9,7 +9,7 @@ export const createDocumentAction = createAction({
   displayName: 'Create Document',
   description: 'Turns Markdown text into a Word file, with optional tracked changes and comments.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Turn Markdown text into a Word (.docx) file stored in Activepieces and return a file link any file-taking step can use; <ins>, <del> and <comment> tags become tracked changes and comments. Pick it to produce a Word document from text; to read or convert an existing document use Convert Document instead. Waits up to 4 minutes and, if Datalab is still working, returns completed=false with a request_id for Get Result instead of failing; each run spends Datalab credits and saves a new file (limited to 10 MB on Activepieces Cloud).',
     idempotent: true,

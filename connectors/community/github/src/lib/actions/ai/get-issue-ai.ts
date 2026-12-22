@@ -11,7 +11,7 @@ export const githubGetIssueAiAction = createAction({
   displayName: 'Get Issue (Agent)',
   description: 'Fetches the full details of a single issue by number.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single issue (GET /repos/{owner}/{repo}/issues/{issue_number}) by its number, returning its current state, title, body, labels, and assignees. Works on pull request numbers too (issues and PRs share the number space). Resolve issue numbers via List Repository Issues or Search Issues and Pull Requests. Read-only and idempotent.',
     idempotent: true,

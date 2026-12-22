@@ -10,7 +10,7 @@ export const mapWebsiteAction = createAction({
   description: 'Lists the URLs found on a website.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Scans a whole website and returns the URLs found on it, useful for building a sitemap or choosing pages to scrape. Read-only.',
     idempotent: true,
   },

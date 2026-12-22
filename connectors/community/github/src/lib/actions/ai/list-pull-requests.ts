@@ -12,7 +12,7 @@ export const githubListPullRequestsAction = createAction({
   displayName: 'List Pull Requests (Agent)',
   description: 'Lists pull requests in a repository with optional filters.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists pull requests in a repository (GET /repos/{owner}/{repo}/pulls) filtered by state, head (user:branch), base branch, and sort. Returns all pages. For cross-repo or qualifier-based search use Search Issues and Pull Requests. Read-only and idempotent.',
     idempotent: true,

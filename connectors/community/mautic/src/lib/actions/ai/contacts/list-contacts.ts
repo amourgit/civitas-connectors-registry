@@ -13,7 +13,7 @@ export const mauticListContactsAction = createAction({
 	description: 'Lists Mautic contacts, filtered by a search string or field conditions.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists contacts with paging, sorting and filters. Use Search for free text or commands like "email:jane@example.com", or Where for exact column conditions such as email eq a value. Returns the matching contacts and the total count; page with Start and Limit.',
 		idempotent: true,

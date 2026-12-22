@@ -95,7 +95,7 @@ export const newContact = createTrigger({
   classification: 'READ',
   displayName: 'New Contact',
   description: 'Triggers when a new contact is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new contact record is created in the connected Zoho CRM account, emitting that contact. Polls the Contacts module ordered by creation time, so it represents newly added contacts.',
   },
   sampleData: {
@@ -169,10 +169,10 @@ export const newContact = createTrigger({
   type: TriggerStrategy.POLLING,
   props: newContactProps,
   async onEnable(context): Promise<void> {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       await adoptLegacyCursor(context.store);
     }
-    await initCursor({ store: context.store, isRepublish: context.isRepublish, now: () => zohoNow({ auth: context.auth, module: 'Contacts' }) });
+    await initCursor({ store: context.store, isResubscribe: context.isResubscribe, now: () => zohoNow({ auth: context.auth, module: 'Contacts' }) });
   },
   async onDisable(): Promise<void> {
     return;

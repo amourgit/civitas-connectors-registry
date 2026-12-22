@@ -14,7 +14,7 @@ export const odooCreateTask = createAction({
   displayName: 'Create Task',
   description: 'Create a task in an Odoo project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one Odoo project task (project.task) in a project, with optional description, assignees, deadline, tags, priority, customer and parent task (sub-task). Needs the Project app. Not idempotent: each call creates a new task. If read_back_error is set, the record was created but could not be read back: do not create it again; read it with odoo_get_records using the returned id.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const amazonBedrockCountTokens = createAction({
   description: 'Counts the input tokens a conversation would use for a model.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Counts how many input tokens a Converse request would use for a model, without running it or billing tokens, to check a prompt fits the context window or to estimate cost. Takes the same prompt, messages and system prompt as Converse. Only some models support it (e.g. Anthropic Claude Sonnet 4.6 and Opus 4.5; not every newer model); the model id must be a foundation modelId from List Foundation Models, not an inference profile.',
     idempotent: true,

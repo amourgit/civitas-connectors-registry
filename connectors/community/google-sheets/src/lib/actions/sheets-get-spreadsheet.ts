@@ -10,7 +10,7 @@ export const sheetsGetSpreadsheet = createAction({
 	displayName: 'Get Spreadsheet Info',
 	description: 'Fetch a spreadsheet\'s title and the list of its worksheets (tabs).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetches a spreadsheet\'s metadata: its title and the list of worksheets (tabs) with each tab\'s title, numeric sheet id, and grid size. Use to resolve a tab name to its numeric sheet_id (which the structural atomics need) or to discover what tabs exist before reading them. Read-only.',
 		idempotent: true,

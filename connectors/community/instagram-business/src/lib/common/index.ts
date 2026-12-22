@@ -4,7 +4,7 @@ import {
   getAccessTokenOrThrow,
 } from '@civitas/connector-common';
 import {
-  PieceAuth,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 
@@ -23,7 +23,7 @@ Those belong to Instagram Login and will not work here — this piece uses Faceb
 Your Instagram account must be a Business or Creator account linked to a Facebook Page.
 `;
 
-const instagramBusinessAuth = PieceAuth.OAuth2({
+const instagramBusinessAuth = ConnectorAuth.OAuth2({
   description: markdown,
   authUrl: 'https://graph.facebook.com/oauth/authorize',
   tokenUrl: 'https://graph.facebook.com/oauth/access_token',

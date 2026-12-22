@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { fragmentAuth } from './lib/common';
 import { createTask } from './lib/actions/create-task';
 import { updateTask } from './lib/actions/update-task';
@@ -9,10 +9,9 @@ import { customApiCall } from './lib/actions/custom-api-call';
 import { newTaskTrigger } from './lib/triggers/new-task';
 import { taskUpdatedTrigger } from './lib/triggers/task-updated';
 
-export const fragment = createPiece({
+export const fragment = createConnector({
   displayName: 'Fragment',
   auth: fragmentAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/fragment.png',
   authors: ["meenulekha-premakumar"],
   actions: [

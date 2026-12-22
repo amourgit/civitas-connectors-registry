@@ -13,7 +13,7 @@ export const mailjetGetTemplateContentAction = createAction({
 	description: 'Gets the draft or published content of a template.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets the latest draft or published content of a template.',
 		idempotent: true,
 	},

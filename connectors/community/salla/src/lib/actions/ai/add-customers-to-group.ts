@@ -10,7 +10,7 @@ export const aiAddCustomersToGroupAction = createAction({
   displayName: 'Add Customers to Group',
   description: 'Adds one or more customers to a customer group.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one or more Salla customers to a customer group and leaves their other group memberships as they are. Use it instead of Update Customer\'s group_ids, because Salla\'s docs do not say whether that replaces the current groups or adds to them; get group_id from List Customer Groups and customer IDs from List Customers. Adding a customer who is already in the group changes nothing, so a retry is safe.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const notionGetBlockChildren = createAction({
   description:
     'Reads the body content of a page or block by recursively listing its child blocks, optionally rendered as markdown.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the body content of a page or block by recursively listing its child blocks, optionally rendered as markdown. Use to read what is actually written inside a page (text, nested blocks) rather than its metadata. The block_id is a page id or parent-block id (from notion_search / notion_get_page). Read-only.',
     idempotent: true,

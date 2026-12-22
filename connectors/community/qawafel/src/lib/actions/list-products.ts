@@ -9,7 +9,7 @@ export const listProducts = createAction({
   description:
     'Get products from your catalog, with optional filters by type, supplier, SKU, and active status. Returns up to 500 products (5 pages of 100).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists products from the Qawafel catalog (up to 500). Use to browse or look up products: leave all filters blank to fetch every product, or narrow by type (sale/purchase), supplier id, active status, creation date, or an exact SKU to resolve a single product. Read-only and idempotent.',
     idempotent: true,

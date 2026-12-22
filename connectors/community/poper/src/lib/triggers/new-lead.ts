@@ -19,7 +19,7 @@ export const newLead = createTrigger({
   classification: 'READ',
   displayName: 'New Lead',
   description: 'Triggers when a Poper popup captures a new lead.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a Poper popup captures a new lead, such as a visitor submitting their email or contact details through a popup form. The event represents a single newly collected lead and delivers the submitted form data from the popup.',
   },
   props: {

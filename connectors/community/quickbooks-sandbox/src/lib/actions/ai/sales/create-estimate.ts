@@ -13,7 +13,7 @@ export const createEstimateAction = createAction({
 	description: 'Creates a estimate.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an estimate (quote) for a customer, which can later be turned into an invoice. Needs the customer id (from List Customers) and at least one line; item ids come from List Items. Not idempotent: each call creates a new estimate.',
 		idempotent: false,

@@ -8,7 +8,7 @@ import { createHubspotClient } from '../common/client';
 import { hubspotPolling } from '../common/polling';
 import { MarkdownVariant } from '@civitas/connector-sdk';
 import { OBJECT_TYPE } from '../common/constants';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 type Props = {
 	additionalPropertiesToRetrieve?: string | string[];
@@ -32,7 +32,7 @@ const polling = {
 			properties: propertiesToRetrieve,
 		});
 	},
-} satisfies Polling<AppConnectionValueForAuthProperty<typeof hubspotAuth>, Props>;
+} satisfies Polling<CredentialValueForAuthProperty<typeof hubspotAuth>, Props>;
 
 export const newDealTrigger = createTrigger({
 	auth: hubspotAuth,
@@ -40,7 +40,7 @@ export const newDealTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Deal',
 	description: 'Triggers when a new deal is created.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new deal is created in HubSpot. Each event represents one deal record with properties such as deal name, type, amount, close date, owner, forecast, and associated contacts. Polls for deals by creation date; does not fire on updates to existing deals.',
 	},

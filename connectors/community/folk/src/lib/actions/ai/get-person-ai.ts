@@ -12,7 +12,7 @@ export const getPersonAi = createAction({
   audience: 'ai',
   classification: 'READ',
   outputSchema: folkOutputSchemas.person,
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Folk person by ID (per_...): names, job title, emails, phones, URLs, addresses, companies, groups, custom field values and interaction stats. Use Search People to find the ID from a name or email. Read-only.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const getPostQuotes = createAction({
   description: 'List the posts that quote a post',
   audience: 'both',
   outputSchema: postListOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the posts that quote (repost with a comment) a Bluesky post, given its bsky.app link or AT-URI, with cursor pagination. Use Get Post Reposts for plain reposts. Read-only and idempotent.',
     idempotent: true,

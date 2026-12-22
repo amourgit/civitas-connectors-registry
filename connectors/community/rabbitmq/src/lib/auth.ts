@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { rabbitmqCommon } from './common';
 
-export const rabbitmqAuth = PieceAuth.CustomAuth({
+export const rabbitmqAuth = ConnectorAuth.CustomAuth({
   description: 'Connect to your RabbitMQ broker over AMQP. Add the Management API URL to let AI agents list queues, exchanges and bindings.',
   required: true,
   props: {
@@ -15,7 +15,7 @@ export const rabbitmqAuth = PieceAuth.CustomAuth({
       description: 'Username',
       required: true,
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       description: 'Password',
       required: true,

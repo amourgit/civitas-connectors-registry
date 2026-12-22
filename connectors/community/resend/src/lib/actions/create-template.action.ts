@@ -12,7 +12,7 @@ export const createTemplate = createAction({
   outputSchema: createTemplateOutputSchema,
   description: 'Create a new reusable email template',
   audience: 'ai',
-  aiMetadata: { description: 'Creates a new reusable email template from HTML (and optional plain text), returning its ID. The template starts as an unpublished draft — use Publish Template to make it available for sending. Not idempotent — each call creates a new template even if the name matches an existing one.', idempotent: false },
+  usageHints: { description: 'Creates a new reusable email template from HTML (and optional plain text), returning its ID. The template starts as an unpublished draft — use Publish Template to make it available for sending. Not idempotent — each call creates a new template even if the name matches an existing one.', idempotent: false },
   props: {
     name: Property.ShortText({ displayName: 'Name', required: true }),
     html: Property.LongText({ displayName: 'HTML Body', required: true }),

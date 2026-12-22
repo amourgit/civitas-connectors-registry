@@ -11,7 +11,7 @@ export const githubCreateIssueCommentAiAction = createAction({
   displayName: 'Create Issue Comment (Agent)',
   description: 'Posts a comment on an issue or pull request.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a comment on an issue (POST /repos/{owner}/{repo}/issues/{issue_number}/comments). Pull requests share the issue number space, so this also adds a general PR comment (for an inline code-review comment use Create Pull Request Review Comment instead). Not idempotent: each call appends a new comment.',
     idempotent: false,

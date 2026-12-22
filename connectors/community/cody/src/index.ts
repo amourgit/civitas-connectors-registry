@@ -1,4 +1,4 @@
-import { PieceAuth, createPiece } from "@civitas/connector-sdk";
+import { ConnectorAuth, createConnector } from "@civitas/connector-sdk";
 import { createDocumentFromText } from "./lib/actions/create-document-from-text";
 import { uploadFileAction } from "./lib/actions/upload-file";
 import { sendMessageAction } from "./lib/actions/send-message";
@@ -26,11 +26,11 @@ import { getDocumentAction } from "./lib/actions/get-document";
 import { deleteDocumentAction } from "./lib/actions/delete-document";
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { codyClient } from "./lib/common/client";
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
-// Define the authentication property using PieceAuth.SecretText
+// Define the authentication property using ConnectorAuth.SecretText
 // This will create a secure text input field in the UI for the user's API key.
-export const codyAuth = PieceAuth.SecretText({
+export const codyAuth = ConnectorAuth.SecretText({
     displayName: 'API Key',
     description: `Visit your Cody AI API Keys page to retrieve the API key.`,
     required: true,
@@ -39,7 +39,7 @@ export const codyAuth = PieceAuth.SecretText({
             try {
                 await codyClient.listBots({
                     secret_text: auth,
-                    type: AppConnectionType.SECRET_TEXT,
+                    type: CredentialType.SECRET_TEXT,
                 });
                 return {
                     valid: true,
@@ -60,10 +60,9 @@ export const codyAuth = PieceAuth.SecretText({
     },
 });
 
-export const cody = createPiece({
+export const cody = createConnector({
     displayName: "Cody",
     auth: codyAuth,
-    minimumSupportedRelease: '0.86.4',
     logoUrl: "https://cdn.activepieces.com/pieces/cody.png",
     authors: [ 'Pranith124','sanket-a11y' ],
     actions: [

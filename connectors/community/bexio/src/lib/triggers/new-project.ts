@@ -1,11 +1,11 @@
-import { createTrigger, TriggerStrategy, Property, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, Property, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { bexioAuth } from '../auth';
 import { BexioClient } from '../common/client';
 import { bexioOutputSchemas } from '../common/output-schemas';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof bexioAuth>,
+  CredentialValueForAuthProperty<typeof bexioAuth>,
   { status_id?: number }
 > = {
   strategy: DedupeStrategy.LAST_ITEM,
@@ -65,7 +65,7 @@ export const newProjectTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Project',
   description: 'Triggers when a Project is created or updated with the chosen status',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a project is created or updated in Bexio, optionally filtered to a chosen project status. Emits each matching project with its number, name, dates, status, type, contact, invoicing and budget settings. Use to track new or changing projects.',
   },
   outputSchema: bexioOutputSchemas.projectOutputSchema,

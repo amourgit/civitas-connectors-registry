@@ -12,7 +12,7 @@ export const listSitemaps = createAction({
   displayName: 'List Sitemaps',
   description: 'Lists the sitemaps submitted for a site.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the sitemaps submitted for a property picked from a list, with their processing status. Agents use List Sitemaps (by Site URL). Read-only and safe to retry.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const updateLiveCollectionItemsAction = createAction({
 	description: 'Updates several CMS collection items and publishes the changes to the live site.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates several items of one CMS collection and publishes the changes to the live site in one request; each entry changes only the fields and flags it carries. Use Update Collection Items to change the staged versions without publishing, or Update Live Collection Item for a single item. A collection created since the last site publish returns 404 here until a site publish finishes (Publish Site returns before the publish is done; retry after a few seconds). Get the collection id from List Collections and the item ids from List Live Collection Items.',
 		idempotent: true,

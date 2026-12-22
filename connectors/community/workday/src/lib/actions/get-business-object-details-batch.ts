@@ -12,7 +12,7 @@ export const getBusinessObjectDetailsBatchAction = createAction({
 	displayName: 'Get Business Object Details (Batch)',
 	description: 'Retrieves details for one or more business objects by ID in a single step.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Fetches the full record for one or more Workday business objects by ID in a single step, for one object type. With the SOAP source (the default, needs ISU credentials) it fetches all IDs in one request for Worker, Organization, Job Profile, Location, Job Family, Job Family Group, Job Classification Group, Position, Worker Document, Citizenship Status, Job Requisition, Evergreen Requisition, Applicant, Payee, or Customer Contract; IDs may be WIDs or the object ID (e.g. Employee ID), and an unknown ID fails the step with Workday's error. With the REST source it reads a module's Worker, Case, or Time Entry record or a custom REST path. Use when the record IDs are already known; use Search Business Object (Batch) to find records by criteria. Read-only and idempotent.",
 		idempotent: true,

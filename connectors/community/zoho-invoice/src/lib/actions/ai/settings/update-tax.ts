@@ -14,7 +14,7 @@ export const updateTaxAction = createAction({
 	description: "Changes a tax's name, percentage or type.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Changes a tax's name, percentage or type. Fields left empty keep their current value. Use List Taxes to find the ID. Needs the Admin role.",
 		idempotent: true,

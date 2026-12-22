@@ -1,15 +1,14 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { signrequestAuth } from './lib/common/auth';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { sendSignrequest } from './lib/actions/send-signrequest';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const signrequest = createPiece({
+export const signrequest = createConnector({
   displayName: 'Signrequest',
   auth: signrequestAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/signrequest.png',
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   authors: ['sanket-a11y'],
   actions: [
     sendSignrequest,

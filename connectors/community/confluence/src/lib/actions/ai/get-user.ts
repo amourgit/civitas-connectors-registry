@@ -12,7 +12,7 @@ export const getUserAction = createAction({
 	description: 'Gets a user by account ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one Confluence user by Atlassian account ID: display name, public name, email (when visible), time zone and account status. Use Find User to search by name or email.',
 		idempotent: true,

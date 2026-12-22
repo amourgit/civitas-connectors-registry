@@ -15,7 +15,7 @@ export const raindropCreateBookmarkAction = createAction({
   description: 'Saves a new bookmark (raindrop) from a URL.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Saves a URL as a new Raindrop.io bookmark, optionally with title, excerpt, note, tags, collection and favourite flag. Missing title, excerpt and cover are parsed from the page in the background. Not idempotent: each call adds another bookmark, even for a URL already saved (use Check URLs Exist first to avoid duplicates).',
     idempotent: false,

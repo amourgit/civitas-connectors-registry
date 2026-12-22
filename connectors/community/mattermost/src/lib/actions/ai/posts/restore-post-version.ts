@@ -13,7 +13,7 @@ export const restorePostVersionAction = createAction({
   description: 'Restores an edited post to one of its earlier versions.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Restores a post the connected user wrote to an earlier version from Get Post Edit History; the current text becomes a new history entry. Only the author can do this.',
     idempotent: false,

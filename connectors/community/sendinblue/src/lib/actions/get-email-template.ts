@@ -12,7 +12,7 @@ export const getEmailTemplate = createAction({
 	displayName: 'Get Email Template',
 	description: 'Fetch a single Brevo email template by id.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Looks up a single Brevo email template by its id and returns its full details including subject, sender and HTML content. Returns found:false instead of failing when no template matches, so it is safe to branch on. Read-only and idempotent.',
 		idempotent: true,

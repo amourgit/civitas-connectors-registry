@@ -14,7 +14,7 @@ export const getHorizontalSectionAction = createAction({
   description: 'Gets a horizontal section of a SharePoint site page.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one horizontal section of a SharePoint site page with its layout, emphasis, columns and web parts. List Horizontal Sections returns the section IDs.',
     idempotent: true,

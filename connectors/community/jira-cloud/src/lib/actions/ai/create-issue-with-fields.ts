@@ -13,7 +13,7 @@ export const createIssueWithFieldsAiAction = createAction({
 	displayName: 'Create Issue with Fields',
 	description: 'Creates an issue from a project, issue type, summary and optional fields.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Create one issue in a project with a summary, issue type and optional description, assignee, priority, labels, parent, due date and any custom fields by field ID. Get the issue type ID from Get Issue Types and the required custom fields from Get Issue Type Create Fields; for many issues at once use Bulk Create Issues. Not idempotent: each call creates a new issue.',
 		idempotent: false,

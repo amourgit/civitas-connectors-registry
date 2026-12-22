@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, DynamicPropsValue, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, DynamicPropsValue, Property } from '@civitas/connector-sdk';
 
 import Onfleet from '@onfleet/node-onfleet';
 import { onfleetAuth } from '../..';
@@ -396,7 +396,7 @@ export const common = {
     return await onfleetApi.workers.get();
   },
 
-  async subscribeWebhook(auth: AppConnectionValueForAuthProperty<typeof onfleetAuth>, webhookUrl: string, triggerId: any) {
+  async subscribeWebhook(auth: CredentialValueForAuthProperty<typeof onfleetAuth>, webhookUrl: string, triggerId: any) {
     const onfleetApi = new Onfleet(auth.secret_text);
 
     return (
@@ -407,7 +407,7 @@ export const common = {
     ).id;
   },
 
-  async unsubscribeWebhook(auth: AppConnectionValueForAuthProperty<typeof onfleetAuth>, webhookId: string) {
+  async unsubscribeWebhook(auth: CredentialValueForAuthProperty<typeof onfleetAuth>, webhookId: string) {
     const onfleetApi = new Onfleet(auth.secret_text);
 
     return await onfleetApi.webhooks.deleteOne(webhookId);

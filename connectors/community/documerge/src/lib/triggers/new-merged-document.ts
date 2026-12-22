@@ -11,7 +11,7 @@ export const newMergedDocument = createTrigger({
   classification: 'READ',
   displayName: 'New Merged Document',
   description: 'Triggers when a merged/populated document is created',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when DocuMerge finishes generating a merged/populated document, delivered via a webhook the user configures on a document in their DocuMerge dashboard. The event represents a completed document merge and can carry the merged field data and a temporary download URL.',
   },
   props: {

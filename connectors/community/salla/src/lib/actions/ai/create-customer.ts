@@ -11,7 +11,7 @@ export const aiCreateCustomerAction = createAction({
   displayName: 'Create Customer',
   description: 'Creates a new customer in the store.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Salla customer from a first name, last name and mobile number with its country code, plus optional email, gender, birthday and customer groups. Use List Customers first to check the customer does not already exist, and Update Customer to change one. Fails, and sends nothing, when another customer already has the mobile or the email, so a retry after a success fails too.',
     idempotent: false,

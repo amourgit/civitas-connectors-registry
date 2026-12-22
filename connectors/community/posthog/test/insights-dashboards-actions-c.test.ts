@@ -34,7 +34,7 @@ describe('metadata', () => {
   it.each([getInsight, createInsight, getDashboard, createDashboard, listActions, getAction])('$name is an ai action with schema', (a) => {
     expect(a.audience).toBe('ai');
     expect(a.outputSchema).toBeDefined();
-    expect(a.aiMetadata?.description).toBeTruthy();
+    expect(a.usageHints?.description).toBeTruthy();
     for (const p of Object.values(a.props)) expect(Reflect.get(p, 'type')).not.toBe('DROPDOWN');
   });
 });

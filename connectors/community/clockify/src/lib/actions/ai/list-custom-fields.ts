@@ -14,7 +14,7 @@ export const listCustomFieldsAction = createAction({
 	description: 'Lists the custom fields of a workspace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the custom fields defined in a workspace with their IDs, types, allowed values and defaults, optionally filtered by name, status or entity type (TIMEENTRY or USER). Needs a Clockify plan with custom fields (Pro or higher).',
 		idempotent: true,

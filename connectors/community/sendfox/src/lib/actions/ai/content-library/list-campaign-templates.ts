@@ -13,7 +13,7 @@ export const listCampaignTemplatesAction = createAction({
   description: 'List your saved SendFox campaign templates',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page (20 per page) of saved campaign templates with their IDs, names and HTML. Optionally filters by name.',
     idempotent: true,

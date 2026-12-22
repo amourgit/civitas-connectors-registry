@@ -9,7 +9,7 @@ export const getJobStatus = createAction({
   displayName: 'Get Job Status',
   description: 'Check an export, upload or import job and get its result (download links, asset or designs).',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Checks a Canva async job. Human step; agents use canva_get_export_job, canva_get_asset_upload_job or canva_get_import_job. Read-only.',
     idempotent: true,
   },

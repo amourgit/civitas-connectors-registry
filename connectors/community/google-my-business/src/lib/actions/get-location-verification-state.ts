@@ -11,7 +11,7 @@ export const getLocationVerificationState = createAction({
   displayName: 'Get Location Verification State',
   description: 'Gets whether a location is verified and can publish changes.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the Voice of Merchant state of a Google Business Profile location: whether the owner has control (hasVoiceOfMerchant), whether a verification is pending, and what to do otherwise. Use to explain why edits, posts or metrics fail on an unverified location. Read-only and safe to repeat.',
     idempotent: true,

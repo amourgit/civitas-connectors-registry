@@ -14,7 +14,7 @@ export const getContactAction = createAction({
 	displayName: 'Get Contact',
 	description: 'Gets a contact with its tags, lists and custom field values.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one contact by ID or email, with its custom field values, tag associations and list memberships. Use it after List Contacts when you need a contact\'s details. Read-only and safe to repeat.',
 		idempotent: true,

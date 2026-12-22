@@ -11,7 +11,7 @@ export const exaSearchAction = createAction({
   displayName: 'Search the Web',
   description: 'Searches the web with Exa and returns flat result rows.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the live web with Exa and returns ranked pages with title, URL, date and optionally page text, highlights or a query-guided summary. Use to discover pages for a topic; use exa_get_contents when the URLs are already known and exa_answer for a direct cited answer. Type sets depth and price (instant $0.004, auto/fast $0.007, deep modes $0.012 to $0.015); the company and people categories reject published-date filters and excludeDomains. Read-only and idempotent.',
     idempotent: true,

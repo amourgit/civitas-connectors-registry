@@ -14,7 +14,7 @@ export const createKnowledgeBaseAction = createAction({
   displayName: 'Create Knowledge Base',
   description: 'Creates a knowledge base from texts, URLs or a file.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Retell knowledge base from text snippets, web page URLs and/or one file, which agents can then search during calls. Indexing runs in the background (status in_progress). Each run creates another knowledge base.',
     idempotent: false,

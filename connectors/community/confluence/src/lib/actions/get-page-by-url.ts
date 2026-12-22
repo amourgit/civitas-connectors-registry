@@ -11,7 +11,7 @@ export const getPageByUrlAction = createAction({
 	displayName: 'Get Page by URL',
 	description: 'Gets a page from its web address.',
 	audience: 'both',
-	aiMetadata: { description: 'Fetches a single Confluence page when you have its web URL rather than its numeric ID, parsing the page ID out of the URL automatically. Use instead of Get Page Content when the agent only has a copy-pasted page link. The body representation (storage, view, atlas doc, or none) is selectable. Read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'Fetches a single Confluence page when you have its web URL rather than its numeric ID, parsing the page ID out of the URL automatically. Use instead of Get Page Content when the agent only has a copy-pasted page link. The body representation (storage, view, atlas doc, or none) is selectable. Read-only and idempotent.', idempotent: true },
 	propertyGroups: [
 		{ key: 'source', display: 'section', label: 'Page to Read', icon: 'file', props: ['url', 'bodyFormat'] },
 	],

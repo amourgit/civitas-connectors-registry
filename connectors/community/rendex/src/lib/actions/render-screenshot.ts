@@ -13,7 +13,7 @@ export const renderScreenshot = createAction({
   displayName: 'Render Screenshot',
   description: 'Render a URL, HTML or Markdown to a PNG, JPEG, WebP or PDF file, with viewport, element, wait and extraction options.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renders exactly one source (URL, HTML or Markdown) to a PNG, JPEG, WebP or PDF file and returns the stored file plus capture metadata; optionally also returns the page text (Extract Text). Fill exactly one of URL, HTML or Markdown, otherwise the call is refused. Template Data fills {{placeholders}} and only works with HTML or Markdown. Use Create Render Link for a shareable image URL instead of a file, and Extract Page Content when only the text is needed. Each call spends one Rendex credit and creates a new file, so retries render again.',
     idempotent: false,

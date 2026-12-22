@@ -12,7 +12,7 @@ export const listAssociatedTeams = createAction({
   description: 'Lists the teams the signed-in user is associated with, including teams reached through shared channels.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the teams the signed-in user is associated with: teams they are a direct member of plus teams whose shared channels they belong to, with each team ID and tenant ID. Use List Joined Teams for direct memberships only.',
     idempotent: true,

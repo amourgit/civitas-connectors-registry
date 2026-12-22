@@ -13,7 +13,7 @@ export const zendeskDeleteOrganization = createAction({
   description: 'Delete an organization.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one organization; its users and tickets remain but lose the association. Cannot be undone. Requires an admin.',
     idempotent: false,

@@ -10,7 +10,7 @@ export const cancelSubscription = createAction({
   description: 'Cancel a subscription at the end of its billing period.',
   audience: 'both',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Cancels a subscription at the end of its current billing period; the customer keeps access until then and it can be resumed with Resume Subscription during that grace period. Repeat calls are safe and return the cancelled subscription.',
     idempotent: true,

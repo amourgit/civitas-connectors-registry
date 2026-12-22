@@ -14,7 +14,7 @@ export const getGlobalCalendarAction = createAction({
   description: 'Lists the calendar events of the connected user across all workspaces.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every dated item the connected user can access and every task assigned to them, across all workspaces, in a date range. Each event carries a uid, which Update Calendar Event takes. Use Get Space Calendar or Get App Calendar to limit it to one workspace or app.',
     idempotent: true,

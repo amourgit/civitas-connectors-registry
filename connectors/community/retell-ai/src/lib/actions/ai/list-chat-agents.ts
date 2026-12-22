@@ -13,7 +13,7 @@ export const listChatAgentsAction = createAction({
   displayName: 'List Chat Agents',
   description: 'Lists chat agents.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Retell chat (text/SMS) agents only, optionally matching a search text. Use it to find the agent_id for Create Chat or Create SMS Chat. Pass pagination_key for the next page. Read-only.',
     idempotent: true,

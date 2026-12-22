@@ -134,7 +134,7 @@ export const newOrUpdatedRowTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New or Updated Row',
 	description: 'Triggers when a new row is added or modified in a spreadsheet.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a row in the selected worksheet is added or any of its cell values change; can be narrowed to watch a single trigger column. Each event represents one new or changed row with its current values. Moving rows (insert, delete, sort) and format-only changes do not fire; a row whose cells are all cleared fires once with blank values, unless it is the last row of data (that reads as a deletion and does not fire); inserting a copy of an existing row fires once. With a trigger column, a new row fires once that column is filled. Delivery may lag up to a few minutes due to Google notification delays.',
 	},
@@ -214,7 +214,7 @@ export const newOrUpdatedRowTrigger = createTrigger({
 		const identity = { spreadsheetId, sheetId, triggerColumn };
 		await getWorkSheetName(context.auth, spreadsheetId, sheetId);
 		const keepSnapshot =
-			context.isRepublish === true &&
+			context.isResubscribe === true &&
 			!isNil(await rowSnapshot.loadSnapshot({ store: context.store, key: SNAPSHOT_STORE_KEY, identity }));
 		if (!keepSnapshot) {
 			const { grid, readAt } = await rowRun.readRows({ auth: context.auth, spreadsheetId, sheetId });

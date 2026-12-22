@@ -10,7 +10,7 @@ export const dropboxCopyEntry = createAction({
   displayName: 'Copy Entry',
   description: 'Copy a file or folder',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Copies a Dropbox file or folder to a new path, leaving the original in place. Handles both files and folders, so no separate action is needed for each. Use Start Copy Batch for many entries at once. Not idempotent: each call creates another copy, so repeating it conflicts or, with autorename, produces duplicates.',
     idempotent: false,

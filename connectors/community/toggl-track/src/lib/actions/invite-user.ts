@@ -11,7 +11,7 @@ export const inviteUser = createAction({
   displayName: 'Invite User to Organization',
   description: 'Invite someone by email to an organization and workspace.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a Toggl invitation email to one address for the given workspace. Classic only. Returns the created invitations and messages. A retry can send another email.',
     idempotent: false,

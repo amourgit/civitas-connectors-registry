@@ -14,7 +14,7 @@ export const createStatusAction = createAction({
   description: 'Posts a status update to a workspace, optionally with files, a link or a poll.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a status message to one Podio workspace stream, with optional files, link and a poll question. Each call posts a new status; use Update Status to correct one. The space id comes from List Org Spaces; Question Text and Question Options go together.',
     idempotent: false,

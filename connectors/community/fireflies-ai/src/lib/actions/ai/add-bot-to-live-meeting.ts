@@ -12,7 +12,7 @@ export const addBotToLiveMeetingAction = createAction({
   displayName: 'Add Bot to Live Meeting',
   description: 'Sends the Fireflies bot (Fred) to a meeting that is happening now.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends the Fireflies notetaker bot into a live online meeting (Google Meet, Zoom, Teams) by its link so it records and transcribes it. Limited to 3 calls per 20 minutes per user. Each call sends another join request, so do not retry blindly.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const convertHtmlAction = createAction({
   displayName: 'Convert HTML',
   description: 'Render a raw HTML string (with optional CSS) to PDF using Chromium.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renders a raw HTML string (with optional injected CSS) to PDF via Chromium. Choose this when the agent holds HTML markup it generated or assembled in memory, rather than a file or URL. Requires the HTML content as input. Not idempotent: each call performs a fresh remote render on the FileToPDF service that produces a new file and consumes account credits.',
     idempotent: false,

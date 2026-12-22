@@ -9,7 +9,7 @@ export const subscriptionPaymentFailedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Subscription Payment Failed',
   description: 'Triggers when a subscription renewal payment fails',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a subscription renewal payment in Lemon Squeezy fails. Represents the failed subscription invoice; use to handle dunning, notify the customer, or restrict access.',
   },
   type: TriggerStrategy.WEBHOOK,

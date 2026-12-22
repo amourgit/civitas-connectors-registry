@@ -11,7 +11,7 @@ export const getFileSignedUrl = createAction({
 	displayName: 'Get File Download URL',
 	description: 'Get a temporary link to download an uploaded file.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a time-limited signed URL (1 to 168 hours, default 24) that downloads one uploaded file without an API key. Use it to hand a file to another service by link; use Download File when the flow itself needs the bytes. Each call issues a new URL, but nothing is changed in the account.',
 		idempotent: true,

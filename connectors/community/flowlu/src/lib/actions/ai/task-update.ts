@@ -13,7 +13,7 @@ export const flowluTaskUpdate = createAction({
   displayName: 'Update Task',
   description: 'Updates fields on a Flowlu task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you pass on one Flowlu task, identified by task_id; omitted fields keep their current value. Use to rename, reschedule, reassign, move to another workflow status, or complete a task (status 5). Requires at least one field to change. Idempotent: repeating the same update leaves the task in the same state.',
     idempotent: true,

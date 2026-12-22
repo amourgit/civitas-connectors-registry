@@ -16,7 +16,7 @@ export const stripeListInvoices = createAction({
   displayName: 'List Invoices (Agent)',
   description: 'List Stripe invoices.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pages through invoices, newest first, optionally filtered by customer, status, or subscription. Use to enumerate invoices or resolve an invoice ID; for query-language matching use Search Invoices, or Get Invoice when you have the in_ ID. Read-only and idempotent.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const getCollectionSchemaAction = createAction({
   displayName: 'Get Collection Fields',
   description: 'Lists the fields of a collection, with their types.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the field list of a Total CMS collection (name, label, field type, data type, required, and whether Find Objects returns it). Call it before Create Object or Update Object to learn which field names to send. Read-only and safe to retry.',
     idempotent: true,

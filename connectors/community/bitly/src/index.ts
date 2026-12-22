@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { bitlyAuth } from './lib/common/auth';
 import { bitlyBaseUrl } from './lib/common/client';
 import { newBitlinkCreatedTrigger } from './lib/triggers/new-bitlink-created';
@@ -10,14 +10,13 @@ import { createQrCodeAction } from './lib/actions/create-qr-code';
 import { getBitlinkDetailsAction } from './lib/actions/get-bitlink-details';
 import { updateBitlinkAction } from './lib/actions/update-bitlink';
 
-export const bitly = createPiece({
+export const bitly = createConnector({
   displayName: 'Bitly',
   description: 'URL shortening and link management platform with analytics.',
   auth: bitlyAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/bitly.png',
   authors: ['aryel780'],
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   actions: [
     archiveBitlinkAction,
     createBitlinkAction,

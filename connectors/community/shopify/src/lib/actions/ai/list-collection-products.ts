@@ -20,7 +20,7 @@ export const shopifyAiListCollectionProducts = createAction({
   displayName: 'List Collection Products',
   description: 'List the products in a collection, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the products currently in one collection (manual picks and products matching its conditions) as product summaries. With the default sort the collection\'s own sort order is used. Paged: pass end_cursor back as the cursor while has_next_page is true. Read-only.',
     idempotent: true,

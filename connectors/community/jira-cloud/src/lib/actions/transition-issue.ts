@@ -18,7 +18,7 @@ export const transitionIssueAction = createAction({
   description:
     'Moves an issue to a new status by executing a workflow transition.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Execute a workflow transition on a Jira issue to move it to a new status (e.g. In Progress to Done), returning the refreshed issue. The transition must be valid from the issue\'s current status under its workflow, so it is not idempotent: re-running after the move succeeds fails because the transition is no longer available.',
     idempotent: false,

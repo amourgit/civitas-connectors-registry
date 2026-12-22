@@ -13,7 +13,7 @@ export const updateUserCostRateAction = createAction({
 	description: "Sets a user's cost rate in a workspace.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Sets a member's cost (labour) rate in a workspace, in cents. Needs workspace admin and a Clockify plan with cost rates (Pro or higher). Returns the updated workspace.",
 		idempotent: true,

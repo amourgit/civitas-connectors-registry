@@ -1,7 +1,7 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { JiraAuth, jiraCloudAuth } from './auth';
 import { createIssueAction } from './lib/actions/create-issue';
 import { searchIssues } from './lib/actions/search-issues';
@@ -89,14 +89,13 @@ import { transitionIssueStatusAiAction } from './lib/actions/ai/transition-issue
 import { updateCommentAiAction } from './lib/actions/ai/update-comment';
 import { uploadAttachmentAiAction } from './lib/actions/ai/upload-attachment';
 
-export const jiraCloud = createPiece({
+export const jiraCloud = createConnector({
 	displayName: 'Jira Cloud',
 	description: 'Issue tracking and project management',
 
 	auth: jiraCloudAuth,
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/jira.png',
-	categories: [PieceCategory.PRODUCTIVITY],
+	categories: [ConnectorCategory.PRODUCTIVITY],
 	authors: ['kishanprmr', 'MoShizzle', 'abuaboud', 'prasanna2000-max', 'sanket-a11y'],
 	actions: [
 		createIssueAction,

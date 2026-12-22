@@ -13,7 +13,7 @@ export const senderListCampaignComplaintsAction = createAction({
 	description: 'Lists one page of the spam complaints of a campaign.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists one page of the subscribers who reported the campaign as spam. Page through with Page and Limit using the returned meta.',
 		idempotent: true,

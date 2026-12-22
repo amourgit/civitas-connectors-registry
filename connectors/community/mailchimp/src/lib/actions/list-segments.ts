@@ -12,7 +12,7 @@ export const listSegments = createAction({
   displayName: 'List Segments and Tags',
   description: 'List the segments and tags of an audience.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists segments of one audience (list_id) one page at a time with ID, name, type and member count. Type "static" covers tags and static segments, "saved" covers condition-based segments, "fuzzy" covers fuzzy segments; leave Type empty for all. The numeric ID is the segment_id for segment member actions and campaign targeting. Check has_more for more pages. Read-only.',
     idempotent: true,
   },

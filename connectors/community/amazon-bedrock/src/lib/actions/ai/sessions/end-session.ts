@@ -12,7 +12,7 @@ export const amazonBedrockEndSession = createAction({
   description: 'Ends a Bedrock session so nothing more can be added to it.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Ends an Amazon Bedrock session (sessionId or sessionArn from Create Session or List Sessions), setting its status to ENDED: its invocations and steps stay readable but nothing more can be added. Pick it over Delete Session to keep the history; a session must be ended before Delete Session can remove it.',
     idempotent: true,

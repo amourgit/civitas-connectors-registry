@@ -13,7 +13,7 @@ export const listCurrenciesAction = createAction({
 	description: 'Lists the currencies of a Zoho Invoice organization.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the currencies enabled in the organization with currency_id, code, symbol and whether it is the base currency, one page at a time. Use it to find the currency_id other actions need.',
 		idempotent: true,

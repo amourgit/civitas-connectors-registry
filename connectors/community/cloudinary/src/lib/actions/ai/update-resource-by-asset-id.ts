@@ -13,7 +13,7 @@ export const cloudinaryUpdateResourceByAssetId = createAction({
   description: 'Updates an asset\'s display name, folder, tags, context, structured metadata or moderation status by asset ID.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Same as Update Resource but targets the asset by its immutable asset_id; omitted fields stay unchanged. Tags and Context replace the existing values.',
     idempotent: true,

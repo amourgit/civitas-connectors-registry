@@ -16,7 +16,7 @@ export const googleTasksCompleteTaskAction = createAction({
   displayName: 'Mark Task Complete',
   description: 'Mark an existing task as completed.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Mark an existing task as completed (by task id). Idempotent — re-completing a done task is a no-op. Use Update Task to reopen or edit other fields.',
     idempotent: true,

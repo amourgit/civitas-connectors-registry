@@ -11,7 +11,7 @@ export const deleteParagraphBullets = createAction({
   displayName: 'Delete Paragraph Bullets',
   description: 'Remove bullet list formatting from paragraphs in a range of a Google Docs document',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes bullet or numbered list formatting from all paragraphs within the given character index range in a Google Docs document. The paragraphs\' text content is preserved; only the list nesting and bullet glyphs are removed. Obtain valid startIndex and endIndex from Get Document End Index (gdocs_get_document_end_index) — indices cannot be guessed. Idempotent: re-running on already plain paragraphs is a no-op.',
     idempotent: true,

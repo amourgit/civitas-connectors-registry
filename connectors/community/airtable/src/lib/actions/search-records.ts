@@ -20,7 +20,7 @@ export const airtableSearchRecordsAction = createAction({
   description: 'Find records where a field matches a value.',
   audience: 'ai',
   outputSchema: searchRecordsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds records in a table where a single field contains or exactly equals a value — the simple "find the record where X = Y" path that builds the Airtable formula for you. Use this by default to resolve a record ID from a known field value; for complex formula filters or sorting use List Records (Agent). Read-only and idempotent.',
     idempotent: true,

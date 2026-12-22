@@ -19,7 +19,7 @@ export const newProject = createTrigger({
   classification: 'READ',
   displayName: 'New Project',
   description: 'Fires when a new project is created in a workspace.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a project is created in the workspace, delivering the project. Needs a webhook created manually in Toggl. Classic only.',
   },
   props: {

@@ -12,7 +12,7 @@ export const updateFormSubmissionAction = createAction({
 	description: 'Sets hidden field values on a form submission.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets the values of hidden fields on a form submission; only hidden fields already defined on the form can be set, and fields not given keep their value. Get Form lists the form fields. Get the submission id from List Form Submissions or List Site Form Submissions. Webflow answers 409 until the site has been published, so run Publish Site first if it does.',
 		idempotent: true,

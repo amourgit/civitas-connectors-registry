@@ -14,14 +14,14 @@ import {
 export const createShopifyWebhookTrigger = ({
   name,
   description,
-  aiMetadata,
+  usageHints,
   displayName,
   sampleData,
   topic,
 }: {
   name: string;
   description: string;
-  aiMetadata?: { description: string };
+  usageHints?: { description: string };
   displayName: string;
   topic: string;
   sampleData: Record<string, unknown>;
@@ -31,7 +31,7 @@ export const createShopifyWebhookTrigger = ({
     name,
     classification: 'READ',
     description,
-    aiMetadata,
+    usageHints,
     displayName,
     props: {},
     sampleData: sampleData,

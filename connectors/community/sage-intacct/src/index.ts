@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createBillAction } from './lib/actions/create-bill';
 import { createBillAiAction } from './lib/actions/create-bill-ai';
 import { createContactAction } from './lib/actions/create-contact';
@@ -28,13 +28,12 @@ import { newCustomerTrigger } from './lib/triggers/new-customer';
 import { newPaymentReceivedTrigger } from './lib/triggers/new-payment-received';
 import { newVendorTrigger } from './lib/triggers/new-vendor';
 
-export const sageIntacct = createPiece({
+export const sageIntacct = createConnector({
   displayName: 'Sage Intacct',
   description: 'Cloud financial management and accounting software.',
   auth: sageIntacctAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/sage-intacct.png',
-  categories: [PieceCategory.ACCOUNTING],
+  categories: [ConnectorCategory.ACCOUNTING],
   authors: ['OdaiAhmed99'],
   actions: [
     createCustomerAction,

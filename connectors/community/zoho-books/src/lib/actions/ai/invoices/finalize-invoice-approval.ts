@@ -15,7 +15,7 @@ export const finalizeInvoiceApprovalAction = createAction({
   description: 'Gives the final approval for a Zoho Books invoice in a multi-level approval flow.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gives the final approval for an invoice that needs a final step in a multi-level approval flow; use Approve Invoice for the regular approval. Needs the invoice approval workflow enabled in Zoho Books.',
     idempotent: true,

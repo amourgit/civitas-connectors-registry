@@ -11,7 +11,7 @@ export const addNoteToCollectionAction = createAction({
   displayName: 'Add Note to Collection',
   description: 'Add an existing note to an existing collection.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Links an existing Mem note to an existing collection without changing either. Set semantics: adding a note that is already in the collection leaves the same membership.',
     idempotent: true,
   },

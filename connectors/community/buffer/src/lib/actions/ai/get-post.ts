@@ -12,7 +12,7 @@ export const getPost = createAction({
   displayName: 'Get a Post',
   description: 'Get one Buffer post by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Buffer post by Post ID: text, status, scheduled and sent times, channel, tags, media, service settings in metadata (the link preview card on Facebook, LinkedIn, Threads, Bluesky and Substack; the YouTube title, privacy and category), the publishing error when status is error, the published link and allowedActions. Use it to check why a post failed or whether it may be edited or deleted. Create a Post, Edit a Post and List Posts already return the same post shape, so skip this call when that data is fresh. Read-only.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const getSurveyAiAction = createAction({
   displayName: 'Get Survey (AI)',
   description: 'Gets a Formbricks survey by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get a Formbricks survey by ID with its status and questions (question ID, type, plain-text headline). Use the question IDs as keys when reading or writing response answers. Read-only, safe to retry.',
     idempotent: true,

@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { calltidycalapi } from './common';
 
 const markdown = `To create a personal access token:
@@ -10,14 +10,14 @@ const markdown = `To create a personal access token:
 
 API access needs a paid TidyCal plan.`;
 
-export const tidyCalAuth = PieceAuth.SecretText({
+export const tidyCalAuth = ConnectorAuth.SecretText({
   displayName: 'Personal Access Token',
   description: markdown,
   required: true,
   validate: async ({ auth }) => {
     try {
       await calltidycalapi(HttpMethod.GET, 'bookings', {
-        type: AppConnectionType.SECRET_TEXT,
+        type: CredentialType.SECRET_TEXT,
         secret_text: auth,
       }, undefined);
       return {

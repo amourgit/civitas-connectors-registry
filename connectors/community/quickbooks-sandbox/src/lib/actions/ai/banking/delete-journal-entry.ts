@@ -12,7 +12,7 @@ export const deleteJournalEntryAction = createAction({
 	description: 'Permanently deletes a journal entry.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one journal entry; it cannot be restored. Reads the latest SyncToken first. Get the id from List Journal Entries.',
 		idempotent: false,

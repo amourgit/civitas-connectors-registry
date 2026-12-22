@@ -11,7 +11,7 @@ export const insertRow = createAction({
   description: 'Inserts a new row into a table',
   audience: 'both',
   outputSchema: insertRowOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Inserts a single row into a PostgreSQL table from a map of column names to values, and by default returns the inserted row as stored by the database (including defaults and generated ids). Use to add a record. Turn off Return Inserted Row when the connection only has INSERT permission, since returning the row also needs SELECT. Not idempotent: each call performs a fresh INSERT, so repeating it adds duplicate rows or errors on a unique-key collision.',
     idempotent: false,
   },

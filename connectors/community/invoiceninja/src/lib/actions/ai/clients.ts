@@ -15,7 +15,7 @@ export const getClientAi = createAction({
   displayName: 'Get Client',
   description: 'Get one client by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Invoice Ninja client by its ID, with address, balances and contacts. Use Find Clients first if you only know a name or email. Read-only.',
     idempotent: true,
   },
@@ -33,7 +33,7 @@ export const findClients = createAction({
   displayName: 'Find Clients',
   description: 'Search clients by text or exact contact email, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Searches Invoice Ninja clients. search matches name, number, contact names and emails; email matches a contact email exactly. Returns {items, page, perPage, total, hasMore}; request the next page while hasMore is true. Active clients only unless status says otherwise. Read-only.',
     idempotent: true,
   },
@@ -68,7 +68,7 @@ export const updateClient = createAction({
   displayName: 'Update Client',
   description: 'Change fields of an existing client. Empty fields are left unchanged.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates an Invoice Ninja client by ID. Only fields you pass are changed; list field names in clear_fields to blank them. Contacts are not changed here. Returns the updated client. Idempotent: repeating the same update gives the same result.',
     idempotent: true,
   },
@@ -112,7 +112,7 @@ export const archiveClient = createAction({
   displayName: 'Archive Client',
   description: 'Archive a client (hidden from lists, can be restored).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Archives an Invoice Ninja client by ID; it disappears from active lists and can be brought back with Restore Client. Returns the client. Idempotent.',
     idempotent: true,
   },
@@ -130,7 +130,7 @@ export const restoreClient = createAction({
   displayName: 'Restore Client',
   description: 'Restore an archived or deleted client.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Restores an archived or deleted Invoice Ninja client by ID back to active. Returns the client. Idempotent.',
     idempotent: true,
   },
@@ -148,7 +148,7 @@ export const deleteClient = createAction({
   displayName: 'Delete Client',
   description: 'Delete a client (soft delete, can be restored).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Deletes an Invoice Ninja client by ID (soft delete: is_deleted becomes true; its existing invoices are not deleted). Can be undone with Restore Client. Returns the client. Ask the user before calling.',
     idempotent: false,
   },

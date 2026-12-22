@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   StaticPropsValue,
 } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper, HttpMethod } from '@civitas/connector-common';
@@ -17,7 +17,7 @@ type SurveyApiResponse = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof uxsniffAuth>,
+  CredentialValueForAuthProperty<typeof uxsniffAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -63,7 +63,7 @@ export const newSurveyResponseTrigger = createTrigger({
   name: 'new_survey_response',
   displayName: 'New Survey Response',
   description: 'Triggers when a visitor submits a new response to the selected survey.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a website visitor submits a new response to the selected UXsniff survey. Each event represents one completed survey response and includes the answers given (serialized as JSON), the page URL where the survey was answered, visitor context such as country, operating system, browser, and referrer, plus client and session identifiers.',
   },

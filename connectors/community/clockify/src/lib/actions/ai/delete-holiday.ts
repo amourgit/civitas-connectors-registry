@@ -13,7 +13,7 @@ export const deleteHolidayAction = createAction({
 	description: 'Deletes a holiday.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a holiday from the workspace. Needs workspace admin and a Clockify plan with time off (Standard or higher).',
 		idempotent: false,

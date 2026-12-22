@@ -14,7 +14,7 @@ export const updateDatabase = createAction({
 	displayName: 'Update Database',
 	description: 'Renames a Softr database or changes its description.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Renames a Softr database and/or changes its description. Only the values you give change; the API cannot clear a description. Safe to retry.',
 		idempotent: true,

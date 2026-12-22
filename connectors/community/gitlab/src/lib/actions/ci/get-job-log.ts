@@ -27,7 +27,7 @@ export const getJobLogAction = createAction({
   description: 'Gets the end of a job console log.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the console log (trace) of a GitLab CI/CD job, keeping only the last Max Characters (default 20000, up to 100000) because errors are usually at the end, with terminal color codes removed; truncated says whether the start was cut. Use to explain why a job failed.',
     idempotent: true,
   },

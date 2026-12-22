@@ -32,7 +32,7 @@ export const aiCreateUser = createAction({
   description: 'Creates a user in Clockodo',
   audience: 'ai',
   outputSchema: clockodoOutputSchemas.user,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Clockodo user (co-worker) with name, e-mail and role ("worker" or "owner"; Clockodo has no team leader role), optionally a team id, language and permissions, and returns it with its id. Clockodo may e-mail the new user and the seat may be billed. Not idempotent: check Get Users first.',
     idempotent: false,
@@ -74,7 +74,7 @@ export const aiGetUser = createAction({
   description: 'Retrieves a single user from Clockodo',
   audience: 'ai',
   outputSchema: clockodoOutputSchemas.user,
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Clockodo user by numeric user id (find ids with Get Users or Get Current User). Read-only and idempotent.',
     idempotent: true,
   },
@@ -95,7 +95,7 @@ export const aiUpdateUser = createAction({
   description: 'Updates a user in Clockodo',
   audience: 'ai',
   outputSchema: clockodoOutputSchemas.user,
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you give on a Clockodo user identified by numeric user id: name, e-mail, role (worker/owner), team id ("none" removes the user from their team), language, wage type, permissions or active ("yes"/"no"; "no" deactivates the user). Idempotent.',
     idempotent: true,
@@ -142,7 +142,7 @@ export const aiDeleteUser = createAction({
   description: 'Deletes a user in Clockodo',
   audience: 'ai',
   outputSchema: clockodoOutputSchemas.deleted,
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Clockodo user by numeric user id. The user must be inactive first: call Update User with active "no" (which alone usually suffices to keep history). Not idempotent: a second call fails because the user is gone.',
     idempotent: false,

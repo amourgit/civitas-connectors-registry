@@ -12,7 +12,7 @@ export const getLeadsListAction = createAction({
   displayName: 'Get Leads List',
   description: 'Get a leads list and its leads by list ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one leads list by numeric ID (from List Leads Lists) with its name, leads_count and a page of its leads (limit 1-1000, default 20, offset). Uses no credits. Read-only and idempotent.',
     idempotent: true,

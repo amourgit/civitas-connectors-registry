@@ -14,7 +14,7 @@ export const setTaskDateAction = createAction({
 	description: 'Sets or clears the start and end date of a task.',
 	classification: 'WRITE',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets a Taskade task\'s start date and optional end date (YYYY-MM-DD, optional HH:MM time, optional IANA timezone such as Europe/Berlin), or removes the date when Clear Date is on. Use for due dates and schedules. Setting the same date again changes nothing, so it is idempotent.',
 		idempotent: true,

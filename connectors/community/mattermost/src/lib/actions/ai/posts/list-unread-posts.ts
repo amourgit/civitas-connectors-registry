@@ -13,7 +13,7 @@ export const listUnreadPostsAction = createAction({
   description: 'Lists the posts around the oldest unread post in a channel.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the oldest unread post of a user in a channel plus the posts around it, newest first; pass "me" for the connected account. Use List Channel Posts for the latest posts regardless of read state.',
     idempotent: true,

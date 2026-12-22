@@ -12,7 +12,7 @@ export const linearProjectGetAtomic = createAction({
   displayName: 'Get Project (AI)',
   description: 'Get one project with its teams, lead, status and milestones.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Linear project by ID with status, health, progress, dates, lead, teams and its milestones (the Milestone IDs Create Issue accepts). Use when the project is known; use List Projects to find it by name or team. All milestones are returned, however many the project has. teams_complete is false when Linear did not return every team page; team_ids and team_names then hold only the teams read. milestones_complete is false when Linear did not return every milestone page. Read-only and idempotent.',
     idempotent: true,

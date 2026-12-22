@@ -15,7 +15,7 @@ export const listMergeRequestCommitsAction = createAction({
   description: 'Lists the commits of a merge request.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the commits in a GitLab merge request, newest first. Returns one page plus nextPage/hasMore.',
     idempotent: true,

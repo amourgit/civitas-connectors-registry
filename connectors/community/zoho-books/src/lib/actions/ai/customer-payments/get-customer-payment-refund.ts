@@ -15,7 +15,7 @@ export const getCustomerPaymentRefundAction = createAction({
   description: 'Gets a refund of a customer payment in Zoho Books.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one refund of a customer payment by ID, with its date, amount, refund mode and account.',
     idempotent: true,

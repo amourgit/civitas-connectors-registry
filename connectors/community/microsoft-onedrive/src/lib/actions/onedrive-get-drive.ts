@@ -12,7 +12,7 @@ export const onedriveGetDrive = createAction({
   audience: 'ai',
   outputSchema: onedriveGetDriveOutputSchema,
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read the signed-in user\'s own OneDrive drive: its drive ID, whether it is a personal or business drive, and its storage quota. Use it to check free space or to learn the account type before calling actions that only work on personal OneDrive or only on OneDrive for Business. Read-only and safe to retry.',
     idempotent: true,

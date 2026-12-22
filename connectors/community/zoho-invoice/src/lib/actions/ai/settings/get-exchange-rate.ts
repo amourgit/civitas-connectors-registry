@@ -13,7 +13,7 @@ export const getExchangeRateAction = createAction({
 	description: 'Gets one exchange rate of a currency in Zoho Invoice.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one exchange rate by ID: rate and effective date. Use List Currencies for the currency ID and List Exchange Rates for the exchange rate ID.',
 		idempotent: true,

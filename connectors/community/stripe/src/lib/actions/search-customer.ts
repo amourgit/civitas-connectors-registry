@@ -11,7 +11,7 @@ export const stripeSearchCustomer = createAction({
   displayName: 'Find Customer by Email',
   description: 'Find customers whose email matches exactly.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up Stripe customers matching a given email address. Use to find an existing customer record before creating, updating, or charging one, to avoid duplicates. Read-only and idempotent; matches on the exact email.',
     idempotent: true,

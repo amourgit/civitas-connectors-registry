@@ -17,7 +17,7 @@ export const createProject = createAction({
   displayName: 'Create Project',
   description: 'Create a new project in a workspace.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a project in a workspace. Needs the workspace and a name; client, privacy, billable, color, estimate, fee, and dates are optional (hourly rate and external reference are Classic only). Returns the new project. A retry creates a duplicate.',
     idempotent: false,

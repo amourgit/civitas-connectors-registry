@@ -13,7 +13,7 @@ export const sendSmsTemplateAction = createAction({
   description: 'Send an SMS using a template saved in Bird.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Send an SMS from an active Bird SMS template, filling in its variables. Leave From empty for Bird built-in templates (slugs starting with bird_), which choose their own sender. The response confirms acceptance, not delivery; use Get SMS with the returned ID. This sends a message and may incur charges. A stable Idempotency key is needed for deliberate retries; do not assume repeated calls are idempotent.',
     idempotent: false,

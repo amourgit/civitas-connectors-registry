@@ -10,7 +10,7 @@ export const asanaListUserTeamsAction = createAction({
   displayName: 'List User Teams',
   description: 'List the teams a user belongs to in an Asana organization.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the teams one user belongs to in an organization. Use "me" for the connected user\'s own teams; use List Teams for every team in the organization. Teams exist only in organizations, so a plain workspace returns an error. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

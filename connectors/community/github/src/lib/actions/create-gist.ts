@@ -16,7 +16,7 @@ export const githubCreateGistAction = createAction({
   displayName: 'Create Gist',
   description: 'Creates a gist with one file.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a GitHub Gist (a standalone code/text snippet) containing a single named file with the given content, public or secret. Use to share a snippet outside any repository. Requires an OAuth or personal access token connection — it throws an error under GitHub App authentication. Not idempotent: each call creates a new gist.',
     idempotent: false,

@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { villageAuth } from './lib/common/auth';
 
@@ -61,13 +61,12 @@ import { importRelationships } from './lib/actions/user/import-relationships';
 
 export { villageAuth };
 
-export const village = createPiece({
+export const village = createConnector({
   displayName: 'Village',
   description: 'The Social Capital API',
   auth: villageAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/village.png',
-  categories: [PieceCategory.PRODUCTIVITY, PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.PRODUCTIVITY, ConnectorCategory.SALES_AND_CRM],
   authors: ['rafaelmuttoni'],
   actions: [
     getAppInfo,

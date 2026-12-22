@@ -11,7 +11,7 @@ export const getBudgetMonth = createAction({
   displayName: 'Get Budget Month',
   description: 'Gets the budget for one month (YYYY-MM).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Gets the envelope budget for one month: totals (toBudget, totalBudgeted, totalSpent, totalIncome, incomeAvailable) and every category group with each category's budgeted, spent and balance. All amounts are INTEGER cents (12030 = 120.30); spent is negative. Fails when the budget has no data for that month. Read-only and idempotent.",
     idempotent: true,

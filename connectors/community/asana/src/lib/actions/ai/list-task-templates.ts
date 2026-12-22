@@ -9,7 +9,7 @@ export const asanaListTaskTemplatesAction = createAction({
   displayName: 'List Task Templates',
   description: 'List the task templates of an Asana project (paid Asana plans only).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the task templates saved in one project, with name, creator and creation time. Templates are per project, so set Project GID. Custom templates need a paid Asana plan. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

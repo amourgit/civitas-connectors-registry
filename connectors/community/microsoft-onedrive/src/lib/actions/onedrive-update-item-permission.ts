@@ -12,7 +12,7 @@ export const onedriveUpdateItemPermission = createAction({
   audience: 'ai',
   outputSchema: onedrivePermissionOutputSchema,
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the role of one existing permission on a file or folder to read or write, replacing its current roles. Get the permission ID from List File Permissions; inherited permissions cannot be changed here and must be changed on the parent folder they come from. Safe to retry with the same role.',
     idempotent: true,

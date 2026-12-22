@@ -52,7 +52,7 @@ export const newTransaction = createTrigger({
   displayName: 'New Transaction',
   description: `Triggers when a transaction dated within the last ${LOOKBACK_DAYS} days (or later) is added to an account. Split transactions trigger once, with their splits.`,
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each new transaction dated within the last 7 days, optionally limited to one account. Each event is the transaction with amount (integer cents), amount_decimal, account, payee and category IDs and names, notes, cleared state and splits under subtransactions.',
   },
@@ -91,7 +91,7 @@ export const newTransaction = createTrigger({
       auth: context.auth.props,
       accountId: optionalId(context.propsValue.account_id),
       store: context.store,
-      isRepublish: context.isRepublish === true,
+      isResubscribe: context.isResubscribe === true,
     });
   },
   async onDisable() {
@@ -136,15 +136,15 @@ export async function enableCheckpoint({
   auth,
   accountId,
   store,
-  isRepublish,
+  isResubscribe,
 }: {
   auth: ActualAuthProps;
   accountId: string | undefined;
   store: Store;
-  isRepublish: boolean;
+  isResubscribe: boolean;
 }): Promise<void> {
   if (
-    isRepublish &&
+    isResubscribe &&
     readCheckpoint({ value: await store.get<unknown>(SEEN_KEY) }) !== null
   ) {
     return;

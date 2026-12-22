@@ -13,7 +13,7 @@ export const createBoardItemAction = createAction({
   displayName: 'Create Board Item',
   description: 'Creates an item on a board with optional column values.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new item (row) on a monday.com board by board ID, optionally in a specific group and with column values given as a JSON map of column ID to value. Use Create Subitem for a child item instead. Check column IDs and value formats with List Columns and Get Column Type Schema first. Each call creates a new item, so retries duplicate.',
     idempotent: false,

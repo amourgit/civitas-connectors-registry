@@ -13,7 +13,7 @@ export const mauticListPagesAction = createAction({
 	description: 'Lists Mautic landing pages.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists landing pages with their hit counts. Page with Start and Limit; the response has the total count.',
 		idempotent: true,

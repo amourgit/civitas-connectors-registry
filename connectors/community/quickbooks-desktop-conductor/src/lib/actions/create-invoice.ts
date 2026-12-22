@@ -29,7 +29,7 @@ export const createInvoiceAction = createAction({
   displayName: 'Create Invoice',
   description: 'Creates an invoice for a customer in QuickBooks Desktop.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new invoice for an existing QuickBooks Desktop customer, with one or more line items. Each line item references a Service or Non-Inventory item by its exact name. Not idempotent — each call creates a new invoice, so retries duplicate it; use Query Transactions first to check whether an equivalent invoice already exists.',
     idempotent: false,

@@ -32,7 +32,7 @@ export const exaCustomApiCallAction = createAction({
   errorHandlingOptions: baseAction.errorHandlingOptions,
   audience: 'human',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends an authenticated request to any Exa API path on https://api.exa.ai, for endpoints the other Exa actions do not cover. Takes a relative path or a full api.exa.ai URL, a method, headers, query parameters and an optional body, and returns the HTTP status, headers and body. Not idempotent in general: POST and DELETE change Exa state.',
     idempotent: false,

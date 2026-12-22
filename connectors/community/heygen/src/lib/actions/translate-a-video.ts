@@ -11,7 +11,7 @@ export const translateVideoAction = createAction({
 	displayName: 'Translate Video',
 	description: 'Translate a video into 175+ languages with natural voice and lip-sync.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Submits a video-translation job that dubs a source video into a target language with natural voice and lip-sync, optionally audio-only (no face modification). Use to localize an existing video given its URL (direct, Google Drive, or YouTube) and an output language. Processing is asynchronous and each call starts a new job (not idempotent); poll Retrieve Translated Video Status for the result.',
 		idempotent: false,
 	},

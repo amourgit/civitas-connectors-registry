@@ -12,7 +12,7 @@ export const downloadHistoryItems = createAction({
   description: 'Download generated audio as a file',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Downloads one or more generated audio items and returns them as a file (a single audio file for one item, a zip for several). The history_item_ids come from List History Items.',
     idempotent: true,
   },

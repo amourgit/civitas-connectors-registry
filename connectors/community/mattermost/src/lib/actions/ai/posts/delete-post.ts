@@ -13,7 +13,7 @@ export const deletePostAction = createAction({
   description: 'Deletes a post.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a post; deleting a thread root also deletes its replies. Users can no longer see or restore it. Only the author or a user with permission to delete others\' posts can do this.',
     idempotent: false,

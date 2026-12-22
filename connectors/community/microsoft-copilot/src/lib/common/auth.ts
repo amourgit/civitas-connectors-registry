@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { microsoftCloudProperty } from './microsoft-cloud';
 
 const authDesc = `
@@ -17,7 +17,7 @@ If you’d like to use your own custom Azure app instead of the default app, fol
  - AiEnterpriseInteraction.Read
  - Files.Read.All`;
 
-export const microsoft365CopilotAuth = PieceAuth.OAuth2({
+export const microsoft365CopilotAuth = ConnectorAuth.OAuth2({
   description: authDesc,
   props: {
     cloud: microsoftCloudProperty,

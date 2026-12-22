@@ -21,7 +21,7 @@ const addPersonsToStaticCohort = createAction({
   displayName: 'Add Persons to Static Cohort',
   description: 'Add persons to a static cohort by their person UUIDs.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Adds persons to a static PostHog cohort (isStatic true; dynamic cohorts are rejected by PostHog). cohortId is the numeric id from List Cohorts or Create Cohort; personIds are person UUIDs (the id from Get Person), up to 1000 per call. Adding a person who is already in the cohort has no effect.',
     idempotent: true,
   },

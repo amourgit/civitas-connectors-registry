@@ -13,7 +13,7 @@ export const countSpaceMembersAction = createAction({
   description: 'Counts the internal and external members of a space.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns how many internal (employee) and external members a space has, without listing them; use List Space Members for the members themselves. The space id comes from List Org Spaces or Get Space.',
     idempotent: true,

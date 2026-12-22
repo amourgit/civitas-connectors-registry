@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { DedupeStrategy, HttpMethod, Polling } from '@civitas/connector-common';
 import dayjs from 'dayjs';
 import { quickbooksAuth } from './auth';
@@ -11,7 +11,7 @@ export function createQuickbooksCdcPolling<T extends QuickbooksChangedEntity>({
 }: {
 	entity: string;
 	newOnly: boolean;
-}): Polling<AppConnectionValueForAuthProperty<typeof quickbooksAuth>, Record<string, unknown>> {
+}): Polling<CredentialValueForAuthProperty<typeof quickbooksAuth>, Record<string, unknown>> {
 	return {
 		strategy: DedupeStrategy.TIMEBASED,
 		async items({ auth, lastFetchEpochMS }) {

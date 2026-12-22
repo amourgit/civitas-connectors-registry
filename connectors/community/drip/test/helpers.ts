@@ -1,4 +1,4 @@
-import { AppConnectionType, Store } from '@civitas/connector-sdk';
+import { CredentialType, Store } from '@civitas/connector-sdk';
 import { vi } from 'vitest';
 
 export type SeenRequest = {
@@ -64,7 +64,7 @@ export const TOKEN = 'test-token';
 export const SERVER = { apiUrl: 'http://localhost:3000/api/', publicUrl: 'http://localhost:4200/', token: 'x' };
 
 export function dripConnection() {
-  return { type: AppConnectionType.SECRET_TEXT as const, secret_text: TOKEN };
+  return { type: CredentialType.SECRET_TEXT as const, secret_text: TOKEN };
 }
 
 export function actionContext(propsValue: Record<string, unknown>): TestActionContext {
@@ -117,7 +117,7 @@ export function idsOf(items: unknown): unknown[] {
 export type MemoryStore = Store & { read: (key: string) => unknown; keys: () => string[] };
 
 type TestActionContext = {
-  auth: { type: AppConnectionType.SECRET_TEXT; secret_text: string };
+  auth: { type: CredentialType.SECRET_TEXT; secret_text: string };
   propsValue: Record<string, unknown>;
   store: Store;
   server: typeof SERVER;

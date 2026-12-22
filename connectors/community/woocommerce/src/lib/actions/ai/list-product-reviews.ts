@@ -11,7 +11,7 @@ export const wooAiListProductReviews = createAction({
   displayName: 'List Product Reviews',
   description: 'List product reviews, including ones waiting for moderation.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists customer product reviews with their rating, text, reviewer and moderation status. Status defaults to all, so reviews on hold or marked as spam are included; use it to find a review id for update_product_review. Paged: if a page returns exactly per_page items, request the next page.',
     idempotent: true,

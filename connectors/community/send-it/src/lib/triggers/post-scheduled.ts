@@ -20,7 +20,7 @@ export const postScheduled = createTrigger({
   displayName: 'Post Scheduled',
   description: 'Triggers when a post is scheduled for future publishing',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a post is queued in SendIt for future publishing, representing a newly created schedule. Each event carries the schedule ID, target platforms (comma-separated), content, and the scheduled publish time. Deliveries are verified with the X-SendIt-Signature header and deduplicated by delivery ID.',
   },

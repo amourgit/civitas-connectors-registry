@@ -13,7 +13,7 @@ export const addNoteToTicket = createAction({
   description: 'Adds a private or public note to an existing ticket.',
   audience: 'human',
   outputSchema: freshserviceSchemas.note,
-  aiMetadata: {
+  usageHints: {
     description: 'Appends a note (conversation entry) to an existing Freshservice ticket identified by ticket id. The note can be private (agent-only, the default) or public (visible to the requester). Use to record an update or comment on a ticket. Not idempotent — each call appends another note.',
     idempotent: false,
   },

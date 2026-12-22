@@ -13,7 +13,7 @@ export const resetUserImageAction = createAction({
   description: 'Deletes a user\'s uploaded profile picture.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a user\'s uploaded profile picture so the generated default shows again; the uploaded image cannot be recovered. Resetting another user needs permission to edit other users.',
     idempotent: false,

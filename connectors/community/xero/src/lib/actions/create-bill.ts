@@ -16,7 +16,7 @@ export const xeroCreateBill = createAction({
   displayName: 'Create Bill',
   description: 'Creates a bill (a supplier invoice) in Xero.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new accounts-payable (ACCPAY) bill from a supplier contact, with at least one line item (Description required) and optional dates, reference, and status. Pick this for money the organization owes a supplier; for customer-facing sales invoices use Create or Update Invoice instead. Not idempotent: each call creates another bill.',
     idempotent: false,

@@ -1,18 +1,17 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { chatnodeAuth } from './lib/common/auth';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { askChatbotAction } from './lib/actions/ask-chatbot';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { BASE_URL } from './lib/common/constants';
 
-export const chatnode = createPiece({
+export const chatnode = createConnector({
   displayName: 'ChatNode',
   auth: chatnodeAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/chatnode.png',
   categories: [
-    PieceCategory.ARTIFICIAL_INTELLIGENCE,
-    PieceCategory.PRODUCTIVITY,
+    ConnectorCategory.ARTIFICIAL_INTELLIGENCE,
+    ConnectorCategory.PRODUCTIVITY,
   ],
   authors: ['kishanprmr'],
   actions: [

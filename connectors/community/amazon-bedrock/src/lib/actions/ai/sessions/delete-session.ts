@@ -10,7 +10,7 @@ export const amazonBedrockDeleteSession = createAction({
   description: 'Permanently deletes an ended Bedrock session and its content.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes an Amazon Bedrock session (sessionId or sessionArn from Create Session or List Sessions) with all its invocations and steps; this cannot be undone. Bedrock rejects an ACTIVE session, so call End Session first; use End Session alone to keep the history readable.',
     idempotent: false,

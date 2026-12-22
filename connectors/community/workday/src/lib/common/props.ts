@@ -1,5 +1,5 @@
 import {
-	AppConnectionType,
+	CredentialType,
 	DropdownState,
 	DynamicPropsValue,
 	Property,
@@ -98,7 +98,7 @@ function customObjectDefinition<R extends boolean>({
 			if (!auth) {
 				return disabledOptions({ placeholder: 'Connect your Workday account first.' });
 			}
-			if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+			if (auth.type === CredentialType.CUSTOM_AUTH) {
 				return disabledOptions({ placeholder: 'Custom objects need the OAuth 2.0 connection.' });
 			}
 			const definitions = await workdayApi.listCustomObjectDefinitions({ auth });

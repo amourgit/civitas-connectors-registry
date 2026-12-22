@@ -13,7 +13,7 @@ export const googleNewsSearch = createAction({
   displayName: 'Google News Search',
   description: 'Search Google News for recent articles about a topic or brand.',
   audience: 'human',
-  aiMetadata: { description: 'Searches Google News via SerpApi for recent articles matching a query. Use to monitor brand or topic mentions in the news, surface breaking coverage, or gather current headlines, scoped by language and country. Read-only and idempotent; requires the query and a SerpApi API key.', idempotent: true },
+  usageHints: { description: 'Searches Google News via SerpApi for recent articles matching a query. Use to monitor brand or topic mentions in the news, surface breaking coverage, or gather current headlines, scoped by language and country. Read-only and idempotent; requires the query and a SerpApi API key.', idempotent: true },
   outputSchema: googleNewsSearchOutputSchema,
   propertyGroups: [
     { key: 'search', display: 'section', label: 'Search', icon: 'text', props: ['cost_note', 'query'] },

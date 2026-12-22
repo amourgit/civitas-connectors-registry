@@ -12,7 +12,7 @@ export const deleteSubscriberAction = createAction({
 	displayName: 'Delete Subscriber',
 	description: 'Delete a subscriber. MailerLite keeps their data in case they re-subscribe.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Delete a MailerLite subscriber by ID. MailerLite keeps their data in case they re-subscribe; use forget_subscriber to permanently erase it (GDPR), or unsubscribe_subscriber for an ordinary opt-out. Not idempotent: a repeat call on a deleted subscriber returns a 404 error.',
 		idempotent: false,

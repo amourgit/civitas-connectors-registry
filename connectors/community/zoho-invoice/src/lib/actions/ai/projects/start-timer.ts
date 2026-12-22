@@ -13,7 +13,7 @@ export const startTimerAction = createAction({
 	description: 'Starts the timer on an existing time entry.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Starts (or resumes) the timer on an existing time entry of the current user. Use List Time Entries to find the ID, or Create Time Entry with Start Timer for a new one; stop it with Stop Timer.',
 		idempotent: false,

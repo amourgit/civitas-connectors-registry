@@ -12,7 +12,7 @@ export const updatePageAction = createAction({
   displayName: 'Update Page',
   description: 'Changes only the fields you supply on an existing page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing WordPress static page by ID, sending only the fields you supply; everything else stays as it is. To trash a page use trash_page; use update_blog_post for blog posts. Safe to retry with the same input.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const leadInterested = createTrigger({
   classification: 'READ',
   displayName: 'Lead Interested',
   description: 'Triggers when a lead is marked as interested.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a lead is marked as interested in ReachInbox (LEAD_INTERESTED), signaling a positive reply or qualification. Use to route hot leads onward; payload includes the lead and campaign. Requires the webhook to be configured in ReachInbox.',
   },

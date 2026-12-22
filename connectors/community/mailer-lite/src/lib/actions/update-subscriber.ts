@@ -23,7 +23,7 @@ export const updateSubscriberAction = createAction({
 	displayName: 'Update Subscriber',
 	description: 'Update fields or status of an existing subscriber.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Update an existing MailerLite subscriber by ID, sending only the values you supply: custom or default field values (fields object keyed by field key from list_fields), status, dates and IPs. Group membership is never changed here; use add_subscriber_to_group or remove_subscriber_from_group. The API cannot reactivate unsubscribed, bounced or junk subscribers. Get the ID from find_subscriber. At least one value is required. Idempotent.',
 		idempotent: true,

@@ -21,7 +21,7 @@ export const telegramSendAudioAction = createAction({
   displayName: 'Send Audio',
   description: "Send an MP3 or M4A file that plays in Telegram's music player.",
   audience: 'human',
-  aiMetadata: { description: 'Sends an audio file (.MP3/.M4A) to a Telegram chat where it appears in the music player, supplied as a file or a previously uploaded file_id, with optional performer and track title. Use for music or audio tracks; for raw file attachments use Send Document. Not idempotent: each call sends a new message.', idempotent: false },
+  usageHints: { description: 'Sends an audio file (.MP3/.M4A) to a Telegram chat where it appears in the music player, supplied as a file or a previously uploaded file_id, with optional performer and track title. Use for music or audio tracks; for raw file attachments use Send Document. Not idempotent: each call sends a new message.', idempotent: false },
   propertyGroups: [
     { key: 'send_to', display: 'section', label: 'Send to', icon: 'send', props: ['instructions', 'chat_id'] },
     { key: 'file', display: 'section', label: 'Audio', icon: 'paperclip', props: ['file_info', 'audio', 'audio_id'] },

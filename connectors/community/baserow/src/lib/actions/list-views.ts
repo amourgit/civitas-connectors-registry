@@ -12,7 +12,7 @@ export const listViewsAction = createAction({
   displayName: 'List Views',
   description: 'Lists the views of a table.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all views (grid, gallery, form, kanban, calendar, timeline) of a Baserow table with their ID, name and type. Use to get a View ID for List Rows or a grid View ID for Aggregate Field. Requires an Email & Password connection. Read-only and idempotent.',
     idempotent: true,

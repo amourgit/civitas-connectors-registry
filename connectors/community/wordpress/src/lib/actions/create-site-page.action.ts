@@ -12,7 +12,7 @@ export const createSitePageAction = createAction({
   displayName: 'Create Site Page',
   description: 'Creates a static page. Saved as a draft unless a status is given.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a WordPress static page (About, Contact and similar) from HTML content, optionally under a parent page. With no status the page is saved as a draft; set status "publish" to publish now. Use create_blog_post for dated blog posts. Each call creates a new page, so retries duplicate.',
     idempotent: false,

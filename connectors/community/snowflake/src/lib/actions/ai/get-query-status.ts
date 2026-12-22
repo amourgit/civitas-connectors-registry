@@ -33,7 +33,7 @@ export const getQueryStatusAction = createAction({
   description:
     'Get the status of a query by its query ID, and its rows once it succeeded.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the status (RUNNING, SUCCESS, FAILED_WITH_ERROR, ABORTED, …) of a query by query ID, and when Include Results is on and it succeeded, up to Limit result rows via RESULT_SCAN. Only queries run by the same user in the last 24 hours are visible. Safe to retry.',
     idempotent: true,

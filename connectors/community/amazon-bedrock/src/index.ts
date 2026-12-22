@@ -1,7 +1,7 @@
 import {
-  createPiece,
+  createConnector,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { sendPrompt } from './lib/actions/send-prompt';
 import { generateContentFromImage } from './lib/actions/generate-content-from-image';
 import { generateImage } from './lib/actions/generate-image';
@@ -10,13 +10,12 @@ import { customApiCall } from './lib/actions/custom-api-call';
 import { awsBedrockCombinedAuth } from './lib/auth';
 import { amazonBedrockAiActions } from './lib/actions/ai';
 
-export const awsBedrock = createPiece({
+export const awsBedrock = createConnector({
   displayName: 'AWS Bedrock',
   description: 'Build generative AI applications with foundation models',
   auth: awsBedrockCombinedAuth,
-  minimumSupportedRelease: '0.90.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/amazon-bedrock.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ["onyedikachi-david"],
   actions: [sendPrompt, generateContentFromImage, generateImage, generateEmbeddings, ...amazonBedrockAiActions, customApiCall],
   triggers: [],

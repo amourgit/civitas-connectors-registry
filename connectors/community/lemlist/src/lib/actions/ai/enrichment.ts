@@ -13,7 +13,7 @@ export const enrichLeadAction = createAction({
   displayName: 'Enrich Lead',
   description: 'Starts a credit-spending enrichment of a lead. Returns an enrichment ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts an enrichment of one existing lead (lea_...): find email, verify email, LinkedIn enrichment and/or find phone. Spends lemlist credits for each option chosen (check Get Team Credits first) and only runs when the user asked for it. At least one option is required. Returns an enrichment ID; poll Get Enrichment Result for the data. Not idempotent: each run can spend credits again.',
     idempotent: false,
@@ -52,7 +52,7 @@ export const getEnrichmentResultAction = createAction({
   displayName: 'Get Enrichment Result',
   description: 'Returns the result of an enrichment request.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the result of an enrichment started by Enrich Lead. done=false while lemlist is still working; try again later. When done, data holds the found email, phone or LinkedIn details. Read-only.',
     idempotent: true,

@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { Buffer } from 'buffer';
 
 import { gorgiasAuth, getGorgiasBaseUrl } from './lib/auth';
@@ -11,12 +11,11 @@ import { listTicketsAction } from './lib/actions/list-tickets';
 import { createMessageAction } from './lib/actions/create-message';
 import { getCustomerAction } from './lib/actions/get-customer';
 
-export const gorgias = createPiece({
+export const gorgias = createConnector({
   displayName: 'Gorgias',
   description: 'Helpdesk platform for ecommerce teams to manage tickets, customers, and support conversations.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/gorgias.png',
-  categories: [PieceCategory.CUSTOMER_SUPPORT],
+  categories: [ConnectorCategory.CUSTOMER_SUPPORT],
   auth: gorgiasAuth,
   authors: ['Harmatta'],
   actions: [

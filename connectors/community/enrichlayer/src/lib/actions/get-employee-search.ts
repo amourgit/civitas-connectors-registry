@@ -48,7 +48,7 @@ export const getEmployeeSearch = createAction({
   audience: 'both',
   classification: 'SEARCH',
   outputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Find employees of a company whose job title matches a boolean (or legacy regex) keyword, given the company URL. Read-only and safe to retry. Use this when you need people in specific roles (e.g. "ceo OR cto"); to list all employees without a title filter use List Company Employees. Carries a base cost plus per-match credits, and country filtering or profile enrichment add more.',
     idempotent: true,

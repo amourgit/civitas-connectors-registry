@@ -14,7 +14,7 @@ export const odooFindPartners = createAction({
   displayName: 'Find Contacts',
   description: 'Search Odoo contacts and companies.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Odoo contacts and companies (res.partner) by free text (name, email, phone, reference), exact email, person-or-company, parent company and country code, with offset paging. Use to get a partner ID before creating leads, orders or invoices. Read-only and idempotent.',
     idempotent: true,

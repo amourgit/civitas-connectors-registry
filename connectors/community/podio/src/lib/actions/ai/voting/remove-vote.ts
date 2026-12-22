@@ -11,7 +11,7 @@ export const removeVoteAction = createAction({
   description: 'Removes the connected user\'s vote on an item in a voting.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the connected user\'s own vote on one Podio item in one voting; Vote on Item casts it again. The item id comes from Filter Items and the voting id from Get App Votings.',
     idempotent: false,

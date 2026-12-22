@@ -13,7 +13,7 @@ export const blockUser = createAction({
   description: 'Block a Bluesky account',
   audience: 'both',
   outputSchema: blockOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Blocks a Bluesky account given its handle, DID or profile link, so neither side sees or interacts with the other; blocks are public on Bluesky. Use Mute User for a private alternative and Unblock User to undo. Idempotent: an existing block is returned instead of creating another.',
     idempotent: true,

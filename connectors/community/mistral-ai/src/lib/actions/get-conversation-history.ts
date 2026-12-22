@@ -12,7 +12,7 @@ export const getConversationHistory = createAction({
 	displayName: 'Get Conversation History',
 	description: 'Get every entry of a conversation, including tool calls (Beta).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns every entry of a stored conversation (Beta) in order: user and assistant messages plus tool executions, function calls and agent handoffs, each with its entry id. Use it to find the entry id Restart Conversation needs, or to audit what tools an agent ran; use Get Conversation Messages when you only need the messages. Read-only; safe to retry.',
 		idempotent: true,

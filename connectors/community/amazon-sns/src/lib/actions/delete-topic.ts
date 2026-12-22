@@ -10,7 +10,7 @@ export const deleteTopicAction = createAction({
   displayName: 'Delete Topic',
   description: 'Deletes a topic and all of its subscriptions. This cannot be undone.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes an SNS topic by ARN together with all of its subscriptions; messages not yet delivered may be lost. Cannot be undone. Idempotent: AWS reports success when the topic is already gone.',
     idempotent: true,

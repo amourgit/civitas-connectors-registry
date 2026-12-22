@@ -10,7 +10,7 @@ export const findAudienceGroupsAi = createAction({
   displayName: 'Find Audience Groups (AI)',
   description: 'Finds static groups in an audience by name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the static groups of one Tarvent audience whose name contains the given text (empty returns all), up to 50 per call with totalCount, hasMore and nextCursor. Use to get a group ID. Read-only.',
     idempotent: true,

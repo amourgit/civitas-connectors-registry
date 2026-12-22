@@ -16,7 +16,7 @@ export const findAndUpdateDocumentsAiAction = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: findAndUpdateDocumentsOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Applies update operators to every document matching a filter, then re-reads the documents that match the same filter and returns them with the counts. Pick it over Update Documents when the updated documents are needed; if the update changes a field the filter uses, the re-read can miss them. Not idempotent.',
     idempotent: false,
   },

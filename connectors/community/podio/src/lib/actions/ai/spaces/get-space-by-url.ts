@@ -14,7 +14,7 @@ export const getSpaceByUrlAction = createAction({
   description: 'Gets a workspace and its organization from a Podio URL or slugs.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads a workspace and its organization from a full Podio URL (any page inside the workspace works), or from the organization and workspace slugs together. Use Get Space when the space id is known.',
     idempotent: true,

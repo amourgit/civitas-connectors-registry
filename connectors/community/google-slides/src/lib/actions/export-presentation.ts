@@ -14,7 +14,7 @@ export const exportPresentation = createAction({
   displayName: 'Export Presentation',
   description: 'Download a presentation as a PDF, PowerPoint, OpenDocument or plain-text file.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Export a Google Slides presentation through Google Drive as a PDF, PowerPoint (.pptx), OpenDocument (.odp) or plain-text file and return it as a file for later steps (email attachment, upload). Use it to share or archive a deck outside Google; to read slide text for reasoning prefer Get Presentation Outline. Drive refuses exports above 10 MB. Read-only and idempotent: repeating the call exports the same content.',
     idempotent: true,

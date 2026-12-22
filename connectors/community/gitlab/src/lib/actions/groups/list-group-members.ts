@@ -12,7 +12,7 @@ export const listGroupMembersAction = createAction({
   description: 'Lists the members of a group, one page at a time.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists members of a GitLab group with their access level. Only direct members by default; set Include Inherited to add members inherited from parent groups. Optional name search. Returns one page plus nextPage/hasMore.',
     idempotent: true,
   },

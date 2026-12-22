@@ -10,7 +10,7 @@ export const asanaListSectionsAction = createAction({
   displayName: 'List Sections',
   description: 'List the sections of an Asana project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the sections (list headings or board columns) of a project in display order. Use it to find the section gid for Move Task to Section, List Section Tasks or Move Section. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const cloudinaryReorderMetadataField = createAction({
   description: 'Moves one metadata field to a position in the field list.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Moves one metadata field to a 1-based position in the field order shown in the Media Library. To sort all fields at once use Sort Metadata Fields. Returns the full ordered list.',
     idempotent: true,
   },

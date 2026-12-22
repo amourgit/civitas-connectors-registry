@@ -9,7 +9,7 @@ export const gmailDeleteDraftAction = createAction({
   displayName: 'Delete Draft',
   description: 'Permanently delete a draft email by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently removes a draft email by its draft ID. This only deletes the unsent draft (not a sent message) but the draft itself is not recoverable. Obtain the draft ID from List Drafts. Idempotent: if no draft matches the ID (already removed, or an invalid ID) it returns deleted:false instead of failing — check that flag rather than assuming a delete happened.',
     idempotent: true,

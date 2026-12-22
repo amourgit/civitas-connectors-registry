@@ -13,7 +13,7 @@ export const sendBulkInvoiceReminderAction = createAction({
 	description: 'Emails payment reminders for up to 10 invoices at once.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends real payment reminder emails for up to 10 invoices using the default reminder text; only open or overdue invoices get one. Use Send Invoice Payment Reminder to customise recipients or text for one invoice. Use List Invoices to find the IDs. Not idempotent: each call sends more emails.',
 		idempotent: false,

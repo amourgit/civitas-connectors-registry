@@ -15,7 +15,7 @@ export const deleteComment = createAction({
   displayName: 'Delete Comment (Agent)',
   description: 'Delete a comment from a Trello card.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a comment on a Trello card, identified by card_id and comment_id (the action id). Obtain card_id from Search Cards and comment_id from List Card Comments. Deleting the same comment again returns an error once it no longer exists, so it is not idempotent.',
     idempotent: false,

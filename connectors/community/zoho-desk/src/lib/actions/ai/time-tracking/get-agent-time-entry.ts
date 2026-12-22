@@ -14,7 +14,7 @@ export const zohoDeskGetAgentTimeEntryAction = createAction({
 	description: 'Gets one time entry logged by an agent.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one time entry logged by an agent, with its record, duration and cost.',
 		idempotent: true,
 	},

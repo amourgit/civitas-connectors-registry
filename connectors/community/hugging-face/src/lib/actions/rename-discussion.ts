@@ -13,7 +13,7 @@ export const renameDiscussion = createAction({
   displayName: 'Rename Discussion',
   description: 'Change the title of a discussion or pull request of a Hub repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Changes the title of an existing discussion or pull request of a model, dataset or Space repository; the change is shown publicly in the thread. Re-applying the same title converges, so it is safe to retry. Requires a write-role token and being the thread author or having write access to the repository.",
     idempotent: true,

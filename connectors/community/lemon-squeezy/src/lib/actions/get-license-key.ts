@@ -10,7 +10,7 @@ export const getLicenseKey = createAction({
   description: 'Retrieve a license key by ID or by the key itself.',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Lemon Squeezy license key by numeric license key ID or by the full key string (give exactly one). Returns the full key, status, activation limit and count, expiry and the owning order/customer. Returns found=false when the key does not exist. Read-only and idempotent.',
     idempotent: true,

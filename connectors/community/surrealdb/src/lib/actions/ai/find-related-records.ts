@@ -13,7 +13,7 @@ export const findRelatedRecordsAction = createAction({
   description: 'Finds the records linked to a record through an edge table.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the edges of one edge table that start at (outgoing), end at (incoming) or touch (both) a record, each with the record on the other side in "related", with paging (has_more, next_start). Edges are created by Relate Records; edge table names come from List Tables. Read-only.',
     idempotent: true,
   },

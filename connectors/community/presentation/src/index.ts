@@ -13,24 +13,23 @@ import { listSmartDesigns } from './lib/actions/ai/list-smart-designs';
 import { listStandardTemplates } from './lib/actions/ai/list-standard-templates';
 import { uploadImage } from './lib/actions/ai/upload-image';
 import { uploadSourceFiles } from './lib/actions/ai/upload-source-files';
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { generatePresentations } from './lib/actions/generate-presentations';
 
 import { presentonAuth } from './lib/common/auth';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { newPresentation } from './lib/triggers/new-presentation';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const presentation = createPiece({
+export const presentation = createConnector({
   displayName: 'Presenton',
   description:
     'Generate AI-powered presentations using Presenton (https://presenton.ai). Supports templates, themes, images, synchronous and asynchronous generation, status polling, and export to PPTX/PDF.',
   auth: presentonAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/presenton.png',
   categories: [
-    PieceCategory.ARTIFICIAL_INTELLIGENCE,
-    PieceCategory.CONTENT_AND_FILES,
+    ConnectorCategory.ARTIFICIAL_INTELLIGENCE,
+    ConnectorCategory.CONTENT_AND_FILES,
   ],
   authors: ['sanket-a11y'],
   actions: [

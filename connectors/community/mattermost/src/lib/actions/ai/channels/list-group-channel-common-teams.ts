@@ -13,7 +13,7 @@ export const listGroupChannelCommonTeamsAction = createAction({
   description: 'Lists the teams every member of a group message belongs to.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the teams that all active members of a group message share; empty when there are none. Use it to pick the team for Convert Group Message To Channel.',
     idempotent: true,

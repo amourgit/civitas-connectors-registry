@@ -12,7 +12,7 @@ export const createTagAiAction = createAction({
   displayName: 'Create Tag',
   description: 'Creates a new contact tag.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Constant Contact tag and returns its tag_id. Tag names must be unique: a repeat with the same name fails with HTTP 409, so check List Tags first.',
     idempotent: false,

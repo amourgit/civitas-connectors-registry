@@ -12,7 +12,7 @@ export const aiListChanges = createAction({
   audience: 'ai',
   classification: 'SEARCH',
   outputSchema: freshserviceSchemas.changeList,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Freshservice change requests one page at a time, optionally only those updated since an ISO date-time. Use it to find change ids for Get Change, Update Change and Add Change Note. Continue with page while has_more is true. Read-only and idempotent.',
     idempotent: true,

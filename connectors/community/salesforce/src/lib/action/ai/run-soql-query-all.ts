@@ -12,7 +12,7 @@ export const runSoqlQueryAll = createAction({
 	displayName: 'Run SOQL Query All',
 	description: 'Run a SOQL query that also returns deleted and archived records.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs a SOQL query that also returns records in the Recycle Bin and archived records (e.g. old Tasks and Events); filter on IsDeleted = true to find only deleted ones. Use it for recovery or audit; for normal reads use Run SOQL Query. Always add a LIMIT; if next_records_url is not null, fetch more with Get Next Query Page. Read-only; safe to retry.',
 		idempotent: true,

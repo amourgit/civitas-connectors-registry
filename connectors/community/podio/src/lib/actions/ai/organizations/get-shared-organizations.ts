@@ -13,7 +13,7 @@ export const getSharedOrganizationsAction = createAction({
   description: 'Lists the organizations and workspaces you share with another user.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the organizations and workspaces the connected user shares with another user, sorted by name. The user id comes from Get Organization Members or Search Organization Members.',
     idempotent: true,

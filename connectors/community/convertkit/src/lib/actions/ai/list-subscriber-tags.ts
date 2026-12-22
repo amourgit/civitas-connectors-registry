@@ -14,7 +14,7 @@ export const kitListSubscriberTags = createAction({
   displayName: 'List Subscriber Tags',
   description: 'List the tags applied to one subscriber.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every tag currently applied to one subscriber, by subscriber ID. When only an email is known, find the ID with List Subscribers and its Email Address filter first.',
     idempotent: true,

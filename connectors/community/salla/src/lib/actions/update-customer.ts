@@ -13,7 +13,7 @@ export const updateCustomerAction = createAction({
   displayName: 'Update Customer',
   description: 'Changes the details of a customer. Only the fields you fill are changed.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates one Salla customer, picked by numeric customer ID, and changes only the fields you fill: name, mobile, email, gender, birthday or groups. Use Create Customer for a new person and Add Customers to Group to add customers to a group without touching their other groups. Salla may not save a new gender or birthday, and any update can clear a birthday saved earlier. Sending the same values again gives the same result, so it is safe to retry.',
     idempotent: true,

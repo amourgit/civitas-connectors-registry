@@ -12,7 +12,7 @@ export const findRowsAi = createAction({
   description: 'Finds rows in a table using structured filters, sort and paging.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns rows of a table or view matching all given filters (column, operator, value), optionally limited to chosen columns and sorted, with offset paging (has_more, next_offset). Values are sent as bound parameters; decimal, money and date/time values come back as exact strings. Without a sort, rows are ordered by the primary key. Use Count Rows for totals and Get Row by Key for one row. Column names come from Describe Table. Read-only.',
     idempotent: true,
   },

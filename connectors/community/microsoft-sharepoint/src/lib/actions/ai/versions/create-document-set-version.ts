@@ -15,7 +15,7 @@ export const createDocumentSetVersionAction = createAction({
   description: 'Captures a new version of a document set.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Captures the current state of a document set and its items as a new version that Restore Document Set Version can return to. Each call adds another version. Works only on a document set item in a library with the Document Sets feature enabled; List List Items returns the item ID.',
     idempotent: false,

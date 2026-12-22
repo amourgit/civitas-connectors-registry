@@ -11,7 +11,7 @@ export const styleGuide = createAction({
   displayName: 'Style Guide',
   description: 'Create a new image from a prompt in the style of a reference image (5 credits).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Generates a new image from an English prompt that copies the style (colors, texture, mood) of a reference image; costs 5 credits. To restyle an existing image while keeping its content use Style Transfer. Each call is charged.',
     idempotent: false,

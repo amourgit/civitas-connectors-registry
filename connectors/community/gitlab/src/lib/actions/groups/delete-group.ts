@@ -13,7 +13,7 @@ export const deleteGroupAction = createAction({
   description: 'Deletes a group with its subgroups and projects. On gitlab.com it is marked for deletion and removed after the retention period.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Deletes a GitLab group together with all its subgroups and projects. On gitlab.com the group is first marked for deletion and removed after the retention period (an Owner can restore it in the UI until then). Requires the Owner role.',
     idempotent: false,
   },

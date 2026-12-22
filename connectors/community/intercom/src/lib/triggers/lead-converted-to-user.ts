@@ -9,7 +9,7 @@ export const leadConvertedToUserTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Lead Converted to User',
   description: 'Triggers when a lead signs up or is merged into a user.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a lead becomes a user in Intercom: when the lead signs up (contact.lead.signed_up) and when a lead is merged into a user (contact.merged). Outputs the resulting user contact; merge events also carry merged_from with the lead ID.',
   },
   props: {},

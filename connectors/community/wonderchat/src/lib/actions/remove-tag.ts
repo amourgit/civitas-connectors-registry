@@ -8,7 +8,7 @@ export const removeTag = createAction({
   displayName: 'Remove Tag',
   description: 'Remove specific tags from a chatlog.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one or more tags from a specific Wonderchat chatlog (chat session identified by chatlogId). Use to clear or correct labels on a conversation. Idempotent: re-running with the same tags leaves the chatlog’s tag set unchanged once those tags are already absent.',
     idempotent: true,

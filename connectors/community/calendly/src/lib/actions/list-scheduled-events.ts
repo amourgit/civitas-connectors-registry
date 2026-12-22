@@ -11,7 +11,7 @@ export const listScheduledEventsAction = createAction({
   displayName: 'List Scheduled Events',
   description: 'Lists booked Calendly meetings.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "List booked Calendly meetings with each URI, name, status, start and end time, event type, location and invitee counts. Defaults to the connected user's meetings; set Organization to list the whole organization (admin only). Filter by invitee email, status and a start-time range (UTC ISO 8601). Invitees are not included; use List Event Invitees. Paginated with Page Token. Read-only.",
     idempotent: true,

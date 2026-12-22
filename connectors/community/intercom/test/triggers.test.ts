@@ -87,14 +87,14 @@ describe('webhook signature verify', () => {
 });
 
 describe('action metadata', () => {
-	test('every action has audience, classification and aiMetadata; counts match the plan', () => {
+	test('every action has audience, classification and usageHints; counts match the plan', () => {
 		const actions = Object.values(intercom.actions()).filter((action) => action.name !== 'custom_api_call');
 		const counts: Record<string, number> = {};
 		for (const action of actions) {
 			expect(action.audience, action.name).toBeDefined();
 			expect(action.classification, action.name).toBeDefined();
-			expect(action.aiMetadata?.description, action.name).toBeTruthy();
-			expect(typeof action.aiMetadata?.idempotent, action.name).toBe('boolean');
+			expect(action.usageHints?.description, action.name).toBeTruthy();
+			expect(typeof action.usageHints?.idempotent, action.name).toBe('boolean');
 			expect(action.outputSchema, action.name).toBeDefined();
 			counts[action.audience ?? 'none'] = (counts[action.audience ?? 'none'] ?? 0) + 1;
 		}

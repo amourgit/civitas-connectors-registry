@@ -12,7 +12,7 @@ export const listGroupPendingMembersAction = createAction({
   description: 'Lists the members of a top-level group waiting for approval.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists members of a top-level GitLab group (and its subgroups and projects) that are awaiting Owner approval, for example because of a user cap, including pending email invitations. Requires the Owner role on a top-level group. Returns one page plus nextPage/hasMore.',
     idempotent: true,
   },

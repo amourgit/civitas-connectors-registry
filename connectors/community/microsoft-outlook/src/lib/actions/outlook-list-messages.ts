@@ -13,7 +13,7 @@ export const outlookListMessagesAction = createAction({
 	displayName: 'List Messages',
 	description: 'Lists messages from the mailbox or a single mail folder.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Enumerates Outlook messages, optionally scoped to one mail folder and narrowed by an OData $filter expression, and returns their IDs and headers. Use this to discover message IDs for other actions; use Search Messages instead when you only have free-text keywords. Read-only and safe to retry.',
 		idempotent: true,

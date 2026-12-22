@@ -13,7 +13,7 @@ export const getTaxAction = createAction({
 	description: 'Gets one tax of a Zoho Invoice organization.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one tax by ID: name, percentage and type. Use List Taxes to find the ID; use Get Tax Group for a tax group.',
 		idempotent: true,

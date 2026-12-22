@@ -10,7 +10,7 @@ export const dropboxDownloadFolderAsZip = createAction({
   displayName: 'Download Folder as Zip',
   description: 'Download a folder as a zip archive',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads an entire Dropbox folder as a single zip archive and returns it as a file object. Use to retrieve a whole folder in one step instead of listing it and downloading each file. The folder must be under 20 GB and contain fewer than 10,000 files. Read-only.',
     idempotent: true,

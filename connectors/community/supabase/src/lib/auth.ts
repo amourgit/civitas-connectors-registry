@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 const markdown = `
 ## Supabase Connection Setup
@@ -25,7 +25,7 @@ Choose the appropriate key based on your use case:
 Find your keys in **Settings** → **API** → **Project API keys**
 `;
 
-export const supabaseAuth = PieceAuth.CustomAuth({
+export const supabaseAuth = ConnectorAuth.CustomAuth({
   required: true,
   description: markdown,
   props: {
@@ -34,7 +34,7 @@ export const supabaseAuth = PieceAuth.CustomAuth({
       description: 'Your Supabase project URL (e.g., https://your-project-ref.supabase.co)',
       required: true,
     }),
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Service Role Key (for actions) or Anonymous Key (for basic triggers)',
       required: true,

@@ -14,7 +14,7 @@ export const listSharedReportsAction = createAction({
 	description: 'Lists the shared reports of a workspace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists shared (saved) reports of a workspace with their IDs, names, types and visibility. Use it to find a shared report ID for Get Shared Report. Returns one page with the total count.',
 		idempotent: true,

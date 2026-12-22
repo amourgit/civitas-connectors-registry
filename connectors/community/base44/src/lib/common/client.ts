@@ -1,4 +1,4 @@
-import { OutputSchema, PieceAuth, Property } from '@civitas/connector-sdk';
+import { OutputSchema, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import type { EntityHandler } from '@base44/sdk';
 
 async function getEntityHandler({
@@ -160,7 +160,7 @@ const recordFields: OutputSchema['fields'] = [
 
 const recordOutputSchema: OutputSchema = { fields: recordFields };
 
-const base44Auth = PieceAuth.CustomAuth({
+const base44Auth = ConnectorAuth.CustomAuth({
   description: `Authenticate with your Base44 app using your App ID and API token.
 
 **App ID**: Your Base44 application ID (required)
@@ -175,7 +175,7 @@ You can find these in your Base44 app settings or dashboard.`,
       description: 'Your Base44 application ID',
       required: true,
     }),
-    token: PieceAuth.SecretText({
+    token: ConnectorAuth.SecretText({
       displayName: 'API Token',
       description: 'Your Base44 service token. Leave empty to access only public app data.',
       required: false,

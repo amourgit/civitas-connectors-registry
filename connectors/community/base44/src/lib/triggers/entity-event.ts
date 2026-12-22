@@ -2,7 +2,7 @@ import {
   createTrigger,
   TriggerStrategy,
   Property,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -74,7 +74,7 @@ export const entityEvent = createTrigger({
   classification: 'READ',
   displayName: 'Entity Event',
   description: 'Triggers when an entity is created or updated',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a record of a chosen entity type is created or updated in a Base44 app, polling on the selected event type (created vs. updated). "Updated" only fires for records whose updated date differs from their created date. Each emitted item is one record with its built-in fields (id, created_date, updated_date, created_by_id, is_sample), every app-defined field of that entity (e.g. name, status) as a top-level key, plus _eventType and _entityType.',
   },
   props: {
@@ -132,6 +132,6 @@ export const entityEvent = createTrigger({
 
 const POLL_LIMIT = 500;
 
-type Base44AuthType = AppConnectionValueForAuthProperty<typeof base44Auth>;
+type Base44AuthType = CredentialValueForAuthProperty<typeof base44Auth>;
 
 export const entityEventInternals = { selectEventRecords, toEpochMicros };

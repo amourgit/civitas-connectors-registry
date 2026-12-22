@@ -14,7 +14,7 @@ export const listAssignmentsAction = createAction({
 	description: 'Lists scheduled assignments in a period.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists scheduled assignments (who is planned on which project, hours per day) in a period across the workspace, optionally filtered by name. Needs a Clockify plan with scheduling (Pro or higher). Returns one page.',
 		idempotent: true,

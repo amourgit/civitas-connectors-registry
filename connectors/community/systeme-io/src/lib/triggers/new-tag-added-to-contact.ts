@@ -11,7 +11,7 @@ export const newTagAddedToContact = createTrigger({
     classification: 'READ',
     displayName: 'New Tag Added to Contact',
     description: 'Fires when a tag is added to a contact',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a tag is added to a contact in Systeme.io, delivering the affected contact and the tag that was added. Fires for every tag unless the optional tag filter is set. Use to react to a contact being labeled or entering a tag-based segment.',
     },
     props: {

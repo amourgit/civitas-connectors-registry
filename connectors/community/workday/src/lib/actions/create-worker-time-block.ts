@@ -10,7 +10,7 @@ export const createWorkerTimeBlockAction = createAction({
 	displayName: 'Create Worker Time Block',
 	description: 'Creates a new worker time block in Workday.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reports a time block for a worker (by WID) on a given date with a quantity of hours, optionally tagged with a time-entry-code WID and a comment. Use to log hours worked into Workday Time Tracking. Not idempotent: each call appends another reported time block.',
 		idempotent: false,

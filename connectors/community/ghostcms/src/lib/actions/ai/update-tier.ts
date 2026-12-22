@@ -16,7 +16,7 @@ export const ghostUpdateTier = createAction({
   displayName: 'Update Tier',
   description: 'Update the prices, benefits or settings of a tier.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edits a membership tier by ID; only the inputs you supply change, Benefits replaces the full list (an empty list removes every benefit), and Clear Fields blanks the description or welcome page URL. New prices apply to new subscribers only and change the public pricing page. Use Archive Tier to stop selling it.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const pineconeDeleteNamespaceAction = createAction({
 	description: 'Permanently deletes a namespace and all its records.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a namespace and every record in it; this cannot be undone. Serverless indexes only.',
 		idempotent: false,

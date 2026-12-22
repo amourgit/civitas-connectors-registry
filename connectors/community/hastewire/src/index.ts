@@ -1,15 +1,14 @@
 
-import { createPiece } from "@civitas/connector-sdk";
+import { createConnector } from "@civitas/connector-sdk";
 import { hastewireAuth } from "./lib/common/auth";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { detectTextAction } from "./lib/actions/detect-text";
 import { humanizeTextAction } from "./lib/actions/humanize-text";
 
-export const hastewire = createPiece({
+export const hastewire = createConnector({
   displayName: "Hastewire",
   auth: hastewireAuth,
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
-  minimumSupportedRelease: '0.36.1',
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   logoUrl: "https://cdn.activepieces.com/pieces/hastewire.png",
   authors: ['kishanprmr'],
   actions: [detectTextAction,humanizeTextAction],

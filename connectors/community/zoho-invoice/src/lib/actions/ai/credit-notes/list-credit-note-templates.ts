@@ -13,7 +13,7 @@ export const listCreditNoteTemplatesAction = createAction({
 	description: 'Lists the PDF templates available for credit notes.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the credit note PDF templates with template_id and name, for Set Credit Note Template or the template_id of Create Credit Note.',
 		idempotent: true,

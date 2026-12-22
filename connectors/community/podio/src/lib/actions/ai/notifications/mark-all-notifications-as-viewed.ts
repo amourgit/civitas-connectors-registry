@@ -10,7 +10,7 @@ export const markAllNotificationsAsViewedAction = createAction({
   description: 'Marks all your notifications as viewed.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks every notification in the connected user\'s Podio inbox as viewed, moving them to the viewed archive. To mark one use Mark Notification As Viewed; for one object use Mark Notifications As Viewed By Ref.',
     idempotent: true,

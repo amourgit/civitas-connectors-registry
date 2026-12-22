@@ -14,7 +14,7 @@ export const kitRemoveTagByEmail = createAction({
   displayName: 'Remove Tag By Email',
   description: 'Remove a tag from a subscriber identified by email.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one tag from the subscriber with the given email; the subscriber stays subscribed. Use Remove Tag From Subscriber when you have the subscriber ID instead. Safe to retry: removing a tag the subscriber no longer has still succeeds.',
     idempotent: true,

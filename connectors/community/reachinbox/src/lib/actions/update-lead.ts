@@ -21,7 +21,7 @@ export const updateLead = createAction({
   displayName: 'Update Lead',
   description: "Sets a lead's email, name and the custom variables you list.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Updates an existing lead in a ReachInbox campaign, overwriting its email, name, and custom-variable attributes. Use to modify a known contact's details. Requires both the campaign id and the lead id; idempotent since it sets the lead to the supplied values.",
     idempotent: true,

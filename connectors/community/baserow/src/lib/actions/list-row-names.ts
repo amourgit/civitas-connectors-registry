@@ -12,7 +12,7 @@ export const listRowNamesAction = createAction({
   displayName: 'List Row Names',
   description: 'Gets the primary field value of the given rows.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the display name (primary field value) of each given row ID in a Baserow table. Use to turn linked-row IDs into readable names without fetching whole rows. Works with Database Token and Email & Password connections. Read-only and idempotent.',
     idempotent: true,

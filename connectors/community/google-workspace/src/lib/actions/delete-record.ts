@@ -15,7 +15,7 @@ export const deleteRecord = createAction({
   description:
     'Remove a user, group, group member, organizational unit, mobile device or role assignment. Deleted users can be restored for 20 days from the Admin console; everything else is permanent.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one Google Workspace directory record (user, group, group member, organizational unit, mobile device or role assignment). Prefer Suspend User to block a user without losing data. Only deleted users can be restored (for 20 days, from the Admin console); a retry after success fails with not found.',
     idempotent: false,

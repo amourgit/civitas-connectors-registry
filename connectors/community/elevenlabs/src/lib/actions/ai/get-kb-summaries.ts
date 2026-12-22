@@ -12,7 +12,7 @@ export const getKbSummaries = createAction({
   description: 'Get the summary of a knowledge base document',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the summary of one knowledge base document by id.',
     idempotent: true,
   },

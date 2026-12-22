@@ -14,7 +14,7 @@ export const listFollowers = createAction({
   description: 'List the accounts that follow an account',
   audience: 'both',
   outputSchema: profileListOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the accounts that follow a Bluesky account (the connected account when left empty), newest follow first, with cursor pagination. Use List Following for the accounts it follows. Read-only and idempotent.',
     idempotent: true,

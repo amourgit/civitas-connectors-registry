@@ -12,7 +12,7 @@ export const xeroUpsertItem = createAction({
   displayName: 'Create or Update Item',
   description: 'Creates a product or service item, or updates the item that already has this code.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates or updates a Xero item (product or service) keyed by its Item Code, with sales and purchase prices, account codes and tax types; set an Inventory Asset Account Code and a COGS Account Code to make it a tracked inventory item. When updating, pass every sales or purchase price, account and tax field you want to keep, because Xero replaces each details block as a whole. Use Find Item to read an item. Idempotent on the code: Xero updates the item that already has this code instead of creating a duplicate.',
     idempotent: true,

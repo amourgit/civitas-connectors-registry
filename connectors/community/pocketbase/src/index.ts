@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { pocketbaseAuth } from './lib/auth';
 import { createRecordAction } from './lib/actions/create-record';
 import { deleteRecordAction } from './lib/actions/delete-record';
@@ -10,12 +10,11 @@ import { updateRecordAction } from './lib/actions/update-record';
 import { pocketbaseAiActions } from './lib/actions/ai';
 import { pocketbaseClient } from './lib/common/client';
 
-export const pocketbase = createPiece({
+export const pocketbase = createConnector({
   displayName: 'Pocketbase',
   description: 'Interact with your PocketBase instance using superuser credentials.',
   auth: pocketbaseAuth,
-  categories: [PieceCategory.DEVELOPER_TOOLS],
-  minimumSupportedRelease: '0.88.2',
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   logoUrl: 'https://cdn.activepieces.com/pieces/pocketbase.png',
   authors: ['anasaijaz'],
   actions: [

@@ -12,7 +12,7 @@ export const findAlertsAction = createAction({
     displayName: 'Find Alerts',
     description: 'Search alerts with a JSM Operations search query.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Lists JSM Operations alerts that match an alert search query (for example status: open AND priority: P1), sorted and paged. Returns zero or more alerts. Use Get Alert when you already know the ID or alias. Needs an Atlassian account connection. Safe to retry.',
         idempotent: true,

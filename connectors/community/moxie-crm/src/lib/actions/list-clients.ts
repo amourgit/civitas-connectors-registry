@@ -10,7 +10,7 @@ export const moxieListClientsAction = createAction({
   displayName: 'List Clients',
   description: 'Retrieve every client and prospect in the workspace.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns all clients and prospects in the Moxie workspace. Use to find a client id or name before creating a project, task or invoice against it. Read-only and idempotent.',
     idempotent: true,

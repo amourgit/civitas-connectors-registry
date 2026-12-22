@@ -11,7 +11,7 @@ export const getDocumentEndIndex = createAction({
   displayName: 'Get Document End Index',
   description: 'Get the end index of a Google Docs document body',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the end index of a Google Docs document body (the highest character position) so an agent can compute where to insert, delete, or style content. Call this FIRST before any index-based editing atomic (Insert Text with an explicit index, Delete Content Range, etc.) — Google Docs edits are addressed by an integer character index that cannot be guessed. Requires the document ID; read-only and idempotent.',
     idempotent: true,

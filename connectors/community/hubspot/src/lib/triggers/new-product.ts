@@ -10,7 +10,7 @@ import {
 import { MarkdownVariant } from '@civitas/connector-sdk';
 import { getDefaultPropertiesForObject, standardObjectPropertiesDropdown } from '../common/props';
 import { OBJECT_TYPE } from '../common/constants';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 type Props = {
 	additionalPropertiesToRetrieve?: string | string[];
@@ -35,7 +35,7 @@ const polling = {
 			properties: propertiesToRetrieve,
 		});
 	},
-} satisfies Polling<AppConnectionValueForAuthProperty<typeof hubspotAuth>, Props>;
+} satisfies Polling<CredentialValueForAuthProperty<typeof hubspotAuth>, Props>;
 
 export const newProductTrigger = createTrigger({
 	auth: hubspotAuth,
@@ -43,7 +43,7 @@ export const newProductTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Product',
 	description: 'Triggers when a new product is created.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new product is created in the HubSpot product library. Each event represents one product record with properties such as name, description, price, and tax. Polls for products by creation date; does not fire on updates to existing products.',
 	},

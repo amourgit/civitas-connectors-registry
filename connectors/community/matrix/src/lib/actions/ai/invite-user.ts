@@ -12,7 +12,7 @@ export const inviteUser = createAction({
   displayName: 'Invite User',
   description: 'Invite a user to a room.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Invites a user (@user:server) to a room (roomId !...) this account is in; the user must accept before joining. Needs invite power level in the room. Inviting a user whose invite is still pending succeeds and changes nothing; it errors if the user has already joined or is banned (unban first).',
     idempotent: true,
   },

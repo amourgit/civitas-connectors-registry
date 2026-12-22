@@ -12,7 +12,7 @@ export const updateGlossaryEntryAction = createAction({
   description: 'Replace a glossary term and its definition.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Sets a glossary entry's term and definition; both are required because Metabase replaces the entry.",
     idempotent: true,

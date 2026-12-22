@@ -1,12 +1,12 @@
 # CIVITAS Connectors Registry
 
-Registre de connecteurs **autonome** : un SDK, **765 connecteurs** (14 650 actions, 1 660 triggers) et un service HTTP pour les exécuter depuis n'importe quel microservice. Extrait de la couche « pieces » d'[Activepieces](https://github.com/activepieces/activepieces) (MIT), sans le moteur de workflow, le serveur, ni l'interface.
+Registre de connecteurs **autonome** : un SDK, **764 connecteurs** (14 633 actions, 1 660 triggers) et un service HTTP pour les exécuter depuis n'importe quel microservice. Extrait de la couche « pieces » d'[Activepieces](https://github.com/activepieces/activepieces) (MIT), sans le moteur de workflow, le serveur, ni l'interface.
 
 ## Structure
 
 ```
 packages/
-  sdk/         contrat d'un connecteur (createPiece, createAction, createTrigger, propriétés, auth)
+  sdk/         contrat d'un connecteur (createConnector, createAction, createTrigger, propriétés, auth)
   common/      client HTTP, OAuth2, validation, helpers partagés par les connecteurs
   types/       types partagés (contexte d'exécution, connexions, triggers)
   utils/       utilitaires sans dépendance métier
@@ -26,7 +26,7 @@ Paquets : `@civitas/connector-sdk | -common | -types | -utils | -registry` et `@
 
 ```bash
 bun install --ignore-scripts
-bun run build            # paquets de base + 765 connecteurs (long : traité par lots)
+bun run build            # paquets de base + 764 connecteurs (long : traité par lots)
 REGISTRY_API_KEY=secret bun run serve     # API sur :4100
 ```
 
@@ -76,7 +76,7 @@ Voir [docs/CONNECTOR-GUIDE.md](docs/CONNECTOR-GUIDE.md). Les connecteurs de `cus
 
 ## Qualité
 
-`bun run lint`, `bun run typecheck` (strict sur les 765), `bun run test` (paquets), `bun run test:connectors`, `bun run catalog` (régénère `catalog/` et `docs/CONNECTORS.md`).
+`bun run lint`, `bun run typecheck` (strict sur les 764), `bun run test` (paquets), `bun run test:connectors`, `bun run catalog` (régénère `catalog/` et `docs/CONNECTORS.md`).
 
 ## Réforme en cours
 

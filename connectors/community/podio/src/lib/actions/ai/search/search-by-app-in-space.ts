@@ -14,7 +14,7 @@ export const searchByAppInSpaceAction = createAction({
   description: 'Searches the items, files and tasks of an app within a workspace.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the items, files and tasks of one Podio app within the workspace that holds it, up to 20 per call. Search In App covers the same app without the workspace. The app id comes from List Apps In Space and the space id from List Org Spaces or Get Space.',
     idempotent: true,

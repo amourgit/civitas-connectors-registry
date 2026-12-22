@@ -11,7 +11,7 @@ export const sendCampaign = createAction({
   displayName: 'Send Campaign',
   description: 'Sends a copy of a campaign to its audience now.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a copy of an existing, fully configured Tarvent campaign to its whole audience immediately. Every run emails the audience again. Not available to AI agents.',
     idempotent: false,

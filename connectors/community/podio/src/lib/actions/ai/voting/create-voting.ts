@@ -13,7 +13,7 @@ export const createVotingAction = createAction({
   description: 'Adds a voting to an app, either a five-star rating or a question with answers.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a voting on a Podio app that people then vote on per item with Vote on Item: "fivestar" rates items 1 to 5, "answer" offers the given answer options. Returns the voting with its id. The app id comes from List Apps.',
     idempotent: false,

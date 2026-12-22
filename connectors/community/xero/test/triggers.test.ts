@@ -337,25 +337,25 @@ describe('Polling cursor', () => {
 describe('Republishing a polling trigger', () => {
   it('keeps the cursor when the inputs are unchanged and starts fresh when they change', async () => {
     const { store, data } = memoryStore();
-    await runHook({ trigger: xeroNewBankTransaction, hook: 'onEnable', context: { store, propsValue: { tenant_id: ORG }, isRepublish: false } });
+    await runHook({ trigger: xeroNewBankTransaction, hook: 'onEnable', context: { store, propsValue: { tenant_id: ORG }, isResubscribe: false } });
     data.set('lastPoll', 123);
-    await runHook({ trigger: xeroNewBankTransaction, hook: 'onEnable', context: { store, propsValue: { tenant_id: ORG }, isRepublish: true } });
+    await runHook({ trigger: xeroNewBankTransaction, hook: 'onEnable', context: { store, propsValue: { tenant_id: ORG }, isResubscribe: true } });
     expect(data.get('lastPoll')).toBe(123);
-    await runHook({ trigger: xeroNewBankTransaction, hook: 'onEnable', context: { store, propsValue: { tenant_id: ORG, statuses: ['DELETED'] }, isRepublish: true } });
+    await runHook({ trigger: xeroNewBankTransaction, hook: 'onEnable', context: { store, propsValue: { tenant_id: ORG, statuses: ['DELETED'] }, isResubscribe: true } });
     expect(data.get('lastPoll')).not.toBe(123);
   });
 
   it('keeps the cursor when only Page Size changes, so raising it can read past a crowded timestamp', async () => {
     const { store, data } = memoryStore();
-    await runHook({ trigger: xeroNewBankTransaction, hook: 'onEnable', context: { store, propsValue: { tenant_id: ORG, page_size: 200 }, isRepublish: false } });
+    await runHook({ trigger: xeroNewBankTransaction, hook: 'onEnable', context: { store, propsValue: { tenant_id: ORG, page_size: 200 }, isResubscribe: false } });
     data.set('lastPoll', 123);
-    await runHook({ trigger: xeroNewBankTransaction, hook: 'onEnable', context: { store, propsValue: { tenant_id: ORG, page_size: 1000 }, isRepublish: true } });
+    await runHook({ trigger: xeroNewBankTransaction, hook: 'onEnable', context: { store, propsValue: { tenant_id: ORG, page_size: 1000 }, isResubscribe: true } });
     expect(data.get('lastPoll')).toBe(123);
   });
 
   it('keeps state written by 0.7.1, which has no input fingerprint', async () => {
     const { store, data } = memoryStore({ initial: { lastPoll: 123, [`xero_bank_txn_seen_ids_${ORG}`]: ['b1'] } });
-    await runHook({ trigger: xeroNewBankTransaction, hook: 'onEnable', context: { store, propsValue: { tenant_id: ORG }, isRepublish: true } });
+    await runHook({ trigger: xeroNewBankTransaction, hook: 'onEnable', context: { store, propsValue: { tenant_id: ORG }, isResubscribe: true } });
     expect(data.get('lastPoll')).toBe(123);
     expect(data.get(`xero_bank_txn_seen_ids_${ORG}`)).toEqual(['b1']);
   });
@@ -363,9 +363,9 @@ describe('Republishing a polling trigger', () => {
   it('re-seeds New Project when its filters change, so existing projects do not fire', async () => {
     const { store, data } = memoryStore();
     stubFetch({ status: 200, body: { items: [{ projectId: 'p-open', name: 'Open' }] } });
-    await runHook({ trigger: xeroNewProject, hook: 'onEnable', context: { store, propsValue: { tenant_id: ORG, states: ['INPROGRESS'] }, isRepublish: false } });
+    await runHook({ trigger: xeroNewProject, hook: 'onEnable', context: { store, propsValue: { tenant_id: ORG, states: ['INPROGRESS'] }, isResubscribe: false } });
     stubFetch({ status: 200, body: { items: [{ projectId: 'p-open', name: 'Open' }, { projectId: 'p-closed', name: 'Closed' }] } });
-    await runHook({ trigger: xeroNewProject, hook: 'onEnable', context: { store, propsValue: { tenant_id: ORG, states: ['INPROGRESS', 'CLOSED'] }, isRepublish: true } });
+    await runHook({ trigger: xeroNewProject, hook: 'onEnable', context: { store, propsValue: { tenant_id: ORG, states: ['INPROGRESS', 'CLOSED'] }, isResubscribe: true } });
     data.set('lastPoll', 1);
     await expect(runHook({ trigger: xeroNewProject, hook: 'run', context: { store, propsValue: { tenant_id: ORG, states: ['INPROGRESS', 'CLOSED'] } } })).resolves.toEqual([]);
   });

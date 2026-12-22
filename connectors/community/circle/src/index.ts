@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { newPostCreated } from './lib/triggers/new-post';
 import { newMemberAdded } from './lib/triggers/new-member-added';
 import { createPost } from './lib/actions/create-post';
@@ -11,12 +11,11 @@ import { circleAuth } from './lib/common/auth';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { BASE_URL } from './lib/common';
 
-export const circle = createPiece({
+export const circle = createConnector({
 	displayName: 'Circle',
 	logoUrl: 'https://cdn.activepieces.com/pieces/circle.png',
 	description: 'Circle.so is a platform for creating and managing communities.',
 	auth: circleAuth,
-	minimumSupportedRelease: '0.88.2',
 	authors: ['onyedikachi-david', 'kishanprmr'],
 	actions: [
 		createPost,

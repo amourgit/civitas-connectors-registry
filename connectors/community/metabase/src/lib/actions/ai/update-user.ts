@@ -12,7 +12,7 @@ export const updateUserAction = createAction({
   description: "Update a user's name, email, locale or admin status.",
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you set on a user. Updating other users or admin status needs an admin key. Use Add Group Member / Remove Group Member for groups.',
     idempotent: true,

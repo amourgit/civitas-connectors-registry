@@ -14,7 +14,7 @@ export const dripSubscriberUnsubscribedEvent = createTrigger({
   classification: 'READ',
   displayName: 'Subscriber Unsubscribed from All',
   description: 'Triggers when a subscriber unsubscribes from all mailings.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a subscriber in the selected Drip account is unsubscribed from all mailings (Drip event subscriber.unsubscribed_all), with the subscriber profile. Represents a contact opting out.',
   },
   props: {

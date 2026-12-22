@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createAiAvatarPhoto } from './lib/actions/create-ai-avatar-photo';
 import { createAvatarVideo } from './lib/actions/create-avatar-video';
 import { createProductFromUrl } from './lib/actions/create-product-from-url';
@@ -11,20 +11,19 @@ import { createVideoFromTemplate } from './lib/actions/create-video-from-templat
 import { videoGeneratedSuccessfully } from './lib/triggers/video-generation-events';
 import { videoGenerationFailed } from './lib/triggers/video-generation-failed';
 
-export const joggAiAuth = PieceAuth.SecretText({
+export const joggAiAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Your Jogg AI API Key',
   required: true,
 });
 
-export const joggAi = createPiece({
+export const joggAi = createConnector({
   displayName: 'JoggAI',
   description:
     'AI-powered content creation platform for generating avatar photos, videos, and product content using advanced AI technology.',
   auth: joggAiAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/jogg-ai.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE, PieceCategory.MARKETING],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE, ConnectorCategory.MARKETING],
   authors: ['fortunamide', 'onyedikachi-david'],
   actions: [
     createAiAvatarPhoto,

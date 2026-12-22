@@ -11,7 +11,7 @@ export const createArticleAction = createAction({
 	displayName: 'Create Article',
 	description: 'Creates a new article in your Help Center.',
 	audience: 'human',
-	aiMetadata: { description: 'Create a new Help Center article with title, optional description and body, an author admin, and a draft or published state, optionally nested under a parent collection. Always creates a new article, so it is not idempotent and repeated calls produce duplicates.', idempotent: false },
+	usageHints: { description: 'Create a new Help Center article with title, optional description and body, an author admin, and a draft or published state, optionally nested under a parent collection. Always creates a new article, so it is not idempotent and repeated calls produce duplicates.', idempotent: false },
 	propertyGroups: [
 		{ key: 'article', display: 'section', label: 'Article', icon: 'file', props: ['info', 'title', 'description', 'body'] },
 		{ key: 'publishing', display: 'section', label: 'Publishing', icon: 'send', props: ['authorId', 'state', 'collectionId'] },

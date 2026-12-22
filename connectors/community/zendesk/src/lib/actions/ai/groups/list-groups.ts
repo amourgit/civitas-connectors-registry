@@ -13,7 +13,7 @@ export const zendeskListGroups = createAction({
   description: 'List agent groups.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the agent groups tickets can be assigned to, with their IDs for Create Ticket, Update Ticket and List Group Users.',
     idempotent: true,

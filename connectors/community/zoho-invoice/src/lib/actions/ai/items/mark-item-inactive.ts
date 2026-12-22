@@ -13,7 +13,7 @@ export const markItemInactiveAction = createAction({
 	description: 'Marks an item as inactive.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deactivates an item so it no longer appears for new transactions, keeping its history. Prefer it over Delete Item for items already used. Use List Items to find the ID.',
 		idempotent: true,

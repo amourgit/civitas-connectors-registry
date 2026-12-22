@@ -40,11 +40,11 @@ describe('agent surface metadata', () => {
     for (const a of zohoAiActions) {
       expect(a.audience).toBe('ai');
       expect(a.name.startsWith('zoho_crm_')).toBe(true);
-      expect(a.aiMetadata?.description?.length).toBeGreaterThan(40);
-      expect(typeof a.aiMetadata?.idempotent).toBe('boolean');
+      expect(a.usageHints?.description?.length).toBeGreaterThan(40);
+      expect(typeof a.usageHints?.idempotent).toBe('boolean');
       expect(a.classification).toBeDefined();
     }
-    const trues = zohoAiActions.filter((a) => a.aiMetadata?.idempotent === true).length;
+    const trues = zohoAiActions.filter((a) => a.usageHints?.idempotent === true).length;
     expect(trues).toBe(21);
     const actions = zohoCrm.actions();
     expect(Object.keys(actions)).toHaveLength(45);

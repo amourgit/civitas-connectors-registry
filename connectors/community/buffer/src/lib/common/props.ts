@@ -203,8 +203,8 @@ async function fetchNewPosts({
   return pages.flat();
 }
 
-async function startPolling({ store, isRepublish }: { store: Store; isRepublish: boolean | undefined }): Promise<void> {
-  if (isRepublish === true) {
+async function startPolling({ store, isResubscribe }: { store: Store; isResubscribe: boolean | undefined }): Promise<void> {
+  if (isResubscribe === true) {
     const saved = await store.get<unknown>(CHECKPOINT_KEY);
     const legacy = await store.get<unknown>(LEGACY_LAST_POLL_KEY);
     if (isCheckpoint(saved) || isEpoch(legacy)) {

@@ -11,7 +11,7 @@ export const renderInlineTemplateAction = createAction({
   displayName: 'Render Template File',
   description: 'Render a template file with JSON data in one step, without storing the template in Carbone.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Sends a template file (DOCX, XLSX, ODT, PPTX, HTML and other Carbone formats) together with a JSON data object and returns the generated document as a file; the template is not stored in Carbone. Use for one-off documents when no stored template ID exists; use Render Document for stored templates. Each call spends Carbone render credits. Not idempotent: every call generates and stores a new file.',
     idempotent: false,
   },

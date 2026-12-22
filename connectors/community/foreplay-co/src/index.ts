@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { findAds, findBoards, findBrands, getAdById, getAdsByPage } from './lib/actions';
 import { discoverBrandsByAds } from './lib/actions/ai/discover-brands-by-ads';
@@ -26,13 +26,12 @@ import { foreplayCoAuth } from './lib/auth';
 import { FOREPLAY_API_URL, foreplayClient } from './lib/common/client';
 import { newAdInBoard, newAdInSpyder, newSwipefileAd } from './lib/triggers';
 
-const foreplayCo = createPiece({
+const foreplayCo = createConnector({
   displayName: 'Foreplay',
   description: 'Competitive advertising data and creative insights platform. Search, filter, and analyze ads and brands with live and historical ad creatives, metadata, and competitive intelligence.',
   auth: foreplayCoAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/foreplay-co.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ['fortunamide', 'onyedikachi-david', 'OdaiAhmed99'],
   actions: [
     getAdById,

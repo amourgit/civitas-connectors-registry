@@ -10,7 +10,7 @@ export const trackAction = createAction({
   description: 'Track an event for a user.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: { description: 'Sends a track event to Dittofeed recording a named action a user performed (e.g. "Purchase Completed", "Signup"), optionally with event properties. Use to log behavior that drives segments and journeys. Provide exactly one of userId or anonymousId plus the event name. Each call appends a new event with a fresh messageId, so it is not idempotent.', idempotent: false },
+  usageHints: { description: 'Sends a track event to Dittofeed recording a named action a user performed (e.g. "Purchase Completed", "Signup"), optionally with event properties. Use to log behavior that drives segments and journeys. Provide exactly one of userId or anonymousId plus the event name. Each call appends a new event with a fresh messageId, so it is not idempotent.', idempotent: false },
   props: {
     userId: dittofeedProps.userIdProp(),
     anonymousId: dittofeedProps.anonymousIdProp(),

@@ -1,8 +1,8 @@
 import {
   createCustomApiCallAction,
 } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { analyzeSentiment } from './lib/actions/analyze-sentiment';
 import { askAssistant } from './lib/actions/ask-assistant';
 import { askOpenAI } from './lib/actions/send-prompt';
@@ -24,12 +24,11 @@ import { visionPrompt } from './lib/actions/vision-prompt';
 import { openaiAuth } from './lib/auth';
 import { baseUrl } from './lib/common/common';
 
-export const openai = createPiece({
+export const openai = createConnector({
   displayName: 'OpenAI',
   description: 'Chat, images, audio and embeddings from OpenAI models.',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/openai.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   auth: openaiAuth,
   actions: [
     askOpenAI,

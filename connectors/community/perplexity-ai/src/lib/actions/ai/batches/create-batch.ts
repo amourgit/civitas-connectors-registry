@@ -12,7 +12,7 @@ export const createBatchAction = createAction({
   description: 'Start a batch over an uploaded JSONL file.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts a batch that runs every request line of a file from Upload Batch File as Agent API responses within 24 hours. Returns the batch id with status "validating"; poll Get Batch for progress and its output_file_id. Every completed line is billed. Set Idempotency Key to make a retry with the same inputs return the same batch instead of starting another; reusing a key with different inputs fails.',
     idempotent: false,

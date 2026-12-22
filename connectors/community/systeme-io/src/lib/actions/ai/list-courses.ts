@@ -11,7 +11,7 @@ export const systemeListCourses = createAction({
   displayName: 'List Courses',
   description: 'List courses, optionally filtered by name or active state',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Systeme.io courses with their id, name, active state and modules (id and name). Use to find the course_id and module ids needed by enroll_contact_in_course and remove_course_enrollment; the search text also matches module and lecture names. Read-only and idempotent.',
     idempotent: true,

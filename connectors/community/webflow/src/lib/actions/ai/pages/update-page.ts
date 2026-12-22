@@ -13,7 +13,7 @@ export const updatePageAction = createAction({
 	description: 'Updates the title, slug, SEO or Open Graph settings of a page.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Updates a page's metadata (title, slug, SEO, Open Graph); only the fields given change, and at least one is required. Does not change page content or publish the site. Get the page id from List Pages.",
 		idempotent: true,

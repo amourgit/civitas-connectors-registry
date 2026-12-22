@@ -1,6 +1,6 @@
 # Catalogue des connecteurs
 
-Généré par `bun run catalog` — 765 connecteurs.
+Généré par `bun run catalog` — 764 connecteurs.
 
 | Nom | Affichage | Groupe | Actions | Triggers |
 |---|---|---|---|---|
@@ -12,7 +12,6 @@ Généré par `bun run catalog` — 765 connecteurs.
 | `add-event` | AddEvent | community | 9 | 2 |
 | `afforai` | Afforai | community | 1 | 0 |
 | `agentx` | AgentX | community | 5 | 2 |
-| `ai` | AI | community | 6 | 0 |
 | `aianswer` | AI Answer | community | 6 | 0 |
 | `aidbase` | Aidbase | community | 7 | 8 |
 | `aiprise` | AiPrise | community | 17 | 0 |
@@ -190,7 +189,7 @@ Généré par `bun run catalog` — 765 connecteurs.
 | `digital-ocean` | DigitalOcean | community | 11 | 0 |
 | `digital-pilot` | DigitalPilot | community | 2 | 2 |
 | `dimo` | DIMO | community | 38 | 9 |
-| `discord` | Discord | community | 61 | 2 |
+| `discord` | Discord | community | 60 | 2 |
 | `discourse` | Discourse | community | 57 | 5 |
 | `dittofeed` | Dittofeed | community | 12 | 0 |
 | `docsbot` | DocsBot | community | 6 | 0 |
@@ -272,7 +271,7 @@ Généré par `bun run catalog` — 765 connecteurs.
 | `gitlab` | GitLab | community | 114 | 1 |
 | `gladia` | Gladia | community | 3 | 0 |
 | `glide` | Glide | community | 6 | 0 |
-| `gmail` | Gmail | community | 37 | 4 |
+| `gmail` | Gmail | community | 36 | 4 |
 | `goodmem` | GoodMem | community | 11 | 0 |
 | `google-ads` | Google Ads | community | 8 | 1 |
 | `google-bigquery` | Google BigQuery | community | 10 | 4 |
@@ -433,12 +432,12 @@ Généré par `bun run catalog` — 765 connecteurs.
 | `microsoft-onedrive` | Microsoft OneDrive | community | 41 | 1 |
 | `microsoft-onenote` | Microsoft OneNote | community | 31 | 1 |
 | `microsoft-outlook-calendar` | Microsoft Outlook Calendar | community | 51 | 0 |
-| `microsoft-outlook` | Microsoft Outlook | community | 57 | 3 |
+| `microsoft-outlook` | Microsoft Outlook | community | 56 | 3 |
 | `microsoft-power-bi` | Microsoft Power BI | community | 9 | 0 |
 | `microsoft-sharepoint` | Microsoft SharePoint | community | 162 | 8 |
 | `microsoft-sql-server` | Microsoft SQL Server | community | 26 | 1 |
 | `microsoft-teams-bot` | Microsoft Teams Bot | community | 1 | 0 |
-| `microsoft-teams` | Microsoft Teams | community | 75 | 4 |
+| `microsoft-teams` | Microsoft Teams | community | 73 | 4 |
 | `microsoft-todo` | Microsoft To Do | community | 42 | 4 |
 | `millionverifier` | MillionVerifier | community | 10 | 0 |
 | `mind-studio` | MindStudio | community | 1 | 0 |
@@ -625,7 +624,7 @@ Généré par `bun run catalog` — 765 connecteurs.
 | `sitespeakai` | SiteSpeakAI | community | 3 | 1 |
 | `skyprep` | SkyPrep | community | 3 | 3 |
 | `skyvern` | Skyvern | community | 6 | 0 |
-| `slack` | Slack | community | 73 | 15 |
+| `slack` | Slack | community | 69 | 15 |
 | `slashed` | SlashedCloud | community | 2 | 0 |
 | `slidespeak` | SlideSpeak | community | 5 | 1 |
 | `slite` | Slite | community | 9 | 0 |
@@ -670,7 +669,7 @@ Généré par `bun run catalog` — 765 connecteurs.
 | `teamhood` | Teamhood | community | 8 | 3 |
 | `teamleader` | Teamleader | community | 13 | 5 |
 | `teamwork` | Teamwork | community | 18 | 7 |
-| `telegram-bot` | Telegram Bot | community | 41 | 1 |
+| `telegram-bot` | Telegram Bot | community | 40 | 1 |
 | `telnyx` | Telnyx | community | 3 | 1 |
 | `tenzo` | Tenzo | community | 0 | 3 |
 | `text-helper` | Text Helper | core | 12 | 0 |
@@ -728,7 +727,7 @@ Généré par `bun run catalog` — 765 connecteurs.
 | `webflow` | Webflow | community | 91 | 1 |
 | `webling` | Webling | community | 1 | 2 |
 | `webscraping-ai` | WebScraping AI | community | 19 | 0 |
-| `wedof` | Wedof | community | 45 | 28 |
+| `wedof` | Wedof | community | 44 | 28 |
 | `week-done` | Weekdone | community | 14 | 0 |
 | `weekdone` | Weekdone | community | 5 | 2 |
 | `what-converts` | WhatConverts | community | 4 | 2 |

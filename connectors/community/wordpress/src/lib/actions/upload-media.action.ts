@@ -13,7 +13,7 @@ export const uploadMediaAction = createAction({
   displayName: 'Upload Media',
   description: 'Uploads a file to the media library, with optional title, alt text, caption and description.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a file (image, PDF, video and so on) to the WordPress media library in one request, optionally setting its title, alt text, caption, description and the post it is attached to. Returns the media ID and public URL; pass the ID as featured_media to create_blog_post. Each call uploads a new copy, so retries duplicate. The site limits allowed file types and size.',
     idempotent: false,

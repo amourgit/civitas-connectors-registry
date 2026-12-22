@@ -10,7 +10,7 @@ export const listSchedulersAction = createAction({
     displayName: 'List Schedulers',
     description: 'Get every active scheduler in your 0CodeKit account.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'List all active scheduler tasks in the connected 0CodeKit account, each with its task_id, webhook URL, next run time and data, plus the total count. Takes no input. Read-only and safe to retry.',
         idempotent: true,

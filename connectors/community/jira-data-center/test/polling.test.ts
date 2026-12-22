@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType, Store } from '@civitas/connector-sdk';
+import { CredentialType, Store } from '@civitas/connector-sdk';
 import { JiraDataCenterAuth } from '../src/auth';
 import { createJiraPolling, createJiraStatusPolling, jiraPollingInternals } from '../src/lib/common/polling';
 
 const T0 = Date.parse('2026-11-14T10:00:00.000+0000');
 const MINUTE = 60_000;
 const auth: JiraDataCenterAuth = {
-	type: AppConnectionType.CUSTOM_AUTH,
+	type: CredentialType.CUSTOM_AUTH,
 	props: { instanceUrl: 'https://jira.acme.test', personalAccessToken: 'pat' },
 };
 
@@ -178,7 +178,7 @@ describe('New Issue polling', () => {
 		const store = memoryStore();
 		await polling.onEnable({ context: { auth, propsValue: {}, store } });
 		vi.setSystemTime(T0 + 10 * MINUTE);
-		await polling.onEnable({ context: { auth, propsValue: {}, store, isRepublish: true } });
+		await polling.onEnable({ context: { auth, propsValue: {}, store, isResubscribe: true } });
 		mockSearch([{ issues: [issue({ id: '1', created: '2026-11-14T10:05:00.000+0000' })] }]);
 
 		const result = await polling.poll({ context: { auth, propsValue: {}, store } });
@@ -240,7 +240,7 @@ describe('New Issue polling after a burst or an upgrade', () => {
 		vi.setSystemTime(T0);
 		const store = memoryStore();
 		await store.put('lastPoll', T0 - 4 * MINUTE);
-		await polling.onEnable({ context: { auth, propsValue: {}, store, isRepublish: true } });
+		await polling.onEnable({ context: { auth, propsValue: {}, store, isResubscribe: true } });
 		mockSearch([{ issues: [issue({ id: '1', created: '2026-11-14T09:55:00.000+0000' }), issue({ id: '2', created: '2026-11-14T09:58:00.000+0000' })] }]);
 
 		const result = await polling.poll({ context: { auth, propsValue: {}, store } });

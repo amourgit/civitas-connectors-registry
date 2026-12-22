@@ -13,7 +13,7 @@ export const userUnsubscribesTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'User Unsubscribes',
 	description: 'Triggers when a subscriber unsubscribes or is deleted from the publication (Unsubscribe Source is empty for deletions). Requires a paid beehiiv plan.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires once per subscription that is unsubscribed or deleted in the selected beehiiv publication (subscription.deleted event), emitting the subscription with unsubscribed_at and unsubscribe_source; unsubscribe_source is empty when it was a deletion. Retried deliveries of the same event are ignored.',
 	},
 	props: {

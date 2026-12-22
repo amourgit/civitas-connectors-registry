@@ -12,7 +12,7 @@ export const googleContactsUpdateContactGroupAction = createAction({
   displayName: 'Update Contact Group',
   description: 'Rename an existing user-created contact group.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames one user-created Google Contacts group identified by its opaque resourceName (contactGroups/{id}). It reads the group first to resolve the required etag and sends an explicit name-only field mask, so members and other group data are untouched. Resolve the resourceName with List Contact Groups; Google-managed system groups cannot be renamed. Safe to retry: re-applying the same name converges, and a concurrent edit surfaces as a re-read-and-retry error.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const insertTableRow = createAction({
   displayName: 'Insert Table Row',
   description: 'Insert a row into an existing table in a Google Docs document',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Inserts a new row into an existing table in a Google Docs document. The row is inserted above or below the cell identified by rowIndex and columnIndex. Use "insertBelow" to control the insertion side. Not idempotent: each call inserts another row.',
     idempotent: false,

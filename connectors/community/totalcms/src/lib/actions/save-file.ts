@@ -12,7 +12,7 @@ export const saveFileAction = createAction({
   displayName: 'Save File',
   description: 'Uploads a file to a file object, replacing the current file.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a file (file or public URL) to a Total CMS file object, replacing its current file and creating the object if the ID is new. Use for downloadable documents. Running it again with the same file leaves the same result.',
     idempotent: true,

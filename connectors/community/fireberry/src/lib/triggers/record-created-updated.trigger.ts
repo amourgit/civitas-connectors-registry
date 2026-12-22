@@ -243,7 +243,7 @@ export const recordCreatedOrUpdatedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Record Created or Updated',
   description: 'Fires when a record is created or updated in Fireberry.',
-  aiMetadata: {
+  usageHints: {
     description: 'Polls a chosen Fireberry object type and fires once per record that was created or modified since the previous poll, in chronological order. The trigger type selects which events qualify: created only, updated only, or both. Each emitted item is the full record.',
   },
   auth: fireberryAuth,
@@ -283,8 +283,8 @@ export const recordCreatedOrUpdatedTrigger = createTrigger({
     const result = await client.query({ objecttype: objectType, sort_by: field, sort_type: 'desc', page_size: 5, page_number: 1 });
     return result.Data;
   },
-  async onEnable({ auth, propsValue, store, isRepublish }) {
-    if (isRepublish && (await store.get<StoredCursor>(CURSOR_KEY))) {
+  async onEnable({ auth, propsValue, store, isResubscribe }) {
+    if (isResubscribe && (await store.get<StoredCursor>(CURSOR_KEY))) {
       return;
     }
     const client = new FireberryClient(auth.secret_text);

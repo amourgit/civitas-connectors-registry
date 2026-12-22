@@ -12,7 +12,7 @@ export const listAgents = createAction({
   description: 'List conversational AI agents',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists agents with their ids and names. Search by name and page with next_cursor. Use to find an agent_id.',
     idempotent: true,
   },

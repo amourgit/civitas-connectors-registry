@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   Property,
 } from '@civitas/connector-sdk';
 import {
@@ -55,7 +55,7 @@ const props = {
   }),
 };
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof cryptolensAuth>,
+  CredentialValueForAuthProperty<typeof cryptolensAuth>,
   {
     productId?: number;
     key?: string;
@@ -124,7 +124,7 @@ export const newApiEvent = createTrigger({
   displayName: 'New API Event',
   description:
     'Trigger when a new API event is logged (activation, deactivation, key creation, etc.)',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new Web API event is logged in Cryptolens, such as a license activation, deactivation, validation, or key creation. Polls the audit log on an interval and can optionally be scoped to a specific product, a specific key, or particular event-state codes.',
   },
   outputSchema: newApiEventTriggerOutputSchema,

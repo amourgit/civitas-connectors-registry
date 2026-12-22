@@ -14,7 +14,7 @@ export const getAgentConversationAction = createAction({
 	description: 'Gets one conversation of an AI agent, with its transcript.',
 	classification: 'READ',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one conversation of a Taskade AI agent (title, status) and, unless turned off, its transcript as text, capped at 100,000 characters (truncated=true when cut). Read-only and idempotent.',
 		idempotent: true,

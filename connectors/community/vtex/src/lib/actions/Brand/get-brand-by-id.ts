@@ -8,7 +8,7 @@ export const getBrandById = createAction({
   displayName: 'Get Brand By ID',
   description: "Find a Brand in your catalog by it's id",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieve a single brand from a VTEX store catalog by its numeric brand ID. Use when you already know the brand ID and need its details. Read-only and idempotent.',
     idempotent: true,

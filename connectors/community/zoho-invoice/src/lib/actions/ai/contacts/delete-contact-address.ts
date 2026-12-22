@@ -13,7 +13,7 @@ export const deleteContactAddressAction = createAction({
 	description: 'Deletes an additional address of a customer contact.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one additional address of a contact. Use List Contact Addresses to find the address ID. Cannot be undone.',
 		idempotent: false,

@@ -9,7 +9,7 @@ export const wooAiAddOrderNote = createAction({
   displayName: 'Add Order Note',
   description: 'Add a private or customer-facing note to an order.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a note to one order: a private note for staff, or, with customer note on, a note that is emailed to the customer straight away. Read existing notes with list_order_notes. Each call adds another note, so a retry duplicates it (and resends the email).',
     idempotent: false,

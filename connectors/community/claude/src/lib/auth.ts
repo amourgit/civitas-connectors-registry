@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const claudeAuth = PieceAuth.SecretText({
+export const claudeAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: `Follow these instructions to get your Claude API Key:

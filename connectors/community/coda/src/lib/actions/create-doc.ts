@@ -12,7 +12,7 @@ export const createDocAction = createAction({
 	displayName: 'Create Doc',
 	description: 'Creates a blank doc, or a copy of an existing doc.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a new Coda doc, blank with an optional first page of Markdown/HTML, or as a full copy of a source doc (tables, formulas and buttons included). Use a copy when a template doc already has the tables you need, since tables cannot be created through the API. Requires the Doc Maker role. Not idempotent: each call creates another doc.',
 		idempotent: false,
 	},

@@ -11,7 +11,7 @@ export const todoistCreateLabelAction = createAction({
   displayName: 'Create Label',
   description: 'Creates a new personal label in Todoist.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new personal Todoist label by name (1-128 chars), with optional color, order, and favorite flag. Use to add a label before tagging tasks with it; to change an existing label use Update Label instead. Not idempotent: a duplicate name returns an error, so call List Labels first to check whether the label already exists.',
     idempotent: false,

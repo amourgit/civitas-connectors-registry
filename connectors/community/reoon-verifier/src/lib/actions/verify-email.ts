@@ -10,7 +10,7 @@ export const verifyEmail = createAction({
   displayName: 'Verify Email',
   description: 'Check whether a single email address is valid and deliverable.',
   audience: 'human',
-  aiMetadata: { description: 'Validates one email address against the Reoon email verification API, returning deliverability and risk signals (e.g. invalid, disposable, role-based). Choose between a fast Quick mode and a slower, more accurate Power mode. Use for checking a single address before sending; for many addresses use the bulk action instead. Idempotent: a read-only lookup that returns the same result for the same input.', idempotent: true },
+  usageHints: { description: 'Validates one email address against the Reoon email verification API, returning deliverability and risk signals (e.g. invalid, disposable, role-based). Choose between a fast Quick mode and a slower, more accurate Power mode. Use for checking a single address before sending; for many addresses use the bulk action instead. Idempotent: a read-only lookup that returns the same result for the same input.', idempotent: true },
   outputSchema: verifyEmailActionOutputSchema,
   props: {
     email: Property.ShortText({

@@ -12,7 +12,7 @@ export const youtubeRateVideoAction = createAction({
   displayName: 'Rate Video',
   description: 'Like, dislike, or remove the rating on a video.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the authenticated account rating on a YouTube video via videos.rate, using like, dislike, or none to clear an existing rating. Use Get Video Rating to read the current rating first. The call replaces whatever rating was there, so applying the same value again changes nothing.',
     idempotent: true,

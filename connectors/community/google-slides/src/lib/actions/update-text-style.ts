@@ -13,7 +13,7 @@ export const updateTextStyle = createAction({
   displayName: 'Update Text Style',
   description: 'Change bold, italic, font, size, colour or link of text in a shape or table cell.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Change character formatting (bold, italic, underline, strikethrough, font family, font size in pt, text colour, highlight, link) of the text in one shape, text box, placeholder or table cell, in one call. Applies to all its text, to every occurrence of Match Text, or to a Start/End Index range; only the styles you set change. Use Update Paragraph Style for alignment, spacing and bullets. The element must already have text; its objectId comes from List Slide Elements or Create Shape. Idempotent.',
     idempotent: true,

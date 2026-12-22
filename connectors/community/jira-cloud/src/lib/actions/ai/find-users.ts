@@ -13,7 +13,7 @@ export const findUsersAiAction = createAction({
 	displayName: 'Find Users',
 	description: 'Finds users by name or email.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Find users whose display name or email address matches a query, returning their account IDs, display names, active status and email when visible. The way to turn a person\'s name or email into the account ID that assign, watcher and notification actions need. Email matching depends on site privacy settings. Read-only.',
 		idempotent: true,

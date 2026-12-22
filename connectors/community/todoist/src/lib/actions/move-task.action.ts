@@ -11,7 +11,7 @@ export const todoistMoveTaskAction = createAction({
   displayName: 'Move Task',
   description: 'Move a task to a different project, section, or parent.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reparents a Todoist task to a different project, section, or parent task. Provide task_id plus at least one destination (project, section, or parent). Use this to relocate a task — Update Task cannot change a task\'s project or section. All IDs must be the 16-character base32 form returned by Find Task / Filter Tasks. Idempotent: moving to the same destination is a no-op.',
     idempotent: true,

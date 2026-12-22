@@ -12,7 +12,7 @@ export const getAppFieldAction = createAction({
   description: 'Gets one field of an app, by field id or external id.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one field of a Podio app, with its type, external id and configuration (label, settings such as category options, required flag). Get App returns all fields at once; use this for a single field. The app id comes from List Apps or Get App, the field id or external id from the fields of Get App.',
     idempotent: true,

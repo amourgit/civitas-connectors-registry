@@ -13,7 +13,7 @@ export const createRepoTag = createAction({
   displayName: 'Create Tag',
   description: 'Create a git tag on a revision of a Hub repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Creates a git tag (for example a release like 'v1.0') pointing at a branch, tag or commit of a model, dataset or Space repository. Fails with TAG_EXISTS if the tag is already there, so a retry after success fails too; check existing tags with List Branches & Tags. Requires a write-role token.",
     idempotent: false,

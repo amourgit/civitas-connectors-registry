@@ -13,7 +13,7 @@ export const setConversationStateAction = createAction({
 	displayName: 'Close, Reopen or Snooze Conversation',
 	description: 'Closes, reopens or snoozes a conversation.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Closes, reopens or snoozes a conversation until a future time, by conversation ID. A closing message, if given, is shown to the customer and is posted again on every call, so the action is not marked idempotent; without one, setting the same state again leaves the same state.',
 		idempotent: false,

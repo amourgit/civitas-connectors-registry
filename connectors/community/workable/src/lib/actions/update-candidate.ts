@@ -17,7 +17,7 @@ export const updateCandidate = createAction({
   displayName: 'Update Candidate',
   description: "Updates a candidate's profile. Empty fields are left unchanged.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update fields on an existing Workable candidate by candidate ID. Only the fields you give are changed; use Clear Fields to blank headline, summary, phone, address or cover letter. Skills replace the whole skill list when given. Use Add Candidate Tags for tags and Move Candidate for stages. Running it twice with the same values gives the same result.',
     idempotent: true,

@@ -36,7 +36,7 @@ export const searchLeadsAction = createAction({
   displayName: 'Search Leads',
   description: 'List and filter leads in the account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists leads in Hunter, newest first, optionally filtered by email, name, company, list, sync/sending/verification status (several values allowed), activity dates, custom attributes or a free-text query, with limit (1-1000, default 20) and offset paging. count is the number of leads matching the filters (all pages); total is the number of leads in the whole account. Uses no credits. Read-only and idempotent.',
     idempotent: true,

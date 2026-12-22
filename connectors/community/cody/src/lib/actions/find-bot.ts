@@ -9,7 +9,7 @@ export const findBotAction = createAction({
     displayName: 'Find Bot',
     description: 'Finds a bot based on its name.',
     audience: 'human',
-    aiMetadata: { description: 'Searches Cody bots by name (case-insensitive partial match) and returns the matches. Use to resolve a bot name to its ID before creating a conversation. This is a read-only lookup and is idempotent.', idempotent: true },
+    usageHints: { description: 'Searches Cody bots by name (case-insensitive partial match) and returns the matches. Use to resolve a bot name to its ID before creating a conversation. This is a read-only lookup and is idempotent.', idempotent: true },
     outputSchema: findBotOutputSchema,
     props: {
         name: Property.ShortText({

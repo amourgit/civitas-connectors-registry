@@ -11,7 +11,7 @@ export const newOpportunityTrigger = createTrigger({
   displayName: 'New Opportunity',
   description: 'Triggers when a new opportunity (deal) is created.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each new Flowlu opportunity (deal) created after the trigger was turned on, optionally only in one sales pipeline. Each run carries one opportunity record.',
   },

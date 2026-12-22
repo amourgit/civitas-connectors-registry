@@ -13,7 +13,7 @@ export const upsertRow = createAction({
   description: 'Inserts a row, or updates the existing row with the same key.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Inserts a row, or updates the row whose key columns already hold the same values (MERGE with HOLDLOCK). Key Columns default to the primary key and must cover a primary or unique key (see List Indexes); Values must give a non-null value for each of them. Update Columns limits which columns change on an existing row. Returns action (INSERT, UPDATE or unchanged) and the row as stored. Safe to retry.',
     idempotent: true,
   },

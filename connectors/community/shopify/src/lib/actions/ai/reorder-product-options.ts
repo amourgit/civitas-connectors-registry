@@ -16,7 +16,7 @@ export const shopifyAiReorderProductOptions = createAction({
   displayName: 'Reorder Product Options',
   description: 'Set the order of a product\'s options and, optionally, of their values.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the absolute order of a product\'s options (and optionally the order of each option\'s values). List every option in the order you want; for each option you can list its value names in order. Variant order follows the new option order. Sending the same order again is safe.',
     idempotent: true,

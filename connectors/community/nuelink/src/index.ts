@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { nuelinkAuths } from './lib/auth';
 import { createPost } from './lib/actions/create-post';
 import { createCollectionPost } from './lib/actions/create-collection-post';
@@ -31,13 +31,12 @@ import { aiListBrandPosts } from './lib/actions/ai/list-brand-posts';
 import { aiListPublishedPosts } from './lib/actions/ai/list-published-posts';
 import { newPublishedPost } from './lib/triggers/new-published-post';
 
-export const nuelink = createPiece({
+export const nuelink = createConnector({
   displayName: 'Nuelink',
   description: 'Social media scheduling: create, schedule, edit and track posts across your Nuelink brands and collections.',
   auth: nuelinkAuths,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/nuelink.png',
-  categories: [PieceCategory.CONTENT_AND_FILES, PieceCategory.MARKETING],
+  categories: [ConnectorCategory.CONTENT_AND_FILES, ConnectorCategory.MARKETING],
   authors: ['AouladLahceneOussama', 'Talaljaber'],
   actions: [
     createCollectionPost,

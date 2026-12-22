@@ -12,7 +12,7 @@ export const getPost = createAction({
   displayName: 'Get Post',
   description: 'Get one post by its ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one local post from a Google Business Profile location by its full resource name, in the form accounts/{account}/locations/{location}/localPosts/{post}. Use List Posts or Create Post to obtain that name. Read-only and safe to repeat.',
     idempotent: true,

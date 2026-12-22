@@ -13,7 +13,7 @@ export const getItemFieldValuesAction = createAction({
   description: 'Gets the values of one field on an item.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the values of one field on one item; values is null when the field is empty. Use Get Item Values for every field at once. The item id comes from Filter Items or Get Item; the field id or external id from Get App.',
     idempotent: true,

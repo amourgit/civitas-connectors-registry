@@ -1,10 +1,10 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 const markdown = `
 
 `;
 
-export const octopushAuth = PieceAuth.CustomAuth({
+export const octopushAuth = ConnectorAuth.CustomAuth({
   description: markdown,
   required: true,
   props: {
@@ -13,7 +13,7 @@ export const octopushAuth = PieceAuth.CustomAuth({
       description: ' Your Octopush API Login',
       required: true,
     }),
-    api_key: PieceAuth.SecretText({
+    api_key: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: ' Your Octopush API Key',
       required: true,

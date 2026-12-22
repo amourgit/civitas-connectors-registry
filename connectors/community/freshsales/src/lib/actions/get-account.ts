@@ -12,7 +12,7 @@ export const getAccount = createAction({
   description: 'Get an account by its ID',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Freshsales account (sales account) by numeric ID. Fails with a not-found error if the ID does not exist. Use Find Account by Name when you only know the name.',
     idempotent: true,

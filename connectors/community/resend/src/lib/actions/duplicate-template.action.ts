@@ -13,7 +13,7 @@ export const duplicateTemplate = createAction({
   outputSchema: duplicateTemplateOutputSchema,
   description: 'Create a copy of an existing template',
   audience: 'ai',
-  aiMetadata: { description: "Creates a new template that is a copy of an existing one, identified by ID or alias, and returns the new template's ID. Use this to start a variant of an existing template without modifying the original. Not idempotent — each call creates a new duplicate.", idempotent: false },
+  usageHints: { description: "Creates a new template that is a copy of an existing one, identified by ID or alias, and returns the new template's ID. Use this to start a variant of an existing template without modifying the original. Not idempotent — each call creates a new duplicate.", idempotent: false },
   props: {
     template_id: resendProps.templateId,
   },

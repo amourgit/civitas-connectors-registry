@@ -12,7 +12,7 @@ export const attioGetMeetingAction = createAction({
 	description: 'Gets a meeting by its ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one meeting by ID, with participants and linked records. Use List Call Recordings for its recordings.',
 		idempotent: true,
 	},

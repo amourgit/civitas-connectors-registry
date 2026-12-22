@@ -12,7 +12,7 @@ export const aiGetRecordAction = createAction({
   displayName: 'Get Record',
   description: 'Gets one record by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Dynamics 365 record by entitySet and GUID, including readable <column>_formatted values. Use Search Records when you do not have the ID. Read-only.',
     idempotent: true,

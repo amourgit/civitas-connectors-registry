@@ -9,7 +9,7 @@ export const newAddOnEventTrigger = createTrigger({
   displayName: 'New Add-On Event',
   description: 'Triggers when an add-on is created or updated in the Outseta catalog.',
   type: TriggerStrategy.WEBHOOK,
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an add-on is created or updated in the Outseta catalog (admin configuration), not when a customer\'s subscription add-ons change. Each webhook delivers one Add-On object.',
   },

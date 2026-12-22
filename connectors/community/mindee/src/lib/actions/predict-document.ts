@@ -12,7 +12,7 @@ export const mindeePredictDocumentAction = createAction({
   displayName: 'Predict Document (Legacy v1)',
   description: 'Legacy: parses a document with an off-the-shelf Mindee v1 API. Needs a v1 API key from platform.mindee.com; use Extract Document for v2 keys.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Legacy Mindee v1 prediction for existing flows: parses a receipt, invoice, passport, bank account details, proof of address or financial document with a v1 API key. Read-only analysis, idempotent.',
     idempotent: true,

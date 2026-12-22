@@ -12,7 +12,7 @@ export const githubAddCollaboratorAction = createAction({
   displayName: 'Add Collaborator (Agent)',
   description: 'Invites a user as a repository collaborator.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds (or invites) a user as a collaborator on a repository (PUT /repos/{owner}/{repo}/collaborators/{username}) with a permission level (pull, triage, push, maintain, admin). GRANTS ACCESS — requires repo-admin. Idempotent: re-adding with the same permission converges (a pending invite is created if the user must accept). Resolve logins via Search Users.',
     idempotent: true,

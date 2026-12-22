@@ -14,7 +14,7 @@ export const generateAgentAction = createAction({
 	description: 'Creates a new AI agent from a plain-language description. Uses Taskade AI credits.',
 	classification: 'WRITE',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new Taskade AI agent in a workspace or folder from a plain-language description of what it should do; Taskade writes its name, system prompt and commands. Returns the new agent ID. Uses Taskade AI credits; not idempotent: each call creates another agent.',
 		idempotent: false,

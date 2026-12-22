@@ -16,7 +16,7 @@ export const shopifyAiAddDiscountRedeemCodes = createAction({
   displayName: 'Start Adding Discount Redeem Codes',
   description: 'Start adding up to 250 new redeem codes to a code discount (runs in the background).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts adding up to 250 new redeem codes to one existing code discount, for example unique codes for an email campaign. Shopify imports them in the background and returns only a bulk creation: poll get_discount_redeem_code_bulk_creation with bulk_creation_id until done is true, then read imported_count, failed_count and the per-code errors (for example a code that already exists). Every call starts another import. Takes the code discount id (gid://shopify/DiscountCodeNode/… or its plain number). Needs the write_discounts access scope.',
     idempotent: false,

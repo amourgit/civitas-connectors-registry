@@ -13,7 +13,7 @@ export const listGroupsAction = createAction({
   displayName: 'List Groups',
   description: 'Lists Discourse groups, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the Discourse groups the API user can see with their numeric IDs, names and member counts, one page at a time starting at page 0, optionally filtered by name. Use it to find the Group ID or name other group actions need. Read-only.',
     idempotent: true,

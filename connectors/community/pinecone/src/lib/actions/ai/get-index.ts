@@ -13,7 +13,7 @@ export const pineconeGetIndexAction = createAction({
 	description: 'Gets one index by name.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one index by its exact name: host, readiness status, deployment, schema, read capacity, tags and deletion protection. Use it to check an index is ready before writing to it.',
 		idempotent: true,

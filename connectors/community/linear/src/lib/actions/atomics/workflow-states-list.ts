@@ -13,7 +13,7 @@ export const linearWorkflowStatesListAtomic = createAction({
   displayName: 'List Workflow States (AI)',
   description: 'List the issue statuses (Backlog, Todo, In Progress, Done...) of a team.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists issue workflow states (statuses such as Backlog, Todo, In Progress, Done, Canceled) with IDs and type, for one team or all teams. Statuses belong to a team, so filter by the issue\'s team to get a valid Status ID for Create Issue or Update Issue. Read-only and idempotent.',
     idempotent: true,

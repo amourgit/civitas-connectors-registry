@@ -14,7 +14,7 @@ export const senderDeleteGroupAction = createAction({
 	description: 'Deletes a group.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes a subscriber group. Its subscribers stay in the account unless Delete Subscribers is Yes, which also deletes every subscriber in the group. Cannot be undone.',
 		idempotent: false,

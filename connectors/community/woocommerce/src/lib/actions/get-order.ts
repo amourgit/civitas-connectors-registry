@@ -16,7 +16,7 @@ export const wooGetOrder = createAction({
   displayName: 'Get Order',
   description: 'Retrieve a single order by its ID',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves one order from a WooCommerce store by its numeric order ID, including line items, billing and shipping addresses, totals, and status. Use when an agent already has an order ID and needs the full order record. Read-only and idempotent.',
     idempotent: true,

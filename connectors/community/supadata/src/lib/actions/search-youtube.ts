@@ -10,7 +10,7 @@ export const searchYoutubeAction = createAction({
   description: 'Searches YouTube for videos, channels and playlists.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Searches YouTube for videos, channels, playlists or movies with optional filters. Without Limit it returns one page plus a nextPageToken; pass that token back as Next Page Token to continue (other filters are then ignored). Read-only.',
     idempotent: true,
   },

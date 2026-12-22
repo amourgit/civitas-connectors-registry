@@ -8,7 +8,7 @@ export const newAdminActivityEvent = googleWorkspaceActivityTrigger.create({
   displayName: 'New Admin Activity Event',
   description:
     'Fires when an administrator performs an action in the Admin console (audit log "admin"), in real time through a push notification',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an administrator action is recorded in the Google Workspace Admin console audit log, optionally limited to one event name and parameter filters. Emits one item per audit event; Google may group several events of one activity in a single notification.',
   },

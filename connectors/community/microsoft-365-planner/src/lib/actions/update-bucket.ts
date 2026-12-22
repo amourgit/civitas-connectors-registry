@@ -12,7 +12,7 @@ export const updateBucketAction = createAction({
   displayName: 'Update Bucket',
   description: 'Modify bucket’s name or properties.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates an existing bucket\'s name and/or order hint, identified by bucket ID within a plan. Use to rename or reorder a bucket. Idempotent: applying the same field values repeatedly leaves the bucket in the same end state.',
     idempotent: true,
   },

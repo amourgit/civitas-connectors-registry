@@ -23,7 +23,7 @@ export const newInboundMessage = createTrigger({
   name: 'newInboundMessage',
   displayName: 'New Inbound Message',
   description: 'Fires when a new message is received in a shared inbox.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new inbound message is received in Front, such as an incoming email or chat from a contact, optionally scoped to a specific inbox. Represents a message arriving from an external sender and emits the inbound event with its message body, sender, and parent conversation, letting an agent act on newly received customer communications. Mail that Front imports from the history of a mailbox (older than about two hours) does not fire.',
   },
@@ -175,10 +175,10 @@ export const newInboundMessage = createTrigger({
     return await frontEventPoller.test({ auth: context.auth, filter: buildFilter(context.propsValue) });
   },
   async onEnable(context) {
-    await frontEventPoller.onEnable({ auth: context.auth, store: context.store, filter: buildFilter(context.propsValue), isRepublish: context.isRepublish });
+    await frontEventPoller.onEnable({ auth: context.auth, store: context.store, filter: buildFilter(context.propsValue), isResubscribe: context.isResubscribe });
   },
   async onDisable(context) {
-    await frontEventPoller.onDisable({ store: context.store, isRepublish: context.isRepublish });
+    await frontEventPoller.onDisable({ store: context.store, isResubscribe: context.isResubscribe });
   },
   async run(context) {
     return await frontEventPoller.poll({ auth: context.auth, store: context.store, filter: buildFilter(context.propsValue) });

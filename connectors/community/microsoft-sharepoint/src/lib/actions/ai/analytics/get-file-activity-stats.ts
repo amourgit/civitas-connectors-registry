@@ -15,7 +15,7 @@ export const getFileActivityStatsAction = createAction({
   description: 'Gets activity counts for a file or folder per day, week or month.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets activity counts (views, edits, deletes and more, with action and actor counts) on a file or folder for each day, week or month in a date range, one page of intervals at a time. Daily counts cover at most 90 days. Use Get File Analytics for all-time or last-seven-days totals; List Folder Children, Find File or Search return the item ID.',
     idempotent: true,

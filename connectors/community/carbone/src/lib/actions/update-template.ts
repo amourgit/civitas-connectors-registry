@@ -12,7 +12,7 @@ export const updateTemplateAction = createAction({
   displayName: 'Update Template Metadata',
   description: 'Update the metadata of an existing Carbone template.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates metadata (name, comment, category, tags, deploy/expire timestamps) on an existing Carbone template or version identified by its ID; only the fields supplied are changed, at least one field is required, and a non-empty tag list replaces the saved tags (an empty list is ignored, so tags cannot be cleared here). Use to rename, recategorize, or schedule deployment/expiry of a stored template. Idempotent: repeating the call with the same fields leaves the template in the same end state.',
     idempotent: true,
   },

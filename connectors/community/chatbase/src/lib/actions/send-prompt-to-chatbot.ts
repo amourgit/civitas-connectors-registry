@@ -11,7 +11,7 @@ export const sendPromptToChatbotAction = createAction({
 	displayName: 'Send Prompt to Chatbot',
 	description: 'Sends a prompt to a chatbot and returns its reply.',
 	audience: 'both',
-	aiMetadata: { description: 'Sends a user prompt to a specific Chatbase chatbot (selected by its ID) and returns the generated reply, optionally overriding the model and temperature. Use when an agent needs an answer from a trained chatbot; pass a stable conversationId to keep messages threaded in one logged conversation. Not idempotent: each call appends a turn and produces a fresh, possibly different completion.', idempotent: false },
+	usageHints: { description: 'Sends a user prompt to a specific Chatbase chatbot (selected by its ID) and returns the generated reply, optionally overriding the model and temperature. Use when an agent needs an answer from a trained chatbot; pass a stable conversationId to keep messages threaded in one logged conversation. Not idempotent: each call appends a turn and produces a fresh, possibly different completion.', idempotent: false },
 	propertyGroups: [
 		{
 			key: 'destination',

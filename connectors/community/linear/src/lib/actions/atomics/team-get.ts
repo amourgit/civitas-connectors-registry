@@ -12,7 +12,7 @@ export const linearTeamGetAtomic = createAction({
   displayName: 'Get Team (AI)',
   description: 'Get one team with its issue defaults (default status, estimate, triage, cycles).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Linear team by ID with the defaults new issues get: default status, default estimate and estimation scale, and whether triage and cycles are on, plus its issue count. Use before creating issues to learn what a team expects, or to check if it has cycles. Read-only and idempotent.',
     idempotent: true,

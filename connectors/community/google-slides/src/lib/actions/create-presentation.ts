@@ -13,7 +13,7 @@ export const createPresentation = createAction({
   displayName: 'Create Presentation',
   description: 'Create a new, empty Google Slides presentation, optionally in a Drive folder.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new, empty Google Slides presentation with the given title, in My Drive or in a chosen Drive folder. Use it to start a deck from scratch, then add content with Add Slide, Insert Image and Replace Text; to start from an existing deck use Copy Presentation or Generate from Template instead. A service account has no Drive storage of its own, so it needs a folder in a Shared Drive. Not idempotent: each call creates another presentation.',
     idempotent: false,

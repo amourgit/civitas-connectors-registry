@@ -11,7 +11,7 @@ export const starConversationAction = createAction({
   description: 'Stars a conversation.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Stars a Podio conversation for the connected user; starring an already starred conversation changes nothing. Unstar Conversation reverses it. The conversation id comes from Get Conversations or Search Conversations.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const tagOrUntagRecordAction = createAction({
 	displayName: 'Tag or Untag Record',
 	description: 'Adds or removes a tag on a contact, conversation, company or ticket.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds or removes a tag on a contact, conversation, company or ticket by record ID. Pass a tag ID or a tag name; when adding, a name that does not exist yet is created. Applying a tag that is already there, or removing one that is not applied, succeeds and leaves the same state (already_in_state is true only when the tag does not exist at all), so it is safe to retry.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const updateTableAction = createAction({
   displayName: 'Rename Table',
   description: 'Renames a table.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames an existing Baserow table. Requires an Email & Password connection. Idempotent — applying the same name again changes nothing.',
     idempotent: true,

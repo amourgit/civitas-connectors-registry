@@ -1,10 +1,10 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { vi } from 'vitest';
 import { createMockActionContext } from '@civitas/connector-sdk';
 
 export function oauthAuth() {
   return {
-    type: AppConnectionType.OAUTH2,
+    type: CredentialType.OAUTH2,
     access_token: 'tok_test',
     client_id: 'client',
     client_secret: 'secret',

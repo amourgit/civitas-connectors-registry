@@ -14,7 +14,7 @@ export const getCampaignAction = createAction({
 	description: 'Gets a campaign with its sender, mailing lists, status and report.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one campaign by its campaign key (from List Campaigns): sender details, associated mailing lists and segments, recipient count and its report figures. Set Campaign Type to abtesting for A/B test campaigns.',
 		idempotent: true,

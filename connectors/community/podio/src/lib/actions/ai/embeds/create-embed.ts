@@ -16,7 +16,7 @@ export const createEmbedAction = createAction({
   description: 'Fetches the title, description and thumbnails of a link and stores them as an embed.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Podio embed from a URL: Podio fetches the page title, description, provider and thumbnail files and returns a new embed id. Use it before adding a link to a comment, status or an item\'s link field, which take the embed id.',
     idempotent: false,

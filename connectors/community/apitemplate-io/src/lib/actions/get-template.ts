@@ -13,7 +13,7 @@ export const getTemplate = createAction({
   displayName: 'Get Template',
   description: 'Retrieves the body, CSS, and settings of a PDF template.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches the HTML body, CSS, and print settings of a single PDF template, identified by its template ID (get one from list-templates). This is an experimental vendor endpoint limited to PDF templates and may not be available on every account. Read-only and idempotent.',
     idempotent: true,

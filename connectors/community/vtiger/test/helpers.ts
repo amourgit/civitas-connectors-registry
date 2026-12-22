@@ -1,4 +1,4 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { vi } from 'vitest';
 import { VTigerAuthValue } from '../src/lib/common';
 
@@ -10,7 +10,7 @@ export function creds(overrides: Partial<Creds> = {}): Creds {
 }
 
 export function auth(overrides: Partial<Creds> = {}): VTigerAuthValue {
-  return { type: AppConnectionType.CUSTOM_AUTH, props: creds(overrides) };
+  return { type: CredentialType.CUSTOM_AUTH, props: creds(overrides) };
 }
 
 export function ok(result: unknown): Reply {

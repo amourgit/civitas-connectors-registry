@@ -14,7 +14,7 @@ export const sheetsGetAllRows = createAction({
 	displayName: 'Get All Rows',
 	description: 'Read every row from a worksheet in a single call.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads every row from a worksheet in one call, optionally keying values by the header row. Use when an agent needs the full sheet contents rather than a search or a single row; be mindful of size on large sheets (prefer sheets_find_rows or sheets_get_next_rows for big sheets). Read-only.',
 		idempotent: true,

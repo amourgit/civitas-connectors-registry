@@ -57,7 +57,7 @@ describe('New Case in Queue behaviour (15-character queue id)', () => {
         changeOwner({ id: '500000000000000OLD', from: AGENT, to: QUEUE_18 })
         expect(await poll({ store })).toEqual(['500000000000000OLD'])
         expect(await poll({ store })).toEqual([])
-        await trigger.onEnable(hookContext<Props>({ store, propsValue, isRepublish: true }))
+        await trigger.onEnable(hookContext<Props>({ store, propsValue, isResubscribe: true }))
         expect(await poll({ store })).toEqual([])
         createCase({ id: '500000000000000NEW', owner: QUEUE_18 })
         expect(await poll({ store })).toEqual(['500000000000000NEW'])

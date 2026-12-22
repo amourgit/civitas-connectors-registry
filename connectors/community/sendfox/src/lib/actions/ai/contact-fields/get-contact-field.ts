@@ -12,7 +12,7 @@ export const getContactFieldAction = createAction({
   description: 'Get one SendFox custom contact field',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one custom contact field by ID with its label, name and type. Field IDs come from List Contact Fields.',
     idempotent: true,

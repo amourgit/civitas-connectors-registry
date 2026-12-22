@@ -12,7 +12,7 @@ export const mailjetGetProfileAction = createAction({
 	description: 'Gets the account company profile.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets the company profile of the account (company name, address, contact details).',
 		idempotent: true,

@@ -4,8 +4,8 @@ import {
   httpClient,
   HttpMethod,
 } from '@civitas/connector-common';
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { copyMediaAction } from './lib/actions/copy-media';
 import { createProjectAction } from './lib/actions/create-project';
 import { deleteMediaAction } from './lib/actions/delete-media';
@@ -16,7 +16,7 @@ import { updateProjectAction } from './lib/actions/update-project';
 import { newMediaTrigger } from './lib/triggers/new-media';
 import { newProjectTrigger } from './lib/triggers/new-project';
 
-export const wistiaAuth = PieceAuth.SecretText({
+export const wistiaAuth = ConnectorAuth.SecretText({
   displayName: 'API Access Token',
   description: `To get your Wistia API access token:
 1. Log in to your Wistia account.
@@ -46,12 +46,11 @@ export const wistiaAuth = PieceAuth.SecretText({
   },
 });
 
-export const wistia = createPiece({
+export const wistia = createConnector({
   displayName: 'Wistia',
   description: 'Video hosting and analytics for business. Manage your projects and media library.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/wistia.png',
-  categories: [PieceCategory.MARKETING, PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.MARKETING, ConnectorCategory.CONTENT_AND_FILES],
   auth: wistiaAuth,
   authors: ['sanket-a11y'],
   actions: [

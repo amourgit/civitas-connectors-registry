@@ -15,7 +15,7 @@ export const raindropMergeTagsAction = createAction({
   description: 'Merges several tags into one tag.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces each of the given tags with one target tag on every bookmark that has them, everywhere or only within one collection. Tag names come from List Tags. To rename a single tag, use Rename Tag.',
     idempotent: true,

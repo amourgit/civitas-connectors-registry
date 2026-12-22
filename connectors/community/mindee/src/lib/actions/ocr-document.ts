@@ -10,7 +10,7 @@ export const ocrDocumentAction = createAction({
   description: 'Reads all the text in a document with one of your Mindee OCR models.',
   classification: 'READ',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read the full text of a document page by page with a Mindee OCR model. Returns the text and per-page content. Waits up to 4 minutes; if Mindee is still processing, the step fails with the job ID so you can collect it later with Get Job Status and Get Result. Each run spends Mindee page credits.',
     idempotent: true,
@@ -31,7 +31,7 @@ export const ocrDocumentAiAction = createAction({
   description: 'Reads all the text in a document with one of your Mindee OCR models.',
   classification: 'READ',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read the full text of a document page by page with a Mindee OCR model. Returns the text and per-page content. Waits up to 4 minutes; if Mindee is still processing it returns completed=false and a job_id for Get Job Status and Get Result. Each run spends Mindee page credits. Get the model ID from List Models (model_type ocr).',
     idempotent: true,

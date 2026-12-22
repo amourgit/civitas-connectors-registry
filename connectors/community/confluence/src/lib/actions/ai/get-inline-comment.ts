@@ -13,7 +13,7 @@ export const getInlineCommentAction = createAction({
 	description: 'Gets a inline comment by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one Confluence inline comment by ID, with its body, version and the page, blog post or parent comment it belongs to.',
 		idempotent: true,

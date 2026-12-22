@@ -11,7 +11,7 @@ export const getFileThumbnailAction = createAction({
   description: 'Downloads a small thumbnail of an image file.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads the small JPEG thumbnail Mattermost made for an image file. Only image files have one; others fail. Needs read access to the file\'s channel.',
     idempotent: true,

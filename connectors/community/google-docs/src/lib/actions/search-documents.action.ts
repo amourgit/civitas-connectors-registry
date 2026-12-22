@@ -12,7 +12,7 @@ export const searchDocuments = createAction({
 	description:
 		'Search Google Drive for Google Docs documents by name or full-text content.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Searches Drive for Google Docs documents by name and/or full-text content, returning multiple ordered results with their IDs. Pick this over Find Document to discover documents by their content (not just an exact name) or to get more than one match; Find Document returns only the first name match and can also create-if-missing. Read-only and idempotent. At least one of name/content text is required.",
 		idempotent: true,

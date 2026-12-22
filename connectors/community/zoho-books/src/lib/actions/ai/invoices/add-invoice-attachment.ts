@@ -15,7 +15,7 @@ export const addInvoiceAttachmentAction = createAction({
   description: 'Attaches a file to an invoice in Zoho Books.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Attaches a gif, png, jpeg, jpg, bmp or pdf file to an invoice. Each call adds another file. Update Invoice Attachment Preference sets whether it goes out with invoice emails.',
     idempotent: false,

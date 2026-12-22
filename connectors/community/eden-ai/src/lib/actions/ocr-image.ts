@@ -256,7 +256,7 @@ export const ocrImageAction = createAction({
   displayName: 'Extract Text From Image',
   description: 'Read the text in an image or PDF at a public URL (OCR).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Run OCR on an image or document referenced by URL via Eden AI, routed to a chosen provider, returning the extracted text plus bounding-box coordinates. Use it to pull raw text out of an image or scanned file. Requires a provider and a valid file URL; language defaults to auto-detection. Read-only extraction with no side effect, so it is safe to repeat.',
     idempotent: true,

@@ -53,7 +53,7 @@ export const aiCreateProductDiscountAction = createAction({
   displayName: 'Create Product Discount',
   description: 'Creates an automatic item-level discount for products, categories or the whole store.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates an automatic item-level discount in a Quickzu store that applies without a code between Valid From and Valid To (YYYY-MM-DD). Set Applies To to PRODUCTS with Product IDs, CATEGORIES with Category IDs, or ALL_PRODUCTS with no IDs; get IDs from List Products or List Categories. Value Type PERCENTAGE takes a percent, FLAT an amount off, FIXED_PRICE the new price. For a code shoppers type at checkout use Create Promo Code instead. Not idempotent: each call creates a separate discount.',
     idempotent: false,

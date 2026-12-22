@@ -10,7 +10,7 @@ export const shopifyAiDetachVariantMedia = createAction({
   displayName: 'Detach Media from Variants',
   description: 'Stop showing specific product media on specific variants.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Detaches media from one or more variants of a product. The media stays on the product itself; to remove it from the product use delete_product_media. Media ids come from list_product_media, variant ids from list_product_variants. Detaching again leaves it detached.',
     idempotent: true,

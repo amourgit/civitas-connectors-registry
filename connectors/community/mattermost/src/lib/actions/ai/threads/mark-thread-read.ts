@@ -13,7 +13,7 @@ export const markThreadReadAction = createAction({
   description: 'Marks a followed thread as read up to a point in time.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the last-read time of a thread a user follows, so replies after Timestamp count as unread; pass "me" for the connected account and the current time to mark it fully read. Use Mark Thread Unread to mark from a specific reply.',
     idempotent: true,

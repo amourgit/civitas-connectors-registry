@@ -11,7 +11,7 @@ export const apifyGetKeyValueStore = createAction({
   description: 'Retrieves metadata for an Apify key-value store by store ID.',
   audience: 'ai',
   outputSchema: getKeyValueStoreActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Get metadata for one key-value store by its store ID (name, stats) — distinct from reading its records. Use this to inspect a store before listing its keys (List Key-Value Store Keys) or reading a record (Get Key-Value Store Record). Obtain the store ID from List Key-Value Stores. Read-only and idempotent.',
     idempotent: true,

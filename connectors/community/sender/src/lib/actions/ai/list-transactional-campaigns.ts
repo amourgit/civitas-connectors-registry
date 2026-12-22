@@ -13,7 +13,7 @@ export const senderListTransactionalCampaignsAction = createAction({
 	description: 'Lists one page of transactional email templates.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists one page of transactional campaigns (reusable email templates sent one recipient at a time) with their ID, subject, sender and send stats. Use it to find a transactional campaign ID. Page through with Page and Limit using the returned meta.',
 		idempotent: true,

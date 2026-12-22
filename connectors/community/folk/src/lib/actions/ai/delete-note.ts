@@ -12,7 +12,7 @@ export const deleteNote = createAction({
   audience: 'ai',
   classification: 'DESTRUCTIVE',
   outputSchema: folkOutputSchemas.deletedNote,
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes one Folk note by ID. Cannot be undone. A second call for the same ID fails with not found.',
     idempotent: false,
   },

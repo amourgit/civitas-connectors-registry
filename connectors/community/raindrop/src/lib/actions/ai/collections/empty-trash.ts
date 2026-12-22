@@ -13,7 +13,7 @@ export const raindropEmptyTrashAction = createAction({
   description: 'Permanently deletes every bookmark in Trash.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes every bookmark in the Trash collection (-99); they cannot be recovered. Get Collection Counts shows how many are in Trash first.',
     idempotent: true,

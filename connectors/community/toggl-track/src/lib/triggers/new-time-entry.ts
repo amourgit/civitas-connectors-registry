@@ -20,7 +20,7 @@ export const newTimeEntry = createTrigger({
   displayName: 'New Time Entry',
   description:
     'Fires when a time entry is created, optionally for one project or task.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a time entry is created in the workspace, delivering the entry; optional filters narrow it to one project or task. Needs a webhook created manually in Toggl. Classic only.',
   },
   propertyGroups: [

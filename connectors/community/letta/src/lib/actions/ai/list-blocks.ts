@@ -13,7 +13,7 @@ export const lettaListBlocks = createAction({
   classification: 'SEARCH',
   audience: 'ai',
   outputSchema: lettaSchemas.blockList,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists memory blocks across the Letta project, optionally by exact label or a label search. Use to find a block ID to attach, update or delete. Returns one page plus next_cursor. Read-only.',
     idempotent: true,

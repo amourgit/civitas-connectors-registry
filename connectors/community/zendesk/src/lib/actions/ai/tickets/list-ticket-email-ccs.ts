@@ -13,7 +13,7 @@ export const zendeskListTicketEmailCcs = createAction({
   description: 'List the users copied on a ticket.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the users CCed on a ticket, who receive its public replies by email. Followers (agents notified internally) come from List Ticket Followers.',
     idempotent: true,

@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod, AuthenticationType } from '@civitas/connector-common';
 import { baseUrl } from './common/common';
 
-export const avianAuth = PieceAuth.SecretText({
+export const avianAuth = ConnectorAuth.SecretText({
   description: `
       Follow these instructions to get your Avian API Key:
 

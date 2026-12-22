@@ -11,7 +11,7 @@ export const listOrganizationMembershipsAction = createAction({
   displayName: 'List Organization Members',
   description: 'Lists the members of a Calendly organization.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "List the members of a Calendly organization with each membership URI, role (owner, admin, user) and the member's user URI, name and email. Leave Organization empty for the connected user's organization. Filter by email or role. Paginated with Page Token. Read-only.",
     idempotent: true,

@@ -14,7 +14,7 @@ export const updateCreditNoteRefundAction = createAction({
 	description: 'Changes a refund recorded against a credit note.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes the date, amount, mode, reference or description of a credit note refund. Fields left empty keep their current value. Use List Credit Notes for the credit note ID and List Credit Note Refunds for the refund ID.',
 		idempotent: true,

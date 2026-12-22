@@ -1,9 +1,9 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import Client from 'ssh2-sftp-client';
 import { Client as FTPClient } from 'basic-ftp';
 import { getClient, getProtocolBackwardCompatibility, endClient } from './common';
 
-export const sftpAuth = PieceAuth.CustomAuth({
+export const sftpAuth = ConnectorAuth.CustomAuth({
   props: {
     protocol: Property.StaticDropdown({
       displayName: 'Protocol',
@@ -47,12 +47,12 @@ export const sftpAuth = PieceAuth.CustomAuth({
       description: 'The username to authenticate with',
       required: true,
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       description: 'The password to authenticate with. Either this or private key is required. When using a private key, this field is used as the passphrase to decrypt the key.',
       required: false,
     }),
-    privateKey: PieceAuth.SecretText({
+    privateKey: ConnectorAuth.SecretText({
       displayName: 'Private Key',
       description: 'The private key to authenticate with. Either this or password is required.',
       required: false,

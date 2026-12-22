@@ -13,7 +13,7 @@ export const gristDeleteColumnAction = createAction({
   description: 'Deletes a column and its data from a table.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently removes a column and all its cell values. Get column IDs from **List Columns**. Deleting a column that is already gone fails with not found.',
     idempotent: false,

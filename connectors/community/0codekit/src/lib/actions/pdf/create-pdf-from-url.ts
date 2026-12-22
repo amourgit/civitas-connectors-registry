@@ -11,7 +11,7 @@ export const createPdfFromUrlAction = createAction({
     displayName: 'Creates a PDF file from URL',
     description: 'Capture a web page as a PDF file.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Open a public web page in a browser and print it to a PDF file. Pass the full page address including https://. Pages behind a login cannot be captured. Creates a new file on every call.',
         idempotent: false,

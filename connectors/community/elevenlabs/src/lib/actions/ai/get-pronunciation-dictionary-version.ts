@@ -12,7 +12,7 @@ export const getPronunciationDictionaryVersion = createAction({
   description: 'Download the PLS file of a dictionary version',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Downloads the PLS file with the rules of one pronunciation dictionary version as a file. The version_id comes from the dictionary actions.',
     idempotent: true,
   },

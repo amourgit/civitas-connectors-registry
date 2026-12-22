@@ -16,7 +16,7 @@ export const shopifyAiReleaseFulfillmentOrderHold = createAction({
   displayName: 'Release Fulfillment Order Hold',
   description: 'Release holds on a fulfillment order so it can be shipped.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Releases fulfillment holds on one fulfillment order and returns the fulfillment order. release_scope is required: LISTED_HOLDS releases only the hold ids you pass (recommended; get them from get_fulfillment_order holds[].id), ALL_HOLDS releases every hold on the fulfillment order, including holds placed by other apps or staff, which can let items ship too early. When the last hold is gone the fulfillment order becomes fulfillable again. Releasing holds that are already released leaves the same state (confirm at Tier-2). Needs the write_merchant_managed_fulfillment_orders access scope.',
     idempotent: true,

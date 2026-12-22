@@ -12,7 +12,7 @@ export const githubCreateOrganizationRepositoryAction = createAction({
   displayName: 'Create Organization Repository (Agent)',
   description: 'Creates a new repository inside an organization.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new repository owned by an organization (POST /orgs/{org}/repos). Requires organization write permission. Not idempotent: a second call with the same name returns 422 (name already exists).',
     idempotent: false,

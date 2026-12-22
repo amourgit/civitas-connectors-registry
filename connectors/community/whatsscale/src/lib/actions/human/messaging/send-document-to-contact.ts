@@ -15,7 +15,7 @@ export const sendDocumentToContactAction = createAction({
   displayName: 'Send a Document to a Contact',
   description: 'Send a document to a WhatsApp contact selected from the dropdown.',
   audience: 'human',
-  aiMetadata: { description: 'Sends a document/file to a WhatsApp contact whose chat ID is chosen from the session contact list, with an optional display filename and caption. Pick this when the recipient is a known direct contact; use the manual-entry document action for a raw phone number, or the group/CRM/channel variants for other recipient types. Takes either a directly downloadable document URL or a file from a previous step. Not idempotent: each call delivers another document.', idempotent: false },
+  usageHints: { description: 'Sends a document/file to a WhatsApp contact whose chat ID is chosen from the session contact list, with an optional display filename and caption. Pick this when the recipient is a known direct contact; use the manual-entry document action for a raw phone number, or the group/CRM/channel variants for other recipient types. Takes either a directly downloadable document URL or a file from a previous step. Not idempotent: each call delivers another document.', idempotent: false },
   outputSchema: sendMessageResultOutputSchema,
   props: {
     session: whatsscaleProps.session,

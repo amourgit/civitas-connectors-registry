@@ -14,7 +14,7 @@ export const createIssueAction = createAction({
   displayName: 'Create Issue',
   description: 'Creates a new issue in a YouTrack project.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new issue in a YouTrack project, given the project (ID like "0-5" or short name like "APT") and a summary; optionally a Markdown description and custom fields. Pass Custom Fields (JSON) as a simple map of field name to value, e.g. {"Priority":"Critical","Assignee":"jane.doe","Estimation":"2h","Due Date":"2026-12-01"}; call List Project Custom Fields first to learn the field names and allowed values, and Find Users for logins. Without project admin rights the field types are read from one existing issue; if a field is missing, pass it as an entry with $type. Not idempotent: each call creates a distinct issue.',
     idempotent: false,

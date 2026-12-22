@@ -11,7 +11,7 @@ export const listUserConversationsAction = createAction({
   displayName: 'List User Conversations',
   description: 'Lists the channels a user belongs to.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the channels and conversations a specific user (or the authenticated user if none is given) is a member of, paging through all results. Use this instead of List Channels when you only want the conversations one user belongs to. Read-only and repeatable.',
     idempotent: true,

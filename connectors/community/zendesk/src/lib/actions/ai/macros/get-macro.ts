@@ -13,7 +13,7 @@ export const zendeskGetMacro = createAction({
   description: 'Get a macro by its ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one macro with its title, description and the actions it applies (comment text, status, tags, fields).',
     idempotent: true,

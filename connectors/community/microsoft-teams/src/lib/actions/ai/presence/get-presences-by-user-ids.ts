@@ -12,7 +12,7 @@ export const getPresencesByUserIds = createAction({
   description: 'Gets the Teams presence of several users at once.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the current Teams availability, activity and status message of up to 650 users in one call, by user ID (GUIDs from List Users or Get User). Use Get User Presence for a single user.',
     idempotent: true,

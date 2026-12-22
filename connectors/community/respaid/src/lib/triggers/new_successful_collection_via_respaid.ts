@@ -22,7 +22,7 @@ export const newSuccessfulCollectionViaRespaid = createTrigger({
     classification: 'READ',
     displayName: 'New Successful Collection via Respaid',
     description: "Triggers when a debt is paid online via Respaid's payment link.",
-    aiMetadata: {
+    usageHints: {
       description: "Fires when a debt is paid in full online through Respaid's payment link, carrying the debtor/invoice details, amount, payment mode, and timestamp. Use to react to a full settlement collected via Respaid.",
     },
     auth: respaidAuth,

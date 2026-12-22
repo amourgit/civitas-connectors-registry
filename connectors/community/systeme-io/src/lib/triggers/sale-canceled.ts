@@ -12,7 +12,7 @@ export const saleCanceled = createTrigger({
   classification: 'READ',
   displayName: 'Sale Canceled',
   description: 'Fires when a subscription is canceled or a one-off sale is refunded',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a Systeme.io sale is canceled, such as a subscription cancellation or a refund, delivering the same customer, order, order item, price plan, funnel step and coupon data as New Sale. Use to revoke access or update records when a purchase is reversed.',
   },

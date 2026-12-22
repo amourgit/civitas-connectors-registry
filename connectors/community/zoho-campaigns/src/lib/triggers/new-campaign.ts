@@ -4,7 +4,7 @@ import {
   pollingHelper,
 } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -14,7 +14,7 @@ import { zohoCampaignsApi } from '../common/api';
 import { zohoCampaignsNewCampaignOutputSchema } from '../output-schemas';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof zohoCampaignsAuth>,
+  CredentialValueForAuthProperty<typeof zohoCampaignsAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -34,7 +34,7 @@ export const newCampaignTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Campaign',
   description: 'Fires when a new campaign is created.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new campaign is created in the Zoho Campaigns account, representing a newly added campaign (in any status, e.g. draft). Polls the account-wide recent campaigns list.',
   },

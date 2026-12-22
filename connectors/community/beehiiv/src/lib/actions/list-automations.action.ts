@@ -13,7 +13,7 @@ export const listAutomationsAction = createAction({
 	description:
 		'Retrieves the automations of a publication. With Limit and Page empty it returns all of them; otherwise it returns only the requested page.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the automations of a beehiiv publication (Publication ID from "List Publications") with their status and trigger events. Agents should set Limit (1-100) and Page: the result is a plain array with no total, so request Page + 1 only while a page returns Limit items. With Limit and Page both empty it returns every automation (fails past 10,000). Only automations whose trigger_events include "api" and whose status is live or running accept subscribers through "Add Subscription to Automation" or the Automation IDs of "Create Subscription (AI)". Read-only.',
 		idempotent: true,

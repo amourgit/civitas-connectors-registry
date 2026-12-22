@@ -12,7 +12,7 @@ export const searchWorkspaceAction = createAction({
   displayName: 'Search Workspace',
   description: 'Searches databases, tables, fields and rows in a workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs Baserow\'s workspace-wide search across databases, tables, fields and row content, returning matches with their type and IDs. Use when you do not know which table holds a record; within a known table use List Rows with Search. Requires an Email & Password connection. Read-only and idempotent.',
     idempotent: true,

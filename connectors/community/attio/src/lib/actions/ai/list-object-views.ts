@@ -13,7 +13,7 @@ export const attioListObjectViewsAction = createAction({
 	description: 'Lists the saved views of an object.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists saved views for an object. A view ID can be used as `filter_view_id` context when browsing records in the Attio UI.',
 		idempotent: true,
 	},

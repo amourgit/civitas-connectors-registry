@@ -12,7 +12,7 @@ export const newEventTrigger = createTrigger({
   name: 'new_event',
   displayName: 'New Event',
   description: 'Fires when a new Okta event is generated',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires via an Okta Event Hook when a system event occurs in the org, emitting one item per matching event. By default it covers user lifecycle changes (create/activate/deactivate/suspend/unsuspend/delete), group membership add/remove, group lifecycle, and session start/end; if specific Event Types are selected, only those fire. Use to react in real time to identity and access changes in Okta.',
   },
   type: TriggerStrategy.WEBHOOK,

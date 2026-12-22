@@ -11,7 +11,7 @@ export const createTaskListAction = createAction({
 	displayName: 'Create Task List',
 	description: 'Creates a task list.',
 	audience: 'human',
-	aiMetadata: { description: 'Create a new Microsoft To Do task list (a named container for tasks) for the authenticated user. Use when a task needs to live in a list that does not yet exist. Not idempotent — repeating the call creates another list with the same name rather than reusing the existing one.', idempotent: false },
+	usageHints: { description: 'Create a new Microsoft To Do task list (a named container for tasks) for the authenticated user. Use when a task needs to live in a list that does not yet exist. Not idempotent — repeating the call creates another list with the same name rather than reusing the existing one.', idempotent: false },
 	props: {
 		displayName: Property.ShortText({
 			displayName: 'Name',

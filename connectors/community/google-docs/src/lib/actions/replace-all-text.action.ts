@@ -11,7 +11,7 @@ export const replaceAllText = createAction({
 	description:
 		'Replace every occurrence of a literal string in a Google Docs document with another string.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		// Idempotent matches the sibling create_document_based_on_template, which
 		// wraps the identical replaceAllText request and is labeled idempotent:true:
 		// re-running with the same find/replace leaves the same end state (the

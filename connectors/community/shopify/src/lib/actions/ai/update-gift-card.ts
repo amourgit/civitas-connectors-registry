@@ -16,7 +16,7 @@ export const shopifyAiUpdateGiftCard = createAction({
   displayName: 'Update Gift Card',
   description: 'Change a gift card\'s note, expiry date, owner or recipient.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates one gift card and returns it. Only the fields you supply are sent; at least one is required. You can change the internal note, the expiry date, the owner customer, the theme template suffix and the recipient (customer, preferred name, message, notification time). The balance and the code cannot be changed here, and a deactivated card cannot be re-enabled. Repeating the same update leaves the same state. Needs the write_gift_cards access scope.',
     idempotent: true,

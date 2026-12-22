@@ -1,4 +1,4 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { describe, expect, test } from 'vitest';
 import { createGoogleClient } from '../src/lib/common/common';
 
@@ -54,7 +54,7 @@ const API_URL = 'https://forms.googleapis.com/v1/forms/form-id';
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 
 const connection: Parameters<typeof createGoogleClient>[0] = {
-  type: AppConnectionType.OAUTH2,
+  type: CredentialType.OAUTH2,
   access_token: ACCESS_TOKEN,
   refresh_token: 'refresh-token',
   client_id: 'client-id',

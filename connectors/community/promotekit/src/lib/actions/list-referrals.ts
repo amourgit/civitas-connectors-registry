@@ -9,7 +9,7 @@ export const listReferrals = createAction({
   displayName: 'List Referrals',
   description: 'List all referrals in your PromoteKit account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Retrieve a paginated list of referrals (referred customers) in the PromoteKit account. Use to enumerate or browse referrals rather than look one up by a known ID. Supports page and per-page limit (max 100); read-only and safe to repeat.',
     idempotent: true,
   },

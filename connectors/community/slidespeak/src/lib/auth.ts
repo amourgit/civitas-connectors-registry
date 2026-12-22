@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { BASE_URL } from './common/constants';
 
-export const slidespeakAuth = PieceAuth.SecretText({
+export const slidespeakAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: `You can obtain your API key by navigating to [API Settings](https://app.slidespeak.co/settings/developer).`,

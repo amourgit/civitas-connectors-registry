@@ -12,7 +12,7 @@ export const attioGetWorkspaceMemberAction = createAction({
 	description: 'Gets a workspace member by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one workspace member by ID.',
 		idempotent: true,
 	},

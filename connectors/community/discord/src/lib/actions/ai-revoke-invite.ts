@@ -14,7 +14,7 @@ export const discordRevokeInvite = createAction({
   displayName: 'Revoke Invite',
   description: 'Delete (revoke) an invite by its code.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Revokes an invite by its code (DELETE /invites/{invite_code}). Obtain codes from List Invites. Revoking a live invite is a state change, so this is not idempotent (a missing invite returns success, but the meaningful effect happens once). Requires Manage Channels or Manage Guild permission.',
     idempotent: false,

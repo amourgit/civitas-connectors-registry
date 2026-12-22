@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { addOrUpdateContactExtended } from './lib/actions/add-or-update-contact-extended';
 import { addOrUpdateContact } from './lib/actions/add-or-update-contact';
 import { addOrUpdateSubscription } from './lib/actions/add-or-update-subscription';
@@ -15,13 +15,12 @@ import { createInvoiceAi } from './lib/actions/ai/create-invoice-ai';
 import { listContactGroups, listProducts, searchContacts } from './lib/actions/ai/search';
 import { CHARGEKEEP_BASE_URLS, chargekeepClient } from './lib/common/client';
 
-export const chargekeep = createPiece({
+export const chargekeep = createConnector({
   displayName: 'ChargeKeep',
   description: 'Easy-to-use recurring and one-time payments software for Stripe & PayPal',
   auth: chargekeepAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/chargekeep.png',
-  categories: [PieceCategory.COMMERCE, PieceCategory.PAYMENT_PROCESSING],
+  categories: [ConnectorCategory.COMMERCE, ConnectorCategory.PAYMENT_PROCESSING],
   authors: ['Trayshmhirk', 'OdaiAhmed99'],
   actions: [
     addOrUpdateContact,

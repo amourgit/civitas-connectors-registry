@@ -14,7 +14,7 @@ export const zohoDeskListDepartmentsAction = createAction({
 	description: 'Lists departments.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists departments; their `id` values feed every Department ID input. Page with From and Limit.',
 		idempotent: true,

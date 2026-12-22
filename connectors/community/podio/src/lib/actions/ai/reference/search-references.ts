@@ -14,7 +14,7 @@ export const searchReferencesAction = createAction({
   description: 'Searches for the objects (users, items, spaces, apps, tags and more) that can be referenced in a given place.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the objects that can be used in one context, grouped by kind: for example the items an app relationship field can link to ("item_field" with target params {"field_id"}), the users a task can be assigned to ("task_responsible"), or the spaces and apps to search in. Returns ids that the matching create and update actions take.',
     idempotent: true,

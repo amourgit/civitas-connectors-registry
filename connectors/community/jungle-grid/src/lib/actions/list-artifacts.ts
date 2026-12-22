@@ -10,7 +10,7 @@ export const listArtifacts = createAction({
   displayName: 'List Job Artifacts',
   description: 'List files produced by a Jungle Grid job when managed artifact storage is available.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the output files (artifacts) produced by a Jungle Grid job, by job ID. Pick this after a job completes to discover what it produced, then use Get Artifact Download URL to fetch a specific file; only works when the workspace has managed artifact storage. Read-only and idempotent.',
     idempotent: true,

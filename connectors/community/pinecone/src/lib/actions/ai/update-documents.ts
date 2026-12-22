@@ -14,7 +14,7 @@ export const pineconeUpdateDocumentsAction = createAction({
 	description: 'Patches fields of documents by ID or of every document matching a filter.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Patches documents without replacing them: either per-ID patches in Documents ([{"_id", <field>: <new value>, "_remove_fields": [...]}]), or Set Fields / Remove Fields applied to every document matching Filter. Set exactly one of Documents or Filter. Fields not mentioned are kept. Remove Fields with Filter removes metadata fields only; remove full-text or vector fields per document. Works only on documents indexes (created by Create Index with Full-Text Fields).',
 		idempotent: true,

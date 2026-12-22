@@ -14,7 +14,7 @@ export const getSharedReportAction = createAction({
 	description: 'Runs a shared report and returns its data.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs a shared report by ID and returns its data (totals and rows, in the shape of its type), optionally for a different period than it was saved with.',
 		idempotent: true,

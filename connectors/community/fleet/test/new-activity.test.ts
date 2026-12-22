@@ -70,17 +70,17 @@ describe('collectActivitiesAfter', () => {
 describe('polling trigger', () => {
   afterEach(() => vi.restoreAllMocks());
 
-  it('enableCursor stores the newest id and keeps state only when isRepublish === true', async () => {
+  it('enableCursor stores the newest id and keeps state only when isResubscribe === true', async () => {
     const spy = vi.spyOn(httpClient, 'sendRequest').mockImplementation(fakeFleet({ feed: idsFrom({ from: 1, to: 50 }) }));
     const store = memoryStore({ initial: { [newActivityPolling.CURSOR_KEY]: 7 } });
-    await newActivityPolling.enableCursor({ auth, store, isRepublish: true });
+    await newActivityPolling.enableCursor({ auth, store, isResubscribe: true });
     expect(spy).not.toHaveBeenCalled();
     expect(await store.get(newActivityPolling.CURSOR_KEY)).toBe(7);
-    await newActivityPolling.enableCursor({ auth, store, isRepublish: false });
+    await newActivityPolling.enableCursor({ auth, store, isResubscribe: false });
     expect(spy.mock.calls[0][0].queryParams).toMatchObject({ per_page: '1', order_direction: 'desc' });
     expect(await store.get(newActivityPolling.CURSOR_KEY)).toBe(50);
     await store.put(newActivityPolling.CURSOR_KEY, 7);
-    await newActivityPolling.enableCursor({ auth, store, isRepublish: undefined });
+    await newActivityPolling.enableCursor({ auth, store, isResubscribe: undefined });
     expect(await store.get(newActivityPolling.CURSOR_KEY)).toBe(50);
   });
 
@@ -88,7 +88,7 @@ describe('polling trigger', () => {
     const feed: { id: number; type: string }[] = [];
     vi.spyOn(httpClient, 'sendRequest').mockImplementation(fakeFleet({ feed }));
     const store = memoryStore();
-    await newActivityPolling.enableCursor({ auth, store, isRepublish: undefined });
+    await newActivityPolling.enableCursor({ auth, store, isResubscribe: undefined });
     expect(await store.get(newActivityPolling.CURSOR_KEY)).toBe(0);
     feed.push(...idsFrom({ from: 1, to: 2 }));
     expect((await newActivityPolling.pollActivities({ auth, store, filter: null })).map((a) => a.id)).toEqual([1, 2]);
@@ -126,7 +126,7 @@ describe('polling trigger', () => {
   it('republish keeps the cursor, so nothing is skipped', async () => {
     vi.spyOn(httpClient, 'sendRequest').mockImplementation(fakeFleet({ feed: idsFrom({ from: 1, to: 12 }) }));
     const store = memoryStore({ initial: { [newActivityPolling.CURSOR_KEY]: 10 } });
-    await newActivityPolling.enableCursor({ auth, store, isRepublish: true });
+    await newActivityPolling.enableCursor({ auth, store, isResubscribe: true });
     expect((await newActivityPolling.pollActivities({ auth, store, filter: null })).map((a) => a.id)).toEqual([11, 12]);
   });
 

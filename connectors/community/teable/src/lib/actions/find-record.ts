@@ -11,7 +11,7 @@ export const findRecordAction = createAction({
   displayName: 'Get Record',
   description: 'Retrieves a single record from a table by its ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one record by its exact record ID and returns its current field values. For lookups by value use Search Records (Agent). Read-only and safe to retry.',
     idempotent: true,

@@ -1,15 +1,15 @@
 import {
-  AppConnectionValueForAuthProperty,
-  PieceAuth,
+  CredentialValueForAuthProperty,
+  ConnectorAuth,
   Property,
   tryCatch,
 } from '@civitas/connector-sdk';
 import { sendyApi } from './api';
 import * as z from 'zod/mini'
 import { propsValidation } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
-export const sendyAuth = PieceAuth.CustomAuth({
+export const sendyAuth = ConnectorAuth.CustomAuth({
   description: `
 To connect Sendy:
 1. **Sendy Domain**: the address of your Sendy installation, e.g. https://sendy.example.com
@@ -23,7 +23,7 @@ To connect Sendy:
       placeholder: 'https://sendy.example.com',
       required: true,
     }),
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Found under Settings in Sendy.',
       required: true,
@@ -43,7 +43,7 @@ To connect Sendy:
         brandId: z.string().check(z.regex(/^[0-9]+$/)),
       });
       await validateAuth({
-        type: AppConnectionType.CUSTOM_AUTH,
+        type: CredentialType.CUSTOM_AUTH,
         props: auth,
       });
       return {
@@ -77,4 +77,4 @@ async function validateAuth(auth: SendyAuthType) {
 
 const NO_LISTS_FOUND = /^(error:\s*)?no lists found\.?$/i;
 
-export type SendyAuthType = AppConnectionValueForAuthProperty<typeof sendyAuth>;
+export type SendyAuthType = CredentialValueForAuthProperty<typeof sendyAuth>;

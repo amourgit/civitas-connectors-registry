@@ -13,7 +13,7 @@ export const getShareByReferenceAction = createAction({
   description: 'Lists the app market shares of an app or space.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Podio app market shares made from one app or space, the user\'s own first, then newest first. The app id comes from List Apps, the space id from Get Space.',
     idempotent: true,

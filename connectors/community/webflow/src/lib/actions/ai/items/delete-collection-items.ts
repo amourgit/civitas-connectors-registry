@@ -13,7 +13,7 @@ export const deleteCollectionItemsAction = createAction({
 	description: 'Permanently deletes several items from a CMS collection.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes several items of one CMS collection in one request; they cannot be restored. To only take items off the live site and keep them in the CMS, use Unpublish Live Collection Items; for one item use Delete Collection Item. Get the collection id from List Collections and the item ids from List Collection Items.',
 		idempotent: false,

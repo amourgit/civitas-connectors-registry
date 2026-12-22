@@ -12,7 +12,7 @@ export const createAgent = createAction({
 	displayName: 'Create Agent',
 	description: 'Create a Mistral agent with a model, instructions and tools (Beta).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a reusable Mistral agent (Beta) from a model, a name, optional instructions, built-in tools (web search, code interpreter, image generation) and document libraries, and returns its agent id. Run the agent with Start Conversation using that id; change it later with Update Agent. Not idempotent: each call creates another agent, even with the same name.',
 		idempotent: false,

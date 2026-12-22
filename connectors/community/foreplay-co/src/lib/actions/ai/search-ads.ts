@@ -12,7 +12,7 @@ const searchAds = createAction({
   displayName: 'Search Ads',
   description: 'Search the Foreplay ad library with text and filters.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Searches the whole Foreplay ad index (all advertisers) by free text in the ad name or copy, with optional filters: date range, live status, display format, platform, niche, market target, language, video length and running days. Costs 1 Foreplay credit per ad returned, so keep limit small (default 10, max 250). Returns one page; when hasMore is true call again with cursor set to nextCursor. To list ads of one known advertiser use List Page Ads or List Brand Ads instead.',
     idempotent: true,
   },

@@ -11,7 +11,7 @@ export const deleteImageAction = createAction({
   description: 'Permanently deletes an image and its alt text from your AltText.ai library.',
   classification: 'DESTRUCTIVE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently removes one image and all of its generated alt text from the AltText.ai library, by asset ID. This cannot be undone and the credit spent on generation is not refunded. Get asset IDs from List Images or Search Images. Not idempotent: deleting the same asset ID again fails with 404.',
     idempotent: false,

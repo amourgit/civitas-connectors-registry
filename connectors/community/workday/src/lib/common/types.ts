@@ -1,13 +1,13 @@
-import type { AppConnectionType } from '@civitas/connector-sdk';
+import type { CredentialType } from '@civitas/connector-sdk';
 
 export type WorkdayOAuth2AuthValue = {
-	type: AppConnectionType.OAUTH2;
+	type: CredentialType.OAUTH2;
 	access_token: string;
 	props?: Record<string, unknown>;
 };
 
 export type WorkdayIsuAuthValue = {
-	type: AppConnectionType.CUSTOM_AUTH;
+	type: CredentialType.CUSTOM_AUTH;
 	props: {
 		apiHost: string;
 		tenant: string;

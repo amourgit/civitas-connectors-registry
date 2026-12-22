@@ -13,7 +13,7 @@ export const getPreferenceAction = createAction({
   description: 'Gets one preference of a user.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one saved preference of a user by category and name; pass "me" for the connected account. Fails when it was never set. Categories and names come from List Preferences.',
     idempotent: true,

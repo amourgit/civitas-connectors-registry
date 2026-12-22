@@ -1,10 +1,10 @@
-import { createTrigger, TriggerStrategy, Property, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, Property, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper, httpClient, HttpMethod } from '@civitas/connector-common';
 import { autocallsAuth } from '../..';
 import { baseApiUrl } from '../..';
 import dayjs from 'dayjs';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof autocallsAuth>, { start?: string; end?: string }> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof autocallsAuth>, { start?: string; end?: string }> = {
     strategy: DedupeStrategy.TIMEBASED,
     items: async ({ auth, propsValue }) => {
     const res = await httpClient.sendRequest({
@@ -68,7 +68,7 @@ name: 'getAssistants',
 classification: 'READ',
     displayName: 'Updated Assistant',
     description: 'Triggers when assistants are fetched or updated in your Autocalls account.',
-    aiMetadata: {
+    usageHints: {
       description: 'Polls the Autocalls account and fires for each assistant created or updated since the last check, optionally bounded by start and end date filters. Represents a new or changed assistant record.',
     },
 props: {

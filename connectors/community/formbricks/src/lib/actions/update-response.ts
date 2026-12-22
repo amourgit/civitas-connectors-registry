@@ -11,7 +11,7 @@ export const updateResponseAction = createAction({
   displayName: 'Update Response',
   description: 'Changes answers on a response or marks it finished.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update a Formbricks response by response ID: set answers (object keyed by question ID) and/or the finished flag. Only the fields you pass change. Repeating the same update is safe.',
     idempotent: true,

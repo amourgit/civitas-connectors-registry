@@ -11,7 +11,7 @@ export const clickupGetAccessibleCustomFields = createAction({
   displayName: 'Get Accessible Custom Fields',
   description: 'View the Custom Fields available on tasks in a specific List.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read-only: list the custom fields defined for tasks in a given ClickUp list, including each field ID, type, and configuration. Use this to discover valid field IDs and their expected value formats before calling Set Custom Field Value or Remove Custom Field Value on a task. Safe to call repeatedly (idempotent).',
     idempotent: true,

@@ -12,7 +12,7 @@ export const listBackupsAction = createAction({
   description: 'Lists the stored backup files.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every stored backup with its key (file name), size and last modified time. The key is what Download Backup, Restore Backup and Delete Backup take.',
     idempotent: true,
   },

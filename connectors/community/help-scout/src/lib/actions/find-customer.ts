@@ -11,7 +11,7 @@ export const findCustomer = createAction({
   displayName: 'Find Customer',
   description: 'Finds a customer by email.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up a Help Scout customer by exact email and returns the first match with a found flag (found=false and empty data when none). Use to resolve a customer ID before creating a customer, reading it with Get Customer, or creating a conversation. Read-only and idempotent.',
     idempotent: true,

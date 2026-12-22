@@ -11,7 +11,7 @@ export const listDatabases = createAction({
   description: 'Lists the databases on the server that the login can see.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the databases on the server visible to the connection login: name, state, recovery model, compatibility level, collation and whether it is read-only, with the connection database flagged. Every other action works in the connection database, so use this to orient, not to switch databases. Read-only.',
     idempotent: true,
   },

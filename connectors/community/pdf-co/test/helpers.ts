@@ -1,11 +1,11 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { vi } from 'vitest';
 import { createMockActionContext } from '@civitas/connector-sdk';
 
 export const API_KEY = 'key_test_123';
 
 export function auth() {
-	return { type: AppConnectionType.SECRET_TEXT, secret_text: ` ${API_KEY} ` };
+	return { type: CredentialType.SECRET_TEXT, secret_text: ` ${API_KEY} ` };
 }
 
 export function runAction({

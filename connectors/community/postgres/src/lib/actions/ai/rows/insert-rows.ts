@@ -12,7 +12,7 @@ export const insertRowsAi = createAction({
   description: 'Inserts one or more rows into a table and returns them as stored.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: `Inserts a list of rows (objects of column name to value) in one statement, so either all rows are inserted or none. Columns a row leaves out get their default, and the stored rows come back with generated ids and defaults. Up to ${postgresAi.INSERT_MAX_ROWS} rows per call. Not idempotent: repeating adds duplicates or fails on a unique key; use Upsert Row to insert-or-update by key. Column names come from Describe Table.`,
     idempotent: false,
   },

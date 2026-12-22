@@ -43,7 +43,7 @@ export const setSubscriptionAttributeAction = createAction({
   displayName: 'Set Subscription Attribute',
   description: 'Changes one setting of a subscription, such as its filter policy or raw message delivery.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets one attribute of an SNS subscription without resubscribing. Needs a subscription ARN: pick one or map the ARN of a confirmed subscription (List Subscriptions returns null for pending or deleted ones); the ARN Subscribe to Topic returned also works. FilterPolicy and DeliveryPolicy/RedrivePolicy take JSON objects (send {} or an empty value as FilterPolicy to remove the filter policy); FilterPolicyScope takes MessageAttributes or MessageBody; RawMessageDelivery takes true or false. Idempotent: setting the same value again leaves the subscription unchanged.',
     idempotent: true,

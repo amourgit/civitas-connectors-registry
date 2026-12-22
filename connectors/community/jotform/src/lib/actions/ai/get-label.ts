@@ -12,7 +12,7 @@ export const getLabel = createAction({
   displayName: 'Get Label',
   description: 'Get a label by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: "Returns a single label's detail: name, color and parent label.",
     idempotent: true,
   },

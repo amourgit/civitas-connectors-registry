@@ -10,7 +10,7 @@ export const clickupRemoveTaskFromListAi = createAction({
   classification: 'WRITE',
   description: 'Remove a task from an additional list',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Remove a ClickUp task from an additional (non-home) list. This requires the \"Tasks in Multiple Lists\" ClickApp to be enabled. It only detaches the task from an extra list — it does not delete the task or change its home list (use Delete Task or Move Task To List for those). Removing it from a list it is not in is a no-op, so it is idempotent.",
     idempotent: true,

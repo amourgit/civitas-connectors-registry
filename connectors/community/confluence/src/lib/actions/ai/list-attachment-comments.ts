@@ -13,7 +13,7 @@ export const listAttachmentCommentsAction = createAction({
 	description: 'Lists the comments on an attachment.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the footer comments on a Confluence attachment, with their bodies. Pass nextCursor back as Cursor for the next page.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const mauticCreateFormAction = createAction({
 	description: 'Creates a Mautic form.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a form with its fields and submit actions. Name is required.',
 		idempotent: false,
 	},

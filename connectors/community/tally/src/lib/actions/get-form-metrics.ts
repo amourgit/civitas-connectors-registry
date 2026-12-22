@@ -13,7 +13,7 @@ export const getFormMetricsAction = createAction({
 	description: 'Get summary metrics for a form over a time period',
 	audience: 'ai',
 	outputSchema: getFormMetricsActionOutputSchema,
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns summary metrics for a form over the given period: visits, submissions, unique respondents, starts, completions, and completion rate. For a breakdown over time use Get Form Visit Analytics or Get Form Submission Analytics instead. Read-only, safe to retry.',
 		idempotent: true,

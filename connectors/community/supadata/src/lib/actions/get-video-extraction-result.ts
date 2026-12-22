@@ -10,7 +10,7 @@ export const getVideoExtractionResultAction = createAction({
   description: 'Checks the status and result of a video extraction job.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Reads the status and extracted data of a job started by supadata_start_video_extraction. Call once per check; it does not wait. Read-only.',
     idempotent: true,
   },

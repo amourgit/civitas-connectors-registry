@@ -12,7 +12,7 @@ export const getMemberActivity = createAction({
   displayName: 'Get Member Activity',
   description: 'Get the recent activity feed of an audience member (opens, clicks, sends, signups and more).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the most recent activity events for one member (list_id + email), newest first: campaign sends, opens, clicks, bounces, signups, notes and similar. Limit caps how many events come back (1-1000). Fails if the member is not in the audience. Read-only.',
     idempotent: true,
   },

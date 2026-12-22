@@ -15,7 +15,7 @@ export const expireShortLinkAction = createAction({
   displayName: 'Expire Short Link',
   description: 'Set an expiration date or click limit to deactivate a short link.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets an expiration on an existing short link so it deactivates at a given date/time or after a number of clicks, optionally sending expired visitors to a fallback URL. Requires an expiration date or a click limit. Idempotent: re-applying the same settings leaves the link unchanged.',
     idempotent: true,

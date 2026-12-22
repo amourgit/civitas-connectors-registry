@@ -11,7 +11,7 @@ export const listUsersAction = createAction({
   displayName: 'List Users',
   description: 'Lists the users on the Fireflies team.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every user on the API key owner\'s Fireflies team with user ID, email, name and admin flag. Use it to find a user_id for Find Meetings or Get User Details. Read-only and safe to retry.',
     idempotent: true,

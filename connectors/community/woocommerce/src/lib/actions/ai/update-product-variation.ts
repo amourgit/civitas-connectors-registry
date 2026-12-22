@@ -11,7 +11,7 @@ export const wooAiUpdateProductVariation = createAction({
   displayName: 'Update Product Variation',
   description: 'Change selected fields of one variation. Fields left empty are not changed.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the supplied fields (price, SKU, status, stock, description) of one variation of a variable product; everything else is left as it is. Find the ids with list_product_variations. For the parent product itself use update_product.',
     idempotent: true,

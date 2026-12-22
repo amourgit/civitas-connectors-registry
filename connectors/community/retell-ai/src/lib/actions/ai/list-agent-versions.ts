@@ -13,7 +13,7 @@ export const listAgentVersionsAction = createAction({
   displayName: 'List Agent Versions',
   description: 'Lists the stored versions of an agent.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the versions of one voice or chat agent with publish state, title and description, newest first. Use it to pick a version for Publish Agent or to pin a call to a version. Read-only.',
     idempotent: true,

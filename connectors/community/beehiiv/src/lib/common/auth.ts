@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { apiKeyOf, BeehiivApiError, beehiivClient, vendorMessage } from './client';
 
-export const beehiivAuth = PieceAuth.SecretText({
+export const beehiivAuth = ConnectorAuth.SecretText({
 	displayName: 'API Key',
 	description: `To get your API key:
 1. Sign in to beehiiv.

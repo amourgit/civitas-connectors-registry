@@ -14,7 +14,7 @@ export const listSpaceMembersAction = createAction({
   description: 'Lists a page of space members, filtered by member type or a search term.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists one page of the members of a space with their profile, role, employee flag and grant count, optionally filtered by member type or a search term; page with Offset. Use it to find user ids for the other space member actions. The space id comes from List Org Spaces or Get Space.',
     idempotent: true,

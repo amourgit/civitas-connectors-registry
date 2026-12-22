@@ -12,7 +12,7 @@ export const getUserAccount = createAction({
   displayName: 'Get User Account',
   description: 'Read the profile of the connected Pinterest account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the connected account profile: username, account type, display name, website, and pin, board and follower counts. Use it to confirm which account a connection belongs to before writing content, or to report follower totals. Takes no input and never changes anything; read-only and idempotent.',
     idempotent: true,

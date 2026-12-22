@@ -10,7 +10,7 @@ export const listPermFilesAction = createAction({
     displayName: 'List Perm Files',
     description: 'Get every file in your 0CodeKit permanent storage and how much space is left.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'List all files in permanent storage for the connected 0CodeKit account, each with file_id, file_name, download url and size in KiB, plus the remaining storage in KiB and the total count. Takes no input. Read-only and safe to retry.',
         idempotent: true,

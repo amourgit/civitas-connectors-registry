@@ -12,7 +12,7 @@ export const sendPurchaseOrderAction = createAction({
 	description: 'Emails a purchase order to the vendor.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Emails one purchase order as a PDF, to Send To or, when empty, to the PO email on the purchase order. Each call sends another email. Get the id from List Purchase Orders.',
 		idempotent: false,

@@ -12,7 +12,7 @@ export const getHistoryEntryAction = createAction({
 	description: 'Gets one past request and its full result by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one past request with its params, status and full result. The ID is the `id` returned by Scrape Page, Extract Data or Search the Web, a page `scrapeRefId` from Get Crawl, or a run `id` from List Monitor Activity.',
 		idempotent: true,

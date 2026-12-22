@@ -17,7 +17,7 @@ export const renderToImage = createAction({
   description:
     'Render raw HTML, a URL, or Markdown to an image (PNG, JPEG, WebP) or a PDF.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Human flow-builder version of Render Screenshot: renders HTML, a URL or Markdown chosen with a Source switch into a PNG, JPEG, WebP or PDF file. Agents should use Render Screenshot, which takes URL, HTML or Markdown directly and exposes viewport, element, wait and extraction options. Each call spends one Rendex credit and creates a new file, so retries render again.',
     idempotent: false,

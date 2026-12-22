@@ -13,7 +13,7 @@ export const createPagePropertyAction = createAction({
 	description: 'Stores a new content property on a page.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Stores a new content property (a key with a JSON value) on a Confluence page. Fails if the key already exists there; use Update Page Property to change it. Not idempotent.',
 		idempotent: false,

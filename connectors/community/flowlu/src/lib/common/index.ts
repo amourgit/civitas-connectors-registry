@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   DropdownState,
   Property,
 } from '@civitas/connector-sdk';
@@ -8,7 +8,7 @@ import { flowluAuth } from '../auth';
 import { FlowluApiError, FlowluClient, FormValue } from './client';
 
 export function makeClient(
-  auth: AppConnectionValueForAuthProperty<typeof flowluAuth>
+  auth: CredentialValueForAuthProperty<typeof flowluAuth>
 ): FlowluClient {
   return new FlowluClient(auth.props.domain, auth.props.apiKey);
 }

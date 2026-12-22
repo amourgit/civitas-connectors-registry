@@ -85,7 +85,7 @@ export const personMatchingFilterTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Person Matching Filter',
 	description: 'Triggers when a person newly matches a Pipedrive filter for the first time.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a person (contact) record first becomes a member of a selected Pipedrive filter — that is, the person newly satisfies the filter conditions. Polls the filter and emits each person the first time it appears; does not re-fire for people already in the filter.',
 	},
@@ -94,7 +94,7 @@ export const personMatchingFilterTrigger = createTrigger({
 		filterId: filterIdProp('people', true),
 	},
 	async onEnable(context) {
-		if (context.isRepublish && !isNil(await context.store.get('persons'))) {
+		if (context.isResubscribe && !isNil(await context.store.get('persons'))) {
 			return;
 		}
 		const ids: number[] = [];
@@ -117,7 +117,7 @@ export const personMatchingFilterTrigger = createTrigger({
 		await context.store.put('persons', JSON.stringify(ids));
 	},
 	async onDisable(context) {
-		if (context.isRepublish) {
+		if (context.isResubscribe) {
 			return;
 		}
 		await context.store.delete('persons');

@@ -15,7 +15,7 @@ export const todoistTaskCompletedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Task Completed',
 	description: 'Fires when a task is marked complete.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a Todoist task is marked completed, emitting the completed task record. Polls for tasks closed since the last check, optionally limited to a single project (all projects if left blank).',
 	},
 	type: TriggerStrategy.POLLING,
@@ -29,7 +29,7 @@ export const todoistTaskCompletedTrigger = createTrigger({
 
 	async onEnable(context) {
 		const projectId = normalizeProjectId(context.propsValue.project_id);
-		if (context.isRepublish) {
+		if (context.isResubscribe) {
 			const state = await readState(context.store);
 			if (state !== null && isSameProject({ state, projectId })) {
 				return;

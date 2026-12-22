@@ -13,7 +13,7 @@ export const getQuestionAnswersAction = createAction({
   description: 'Lists the answers given to a question on a status or comment.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists who answered one Podio question (a poll on a status update or comment) and which option each user picked. The question id comes from Create Question or from the questions on Get Status or Get Comment.',
     idempotent: true,

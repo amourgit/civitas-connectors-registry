@@ -14,7 +14,7 @@ export const updateHolidayAction = createAction({
 	description: 'Changes a holiday.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes a holiday name, dates, who it applies to or whether it repeats yearly. Only the fields you set change: the action reads the holiday and sends the rest back. User and group lists you set replace the current ones. Needs workspace admin and a Clockify plan with time off (Standard or higher).',
 		idempotent: true,

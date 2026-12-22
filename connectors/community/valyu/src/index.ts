@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { searchAction } from './lib/actions/search';
 import { extractContentAction } from './lib/actions/extract-content';
 import { answerAction } from './lib/actions/answer';
@@ -10,13 +10,12 @@ import { createCustomApiCallAction, HttpMethod } from '@civitas/connector-common
 import { makeRequest } from './lib/common';
 import { valyuAuth } from './lib/auth';
 
-export const valyu = createPiece({
+export const valyu = createConnector({
   displayName: 'Valyu',
   description: 'Search the web, research papers, and proprietary datasets with intelligent query processing.',
   auth: valyuAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/valyu.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE, PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE, ConnectorCategory.PRODUCTIVITY],
   authors: ['onyedikachi-david'],
   actions: [
     searchAction,

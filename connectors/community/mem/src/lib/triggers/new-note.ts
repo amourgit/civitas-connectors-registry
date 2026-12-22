@@ -1,6 +1,6 @@
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -9,7 +9,7 @@ import { memClient, memSchemas } from '../common';
 import { memProps } from '../common/props';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof memAuth>,
+  CredentialValueForAuthProperty<typeof memAuth>,
   { collection_id?: string }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -28,7 +28,7 @@ export const newNoteTrigger = createTrigger({
   displayName: 'New Note',
   description: 'Triggers when a new note is created in Mem. Each poll reads every page of changes since the last poll. A note created with a past Created At (for example by Create Note) does not fire this trigger; use Updated Note to catch it.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once for each Mem note created after the trigger was enabled, optionally only notes in one collection. Polls the note list by created_at and emits the note list item (id, title, snippet, collection IDs, timestamps); use Get Note for the full content. Each poll follows every page of changes since the last poll, so no note is skipped. A note created with a Created At earlier than the last poll (for example through Create Note or Set Note Created At) is not emitted; Updated Note catches it.',
   },
   props: {

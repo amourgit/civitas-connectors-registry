@@ -13,7 +13,7 @@ export const mailjetDeleteSegmentAction = createAction({
 	description: 'Deletes a contact segment.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes a segment. Contacts are not affected. Mailjet keeps the record: Get Segment then returns it with Status "deleted".',
 		idempotent: false,

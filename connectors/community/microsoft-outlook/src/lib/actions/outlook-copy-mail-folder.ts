@@ -12,7 +12,7 @@ export const outlookCopyMailFolderAction = createAction({
 	displayName: 'Copy Mail Folder',
 	description: 'Copies a mail folder under another folder.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Copies a mail folder, with its messages and sub-folders, under a destination folder and returns the new folder. Use Move Mail Folder when the original should not stay in place. Not idempotent: each call creates another copy.',
 		idempotent: false,

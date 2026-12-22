@@ -11,7 +11,7 @@ export const getSite = createAction({
   displayName: 'Get Site',
   description: "Get a site's details: URLs, build settings and published deploy.",
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one Netlify site with its URLs, custom domain, team, build settings and currently published deploy. Use it to read a site\'s configuration or find which deploy is live; use List Site Deploys for history. Environment variables are not included (use List Environment Variables). Read-only.',
     idempotent: true,
@@ -30,7 +30,7 @@ export const getSiteById = createAction({
   displayName: 'Get Site by ID',
   description: 'Get the details of a site given its ID or domain.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one Netlify site with its URLs, custom domain, team, build settings and currently published deploy. Use it to read a site\'s configuration or find which deploy is live; use List Site Deploys for history. Environment variables are not included (use List Environment Variables). Read-only. Get the site ID from List Sites.',
     idempotent: true,

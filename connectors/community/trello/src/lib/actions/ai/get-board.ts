@@ -17,7 +17,7 @@ export const getBoard = createAction({
   description: 'Get the details of a Trello board by ID.',
   audience: 'ai',
   outputSchema: getBoardActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves the details of a single Trello board by its board_id (name, description, url, prefs). Obtain board_id from List Boards. Read-only and idempotent.',
     idempotent: true,

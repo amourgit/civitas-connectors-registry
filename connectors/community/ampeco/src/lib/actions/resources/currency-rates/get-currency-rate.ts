@@ -16,7 +16,7 @@ export const getCurrencyRateAction = createAction({
   displayName: 'Resources - Currency Rates - Get',
   description: 'Get Currency Rate.',
   audience: 'both',
-  aiMetadata: { description: 'Fetch a single AMPECO currency-rate record by its numeric ID. Read-only and safe to repeat. Use when you already know the currency-rate ID; use the list currency rates action to browse or filter by base/target currency.', idempotent: true },
+  usageHints: { description: 'Fetch a single AMPECO currency-rate record by its numeric ID. Read-only and safe to repeat. Use when you already know the currency-rate ID; use the list currency rates action to browse or filter by base/target currency.', idempotent: true },
   props: {
         
   currencyRate: Property.Number({

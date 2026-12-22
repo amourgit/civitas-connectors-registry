@@ -12,7 +12,7 @@ export const updateRowByKeyAction = createAction({
   displayName: 'Update Row by Key',
   description: 'Update the one row whose key column equals a value.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the given column values on the single row whose key column equals Key Value; returns found=false when no row matches and rolls back with an error if more than one row matches. Setting the same values again changes nothing, so it is safe to retry.',
     idempotent: true,

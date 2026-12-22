@@ -12,7 +12,7 @@ export const senderCreateFieldAction = createAction({
 	description: 'Creates a custom subscriber field.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a custom subscriber field of type text, number or datetime and returns it with its ID and field_name. Each call creates a separate field.',
 		idempotent: false,

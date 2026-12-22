@@ -13,7 +13,7 @@ export const mailjetGetContactDataAction = createAction({
 	description: 'Gets the contact property values of one contact.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets every contact property value set on one contact, as Name/Value pairs.',
 		idempotent: true,
 	},

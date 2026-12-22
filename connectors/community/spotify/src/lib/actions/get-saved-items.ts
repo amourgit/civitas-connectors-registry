@@ -17,7 +17,7 @@ export default createAction({
   displayName: 'Get Saved Items',
   description: 'Lists the albums, shows (podcasts) or episodes saved in your library',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Lists the albums, shows or episodes saved in the current user's library, newest first. For saved tracks (Liked Songs) use Get Saved Tracks. By default returns one page (limit/offset); enable All to page through everything (up to 5,000). Read-only and repeatable.",
     idempotent: true,
   },

@@ -14,7 +14,7 @@ export const updateMailingListAction = createAction({
 	description: 'Renames a mailing list and sets whether it has a public signup form.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets the name and signup-form visibility of a mailing list (key from List Mailing Lists). Both are required, so pass the current name to change only the signup form. Idempotent: the same values leave the list unchanged.',
 		idempotent: true,

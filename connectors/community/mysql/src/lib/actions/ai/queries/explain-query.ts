@@ -11,7 +11,7 @@ export const explainQuery = createAction({
   description: 'Shows how MySQL would execute a query, without running it.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the execution plan of a SELECT, INSERT, UPDATE, DELETE or REPLACE statement as JSON (EXPLAIN FORMAT=JSON) without running it: tables read, access type, indexes used and estimated rows. Use to check a slow or risky query before Run Query or Run Select Query. Pass the statement without EXPLAIN. Read-only.',
     idempotent: true,
   },

@@ -11,7 +11,7 @@ export const getCommitAction = createAction({
   description: 'Gets one commit by SHA, branch or tag.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one GitLab commit (message, author, dates, parent SHAs, line stats, web URL) by SHA or by a branch or tag name, which resolves to its latest commit.',
     idempotent: true,

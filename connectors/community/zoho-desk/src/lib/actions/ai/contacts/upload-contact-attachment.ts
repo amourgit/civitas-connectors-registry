@@ -14,7 +14,7 @@ export const zohoDeskUploadContactAttachmentAction = createAction({
 	description: 'Attaches a file to a contact.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Uploads a file and attaches it to one contact. Not idempotent: each call adds another copy.',
 		idempotent: false,

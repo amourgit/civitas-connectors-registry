@@ -12,7 +12,7 @@ export const listFoldersAction = createAction({
 	description: 'Lists the folders of a workspace, including its home folder.',
 	classification: 'SEARCH',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the folders of one Taskade workspace, with ID and name. The list includes the workspace home folder, whose ID equals the workspace ID. Use to pick a folder ID for List Projects, Create Project or List AI Agents. Read-only and idempotent.',
 		idempotent: true,

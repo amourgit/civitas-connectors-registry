@@ -14,11 +14,11 @@
 // pollingHelper from pieces-common.
 
 import { HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { newCalendar } from '../src/lib/triggers/new-calendar';
 
 const AUTH = {
-  type: AppConnectionType.OAUTH2 as const,
+  type: CredentialType.OAUTH2 as const,
   access_token: 'token-123',
   data: {},
 };

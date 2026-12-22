@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth, Property } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createTicket } from './lib/actions/create-ticket';
 import { addNoteToTicket } from './lib/actions/add-note-to-ticket';
 import { createRequester } from './lib/actions/create-requester';
@@ -61,7 +61,7 @@ function describeValidationError({ error, domain }: { error: unknown; domain: st
   return `Could not reach ${domain}.freshservice.com: ${message}`;
 }
 
-export const freshserviceAuth = PieceAuth.CustomAuth({
+export const freshserviceAuth = ConnectorAuth.CustomAuth({
   description: `
 To get your API key:
 1. Log in to your **Freshservice** account as an agent.
@@ -79,7 +79,7 @@ For the domain, enter your subdomain. For example, if your URL is **mycompany.fr
         'Your Freshservice subdomain (e.g., "mycompany" from mycompany.freshservice.com).',
       required: true,
     }),
-    api_key: PieceAuth.SecretText({
+    api_key: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Your Freshservice API key from Profile Settings.',
       required: true,
@@ -104,12 +104,11 @@ For the domain, enter your subdomain. For example, if your URL is **mycompany.fr
   },
 });
 
-export const freshservice = createPiece({
+export const freshservice = createConnector({
   displayName: 'Freshservice',
   description: 'IT service management software for ticketing, asset management, and IT operations.',
-  minimumSupportedRelease: '0.86.4',
   logoUrl: 'https://cdn.activepieces.com/pieces/freshservice.png',
-  categories: [PieceCategory.CUSTOMER_SUPPORT],
+  categories: [ConnectorCategory.CUSTOMER_SUPPORT],
   authors: ['AhmadTash', 'OdaiAhmed99'],
   auth: freshserviceAuth,
   actions: [

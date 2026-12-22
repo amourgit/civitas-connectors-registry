@@ -11,7 +11,7 @@ export const trashNoteAction = createAction({
   displayName: 'Trash Note',
   description: 'Move a note to the trash. It can be brought back with Restore Note.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Moves a Mem note to the trash (recoverable with Restore Note); Get Note then shows trashed_at. Prefer this over Delete Note when the removal may need to be undone. Trashed notes cannot be updated until restored with Restore Note. Idempotent: trashing a note that is already in the trash succeeds and leaves it trashed.',
     idempotent: true,
   },

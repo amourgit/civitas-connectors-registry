@@ -12,7 +12,7 @@ export const zendeskCountSearchResults = createAction({
   description: 'Count the records matching a search query.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns how many tickets, users or organizations match a Zendesk search query, using the same syntax as Search (e.g. "type:ticket status:open"). Use it to size a result before paging through Search.',
     idempotent: true,

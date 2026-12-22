@@ -12,7 +12,7 @@ export const listAccounts = createAction({
   displayName: 'List Accounts',
   description: 'Lists the Business Profile accounts the connected user can access.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Google Business Profile accounts the connected Google user can manage. Each account name has the form accounts/{id}; pass it (or the bare id) as Account ID to List Locations and the review or media actions. Call this first when no account id is known. Read-only and safe to repeat.',
     idempotent: true,

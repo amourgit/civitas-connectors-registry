@@ -13,7 +13,7 @@ export const updatePaymentMethodAction = createAction({
 	description: 'Changes fields of an existing payment method.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you set on one payment method: it reads the current payment method and sends it back with your changes, so unset fields keep their values. Payment methods cannot be deleted; set Active to No to deactivate one. Get the id from List Payment Methods.',
 		idempotent: true,

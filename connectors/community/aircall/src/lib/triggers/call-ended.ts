@@ -11,7 +11,7 @@ export const callEnded = createTrigger({
   classification: 'READ',
   displayName: 'Call Ended',
   description: 'Triggers when a call ends.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an Aircall call finishes (the call.ended webhook event), emitting the completed call with its direction, status, duration, participants, recording, comments, tags, and contact.',
   },
   props: {},

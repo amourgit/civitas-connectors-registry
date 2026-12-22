@@ -1,6 +1,6 @@
 import {
-    AppConnectionType,
-    AppConnectionValueForAuthProperty,
+    CredentialType,
+    CredentialValueForAuthProperty,
     PropertyContext,
     StaticPropsValue,
     Store,
@@ -12,38 +12,38 @@ import { airtableAuth } from '../../src/lib/auth'
 import { airtableNewRecordTrigger } from '../../src/lib/trigger/new-record.trigger'
 import { airtableUpdatedRecordTrigger } from '../../src/lib/trigger/update-record.trigger'
 
-export const auth: AppConnectionValueForAuthProperty<typeof airtableAuth> = {
-    type: AppConnectionType.SECRET_TEXT,
+export const auth: CredentialValueForAuthProperty<typeof airtableAuth> = {
+    type: CredentialType.SECRET_TEXT,
     secret_text: 'patTestToken',
 }
 
 export const newRecordTrigger = newRecordPolling()
 export const updatedRecordTrigger = updatedRecordPolling()
 
-export function newRecordContext({ store, propsValue, isRepublish }: {
+export function newRecordContext({ store, propsValue, isResubscribe }: {
     store: Store
     propsValue: StaticPropsValue<typeof newRecordTrigger.props>
-    isRepublish?: boolean
+    isResubscribe?: boolean
 }) {
     return {
         ...createMockPollingTriggerContext<typeof newRecordTrigger.props>({ propsValue }),
         auth,
         store,
-        isRepublish,
+        isResubscribe,
         files: createMockActionContext({ propsValue: {} }).files,
     }
 }
 
-export function updatedRecordContext({ store, propsValue, isRepublish }: {
+export function updatedRecordContext({ store, propsValue, isResubscribe }: {
     store: Store
     propsValue: StaticPropsValue<typeof updatedRecordTrigger.props>
-    isRepublish?: boolean
+    isResubscribe?: boolean
 }) {
     return {
         ...createMockPollingTriggerContext<typeof updatedRecordTrigger.props>({ propsValue }),
         auth,
         store,
-        isRepublish,
+        isResubscribe,
         files: createMockActionContext({ propsValue: {} }).files,
     }
 }

@@ -17,7 +17,7 @@ export const moveEvent = createAction({
   description:
     'Moves an existing event from one calendar to another, preserving its event ID and metadata.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Move an existing event from a source calendar to a destination calendar in place, preserving the event ID, conferencing, and attendee state. Use this instead of deleting and recreating the event (which loses the ID and metadata) when you need to transfer an event between calendars. Idempotent: moving an event to the calendar it already lives on is treated as a no-op. The source and destination must be writable calendars.',
     idempotent: true,

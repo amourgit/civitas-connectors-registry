@@ -12,7 +12,7 @@ export const createProjectAction = createAction({
   description: 'Creates a new project in your namespace or in a group.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a new GitLab project (repository) in the connected user namespace, or in a group when Namespace ID is set. Give a name, a path or both. Each call creates another project; a name or path already taken fails with 400. Visibility follows the GitLab default when empty.',
     idempotent: false,
   },

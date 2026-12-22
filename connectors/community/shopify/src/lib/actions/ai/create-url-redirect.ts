@@ -16,7 +16,7 @@ export const shopifyAiCreateUrlRedirect = createAction({
   displayName: 'Create URL Redirect',
   description: 'Redirect an old online store path to a new URL.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a URL redirect so visitors of an old storefront path (for example "/old-page") are sent to a target path or full URL (for example "/pages/new-page"). The redirect is live immediately. Shopify refuses a second redirect for the same path, so check list_url_redirects with "path:<path>" before retrying. Needs the write_online_store_navigation access scope.',
     idempotent: false,

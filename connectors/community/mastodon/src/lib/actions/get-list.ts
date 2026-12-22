@@ -11,7 +11,7 @@ export const getList = createAction({
   displayName: 'Get List',
   description: 'Get one of your lists by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one of the connected account\'s lists by ID (title, replies policy, exclusive flag). Use List Lists to find IDs and List Accounts in List for its members. Read-only and safe to retry.',
     idempotent: true,

@@ -15,7 +15,7 @@ export const stripeVoidCreditNote = createAction({
   displayName: 'Void Credit Note (Agent)',
   description: 'Void a credit note.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Voids a Stripe credit note, reversing the credit/refund it represented. Not idempotent: it errors if the credit note is already void.',
     idempotent: false,

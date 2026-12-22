@@ -13,7 +13,7 @@ export const kitCreateTag = createAction({
   displayName: 'Create Tag',
   description: 'Create a tag, or return the existing tag with the same name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets or creates a tag by name: if a tag with the same name exists (case-insensitive) it is returned with created false, otherwise a new tag is created with created true. Safe to retry.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const deleteCallAction = createAction({
   displayName: 'Delete Call',
   description: 'Deletes a call and its transcript and recording.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one call record with its transcript, recording and analysis. Cannot be undone. A call that is already gone returns already_deleted=true.',
     idempotent: false,

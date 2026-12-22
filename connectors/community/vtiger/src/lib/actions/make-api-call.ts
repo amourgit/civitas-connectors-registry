@@ -84,7 +84,7 @@ export const makeAPICall = createAction({
   displayName: 'Custom API Call (Deprecated)',
   description: 'Older version. Use Custom API Call for new steps.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deprecated. Makes an arbitrary authenticated HTTP call to the connected Vtiger instance, routing to the legacy webservice.php endpoint or the REST base depending on the URL given. Prefer the dedicated actions. Treat write calls as non-idempotent.',
     idempotent: false,

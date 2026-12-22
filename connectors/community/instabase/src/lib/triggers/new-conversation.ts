@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper, HttpMethod } from '@civitas/connector-common';
 import { instabaseAuth } from '../auth';
 import { makeInstabaseApiCall } from '../common';
@@ -9,7 +9,7 @@ type Conversation = {
   description?: string;
 };
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof instabaseAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof instabaseAuth>, Record<string, never>> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ auth }) => {
     const response = await makeInstabaseApiCall<{ conversations: Conversation[] }>(
@@ -34,7 +34,7 @@ export const newConversationTrigger = createTrigger({
   name: 'new_conversation',
   displayName: 'New Conversation',
   description: 'Triggers when a new conversation is created',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new conversation is created in the connected Instabase AI Hub account, emitting the conversation. Polls the conversations list on an interval, so newly created conversations surface on the next poll.',
   },
   props: {},

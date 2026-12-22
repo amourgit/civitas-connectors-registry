@@ -12,7 +12,7 @@ export const zoomListPastMeetingInstances = createAction({
   description: 'List the ended instances (UUID and start time) of a meeting.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the ended instances (UUID and start time) of a Zoom meeting ID. Use to find when a meeting, or each occurrence of a recurring meeting, actually took place and get each instance UUID. Read-only and idempotent.',
     idempotent: true,
   },

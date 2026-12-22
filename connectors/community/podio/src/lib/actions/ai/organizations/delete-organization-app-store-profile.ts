@@ -11,7 +11,7 @@ export const deleteOrganizationAppStoreProfileAction = createAction({
   description: 'Deletes the app store profile of an organization.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes the app market profile of an organization. The organization id comes from List Organizations.',
     idempotent: false,

@@ -11,7 +11,7 @@ export const wooAiDeleteProduct = createAction({
   displayName: 'Delete Product',
   description: 'Move a product to the trash, or delete it permanently.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one product by id. By default it goes to the trash, which a person can restore from the WordPress admin; with permanent it is deleted for good, together with all variations of a variable product. Trashing an already-trashed product fails, so a retry is not safe.',
     idempotent: false,

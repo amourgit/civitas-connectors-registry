@@ -11,7 +11,7 @@ export const aiUpdateOpportunity = createAction({
   displayName: 'Update Opportunity',
   description: 'Updates an opportunity.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates an existing Capsule CRM opportunity by Opportunity ID and returns it. Only the fields you give are changed. Move it through the pipeline with Milestone ID (from List Milestones). Amount and Currency must be given together. Repeating the same call leaves the opportunity in the same state.',
     idempotent: true,
   },

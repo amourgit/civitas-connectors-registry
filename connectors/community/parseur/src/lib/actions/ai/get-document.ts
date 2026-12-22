@@ -12,7 +12,7 @@ export const getDocumentAction = createAction({
   description: 'Gets one document with its parsed data.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one Parseur document by ID: its status, the parsed data as a JSON string in "result", the text content and download links. Get the ID from List Documents or Upload File Document.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const createContactAiAction = createAction({
   description: 'Add a contact to SendFox, optionally to lists',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a contact by email, with optional first and last name, IP address, custom field values and lists to join. Returns the contact with its ID. Use Add Contact to List for a contact that already exists. List IDs come from List Lists; custom field names from List Contact Fields.',
     idempotent: false,

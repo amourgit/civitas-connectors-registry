@@ -14,7 +14,7 @@ export const zohoDeskCreateCallAction = createAction({
 	description: 'Logs or schedules a call.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Logs a call on a ticket, or schedules one (status Scheduled). Needs the Desk.calls.ALL scope. Not idempotent: each call creates a new record.',
 		idempotent: false,

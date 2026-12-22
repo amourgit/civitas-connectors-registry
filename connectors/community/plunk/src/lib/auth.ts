@@ -1,16 +1,16 @@
 import { AuthenticationType, httpClient, HttpMethod } from "@civitas/connector-common";
-import { PieceAuth, Property } from "@civitas/connector-sdk";
+import { ConnectorAuth, Property } from "@civitas/connector-sdk";
 
 export const PLUNK_BASE_URL = 'https://next-api.useplunk.com';
 
-export const plunkAuth = PieceAuth.CustomAuth({
+export const plunkAuth = ConnectorAuth.CustomAuth({
   description: `Find both API keys in your Plunk project's API settings.
 
   - Secret API key (\`sk_*\`) is required for sending email and managing contacts.
   - Public API key (\`pk_*\`) is optional.It is only used by the Track Event action.`,
   required: true,
   props: {
-    secretKey: PieceAuth.SecretText({
+    secretKey: ConnectorAuth.SecretText({
       displayName: 'Secret API Key',
       description: 'Used for /v1/send, /v1/contacts, and the Custom API Call action.',
       required: true,

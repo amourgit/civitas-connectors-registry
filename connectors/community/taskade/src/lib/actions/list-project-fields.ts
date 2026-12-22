@@ -14,7 +14,7 @@ export const listProjectFieldsAction = createAction({
 	description: 'Lists the custom fields of a project, with select options.',
 	classification: 'SEARCH',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the custom fields defined on one Taskade project: field ID, type (for example number, string, Select), name and, for Select fields, the option IDs and names. Use before Set Custom Field Value to get the field ID and a valid option ID. Read-only and idempotent.',
 		idempotent: true,

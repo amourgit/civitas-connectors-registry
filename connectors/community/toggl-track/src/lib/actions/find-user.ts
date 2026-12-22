@@ -13,7 +13,7 @@ export const findUser = createAction({
   displayName: 'Find User',
   description: 'Find a user in a workspace by their name or email.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the members of a workspace, optionally filtered by name or email. Returns an array with id, user_id, name, email, and active. Read-only.',
     idempotent: true,

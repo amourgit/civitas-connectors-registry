@@ -15,7 +15,7 @@ export const createTask = createAction({
   displayName: 'Create Task',
   description: 'Creates a task',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new Onfleet delivery or pickup task with a destination address and recipient. Each call creates a separate task, so it is not idempotent (re-running adds duplicates). Provide an existing recipient by ID, or supply recipient name and phone to create one inline; set the pickup flag to make it a pickup rather than a drop-off.',
     idempotent: false,

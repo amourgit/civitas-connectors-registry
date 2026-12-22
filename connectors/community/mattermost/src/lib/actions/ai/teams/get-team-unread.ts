@@ -13,7 +13,7 @@ export const getTeamUnreadAction = createAction({
   description: 'Gets a user\'s unread message and mention counts in one team.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the unread message and mention counts of a user in one team; pass "me" for the connected account. For all teams at once use List Team Unreads.',
     idempotent: true,

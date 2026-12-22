@@ -14,7 +14,7 @@ export const createTaskAiAction = createAction({
   description: 'Creates a task in a Planner plan.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new task in a Planner plan (Plan ID from List Plans), optionally in a bucket (from List Buckets), assigned to users (from List Group Members), with dates, priority, percent complete and label categories. Each call creates another task. Set the description and checklist afterwards with Update Task Details.',
     idempotent: false,

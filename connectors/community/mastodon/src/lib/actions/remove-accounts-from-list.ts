@@ -11,7 +11,7 @@ export const removeAccountsFromList = createAction({
   displayName: 'Remove Accounts from List',
   description: 'Remove accounts from one of your lists.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one or more accounts from one of the connected account\'s lists; it does not unfollow them. Removing an account that is not in the list changes nothing, so it is safe to retry.',
     idempotent: true,

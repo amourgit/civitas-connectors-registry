@@ -13,7 +13,7 @@ export const deleteTaskAction = createAction({
 	description: 'Deletes a task marked Done.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a task from a project. Clockify only deletes tasks marked Done, so set its status to Done with Update Task first. Time entries on it keep their project but lose the task.',
 		idempotent: false,

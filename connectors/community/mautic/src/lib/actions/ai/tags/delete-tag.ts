@@ -13,7 +13,7 @@ export const mauticDeleteTagAction = createAction({
 	description: 'Permanently deletes a Mautic tag.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a tag and removes it from every contact. Cannot be undone.',
 		idempotent: false,
 	},

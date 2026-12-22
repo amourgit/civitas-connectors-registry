@@ -18,7 +18,7 @@ export const listModelsAction = createAction({
 	description: 'Lists ImageRouter models with their modalities, parameters and pricing.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists ImageRouter models, filtered by output modality (image, video, text), input modality (e.g. image for editing models, mask for inpainting), provider, free or paid, and name or alias, with each model id, modalities, supported parameters, allowed sizes and durations, and pricing. Use it to pick the model id for Generate Image, Edit Image, Generate Video, Create Chat Completion or Create Response. Returns at most limit models (default 50, max 500) with no paging, so narrow with filters. Read-only and idempotent.',
 		idempotent: true,

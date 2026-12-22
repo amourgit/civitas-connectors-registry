@@ -17,7 +17,7 @@ export const updatePageAction = createAction({
   description: 'Updates the properties or content of a SharePoint site page.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates only the given fields of a SharePoint site page: title, description, thumbnail, comments, recommended pages, news promotion, title area or the whole canvas layout. Canvas Layout replaces the entire page content, so read it first with Get Page; to change one section or web part use the section and web part actions instead. Changes stay in draft until Publish Page.',
     idempotent: true,

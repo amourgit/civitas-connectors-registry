@@ -12,7 +12,7 @@ export const generateImageAction = createAction({
   auth: googleGeminiAuth,
   displayName: 'Generate Image',
   description: 'Generate an image from a text prompt using a Gemini image model.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Generates an image from a text prompt using a Gemini image-generation model (e.g. Nano Banana) and returns it as a downloadable file. Use this for text-to-image; generate_content_from_image goes the other direction (image in, text out), and create_video is for motion output. Not idempotent: each call renders a new image.',
     idempotent: false,

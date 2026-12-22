@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { actionRecurringInvoice } from './lib/actions/action-recurring';
 import { archiveClient, deleteClient, findClients, getClientAi, restoreClient, updateClient } from './lib/actions/ai/clients';
 import { createCredit, createProduct, getCredit, getProduct, listCredits, listProducts, updateProduct } from './lib/actions/ai/credits-products';
@@ -20,12 +20,11 @@ import { existsTask } from './lib/actions/task-exists';
 import { invoiceninjaAuth } from './lib/common/auth';
 import { invoiceNinjaClient } from './lib/common/client';
 
-export const invoiceninja = createPiece({
+export const invoiceninja = createConnector({
   displayName: 'Invoice Ninja',
   description: 'Free open-source invoicing tool',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/invoiceninja.png',
-  categories: [PieceCategory.ACCOUNTING],
+  categories: [ConnectorCategory.ACCOUNTING],
   authors: ['buttonsbond', 'kishanprmr', 'MoShizzle', 'AbdulTheActivePiecer', 'khaledmashaly', 'abuaboud'],
   auth: invoiceninjaAuth,
   actions: [

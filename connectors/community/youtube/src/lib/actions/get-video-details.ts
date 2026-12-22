@@ -11,7 +11,7 @@ export const youtubeGetVideoDetailsAction = createAction({
   displayName: 'Get Video Details',
   description: 'Retrieve a video by ID, including its statistics and duration.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches full details for one or more YouTube videos by ID, including title, description, tags, duration, view and like counts, and privacy status. Use it after Search YouTube, List Channel Videos or List Trending Videos hand you a video ID but not its details; use Get Video Rating for the connected account own rating. Up to 50 comma-separated IDs per call. Read-only and idempotent.',
     idempotent: true,

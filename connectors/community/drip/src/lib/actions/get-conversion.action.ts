@@ -12,7 +12,7 @@ export const getConversionAction = createAction({
   description: 'Gets one conversion goal by ID.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Drip conversion (goal) by ID with name, status, URL, default value in cents and counting method. Read-only and idempotent.',
     idempotent: true,

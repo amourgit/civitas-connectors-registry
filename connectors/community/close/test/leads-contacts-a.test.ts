@@ -33,7 +33,7 @@ describe('metadata', () => {
   it.each(all)('$name is ai with schema', (a) => {
     expect(a.audience).toBe('ai');
     expect(a.outputSchema).toBeDefined();
-    expect(a.aiMetadata?.description).toBeTruthy();
+    expect(a.usageHints?.description).toBeTruthy();
   });
   it('uses the planned names', () => {
     expect(all.map((a) => a.name)).toEqual(['create_lead_ai', 'get_lead', 'update_lead', 'delete_lead', 'search_leads', 'merge_leads', 'create_contact_ai', 'get_contact', 'update_contact', 'delete_contact', 'search_contacts']);

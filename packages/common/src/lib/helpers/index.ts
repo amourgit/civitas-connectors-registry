@@ -1,15 +1,15 @@
 import {
   ActionClassification,
   OAuth2PropertyValue,
-  PieceAuthProperty,
+  ConnectorAuthProperty,
   Property,
   StaticDropdownProperty,
   createAction,
   StaticPropsValue,
   InputPropertyMap,
   FilesService,
-  AppConnectionValueForAuthProperty,
-  ExtractPieceAuthPropertyTypeForMethods,
+  CredentialValueForAuthProperty,
+  ExtractConnectorAuthPropertyTypeForMethods,
   ApFile,
 } from '@civitas/connector-sdk';
 import {
@@ -24,7 +24,7 @@ import {
 import { assertNotNullOrUndefined, isEmpty, isNil } from '@civitas/connector-utils';
 import fs from 'fs';
 // Self-contained content-type → file-extension lookup, replacing the heavy
-// `mime-types`/`mime-db` dependency (~134 KB inlined into every piece bundle).
+// `mime-types`/`mime-db` dependency (~134 KB inlined into every connector bundle).
 // Covers the common types returned for binary HTTP responses; unknown → ''.
 const CONTENT_TYPE_EXTENSIONS: Record<string, string> = {
   'application/json': 'json',
@@ -109,11 +109,11 @@ const joinBaseUrlWithRelativePath = ({
 };
 
 const getBaseUrlForDescription = <
-  PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined
+  ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined
 >(
-  baseUrl: BaseUrlGetter<PieceAuth>,
-  auth?: AppConnectionValueForAuthProperty<
-    ExtractPieceAuthPropertyTypeForMethods<PieceAuth>
+  baseUrl: BaseUrlGetter<ConnectorAuth>,
+  auth?: CredentialValueForAuthProperty<
+    ExtractConnectorAuthPropertyTypeForMethods<ConnectorAuth>
   >
 ) => {
   const exampleBaseUrl = `https://api.example.com`;
@@ -131,14 +131,14 @@ const getBaseUrlForDescription = <
   }
 };
 type BaseUrlGetter<
-  PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined
+  ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined
 > = (
-  auth?: AppConnectionValueForAuthProperty<
-    ExtractPieceAuthPropertyTypeForMethods<PieceAuth>
+  auth?: CredentialValueForAuthProperty<
+    ExtractConnectorAuthPropertyTypeForMethods<ConnectorAuth>
   >
 ) => string;
 export function createCustomApiCallAction<
-  PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined
+  ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined
 >({
   auth,
   baseUrl,
@@ -151,11 +151,11 @@ export function createCustomApiCallAction<
   authLocation = 'headers',
   classification = 'WRITE',
 }: {
-  auth?: PieceAuth;
-  baseUrl: BaseUrlGetter<PieceAuth>;
+  auth?: ConnectorAuth;
+  baseUrl: BaseUrlGetter<ConnectorAuth>;
   authMapping?: (
-    auth: AppConnectionValueForAuthProperty<
-      ExtractPieceAuthPropertyTypeForMethods<PieceAuth>
+    auth: CredentialValueForAuthProperty<
+      ExtractConnectorAuthPropertyTypeForMethods<ConnectorAuth>
     >,
     propsValue: StaticPropsValue<any>
   ) => Promise<HttpHeaders | QueryParams>;

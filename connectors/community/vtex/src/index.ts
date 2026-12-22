@@ -1,10 +1,10 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import {
-  PieceAuth,
+  ConnectorAuth,
   Property,
-  createPiece,
+  createConnector,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createBrand } from './lib/actions/Brand/create-brand';
 import { deleteBrand } from './lib/actions/Brand/delete-brand';
 import { getBrandById } from './lib/actions/Brand/get-brand-by-id';
@@ -30,7 +30,7 @@ const markdownDescription = `
 4. Copy the access key as your **App Key** and the secret is your **App Token**.
 `;
 
-export const vtexAuth = PieceAuth.CustomAuth({
+export const vtexAuth = ConnectorAuth.CustomAuth({
   description: markdownDescription,
   props: {
     hostUrl: Property.ShortText({
@@ -38,12 +38,12 @@ export const vtexAuth = PieceAuth.CustomAuth({
       description: '{accountName}.{environment}.com',
       required: true,
     }),
-    appKey: PieceAuth.SecretText({
+    appKey: ConnectorAuth.SecretText({
       displayName: 'App Key',
       description: 'VTEX App Key',
       required: true,
     }),
-    appToken: PieceAuth.SecretText({
+    appToken: ConnectorAuth.SecretText({
       displayName: 'App Token',
       description: 'VTEX App Token',
       required: true,
@@ -52,12 +52,11 @@ export const vtexAuth = PieceAuth.CustomAuth({
   required: true,
 });
 
-export const vtex = createPiece({
+export const vtex = createConnector({
   displayName: 'VTEX',
   description: 'Unified commerce platform',
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/vtex.png',
-  categories: [PieceCategory.COMMERCE],
+  categories: [ConnectorCategory.COMMERCE],
   authors: ["Willianwg","kishanprmr","MoShizzle","AbdulTheActivePiecer","khaledmashaly","abuaboud"],
   auth: vtexAuth,
   actions: [

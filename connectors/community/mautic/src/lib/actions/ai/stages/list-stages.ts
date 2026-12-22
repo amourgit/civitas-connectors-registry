@@ -13,7 +13,7 @@ export const mauticListStagesAction = createAction({
 	description: 'Lists Mautic stages.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists contact lifecycle stages with their weight. Page with Start and Limit; the response has the total count.',
 		idempotent: true,

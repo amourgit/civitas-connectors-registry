@@ -12,7 +12,7 @@ export const linearIssueUnarchiveAtomic = createAction({
   displayName: 'Unarchive Issue (AI)',
   description: 'Restore an archived or trashed issue.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Restores a Linear issue that was archived or moved to the trash (within the 30-day grace period), bringing it back to active views. Use to undo Archive Issue or Delete Issue. Idempotent: restoring an active issue leaves it active.',
     idempotent: true,

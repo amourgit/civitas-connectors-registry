@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { tryCatch } from '@civitas/connector-sdk';
 import { kustomerClient } from './client';
 
-export const kustomerAuth = PieceAuth.SecretText({
+export const kustomerAuth = ConnectorAuth.SecretText({
   displayName: 'API Token',
   description: `Authenticate using a Kustomer API token.
 

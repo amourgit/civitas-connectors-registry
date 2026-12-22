@@ -13,7 +13,7 @@ export const undoItemRevisionAction = createAction({
   description: 'Undoes the changes made in one revision of an item.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Undoes only the changes made in one revision, restoring the values from just before it and overwriting later changes to the same fields; Podio records this as a new revision. Use Revert Item to Revision to undo everything after a revision. The revision number comes from Get Item Revisions.',
     idempotent: false,

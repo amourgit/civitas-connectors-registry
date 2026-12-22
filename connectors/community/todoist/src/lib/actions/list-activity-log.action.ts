@@ -30,7 +30,7 @@ export const todoistListActivityLogAction = createAction({
   displayName: 'List Activity Log',
   description: 'Retrieves the Todoist activity (event) history.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves the Todoist activity log — the history of events (added, updated, completed, deleted) across projects, tasks, and comments. Use for audit or reporting; narrow with object_type, event_type, a project/task scope, or a date range. Returns at most `limit` events (one page of 50 when omitted); `has_more` is true when older events were left out, so raise `limit` or narrow the range. Read-only and idempotent.',
     idempotent: true,

@@ -25,8 +25,8 @@ import {
 import { findRecordContext, newRecordContext, newRecordTrigger as newRecord, updatedRecordContext, updatedRecordTrigger as updated } from './support/context'
 
 type Store = ReturnType<typeof memoryStore>['store']
-function newCtx({ store, viewId, isRepublish }: { store: Store, viewId?: string, isRepublish?: boolean }) {
-    return newRecordContext({ store, isRepublish, propsValue: { base: BASE_ID, tableId: TABLE_ID, viewId } })
+function newCtx({ store, viewId, isResubscribe }: { store: Store, viewId?: string, isResubscribe?: boolean }) {
+    return newRecordContext({ store, isResubscribe, propsValue: { base: BASE_ID, tableId: TABLE_ID, viewId } })
 }
 
 function updCtx({ store, sortFields = MOD_FIELD_ID, viewId }: { store: Store, sortFields?: string, viewId?: string }) {

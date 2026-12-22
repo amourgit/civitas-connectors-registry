@@ -12,7 +12,7 @@ export const clickupGetBulkTasksTimeInStatusAi = createAction({
   classification: 'READ',
   description: 'Get how long several tasks have spent in each status',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieve the status dwell times for several ClickUp tasks in one call, given a list of task IDs. Pick this for multiple tasks; for a single task use Get Task Time In Status. Provide up to about 100 task IDs per call. Read-only and idempotent.',
     idempotent: true,

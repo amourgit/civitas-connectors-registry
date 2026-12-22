@@ -12,7 +12,7 @@ export const deleteTool = createAction({
   description: 'Delete an agent tool',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a tool. Set force to delete it even when agents use it. A second call on the same id fails.',
     idempotent: false,
   },

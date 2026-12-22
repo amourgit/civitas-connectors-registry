@@ -12,7 +12,7 @@ export const extractData = createAction({
   description: 'Extract structured data from one or more known URLs using AI.',
   audience: 'ai',
   outputSchema: extractDataActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs an AI extraction over one or more known URLs against a natural-language prompt and a JSON Schema, returning the typed fields you asked for. Pick this when you need specific structured values from pages whose URLs you already have; use Scrape URL for raw page content, Map Website / Search Web to find URLs first. Runs as a polled job bounded by the timeout; read-only against the sites, so repeating is safe. Note: Firecrawl is deprecating /v2/extract in favor of the agent endpoint.',
     idempotent: true,

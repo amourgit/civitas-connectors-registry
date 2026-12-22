@@ -15,7 +15,7 @@ export const raindropUpdateBookmarkAction = createAction({
   description: 'Updates the fields you set on an existing bookmark.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you set on one bookmark (ID from List Bookmarks): URL, title, excerpt, note, cover, collection, tags or favourite flag. Tags replace the existing list; set Clear Tags to remove them all. Use Update Bookmarks to change many bookmarks at once.',
     idempotent: true,

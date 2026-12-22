@@ -23,7 +23,7 @@ export const createDashboard = createAction({
   displayName: 'Create Dashboard',
   description: 'Create an empty dashboard.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates an empty PostHog dashboard with a name, optional description and pinned flag (pinned shows it in the sidebar, default false). Add charts to it with Create Trends Insight and the returned dashboard id. Each call creates another dashboard, even with the same name. Returns the dashboard id and a link.',
     idempotent: false,
   },

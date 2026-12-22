@@ -15,7 +15,7 @@ export const publishStory = createAction({
   displayName: 'Publish Story',
   description: 'Publish a photo or video story that disappears after 24 hours.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Publishes one photo or video as an Instagram story, which expires after 24 hours. Supply exactly one of Photo URL or Video URL, and the media must be reachable at a public URL. Use Upload Photo or Upload Reel instead for permanent feed posts. Not idempotent — each call publishes a new story.',
     idempotent: false,

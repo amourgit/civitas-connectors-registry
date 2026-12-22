@@ -15,7 +15,7 @@ export const callRecordingCreatedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Call Recording Created',
 	description: 'Triggers when a call recording finishes uploading.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a call recording finishes and its media upload completes in Attio, across all meetings in the workspace. Represents a newly available recording whose transcript can then be fetched.',
 	},
 	props: {},

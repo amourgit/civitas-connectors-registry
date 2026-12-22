@@ -12,7 +12,7 @@ export const messageStatusUpdated = createTrigger({
 	classification: 'READ',
 	displayName: 'Message Status Updated',
 	description: 'Fires when a message you sent is delivered, read, or fails.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires once per delivery-state change of a message the business sent: sent, delivered, read or failed. The payload has the message id to match against your send step, the new status, conversation and pricing details, and the error code and message when delivery failed. Filter by status to react only to failures or read receipts.',
 	},

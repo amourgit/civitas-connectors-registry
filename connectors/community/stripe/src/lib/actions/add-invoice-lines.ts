@@ -15,7 +15,7 @@ export const stripeAddInvoiceLines = createAction({
   displayName: 'Add Invoice Lines (Agent)',
   description: 'Bulk-add line items to a draft invoice.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one or more line items to a draft Stripe invoice in a single call. Each line supplies either a price ID or an ad-hoc amount (smallest currency unit) plus currency, with an optional description and quantity. Use to populate a draft before Finalize Invoice. Not idempotent: each call appends new lines.',
     idempotent: false,

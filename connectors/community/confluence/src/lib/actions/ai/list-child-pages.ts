@@ -13,7 +13,7 @@ export const listChildPagesAction = createAction({
 	description: 'Lists the direct children of a page.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the direct children of a Confluence page: child pages, folders, whiteboards and other content, each with its type. Use List Page Descendants for the whole sub-tree. Pass nextCursor back as Cursor for the next page.',
 		idempotent: true,

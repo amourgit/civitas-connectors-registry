@@ -13,7 +13,7 @@ export const archiveChannelAction = createAction({
   description: 'Archives a public or private channel.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Archives (soft-deletes) a public or private channel: it becomes read-only and hidden, and its messages are kept. Restore Channel reverses it; nothing is permanently deleted. Direct and group messages cannot be archived.',
     idempotent: false,

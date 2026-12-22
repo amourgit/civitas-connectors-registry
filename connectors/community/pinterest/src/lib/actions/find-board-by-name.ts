@@ -13,7 +13,7 @@ export const findBoardByName = createAction({
   displayName: 'Find Board by Name',
   description: "Search for boards by name using Pinterest's search API.",
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       "Searches the authenticated account's boards by a text query and returns matching boards. Use to resolve a board name into a board_id before creating Pins or updating a board. Read-only and idempotent; supports pagination via a bookmark token.",
     idempotent: true,

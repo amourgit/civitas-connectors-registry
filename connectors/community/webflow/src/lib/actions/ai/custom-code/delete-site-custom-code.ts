@@ -13,7 +13,7 @@ export const deleteSiteCustomCodeAction = createAction({
 	description: 'Removes all scripts this app applied to a site.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes every script this app applied to a site. The scripts stay registered on the site and can be applied again with Upsert Site Custom Code; to remove only some scripts, use Upsert Site Custom Code without them. Get the site id from List Sites.',
 		idempotent: false,

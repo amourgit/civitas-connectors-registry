@@ -20,7 +20,7 @@ export const listFields = createAction({
   displayName: 'List Custom Fields',
   description: 'Get every custom field in your account.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every custom field defined on the account, including each field id, key, and label. Use it to discover field keys before setting custom field values on subscribers. Takes no inputs; read-only and idempotent.',
     idempotent: true,
@@ -39,7 +39,7 @@ export const createField = createAction({
   displayName: 'Create Custom Field',
   description: 'Create one custom field per label.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one or more new custom fields from an array of labels (ConvertKit derives each field key from its label). Not idempotent — repeating the call creates duplicate fields, so check List Custom Fields first.',
     idempotent: false,
@@ -78,7 +78,7 @@ export const updateField = createAction({
   displayName: 'Update Custom Field',
   description: 'Rename a custom field.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames an existing custom field, selected by its current label, to a new label. Not idempotent — once the rename succeeds the old label no longer matches, so a retry with the same inputs fails.',
     idempotent: false,
@@ -120,7 +120,7 @@ export const deleteField = createAction({
   displayName: 'Delete Custom Field',
   description: 'Delete a custom field and its stored values.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a custom field by label, removing it and its stored values from all subscribers. Destructive and not retry-safe — a repeat call fails once the field is gone.',
     idempotent: false,

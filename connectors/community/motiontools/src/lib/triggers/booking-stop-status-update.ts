@@ -9,7 +9,7 @@ export const bookingStopStatusUpdate = createTrigger({
   name: 'bookingStopStatusUpdate',
   displayName: 'Booking Stop Status Update',
   description: '',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a booking\'s route changes in MotionTools (the booking.route_changed webhook event), reflecting an update to its stops/route. Each event carries the affected booking and customer ids.',
   },
   props: {

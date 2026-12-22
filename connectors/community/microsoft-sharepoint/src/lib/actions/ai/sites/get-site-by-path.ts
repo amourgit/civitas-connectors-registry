@@ -13,7 +13,7 @@ export const getSiteByPathAction = createAction({
   description: 'Gets a SharePoint site from its hostname and server-relative path.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets a SharePoint site from its URL parts, such as hostname "contoso.sharepoint.com" and path "/sites/marketing", and returns its site ID. Leave the path empty for the root site of that hostname. Use Find Site instead when you only know the site name.',
     idempotent: true,

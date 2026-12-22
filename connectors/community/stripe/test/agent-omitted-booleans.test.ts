@@ -19,7 +19,7 @@ vi.mock('../src/index', () => ({ stripeAuth: { type: 'SECRET_TEXT' } }));
 import { HttpMethod } from '@civitas/connector-common';
 import {
   Action,
-  AppConnectionType,
+  CredentialType,
   createMockActionContext,
   InputProperty,
   InputPropertyMap,
@@ -33,8 +33,8 @@ import { stripeCreateProductAi } from '../src/lib/actions/create-product-ai';
 import { stripeCreatePromotionCode } from '../src/lib/actions/create-promotion-code';
 import { stripeCapturePaymentIntent } from '../src/lib/actions/capture-payment-intent';
 
-const auth: { type: AppConnectionType.SECRET_TEXT; secret_text: string } = {
-  type: AppConnectionType.SECRET_TEXT,
+const auth: { type: CredentialType.SECRET_TEXT; secret_text: string } = {
+  type: CredentialType.SECRET_TEXT,
   secret_text: 'sk_test_dummy',
 };
 

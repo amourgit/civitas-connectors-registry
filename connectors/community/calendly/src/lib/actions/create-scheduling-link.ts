@@ -11,7 +11,7 @@ export const createSchedulingLinkAction = createAction({
   displayName: 'Create Single-Use Scheduling Link',
   description: 'Creates a booking link for an event type that works for one booking.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a single-use Calendly booking link for an active event type: the booking_url expires after one meeting is booked. Use it to send one person a private link; use the event type scheduling_url for a reusable link. Not idempotent: each call creates a new link.',
     idempotent: false,

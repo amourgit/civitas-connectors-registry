@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { retrieveRedditPost } from './lib/actions/retrieve-reddit-post';
 import { getRedditPostDetails } from './lib/actions/get-reddit-post-details';
 import { createRedditPost } from './lib/actions/create-reddit-post';
@@ -9,7 +9,7 @@ import { editRedditPost } from './lib/actions/edit-reddit-post';
 import { editRedditComment } from './lib/actions/edit-reddit-comment';
 import { deleteRedditPost } from './lib/actions/delete-reddit-post';
 import { deleteRedditComment } from './lib/actions/delete-reddit-comment';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { redditAuth } from './lib/auth';
 import { redditCreateComment } from './lib/actions/ai/create-comment';
 import { redditCreatePost } from './lib/actions/ai/create-post';
@@ -60,12 +60,11 @@ import { redditUnsaveContent } from './lib/actions/ai/unsave-content';
 import { redditUnsubscribeSubreddit } from './lib/actions/ai/unsubscribe-subreddit';
 
 
-export const reddit = createPiece({
+export const reddit = createConnector({
   displayName: 'Reddit',
   description: 'Interact with Reddit - fetch and submit posts.',
   logoUrl: 'https://cdn.activepieces.com/pieces/reddit.png',
-  minimumSupportedRelease: '0.88.2',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   authors: ['bhaviksingla1403', 'Talaljaber'],
   auth: redditAuth,
   actions: [

@@ -13,7 +13,7 @@ export const findInvoicesAction = createAction({
   displayName: 'Find Invoices',
   description: 'Find invoices, bills and credit notes by type, status, customer or date.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Odoo invoices, vendor bills and credit notes (account.move) by type, status, payment status, partner (including its contacts), number and invoice/due date ranges, newest first with offset paging. Needs Invoicing. Read-only and idempotent.',
     idempotent: true,

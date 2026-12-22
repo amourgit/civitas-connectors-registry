@@ -12,7 +12,7 @@ export const getReport = createAction({
 	displayName: 'Get Report',
 	description: 'Get the definition of a report: columns, groupings and filters.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Describes a Salesforce report by id without running it: format, report type, detail columns with labels, groupings, saved filters and filter logic. Use it to learn the column API names before passing filters to Run Report Sync or Run Report Async; use List Reports to find the id. Read-only; safe to retry.',
 		idempotent: true,

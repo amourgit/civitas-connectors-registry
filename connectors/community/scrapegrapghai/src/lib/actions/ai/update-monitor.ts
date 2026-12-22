@@ -14,7 +14,7 @@ export const updateMonitorAction = createAction({
 	description: "Updates a monitor's schedule, name, formats, webhook or fetch options.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you set on a monitor: interval, name, formats, webhook URL or fetch options. The watched URL cannot be changed; create a new monitor for a different page.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const mailjetCreateMetasenderAction = createAction({
 	description: 'Registers a metasender shared across API keys.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Registers a sender address or domain (*@domain.com) usable by every API key of the account. Mailjet support must validate it before it can send.',
 		idempotent: false,

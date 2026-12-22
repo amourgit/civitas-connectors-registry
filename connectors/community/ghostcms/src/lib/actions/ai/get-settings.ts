@@ -71,7 +71,7 @@ export const ghostGetSettings = createAction({
   displayName: 'Get Settings',
   description: 'Get the publication settings: branding, SEO, navigation, timezone and membership options.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the publication settings an editor needs: title, description, branding images, accent color, locale and timezone, SEO and social meta, navigation menus, active theme, and membership, portal, comments and email-tracking options. Secrets such as Stripe or Mailgun keys and the site password are never returned. Use Get Site for the Ghost version and URL.',
     idempotent: true,

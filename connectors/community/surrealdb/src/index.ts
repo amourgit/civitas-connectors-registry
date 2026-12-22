@@ -1,16 +1,15 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { surrealdbAiActions } from './lib/actions/ai';
 import { runQueryAction } from './lib/actions/run-query';
 import { surrealdbAuth } from './lib/auth';
 import { surrealdbClient } from './lib/common/client';
 import { newRowTrigger } from './lib/triggers/new-row';
 
-export const surrealdb = createPiece({
+export const surrealdb = createConnector({
   displayName: 'SurrealDB',
   description: "Multi Model Database",
-  minimumSupportedRelease: '0.88.2',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   logoUrl: 'https://cdn.activepieces.com/pieces/surrealdb.jpg',
   authors: ['maarteNNNN'],
   auth: surrealdbAuth,

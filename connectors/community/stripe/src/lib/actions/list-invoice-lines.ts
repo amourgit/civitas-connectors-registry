@@ -16,7 +16,7 @@ export const stripeListInvoiceLines = createAction({
   displayName: 'List Invoice Lines (Agent)',
   description: 'List the line items on an invoice.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Pages through the line items of a single Stripe invoice. Use when you need only the lines; the lines are also returned inline by Get Invoice. Read-only and idempotent.",
     idempotent: true,

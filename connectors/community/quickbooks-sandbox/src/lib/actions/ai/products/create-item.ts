@@ -13,7 +13,7 @@ export const createItemAction = createAction({
 	description: 'Creates a product or service.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an item of type Service, NonInventory or Inventory. Service and NonInventory need an income account id; Inventory needs QuickBooks Plus or Advanced and the income, expense and asset account ids, Track Quantity On Hand = Yes, Quantity On Hand and Inventory Start Date. Account ids come from List Accounts; bundles cannot be created through the API. Not idempotent: each call creates a new item, and names must be unique.',
 		idempotent: false,

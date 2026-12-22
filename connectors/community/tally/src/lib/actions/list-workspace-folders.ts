@@ -11,7 +11,7 @@ export const listWorkspaceFoldersAction = createAction({
 	displayName: 'List Workspace Folders',
 	description: 'List folders inside a workspace',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the folders inside a workspace, including nested folders (via each folder\'s parentId). Use to resolve a folder id before calling Create Form, Rename Folder, or Delete Folder. Requires the workspace to be on a Pro (or higher) plan. Read-only, safe to retry.',
 		idempotent: true,

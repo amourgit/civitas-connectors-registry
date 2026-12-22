@@ -11,7 +11,7 @@ export const listListAccounts = createAction({
   displayName: 'List Accounts in List',
   description: 'List the accounts that are members of one of your lists.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of accounts in one of the connected account\'s lists, with Link-header cursors for further pages (the previous-page cursor comes back as prev_since_id). Read-only and safe to retry.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const updatedIssueStatus = createTrigger({
 	classification: 'READ',
 	displayName: 'Updated Issue Status',
 	description: 'Triggers when an issue moves to another status.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Fires when a Jira Data Center/Server issue moves to another status (for example To Do to In Progress), optionally limited to issues matching a JQL filter. Narrower than Updated Issue: other edits and newly created issues do not fire it. Each event is one issue with its current field data; several moves between two polls give one event. Polling-based; events arrive on the next poll, not instantly.",
 	},

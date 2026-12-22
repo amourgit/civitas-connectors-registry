@@ -16,7 +16,7 @@ export const shopifyAiGetDomain = createAction({
   displayName: 'Get Domain',
   description: 'Get one of the store\'s domains by id, or the primary domain.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one store domain: id, host, URL, whether SSL is on, its default and alternate languages and country, and the Markets web presence it serves (web_presence_id, subfolder suffix and root URLs per language). Leave domain_id empty to get the shop\'s primary domain. To find other domains, use list_web_presences (domain_id on each domain presence). Read-only. No access scope is documented for this query.',
     idempotent: true,

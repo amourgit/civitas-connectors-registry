@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -13,7 +13,7 @@ import { postizAuth, PostizAuth } from '../common/auth';
 import { postizApiCall } from '../common';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof postizAuth>,
+  CredentialValueForAuthProperty<typeof postizAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -69,7 +69,7 @@ export const newPost = createTrigger({
   classification: 'READ',
   displayName: 'New Published Post',
   description: 'Triggers when a post is published in Postiz',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a post transitions to the published state in Postiz, emitting the published post with its id, content, publish date, release URL, and the channel it went out on. Use to react to content going live (e.g. to log, notify, or fetch post analytics). Polls recent posts and emits each newly published one.',
   },
   props: {},

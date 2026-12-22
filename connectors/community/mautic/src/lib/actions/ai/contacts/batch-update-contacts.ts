@@ -14,7 +14,7 @@ export const mauticBatchUpdateContactsAction = createAction({
 	description: 'Updates several Mautic contacts in one request.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates up to 200 contacts in one request. Each record has the contact "id" plus only the fields to change; other fields are left alone. Per-record errors are in the response.',
 		idempotent: true,

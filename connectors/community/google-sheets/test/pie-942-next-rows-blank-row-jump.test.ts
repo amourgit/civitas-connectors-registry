@@ -1,6 +1,6 @@
 import { beforeEach, expect, test, vi } from 'vitest';
 import { HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { engineContext, rowEvents } from './support/engine-context';
 
 vi.mock('../src/lib/triggers/helpers', async (importOriginal) => {
@@ -35,7 +35,7 @@ function fakeSheetsRest() {
 function actionContext({ store, propsValue }: { store: Map<string, unknown>; propsValue: Record<string, unknown> }): EngineContext {
   return engineContext({
     context: {
-      auth: { type: AppConnectionType.OAUTH2, access_token: 'tkn', data: {} },
+      auth: { type: CredentialType.OAUTH2, access_token: 'tkn', data: {} },
       propsValue,
       store: {
         async get<T>(key: string): Promise<T | null> { return store.has(key) ? Reflect.apply(Map.prototype.get, store, [key]) : null; },

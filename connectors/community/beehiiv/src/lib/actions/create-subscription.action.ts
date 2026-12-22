@@ -12,7 +12,7 @@ export const createSubscriptionAction = createAction({
 	displayName: 'Create Subscription',
 	description: 'Creates a new subscription.',
 	audience: 'human',
-	aiMetadata: { description: 'Adds a subscriber (by email) to a beehiiv publication with optional tier, UTM attribution, custom fields and automation enrollment. If the email already exists, beehiiv returns the existing subscription instead of creating a duplicate. Unknown custom field names are returned in warnings. Repeating with Automation IDs can enroll the subscriber again, and with Send Welcome Email = yes can resend the welcome email.', idempotent: false },
+	usageHints: { description: 'Adds a subscriber (by email) to a beehiiv publication with optional tier, UTM attribution, custom fields and automation enrollment. If the email already exists, beehiiv returns the existing subscription instead of creating a duplicate. Unknown custom field names are returned in warnings. Repeating with Automation IDs can enroll the subscriber again, and with Send Welcome Email = yes can resend the welcome email.', idempotent: false },
 	outputSchema: beehiivOutputSchemas.humanCreateOrUpdateSubscription,
 	props: {
 		publicationId: publicationId,

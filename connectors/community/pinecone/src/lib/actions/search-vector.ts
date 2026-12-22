@@ -12,7 +12,7 @@ export const searchVectorAction = createAction({
   displayName: 'Search Vectors',
   description: 'Find the vectors most similar to a vector or a stored vector ID.',
   audience: 'human',
-  aiMetadata: { description: 'Runs a similarity search over a namespace of a Pinecone index, returning the top-K nearest vectors. The query can be supplied either as a raw query vector or as the ID of an existing stored vector to search by, selected via the query method, with an optional metadata filter to narrow matches. Use for semantic retrieval over stored embeddings. Requires the index name and a top-K between 1 and 10000. Idempotent read-only search.', idempotent: true },
+  usageHints: { description: 'Runs a similarity search over a namespace of a Pinecone index, returning the top-K nearest vectors. The query can be supplied either as a raw query vector or as the ID of an existing stored vector to search by, selected via the query method, with an optional metadata filter to narrow matches. Use for semantic retrieval over stored embeddings. Requires the index name and a top-K between 1 and 10000. Idempotent read-only search.', idempotent: true },
   propertyGroups: [
     {
       key: 'index',

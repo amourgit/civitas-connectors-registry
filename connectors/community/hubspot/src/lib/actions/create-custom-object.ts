@@ -19,7 +19,7 @@ export const createCustomObjectAction = createAction({
 	displayName: 'Create Custom Object',
 	description: 'Creates a custom object record in HubSpot.',
 	audience: 'both',
-	aiMetadata: { description: 'Create a new record of a selected HubSpot custom object type from the supplied properties. Each call inserts a new record, so it is not idempotent. Requires choosing the custom object type; use Find Custom Object to locate an existing record.', idempotent: false },
+	usageHints: { description: 'Create a new record of a selected HubSpot custom object type from the supplied properties. Each call inserts a new record, so it is not idempotent. Requires choosing the custom object type; use Find Custom Object to locate an existing record.', idempotent: false },
 	outputSchema: crmObjectOutputSchema,
 	propertyGroups: [
 		{

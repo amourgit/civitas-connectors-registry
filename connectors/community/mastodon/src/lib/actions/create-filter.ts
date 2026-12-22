@@ -30,7 +30,7 @@ export const createFilter = createAction({
   displayName: 'Create Filter',
   description: 'Create a content filter that hides or warns about matching posts.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a content filter for the connected account that warns about, hides or blurs posts matching the given keywords in the chosen contexts, optionally expiring after a duration. Each call creates a new filter; check List Filters first to avoid duplicates. Requires Mastodon 4.0 or later.',
     idempotent: false,

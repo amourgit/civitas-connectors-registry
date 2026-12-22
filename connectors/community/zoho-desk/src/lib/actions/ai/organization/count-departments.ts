@@ -14,7 +14,7 @@ export const zohoDeskCountDepartmentsAction = createAction({
 	description: 'Counts departments.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns the number of departments, optionally only enabled ones.',
 		idempotent: true,
 	},

@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { makeRequest } from './client';
 import { HttpMethod } from '@civitas/connector-common';
 
-export const ziplinAuth = PieceAuth.SecretText({
+export const ziplinAuth = ConnectorAuth.SecretText({
   displayName: 'Zeplin Personal Access Token',
   description: 'Zeplin Personal Access Token',
   required: true,

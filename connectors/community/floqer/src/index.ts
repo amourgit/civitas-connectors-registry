@@ -1,18 +1,17 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { addRowsAction } from './lib/actions/add-rows';
 import { runRowsAction } from './lib/actions/run-rows';
 import { runShortcutAction } from './lib/actions/run-shortcut';
 import { floqerAuth } from './lib/auth';
 import { FLOQER_BASE_URL } from './lib/common/client';
 
-export const floqer = createPiece({
+export const floqer = createConnector({
     displayName: 'Floqer',
     description:
         'Run Floqer shortcuts and push rows into workflow sheets.',
-    minimumSupportedRelease: '0.82.0',
     logoUrl: 'https://cdn.activepieces.com/pieces/floqer.png',
-    categories: [PieceCategory.SALES_AND_CRM],
+    categories: [ConnectorCategory.SALES_AND_CRM],
     auth: floqerAuth,
     authors: ['OdaiAhmed99'],
     actions: [

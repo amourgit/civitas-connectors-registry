@@ -14,7 +14,7 @@ export const mailjetListMetasendersAction = createAction({
 	description: 'Lists metasenders shared across API keys.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists metasenders (sender addresses or domains usable by every API key of the account). Page with Limit and Offset.',
 		idempotent: true,

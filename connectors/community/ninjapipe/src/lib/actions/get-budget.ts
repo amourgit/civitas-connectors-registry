@@ -11,7 +11,7 @@ export const getBudget = createAction({
   displayName: 'Get Budget',
   description: 'Gets one budget by ID.',
   audience: 'both',
-  aiMetadata: { description: 'Fetch a single NinjaPipe budget by ID. Read-only.', idempotent: true },
+  usageHints: { description: 'Fetch a single NinjaPipe budget by ID. Read-only.', idempotent: true },
   outputSchema: ninjapipeSchemas.budget,
   props: {
     budgetId: ninjapipeProps.budgetRequired(),

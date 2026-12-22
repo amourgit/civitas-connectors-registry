@@ -8,7 +8,7 @@ export const rsaSignature = createAction({
   classification: 'READ',
   displayName: 'Generate RSA Signature',
   description: 'Signs text with an RSA private key.',
-  aiMetadata: { description: 'Signs a text payload with an RSA private key in PEM format (PKCS#1 or PKCS#8), hashing with SHA-256, SHA-384 or SHA-512. Pick this for asymmetric request signing where the verifier holds only the public key; use Generate HMAC Signature when both sides share one symmetric secret, and Text to Hash for a plain unkeyed digest. Requires the private key plus its passphrase if the key is encrypted; signing uses deterministic PKCS#1 v1.5 padding, so it is idempotent.', idempotent: true },
+  usageHints: { description: 'Signs a text payload with an RSA private key in PEM format (PKCS#1 or PKCS#8), hashing with SHA-256, SHA-384 or SHA-512. Pick this for asymmetric request signing where the verifier holds only the public key; use Generate HMAC Signature when both sides share one symmetric secret, and Text to Hash for a plain unkeyed digest. Requires the private key plus its passphrase if the key is encrypted; signing uses deterministic PKCS#1 v1.5 padding, so it is idempotent.', idempotent: true },
   outputSchema: rsaSignatureActionOutputSchema,
   propertyGroups: [
     { key: 'key', display: 'section', label: 'Signing key', icon: 'code', props: ['privateKey', 'passphrase'] },

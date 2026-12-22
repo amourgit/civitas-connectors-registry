@@ -11,7 +11,7 @@ export const searchGooglePlay = createAction({
   displayName: 'Search Google Play',
   description: 'Search the Google Play store for apps, games, movies, or books.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search the Google Play store for Android apps, games, movies, or books matching a query. Use to discover Android apps or other Play content; set Store to "apps" (default), "games", "movies", or "books". For iOS apps use Search Apple App Store instead.',
     idempotent: true,

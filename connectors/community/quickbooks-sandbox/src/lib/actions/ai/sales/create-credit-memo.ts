@@ -13,7 +13,7 @@ export const createCreditMemoAction = createAction({
 	description: 'Creates a credit memo for a customer.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a credit memo, a credit a customer can apply to open or future invoices. Needs the customer id (from List Customers) and at least one line; item ids come from List Items. Not idempotent: each call creates a new credit memo.',
 		idempotent: false,

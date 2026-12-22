@@ -1,10 +1,10 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import {
-  PieceAuth,
+  ConnectorAuth,
   Property,
-  createPiece,
+  createConnector,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { postStatus } from './lib/actions/post-status';
 import { createStatus } from './lib/actions/create-status';
 import { scheduleStatus } from './lib/actions/schedule-status';
@@ -109,7 +109,7 @@ const markdownDescription = `
 If a step later fails with a missing-scope error, tick **read** and **write** on the application, save (this creates a new token) and paste the new token here.
 `;
 
-export const mastodonAuth = PieceAuth.CustomAuth({
+export const mastodonAuth = ConnectorAuth.CustomAuth({
   description: markdownDescription,
   props: {
     base_url: Property.ShortText({
@@ -128,13 +128,12 @@ export const mastodonAuth = PieceAuth.CustomAuth({
   required: true,
 });
 
-export const mastodon = createPiece({
+export const mastodon = createConnector({
   displayName: 'Mastodon',
   description: 'Open-source decentralized social network',
 
   logoUrl: 'https://cdn.activepieces.com/pieces/mastodon.png',
-  categories: [PieceCategory.COMMUNICATION],
-  minimumSupportedRelease: '0.88.2',
+  categories: [ConnectorCategory.COMMUNICATION],
   authors: ["denieler","kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
   auth: mastodonAuth,
   actions: [

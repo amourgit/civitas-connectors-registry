@@ -11,7 +11,7 @@ export const asanaCreateProjectTaskAction = createAction({
   displayName: 'Create Project Task',
   description: 'Create a task in an Asana project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new top-level task in a project, with optional description, assignee, due date or due time, start date, followers and tags (by gid or exact name; an unknown tag name fails the call instead of being dropped). Use Create Subtask to add a task under another task. Each call creates a separate task, so retries duplicate.',
     idempotent: false,

@@ -16,7 +16,7 @@ export const shopifyAiUpdateAnalyticsTarget = createAction({
   displayName: 'Update Analytics Target',
   description: 'Change the name, metric, dates, goal value or filters of an analytics target.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes one analytics target and returns it; every field you leave empty keeps its value. Use it to raise or lower a goal (expected_value, greater than 0), rename it, move its period (start_date/end_date as YYYY-MM-DD) or change its metric or ShopifyQL filters (for example shipping_country = \'US\'). Set clear_filters to make it track the whole store again. Shopify keeps targets unique by metric + start_date + end_date + filters and answers TAKEN when the change would collide with another target. Get the target id from list_analytics_targets or create_analytics_target. Repeating the same update leaves the same state. Needs the write_reports access scope.',
     idempotent: true,

@@ -19,7 +19,7 @@ export const uploadFile = createAction({
   displayName: 'Upload File',
   description: 'Uploads a file to the folder you choose.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Uploads file content to a SharePoint document library (drive), placing it under a parent folder path with the file name you specify. Files over 250 MB are uploaded in chunks automatically. Use to push a file (from a prior step or URL) into a site. Idempotent on the target path: uploading the same name to the same folder replaces the existing file rather than creating a duplicate.',
     idempotent: true,
   },

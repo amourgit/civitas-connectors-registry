@@ -13,7 +13,7 @@ export const newDirectMessageTrigger = createTrigger({
   displayName: 'New Direct Message to Admin',
   description: 'Fires when a chosen admin receives a direct message.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once when the chosen admin receives a direct message and returns the chat ID, the sender ID (from the stored message), the receiver ID (the chosen admin) and the message (content, time, attachments), re-read from Heartbeat. Messages the admin sent, and chats that are not between the admin and the sender, are ignored.',
   },
   props: {

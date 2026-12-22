@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { rendexClient } from './client';
 import { rendexInput } from './common';
@@ -21,7 +21,7 @@ async function validateApiKey({ input }: { input: unknown }): Promise<{ valid: t
   }
 }
 
-export const rendexAuth = PieceAuth.SecretText({
+export const rendexAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description:
     'Your Rendex API key (it starts with rdx_). Sign in at rendex.dev, open the dashboard and copy a key under API Keys. The free plan includes 100 renders per month.',

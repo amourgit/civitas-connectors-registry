@@ -11,7 +11,7 @@ export const mergePdfAction = createAction({
     displayName: 'Merge PDF Files',
     description: 'Combine several PDF files into one PDF, in the order you list them.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Merges two or more PDF files into a single new PDF with ConvertAPI, keeping the listed order, and returns it as a stored file. Use Split PDF File to break a PDF apart, or Convert File to merge Word or PowerPoint documents. Each call uses ConvertAPI conversions and creates a new output file.',
         idempotent: false,

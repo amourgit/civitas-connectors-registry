@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { insightlyAuth } from './lib/common/common';
 import { createRecord } from './lib/actions/create-record';
 import { updateRecord } from './lib/actions/update-record';
@@ -9,10 +9,9 @@ import { newRecord } from './lib/triggers/new-record';
 import { updatedRecord } from './lib/triggers/updated-record';
 import { deletedRecord } from './lib/triggers/deleted-record';
 
-export const insightly = createPiece({
+export const insightly = createConnector({
   displayName: 'Insightly',
   auth: insightlyAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/insightly.png',
   authors: ['fortunamide', 'onyedikachi-david'],
   actions: [createRecord, updateRecord, getRecord, deleteRecord, findRecords],

@@ -20,7 +20,7 @@ export const shopifyAiListDiscountRedeemCodes = createAction({
   displayName: 'List Discount Redeem Codes',
   description: 'List the redeem codes of a code discount with their usage counts.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the redeem codes (the strings customers type) of one code discount, with each code\'s id and usage count; the code ids are what delete_discount_redeem_codes takes. Optionally filter with "times_used:<n>" (for example "times_used:0") or plain text matched against the code (for example "SUMMER"); Shopify ignores other field filters such as "code:" and would list every code, so they are rejected. Plain text is matched word by word, not exactly: "APTEST-A" also matches "APTEST-B1". Takes the code discount id (gid://shopify/DiscountCodeNode/… or its plain number); automatic discounts have no codes. Paged: pass end_cursor back as the cursor while has_next_page is true. Needs the read_discounts access scope. Read-only.',
     idempotent: true,

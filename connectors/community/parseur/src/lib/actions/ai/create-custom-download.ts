@@ -14,7 +14,7 @@ export const createCustomDownloadAction = createAction({
   description: 'Creates a custom CSV/Excel download for a mailbox.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a custom download on a Parseur mailbox: a saved CSV and Excel export of the chosen columns. Returns it with its ID and its csv_download and xls_download links. Type PARSER_FIELD needs Table Field ID. Every call creates another download.',
     idempotent: false,

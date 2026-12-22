@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { codaAuth } from './lib/auth';
 import { CODA_BASE_URL, codaApi } from './lib/common/client';
@@ -44,11 +44,10 @@ import { updateRowByIdAction } from './lib/actions/ai/update-row-by-id';
 import { resolveBrowserLinkAction } from './lib/actions/ai/resolve-browser-link';
 import { newRowCreatedTrigger } from './lib/triggers/new-row-created';
 
-export const coda = createPiece({
+export const coda = createConnector({
 	displayName: 'Coda',
 	logoUrl: 'https://cdn.activepieces.com/pieces/coda.png',
-	categories: [PieceCategory.PRODUCTIVITY],
-	minimumSupportedRelease: '0.88.2',
+	categories: [ConnectorCategory.PRODUCTIVITY],
 	auth: codaAuth,
 	authors: ['onyedikachi-david', 'kishanprmr', 'rimjhimyadav', 'Talaljaber'],
 	actions: [

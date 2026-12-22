@@ -1,10 +1,10 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { vi } from 'vitest';
 import { createMockActionContext } from '@civitas/connector-sdk';
 
 export function oauthAuth() {
   return {
-    type: AppConnectionType.OAUTH2 as const,
+    type: CredentialType.OAUTH2 as const,
     access_token: 'tok_test',
     client_id: 'client',
     client_secret: 'secret',
@@ -19,7 +19,7 @@ export function oauthAuth() {
 }
 
 export function apiKeyAuth() {
-  return { type: AppConnectionType.SECRET_TEXT as const, secret_text: ' key_test ' };
+  return { type: CredentialType.SECRET_TEXT as const, secret_text: ' key_test ' };
 }
 
 export function runAction({

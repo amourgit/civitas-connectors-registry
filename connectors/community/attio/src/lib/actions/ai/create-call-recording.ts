@@ -13,7 +13,7 @@ export const attioCreateCallRecordingAction = createAction({
 	description: 'Attaches a call recording and transcript to a meeting.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Attaches a call recording to a meeting from a video URL and/or transcript segments. Always include a transcript. Rate limited to 1 request per second. Not idempotent.',
 		idempotent: false,
 	},

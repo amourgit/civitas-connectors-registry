@@ -13,7 +13,7 @@ export const mauticListAssetsAction = createAction({
 	description: 'Lists Mautic assets.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists assets (downloadable files) with their download counts. Page with Start and Limit; the response has the total count.',
 		idempotent: true,

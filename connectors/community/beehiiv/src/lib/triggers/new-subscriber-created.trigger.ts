@@ -13,7 +13,7 @@ export const newSubscriberCreatedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Subscriber Created',
 	description: 'Triggers when a new subscriber is created (before email confirmation). Also fires for subscribers added through the API, so a flow that creates subscribers from this trigger can loop. Requires a paid beehiiv plan.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires once per new subscription in the selected beehiiv publication (subscription.created event), before any double opt-in confirmation, emitting the subscription record. Subscribers created through the API fire it too. Retried deliveries of the same event are ignored.',
 	},
 	props: {

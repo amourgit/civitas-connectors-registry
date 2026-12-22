@@ -16,7 +16,7 @@ export const wooFindProduct = createAction({
   displayName: 'Find Product',
   description: 'Get a product by its ID',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves a single product from a WooCommerce store by its numeric product ID. Use when an agent already has a product ID and needs the full product record (price, stock, status, etc.). Read-only and idempotent. Requires the exact product ID.',
     idempotent: true,

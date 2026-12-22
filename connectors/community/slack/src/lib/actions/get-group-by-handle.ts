@@ -11,7 +11,7 @@ export const getGroupByHandleAction = createAction({
   displayName: 'Get User Group by Handle',
   description: 'Finds a user group by handle and returns its ID.',
   audience: 'both',
-  aiMetadata: { description: 'Look up a Slack user group (subteam) by its handle and return the group, including its ID for building an <!subteam^ID> mention; read-only and repeatable. Use this for groups, not individuals (use Find User by Handle/ID for people). Matches case-insensitively on the handle and errors if no group has that handle.', idempotent: true },
+  usageHints: { description: 'Look up a Slack user group (subteam) by its handle and return the group, including its ID for building an <!subteam^ID> mention; read-only and repeatable. Use this for groups, not individuals (use Find User by Handle/ID for people). Matches case-insensitively on the handle and errors if no group has that handle.', idempotent: true },
   outputSchema: getGroupByHandleActionOutputSchema,
   props: {
     handle: Property.ShortText({

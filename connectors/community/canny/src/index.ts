@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { cannyAuth } from './lib/auth';
 import { createPostAction } from './lib/actions/create-post';
@@ -12,15 +12,14 @@ import { postStatusChangedTrigger } from './lib/triggers/post-status-changed';
 import { newCommentTrigger } from './lib/triggers/new-comment';
 import { newVoteTrigger } from './lib/triggers/new-vote';
 
-export const canny = createPiece({
+export const canny = createConnector({
   displayName: 'Canny',
   description:
     'Product feedback management platform. Collect, organize, and prioritize feature requests from your users.',
   auth: cannyAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/canny.png',
   authors: ['Harmatta', 'sanket-a11y'],
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   actions: [
     createPostAction,
     retrievePostAction,

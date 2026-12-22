@@ -12,7 +12,7 @@ export const onedriveRestoreItemVersion = createAction({
   audience: 'ai',
   outputSchema: onedriveRestoreItemVersionOutputSchema,
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Restore an earlier version of one file by copying it into a new current version; the file keeps its ID and the replaced content stays in the version history. Get the version ID from List File Versions and provide the file ID (from Search Files and Folders or List Folder Contents) or a path; use Download File Version to inspect a version without restoring it. Each call adds another version, so retries are not no-ops.',
     idempotent: false,

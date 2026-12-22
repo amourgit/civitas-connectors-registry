@@ -12,7 +12,7 @@ export const unsubscribeSubscriberAction = createAction({
   displayName: 'Unsubscribe Subscriber',
   description: 'Marks a subscriber as unsubscribed without deleting them',
   audience: 'human',
-  aiMetadata: { description: 'Marks a subscriber as unsubscribed in a Sender account so they stop receiving campaigns. Use to honor an opt-out or suppress a contact. Identify the subscriber by their Sender subscriber ID. Idempotent: re-running on an already-unsubscribed contact leaves them unsubscribed with no further effect.', idempotent: true },
+  usageHints: { description: 'Marks a subscriber as unsubscribed in a Sender account so they stop receiving campaigns. Use to honor an opt-out or suppress a contact. Identify the subscriber by their Sender subscriber ID. Idempotent: re-running on an already-unsubscribed contact leaves them unsubscribed with no further effect.', idempotent: true },
   props: {
     subscriber: senderProps.subscriber({ required: true }),
     info: Property.MarkDown({

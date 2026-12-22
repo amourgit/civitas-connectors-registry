@@ -10,7 +10,7 @@ export const reviewResume = createAction({
   displayName: 'Review Resume',
   description: 'Review a resume file and get a score with pros, cons and tips.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reviews a publicly accessible resume file (PDF/DOC/DOCX) at an http(s) URL against predefined criteria and returns an overall score (0-100), pros and cons with tips per section (contact, experiences, educations, skills, summary, format) and a suggested summary. Use to judge resume quality without a job description; use Score Resume to compare against a specific job. Each new review costs about 250 MagicalAPI credits. Either supply the resume URL, or pass the Request ID from a prior timed-out run to fetch that result; the call polls up to 60 seconds. Idempotent in effect (no data changes), but every new job spends credits.',
     idempotent: true,

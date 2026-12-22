@@ -13,7 +13,7 @@ export const newScheduledPostTrigger = createTrigger({
   displayName: 'New Scheduled Post',
   description:
     'Triggers once for each post that is newly scheduled in Hootsuite. Posts scheduled more than 4 weeks ahead trigger once they are within 4 weeks of their send time.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per Hootsuite message id when it is first seen in the SCHEDULED state within the next 4 weeks. Fires at scheduling time, not when the post sends; rescheduling or editing an already seen post within the 4-week window does not fire again; a post moved more than 4 weeks out can fire again when it comes back into the window.',
   },
@@ -42,7 +42,7 @@ export const newScheduledPostTrigger = createTrigger({
       .map(hootsuiteMessages.toScheduledOutput);
   },
   async onEnable(context) {
-    if (context.isRepublish === true) {
+    if (context.isResubscribe === true) {
       const existing = await context.store.get<SeenState>(STORE_KEY);
       if (existing) {
         return;

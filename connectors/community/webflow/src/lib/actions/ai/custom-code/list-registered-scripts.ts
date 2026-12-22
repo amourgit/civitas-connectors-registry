@@ -13,7 +13,7 @@ export const listRegisteredScriptsAction = createAction({
 	description: 'Lists the scripts registered to a site.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists the scripts registered to a site (up to 800), with each script's id, version, display name and hosted location. Registered scripts are not live until applied with Upsert Site Custom Code or Upsert Page Custom Code. Get the site id from List Sites.",
 		idempotent: true,

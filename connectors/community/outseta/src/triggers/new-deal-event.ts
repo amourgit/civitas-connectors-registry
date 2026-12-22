@@ -9,7 +9,7 @@ export const newDealEventTrigger = createTrigger({
   displayName: 'New Deal Event',
   description: 'Triggers on deal-scoped events (lifecycle, contact/account association).',
   type: TriggerStrategy.WEBHOOK,
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires on any deal-scoped Outseta event (lifecycle, contact/account association). Each webhook delivers one Deal object; the specific event\'s details are nested in its ActivityEventData.',
   },

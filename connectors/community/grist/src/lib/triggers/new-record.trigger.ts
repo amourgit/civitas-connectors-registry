@@ -17,7 +17,7 @@ export const gristNewRecordTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Record',
   description: 'Fires when a new record is added to a table.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new record is added to the configured Grist document and table, via a Grist webhook on the add event. Each fired event represents a newly created row in that table; an optional readiness column can gate when a row is considered ready.',
   },
   propertyGroups: [

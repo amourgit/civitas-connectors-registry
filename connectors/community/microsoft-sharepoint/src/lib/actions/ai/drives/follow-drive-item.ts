@@ -14,7 +14,7 @@ export const followDriveItemAction = createAction({
   description: 'Follows a file or folder for the signed-in user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Adds a file or folder to the signed-in user's followed items, shown by List Followed Files. Needs the user's OneDrive to be provisioned; Unfollow Drive Item reverses it.",
     idempotent: true,

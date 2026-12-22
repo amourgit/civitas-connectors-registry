@@ -1,6 +1,6 @@
 import { createHash, createSign } from 'node:crypto';
 
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 import type {
 	GoogleDocumentAiAuthValue,
@@ -90,7 +90,7 @@ async function resolveAuth({
 	if (!auth) {
 		throw new Error('A Google Document AI connection is required.');
 	}
-	if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+	if (auth.type === CredentialType.CUSTOM_AUTH) {
 		return await resolveServiceAccount({ props: auth.props });
 	}
 	if (!auth.access_token) {
@@ -145,7 +145,7 @@ function normalizeProjectId(value: string | undefined): string {
 
 function connectionLocation(auth: GoogleDocumentAiAuthValue | undefined): string | undefined {
 	if (!auth) return undefined;
-	if (auth.type === AppConnectionType.CUSTOM_AUTH) return auth.props.location;
+	if (auth.type === CredentialType.CUSTOM_AUTH) return auth.props.location;
 	return stringProp({ props: auth.props, key: 'location' });
 }
 

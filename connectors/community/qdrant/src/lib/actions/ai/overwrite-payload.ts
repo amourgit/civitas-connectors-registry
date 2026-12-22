@@ -14,7 +14,7 @@ export const overwritePayloadAction = createAction({
 	description: 'Replaces the whole payload of points.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Replace the entire payload of the points selected by exactly one of Point IDs or Filter; keys not in the new payload are removed. Use Set Payload to change only some keys.',
 		idempotent: true,

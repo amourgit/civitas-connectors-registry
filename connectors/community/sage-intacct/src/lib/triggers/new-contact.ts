@@ -12,7 +12,7 @@ export const newContactTrigger = createTrigger({
   description:
     'Triggers when a contact is created in Sage Intacct, including the default contacts Sage Intacct creates automatically with new customers and vendors.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per contact created in Sage Intacct after the trigger is enabled, polling on the contact record number because the contact API carries no timestamps; existing contacts are not replayed. It also fires for the default contacts Sage Intacct auto-creates with new customers and vendors. The payload is the contact: key, contact name (its ID), print_as, first and last name, company, email, phone, mobile, status and mailing address.',
   },
@@ -42,7 +42,7 @@ export const newContactTrigger = createTrigger({
       auth: context.auth,
       store: context.store,
       storeKey: STORE_KEY,
-      isRepublish: context.isRepublish,
+      isResubscribe: context.isResubscribe,
       object: sageIntacctRecords.CONTACT_OBJECT,
     });
   },

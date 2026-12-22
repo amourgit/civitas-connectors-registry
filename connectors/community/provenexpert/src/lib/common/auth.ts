@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from "@civitas/connector-sdk";
+import { ConnectorAuth, Property } from "@civitas/connector-sdk";
 import { provenExpertCommon } from ".";
 
-export const provenExpertAuth = PieceAuth.CustomAuth({
+export const provenExpertAuth = ConnectorAuth.CustomAuth({
   description: `Connect your ProvenExpert account to access reviews, surveys, and invitations.
 
 **How to get your API credentials:**
@@ -16,7 +16,7 @@ export const provenExpertAuth = PieceAuth.CustomAuth({
       description: 'Your ProvenExpert Username.',
       required: true,
     }),
-    api_key: PieceAuth.SecretText({
+    api_key: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Your ProvenExpert API Key.',
       required: true,

@@ -1,4 +1,4 @@
-import { createPiece, OAuth2PropertyValue } from "@civitas/connector-sdk";
+import { createConnector, OAuth2PropertyValue } from "@civitas/connector-sdk";
 import { vimeoAuth } from "./lib/auth";
 import { uploadVideo } from './lib/actions/upload-video';
 import { deleteVideo } from './lib/actions/delete-video';
@@ -8,15 +8,14 @@ import { newVideoLiked } from './lib/triggers/new-video-liked';
 import { newVideoBySearch } from './lib/triggers/new-video-by-search';
 import { newVideoOfMine } from './lib/triggers/new-video-of-mine';
 import { newVideoByUser } from './lib/triggers/new-video-by-user';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from "@civitas/connector-common";
 
-export const vimeo = createPiece({
+export const vimeo = createConnector({
   displayName: "Vimeo",
   auth: vimeoAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/vimeo.png",
-  categories: [PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.CONTENT_AND_FILES],
   authors: ['privatestefans','sanket-a11y'],
   actions: [
     uploadVideo,

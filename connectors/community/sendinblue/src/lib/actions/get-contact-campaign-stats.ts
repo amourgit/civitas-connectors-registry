@@ -12,7 +12,7 @@ export const getContactCampaignStats = createAction({
 	displayName: 'Get Contact Campaign Stats',
 	description: `Get a contact's engagement statistics (opens, clicks, deliveries, and more) across campaigns.`,
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			`Fetches a Brevo contact's campaign engagement statistics, such as opened, clicked, delivered, and unsubscribed events, optionally restricted to a date range. Start Date and End Date must both be supplied or both omitted, and Brevo caps the range at 90 days. Read-only and idempotent, though results can change over time as new engagement events occur.`,
 		idempotent: true,

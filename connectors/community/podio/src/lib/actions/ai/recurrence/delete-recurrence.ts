@@ -11,7 +11,7 @@ export const deleteRecurrenceAction = createAction({
   description: 'Stops an object, such as a task, from repeating.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently removes the repeat schedule from one Podio object, such as a task; the object itself is kept. Use Create or Update Recurrence to set a schedule again.',
     idempotent: false,

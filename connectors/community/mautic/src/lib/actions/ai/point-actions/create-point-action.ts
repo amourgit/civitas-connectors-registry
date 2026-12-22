@@ -13,7 +13,7 @@ export const mauticCreatePointActionAction = createAction({
 	description: 'Creates a Mautic point action.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a point action. Name, Type and Points are required. Mautic ignores Properties on create, so set them afterwards with Update Point Action.',
 		idempotent: false,

@@ -11,7 +11,7 @@ export const listBasesAction = createAction({
 	displayName: 'List Bases',
 	description: 'Returns the bases within the given workspace (or the instance, on self-hosted).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists bases (projects), used to resolve a Base ID before listing its tables. Pass a workspace ID from List Workspaces, or leave it unset on self-hosted instances. Idempotent read-only query.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const listPagesAction = createAction({
 	description: 'Lists the Facebook Pages the connected user manages.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every Facebook Page the connected user manages, with its id, name, category and the tasks the user may perform on it. Use it to find the Page ID that List Lead Forms and Create Lead Form need.',
 		idempotent: true,

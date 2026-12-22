@@ -11,7 +11,7 @@ export const getRowByKeyAction = createAction({
   displayName: 'Get Row by Key',
   description: 'Get one row of a table where a key column equals a value.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the row whose key column equals the given value as {found, row}; found is false and row null when nothing matches. Fails if more than one row matches, since the column is then not a unique key; use Find Rows for that. Safe to retry.',
     idempotent: true,

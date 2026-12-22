@@ -15,7 +15,7 @@ export const createPersonAi = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: folkOutputSchemas.person,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a person in Folk with any of: name, job title, description, birthday, gender, emails, phones, URLs, addresses, company links (by ID or by name, which creates the company if missing), groups and group custom field values. Give at least a name or an email. Folk does not de-duplicate: search with Search People first. Pass an Idempotency Key to make a retry return the first result instead of a duplicate. Returns the created person with its ID.',
     idempotent: false,

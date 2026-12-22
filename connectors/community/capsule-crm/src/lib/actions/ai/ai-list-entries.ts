@@ -10,7 +10,7 @@ export const aiListEntries = createAction({
   displayName: 'List History',
   description: 'Lists notes, emails and other history entries of a record.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the history entries (notes, emails, completed tasks) of one Capsule CRM party, opportunity or project, one page at a time (max 50 per page). Read-only.',
     idempotent: true,
   },

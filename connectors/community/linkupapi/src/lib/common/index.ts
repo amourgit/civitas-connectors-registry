@@ -1,11 +1,11 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod, QueryParams } from '@civitas/connector-common';
 
 export const LINKUPAPI_BASE_URL = 'https://api.linkupapi.com/v2';
 
 // ─── Authentication ──────────────────────────────────────────────────────────
 
-export const linkupAuth = PieceAuth.SecretText({
+export const linkupAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: 'Your LinkupAPI key, sent as the `x-api-key` header. Get it from https://app.linkupapi.com',

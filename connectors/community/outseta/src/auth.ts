@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { OutsetaClient } from './common/client';
 
-export const outsetaAuth = PieceAuth.CustomAuth({
+export const outsetaAuth = ConnectorAuth.CustomAuth({
   displayName: 'Outseta Admin API',
   description: `Connect Activepieces to your Outseta account using the Admin API.
 

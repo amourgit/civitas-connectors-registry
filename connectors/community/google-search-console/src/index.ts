@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { addSite } from './lib/actions/add-a-site';
 import { gscCustomApiCall } from './lib/actions/custom-api-call';
 import { deleteSiteBySiteUrl } from './lib/actions/ai/delete-site-by-site-url';
@@ -18,13 +18,12 @@ import { submitSitemap } from './lib/actions/submit-a-sitemap';
 import { urlInspection } from './lib/actions/url-inspection';
 import { googleSearchConsoleAuth } from './lib/auth';
 
-export const googleSearchConsolePiece = createPiece({
+export const googleSearchConsolePiece = createConnector({
   displayName: 'Google Search Console',
   description: "Monitor your site's Google Search traffic, sitemaps and index status.",
-  minimumSupportedRelease: '0.88.2',
   auth: googleSearchConsoleAuth,
   logoUrl: 'https://cdn.activepieces.com/pieces/google-search-console.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ['Gushkool', 'kishanprmr', 'itsishant', 'sanket-a11y'],
   triggers: [],
   actions: [

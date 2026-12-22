@@ -13,7 +13,7 @@ export const findPost = createAction({
   description: 'Get detailed information about a specific post',
   audience: 'both',
   outputSchema: findPostOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves a single Bluesky post with its content, author, and engagement counts (likes, reposts, replies, quotes), given a bsky.app post URL or AT-URI (handle or DID form). Use to look up the current state or metadata of a known post; use Get Posts to fetch several at once. Read-only and idempotent.',
     idempotent: true,

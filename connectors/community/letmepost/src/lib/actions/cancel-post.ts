@@ -11,7 +11,7 @@ export const cancelPost = createAction({
   displayName: 'Cancel a Scheduled Post',
   description: 'Cancel a queued scheduled post before it publishes',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Cancels one queued scheduled post by its letmepost post id so it never publishes; the post moves to status canceled. Only works while the post is still queued and its time has not passed; otherwise letmepost answers 409 with rule post.status or post.scheduledAt.window. To move a post to another time use Reschedule a Post instead. Cannot be undone, and a second call on the same post fails.',
     idempotent: false,

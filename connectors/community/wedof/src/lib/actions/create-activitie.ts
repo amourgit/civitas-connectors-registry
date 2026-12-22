@@ -11,7 +11,7 @@ export const createActivitie = createAction({
   displayName: "Créer une activité",
   description: "Crée une activité sur un dossier de formation, de certification ou une proposition.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new activity (task) on a Wedof file, identified by the file type (certification folder, registration/training folder, or commercial proposal) and its externalId. Each call appends a fresh activity, so it is not idempotent and repeated calls create duplicates. Requires a title, owner email, and start date.',
     idempotent: false,

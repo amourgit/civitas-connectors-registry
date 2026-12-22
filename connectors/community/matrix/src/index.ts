@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { sendMessage } from './lib/actions/send-message';
 import { banUser } from './lib/actions/ai/ban-user';
 import { createRoom } from './lib/actions/ai/create-room';
@@ -25,12 +25,11 @@ import { unbanUser } from './lib/actions/ai/unban-user';
 import { matrixAuth } from './lib/auth';
 import { matrixCustomApiCall } from './lib/actions/custom-api-call';
 
-export const matrix = createPiece({
+export const matrix = createConnector({
   displayName: 'Matrix',
   description: 'Open standard for interoperable, decentralized, real-time communication',
   logoUrl: 'https://cdn.activepieces.com/pieces/matrix.png',
-  categories: [PieceCategory.COMMUNICATION],
-  minimumSupportedRelease: '0.88.2',
+  categories: [ConnectorCategory.COMMUNICATION],
   authors: ['MyWay', 'kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud'],
   auth: matrixAuth,
   actions: [

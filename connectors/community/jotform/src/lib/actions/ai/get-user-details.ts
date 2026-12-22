@@ -12,7 +12,7 @@ export const getUserDetails = createAction({
   displayName: 'Get User Details',
   description: "Get the connected account's account info.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the connected Jotform account's profile info: username, email, name, account type, time zone and avatar URL.",
     idempotent: true,

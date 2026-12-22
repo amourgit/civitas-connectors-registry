@@ -10,7 +10,7 @@ export default createAction({
   displayName: 'Add Items to Library',
   description: 'Saves tracks, albums, shows, episodes or audiobooks, or follows users and playlists.',
   audience: 'both',
-  aiMetadata: { description: 'Saves tracks, albums, episodes, shows or audiobooks to the connected Spotify library, and follows users or playlists, by their Spotify URIs or open.spotify.com links (sent in batches of 40). Artist URIs are rejected because the library endpoints do not accept them. Use to bookmark or follow content for the authenticated account. Idempotent: re-adding an already-saved item leaves the library unchanged.', idempotent: true },
+  usageHints: { description: 'Saves tracks, albums, episodes, shows or audiobooks to the connected Spotify library, and follows users or playlists, by their Spotify URIs or open.spotify.com links (sent in batches of 40). Artist URIs are rejected because the library endpoints do not accept them. Use to bookmark or follow content for the authenticated account. Idempotent: re-adding an already-saved item leaves the library unchanged.', idempotent: true },
   outputSchema: spotifyOutputSchemas['libraryWrite'],
   props: {
     items: Property.Array({

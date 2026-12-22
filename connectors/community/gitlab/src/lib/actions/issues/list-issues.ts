@@ -18,7 +18,7 @@ export const listIssuesAction = createAction({
   description: 'Lists or searches the issues of a project, one page at a time.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists issues in a GitLab project with optional filters (state, labels, text search, assignee, author, milestone, updated after). Returns one page plus nextPage/hasMore; call again with nextPage to continue. Use to find an issue IID before Get Issue or Update Issue.',
     idempotent: true,

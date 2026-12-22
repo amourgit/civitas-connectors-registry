@@ -10,7 +10,7 @@ export const getClickupTaskComments = createAction({
   classification: 'SEARCH',
   description: 'Get every comment on a ClickUp task.',
   audience: 'human',
-  aiMetadata: { description: 'Read-only: retrieve the existing comments on a ClickUp task by its task ID. Use to review discussion or activity on a known task; does not create or modify anything. Safe to call repeatedly.', idempotent: true },
+  usageHints: { description: 'Read-only: retrieve the existing comments on a ClickUp task by its task ID. Use to review discussion or activity on a known task; does not create or modify anything. Safe to call repeatedly.', idempotent: true },
   displayName: 'Get Task Comments',
   props: {
     task_id: Property.ShortText({

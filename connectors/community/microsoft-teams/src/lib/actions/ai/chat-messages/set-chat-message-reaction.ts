@@ -13,7 +13,7 @@ export const setChatMessageReaction = createAction({
   description: "Adds the signed-in user's reaction to a chat message.",
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Adds the signed-in user's emoji reaction to a chat message; remove it with Unset Chat Message Reaction. Chat IDs come from List Chats; message IDs from List Chat Messages or Post Chat Message.",
     idempotent: true,

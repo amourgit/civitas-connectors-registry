@@ -11,7 +11,7 @@ export const lookupAdvertisement = createAction({
   description:
     'Look up detailed advertisement information by advertisement search ID',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch the full detail of one advertisement given an advertisement_search_id (obtained from Search Advertisements). Read-only and repeatable. Use after Search Advertisements to expand a single ad result.',
     idempotent: true,

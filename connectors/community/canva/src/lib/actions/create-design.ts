@@ -11,7 +11,7 @@ export const createDesign = createAction({
   displayName: 'Create Design',
   description: 'Create a new Canva design from a preset type or custom size. Blank designs are deleted by Canva if not edited within 7 days.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Canva design from a preset type or custom pixel size. Human step; agents use canva_create_design. Not idempotent: each run creates another design.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const listFollowing = createAction({
   displayName: 'List Following',
   description: 'List the accounts the connected account follows.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the accounts the connected account follows, returning each username with its follower count. Use it to check whether the account already follows someone; use List Followers for the other direction and List Followed Boards for boards rather than people. Pages through an opaque bookmark cursor. Read-only and idempotent.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const updatePostAction = createAction({
   displayName: 'Update Post',
   description: 'Replaces the content of a Discourse post.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replace the full Markdown content of a Discourse post by numeric post ID, with an optional edit reason shown in the revision history. To change a topic title or category use Update Topic. Sets the content to the given text, so retries leave the same result.',
     idempotent: true,

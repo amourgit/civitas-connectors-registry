@@ -15,7 +15,7 @@ export const updatePersonAi = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: folkOutputSchemas.person,
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a Folk person by ID (per_...). Only fields you give change; omitted fields stay as they are. Lists (emails, phones, URLs, addresses, companies, groups) replace the whole current list, so read the person first with Get Person and include values to keep. An empty list keeps the current values. To empty a field or remove all groups, name it in Clear Fields; leaving a group deletes its custom field values. Custom Field Values update only the named fields; their groups are added while the person keeps existing groups. Returns the updated person.',
     idempotent: false,

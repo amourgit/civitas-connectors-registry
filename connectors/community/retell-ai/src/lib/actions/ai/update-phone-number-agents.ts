@@ -13,7 +13,7 @@ export const updatePhoneNumberAgentsAction = createAction({
   displayName: 'Update Phone Number Agents',
   description: 'Changes the agents or nickname of a phone number.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Binds a voice agent for inbound and/or outbound calls on one existing Retell number, or renames it; only fields you set change, and an agent you set replaces all agents on that side. Safe to retry with the same values.',
     idempotent: true,

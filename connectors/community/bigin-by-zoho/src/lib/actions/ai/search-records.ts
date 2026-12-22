@@ -31,7 +31,7 @@ export const biginSearchRecordsAi = createAction({
   description: 'Search records in a Bigin module.',
   audience: 'ai',
   outputSchema: biginOutputSchemas.aiSearchPage,
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches one Bigin module and returns matching records with their ids. Modes: email or phone lookup, free-text word search, a single field equals/starts-with match (special characters are escaped for you), or a raw Bigin criteria expression such as ((Last_Name:equals:Smith)and(Email:starts_with:j)). Returns an empty records list when nothing matches. Read-only and idempotent.',
     idempotent: true,

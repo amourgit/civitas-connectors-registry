@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { HumeClient, Hume } from 'hume';
 import { humeAiAuth } from '../common/auth';
 
@@ -10,7 +10,7 @@ export const newVoiceTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Voice',
   description: 'Fires when a custom voice is saved to your Hume account.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new custom voice appears in the connected Hume AI account, polling the custom voice list on an interval. Each emitted event represents one newly detected custom voice.',
   },
   props: {},
@@ -23,7 +23,7 @@ export const newVoiceTrigger = createTrigger({
   },
   async onEnable(context) {
     const existing = await context.store.get<string[]>(KNOWN_VOICE_IDS_KEY);
-    if (context.isRepublish && existing !== null && existing !== undefined) {
+    if (context.isResubscribe && existing !== null && existing !== undefined) {
       return;
     }
     const voices = await listCustomVoices({ auth: context.auth });
@@ -49,7 +49,7 @@ export const newVoiceTrigger = createTrigger({
   },
 });
 
-async function listCustomVoices({ auth }: { auth: AppConnectionValueForAuthProperty<typeof humeAiAuth> }): Promise<Hume.tts.ReturnVoice[]> {
+async function listCustomVoices({ auth }: { auth: CredentialValueForAuthProperty<typeof humeAiAuth> }): Promise<Hume.tts.ReturnVoice[]> {
   const client = new HumeClient({
     apiKey: auth.secret_text,
   });

@@ -12,7 +12,7 @@ export const googleContactsGetContactGroupAction = createAction({
   displayName: 'Get Contact Group',
   description: 'Read one contact group, optionally with its member resource names.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Google Contacts group by its opaque resourceName (contactGroups/{id}) and returns its name, type, member count and, when Max Members is above zero, the resource names of its members. Resolve the resourceName with List Contact Groups; use Batch Get Contact Groups for several groups. Read-only and safe to retry.',
     idempotent: true,

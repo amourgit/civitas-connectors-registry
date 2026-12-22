@@ -10,7 +10,7 @@ export const deleteChatMessage = createAction({
   description: 'Delete one message from a channel\'s chat.',
   classification: 'DESTRUCTIVE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete a single chat message by message_id in a Twitch channel (default: the connected account). Requires moderator:manage:chat_messages; the connected account acts as the moderator and must have moderator rights. The message must be under 6 hours old and not from the broadcaster or a moderator. To remove all messages use Clear Chat. Returns success, broadcaster_id and message_id. A repeat call fails with 404 once the message is gone. This action is irreversible: confirm with the user before calling it.',
     idempotent: false,

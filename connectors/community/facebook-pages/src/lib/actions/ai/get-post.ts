@@ -14,7 +14,7 @@ export const getPostAction = createAction({
   displayName: 'Get Post',
   description: 'Gets one post from a Facebook Page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get one Facebook Page post by its PageID_PostID: message, created and updated time, permalink, main picture, publish status, scheduled time and attachments. Use Get Post Reactions for reaction counts. Use Fields to request other Graph API post fields. Read-only.',
     idempotent: true,

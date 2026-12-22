@@ -13,7 +13,7 @@ export const zohoDeskGetArticleAction = createAction({
 	description: 'Gets a knowledge-base article with its content.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one knowledge-base article by ID (from Search Articles or Get Suggested Articles), including its full answer content, status, tags and public URL.',
 		idempotent: true,

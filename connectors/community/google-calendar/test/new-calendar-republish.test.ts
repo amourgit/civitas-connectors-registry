@@ -25,8 +25,8 @@ describe('newCalendar republish', () => {
     expect(data.get('calendars_with_hidden')).toEqual(['work', 'personal']);
 
     calendarsInAccount.push(calendar('travel'));
-    await newCalendar.onDisable(hookContext({ store, isRepublish: true }));
-    await newCalendar.onEnable(hookContext({ store, isRepublish: true }));
+    await newCalendar.onDisable(hookContext({ store, isResubscribe: true }));
+    await newCalendar.onEnable(hookContext({ store, isResubscribe: true }));
     expect(data.get('calendars_with_hidden')).toEqual(['work', 'personal']);
 
     const emitted = await newCalendar.run(hookContext({ store }));
@@ -50,10 +50,10 @@ function calendar(id: string): { id: string; summary: string; accessRole: string
   return { id, summary: id, accessRole: 'owner', primary: false };
 }
 
-function hookContext({ store, isRepublish }: { store: Store; isRepublish?: boolean }): Parameters<typeof newCalendar.run>[0] {
+function hookContext({ store, isResubscribe }: { store: Store; isResubscribe?: boolean }): Parameters<typeof newCalendar.run>[0] {
   return {
     store,
-    isRepublish,
+    isResubscribe,
     auth: {},
     propsValue: { access_role_filter: undefined, calendar_name_filter: undefined, exclude_shared: false },
     files: {},

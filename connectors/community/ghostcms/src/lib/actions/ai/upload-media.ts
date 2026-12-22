@@ -23,7 +23,7 @@ export const ghostUploadMedia = createAction({
   displayName: 'Upload Media',
   description: 'Upload a video or audio file to Ghost and get its URL.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads an MP4, WebM, OGV, MP3, WAV, OGG or M4A file to the Ghost media library and returns its public URL, to embed in post HTML as a video or audio card. Use Upload Image for pictures and Upload File for any other download. Each call stores a new file.',
     idempotent: false,

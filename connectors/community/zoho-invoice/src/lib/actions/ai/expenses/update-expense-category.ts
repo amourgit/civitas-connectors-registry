@@ -14,7 +14,7 @@ export const updateExpenseCategoryAction = createAction({
 	description: "Changes an expense category's name or description.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Changes an expense category's name or description. Fields left empty keep their current value. Use List Expense Categories to find the ID.",
 		idempotent: true,

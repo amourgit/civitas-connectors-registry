@@ -11,7 +11,7 @@ export const createThemeAction = createAction({
   displayName: 'Create Theme',
   description: 'Creates a custom theme.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a private Typeform theme with a name, font, the four colors (question, answer, button, background, as hex like #3D3D3D) and alignment and font size for questions and screens. Alignment defaults to left and font size to medium. Apply it to a form with Update Form. Each call creates another theme.',
     idempotent: false,

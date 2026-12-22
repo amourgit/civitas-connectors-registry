@@ -11,7 +11,7 @@ export const getLocation = createAction({
   displayName: 'Get Location',
   description: 'Gets the details of a business location.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Google Business Profile location: title, store code, address, phone numbers, website, regular and special hours, categories, labels, description and metadata (placeId, Maps URL). Use to read the current listing before editing it. Read-only and safe to repeat.',
     idempotent: true,

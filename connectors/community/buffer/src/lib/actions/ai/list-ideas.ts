@@ -12,7 +12,7 @@ export const listIdeas = createAction({
   displayName: 'List Ideas',
   description: 'List the saved ideas in a Buffer organization.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists saved ideas (content concepts not yet tied to a channel) in one Buffer organization, with title, text, media, tags, target services, target date and board column. Filter by Group IDs from List Idea Groups, by grouped/ungrouped, or by Tag IDs. Returns one page; when hasNextPage is true, call again with nextCursor and the same filters. createdAt and updatedAt are Unix seconds. Read-only.',
     idempotent: true,

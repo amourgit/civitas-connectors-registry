@@ -10,7 +10,7 @@ export const getRenderResultAction = createAction({
   displayName: 'Get Render Result',
   description: 'Download a document that Carbone already rendered, using its render ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Downloads a previously generated Carbone document by its render ID (for example the renderId Carbone posted to a webhook after an asynchronous render) and returns it as a file. Carbone keeps a render for 1 hour and lets it be downloaded only once, so a second call with the same render ID fails. Not idempotent for that reason.',
     idempotent: false,
   },

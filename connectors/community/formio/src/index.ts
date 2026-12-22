@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { formioAuth } from './lib/auth';
 import { createSubmission } from './lib/actions/create-submission';
 import { deleteSubmission } from './lib/actions/delete-submission';
@@ -12,14 +12,13 @@ import { formioCommon } from './lib/common/client';
 import { newSubmission } from './lib/triggers/new-submission';
 import { updatedSubmission } from './lib/triggers/updated-submission';
 
-export const formio = createPiece({
+export const formio = createConnector({
   displayName: 'Form.io',
   description:
     'Build and manage forms and their submissions on Form.io, hosted or self-hosted',
   auth: formioAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/formio.png',
-  categories: [PieceCategory.FORMS_AND_SURVEYS],
+  categories: [ConnectorCategory.FORMS_AND_SURVEYS],
   authors: ['odaithalji'],
   actions: [
     createSubmission,

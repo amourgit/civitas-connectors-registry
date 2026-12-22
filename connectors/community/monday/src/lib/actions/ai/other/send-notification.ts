@@ -10,7 +10,7 @@ export const sendNotificationAction = createAction({
   displayName: 'Send Notification',
   description: 'Sends a bell notification to a monday.com user.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Send a bell notification (and possibly an email, per the recipient\'s preferences) to one monday.com user, linked to an item or board (target type Project) or to an update or reply (target type Post). Use to alert a specific person; to comment on an item for everyone use Post Item Update. monday.com returns no notification ID. Each call sends another notification.',
     idempotent: false,

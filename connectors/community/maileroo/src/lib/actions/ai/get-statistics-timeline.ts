@@ -13,7 +13,7 @@ export const mailerooGetStatisticsTimeline = createAction({
   description: 'Gets daily sending statistics for the last month.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one entry per day for the last month with delivered, bounced, opens, clicks and suppressions plus per-country open and click data. Use maileroo_get_statistics_summary for monthly totals only. Requires an Account Key connection.',
     idempotent: true,
   },

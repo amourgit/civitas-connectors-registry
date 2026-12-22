@@ -13,7 +13,7 @@ export const mauticGetCampaignEventAction = createAction({
 	description: 'Gets one Mautic event by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets a single campaign event by id, with its type, trigger settings and properties.',
 		idempotent: true,

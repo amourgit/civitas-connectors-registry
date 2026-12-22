@@ -13,7 +13,7 @@ export const listBlogPostsAction = createAction({
 	description: 'Lists blog posts, optionally filtered by space, title or status.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists Confluence blog posts one page of results at a time, filtered by space ID, exact title and status. Use Search Content for full-text queries. Pass nextCursor back as Cursor, with the same filters, to get the next page.',
 		idempotent: true,

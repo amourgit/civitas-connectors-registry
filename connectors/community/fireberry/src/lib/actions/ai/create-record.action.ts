@@ -11,7 +11,7 @@ export const aiCreateRecordAction = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: fireberryOutputSchemas['createRecord'],
-  aiMetadata: {
+  usageHints: {
     description: 'Creates one record of a Fireberry object type. fields is a JSON object keyed by field system names from List Object Fields, e.g. {"accountname": "Acme", "emailaddress1": "info@acme.com"}. Picklist fields take the value from List Picklist Values; lookup fields take the related record id. Returns the new record id and the created record. Not idempotent: every call inserts another record, so search first if a duplicate would be a problem.',
     idempotent: false,
   },

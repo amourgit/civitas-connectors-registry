@@ -10,7 +10,7 @@ export const unarchiveChannelAction = createAction({
   displayName: 'Unarchive Channel',
   description: 'Reopens an archived channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reopen an archived channel, the counterpart to Archive Channel. Not idempotent: unarchiving a channel that is not archived returns a "not_archived" error rather than a silent no-op, so do not retry blindly. Uses the authorizing user\'s token (Slack only allows a member/admin to unarchive, not a bot token).',
     idempotent: false,

@@ -22,8 +22,8 @@ describe('youtubeNewVideoTrigger republish', () => {
     await youtubeNewVideoTrigger.onEnable(hookContext({ store }));
 
     feedVideos.push('yt:video:first');
-    await youtubeNewVideoTrigger.onDisable(hookContext({ store, isRepublish: true }));
-    await youtubeNewVideoTrigger.onEnable(hookContext({ store, isRepublish: true }));
+    await youtubeNewVideoTrigger.onDisable(hookContext({ store, isResubscribe: true }));
+    await youtubeNewVideoTrigger.onEnable(hookContext({ store, isResubscribe: true }));
 
     const emitted = await youtubeNewVideoTrigger.run(hookContext({ store }));
     expect(emitted).toHaveLength(1);
@@ -45,10 +45,10 @@ function atomFeed(videoIds: string[]): string {
   return `<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>channel</title><id>yt:channel:UC123</id>${entries}</feed>`;
 }
 
-function hookContext({ store, isRepublish }: { store: Store; isRepublish?: boolean }): Parameters<typeof youtubeNewVideoTrigger.run>[0] {
+function hookContext({ store, isResubscribe }: { store: Store; isResubscribe?: boolean }): Parameters<typeof youtubeNewVideoTrigger.run>[0] {
   return {
     store,
-    isRepublish,
+    isResubscribe,
     auth: undefined,
     propsValue: { channel_identifier: 'https://www.youtube.com/channel/UC123' },
     files: {},

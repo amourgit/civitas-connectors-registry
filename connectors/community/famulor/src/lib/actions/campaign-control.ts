@@ -10,7 +10,7 @@ export const campaignControl = createAction({
   displayName: 'Start/Stop Campaign',
   description: 'Start or stop an outbound calling campaign.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Start or stop an outbound calling campaign by campaign ID, choosing the action via the start/stop mode. Use to launch bulk outbound dialing of a campaign\'s leads or to halt it. Idempotent with respect to end state: starting an already-running campaign or stopping a stopped one converges on the requested state.',
     idempotent: true,

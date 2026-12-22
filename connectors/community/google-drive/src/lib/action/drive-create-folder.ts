@@ -10,7 +10,7 @@ export const driveCreateFolder = createAction({
   displayName: 'Create Folder',
   description: 'Create a new empty folder in your Google Drive',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new empty folder in Google Drive, optionally nested under a parent folder (resolve the parent ID via `drive_search_files`). Use to set up a destination before uploading or moving files. Each call creates a distinct folder even with the same name, so retries duplicate.',
     idempotent: false,

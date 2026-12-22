@@ -21,7 +21,7 @@ export const wooCreateCoupon = createAction({
   displayName: 'Create Coupon',
   description: 'Create a discount coupon customers can use at checkout',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new discount coupon in a WooCommerce store with a code, discount type (fixed_cart, fixed_product, or percent), amount, and optional minimum order amount. Use when an agent needs to issue a promotional or discount code. Not idempotent: each call posts a new coupon, and the code must be unique in the store.',
     idempotent: false,

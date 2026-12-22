@@ -15,7 +15,7 @@ export const updateTodo = createAction({
   displayName: 'Update To-Do',
   description: 'Change a to-do, or mark it complete or archived',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates one Ninety to-do by id. Only the fields you set are sent, so the rest are left as they are. This is how a to-do gets completed or archived. Safe to retry, since it sets the to-do to the state you give.',
     idempotent: true,

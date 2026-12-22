@@ -11,7 +11,7 @@ export const listTablesAction = createAction({
   displayName: 'List Tables',
   description: 'Lists the tables the connection can access.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every Baserow table the connection can reach, with its ID, name and database ID. Call this first to get the Table ID every row action needs. Works with Database Token and Email & Password connections. Read-only and idempotent.',
     idempotent: true,

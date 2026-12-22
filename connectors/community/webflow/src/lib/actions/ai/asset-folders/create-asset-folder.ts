@@ -13,7 +13,7 @@ export const createAssetFolderAction = createAction({
 	description: 'Creates an asset folder on a site.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an asset folder on a site, at the root or inside another folder. Upload Asset can then put files in it. Get the site id from List Sites and the parent folder id from List Asset Folders.',
 		idempotent: false,

@@ -13,7 +13,7 @@ export const gristRemoveUnusedAttachmentsAction = createAction({
   description: 'Deletes attachments that no cell references.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes ALL attachments in a document that no Attachments cell references (it cannot target one attachment). To delete a specific file, first clear its cell with **Update Records**, then run this. Repeating it is harmless.',
     idempotent: true,

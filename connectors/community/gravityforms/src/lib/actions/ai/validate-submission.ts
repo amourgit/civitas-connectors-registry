@@ -14,7 +14,7 @@ export const validateSubmissionAction = createAction({
   description: 'Checks form values against the form\'s validation rules without saving anything.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs a form\'s validation and spam checks on the given values and returns is_valid, validation_messages keyed by field id, and is_spam. Saves no entry and sends no email or feed. Use Submit Form to actually submit.',
     idempotent: true,

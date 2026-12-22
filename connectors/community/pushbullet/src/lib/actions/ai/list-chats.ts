@@ -12,7 +12,7 @@ export const aiListChats = createAction({
   audience: 'ai',
   classification: 'SEARCH',
   outputSchema: pushbulletOutputSchemas.listChats,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Pushbullet chats (contacts the account owner has pushed to or received from), each with the contact\'s email and name under "with". Use the email as the email target in Send Note or Send Link to reach that person.',
     idempotent: true,

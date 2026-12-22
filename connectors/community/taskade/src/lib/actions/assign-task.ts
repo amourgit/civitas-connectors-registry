@@ -14,7 +14,7 @@ export const assignTaskAction = createAction({
 	description: 'Assigns project members to a task by their handle.',
 	classification: 'WRITE',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Assigns one or more project members (by handle, from List Project Members) to a Taskade task; Taskade notifies them. Returns the task and its full assignee list. Assigning someone already assigned changes nothing, so it is idempotent.',
 		idempotent: true,

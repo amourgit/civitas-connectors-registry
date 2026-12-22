@@ -11,7 +11,7 @@ export const findCustomerByEmail = createAction({
   description: 'Look up a customer by email address.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds a Lemon Squeezy customer by exact email address, optionally within one store. Returns found=false (not an error) when no customer matches; when the email exists in several stores, the first match is returned and all matches are listed. Read-only and idempotent.',
     idempotent: true,

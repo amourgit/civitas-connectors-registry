@@ -12,7 +12,7 @@ export const getLessonAction = createAction({
   displayName: 'Get Lesson',
   description: 'Gets one course lesson with its Markdown content.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one course lesson by ID with title, Markdown content, author and embedded cards. Use to read or summarise lesson material; get the ID from List Courses. Read-only and idempotent.',
     idempotent: true,
   },

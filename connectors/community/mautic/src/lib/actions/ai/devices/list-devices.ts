@@ -13,7 +13,7 @@ export const mauticListDevicesAction = createAction({
 	description: 'Lists Mautic devices.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the devices tracked for contacts. Use List Contact Devices for one contact. Page with Start and Limit; the response has the total count.',
 		idempotent: true,

@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { queryAgentAction } from './lib/actions/query-agent';
 import { queryDatastoretAction } from './lib/actions/query-datastore';
 import { uploadFileAction } from './lib/actions/upload-file';
@@ -15,12 +15,11 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 import { chaindeskAuth } from './lib/common/auth';
 import { BASE_URL } from './lib/common/constants';
 
-export const chaindesk = createPiece({
+export const chaindesk = createConnector({
   displayName: 'Chaindesk',
   auth: chaindeskAuth,
   description: 'Build AI agents and knowledge bases on Chaindesk (now Askli).',
-  minimumSupportedRelease: '0.86.4',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   logoUrl: 'https://cdn.activepieces.com/pieces/chaindesk.png',
   authors: ['kishanprmr', 'OdaiAhmed99'],
   actions: [

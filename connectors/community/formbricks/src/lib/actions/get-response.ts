@@ -11,7 +11,7 @@ export const getResponseAction = createAction({
   displayName: 'Get Response',
   description: 'Gets a single survey response by its ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get one Formbricks survey response by response ID, with its answers keyed by question ID, finished flag, contact and meta. Read-only, safe to retry.',
     idempotent: true,

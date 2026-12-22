@@ -12,7 +12,7 @@ export const amazonBedrockCreateSessionInvocation = createAction({
   description: 'Starts an invocation that groups related steps in a Bedrock session.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates an invocation in an ACTIVE Amazon Bedrock session (sessionId or sessionArn from Create Session or List Sessions); an invocation groups the steps of one interaction. Returns the invocationId that Put Session Invocation Step takes. Not idempotent: each call creates a new invocation.',
     idempotent: false,

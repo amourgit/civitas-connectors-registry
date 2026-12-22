@@ -13,7 +13,7 @@ export const newPublishedPostTrigger = createTrigger({
   name: 'new_published_post',
   displayName: 'New Published Post',
   description: 'Triggers when a post is published (sent) in Hootsuite.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per Hootsuite message id when it reaches the SENT state, representing content that has actually been published to its social networks.',
   },
@@ -43,7 +43,7 @@ export const newPublishedPostTrigger = createTrigger({
       .map(hootsuiteMessages.toPublishedOutput);
   },
   async onEnable(context) {
-    if (context.isRepublish === true) {
+    if (context.isResubscribe === true) {
       const existing = await context.store.get<CursorState>(STORE_KEY);
       if (existing) {
         return;

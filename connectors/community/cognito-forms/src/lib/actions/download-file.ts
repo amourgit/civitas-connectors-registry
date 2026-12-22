@@ -12,7 +12,7 @@ export const downloadFileAction = createAction({
   displayName: 'Download File',
   description: 'Downloads a file uploaded to an entry (from a File Upload or Signature field).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Downloads one file stored in Cognito Forms by its file ID: the "Id" of an item in an entry\'s File Upload field, the "Id" of a Signature field\'s PngFile or SvgFile (from Get Entry), or the file_id returned by Get Entry Document and returns it as a file. Read-only and idempotent.',
     idempotent: true,
   },

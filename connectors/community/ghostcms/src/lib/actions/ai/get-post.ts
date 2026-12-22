@@ -13,7 +13,7 @@ export const ghostGetPost = createAction({
   displayName: 'Get Post',
   description: 'Get a post by ID, including its HTML content.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one post by ID with its HTML body, tags, authors, status and URL. Use Get Post by Slug when only the slug is known, or List Posts to find the ID.',
     idempotent: true,

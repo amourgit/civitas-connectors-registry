@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -20,7 +20,7 @@ interface Customer {
   defaultRate: number | null;
 }
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof timeOpsAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof timeOpsAuth>, Record<string, never>> = {
   strategy: DedupeStrategy.LAST_ITEM,
   items: async ({ auth }) => {
     const response = await httpClient.sendRequest<Customer[]>({
@@ -47,7 +47,7 @@ export const newCustomer = createTrigger({
   name: 'new_customer',
   displayName: 'New Customer',
   description: 'Triggers when a new customer is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new customer is added in TimeOps. Polls the customer list and emits each newly seen customer record. Use to react to client onboarding, such as setting up a default project or notifying a team.',
   },
   type: TriggerStrategy.POLLING,

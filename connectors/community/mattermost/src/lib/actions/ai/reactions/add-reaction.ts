@@ -14,7 +14,7 @@ export const addReactionAction = createAction({
   description: 'Adds an emoji reaction to a post as the connected user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds an emoji reaction to a post as the connected user. Repeating the same emoji on the same post keeps a single reaction.',
     idempotent: true,

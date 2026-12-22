@@ -14,7 +14,7 @@ export const getPageAction = createAction({
   description: 'Gets a SharePoint site page with its sections and web parts.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one SharePoint site page with its metadata, title area and full canvas layout (horizontal sections, columns, vertical section and web parts). List Pages returns the page IDs.',
     idempotent: true,

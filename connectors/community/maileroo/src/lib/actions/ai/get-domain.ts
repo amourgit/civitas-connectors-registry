@@ -13,7 +13,7 @@ export const mailerooGetDomain = createAction({
   description: 'Gets a domain with its DNS records, settings and statistics.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one domain with the DKIM, SPF, DMARC, MX and tracking DNS records to configure, verification status, tracking settings and sending statistics. Get the domain_id from maileroo_list_domains. Requires an Account Key connection.',
     idempotent: true,
   },

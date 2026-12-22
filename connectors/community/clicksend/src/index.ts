@@ -2,8 +2,8 @@ import {
   createCustomApiCallAction,
   HttpMethod,
 } from '@civitas/connector-common';
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { clicksendSendSmsAction } from './lib/action/send-sms';
 import { clicksendSendMms } from './lib/action/send-mms';
 import { clicksendCreateContactAction } from './lib/action/create-contact';
@@ -16,7 +16,7 @@ import { clicksendFindContactListAction } from './lib/action/search-contact-list
 import { clicksendNewIncomingSms } from './lib/trigger/new-incoming-sms';
 import { callClickSendApi, clicksendCommon } from './lib/common';
 
-export const clicksendAuth = PieceAuth.BasicAuth({
+export const clicksendAuth = ConnectorAuth.BasicAuth({
   description:
     'In the ClickSend dashboard, click API Credentials (top right) to copy your username and API key.',
   required: true,
@@ -43,14 +43,13 @@ export const clicksendAuth = PieceAuth.BasicAuth({
   },
 });
 
-export const clicksend = createPiece({
+export const clicksend = createConnector({
   displayName: 'ClickSend SMS',
   description:
     'Cloud-based messaging platform for sending SMS, MMS, voice, email, and more.',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/clicksend.png',
   auth: clicksendAuth,
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   actions: [
     clicksendSendSmsAction,
     clicksendSendMms,

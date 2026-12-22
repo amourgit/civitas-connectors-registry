@@ -10,7 +10,7 @@ export const newFormTrigger = createTrigger({
   name: 'new_form_created',
   displayName: 'New Form Created',
   description: 'Triggers when a new form is created in your Wufoo account.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new form appears in the connected Wufoo account, detected by polling the account\'s form list. Can optionally be limited to forms whose name contains given text and to public/active forms only.',
   },
   type: TriggerStrategy.POLLING,
@@ -62,7 +62,7 @@ export const newFormTrigger = createTrigger({
 
   async onEnable(context) {
     const { responseFormat } = context.propsValue;
-    const keepExistingState = context.isRepublish === true && !isNil(await context.store.get(LAST_FORM_IDS_KEY));
+    const keepExistingState = context.isResubscribe === true && !isNil(await context.store.get(LAST_FORM_IDS_KEY));
 
     try {
       const response = await wufooApiCall<{ Forms: WufooForm[] }>({

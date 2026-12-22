@@ -13,7 +13,7 @@ export const getDocumentChunksAction = createAction({
 	description: 'Gets one page of the chunks of a document loader.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one page of the text chunks a document loader produced, with the total `count` and `currentPage`. Returns each chunk `id` for Update and Delete Document Chunk.',
 		idempotent: true,

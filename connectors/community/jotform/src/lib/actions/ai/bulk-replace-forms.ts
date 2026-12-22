@@ -12,7 +12,7 @@ export const bulkReplaceForms = createAction({
   displayName: 'Bulk Replace Forms',
   description: 'Bulk create or replace forms from a JSON array.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Bulk creates or replaces forms from a JSON array of form objects. Each entry with an existing form ID replaces that form; entries without one create a new form. Not idempotent — a call with no IDs creates new forms every time.',
     idempotent: false,

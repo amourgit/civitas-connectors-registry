@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 const markdownDescription = `
 1. Log in to [GenerateBanners](https://www.generatebanners.com/).
@@ -6,7 +6,7 @@ const markdownDescription = `
 3. Copy the public and secret API keys into the fields below.
 `;
 
-export const generatebannersAuth = PieceAuth.BasicAuth({
+export const generatebannersAuth = ConnectorAuth.BasicAuth({
   description: markdownDescription,
   required: true,
   username: {

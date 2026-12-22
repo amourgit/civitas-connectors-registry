@@ -9,7 +9,7 @@ export const identifyUser = createAction({
   displayName: 'Identify User',
   description: 'Create or update a user in Knock.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates or updates (upserts) a Knock user identified by a stable user ID, setting profile fields such as name, email, phone, avatar, and arbitrary custom properties. Choose this to register or refresh a recipient before sending notifications. Idempotent — repeating with the same user ID and inputs converges to the same user record.',
     idempotent: true,
   },

@@ -1,19 +1,18 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { ChatAidAuth } from './lib/common/auth';
 import { addCustomSources } from './lib/actions/add-custom-sources';
 import { askQuestions } from './lib/actions/ask-questions';
 import { getCustomSourceById } from './lib/actions/get-custom-source-by-id';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { BASE_URL } from './lib/common/client';
 
-export const chatAid = createPiece({
+export const chatAid = createConnector({
   displayName: 'Chat Aid',
   description: 'AI-powered assistant for your knowledge base.',
   auth: ChatAidAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/chat-aid.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['sanket-a11y'],
   actions: [
     addCustomSources,

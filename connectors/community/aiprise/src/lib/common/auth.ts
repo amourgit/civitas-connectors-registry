@@ -1,6 +1,6 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
-export const aipriseAuth = PieceAuth.CustomAuth({
+export const aipriseAuth = ConnectorAuth.CustomAuth({
   displayName: 'API Key',
   description: `To get your AiPrise API key:
 1. Log in to your [AiPrise dashboard](https://app.aiprise.com)
@@ -9,7 +9,7 @@ export const aipriseAuth = PieceAuth.CustomAuth({
 `,
   required: true,
   props: {
-    secret_text: PieceAuth.SecretText({
+    secret_text: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Your AiPrise API key',
       required: true,

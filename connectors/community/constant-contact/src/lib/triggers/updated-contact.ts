@@ -10,7 +10,7 @@ export const updatedContactTrigger = createTrigger({
   displayName: 'Updated Contact',
   description:
     'Triggers when a contact is created or changed in Constant Contact, including changes made by this piece, so a flow that updates the same contact can trigger itself in a loop. Checks every few minutes and uses the shared 10,000-a-day API limit.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires for each contact whose updated_at changed since the last check (several edits between two checks give one run with the latest state), including new contacts and changes made by the actions of this piece, so avoid updating the same contact from the flow it triggers. Payload is the full contact with lists, tags and custom fields.',
   },
@@ -24,7 +24,7 @@ export const updatedContactTrigger = createTrigger({
   outputSchema: contactOutputSchema,
   sampleData: SAMPLE_CONTACT,
   async onEnable(context) {
-    await contactPolling.onEnable({ store: context.store, isRepublish: context.isRepublish, config: CONFIG });
+    await contactPolling.onEnable({ store: context.store, isResubscribe: context.isResubscribe, config: CONFIG });
   },
   async onDisable() {
     await contactPolling.onDisable();

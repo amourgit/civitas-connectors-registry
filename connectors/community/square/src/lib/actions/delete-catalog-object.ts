@@ -13,7 +13,7 @@ export const deleteCatalogObjectAction = createAction({
   displayName: 'Delete Catalog Item',
   description: 'Permanently deletes a catalog item (with all its variations) or a single variation.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Square catalog object by ID: an item ID deletes the item and all its variations; a variation ID deletes only that variation. Cannot be undone; a second call fails with not found.',
     idempotent: false,

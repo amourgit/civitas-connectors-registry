@@ -10,7 +10,7 @@ export const convertCsvToExcelAction = createAction({
   classification: 'READ',
   displayName: 'Convert CSV to Excel',
   description: 'Turns CSV text into an Excel (.xlsx) file.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Converts CSV text into a one-sheet .xlsx workbook file, keeping values such as zip codes with leading zeros and long ids as text and optionally storing numbers as number cells only when they fit in 15 significant digits, so the value never changes. The header row, when present, always stays text. Pick this when the recipient needs a spreadsheet file; use Convert Excel to CSV for the reverse and Create CSV File when a .csv file is enough. Up to 20 MB and 100,000 rows; the same input gives the same workbook content, so it is idempotent.',
     idempotent: true,

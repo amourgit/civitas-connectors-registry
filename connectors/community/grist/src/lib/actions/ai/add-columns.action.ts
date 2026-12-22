@@ -13,7 +13,7 @@ export const gristAddColumnsAction = createAction({
   description: 'Adds columns to a table.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one or more columns to an existing table and returns their IDs. Not idempotent: repeating the call adds further columns (Grist renames duplicates).',
     idempotent: false,

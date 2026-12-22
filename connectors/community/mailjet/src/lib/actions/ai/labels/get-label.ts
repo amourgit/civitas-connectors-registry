@@ -13,7 +13,7 @@ export const mailjetGetLabelAction = createAction({
 	description: 'Gets one label.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a label by its numeric ID.',
 		idempotent: true,
 	},

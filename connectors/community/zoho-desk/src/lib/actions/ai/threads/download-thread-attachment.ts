@@ -14,7 +14,7 @@ export const zohoDeskDownloadThreadAttachmentAction = createAction({
 	description: 'Downloads a file attached to a ticket thread.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Downloads one file attached to a ticket thread and returns it as a file. Thread and attachment IDs come from Get Ticket Thread (`attachments[].id`).',
 		idempotent: true,

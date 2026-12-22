@@ -9,7 +9,7 @@ export const selectCsvColumnsAction = createAction({
   classification: 'READ',
   displayName: 'Select Columns',
   description: 'Keeps, reorders or removes columns in CSV text.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns CSV text with only the listed columns in the listed order, or with the listed columns removed when the mode is Remove. Pick this to trim or reorder columns before exporting or inserting rows elsewhere. The CSV must have a header row and every listed column must exist, otherwise it fails with the real column names; read-only and idempotent.',
     idempotent: true,

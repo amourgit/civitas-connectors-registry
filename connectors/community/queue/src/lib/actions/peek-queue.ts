@@ -13,7 +13,7 @@ export const peekQueue = createAction({
   classification: 'READ',
   displayName: 'Peek at Queue',
   description: 'Read the oldest items in a queue without removing them',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the first N items of a named project-scoped FIFO queue without removing them. Use it to inspect pending work or decide whether to pull; use Pull Items from Queue to consume items, or Get Queue Size when only the count matters. Requires the exact queue name used by Push to Queue; the number of items defaults to 1 and must be a whole number of 0 or more. Read-only and idempotent.',
     idempotent: true,

@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const googleSearchConsoleAuth = PieceAuth.OAuth2({
+export const googleSearchConsoleAuth = ConnectorAuth.OAuth2({
   description: `
   1. Sign in to [Google Cloud Console](https://console.cloud.google.com/) and create a project, or pick an existing one.
   2. Go to **APIs & Services > Library**, search for **Google Search Console API** and click **Enable**. It must be enabled in the same project as the OAuth client you create below.

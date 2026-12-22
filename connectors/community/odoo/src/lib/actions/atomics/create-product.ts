@@ -51,7 +51,7 @@ export const odooCreateProduct = createAction({
   displayName: 'Create Product',
   description: 'Create a product in Odoo.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one Odoo product (product.template) of kind goods (default), service or storable (inventory-tracked, needs the Inventory app), with sales price, cost, internal reference and barcode; maps the kind to the right fields for Odoo 16-17 or 18+. Returns the product variant ID used on order and invoice lines (id is null and product_tmpl_id is set if the variant could not be found). Not idempotent: each call creates a new product. If read_back_error is set, the record was created but could not be read back: do not create it again; read it with odoo_get_records using the returned id.',
     idempotent: false,

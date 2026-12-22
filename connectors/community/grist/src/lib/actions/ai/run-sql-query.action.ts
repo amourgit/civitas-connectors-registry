@@ -13,7 +13,7 @@ export const gristRunSqlQueryAction = createAction({
   description: 'Runs a read-only SQL SELECT query against a document.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs a SQLite SELECT statement against a Grist document (table IDs are SQL table names) and returns rows shaped as `{fields: {...}}`. Use `?` placeholders with Arguments. Read-only; use it for joins and aggregates that **List Records** cannot do.',
     idempotent: true,

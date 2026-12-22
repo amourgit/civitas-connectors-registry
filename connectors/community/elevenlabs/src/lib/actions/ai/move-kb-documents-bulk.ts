@@ -12,7 +12,7 @@ export const moveKbDocumentsBulk = createAction({
   description: 'Move several documents into a folder',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Moves several knowledge base documents into one folder in a single call. Re-applying the same move is safe.',
     idempotent: true,
   },

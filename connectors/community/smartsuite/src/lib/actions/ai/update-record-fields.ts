@@ -12,7 +12,7 @@ export const updateRecordFieldsAi = createAction({
 	displayName: 'Update Record Fields (by ID)',
 	description: 'Updates only the fields given in a JSON object keyed by field slug.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Patches one SmartSuite record. Only the slugs present in Fields are changed; omitted fields keep their value. To clear a field send its empty value ("" for text, [] for lists, null for single values). Same value format as Create Record (by Table ID). Returns the updated record. Idempotent: sending the same fields again leaves the record unchanged.',
 		idempotent: true,
 	},

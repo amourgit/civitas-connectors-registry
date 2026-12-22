@@ -10,7 +10,7 @@ export default createAction({
   displayName: 'Update Playlist',
   description: 'Updates details of the playlist',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: "Updates a playlist's metadata (name, description, public, collaborative) for the playlist identified by its id; only the fields you provide are changed, and an empty description clears it. Idempotent: applying the same values repeatedly leaves the playlist in the same state. Spotify's own reads may still report public: true for a playlist that was set private, so do not use a follow-up read to confirm visibility.",
     idempotent: true,
   },

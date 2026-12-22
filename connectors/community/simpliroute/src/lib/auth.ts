@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
-export const simplirouteAuth = PieceAuth.SecretText({
+export const simplirouteAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: 'Your SimpliRoute API token. You can find this in your SimpliRoute account settings under API section.',

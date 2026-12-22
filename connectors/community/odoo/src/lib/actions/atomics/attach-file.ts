@@ -13,7 +13,7 @@ export const odooAttachFile = createAction({
   displayName: 'Attach File',
   description: 'Attach a file to an Odoo record.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a file (URL or base64) as an Odoo attachment (ir.attachment) linked to one record, for example a PDF on a sale order or invoice. Not idempotent: each call adds another attachment. If read_back_error is set, the record was created but could not be read back: do not create it again; read it with odoo_get_records using the returned id.',
     idempotent: false,

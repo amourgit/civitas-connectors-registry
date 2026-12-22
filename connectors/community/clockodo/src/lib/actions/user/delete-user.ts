@@ -12,7 +12,7 @@ export default createAction({
   description: 'Permanently deletes a user in Clockodo. The user must be set inactive first (Update User › Active Status = No).',
   audience: 'human',
   outputSchema: clockodoOutputSchemas.deleted,
-  aiMetadata: { description: 'Permanently delete a Clockodo user by their numeric user ID. The user must be inactive first (Update User with Active Status = No), otherwise Clockodo refuses. Destructive and not safely repeatable: a second call for the same ID fails because the user no longer exists. Confirm the correct ID before calling.', idempotent: false },
+  usageHints: { description: 'Permanently delete a Clockodo user by their numeric user ID. The user must be inactive first (Update User with Active Status = No), otherwise Clockodo refuses. Destructive and not safely repeatable: a second call for the same ID fails because the user no longer exists. Confirm the correct ID before calling.', idempotent: false },
   props: {
     user_id: {
       ...clockodoCommon.user_id(true, false),

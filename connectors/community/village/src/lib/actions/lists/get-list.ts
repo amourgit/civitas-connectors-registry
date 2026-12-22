@@ -10,7 +10,7 @@ export const getList = createAction({
   description:
     'Get a list with all its items. Returns the list metadata plus paginated items. For people lists, items are sorted by connection strength (warmth score).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch a single list by ID along with its items, paginated via an opaque cursor. Read-only and idempotent. Use this to read members of one known list (and to obtain item IDs for removal); use List all lists to discover list IDs first.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const attioUpsertListEntryAction = createAction({
 	description: 'Adds a record to a list, or updates its entry if already there.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Adds the record to the list, or updates its existing entry if the record is already in the list. Prefer this over Create List Entry to avoid duplicate entries. Multiselect values are replaced.',
 		idempotent: true,
 	},

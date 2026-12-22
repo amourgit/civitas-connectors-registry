@@ -14,7 +14,7 @@ export const addWorklogAiAction = createAction({
 	displayName: 'Add Worklog',
 	description: 'Logs time spent on an issue.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Log time spent on an issue as a worklog entry, with an optional start time and comment, adjusting the remaining estimate automatically unless told otherwise. Time tracking must be enabled on the site. Not idempotent: each call adds another entry, so use Get Worklogs to check before retrying.',
 		idempotent: false,

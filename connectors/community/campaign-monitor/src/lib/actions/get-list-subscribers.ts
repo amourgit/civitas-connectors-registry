@@ -17,7 +17,7 @@ export const getListSubscribersAction = createAction({
   displayName: 'Get List Subscribers',
   description: 'Returns one page of subscribers in a list, filtered by state.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of subscribers from a Campaign Monitor list, filtered by state (active, unsubscribed, bounced, deleted or unconfirmed), with custom fields flattened into a key/value object. The output includes PageNumber, NumberOfPages and TotalNumberOfRecords; request the next Page to read further. Page size is clamped to 10-1000. Read-only and idempotent.',
     idempotent: true,

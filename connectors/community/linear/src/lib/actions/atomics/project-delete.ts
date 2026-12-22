@@ -12,7 +12,7 @@ export const linearProjectDeleteAtomic = createAction({
   displayName: 'Delete Project (AI)',
   description: 'Move a project to the trash. It can be restored.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves a Linear project to the trash; its issues are kept, and Restore Project brings it back. Use only when a project was created by mistake or is no longer wanted; to finish a project set its status with Update Project instead. Not idempotent: a second call on a trashed project may fail.',
     idempotent: false,

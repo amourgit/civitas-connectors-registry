@@ -15,7 +15,7 @@ export const markInvoiceSentAction = createAction({
   description: 'Marks a draft invoice as sent in Zoho Books.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks a draft invoice as sent without emailing it. Use Email Invoice to actually email it to the customer.',
     idempotent: true,

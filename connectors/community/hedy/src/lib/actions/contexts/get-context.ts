@@ -13,7 +13,7 @@ export const getContext = createAction({
   displayName: 'Get Session Context',
   description: 'Retrieve a specific session context by ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Fetch a single Hedy session context by its ID (must be prefixed with "ctx_"). Use when you already have a context ID and need its details. Read-only and idempotent.',
     idempotent: true,
   },

@@ -11,7 +11,7 @@ export const aiSearchRecordsAction = createAction({
   audience: 'ai',
   classification: 'SEARCH',
   outputSchema: fireberryOutputSchemas['searchRecords'],
-  aiMetadata: {
+  usageHints: {
     description: "Searches records of one Fireberry object type. The query uses Fireberry syntax: (fieldname = 'value'); date/datetime values are unquoted in account-local time, e.g. (modifiedon >= 2026-11-01T15:20:00) with no Z, operators =, !=, >, <, >=, <=, start-with, not-start-with, is-null, is-not-null, combined with and / or, e.g. (emailaddress1 = 'a@b.com') or ((statuscode = 1) and (accountname start-with 'Ac')). Leave the query empty to list records. Returns up to 50 records per page and at most 10 pages (500 records) per query; check isLastPage and raise pageNumber to continue. Picklist fields hold numeric string codes (see List Picklist Values) when fields is empty; when fields is given, picklist and lookup values come back as their display labels (e.g. \"Active\") instead. Timestamps such as createdon/modifiedon are account-local time without offset. Each record includes its id under the primaryKey field name.",
     idempotent: true,
   },

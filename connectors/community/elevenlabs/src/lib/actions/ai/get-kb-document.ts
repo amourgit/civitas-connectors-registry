@@ -12,7 +12,7 @@ export const getKbDocument = createAction({
   description: 'Get a knowledge base document',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns a knowledge base document with its type, metadata and folder path.',
     idempotent: true,
   },

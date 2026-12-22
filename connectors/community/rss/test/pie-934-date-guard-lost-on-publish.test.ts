@@ -28,7 +28,7 @@ describe('C0372 RSS date guard lost on publish', () => {
         expect(first).toEqual(['a4'])
 
         await multi.onDisable(ctx)
-        await multi.onEnable({ ...ctx, isRepublish: true })
+        await multi.onEnable({ ...ctx, isResubscribe: true })
 
         srv.set('/r1-a.xml', { body: rss({ title: 'A', items: [entry({ guid: 'a4', hhmm: '12:00' }), ...feedA] }), delayMs: 250 })
         srv.set('/r1-b.xml', { body: rss({ title: 'B', items: feedB }), delayMs: 0 })
@@ -48,7 +48,7 @@ describe('C0372 RSS date guard lost on publish', () => {
         expect(guids(await single.run(ctx))).toEqual(['p6'])
 
         await single.onDisable(ctx)
-        await single.onEnable({ ...ctx, isRepublish: true })
+        await single.onEnable({ ...ctx, isResubscribe: true })
         srv.set('/r2.xml', { body: rss({ title: 'Blog', items: older }) })
         const afterPublish = guids(await single.run(ctx))
 

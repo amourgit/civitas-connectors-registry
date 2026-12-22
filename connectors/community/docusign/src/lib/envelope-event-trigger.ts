@@ -14,14 +14,14 @@ export function createEnvelopeEventTrigger({
   name,
   displayName,
   description,
-  aiMetadata,
+  usageHints,
   docusignEvent,
   sampleData,
 }: {
   name: string;
   displayName: string;
   description: string;
-  aiMetadata?: { description: string };
+  usageHints?: { description: string };
   docusignEvent: string;
   sampleData: Record<string, unknown>;
 }) {
@@ -31,7 +31,7 @@ export function createEnvelopeEventTrigger({
     classification: 'READ',
     displayName,
     description,
-    aiMetadata,
+    usageHints,
     type: TriggerStrategy.WEBHOOK,
     props: {
       accountId: Property.ShortText({

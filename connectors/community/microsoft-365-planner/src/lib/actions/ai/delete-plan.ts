@@ -13,7 +13,7 @@ export const deletePlanAction = createAction({
   description: 'Permanently deletes a Planner plan.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Planner plan (Plan ID from List Plans) together with all its buckets and tasks. Cannot be undone; repeating the call fails because the plan no longer exists.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const calcomCreateSchedule = createAction({
   description: 'Create a new availability schedule.',
   audience: 'ai',
   outputSchema: scheduleActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new availability schedule with a weekly recurring pattern and optional date overrides. Setting Is Default to Yes replaces the user\'s current default schedule. Not idempotent: each call creates a new schedule, so retries duplicate.',
     idempotent: false,

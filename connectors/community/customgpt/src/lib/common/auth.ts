@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 const markdownDescription = `
 To get your CustomGPT API Key:
@@ -12,7 +12,7 @@ To get your CustomGPT API Key:
 For more details, visit the [API Keys and Authentication guide](https://docs.customgpt.ai/reference/api-keys-and-authentication).
 `;
 
-export const customgptAuth = PieceAuth.SecretText({
+export const customgptAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: markdownDescription,

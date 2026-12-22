@@ -11,7 +11,7 @@ export const updateContactStatus = createAction({
   displayName: 'Subscribe/Unsubscribe Contact From Audience',
   description: 'Subscribes or unsubscribes a contact in an audience.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets one Tarvent contact\'s subscription status to subscribed (ACTIVE) or unsubscribed (OPT_OUT) by contact ID. Unsubscribing stops campaign email to the contact but keeps the record and can be reversed. Use for consent changes; to block an address account-wide use Add Contact To Suppression List. Idempotent: it sets an absolute status.',
     idempotent: true,

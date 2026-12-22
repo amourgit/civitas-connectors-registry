@@ -84,7 +84,7 @@ export const updatedPerson = createTrigger({
 	classification: 'READ',
 	displayName: 'Updated Person',
 	description: 'Triggers when a person is updated.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when any field of an existing person (contact) record changes in Pipedrive, such as their name, emails, phones, owner, associated organization, labels, or custom fields. Use to react to edits on contact records in the CRM.',
 	},

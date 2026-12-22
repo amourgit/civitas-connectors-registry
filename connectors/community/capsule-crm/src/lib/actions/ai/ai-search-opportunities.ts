@@ -10,7 +10,7 @@ export const aiSearchOpportunities = createAction({
   displayName: 'Search Opportunities',
   description: 'Searches opportunities.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Searches Capsule CRM opportunities (deals) by free text, one page at a time. Leave Query empty to list all. Returns each opportunity with party, milestone, value and owner; use its id as Opportunity ID in other tools. Read-only.',
     idempotent: true,
   },

@@ -13,7 +13,7 @@ export const downloadBackupAction = createAction({
   description: 'Downloads a stored backup zip.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Downloads one stored backup zip and returns it as a file reference. The key comes from List Backups.',
     idempotent: true,
   },

@@ -13,7 +13,7 @@ export const getWorkspaceAction = createAction({
 	description: 'Gets a workspace by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one Clockify workspace by ID: name, billable and cost rates, currencies, members and workspace settings (time rounding, feature flags, plan features).',
 		idempotent: true,

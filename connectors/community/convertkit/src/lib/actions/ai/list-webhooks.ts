@@ -25,7 +25,7 @@ export const kitListWebhooks = createAction({
   displayName: 'List Webhooks',
   description: 'List the webhook automations registered on the Kit account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the webhook rules registered on the account, each with its rule ID, event and target URL. Use it to find a rule ID before Delete Webhook or to avoid registering a duplicate with Create Webhook.',
     idempotent: true,

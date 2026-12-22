@@ -11,7 +11,7 @@ export const todoistQuickAddTaskAction = createAction({
   displayName: 'Quick Add Task',
   description: 'Create a task from a natural-language sentence.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Todoist task by parsing a natural-language sentence with inline syntax — e.g. "Buy milk tomorrow #Shopping @errands p1" sets the due date, project, label, and priority. Prefer this when you have a free-text instruction; use Create Task when you already have the fields broken out separately. Not idempotent: each call creates a new task.',
     idempotent: false,

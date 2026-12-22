@@ -11,7 +11,7 @@ export const createWorkspaceAction = createAction({
   displayName: 'Create Workspace',
   description: 'Creates a new workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a Typeform workspace to group forms. By default it goes in the account the connected user owns; set Account ID (account_id from List Workspaces) to create it in another account the user belongs to. Returns the new workspace with its ID. Each call creates another workspace.',
     idempotent: false,

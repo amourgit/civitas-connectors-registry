@@ -10,7 +10,7 @@ export const shopifyAiDeleteProduct = createAction({
   displayName: 'Delete Product',
   description: 'Permanently delete a product with all its variants and media.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one product together with all its variants and inventory items. Its media files are deleted too, unless another product also uses them. Cannot be undone; to hide a product instead, set its status to ARCHIVED or DRAFT with update_product_fields. A repeat call fails because the product is gone.',
     idempotent: false,

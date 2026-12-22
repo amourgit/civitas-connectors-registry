@@ -32,7 +32,7 @@ export const unsubscribeAction = createAction({
   displayName: 'Unsubscribe',
   description: 'Deletes a confirmed subscription so its endpoint stops receiving messages from the topic. Subscriptions pending confirmation cannot be deleted.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a confirmed SNS subscription by its subscription ARN (from List Subscriptions or Subscribe to Topic); the endpoint stops receiving that topic\'s messages. Subscriptions still pending confirmation cannot be unsubscribed, even with a full ARN from Subscribe to Topic: AWS rejects the call, and AWS deletes unconfirmed subscriptions automatically after a while (or delete the topic). Safe to retry: repeating the call for an already-deleted subscription succeeds.',
     idempotent: true,

@@ -1,5 +1,5 @@
 import { HttpMethod, httpClient, HttpRequest, AuthenticationType } from "@civitas/connector-common";
-import { AppConnectionValueForAuthProperty } from "@civitas/connector-sdk";
+import { CredentialValueForAuthProperty } from "@civitas/connector-sdk";
 import { codyAuth } from "../..";
 
 export const CODY_BASE_URL = "https://getcody.ai/api/v1";
@@ -67,7 +67,7 @@ export interface CodyCreateConversationResponse {
 }
 
 export const codyClient = {
-    async listFolders({secret_text}: AppConnectionValueForAuthProperty<typeof codyAuth>): Promise<CodyFolder[]> {
+    async listFolders({secret_text}: CredentialValueForAuthProperty<typeof codyAuth>): Promise<CodyFolder[]> {
         const response = await httpClient.sendRequest<CodyListFoldersResponse>({
             method: HttpMethod.GET,
             url: `${CODY_BASE_URL}/folders`,
@@ -80,7 +80,7 @@ export const codyClient = {
     },
 
     async createDocument(
-        {secret_text}: AppConnectionValueForAuthProperty<typeof codyAuth>, 
+        {secret_text}: CredentialValueForAuthProperty<typeof codyAuth>, 
         name: string, 
         folderId: string, 
         content: string
@@ -103,7 +103,7 @@ export const codyClient = {
     },
 
     // New function to get the signed URL
-    async getSignedUrl({secret_text}: AppConnectionValueForAuthProperty<typeof codyAuth>, fileName: string, contentType: string): Promise<CodySignedUrlResponse['data']> {
+    async getSignedUrl({secret_text}: CredentialValueForAuthProperty<typeof codyAuth>, fileName: string, contentType: string): Promise<CodySignedUrlResponse['data']> {
         const response = await httpClient.sendRequest<CodySignedUrlResponse>({
             method: HttpMethod.POST,
             url: `${CODY_BASE_URL}/uploads/signed-url`,
@@ -132,7 +132,7 @@ export const codyClient = {
     },
 
     // New function to finalize the document creation
-    async createDocumentFromFile({secret_text}: AppConnectionValueForAuthProperty<typeof codyAuth>, folderId: string, key: string): Promise<void> {
+    async createDocumentFromFile({secret_text}: CredentialValueForAuthProperty<typeof codyAuth>, folderId: string, key: string): Promise<void> {
         await httpClient.sendRequest({
             method: HttpMethod.POST,
             // This endpoint was in your first documentation dump.
@@ -149,7 +149,7 @@ export const codyClient = {
     },
     
     async listConversations(
-        {secret_text}: AppConnectionValueForAuthProperty<typeof codyAuth>, 
+        {secret_text}: CredentialValueForAuthProperty<typeof codyAuth>, 
         params?: { botId?: string; keyword?: string }
     ): Promise<CodyConversation[]> {
         const queryParams: Record<string, string> = {};
@@ -173,7 +173,7 @@ export const codyClient = {
     },
 
     // New function to send a message
-    async sendMessage({secret_text}: AppConnectionValueForAuthProperty<typeof codyAuth>, conversationId: string, content: string): Promise<CodyMessageResponse> {
+    async sendMessage({secret_text}: CredentialValueForAuthProperty<typeof codyAuth>, conversationId: string, content: string): Promise<CodyMessageResponse> {
         const response = await httpClient.sendRequest<CodyMessageResponse>({
             method: HttpMethod.POST,
             url: `${CODY_BASE_URL}/messages`,
@@ -189,7 +189,7 @@ export const codyClient = {
         return response.body;
     },
 
-    async listBots({secret_text}: AppConnectionValueForAuthProperty<typeof codyAuth>, keyword?: string): Promise<CodyBot[]> { // Add optional keyword parameter
+    async listBots({secret_text}: CredentialValueForAuthProperty<typeof codyAuth>, keyword?: string): Promise<CodyBot[]> { // Add optional keyword parameter
         const queryParams: Record<string, string> = {};
         if (keyword) {
             queryParams['keyword'] = keyword;
@@ -209,7 +209,7 @@ export const codyClient = {
 
     // New function to create a conversation
     async createConversation(
-        {secret_text}: AppConnectionValueForAuthProperty<typeof codyAuth>,
+        {secret_text}: CredentialValueForAuthProperty<typeof codyAuth>,
         botId: string,
         name: string,
         documentIds?: string[]
@@ -233,7 +233,7 @@ export const codyClient = {
     // Generic helper for the agent atomics: a GET against any Cody v1 path
     // with optional query params, returning the raw response body.
     async get<T>(
-        {secret_text}: AppConnectionValueForAuthProperty<typeof codyAuth>,
+        {secret_text}: CredentialValueForAuthProperty<typeof codyAuth>,
         path: string,
         queryParams?: Record<string, string>
     ): Promise<T> {
@@ -251,7 +251,7 @@ export const codyClient = {
 
     // Generic helper for the agent atomics: a POST against any Cody v1 path.
     async post<T>(
-        {secret_text}: AppConnectionValueForAuthProperty<typeof codyAuth>,
+        {secret_text}: CredentialValueForAuthProperty<typeof codyAuth>,
         path: string,
         body: Record<string, unknown>
     ): Promise<T> {
@@ -269,7 +269,7 @@ export const codyClient = {
 
     // Generic helper for the agent atomics: a DELETE against any Cody v1 path.
     async delete<T>(
-        {secret_text}: AppConnectionValueForAuthProperty<typeof codyAuth>,
+        {secret_text}: CredentialValueForAuthProperty<typeof codyAuth>,
         path: string
     ): Promise<T> {
         const response = await httpClient.sendRequest<T>({

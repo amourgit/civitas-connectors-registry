@@ -13,7 +13,7 @@ export const getRecordAction = createAction({
 	displayName: 'Get Record',
 	description: 'Gets a record by ID, with readable field values.',
 	audience: 'human',
-	aiMetadata: { description: 'Fetches one record by its exact ID within a given Attio object type and returns its normalized attribute values. Choose this when you already have the record ID and want its current data; use Find Record instead when you need to search by attributes. Read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'Fetches one record by its exact ID within a given Attio object type and returns its normalized attribute values. Choose this when you already have the record ID and want its current data; use Find Record instead when you need to search by attributes. Read-only and idempotent.', idempotent: true },
 	auth: attioAuth,
 	props: {
 		objectTypeId: objectTypeIdDropdown({

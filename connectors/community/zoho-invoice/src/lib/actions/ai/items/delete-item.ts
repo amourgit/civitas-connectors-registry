@@ -13,7 +13,7 @@ export const deleteItemAction = createAction({
 	description: 'Deletes an item.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes an item. Use List Items to find the ID. Items used in transactions cannot be deleted; use Mark Item Inactive instead. Cannot be undone.',
 		idempotent: false,

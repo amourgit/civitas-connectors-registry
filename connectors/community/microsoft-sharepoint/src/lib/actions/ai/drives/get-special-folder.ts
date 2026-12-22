@@ -22,7 +22,7 @@ export const getSpecialFolderAction = createAction({
   description: "Gets a well-known folder of the signed-in user's OneDrive by name.",
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Gets a well-known folder (Documents, Photos, Camera Roll, App Root, Music or Recordings) of the signed-in user's OneDrive, with its item ID and drive ID for the file actions. Needs the user's OneDrive to be provisioned.",
     idempotent: true,

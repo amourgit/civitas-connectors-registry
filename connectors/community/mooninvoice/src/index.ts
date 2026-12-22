@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { mooninvoiceAuth } from './lib/common/auth';
 import { createCreditNote } from './lib/actions/create-credit-note';
 import { createInvoice } from './lib/actions/create-invoice';
@@ -8,10 +8,9 @@ import { addNewContact } from './lib/actions/add-new-contact';
 import { createProduct } from './lib/actions/create-product';
 import { createTask } from './lib/actions/create-task';
 
-export const mooninvoice = createPiece({
+export const mooninvoice = createConnector({
   displayName: 'Moon Invoice',
   auth: mooninvoiceAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/mooninvoice.png',
   authors: ['sanket-a11y'],
   actions: [

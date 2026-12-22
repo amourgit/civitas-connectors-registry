@@ -11,7 +11,7 @@ export const listContactNotes = createAction({
   displayName: 'List Contact Notes',
   description: 'Lists the notes on a contact, newest first.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the notes on one Tarvent contact by contact ID, newest first, up to 50 per call. Returns items plus hasMore and nextCursor; pass nextCursor back as Cursor for the next page. Read-only.',
     idempotent: true,

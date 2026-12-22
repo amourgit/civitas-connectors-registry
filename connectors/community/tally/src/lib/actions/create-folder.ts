@@ -11,7 +11,7 @@ export const createFolderAction = createAction({
 	displayName: 'Create Folder',
 	description: 'Create a folder inside a workspace',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a folder inside a workspace, optionally nested under a parent folder. Requires a Pro (or higher) plan. Each call creates a new folder, so it is not idempotent (retries duplicate).',
 		idempotent: false,

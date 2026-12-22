@@ -1,9 +1,9 @@
 import {
   createTrigger,
   TriggerStrategy,
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
   Property,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import {
@@ -43,7 +43,7 @@ interface MollieRefundResponse {
 }
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof mollieAuth>,
+  CredentialValueForAuthProperty<typeof mollieAuth>,
   { paymentId: string }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -127,7 +127,7 @@ export const mollieNewRefund = createTrigger({
   name: 'new_refund',
   displayName: 'New Refund',
   description: 'Fires when a payment refund is created',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new refund is created on a specific Mollie payment, representing funds returned to the customer. Requires selecting the payment to monitor; polls that payment\'s refunds and emits each new one.',
   },

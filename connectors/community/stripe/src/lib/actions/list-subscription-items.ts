@@ -16,7 +16,7 @@ export const stripeListSubscriptionItems = createAction({
   displayName: 'List Subscription Items (Agent)',
   description: 'List the line items of a subscription.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pages through the items of a single subscription, returning the subscription-item IDs (si_...) needed to update quantity or report usage. Use before Update Subscription when modifying a specific item. Read-only and idempotent.',
     idempotent: true,

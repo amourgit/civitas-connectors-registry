@@ -17,7 +17,7 @@ export const xeroFindOrCreateContact = createAction({
   displayName: 'Find or Create Contact',
   description: 'Finds a contact by exact name, or creates it if none matches.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Look up a Xero contact by exact name and return it if it exists, otherwise create it. Pick this to de-duplicate contacts before invoicing so re-runs reuse the same record instead of creating duplicates. Idempotent on the contact name: the same name always resolves to the same contact.',
     idempotent: true,

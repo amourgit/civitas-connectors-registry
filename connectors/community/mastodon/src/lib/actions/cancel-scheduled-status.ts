@@ -11,7 +11,7 @@ export const cancelScheduledStatus = createAction({
   displayName: 'Cancel Scheduled Status',
   description: 'Cancel a scheduled status so it is never published.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Cancels and deletes a scheduled status so it is never published. Use Reschedule Status to move it instead. Irreversible; repeating the call fails with not found.',
     idempotent: false,

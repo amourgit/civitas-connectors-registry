@@ -19,7 +19,7 @@ export const convertDocumentAction = createAction({
 	description: 'Starts converting a document to markdown.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Uploads a PDF, DOCX or image to Doctly and starts converting it to markdown; returns the new document id and its status right away. Poll Get Document with that id until status is COMPLETED to read the markdown. Spends credits per page; each call creates a new document.',
 		idempotent: false,

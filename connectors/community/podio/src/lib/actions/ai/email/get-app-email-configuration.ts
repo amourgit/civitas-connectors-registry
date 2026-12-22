@@ -12,7 +12,7 @@ export const getAppEmailConfigurationAction = createAction({
   description: 'Gets how emails sent to an app become items.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the email-to-item configuration of one Podio app: whether attachments are kept and which app field receives the subject, body, contact or sender of an incoming email. The app id comes from List Apps or Get App.',
     idempotent: true,

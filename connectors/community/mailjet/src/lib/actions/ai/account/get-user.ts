@@ -12,7 +12,7 @@ export const mailjetGetUserAction = createAction({
 	description: 'Gets the account user settings.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets the user of the account (email, locale, timezone, creation date).',
 		idempotent: true,
 	},

@@ -11,7 +11,7 @@ export const videoGenerationCompletedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Avatar Video Event (Success)',
 	description: 'Triggers when a video is generated successfully.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when an avatar video finishes generating successfully (HeyGen avatar_video.success webhook event), signaling the rendered output is ready with its video ID and download URLs.',
 	},
 	type: TriggerStrategy.WEBHOOK,

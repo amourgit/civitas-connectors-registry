@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { descriptAgentEditAction } from './lib/actions/agent-edit';
 import { descriptGetJobStatusAction } from './lib/actions/get-job-status';
 import { descriptGetProjectAction } from './lib/actions/get-project';
@@ -12,13 +12,12 @@ import { descriptJobCompletedTrigger } from './lib/triggers/job-completed';
 
 export { descriptAuth };
 
-export const descript = createPiece({
+export const descript = createConnector({
   displayName: 'Descript',
   description:
     'AI-powered video and podcast editor. Import media, run AI edits with Underlord, and publish.',
-  minimumSupportedRelease: '0.82.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/descript.png',
-  categories: [PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.CONTENT_AND_FILES],
   auth: descriptAuth,
   authors: ['hugh-codes', 'onyedikachi-david'],
   actions: [

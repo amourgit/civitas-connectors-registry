@@ -14,7 +14,7 @@ export const deleteVerticalSectionWebPartAction = createAction({
   description: 'Deletes a web part from the vertical section of a SharePoint site page by its index.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one web part from the vertical section of a SharePoint site page, found by its index; later web parts move up one index. List Vertical Section Web Parts returns the web parts in index order.',
     idempotent: false,

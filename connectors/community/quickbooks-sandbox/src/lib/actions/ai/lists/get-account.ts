@@ -12,7 +12,7 @@ export const getAccountAction = createAction({
 	description: 'Gets one account by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one account with its type, sub-type, current balance and SyncToken. Get the id from List Accounts or Create Account.',
 		idempotent: true,

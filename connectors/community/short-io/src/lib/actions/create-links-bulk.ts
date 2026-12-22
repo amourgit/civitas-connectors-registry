@@ -43,7 +43,7 @@ export const createLinksBulkAction = createAction({
   description: 'Create up to 1,000 short links on one domain in a single request.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates up to 1000 short links on one domain in a single call. Each item needs originalURL and may set path, title, tags, UTM fields, expiresAt and redirectType. Returns the created links plus per-item errors. Not idempotent: a repeat call without fixed paths creates duplicates.',
     idempotent: false,

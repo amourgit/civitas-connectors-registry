@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, OAuth2PropertyValue, createTrigger } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, OAuth2PropertyValue, createTrigger } from '@civitas/connector-sdk';
 import { TriggerStrategy } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -8,7 +8,7 @@ import {
 import { leadConnectorAuth } from '../..';
 import { getContacts } from '../common';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof leadConnectorAuth>, unknown> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof leadConnectorAuth>, unknown> = {
   strategy: DedupeStrategy.LAST_ITEM,
   items: async ({ auth, lastItemId }) => {
     const currentValues =
@@ -32,7 +32,7 @@ export const newContact = createTrigger({
   classification: 'READ',
   displayName: 'New Contact',
   description: 'Trigger when a new contact is added.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new contact is added to the GoHighLevel/LeadConnector location, polling for contacts not seen before. Represents the newly created contact; does not fire on updates to existing contacts.',
   },
   props: {},

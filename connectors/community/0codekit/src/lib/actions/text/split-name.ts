@@ -10,7 +10,7 @@ export const splitNameAction = createAction({
     displayName: 'Split Name',
     description: 'Split a full name into first name and last name.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Split a full name into first name(s) and last name. Turn on Last Name First for names written family name first, such as many Chinese names. Read-only and safe to retry.',
         idempotent: true,

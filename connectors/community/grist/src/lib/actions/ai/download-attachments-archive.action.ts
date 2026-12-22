@@ -12,7 +12,7 @@ export const gristDownloadAttachmentsArchiveAction = createAction({
   description: 'Downloads all attachments of a document as one archive.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads every attachment in a document as a single zip or tar file. Can be large; prefer **Download Attachment** when you need one file.',
     idempotent: true,

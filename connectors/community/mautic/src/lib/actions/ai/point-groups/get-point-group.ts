@@ -13,7 +13,7 @@ export const mauticGetPointGroupAction = createAction({
 	description: 'Gets one Mautic point group by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a single point group by its numeric id. Needs Mautic 5.1 or later.',
 		idempotent: true,
 	},

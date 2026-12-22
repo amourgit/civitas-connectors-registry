@@ -13,7 +13,7 @@ export const pineconeDeleteNamespaceAliasAction = createAction({
 	description: 'Deletes a namespace alias.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Deletes a namespace alias. The namespace it pointed to and its records are kept.',
 		idempotent: false,
 	},

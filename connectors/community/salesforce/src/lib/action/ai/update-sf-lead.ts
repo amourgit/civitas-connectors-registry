@@ -10,7 +10,7 @@ export const updateSfLead = createAction({
 	displayName: 'Update Lead',
 	description: 'Update fields on an existing lead.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates an existing Salesforce Lead by id; only the fields you supply change, the rest stay as they are. It does not convert the lead. Use Create Lead for new leads and Search Leads to find the id. At least one field is required; custom fields go in Additional Fields (null clears a value). Safe to retry with the same values.',
 		idempotent: true,

@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { apiErrorStatus, systemeIoCommon } from './client';
 
-export const systemeIoAuth = PieceAuth.SecretText({
+export const systemeIoAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description:
     'Your Systeme.io API key. In your Systeme.io dashboard open Profile > **MCP & API keys** (systeme.io/dashboard/profile/public-api-settings), create a key and paste it here.',

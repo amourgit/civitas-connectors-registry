@@ -15,7 +15,7 @@ export const createCustomerPaymentAction = createAction({
   description: 'Records a payment received from a customer in Zoho Books.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Records a payment received from a customer and applies it to invoices; returns it with its payment_id. Each call records a new payment; use List Customer Payments first to avoid duplicates, or Upsert Customer Payment by Custom Field.',
     idempotent: false,

@@ -11,7 +11,7 @@ export const getConversation = createAction({
   displayName: 'Get Conversation',
   description: 'Gets one conversation by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Help Scout conversation by numeric ID: subject, status, mailbox, assignee, tags, primary customer and custom fields, plus its threads (messages, replies, notes) when includeThreads is "yes". Use before replying or updating. Read-only and idempotent.',
     idempotent: true,

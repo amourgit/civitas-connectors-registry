@@ -15,7 +15,7 @@ export const shopifyAiGetProductMedia = createAction({
   displayName: 'Get Product Media',
   description: 'Get one product image, video or 3D model by id.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one media item by id: type, processing status, alt text, URL, size and any processing errors. Use list_product_media to find media ids. Read-only.',
     idempotent: true,

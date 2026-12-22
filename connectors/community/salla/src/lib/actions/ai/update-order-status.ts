@@ -11,7 +11,7 @@ export const aiUpdateOrderStatusAction = createAction({
   displayName: 'Update Order Status',
   description: 'Moves an order to a new status, with an optional note.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves one Salla order to a new status, either a built-in slug such as shipped or completed, or a status ID from List Order Statuses for the merchant\'s custom sub-statuses. It refuses the canceled status and custom statuses under it: use Cancel Order to cancel an order. Use Add Order Note instead to only log a comment, and Update Order to change customer, address or payment details. A status change can notify the customer. Salla ignores a call for the status the order is already in and does not save the note again, but if the order has moved on since, the same call moves it back and can notify the customer again, so do not retry blindly.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const getProjectAiAction = createAction({
 	displayName: 'Get Project',
 	description: 'Gets the details of a project.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetch one project by key or ID, including its numeric ID, name, description, lead, project type, issue types, components and versions. Use List Projects to find a project by name. Read-only.',
 		idempotent: true,

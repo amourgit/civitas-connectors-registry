@@ -11,7 +11,7 @@ export const getAbandonedCartAction = createAction({
   displayName: 'Get Abandoned Cart',
   description: 'Gets one abandoned cart by ID, with its customer, items, total and checkout link. The Salla app needs the Abandoned Carts scope.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Salla abandoned cart by numeric cart ID (for example 1097962121), with the customer, items, total and the checkout link to send back to the customer. Use Find Abandoned Carts or List Abandoned Carts to look carts up by customer or age first. Read-only and safe to retry; needs the Abandoned Carts scope.',
     idempotent: true,

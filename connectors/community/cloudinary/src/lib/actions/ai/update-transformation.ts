@@ -13,7 +13,7 @@ export const cloudinaryUpdateTransformation = createAction({
   description: 'Changes a named transformation\'s definition or strict-mode flag.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces the definition of an existing named transformation and/or its allowed-for-strict flag; omitted settings stay unchanged. Already-generated derived assets keep the old result until invalidated.',
     idempotent: true,

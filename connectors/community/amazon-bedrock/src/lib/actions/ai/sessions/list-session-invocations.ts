@@ -12,7 +12,7 @@ export const amazonBedrockListSessionInvocations = createAction({
   description: 'Lists the invocations stored in a Bedrock session.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the invocations of one Amazon Bedrock session (sessionId or sessionArn from Create Session or List Sessions) one page at a time. Each invocationId works in List Session Invocation Steps and Put Session Invocation Step; pass nextToken to continue.',
     idempotent: true,

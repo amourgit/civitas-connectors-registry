@@ -13,7 +13,7 @@ export const deleteTopicAction = createAction({
   displayName: 'Delete Topic',
   description: 'Deletes a Discourse topic and its posts.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete a Discourse topic and all its posts by numeric topic ID. Staff can still recover it from the forum UI, but it disappears for members immediately. Only call when the user clearly asked to delete. A topic that was already soft-deleted is reported with already_deleted true, so retries are safe; an unknown ID fails with a not found error.',
     idempotent: true,

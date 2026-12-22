@@ -12,7 +12,7 @@ export const listBatchCalls = createAction({
   description: 'List batch calls',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists batch calls in the workspace with status and progress counts. Page with next_doc.',
     idempotent: true,
   },

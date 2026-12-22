@@ -14,7 +14,7 @@ export const listTasksAction = createAction({
 	description: 'Lists or searches the tasks of a project.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the tasks of one Clockify project, optionally filtered by name (exact or contains) or active state. Use it to find a task ID for time entries. Returns one page.',
 		idempotent: true,

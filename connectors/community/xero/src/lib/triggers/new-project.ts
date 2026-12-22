@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   MarkdownVariant,
   Property,
   StaticPropsValue,
@@ -39,7 +39,7 @@ const triggerProps = {
 
 type ProjectProps = StaticPropsValue<typeof triggerProps>;
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof xeroAuth>, ProjectProps> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof xeroAuth>, ProjectProps> = {
   strategy: DedupeStrategy.TIMEBASED,
   async items({ auth, propsValue }) {
     const projects = await listProjects({ accessToken: auth.access_token, propsValue, maxPages: MAX_PAGES, pageSize: SCAN_PAGE_SIZE });
@@ -54,7 +54,7 @@ export const xeroNewProject = createTrigger({
   classification: 'READ',
   displayName: 'New Project',
   description: 'Fires once for each new project.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per Xero Projects project created after the trigger is enabled (projects that already existed when it was enabled are skipped), optionally filtered by contact or state (INPROGRESS, CLOSED). Each item is one project with its name, contact, status, deadline and estimate.',
   },
@@ -76,7 +76,7 @@ export const xeroNewProject = createTrigger({
   sampleData: xeroSamples.project,
   async onEnable(context) {
     const seenKey = seenKeyOf({ tenantId: context.propsValue.tenant_id });
-    const keep = await xeroPolling.keepStateOnRepublish({ store: context.store, isRepublish: context.isRepublish, propsValue: context.propsValue });
+    const keep = await xeroPolling.keepStateOnRepublish({ store: context.store, isResubscribe: context.isResubscribe, propsValue: context.propsValue });
     const alreadySeeded = keep && (await context.store.get<unknown>(seenKey)) !== null;
     if (!alreadySeeded) {
       const existing = await listProjects({ accessToken: context.auth.access_token, propsValue: context.propsValue, maxPages: MAX_PAGES, pageSize: SCAN_PAGE_SIZE });

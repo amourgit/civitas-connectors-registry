@@ -14,7 +14,7 @@ export const kitUpdateSubscriber = createAction({
   displayName: 'Update Subscriber',
   description: 'Update the email, first name or custom fields of a subscriber.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a subscriber by ID. Only the inputs you supply are sent, so omitted ones keep their stored value; an empty string in Custom Fields clears that field. It cannot change subscription state; use Unsubscribe Subscriber for that.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const onedriveListFolderChildren = createAction({
   audience: 'ai',
   outputSchema: onedriveListItemsOutputSchema,
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the direct children of one folder (the drive root when no folder is given), optionally keeping only files or only folders, one page per call. Use Search Files and Folders to find items by name anywhere in the drive. The type filter is applied after the page is fetched, so a page can come back empty while nextPageToken is still set: keep paging until nextPageToken is null.',
     idempotent: true,

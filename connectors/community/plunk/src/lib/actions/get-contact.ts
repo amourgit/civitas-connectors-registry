@@ -12,7 +12,7 @@ export const getContact = createAction({
   displayName: 'Get Contact',
   description: 'Retrieve a single contact by ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up a single Plunk contact by its contact ID. Use it when you already have the exact contact ID; to discover IDs first, list contacts with Get All Contacts. Read-only and idempotent.',
     idempotent: true,

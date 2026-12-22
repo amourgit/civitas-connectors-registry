@@ -14,7 +14,7 @@ export const updateInvoiceCommentAction = createAction({
 	description: 'Changes the text or visibility of an invoice comment.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes the text or customer visibility of a comment on an invoice; fields left empty are not sent. Use List Invoices for the invoice ID and List Invoice Comments for the comment ID.',
 		idempotent: true,

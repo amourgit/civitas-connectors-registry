@@ -13,7 +13,7 @@ export const unfollowThreadAction = createAction({
   description: 'Stops following a thread for a user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Makes a user stop following a thread so its replies no longer notify them; pass "me" for the connected account. Unfollowing a thread that is not followed changes nothing. Undo with Follow Thread.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const getAPermFileAction = createAction({
     displayName: 'Get a Perm File',
     description: 'Get a file from 0CodeKit permanent storage so later steps can use it.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Fetch a file, identified by its file_id, from permanent storage in the connected 0CodeKit account. Returns its download url and, unless Link Only is on, also downloads the file and returns a file reference usable by later steps. Read-only and safe to retry. The vendor marks this endpoint as deprecated in favour of the url returned when the file was added.',
         idempotent: true,

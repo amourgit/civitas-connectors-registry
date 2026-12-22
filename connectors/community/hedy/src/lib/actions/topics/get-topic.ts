@@ -13,7 +13,7 @@ export const getTopic = createAction({
   displayName: 'Get Topic',
   description: 'Retrieve details for a specific topic.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Fetch a single Hedy topic by its ID (must be prefixed with "topic_"). Use when you already have a topic ID and need its details. Read-only and idempotent.',
     idempotent: true,
   },

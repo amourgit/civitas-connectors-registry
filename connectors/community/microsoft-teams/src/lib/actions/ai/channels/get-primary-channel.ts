@@ -13,7 +13,7 @@ export const getPrimaryChannel = createAction({
   description: 'Gets the General channel of a team.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Gets a team's default General channel, including its channel ID, without listing every channel. Team IDs come from List Joined Teams.",
     idempotent: true,

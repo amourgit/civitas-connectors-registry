@@ -13,7 +13,7 @@ export const zohoDeskCreateAccountAction = createAction({
 	description: 'Creates an account.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an account (customer company); Account Name is required. Search Accounts first to avoid duplicates: this always creates a new account.',
 		idempotent: false,

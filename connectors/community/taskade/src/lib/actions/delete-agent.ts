@@ -12,7 +12,7 @@ export const deleteAgentAction = createAction({
 	description: 'Permanently deletes an AI agent.',
 	classification: 'DESTRUCTIVE',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one Taskade AI agent by ID, including its commands and settings; it cannot be undone. Use only when the user asks. A repeat call finds it gone and reports alreadyDeleted=true, so it is idempotent.',
 		idempotent: true,

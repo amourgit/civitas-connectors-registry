@@ -32,7 +32,7 @@ export const newSuspendedTicket = createTrigger({
   classification: 'READ',
   displayName: 'New Suspended Ticket',
   description: 'Fires when a ticket is suspended.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a ticket transitions to suspended status in Zendesk, delivered via a registered webhook. Represents a ticket flagged as suspended (which auto-deletes after 14 days); can optionally be scoped to a single organization ID. Requires a Zendesk Trigger configured to notify the active webhook.',
   },
   auth: zendeskAuth,

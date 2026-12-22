@@ -14,7 +14,7 @@ export const listPaymentsAction = createAction({
   displayName: 'List Payments',
   description: 'Lists payments in a time range, newest first.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Square payments newest first, optionally limited to a location ID and a created-at range (ISO 8601; Square defaults to the last year). Returns one page; pass Next Cursor within about 5 minutes for more. Read-only and safe to retry.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const listPipelinesAction = createAction({
 	displayName: 'List Pipelines',
 	description: 'Lists the sales pipelines.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the sales pipelines with their IDs and names, one page at a time. Use it to turn a pipeline name into the Pipeline ID that deal filters, Create Deal and Convert Lead to Deal expect; use List Stages for the stages inside a pipeline. Read-only and safe to retry.',
 		idempotent: true,

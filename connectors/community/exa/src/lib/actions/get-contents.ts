@@ -11,7 +11,7 @@ export const getContentsAction = createAction({
   displayName: 'Get Contents',
   description: 'Get the text, highlights and summaries of web pages from their URLs.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Crawls and extracts clean page content (and optionally full text, highlights, a guided summary and outgoing links) from a given list of URLs via Exa. Use when an agent already has specific URLs and needs their on-page content rather than running a web search; optionally fetch matching subpages by keyword and control cache freshness. Requires an array of URLs as input. Read-only and idempotent.',
     idempotent: true,
   },

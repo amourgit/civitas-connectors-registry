@@ -11,7 +11,7 @@ export const moxieCreateContactAction = createAction({
   displayName: 'Create a Contact',
   description: 'Create a new contact record in moxie CRM.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a contact in Moxie CRM, optionally attached to an existing client by name. Use when adding a person to an account, or when a lead needs a named contact. Not idempotent: each call creates a separate contact even if the email matches an existing one.',
     idempotent: false,

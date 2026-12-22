@@ -13,7 +13,7 @@ export const createOrganizationAppStoreProfileAction = createAction({
   description: 'Creates the app store profile of an organization.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates the app market profile of an organization, only if it has none yet; use Update Organization App Store Profile to change an existing one. The organization id comes from List Organizations.',
     idempotent: false,

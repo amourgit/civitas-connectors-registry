@@ -13,7 +13,7 @@ export const mailjetLockTemplateContentAction = createAction({
 	description: 'Locks the content of a template against edits.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Locks the template content so it cannot be edited until unlocked.',
 		idempotent: true,
 	},

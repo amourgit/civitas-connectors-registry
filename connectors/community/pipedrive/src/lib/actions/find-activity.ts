@@ -14,7 +14,7 @@ export const findActivityAction = createAction({
 	displayName: 'Find Activity',
 	description: 'Finds an activity by subject.',
 	audience: 'both',
-	aiMetadata: { description: 'Search activities by subject text, optionally narrowed by owner, type, done/not-done status, or a saved filter. Pick this to locate existing activities; matching is case-insensitive substring by default but can be made exact-match. Read-only and may return multiple matches.', idempotent: true },
+	usageHints: { description: 'Search activities by subject text, optionally narrowed by owner, type, done/not-done status, or a saved filter. Pick this to locate existing activities; matching is case-insensitive substring by default but can be made exact-match. Read-only and may return multiple matches.', idempotent: true },
 	props: {
 		subject: Property.ShortText({
 			displayName: 'Subject',

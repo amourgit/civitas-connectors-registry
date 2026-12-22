@@ -11,7 +11,7 @@ export const listPipelines = createAction({
   displayName: 'List Pipelines',
   description: 'List opportunity pipelines and their statuses.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every opportunity pipeline in the Close organization with id (pipe_...), name and its ordered opportunity statuses (id stat_..., label, type active/won/lost). Use a status id when creating or updating an opportunity. Read-only.',
     idempotent: true,
   },

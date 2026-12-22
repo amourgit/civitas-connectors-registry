@@ -12,7 +12,7 @@ export const getKbDocumentSourceUrl = createAction({
   description: 'Get a signed URL of the original file',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns a signed URL to download the original file of an uploaded knowledge base document.',
     idempotent: true,
   },

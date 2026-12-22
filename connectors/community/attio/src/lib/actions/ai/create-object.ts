@@ -12,7 +12,7 @@ export const attioCreateObjectAction = createAction({
 	description: 'Creates a custom object.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a new custom object type in the workspace. Add attributes to it with Create Attribute. Not idempotent; slugs must be unique.',
 		idempotent: false,
 	},

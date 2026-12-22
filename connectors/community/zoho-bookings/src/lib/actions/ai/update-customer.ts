@@ -13,7 +13,7 @@ export const zohoBookingsUpdateCustomerAction = createAction({
 	description: "Update a customer's name, email or phone.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Change a customer's name, email or phone by customer ID. Only the fields you pass change. The ID comes from Create Customer or from the customer's page URL in Zoho Bookings.",
 		idempotent: true,

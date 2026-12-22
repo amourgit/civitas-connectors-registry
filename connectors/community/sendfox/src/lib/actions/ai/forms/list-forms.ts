@@ -13,7 +13,7 @@ export const listFormsAction = createAction({
   description: 'List the signup forms in your SendFox account',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of signup forms with their IDs, titles, URLs and redirect URLs. Optionally filters by a search term. Use it to find a form ID for Get Form.',
     idempotent: true,

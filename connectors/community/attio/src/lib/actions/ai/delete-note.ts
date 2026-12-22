@@ -12,7 +12,7 @@ export const attioDeleteNoteAction = createAction({
 	description: 'Permanently deletes a note.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a note by ID. Cannot be undone.',
 		idempotent: false,
 	},

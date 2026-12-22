@@ -11,7 +11,7 @@ export const emailOpened = createTrigger({
   classification: 'READ',
   displayName: 'Email Opened',
   description: 'Triggers when a lead opens an email.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a lead opens an outreach email (EMAIL_OPENED). Represents recipient engagement; payload includes the lead, sending account, step, and campaign. Requires the webhook to be configured in ReachInbox.',
   },

@@ -10,7 +10,7 @@ export const sendFile = createAction({
   displayName: "Envoyer un fichier",
   description: "Envoie un fichier sur un dossier de formation ou de certification.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a document to a single folder (a training or certification folder selected via the folder-type input), provided as a direct file, a file URL, or a link to download. Not idempotent: each call adds a new document to the folder. Use to attach a file to one specific folder by its number.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const outlookCalendarDeleteCalendarAction = createAction({
   description: 'Deletes a calendar and its events.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Deletes a calendar and every event in it; the items move to Recoverable Items, while Permanently Delete Calendar purges them. The default calendar can't be deleted. Calendar IDs come from List Calendars or List Calendars in Group.",
     idempotent: false,

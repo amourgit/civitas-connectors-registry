@@ -33,7 +33,7 @@ export const newOrganization = createTrigger({
   classification: 'READ',
   displayName: 'New Organization',
   description: 'Fires when an organization is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new organization record is created in Zendesk. Represents a newly added company/account. Uses a Zendesk event-type webhook registered automatically, so no manual Zendesk Trigger setup is needed.',
   },
   auth: zendeskAuth,

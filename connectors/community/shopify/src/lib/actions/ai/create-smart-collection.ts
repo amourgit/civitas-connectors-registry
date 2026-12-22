@@ -17,7 +17,7 @@ export const shopifyAiCreateSmartCollection = createAction({
   displayName: 'Create Smart Collection',
   description: 'Create a rule-based collection that automatically includes products matching conditions.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one collection whose products are chosen automatically by conditions, for example product tag TAGGED_WITH "summer" or variant price LESS_THAN 25. match_type ALL requires every condition, ANY requires at least one. Price conditions need currency. Membership is computed by Shopify and may take a moment. Not available on Starter or Retail plans. Each call creates another collection, so retries create duplicates.',
     idempotent: false,

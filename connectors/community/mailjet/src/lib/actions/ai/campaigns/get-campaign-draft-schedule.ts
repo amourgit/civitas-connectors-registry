@@ -13,7 +13,7 @@ export const mailjetGetCampaignDraftScheduleAction = createAction({
 	description: 'Gets the scheduled send time of a campaign draft.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets the scheduled date and status of a campaign draft. Returns a 404 error when the draft is not scheduled.',
 		idempotent: true,

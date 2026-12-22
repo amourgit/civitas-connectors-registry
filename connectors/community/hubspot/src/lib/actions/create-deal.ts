@@ -23,7 +23,7 @@ export const createDealAction = createAction({
 	displayName: 'Create Deal',
 	description: 'Creates a deal in HubSpot.',
 	audience: 'both',
-	aiMetadata: { description: 'Creates a new deal in HubSpot, requiring a deal name plus a pipeline and stage, and returns the created deal. Use to open a new opportunity; use Update Deal to modify an existing one. Not idempotent: each call creates a separate deal, so guard against duplicates.', idempotent: false },
+	usageHints: { description: 'Creates a new deal in HubSpot, requiring a deal name plus a pipeline and stage, and returns the created deal. Use to open a new opportunity; use Update Deal to modify an existing one. Not idempotent: each call creates a separate deal, so guard against duplicates.', idempotent: false },
 	outputSchema: crmObjectOutputSchema,
 	propertyGroups: [
 		{

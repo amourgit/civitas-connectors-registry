@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { DEEPGRAM_TIMEOUTS, DeepgramApiError, deepgramClient } from './client';
 
-export const deepgramAuth = PieceAuth.SecretText({
+export const deepgramAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: `You can obtain your API key from [Deepgram Console](https://console.deepgram.com/).`,

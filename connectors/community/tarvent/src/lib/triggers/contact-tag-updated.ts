@@ -10,7 +10,7 @@ export const contactTagUpdatedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Contact Tag Added Or Removed',
   description: 'Triggers when a tag is added or removed from a contact.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a tag is added to or removed from a contact, with the direction (added vs. removed) selectable. Retried deliveries with the same event ID are ignored. Represents a change in a contact\'s tags.',
   },
   type: TriggerStrategy.WEBHOOK,

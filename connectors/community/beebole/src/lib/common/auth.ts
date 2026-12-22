@@ -1,7 +1,7 @@
 import { AuthenticationType, httpClient, HttpMethod } from "@civitas/connector-common";
-import { PieceAuth } from "@civitas/connector-sdk";
+import { ConnectorAuth } from "@civitas/connector-sdk";
 
-export const beeboleAuth = PieceAuth.SecretText({
+export const beeboleAuth = ConnectorAuth.SecretText({
   displayName: 'API Token',
   description: `To get your Beebole API token:
 

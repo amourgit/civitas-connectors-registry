@@ -76,7 +76,7 @@ export const emailitCustomApiCall = createAction({
   audience: 'human',
   classification: 'WRITE',
   outputSchema: emailitSchemas.customApiCall,
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends any request to the Emailit API at https://api.emailit.com/v2 with the connection API key, for endpoints the other actions do not cover. Returns the status, headers and body. Can send email or change data depending on the endpoint and method.',
     idempotent: false,

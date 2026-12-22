@@ -13,7 +13,7 @@ export const markEstimateSentAction = createAction({
 	description: 'Marks a draft estimate as sent.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Marks a draft estimate as sent without emailing it; use Email Estimate to actually send it. Use List Estimates to find the ID.',
 		idempotent: true,

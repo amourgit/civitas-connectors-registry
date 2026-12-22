@@ -11,7 +11,7 @@ export const assignConversationAction = createAction({
 	displayName: 'Assign Conversation',
 	description: 'Assigns a conversation to an admin or a team.',
 	audience: 'human',
-	aiMetadata: { description: 'Reassign an existing conversation to a specific admin or team by assignee ID, optionally with a message body. The assignee converges on retry, but each call logs a new assignment part and posts the optional message again, so it is not idempotent. The assignee ID must be a valid admin or team ID.', idempotent: false },
+	usageHints: { description: 'Reassign an existing conversation to a specific admin or team by assignee ID, optionally with a message body. The assignee converges on retry, but each call logs a new assignment part and posts the optional message again, so it is not idempotent. The assignee ID must be a valid admin or team ID.', idempotent: false },
 	propertyGroups: [
 		{ key: 'conversation', display: 'section', label: 'Conversation', icon: 'inbox', props: ['conversationId'] },
 		{ key: 'assignment', display: 'section', label: 'Assignment', icon: 'users', props: ['from', 'assigneeId', 'body'] },

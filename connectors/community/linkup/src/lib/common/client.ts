@@ -1,5 +1,5 @@
 import { HttpMethod, httpClient, HttpMessageBody, QueryParams } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { linkupAuth } from './auth';
 
 const BASE_URL = 'https://api.linkup.so';
@@ -9,7 +9,7 @@ export type LinkupApiCallParams = {
   path: string;
   queryParams?: Record<string, string | number | string[] | undefined>;
   body?: any;
-  auth: AppConnectionValueForAuthProperty<typeof linkupAuth>;
+  auth: CredentialValueForAuthProperty<typeof linkupAuth>;
 };
 
 export async function linkupApiCall<T extends HttpMessageBody>({

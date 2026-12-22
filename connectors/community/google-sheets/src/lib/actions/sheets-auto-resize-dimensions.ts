@@ -10,7 +10,7 @@ export const sheetsAutoResizeDimensions = createAction({
 	displayName: 'Auto-Resize Columns/Rows',
 	description: 'Auto-fit the width of columns or height of rows to their content.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Auto-fits the width of columns (or height of rows) to their content over a range. Use after writing data to make it readable. Indices are 0-based and half-open [start,end). Safe to retry — re-fitting produces the same result.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const getAppByLabelsAction = createAction({
   description: 'Gets an app from the URL labels of its organization, workspace and app.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Podio app from the three URL labels in its web address (podio.com/<org label>/<space label>/apps/<app label>), returning the same definition as Get App. Use it when you have a Podio link rather than an app id; with a space id use Get App on Space by URL Label instead.',
     idempotent: true,

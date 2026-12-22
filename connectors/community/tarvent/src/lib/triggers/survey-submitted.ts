@@ -10,7 +10,7 @@ export const surveySubmittedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Survey Submission Received',
   description: 'Triggers when a known or unknown contact submits a survey.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a known or unknown contact submits a Tarvent survey. Retried deliveries with the same event ID are ignored. Represents a survey submission and its responses.',
   },
   type: TriggerStrategy.WEBHOOK,

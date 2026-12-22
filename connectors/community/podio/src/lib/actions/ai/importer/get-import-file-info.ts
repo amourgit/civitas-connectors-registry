@@ -13,7 +13,7 @@ export const getImportFileInfoAction = createAction({
   description: 'Gets the row count and columns of a file to import.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the row count and the columns (id and name) of an uploaded CSV or Excel file, the column ids that Import App Items, Import Space Contacts and Preview Import Row map to fields. The file id comes from Upload File.',
     idempotent: true,

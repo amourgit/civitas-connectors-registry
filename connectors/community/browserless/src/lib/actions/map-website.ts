@@ -17,7 +17,7 @@ export const mapWebsite = createAction({
         { key: 'options', display: 'section', label: 'Options', icon: 'sliders', props: ['sitemap', 'includeSubdomains', 'ignoreQueryParameters'] },
     ],
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Discovers the URLs of a website from its sitemap plus links found on the page and returns them as a list (500 by default, up to 5000), optionally ranked by a search term. Use to find which pages exist before scraping or crawling them; it does not return page content (use Smart Scrape or Start Crawl for that). Read-only and safe to retry.',
         idempotent: true,

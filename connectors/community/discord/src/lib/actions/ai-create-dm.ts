@@ -14,7 +14,7 @@ export const discordCreateDm = createAction({
   displayName: 'Create DM Channel',
   description: 'Open (or fetch) a direct-message channel with a user.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Opens a direct-message channel with a user by user ID (POST /users/@me/channels) and returns the DM channel ID. Discord returns the existing DM channel if one is already open, so this is idempotent. Pair the returned channel_id with Send Message to DM the user.',
     idempotent: true,

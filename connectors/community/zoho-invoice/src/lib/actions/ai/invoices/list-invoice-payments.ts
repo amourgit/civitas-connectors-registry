@@ -13,7 +13,7 @@ export const listInvoicePaymentsAction = createAction({
 	description: 'Lists the payments recorded against an invoice.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the payments applied to an invoice with payment_id, invoice_payment_id, date and amount. The invoice_payment_id is what Delete Invoice Payment needs. Use List Invoices to find the ID.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const runBatchAction = createAction({
 	description: 'Runs up to 30 create, update, delete or query operations in one call.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs up to 30 operations (create, update, delete, void or query on any entity) in one call; each item needs a unique bId. Items run independently, so when some fail the others are still applied, and the error lists the failed bIds. Not idempotent: retrying re-runs the creates.',
 		idempotent: false,

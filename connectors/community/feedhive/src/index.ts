@@ -1,6 +1,6 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { feedhiveAuth } from './lib/common/auth';
 import { postNotificationTrigger } from './lib/triggers/post-notification';
 import { commentNotificationTrigger } from './lib/triggers/comment-notification';
@@ -14,12 +14,11 @@ import { fireWorkflowTriggerAction } from './lib/actions/fire-workflow-trigger';
 
 export { feedhiveAuth };
 
-export const feedhive = createPiece({
+export const feedhive = createConnector({
   displayName: 'FeedHive',
   description: 'Schedule, manage and publish social media content with FeedHive.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/feedhive.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   auth: feedhiveAuth,
   authors: ['bst1n'],
   actions: [

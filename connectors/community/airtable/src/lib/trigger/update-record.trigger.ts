@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   DropdownState,
   Property,
   StaticPropsValue,
@@ -413,7 +413,7 @@ export const airtableUpdatedRecordTrigger = createTrigger({
   description:
     'Triggers when a record is created or changed in the selected table.',
   outputSchema: updatedRecordTriggerOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a record is created or modified in the selected base and table (optionally scoped to a view), detected via a chosen Last Modified Time field. Represents a row that was newly added or changed since the last poll; the table must have a last-modified timestamp field for this to work.',
   },
@@ -451,7 +451,7 @@ export const airtableUpdatedRecordTrigger = createTrigger({
       store: context.store,
       remember: true,
     });
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       const existing = await loadState(context.store);
       if (!isNil(existing)) {
         await saveState({ store: context.store, state: existing });
@@ -551,7 +551,7 @@ export const airtableUpdatedRecordTrigger = createTrigger({
 });
 
 type UpdatedRecordProps = StaticPropsValue<typeof props>;
-type AirtableAuthValue = AppConnectionValueForAuthProperty<typeof airtableAuth>;
+type AirtableAuthValue = CredentialValueForAuthProperty<typeof airtableAuth>;
 type RememberedField = { saved: string; fieldId: string; fieldName?: string };
 type FieldIdsByName = Map<string, string>;
 type ModifiedRecord = { record: AirtableRawRecord; modifiedMs: number };

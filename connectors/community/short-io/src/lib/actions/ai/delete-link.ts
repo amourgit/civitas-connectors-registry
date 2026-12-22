@@ -12,7 +12,7 @@ export const deleteLinkAiAction = createAction({
   description: 'Permanently delete a short link by ID; a repeat call reports it as already deleted.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a short link by ID; the short URL stops working. A repeat call reports already deleted.',
     idempotent: true,
   },

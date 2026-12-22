@@ -11,7 +11,7 @@ export const deleteFormAction = createAction({
   displayName: 'Delete Form',
   description: 'Permanently deletes a form and all of its responses.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently delete a Typeform form together with all of its responses. Cannot be undone; confirm with the user first. To stop new responses without losing data, use Update Form with Public set to Closed instead.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const mailjetCreateContactAction = createAction({
 	description: 'Creates a Mailjet contact.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a contact in the account. Fails if the email already exists; use Get Contact to check first. To add the contact to a list use Add Contact to List, and to set property values use Update Contact Data.',
 		idempotent: false,

@@ -14,7 +14,7 @@ export const clickupAddTagToTaskAi = createAction({
   classification: 'WRITE',
   description: 'Add an existing space tag to a task',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Add an existing space-level tag to a ClickUp task by tag name. The tag must already exist in the space (list them with Get Space Tags or create one with Create Space Tag); this does not create new tags. Use Remove Tag From Task to take a tag off. Re-adding a tag the task already has is a no-op, so it is idempotent.',
     idempotent: true,

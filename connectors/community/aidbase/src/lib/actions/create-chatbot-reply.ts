@@ -11,7 +11,7 @@ export const createChatbotReply = createAction({
   description:
     'Generates an AI chatbot reply given a message and optional session context.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a message to a specified Aidbase chatbot and returns its AI-generated reply. Pass a session id to continue an existing conversation, or omit it to start a new one. Use to get an automated support answer for a user message; requires the chatbot id and the message text. Not idempotent: each call generates a fresh reply and advances the conversation.',
     idempotent: false,

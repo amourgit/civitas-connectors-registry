@@ -1,5 +1,5 @@
 import {
-  PieceAuth,
+  ConnectorAuth,
   Property,
   createAction,
   tryCatch,
@@ -9,13 +9,13 @@ import { wordFile } from '../common/word-file';
 import { extractTextActionOutputSchema } from '../output-schemas';
 
 export const extractText = createAction({
-  auth: PieceAuth.None(),
+  auth: ConnectorAuth.None(),
   audience: 'both',
   name: 'extract_text',
   classification: 'READ',
   displayName: 'Extract Text',
   description: 'Get the text, headers and footers of a Word document (.docx).',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads a Word document (.docx, .docm, .dotx, including password-protected ones) and returns its text in reading order: paragraphs, tables as aligned rows, lists, text boxes and footnotes, with page headers and footers returned separately. Use it to read a Word attachment or file before summarizing, classifying or parsing it; use Extract Text in the PDF piece for PDFs and Read File in Files Helper for plain-text files. Legacy .doc files are rejected with a request to save them as .docx; read-only and idempotent.',
     idempotent: true,

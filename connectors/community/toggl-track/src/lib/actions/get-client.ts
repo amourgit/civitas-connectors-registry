@@ -12,7 +12,7 @@ export const getClient = createAction({
   displayName: 'Get Client',
   description: 'Get a client by its ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one client by ID. Notes and external reference are null on Toggl 2.0. Fails clearly when it does not exist. Read-only.',
     idempotent: true,

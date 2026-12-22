@@ -8,7 +8,7 @@ export default createAction({
   displayName: 'Create Playlist',
   description: 'Creates a new playlist for the current user',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Creates a new empty playlist owned by the current user with the given name and optional description. Set Public to true for a public playlist; when an agent leaves it unset or false the playlist is private. Collaborative needs Public false. Use it to set up a playlist before adding items. Not idempotent: each call creates a separate playlist even with identical input. Spotify's own reads may still report public: true for a playlist that was set private, so do not use a follow-up read to confirm visibility.",
     idempotent: false,
   },

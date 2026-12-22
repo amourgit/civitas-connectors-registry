@@ -13,7 +13,7 @@ export const pineconeChatWithAssistantAction = createAction({
 	description: 'Asks an assistant a question and gets an answer with citations.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Sends the conversation to an assistant and returns its answer grounded in the assistant's files, with citations to the file pages used. Not streamed.",
 		idempotent: false,

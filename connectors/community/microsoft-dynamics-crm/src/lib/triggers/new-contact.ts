@@ -10,7 +10,7 @@ export const newContactTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Contact',
   description: 'Triggers when a new contact is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once per new Dynamics 365 contact, with its main fields.',
   },
   props: {},
@@ -33,7 +33,7 @@ export const newContactTrigger = createTrigger({
       client: makeClient(context.auth),
       store: context.store,
       config: CONFIG,
-      isRepublish: context.isRepublish,
+      isResubscribe: context.isResubscribe,
     });
   },
   async onDisable(context) {

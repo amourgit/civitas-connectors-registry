@@ -12,7 +12,7 @@ export const redditMarkAllMessagesRead = createAction({
   description: 'Marks every item in your inbox as read.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks every unread inbox item (messages, replies, mentions) as read. Reddit processes it asynchronously, so List Messages may show unread items for a few seconds. Needs the `privatemessages` scope: older connections must reconnect.',
     idempotent: true,

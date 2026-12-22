@@ -8,7 +8,7 @@ export const createProject = createAction({
   displayName: 'Create Project',
   description: 'Adds a new project.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new project in Copper CRM with a name and optional details. Use to add a project record. Requires a name. Not idempotent: each call creates a separate project even with identical input.',
     idempotent: false,

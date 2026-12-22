@@ -14,7 +14,7 @@ export const discordPinMessage = createAction({
   displayName: 'Pin Message',
   description: 'Pin a message in a channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pins a message in a channel by channel ID and message ID (PUT /channels/{channel_id}/pins/{message_id}). Idempotent: re-pinning an already-pinned message is a no-op. A channel holds at most 50 pins. Requires the bot to have Manage Messages permission.',
     idempotent: true,

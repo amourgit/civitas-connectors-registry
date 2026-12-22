@@ -15,7 +15,7 @@ export const zohoDeskUpdateManyTicketsAction = createAction({
 	description: 'Sets one field to the same value on several tickets.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets one field (by API name, e.g. "priority" or "cf_region") to the same value on several tickets at once. Use Update Ticket to change several fields on one ticket.',
 		idempotent: true,

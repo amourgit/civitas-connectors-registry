@@ -13,7 +13,7 @@ export const updatePaymentAction = createAction({
 	description: 'Changes fields of an existing payment.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you set on one payment (a sparse update); the latest SyncToken is read first. Setting Lines replaces all existing lines, so pass the full list (from Get Payment) with your changes. Get the id from List Payments.',
 		idempotent: true,

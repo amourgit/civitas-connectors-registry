@@ -14,7 +14,7 @@ export const zohoDeskListTicketCallsAction = createAction({
 	description: 'Lists the calls logged on a ticket.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: { description: 'Lists the calls logged on one ticket.', idempotent: true },
+	usageHints: { description: 'Lists the calls logged on one ticket.', idempotent: true },
 	props: {
 		orgId: zohoDeskProps.orgId({
 			required: true,

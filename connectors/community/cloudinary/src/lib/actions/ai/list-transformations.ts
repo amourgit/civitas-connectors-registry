@@ -13,7 +13,7 @@ export const cloudinaryListTransformations = createAction({
   description: 'Lists transformations used in the account, optionally only named ones.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists transformations (name, named flag, used flag, allowed_for_strict) generated or defined in the account. Set Named Only to list reusable named transformations, which deliver as t_<name> in URLs. Pages with next_cursor.',
     idempotent: true,

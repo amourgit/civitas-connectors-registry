@@ -11,7 +11,7 @@ export const listBranchesAction = createAction({
   description: 'Lists or searches the branches of the repository.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists branches of a GitLab repository, optionally filtered by a search term (use ^term or term$ to match the start or end). Returns one page plus nextPage/hasMore.',
     idempotent: true,

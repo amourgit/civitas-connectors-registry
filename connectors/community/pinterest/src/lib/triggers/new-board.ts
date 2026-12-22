@@ -3,7 +3,7 @@ import {
   TriggerStrategy,
   Property,
   OAuth2PropertyValue,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -19,7 +19,7 @@ import { adAccountIdDropdown } from '../common/props';
 import { newBoardTriggerOutputSchema } from '../output-schemas';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof pinterestAuth>,
+  CredentialValueForAuthProperty<typeof pinterestAuth>,
   Record<string, any>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -108,7 +108,7 @@ export const newBoard = createTrigger({
   outputSchema: newBoardTriggerOutputSchema,
   displayName: 'New Board',
   description: 'Fires when a new board is created in the account.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fires when a new board is created in the authenticated Pinterest account, emitting the board record. Polls the account's boards and detects ones created since the last check, optionally filtered by privacy.",
   },

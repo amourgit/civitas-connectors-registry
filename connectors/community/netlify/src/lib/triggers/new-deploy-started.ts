@@ -10,7 +10,7 @@ export const newDeployStarted = createTrigger({
   classification: 'READ',
   displayName: 'New Deploy Started',
   description: 'Fires when a deploy starts building on your Netlify site.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a deploy on the selected Netlify site starts building (the Deploy started notification, event deploy_building), before it finishes. Use it to react the moment a build kicks off, e.g. to notify or track in-progress deploys.',
   },
   props: {

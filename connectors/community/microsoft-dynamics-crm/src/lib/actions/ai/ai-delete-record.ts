@@ -11,7 +11,7 @@ export const aiDeleteRecordAction = createAction({
   displayName: 'Delete Record',
   description: 'Permanently deletes a record.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one Dynamics 365 record by entitySet and GUID; related child records may be deleted by cascade rules. Not idempotent: a repeat call fails with 404.',
     idempotent: false,

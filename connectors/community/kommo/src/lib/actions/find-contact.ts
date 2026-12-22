@@ -10,7 +10,7 @@ export const findContactAction = createAction({
   displayName: 'Find Contact',
   description: 'Searches contacts by any filled field.',
   audience: 'both',
-  aiMetadata: { description: 'Searches contacts in a Kommo CRM account by a free-text query matched against the contacts\' filled fields, returning all matching contacts. Use to resolve a contact (e.g. by name, email, or phone) before referencing or updating it; the query is required. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Searches contacts in a Kommo CRM account by a free-text query matched against the contacts\' filled fields, returning all matching contacts. Use to resolve a contact (e.g. by name, email, or phone) before referencing or updating it; the query is required. Read-only and idempotent.', idempotent: true },
   props: {
     query: Property.ShortText({
       displayName: 'Search Term',

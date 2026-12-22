@@ -1,6 +1,6 @@
 import {
   DropdownOption,
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
   Property,
 } from '@civitas/connector-sdk';
 import {

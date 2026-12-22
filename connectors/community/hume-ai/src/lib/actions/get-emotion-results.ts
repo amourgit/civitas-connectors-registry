@@ -8,7 +8,7 @@ export const getEmotionResults = createAction({
   displayName: 'Get Emotion Results',
   description: 'Get the emotion predictions and status of an analysis job.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Fetch the predictions and current state of a Hume AI Expression Measurement batch job by its job ID. Use after starting a job with Analyze Emotions from URL to poll for and collect results; the job may still be processing if not yet complete. This is a read-only lookup and is idempotent.',
     idempotent: true,
   },

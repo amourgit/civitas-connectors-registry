@@ -11,7 +11,7 @@ export const listOrdersAction = createAction({
   displayName: 'List Orders',
   description: 'Retrieves orders of store.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves a paginated list of all orders for a Quickzu store, controlled by page number and page size. Use to browse order history or find recent orders. Idempotent read-only lookup.',
     idempotent: true,

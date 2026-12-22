@@ -13,7 +13,7 @@ export const deleteRowsAction = createAction({
 	displayName: 'Delete Rows',
 	description: 'Permanently deletes rows from a table by row ID.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes 1-500 rows (by row ID) from a Coda table or view. Use only when the user asks to remove rows; get the IDs from List Rows first. Row IDs that no longer exist are ignored, so a repeat call leaves the same end state and it is idempotent.',
 		idempotent: true,
 	},

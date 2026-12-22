@@ -13,7 +13,7 @@ export const mauticDeleteTweetAction = createAction({
 	description: 'Permanently deletes a Mautic tweet.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a tweet template. Needs the Social plugin. Cannot be undone.',
 		idempotent: false,
 	},

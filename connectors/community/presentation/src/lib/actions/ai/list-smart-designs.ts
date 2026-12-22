@@ -14,7 +14,7 @@ export const listSmartDesigns = createAction({
   description: 'List Smart Designs available to the account.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Smart Designs with their ids, one page at a time. Use the id as smart_design in presentation_generate_presentation.',
     idempotent: true,

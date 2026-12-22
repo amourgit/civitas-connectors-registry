@@ -10,7 +10,7 @@ export const convertCsvToJsonAction = createAction({
     displayName: 'Convert CSV to JSON',
     description: 'Turn CSV text into a list of rows you can loop over.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Parse CSV text into a list of JSON objects, one per row, keyed by the header row unless the first row is data. Pass the CSV content itself, not a file or URL. Read-only and safe to retry.',
         idempotent: true,

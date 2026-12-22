@@ -11,7 +11,7 @@ export const listTagsAction = createAction({
   displayName: 'List Tags',
   description: 'List all custom tags configured on your account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every custom tag configured on the account. Use to discover tag IDs/names before filtering or attaching tags, or to delete one via "Delete Tag". Takes no input; returns an empty list when the account has no custom tags. Read-only and idempotent.',
     idempotent: true,

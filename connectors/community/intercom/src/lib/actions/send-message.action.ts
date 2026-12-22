@@ -7,7 +7,7 @@ export const sendMessageAction = createAction({
 	auth: intercomAuth,
 	description: 'Sends an email or in-app message from an admin to a contact.',
 	audience: 'human',
-	aiMetadata: { description: 'Send a new outbound message from an admin to a contact, as either an email (with subject and template) or an in-app chat message. Each call sends a new message and may open a conversation, so it is not idempotent. Use to initiate contact; to respond within an existing conversation use Reply to conversation.', idempotent: false },
+	usageHints: { description: 'Send a new outbound message from an admin to a contact, as either an email (with subject and template) or an in-app chat message. Each call sends a new message and may open a conversation, so it is not idempotent. Use to initiate contact; to respond within an existing conversation use Reply to conversation.', idempotent: false },
 	displayName: 'Send Message',
 	name: 'send_message',
 	classification: 'WRITE',

@@ -9,7 +9,7 @@ export const newTask = createTrigger({
   name: 'newTask',
   displayName: 'New Task',
   description: 'Triggers when a new task is created.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new task is created in Copper CRM, via a Copper webhook. Emits the newly created task record.',
   },

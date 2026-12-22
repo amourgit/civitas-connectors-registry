@@ -12,7 +12,7 @@ export const getAgentWidget = createAction({
   description: 'Get the embed widget config of an agent',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the website widget configuration of an agent.',
     idempotent: true,
   },

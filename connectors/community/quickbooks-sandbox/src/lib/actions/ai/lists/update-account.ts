@@ -13,7 +13,7 @@ export const updateAccountAction = createAction({
 	description: 'Changes fields of an existing account.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you set on one account: it reads the current account and sends it back with your changes, so unset fields keep their values. Accounts cannot be deleted; set Active to No to deactivate one (it must have a zero balance). Get the id from List Accounts.',
 		idempotent: true,

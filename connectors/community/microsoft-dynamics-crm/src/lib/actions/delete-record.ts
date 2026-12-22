@@ -10,7 +10,7 @@ export const deleteRecordAction = createAction({
   displayName: 'Delete Record',
   description: 'Permanently deletes an existing record.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a single record of a chosen Dynamics 365 / Dataverse entity type by its record ID. Not idempotent: a second call for the same ID fails because the record no longer exists.',
     idempotent: false,

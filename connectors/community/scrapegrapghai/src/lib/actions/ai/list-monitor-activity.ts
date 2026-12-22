@@ -13,7 +13,7 @@ export const listMonitorActivityAction = createAction({
 	description: "Lists a monitor's recent runs with change flags.",
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Returns a monitor's recent runs, newest first, each with status, duration, whether the page changed and per-format diffs. Each run `id` can be passed to Get History Entry for the captured content. Pass `nextCursor` as Cursor for older runs.",
 		idempotent: true,

@@ -13,7 +13,7 @@ export const createTemplateAction = createAction({
 	description: 'Creates a blank template in your Robolly account.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a blank template (an empty canvas, no elements) in the Robolly account and returns it with its ID; elements are added in the Robolly editor. Each call creates another template, plans cap the number of templates, and the API offers no way to delete one.',
 		idempotent: false,

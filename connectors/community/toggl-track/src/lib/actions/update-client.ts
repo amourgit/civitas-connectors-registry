@@ -16,7 +16,7 @@ export const updateClient = createAction({
   displayName: 'Update Client',
   description: 'Update the name, notes, or external reference of a client.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a client by ID; omitted fields keep their value, and Clear Notes empties the notes. Notes and external reference are Classic only. Returns the updated client. Safe to retry.',
     idempotent: true,

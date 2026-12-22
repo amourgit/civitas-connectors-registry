@@ -13,7 +13,7 @@ export const senderCancelScheduledCampaignAction = createAction({
 	description: 'Cancels a scheduled campaign.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Cancels the schedule of a campaign that has not sent yet, returning it to draft.',
 		idempotent: true,
 	},

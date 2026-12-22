@@ -11,7 +11,7 @@ export const createCustomFieldAiAction = createAction({
 	displayName: 'Create Custom Field',
 	description: 'Creates a custom subscriber field in a publication.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new custom subscriber field (name and kind) in a beehiiv publication so subscriptions can store it. Check "List Custom Fields" first: each call creates a field, so a repeat can create a duplicate or fail on the existing name.',
 		idempotent: false,

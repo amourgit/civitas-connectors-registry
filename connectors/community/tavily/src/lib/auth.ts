@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { AuthenticationType, httpClient, HttpMethod } from '@civitas/connector-common';
 
 const markdownDescription = `
@@ -9,7 +9,7 @@ Follow these steps to obtain your Tavily API Key:
 3. Locate and copy your API key from the dashboard.
 `;
 
-export const tavilyAuth = PieceAuth.SecretText({
+export const tavilyAuth = ConnectorAuth.SecretText({
 	description: markdownDescription,
 	displayName: 'API Key',
 	required: true,

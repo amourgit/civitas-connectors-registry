@@ -13,7 +13,7 @@ export const zohoBookingsUpdateServiceAction = createAction({
 	description: 'Update a one-on-one service.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Change a one-on-one service's name, duration, cost, buffers, description, assigned staff, meeting mode or status (active or inactive). Only the fields you pass change; Staff IDs replaces the whole assigned list. Use List Services for the ID.",
 		idempotent: true,

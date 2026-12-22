@@ -8,7 +8,7 @@ export const contactRepliedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Contact Replied',
 	description: 'Triggers when a contact replies to a conversation. Outputs the conversation.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a contact (user or lead) replies to an existing conversation in Intercom. Does not fire for admin or teammate replies. Outputs the conversation object reflecting the new reply from the contact.',
 	},
 	props: {},

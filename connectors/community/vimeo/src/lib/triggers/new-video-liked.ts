@@ -1,9 +1,9 @@
-import { PiecePropValueSchema, createTrigger, TriggerStrategy, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { ConnectorPropValueSchema, createTrigger, TriggerStrategy, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { vimeoAuth } from '../auth';
 import { apiRequest } from '../common';
 import { DedupeStrategy, Polling, pollingHelper, HttpMethod } from '@civitas/connector-common';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof vimeoAuth>, object> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof vimeoAuth>, object> = {
   strategy: DedupeStrategy.LAST_ITEM,
   async items({ auth, lastItemId }) {
     const response = await apiRequest({
@@ -39,7 +39,7 @@ export const newVideoLiked = createTrigger({
   classification: 'READ',
   displayName: 'New Video I\'ve Liked',
   description: 'Triggers when you like a new video on Vimeo',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when the authenticated user likes a new video on Vimeo. Polls the user\'s likes list and emits each newly liked video.',
   },
   auth: vimeoAuth,

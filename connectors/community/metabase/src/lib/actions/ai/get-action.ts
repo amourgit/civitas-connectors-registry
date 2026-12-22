@@ -12,7 +12,7 @@ export const getActionAction = createAction({
   description: 'Get a Metabase action by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Metabase action with its type, query and parameters (the parameter ids Execute Action expects).',
     idempotent: true,

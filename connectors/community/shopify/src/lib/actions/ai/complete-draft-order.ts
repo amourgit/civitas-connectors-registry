@@ -16,7 +16,7 @@ export const shopifyAiCompleteDraftOrder = createAction({
   displayName: 'Complete Draft Order',
   description: 'Turn a draft order into a real order.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Converts a draft order into a real order and reserves its inventory; the new order id is returned in order_id. To leave the order payment-pending, set payment terms on the draft first with update_draft_order; without payment terms Shopify records the order as paid. A payment gateway id only chooses the gateway the payment is recorded against; it does not keep the order unpaid. Completing twice fails, so do not repeat it.',
     idempotent: false,

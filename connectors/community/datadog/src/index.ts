@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import {
   constructDatadogBaseHeaders,
@@ -6,16 +6,15 @@ import {
 } from './lib/common/helpers';
 import { sendMultipleLogs } from './lib/actions/send-multiple-logs';
 import { sendOneLog } from './lib/actions/send-one-log';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { datadogAuth } from './lib/common/auth';
 
-export const datadog = createPiece({
+export const datadog = createConnector({
   displayName: 'Datadog',
   description: 'Cloud monitoring and analytics platform',
   auth: datadogAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/datadog.png',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   authors: ['chaimaa-kadaoui'],
   actions: [
     sendMultipleLogs,

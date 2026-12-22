@@ -16,7 +16,7 @@ export const stripeListDisputes = createAction({
   displayName: 'List Disputes (Agent)',
   description: 'List Stripe disputes (chargebacks).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pages through disputes (chargebacks), newest first, optionally filtered by charge, PaymentIntent, or created range. Use to enumerate disputes or resolve a dispute ID; use Get Dispute when you have the dp_ ID. Read-only and idempotent.',
     idempotent: true,

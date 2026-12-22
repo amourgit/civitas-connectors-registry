@@ -11,7 +11,7 @@ export const searchYoutubeAi = createAction({
   displayName: 'YouTube Search (Agent)',
   description: 'Search YouTube for videos matching a query.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search YouTube for videos about a topic or query. Use to find videos, discover channels, look up video content, or research what is being published about a subject. For news articles pick Search Google News.',
     idempotent: true,

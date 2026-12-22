@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCompany } from './lib/actions/create-company';
 import { createContactList } from './lib/actions/create-contact-list';
 import { createEmailCampaign } from './lib/actions/create-email-campaign';
@@ -50,14 +50,13 @@ import { emailClicked } from './lib/triggers/email-clicked';
 import { emailDelivered } from './lib/triggers/email-delivered';
 import { emailOpened } from './lib/triggers/email-opened';
 
-export const sendinblue = createPiece({
+export const sendinblue = createConnector({
   displayName: 'Brevo',
   description:
     'Email, SMS and contact marketing platform, formerly Sendinblue.',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/brevo.png',
   authors: ["kanarelo","BLaidzX","Salem-Alaa","kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   auth: sendinblueAuth,
   actions: [
     createOrUpdateContact,

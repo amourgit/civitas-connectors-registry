@@ -13,7 +13,7 @@ export const conversationPartTagged = createTrigger({
   classification: 'READ',
   displayName: 'Tag Added to Conversation Message',
   description: 'Triggers when a message in a conversation is tagged.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a tag is applied to an individual part (message) within a conversation in Intercom. An optional Tag input limits the trigger to a specific tag; if left empty it fires for any tag added to a conversation part. Outputs the affected conversation and the tag that was added.',
   },
   props: {

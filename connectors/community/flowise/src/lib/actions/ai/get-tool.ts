@@ -12,7 +12,7 @@ export const getToolAction = createAction({
 	description: 'Gets one custom tool by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one custom tool by ID, including its input schema and JavaScript function.',
 		idempotent: true,
 	},

@@ -10,7 +10,7 @@ export const createRecordAction = createAction({
   displayName: 'Create Record',
   description: 'Creates a new record in any table.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new record of a chosen Dynamics 365 / Dataverse entity type from the picked field values. Not idempotent: each call inserts a new record.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const listProjectInvoicesAction = createAction({
 	description: 'Lists the invoices raised for a project.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the invoices raised for one project with invoice_id, number, date, total and balance, one page at a time. Use List Projects to find the project ID; use List Invoices for invoices across all projects.',
 		idempotent: true,

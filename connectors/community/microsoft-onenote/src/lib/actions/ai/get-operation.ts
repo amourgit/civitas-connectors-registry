@@ -15,7 +15,7 @@ export const getOperationAction = createAction({
   description: 'Gets the status of a OneNote copy operation.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the status of a copy started by Copy Notebook, Copy Section to Notebook, Copy Section to Section Group or Copy Page to Section, once. Status is NotStarted, Running, Completed or Failed; when Completed, resourceLocation points to the new item.',
     idempotent: true,

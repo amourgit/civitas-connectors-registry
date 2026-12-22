@@ -9,7 +9,7 @@ export const asanaListProjectTemplatesAction = createAction({
   displayName: 'List Project Templates',
   description: 'List the custom project templates of an Asana team, or of a plain workspace (paid Asana plans only).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists custom project templates in a workspace or a team, with the date variables (requested_dates) and roles (requested_roles) each one needs. Use it to get the template gid and the date and role gids before Instantiate Project Template. Set Team GID or Workspace GID, not both. In an organization (a company-domain workspace, is_organization=true in List Workspaces) Asana rejects Workspace GID with "Not a valid regular workspace", so use Team GID there (get it from List Teams); Workspace GID only works for plain workspaces. Custom templates need a paid Asana plan. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

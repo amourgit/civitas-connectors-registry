@@ -12,7 +12,7 @@ export const deletePageAction = createAction({
 	displayName: 'Delete Page',
 	description: 'Deletes a page and everything on it, including its tables.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Deletes a Coda page with its content and any tables on it. Use only when the user asks to remove the page. A repeat call finds it gone and reports Already Deleted instead of failing, so it is idempotent.',
 		idempotent: true,
 	},

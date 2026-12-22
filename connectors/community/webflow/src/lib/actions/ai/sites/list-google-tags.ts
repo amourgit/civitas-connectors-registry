@@ -13,7 +13,7 @@ export const listGoogleTagsAction = createAction({
 	description: 'Lists the Google Tag IDs configured on a site.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists the Google Tag IDs (G-, GT-, AW-, DC-) configured on a site, with each tag's display name and order. Get the site id from List Sites.",
 		idempotent: true,

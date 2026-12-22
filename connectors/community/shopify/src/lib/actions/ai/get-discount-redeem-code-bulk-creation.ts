@@ -20,7 +20,7 @@ export const shopifyAiGetDiscountRedeemCodeBulkCreation = createAction({
   displayName: 'Get Discount Redeem Code Bulk Creation',
   description: 'Check the progress and results of a redeem code import started by add_discount_redeem_codes.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one redeem code import started by add_discount_redeem_codes: done, how many codes were sent, imported and failed, and one page of the submitted codes with the created code id or the errors for each (for example "has already been taken"). A single read, not a wait: call again later while done is false. Page through the codes with end_cursor while has_next_page is true. Needs the read_discounts access scope. Read-only.',
     idempotent: true,

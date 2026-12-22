@@ -43,11 +43,11 @@ afterEach(() => {
 });
 
 describe('metadata', () => {
-  it('ai actions have outputSchema, aiMetadata and no dropdowns', () => {
+  it('ai actions have outputSchema, usageHints and no dropdowns', () => {
     for (const a of Object.values(close.actions())) {
       if (a.audience !== 'ai') continue;
       expect(a.outputSchema, a.name).toBeDefined();
-      expect(a.aiMetadata?.description, a.name).toBeTruthy();
+      expect(a.usageHints?.description, a.name).toBeTruthy();
       for (const p of Object.values(a.props)) {
         expect(['DROPDOWN', 'MULTI_SELECT_DROPDOWN', 'DYNAMIC']).not.toContain(Reflect.get(p, 'type'));
       }

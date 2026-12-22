@@ -11,7 +11,7 @@ export const findCampaign = createAction({
   displayName: 'Find Campaign',
   description: 'Search sent campaigns for the specified query terms. Mailchimp search does not include drafts or scheduled campaigns; use List Campaigns for those.',
   audience: 'both',
-  aiMetadata: { description: 'Searches sent campaigns only (Mailchimp search skips drafts and scheduled campaigns; use List Campaigns for those) by a free-text query (matching titles, subject lines, and related fields) and returns the matches. Use to locate a campaign by name or wording before reading or acting on it. Read-only and idempotent; a query is required.', idempotent: true },
+  usageHints: { description: 'Searches sent campaigns only (Mailchimp search skips drafts and scheduled campaigns; use List Campaigns for those) by a free-text query (matching titles, subject lines, and related fields) and returns the matches. Use to locate a campaign by name or wording before reading or acting on it. Read-only and idempotent; a query is required.', idempotent: true },
   outputSchema: mailchimpOutputSchemas['findCampaign'],
   propertyGroups: [
     {

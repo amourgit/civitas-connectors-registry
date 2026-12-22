@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { addSubtractDateAction } from './lib/actions/add-subtract-date';
 import { dateDifferenceAction } from './lib/actions/date-difference';
 import { extractDateParts } from './lib/actions/extract-date-parts';
@@ -12,11 +12,10 @@ import { lastDayOfPreviousMonthAction } from './lib/actions/last-day-of-prior-mo
 
 const description = `Manipulate, format, and extract time units for all your date and time needs.`;
 
-export const utilityDate = createPiece({
+export const utilityDate = createConnector({
   displayName: 'Date Helper',
-  auth: PieceAuth.None(),
-  minimumSupportedRelease: '0.88.2',
-  categories: [PieceCategory.CORE],
+  auth: ConnectorAuth.None(),
+  categories: [ConnectorCategory.CORE],
   logoUrl: 'https://cdn.activepieces.com/pieces/new-core/date-helper.svg',
   authors: [
     'joeworkman',

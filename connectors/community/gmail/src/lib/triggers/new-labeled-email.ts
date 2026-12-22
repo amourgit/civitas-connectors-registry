@@ -135,7 +135,7 @@ export const gmailNewLabeledEmailTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Labeled Email',
   description: 'Triggers when this label is added to an email.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when the specified label is applied to an email (either newly received with the label or labeled afterward). Each event represents one message that just gained that label, with its parsed contents and label info.',
   },
@@ -150,7 +150,7 @@ export const gmailNewLabeledEmailTrigger = createTrigger({
   type: TriggerStrategy.POLLING,
   onEnable: async (context) => {
     if (
-      context.isRepublish &&
+      context.isResubscribe &&
       !isNil(await context.store.get('lastHistoryId'))
     ) {
       return;
@@ -165,7 +165,7 @@ export const gmailNewLabeledEmailTrigger = createTrigger({
     await context.store.put('lastHistoryId', profile.data.historyId);
   },
   onDisable: async (context) => {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       return;
     }
     await context.store.delete('lastHistoryId');

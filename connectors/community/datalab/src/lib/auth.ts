@@ -1,7 +1,7 @@
-import { isPieceServerContextError, PieceAuth } from '@civitas/connector-sdk';
+import { isHostContextError, ConnectorAuth } from '@civitas/connector-sdk';
 import { datalabClient } from './common/client';
 
-export const datalabAuth = PieceAuth.SecretText({
+export const datalabAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `To get your API key:
 1. Sign in to Datalab and open [API Keys](https://www.datalab.to/app/keys).
@@ -22,7 +22,7 @@ export const datalabAuth = PieceAuth.SecretText({
       }
       return { valid: false, error: `Datalab rejected this API key. Create a new one at ${datalabClient.KEYS_URL} and paste it here.` };
     } catch (error) {
-      if (isPieceServerContextError(error)) {
+      if (isHostContextError(error)) {
         throw error;
       }
       if (error instanceof datalabClient.DatalabError) {

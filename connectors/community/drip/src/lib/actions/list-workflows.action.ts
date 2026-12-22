@@ -11,7 +11,7 @@ export const listWorkflowsAction = createAction({
   description: 'Lists workflows one page at a time.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Drip workflows (visual automations) one page at a time with ID, name and status (draft, active, paused). Use to find a Workflow ID for Start Workflow for Subscriber; pass the next page while hasMore is true. Read-only and idempotent.',
     idempotent: true,

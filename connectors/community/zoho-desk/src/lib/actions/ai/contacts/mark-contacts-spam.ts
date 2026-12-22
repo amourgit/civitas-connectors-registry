@@ -15,7 +15,7 @@ export const zohoDeskMarkContactsSpamAction = createAction({
 	description: 'Marks contacts as spam or not spam.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Marks one or more contacts as spam (Is Spam = Yes) or clears the mark (No), optionally doing the same to their existing tickets.',
 		idempotent: true,

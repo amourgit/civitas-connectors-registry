@@ -1,9 +1,9 @@
-import { createTrigger, TriggerStrategy, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper, HttpMethod } from '@civitas/connector-common';
 import { frillAuth } from '../auth';
 import { frillApiCall } from '../common';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof frillAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof frillAuth>, Record<string, never>> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ auth }) => {
     const response = await frillApiCall<{
@@ -50,7 +50,7 @@ export const newCommentTrigger = createTrigger({
   name: 'new_comment',
   displayName: 'New Comment',
   description: 'Triggers when a new public comment or internal note is added in Frill.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new comment is added on any Frill idea (polled), covering both public comments and private internal notes. Represents new discussion activity on feedback.',
   },
   props: {},

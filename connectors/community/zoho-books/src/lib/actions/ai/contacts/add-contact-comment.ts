@@ -15,7 +15,7 @@ export const addContactCommentAction = createAction({
   description: 'Adds a comment to a Zoho Books contact.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a comment to a contact. Each call adds a new comment, so check List Contact Comments first to avoid duplicates; Delete Contact Comment removes one.',
     idempotent: false,

@@ -1,6 +1,6 @@
-import { PieceAuth } from "@civitas/connector-sdk";
+import { ConnectorAuth } from "@civitas/connector-sdk";
 
-export const chartlyAuth = PieceAuth.SecretText({
+export const chartlyAuth = ConnectorAuth.SecretText({
     displayName: 'API Key',
     required: true,
     description: `

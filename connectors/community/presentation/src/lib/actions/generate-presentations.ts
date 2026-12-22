@@ -15,7 +15,7 @@ export const generatePresentations = createAction({
   description:
     'Generates a deck from your content and returns it when it is ready.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Generate an AI-powered slide presentation in Presenton from a content prompt (or per-slide markdown), then poll until generation completes (up to 120 seconds) and return the finished presentation. Use when an agent needs to produce a deck from a topic or outline, optionally controlling tone, slide count, theme/template, image style (stock vs. AI-generated), web search, and export format (PPTX or PDF). Each call starts a new generation task, so it is not idempotent.',
     idempotent: false,

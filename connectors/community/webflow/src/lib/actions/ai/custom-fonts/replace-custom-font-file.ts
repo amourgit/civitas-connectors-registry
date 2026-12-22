@@ -14,7 +14,7 @@ export const replaceCustomFontFileAction = createAction({
 	description: 'Replaces the file behind an existing custom font.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Replaces a custom font's file, keeping its id, family, weight and style: registers the new file, then uploads it to Webflow storage. Get the site id from List Sites and the font id from List Custom Fonts.",
 		idempotent: false,

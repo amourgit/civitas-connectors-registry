@@ -10,7 +10,7 @@ export default createAction({
   displayName: 'List Folders',
   description: 'Lists all your folders as a flat list with paths.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every folder of the connected account in one call as a flat list of {id, name, path, parent_id}, where path joins names from the top folder down with " / ". Use it to find a folder_id by name before creating, moving or listing pastes. Read-only and idempotent. Needs an API key in the Pastefy connection.',
     idempotent: true,
   },

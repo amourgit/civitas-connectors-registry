@@ -11,7 +11,7 @@ export const apifyGetTask = createAction({
   description: 'Retrieves metadata for a saved Actor task by task ID.',
   audience: 'ai',
   outputSchema: getTaskActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Get metadata for one saved task by its task ID (name, actId, run options). Use this to inspect which Actor a task wraps before running it; use Get Task Input to see its stored input. Obtain the task ID from List Tasks. Read-only and idempotent.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const orderStatusChangedTrigger = createTrigger({
   displayName: 'Order Status Changed',
   description: 'Triggers when the status of an order changes in the Salla store, including custom statuses. Optionally only for the statuses you pick.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once each time an order in the connected Salla store moves to a new status (Salla event order.status.updated), optionally only when the new status is one of the selected statuses. One payload is the status history entry (new status name, note, time) with the full order nested under order.',
   },

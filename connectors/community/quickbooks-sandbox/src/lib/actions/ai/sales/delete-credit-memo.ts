@@ -12,7 +12,7 @@ export const deleteCreditMemoAction = createAction({
 	description: 'Permanently deletes a credit memo.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one credit memo; it cannot be restored. Reads the latest SyncToken first. Get the id from List Credit Memos.',
 		idempotent: false,

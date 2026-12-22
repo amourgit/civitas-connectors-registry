@@ -12,7 +12,7 @@ export const listDashboards = createAction({
   displayName: 'List Dashboards',
   description: 'List dashboards.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists dashboards in the PostHog project, optionally filtered by name with search. Returns id, name, description, pinned and a link, plus hasMore/nextOffset (limit 1-100). Read-only.',
     idempotent: true,
   },

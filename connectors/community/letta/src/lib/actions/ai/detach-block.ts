@@ -35,7 +35,7 @@ export const lettaDetachBlock = createAction({
   classification: 'WRITE',
   audience: 'ai',
   outputSchema: lettaSchemas.detachBlock,
-  aiMetadata: {
+  usageHints: {
     description:
       'Detaches a memory block from a Letta agent; the block itself is kept and can be attached again. Returns the agent\'s remaining block list. Idempotent: detaching a block that is not attached succeeds with already_detached true.',
     idempotent: true,

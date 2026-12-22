@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 const markdown = `
 1. Log in to your monday.com account.\n
@@ -7,7 +7,7 @@ const markdown = `
 4. Go to the **API** section.\n
 5. Copy your personal token`;
 
-export const mondayAuth = PieceAuth.SecretText({
+export const mondayAuth = ConnectorAuth.SecretText({
   displayName: 'API Token',
   description: markdown,
   required: true,

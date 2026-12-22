@@ -14,7 +14,7 @@ export const downloadFileVersionAction = createAction({
   description: 'Downloads the content of a previous version of a file in a document library.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads the content of a previous version of a file in a document library and returns it as a file with the version details. Microsoft Graph rejects the current version; use Download File for that. List File Versions returns the version IDs.',
     idempotent: true,

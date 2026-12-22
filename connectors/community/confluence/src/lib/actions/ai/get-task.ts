@@ -12,7 +12,7 @@ export const getTaskAction = createAction({
 	description: 'Gets an inline task by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one Confluence inline task by ID: its status, body, page or blog post, assignee and dates.',
 		idempotent: true,

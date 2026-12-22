@@ -15,7 +15,7 @@ export const updateCustomerPaymentCustomFieldsAction = createAction({
   description: 'Sets custom field values on an existing customer payment in Zoho Books.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the given custom field values on a customer payment; other custom fields and payment details are left as they are. Get Customer Payment returns the payment custom fields with their customfield_id.',
     idempotent: true,

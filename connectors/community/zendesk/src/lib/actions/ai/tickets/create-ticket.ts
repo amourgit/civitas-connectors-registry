@@ -13,7 +13,7 @@ export const zendeskCreateTicket = createAction({
   description: 'Create a support ticket with a first comment.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one Zendesk ticket whose first comment becomes its description. Identify the requester by Requester ID (from Search Users) or by Requester Email, which Zendesk creates as a new end user when no user has that email. Use Create Many Tickets for bulk creation. Not idempotent: each call creates a new ticket, so pass External ID and check with List Tickets before retrying.',
     idempotent: false,

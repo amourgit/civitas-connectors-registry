@@ -11,7 +11,7 @@ export const deleteRecordByIdAction = createAction({
   displayName: 'Delete Record (by ID)',
   description: 'Permanently deletes a record by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one Bika.ai record, given its space, database and record IDs. There is no undo; confirm the record with Get Record (by ID) first if unsure. A retry after success fails with not found.',
     idempotent: false,

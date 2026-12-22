@@ -8,7 +8,7 @@ export const triggers = [
         displayName: 'New Voicemail',
         description: 'Runs when one of your KrispCall numbers gets a voicemail.',
         event: 'new voicemail',
-        aiMetadata: {
+        usageHints: {
             description: 'Fires when a new voicemail is left on a connected KrispCall number, representing a recorded caller message (with caller number, duration, call time, and audio link).',
         },
         action: 'new_voicemail',
@@ -25,7 +25,7 @@ export const triggers = [
         displayName: 'New SMS or MMS',
         description: 'Runs when one of your KrispCall numbers receives an SMS or MMS.',
         event: 'SMS or MMS you receive',
-        aiMetadata: {
+        usageHints: {
             description: 'Fires when an inbound SMS or MMS is received on a connected KrispCall number, representing a message from an external sender (with from/to numbers, text content, and any media link).',
         },
         action: 'new_sms_or_mms',
@@ -42,7 +42,7 @@ export const triggers = [
         displayName: 'New Contact',
         description: 'Runs when a contact is added in KrispCall.',
         event: 'new contact',
-        aiMetadata: {
+        usageHints: {
             description: 'Fires when a new contact is added to the connected KrispCall account, representing a newly created contact record (with name, contact number, email, company, and address).',
         },
         action: 'new_contact',
@@ -60,7 +60,7 @@ export const triggers = [
         displayName: 'New Call Log',
         description: 'Runs when a call is logged in KrispCall.',
         event: 'new call log',
-        aiMetadata: {
+        usageHints: {
             description: 'Fires when a new call log entry is recorded on the connected KrispCall account, representing a completed call (inbound or outbound) with from/to numbers, direction, duration, outcome, and recording link.',
         },
         action: 'new_call_log',
@@ -79,7 +79,7 @@ export const triggers = [
         displayName: 'New Outbound SMS or MMS',
         description: 'Runs when an SMS or MMS is sent from one of your KrispCall numbers.',
         event: 'SMS or MMS you send',
-        aiMetadata: {
+        usageHints: {
             description: 'Fires when an outbound SMS or MMS is sent from a connected KrispCall number, representing a message dispatched to an external recipient (with from/to numbers, text content, and any media link).',
         },
         action: 'outbound_sms_or_mms',
@@ -98,7 +98,7 @@ export const triggers = [
         displayName: trigger.displayName,
         auth: krispcallAuth,
         description: trigger.description,
-        aiMetadata: trigger.aiMetadata,
+        usageHints: trigger.usageHints,
         props: {
             info: Property.MarkDown({
                 value: `Turning this flow on tells KrispCall to send every ${trigger.event} here.`,

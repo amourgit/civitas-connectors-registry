@@ -11,7 +11,7 @@ export const checkServerHealth = createAction({
   displayName: 'Check Server Health',
   description: 'Check that the ntfy server on the connection is up and accepts the connection\'s token.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Calls the ntfy server\'s health endpoint with the connection\'s credentials and reports whether it is healthy. Use to confirm a self-hosted server is reachable before publishing; an invalid access token makes it fail with HTTP 401. Read-only and idempotent.',
     idempotent: true,

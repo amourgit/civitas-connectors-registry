@@ -13,7 +13,7 @@ export const getCampaignLinksReportAction = createAction({
 	description: 'Gets total and unique clicks for each link in a campaign.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets the click counts (total and unique) for every link in a sent EmailOctopus campaign. To see who clicked, use Get Campaign Contact Report with status clicked.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const createTicket = createAction({
   description: 'Creates a new ticket in Freshservice.',
   audience: 'human',
   outputSchema: freshserviceSchemas.ticket,
-  aiMetadata: {
+  usageHints: {
     description: 'Opens a new IT service ticket in Freshservice on behalf of a requester. Use to log an incident or service request from an end user; requires a subject, an HTML description, and the requester (identified by id). Not idempotent — each call creates a separate ticket.',
     idempotent: false,
   },

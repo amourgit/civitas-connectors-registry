@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { makeClient } from './common';
 
 const markdown = `To get your API key:
@@ -7,7 +7,7 @@ const markdown = `To get your API key:
 2. Open **API Integrations**.
 3. Copy the key under **API USER KEY**.`;
 
-export const vboutAuth = PieceAuth.SecretText({
+export const vboutAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: markdown,

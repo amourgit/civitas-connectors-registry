@@ -13,7 +13,7 @@ export const zohoBookingsAddStaffAction = createAction({
 	description: 'Add a staff member to the account.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Add a staff member (name and email) and optionally assign services. Needs an Admin or Super Admin connection, uses one of the plan's staff seats, and staff can't be removed through the API. Returns the new staff ID, name and email; a newly added staff member may not appear in List Staff right away. Fails if the email already exists. Not idempotent.",
 		idempotent: false,

@@ -16,7 +16,7 @@ export const xeroAllocateCreditNoteToInvoice = createAction({
   displayName: 'Allocate Credit Note to Invoice',
   description: 'Allocates a credit note to a specific invoice.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Apply a specified amount of an existing credit note against a specific invoice in Xero, both referenced by ID. Pick this to offset an outstanding invoice with available credit. Not idempotent: each call records another allocation, so re-running over-allocates; resolve the credit-note and invoice IDs and the remaining credit first.',
     idempotent: false,

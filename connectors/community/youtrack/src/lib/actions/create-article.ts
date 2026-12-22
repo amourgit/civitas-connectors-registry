@@ -13,7 +13,7 @@ export const createArticleAction = createAction({
   displayName: 'Create Article',
   description: 'Creates a Knowledge Base article in a project.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a Knowledge Base article in a project (ID like "0-5" or short name) with a summary, optional Markdown content and optional parent article (ID from Search Articles). Not idempotent: each call creates another article, so check Search Articles first.',
     idempotent: false,

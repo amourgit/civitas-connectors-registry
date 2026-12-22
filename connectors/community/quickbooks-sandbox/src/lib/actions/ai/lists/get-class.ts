@@ -12,7 +12,7 @@ export const getClassAction = createAction({
 	description: 'Gets one class by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one class with its parent, full name and SyncToken. Needs QuickBooks Online Plus or Advanced with class tracking on. Get the id from List Classes or Create Class.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const zohoDeskUpdateEventCommentAction = createAction({
 	description: 'Edits a comment on a event.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: { description: 'Replaces the text of one comment on a event.', idempotent: true },
+	usageHints: { description: 'Replaces the text of one comment on a event.', idempotent: true },
 	props: {
 		orgId: zohoDeskProps.orgId({
 			required: true,

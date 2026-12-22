@@ -11,7 +11,7 @@ export const asanaGetTeamAction = createAction({
   displayName: 'Get Team',
   description: 'Get an Asana team.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one team: name, description, visibility, endorsed flag, organization and link. Use List Teams or List User Teams to find team gids, and List Team Memberships or List Users (with a team) for its members. Read-only and safe to retry.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const getCurrentUserAction = createAction({
 	description: 'Gets the connected user.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the Confluence user the connection is signed in as, including their account ID, display name and email.',
 		idempotent: true,

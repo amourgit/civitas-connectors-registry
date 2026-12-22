@@ -13,7 +13,7 @@ export const markInvoiceDraftAction = createAction({
 	description: 'Reverts a sent or void invoice to draft.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes a sent or voided invoice back to Draft status. Use List Invoices to find the ID.',
 		idempotent: true,

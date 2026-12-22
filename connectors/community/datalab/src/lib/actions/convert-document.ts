@@ -10,7 +10,7 @@ export const convertDocumentAction = createAction({
   displayName: 'Convert Document',
   description: 'Converts a PDF, Word file, slide deck, spreadsheet or image into Markdown, HTML or JSON.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Converts a whole document (PDF, Word, PowerPoint, spreadsheet, HTML, EPUB or image) into Markdown, HTML, a JSON block tree or chunks. Pick it to read or pass on the full text; use Extract Structured Data to pull named fields, or Segment Document to split a file into parts. Each run spends Datalab credits. It waits up to 4 minutes, then fails with the request ID so Get Result can collect the result later.',
     idempotent: true,

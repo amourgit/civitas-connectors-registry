@@ -13,7 +13,7 @@ export const countObjectTasksAction = createAction({
   description: 'Counts the open tasks on an item or other object.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns how many open tasks the connected user has on one Podio object, chosen by Reference Type and Reference ID. Use List Object Tasks to get the tasks themselves.',
     idempotent: true,

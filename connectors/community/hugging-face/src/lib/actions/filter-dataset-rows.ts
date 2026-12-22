@@ -10,7 +10,7 @@ export const filterDatasetRows = createAction({
   displayName: 'Filter Dataset Rows',
   description: 'Get the rows of a dataset split that match a SQL-like condition, optionally sorted.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns one page of up to 100 rows from a dataset split that match a SQL-like WHERE condition, optionally sorted, plus num_rows_total (total matches) and next_offset for paging. Column names must be double-quoted, for example \"label\"=1 AND \"idx\">100; get column names from Preview Dataset Rows or Get Dataset Schema & Info. Only works when Check Dataset Viewer Support reports filter:true (call it first when unsure); for free-text matching use Search Dataset Rows. Read-only and safe to retry.",
     idempotent: true,

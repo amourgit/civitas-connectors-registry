@@ -12,7 +12,7 @@ export const getCompanyInfoAction = createAction({
 	description: 'Gets the connected company\'s info.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads the connected company\'s profile: names, addresses, email, phone, country, fiscal year start and SyncToken. Takes no input; the company is the one on the connection.',
 		idempotent: true,

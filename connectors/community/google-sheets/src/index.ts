@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { clearSheetAction } from './lib/actions/clear-sheet';
 import { deleteRowAction } from './lib/actions/delete-row.action';
 import { findRowByNumAction } from './lib/actions/find-row-by-num';
@@ -72,10 +72,9 @@ import { sheetsUpdateRow } from './lib/actions/sheets-update-row';
 import { sheetsUpdateSheetProperties } from './lib/actions/sheets-update-sheet-properties';
 import { sheetsUpdateValues } from './lib/actions/sheets-update-values';
 
-export const googleSheets = createPiece({
-	minimumSupportedRelease: '0.88.2',
+export const googleSheets = createConnector({
 	logoUrl: 'https://cdn.activepieces.com/pieces/google-sheets.png',
-	categories: [PieceCategory.PRODUCTIVITY],
+	categories: [ConnectorCategory.PRODUCTIVITY],
 	authors: [
 		'ShayPunter',
 		'Ozak93',

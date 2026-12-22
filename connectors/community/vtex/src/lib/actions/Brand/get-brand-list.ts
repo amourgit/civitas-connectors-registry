@@ -8,7 +8,7 @@ export const getBrandList = createAction({
   displayName: 'Get Brand List',
   description: 'Find all Brands in your catalog',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List all brands in a VTEX store catalog. Use to enumerate brands or to resolve a brand name to its ID before creating or updating products. Takes no input; read-only and idempotent.',
     idempotent: true,

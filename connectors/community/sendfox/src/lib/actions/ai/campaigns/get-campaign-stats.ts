@@ -18,7 +18,7 @@ export const getCampaignStatsAction = createAction({
   description: 'Get performance stats for one SendFox campaign',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one campaign\'s sent, open, click, unsubscribe, bounce and spam counts and rates, and optionally clicks per link. Use List Campaign Stats for several campaigns at once. Campaign IDs come from List Campaigns.',
     idempotent: true,

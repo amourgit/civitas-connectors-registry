@@ -12,7 +12,7 @@ export const updateTableAction = createAction({
   description: "Update a table's data-model settings.",
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Changes only the fields you set on a table's data-model settings: display name, description, visibility, caveats, field order. Needs an admin key.",
     idempotent: true,

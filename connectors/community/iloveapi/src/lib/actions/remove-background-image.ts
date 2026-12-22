@@ -12,7 +12,7 @@ export const removeBackgroundImageAction = createAction({
   description: 'Remove the background from a photo and return a PNG with transparency.',
   audience: 'both',
   outputSchema: iloveSchemas.toolResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Cut the subject out of a photo with iLoveIMG background removal and store the result as a new transparent PNG. Costs more credits than other image tools; each run creates a new file.',
     idempotent: false,

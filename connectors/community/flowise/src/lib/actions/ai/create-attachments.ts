@@ -13,7 +13,7 @@ export const createAttachmentsAction = createAction({
 	description: 'Uploads a file to a chat and returns its extracted content.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Uploads a file to one chat of a chatflow and returns its extracted text content, ready to pass to Make Prediction. The chatflow must have file uploads enabled.',
 		idempotent: false,

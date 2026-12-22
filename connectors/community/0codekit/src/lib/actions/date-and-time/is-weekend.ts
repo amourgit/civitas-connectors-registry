@@ -11,7 +11,7 @@ export const isWeekendAction = createAction({
     displayName: 'Is Given Date is Weekend',
     description: 'Check whether a date falls on a Saturday or Sunday, and get its weekday.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Check whether a date is on a weekend and return its weekday name and number. Pass the date in a standard form such as 2025-01-20; use "Is Given Date is Weekend, with Format" when the date is written in a custom format. Read-only and safe to retry.',
         idempotent: true,

@@ -12,7 +12,7 @@ export const calcomUpdateMyProfile = createAction({
   description: 'Update the connected Cal.com user\'s own profile. Only the fields you set are changed.',
   audience: 'ai',
   outputSchema: profileActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Partially updates the authenticated user\'s own profile: an omitted field keeps its current value. To clear Bio, pass a single space; Cal.com silently ignores a true empty string. Idempotent: repeating with the same input yields the same final state.',
     idempotent: true,

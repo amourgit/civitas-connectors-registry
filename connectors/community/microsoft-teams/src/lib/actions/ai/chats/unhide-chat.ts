@@ -13,7 +13,7 @@ export const unhideChat = createAction({
   description: 'Unhides a chat for the signed-in user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Shows a chat hidden with Hide Chat in the signed-in user's chat list again, by chat ID from List Chats. Only affects the signed-in user.",
     idempotent: true,

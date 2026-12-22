@@ -14,7 +14,7 @@ export const activityMatchingFilterTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Activity Matching Filter',
 	description: 'Trigges when an activity newly matches a Pipedrive filter for the first time.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when an activity (scheduled task or event) first becomes a member of a selected Pipedrive filter — that is, the activity newly satisfies the filter conditions. Polls the filter and emits each activity the first time it appears; does not re-fire for activities already in the filter.',
 	},
@@ -23,7 +23,7 @@ export const activityMatchingFilterTrigger = createTrigger({
 		filterId: filterIdProp('activity', true),
 	},
 	async onEnable(context) {
-		if (context.isRepublish && !isNil(await context.store.get('activities'))) {
+		if (context.isResubscribe && !isNil(await context.store.get('activities'))) {
 			return;
 		}
 		const ids: number[] = [];
@@ -45,7 +45,7 @@ export const activityMatchingFilterTrigger = createTrigger({
 		await context.store.put('activities', JSON.stringify(ids));
 	},
 	async onDisable(context) {
-		if (context.isRepublish) {
+		if (context.isResubscribe) {
 			return;
 		}
 		await context.store.delete('activities');

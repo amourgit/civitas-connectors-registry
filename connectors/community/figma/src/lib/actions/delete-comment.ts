@@ -12,7 +12,7 @@ export const deleteCommentAction = createAction({
   displayName: 'Delete Comment',
   description: 'Deletes a comment you posted on a Figma file.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one comment from a Figma file by file URL/key and comment ID. Only the comment author can delete it. Cannot be undone; a second call fails with 404 because the comment is gone.',
     idempotent: false,

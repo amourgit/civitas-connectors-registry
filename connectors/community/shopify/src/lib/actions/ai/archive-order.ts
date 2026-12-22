@@ -15,7 +15,7 @@ export const shopifyAiArchiveOrder = createAction({
   displayName: 'Archive Order',
   description: 'Close (archive) an order.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Closes an order, which Shopify shows as archived; use it once an order is fully paid and fulfilled. This does not cancel or refund anything, and unarchive_order reopens it. Archiving an already archived order leaves it archived, so repeating is safe.',
     idempotent: true,

@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { dubAuth, DUB_API_BASE } from './lib/auth';
 import { createLink } from './lib/actions/create-link';
@@ -8,15 +8,14 @@ import { updateLink } from './lib/actions/update-link';
 import { deleteLink } from './lib/actions/delete-link';
 import { linkClicked } from './lib/triggers/link-clicked';
 import { linkCreated } from './lib/triggers/link-created';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const dub = createPiece({
+export const dub = createConnector({
   displayName: 'Dub',
   description:
     'Dub is the modern link attribution platform for creating, managing, and analysing short links, tracking conversions, and running affiliate programmes.',
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/dub.png',
-  categories: [PieceCategory.MARKETING, PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.MARKETING, ConnectorCategory.DEVELOPER_TOOLS],
   auth: dubAuth,
   actions: [
     createLink,

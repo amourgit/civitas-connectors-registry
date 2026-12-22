@@ -13,7 +13,7 @@ export const mauticCreatePointGroupAction = createAction({
 	description: 'Creates a Mautic point group.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Creates a point group. Name is required. Adjust a contact's score in it with Adjust Contact Group Points. Needs Mautic 5.1 or later.",
 		idempotent: false,

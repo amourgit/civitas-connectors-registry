@@ -12,7 +12,7 @@ export const listAliasesAction = createAction({
 	description: 'Lists all aliases and the collections they point to.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List every alias in the instance with the collection it points to. An alias works wherever a collection name is accepted.',
 		idempotent: true,

@@ -14,7 +14,7 @@ export const searchMembers = createAction({
   displayName: 'Search Members',
   description: 'Search members by email, first name or last name across all audiences or within one audience.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Fuzzy search for audience members by a full or partial email, first name or last name, across every audience or within one list_id. Returns exact matches and other (partial) matches separately, up to 10 each as Mailchimp limits it. To fetch one known email in a known list use Get Member instead. Read-only.',
     idempotent: true,
   },

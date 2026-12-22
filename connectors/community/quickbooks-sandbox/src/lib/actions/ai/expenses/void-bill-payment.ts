@@ -12,7 +12,7 @@ export const voidBillPaymentAction = createAction({
 	description: 'Voids a bill payment.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Voids one bill payment: it stays on record with a zero amount and the bills it paid become open again. Cannot be undone; pick it over Delete Bill Payment to keep an audit trail. Get the id from List Bill Payments.',
 		idempotent: false,

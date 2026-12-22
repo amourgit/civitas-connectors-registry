@@ -14,7 +14,7 @@ export const getListItemFileAction = createAction({
   description: 'Gets the file or folder behind an item of a document library list.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the file or folder (drive item) behind one item of a document library list, including its drive ID and item ID for the file actions. Only works on lists that are document libraries; List List Items returns the list item IDs.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const senderListSubscriberEventsAction = createAction({
 	description: "Lists a subscriber's campaign activity.",
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the campaign activity of one subscriber, found by email, phone or ID: emails received, opened, clicked, bounced and unsubscribed, with the campaign each came from.',
 		idempotent: true,

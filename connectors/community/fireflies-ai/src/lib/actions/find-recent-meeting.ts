@@ -12,7 +12,7 @@ export const findRecentMeetingAction = createAction({
   displayName: 'Find Recent Meeting',
   description: 'Gets the meeting most recently added to your Fireflies account.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the meeting most recently added to Fireflies for the API key owner (the newest transcription, which can differ from the latest meeting date), with its summary, speakers and attendees. Returns found:false when the account has no meetings. Read-only and safe to retry.',
     idempotent: true,

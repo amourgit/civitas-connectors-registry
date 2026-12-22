@@ -15,7 +15,7 @@ export const stripeGetCoupon = createAction({
   displayName: 'Get Coupon (Agent)',
   description: 'Retrieve a coupon by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single coupon by its ID. Use List Coupons to discover IDs. Read-only and idempotent.',
     idempotent: true,

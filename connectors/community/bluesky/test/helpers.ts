@@ -1,6 +1,6 @@
 import {
   ActionContext,
-  AppConnectionType,
+  CredentialType,
   InputPropertyMap,
   StaticPropsValue,
   TriggerHookContext,
@@ -85,7 +85,7 @@ export function profileView({ did = OTHER_DID, handle = OTHER_HANDLE, viewer = {
 
 export function testAuth({ password = 'app-pass-1234' }: { password?: string } = {}) {
   return {
-    type: AppConnectionType.CUSTOM_AUTH as const,
+    type: CredentialType.CUSTOM_AUTH as const,
     props: { pdsHost: 'https://bsky.social', identifier: ME_HANDLE, password },
   };
 }
@@ -103,16 +103,16 @@ export function runAction<Props extends InputPropertyMap>({
 export function triggerContext<Props extends InputPropertyMap>({
   propsValue,
   store,
-  isRepublish,
+  isResubscribe,
 }: {
   propsValue: StaticPropsValue<Props>;
   store: Map<string, string>;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
 }): TriggerHookContext<typeof blueskyAuth, Props, TriggerStrategy.POLLING> {
   return {
     ...createMockPollingTriggerContext<Props>({ propsValue }),
     auth: testAuth(),
-    isRepublish,
+    isResubscribe,
     store: {
       put: async <T>(key: string, value: T) => {
         store.set(key, JSON.stringify(value));

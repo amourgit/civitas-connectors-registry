@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const apolloAuth = PieceAuth.SecretText({
+export const apolloAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `
 To create your Apollo API key:

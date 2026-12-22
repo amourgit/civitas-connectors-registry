@@ -21,7 +21,7 @@ export const ninjapipeCustomApiCall = createAction({
   errorHandlingOptions: baseAction.errorHandlingOptions,
   classification: 'WRITE',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Send a raw authenticated request to the NinjaPipe REST API of the connected workspace, for endpoints no other step covers. The URL must stay on the connection API Base URL.',
     idempotent: false,
   },

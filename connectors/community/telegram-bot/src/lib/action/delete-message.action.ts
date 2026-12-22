@@ -12,7 +12,7 @@ export const telegramDeleteMessageAction = createAction({
   description:
     "Delete a message. The bot needs admin rights to delete other people's messages.",
   audience: 'human',
-  aiMetadata: { description: 'Permanently removes a message from a chat, identified by chat_id and message_id. Use to clean up or retract content; the bot can only delete its own messages or any message in groups where it is an administrator. Idempotent in effect: the message ends up deleted regardless of how many times this runs with the same input.', idempotent: true },
+  usageHints: { description: 'Permanently removes a message from a chat, identified by chat_id and message_id. Use to clean up or retract content; the bot can only delete its own messages or any message in groups where it is an administrator. Idempotent in effect: the message ends up deleted regardless of how many times this runs with the same input.', idempotent: true },
   props: {
     instructions: telegramCommons.form.chatIdInstructions(),
     chat_id: telegramCommons.form.chatIdProp(),

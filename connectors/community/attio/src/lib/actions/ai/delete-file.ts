@@ -12,7 +12,7 @@ export const attioDeleteFileAction = createAction({
 	description: 'Permanently deletes a file or folder.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a file or folder; deleting a folder deletes everything inside it. Cannot be undone.',
 		idempotent: false,
 	},

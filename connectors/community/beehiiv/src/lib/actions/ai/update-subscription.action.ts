@@ -11,7 +11,7 @@ export const updateSubscriptionAiAction = createAction({
 	displayName: 'Update Subscription (AI)',
 	description: 'Updates a subscriber found by subscription ID or email.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates one beehiiv subscriber, found by Subscription ID or exact Email (exactly one): change email, tier, premium tiers, Stripe ID, set or clear custom fields, join or leave newsletter lists. Only the fields you give change; everything else is kept. To unsubscribe use "Unsubscribe Subscriber". Repeating the same update gives the same result.',
 		idempotent: true,

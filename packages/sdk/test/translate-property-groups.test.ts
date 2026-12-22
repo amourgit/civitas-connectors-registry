@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { LocalesEnum } from '@civitas/connector-utils';
-import { PackageType, PieceType } from '@civitas/connector-types';
 import { createAction } from '../src/lib/action/action';
 import { createTrigger, TriggerStrategy } from '../src/lib/trigger/trigger';
-import { createPiece } from '../src/lib/piece';
-import { pieceTranslation } from '../src/lib/i18n';
-import { PieceAuth, Property } from '../src/lib/property';
-import { PieceMetadataModel } from '../src/lib/piece-metadata';
+import { createConnector } from '../src/lib/connector';
+import { connectorTranslation } from '../src/lib/i18n';
+import { ConnectorAuth, Property } from '../src/lib/property';
+import { ConnectorMetadataModel } from '../src/lib/connector-metadata';
 
 const action = createAction({
   name: 'update_item',
@@ -40,29 +39,27 @@ const trigger = createTrigger({
   run: async () => [],
 });
 
-const translate = (i18n: Record<string, string>): PieceMetadataModel => {
-  const metadata = createPiece({
+const translate = (i18n: Record<string, string>): ConnectorMetadataModel => {
+  const metadata = createConnector({
     displayName: 'Test',
     logoUrl: 'https://example.com/logo.png',
-    auth: PieceAuth.None(),
+    auth: ConnectorAuth.None(),
     authors: [],
     actions: [action],
     triggers: [trigger],
   }).metadata();
-  const piece: PieceMetadataModel = {
+  const connector: ConnectorMetadataModel = {
     ...metadata,
     authors: [],
     name: '@civitas/connector-test',
     version: '0.0.1',
     projectUsage: 0,
-    pieceType: PieceType.OFFICIAL,
-    packageType: PackageType.REGISTRY,
     i18n: { [LocalesEnum.GERMAN]: i18n },
   };
-  return pieceTranslation.translatePiece({ piece, locale: LocalesEnum.GERMAN });
+  return connectorTranslation.translateConnector({ connector, locale: LocalesEnum.GERMAN });
 };
 
-describe('pieceTranslation.translatePiece', () => {
+describe('connectorTranslation.translateConnector', () => {
   it('translates section labels on actions and triggers', () => {
     const translated = translate({
       'Item to Update': 'Zu aktualisierendes Element',

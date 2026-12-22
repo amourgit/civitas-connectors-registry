@@ -13,7 +13,7 @@ export const deleteWatch = createAction({
   displayName: 'Delete Watch',
   description: 'Permanently delete a website change watch and its check history.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Rendex watch and all of its check history; it cannot be undone. To stop checks but keep the history, use Update Watch with Paused set to pause instead. A second call for the same watch fails with WATCH_NOT_FOUND.',
     idempotent: false,

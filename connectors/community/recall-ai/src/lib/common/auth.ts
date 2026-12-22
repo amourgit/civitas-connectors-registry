@@ -1,12 +1,12 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { makeRequest } from './client';
 import { HttpMethod } from '@civitas/connector-common';
 
-export const recallAiAuth = PieceAuth.CustomAuth({
+export const recallAiAuth = ConnectorAuth.CustomAuth({
   description: 'Your Recall AI API Key.',
   required: true,
   props: {
-    api_key: PieceAuth.SecretText({
+    api_key: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Your Recall AI API Key.',
       required: true,

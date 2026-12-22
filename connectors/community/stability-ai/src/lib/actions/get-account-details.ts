@@ -24,7 +24,7 @@ export const getAccountDetails = createAction({
   displayName: 'Get Account Details',
   description: 'Get the user and organizations behind the connected Stability AI API key.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the user ID, email, profile picture and organizations (with role and default flag) of the connected Stability AI account. Use Get Account Balance for the credit balance. Free and safe to repeat.',
     idempotent: true,

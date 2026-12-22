@@ -12,7 +12,7 @@ export const getTemplateAction = createAction({
 	description: 'Gets a page template, with its body.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one Confluence page template by ID, including its storage-format body with any template variables. Get template IDs from List Templates.',
 		idempotent: true,

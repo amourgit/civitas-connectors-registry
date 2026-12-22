@@ -12,7 +12,7 @@ export const upsertContactAction = createAction({
   displayName: 'Create or Update Contact',
   description: 'Creates a contact, or updates the contact with the same email.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Create or update a Formbricks contact by email in a workspace picked from a dropdown. Safe to retry.',
     idempotent: true,
   },

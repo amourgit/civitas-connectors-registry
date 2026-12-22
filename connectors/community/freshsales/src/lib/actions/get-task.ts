@@ -12,7 +12,7 @@ export const getTask = createAction({
   description: 'Get a task by its ID',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Freshsales task by numeric ID, including title, due date, status (0 open, 1 done), owner and the linked record. Fails with a not-found error if the ID does not exist. Use List Tasks to find task IDs.',
     idempotent: true,

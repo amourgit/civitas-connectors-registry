@@ -15,7 +15,7 @@ export const sendTextToContactAction = createAction({
   description:
     'Send a text message to a WhatsApp contact selected from your contact list',
   audience: 'human',
-  aiMetadata: { description: 'Sends a text message to a WhatsApp contact whose chat ID is chosen from the session contact list. Pick this when the recipient is a known direct contact; use the manual-entry text action for a raw phone number, or the group/CRM/channel text variants for other recipient types. Not idempotent: each call sends another message.', idempotent: false },
+  usageHints: { description: 'Sends a text message to a WhatsApp contact whose chat ID is chosen from the session contact list. Pick this when the recipient is a known direct contact; use the manual-entry text action for a raw phone number, or the group/CRM/channel text variants for other recipient types. Not idempotent: each call sends another message.', idempotent: false },
   outputSchema: sendMessageResultOutputSchema,
   props: {
     session: whatsscaleProps.session,

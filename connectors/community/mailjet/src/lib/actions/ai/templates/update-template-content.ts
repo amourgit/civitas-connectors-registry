@@ -13,7 +13,7 @@ export const mailjetUpdateTemplateContentAction = createAction({
 	description: 'Updates the draft content of a template.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates the latest draft content of a template. Only the fields you set change. Fails when the content is locked (see Unlock Template Content).',
 		idempotent: true,

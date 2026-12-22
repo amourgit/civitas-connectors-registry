@@ -10,7 +10,7 @@ export const aiGetProject = createAction({
   displayName: 'Get Project',
   description: 'Gets one project by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Reads one Capsule CRM project (case) by its numeric ID, with party, stage, status, linked opportunity, owner and tags. Read-only.',
     idempotent: true,
   },

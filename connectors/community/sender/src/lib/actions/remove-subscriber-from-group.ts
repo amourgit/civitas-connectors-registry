@@ -12,7 +12,7 @@ export const removeSubscriberFromGroupAction = createAction({
   displayName: 'Remove Subscriber from Group',
   description: 'Removes subscribers from one group',
   audience: 'human',
-  aiMetadata: { description: 'Removes one or more subscribers from a specific group/list in a Sender account, identified by group ID and subscriber IDs. Use to unsegment contacts without unsubscribing them globally. Idempotent: removing contacts no longer in the group leaves the group unchanged.', idempotent: true },
+  usageHints: { description: 'Removes one or more subscribers from a specific group/list in a Sender account, identified by group ID and subscriber IDs. Use to unsegment contacts without unsubscribing them globally. Idempotent: removing contacts no longer in the group leaves the group unchanged.', idempotent: true },
   props: {
     subscribers: senderProps.subscribers({ required: true }),
     groupId: senderProps.groupId({ required: true, description: 'Group to remove them from.' }),

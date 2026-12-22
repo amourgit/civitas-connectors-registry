@@ -1,16 +1,15 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createTranscription } from './lib/actions/create-transcription';
 import { uploadAFile } from './lib/actions/upload-a-file';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { gladiaAuth } from './lib/common/auth';
 
-export const gladia = createPiece({
+export const gladia = createConnector({
   displayName: 'Gladia',
   auth: gladiaAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/gladia.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['sanket-a11y'],
   actions: [
     createTranscription,

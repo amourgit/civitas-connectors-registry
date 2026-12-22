@@ -11,7 +11,7 @@ export const upsertContactAiAction = createAction({
   displayName: 'Create or Update Contact (AI)',
   description: 'Upserts a Formbricks contact by email in a workspace ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a Formbricks contact or update the existing one with the same email in the workspace. attributes is an object of string values (for example {"firstName": "Ada", "userId": "u1", "plan": "pro"}); unknown keys are created as custom attributes. Returns the contact ID. Safe to retry with the same input.',
     idempotent: true,

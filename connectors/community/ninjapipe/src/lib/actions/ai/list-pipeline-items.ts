@@ -12,7 +12,7 @@ export const aiListPipelineItems = createAction({
   displayName: 'List Pipeline Items',
   description: 'Lists the items (cards) of a pipeline.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List all items (cards) of one NinjaPipe pipeline (pipeline_id from ai_list_pipelines), optionally only those in stage_id. Returns every matching item in one call. Read-only.',
     idempotent: true,

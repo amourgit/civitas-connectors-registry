@@ -13,7 +13,7 @@ export const listModelsAiAction = createAction({
   description:
     'Lists Deepgram speech-to-text models and text-to-speech voices, one row per model or one row per build.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Deepgram speech-to-text models and text-to-speech voices with canonical IDs, languages and voice traits. Use to pick a model for deepgram_transcribe_audio or a voice (type tts) for deepgram_generate_speech. Turn on One Row per Build to get build UUIDs for deepgram_get_model; then narrow with language, because one model can have over 100 builds. Empty project ID lists the public catalog. Read-only.',
     idempotent: true,

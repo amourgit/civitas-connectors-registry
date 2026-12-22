@@ -32,7 +32,7 @@ export const replyMessage = createAction({
   displayName: 'Reply to Message',
   description: 'Replies to a message as a chosen user.',
   audience: 'both',
-  aiMetadata: { description: 'Posts a threaded reply to an existing Returning.ai message on behalf of a given user (identified by username or email), so the reply appears as if that user sent it. Use to respond in-thread to a known message; requires the target message ID and the reply text. Not idempotent: each call adds a new reply.', idempotent: false },
+  usageHints: { description: 'Posts a threaded reply to an existing Returning.ai message on behalf of a given user (identified by username or email), so the reply appears as if that user sent it. Use to respond in-thread to a known message; requires the target message ID and the reply text. Not idempotent: each call adds a new reply.', idempotent: false },
   props: {
     description: Property.MarkDown({
       value: 'The reply is posted as the sender, as if they wrote it.',

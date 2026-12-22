@@ -14,7 +14,7 @@ export const moxieCreateFormSubmissionAction = createAction({
   displayName: 'Submit Lead Form',
   description: 'Submit a Moxie lead or discovery form, which adds a lead to the pipeline.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Submits a Moxie lead or discovery form by exact form name with the lead contact details and answers, which creates a pipeline lead the same way a website submission does. Use to push leads from other forms or tools into the Moxie pipeline; form names come from List Form Names. Not idempotent: each call creates another submission and lead.',
     idempotent: false,

@@ -7,11 +7,11 @@ import {
 	PlacidCreatePdfRequest,
 	PlacidCreateVideoRequest,
 } from './index';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { placidAuth } from '../auth';
 
 export class PlacidClient {
-	constructor(private apiKey: AppConnectionValueForAuthProperty<typeof placidAuth>) {}
+	constructor(private apiKey: CredentialValueForAuthProperty<typeof placidAuth>) {}
 
 	async listTemplates(): Promise<PlacidTemplate[]> {
 		const templates = [];

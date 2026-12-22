@@ -13,7 +13,7 @@ export const updateDealAction = createAction({
 	displayName: 'Update Deal',
 	description: 'Updates a deal. Fields left empty keep their current value.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Updates the fields of a deal that are filled in. Safe to repeat with the same input.',
 		idempotent: true,
 	},

@@ -16,7 +16,7 @@ export const updateRock = createAction({
   displayName: 'Update Rock',
   description: 'Change a rock, move its status, or archive it',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates one Ninety rock by id. Only the fields you set are sent. Setting the status to DONE is how a rock is completed, and On track or Off track is what a weekly meeting reports. Safe to retry.',
     idempotent: true,

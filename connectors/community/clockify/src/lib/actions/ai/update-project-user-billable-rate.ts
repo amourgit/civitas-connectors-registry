@@ -13,7 +13,7 @@ export const updateProjectUserBillableRateAction = createAction({
 	description: 'Sets a member billable rate on one project.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets the billable rate, in cents, of one member on one project, overriding their workspace rate there. Needs workspace admin. Returns the updated project.',
 		idempotent: true,

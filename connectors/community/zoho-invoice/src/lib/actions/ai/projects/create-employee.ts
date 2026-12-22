@@ -13,7 +13,7 @@ export const createEmployeeAction = createAction({
 	description: 'Adds an employee to a Zoho Invoice organization.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds an employee record, used to track who paid an expense; it sends no invitation and gives no login. Needs the Admin role. Not idempotent: each call creates another employee.',
 		idempotent: false,

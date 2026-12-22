@@ -12,7 +12,7 @@ export const addRecipientsAction = createAction({
   displayName: 'Add Recipients',
   description: 'Add one or more recipients to a campaign (sequence).',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds up to 50 emails and/or 50 existing leads as recipients of a Hunter campaign (sequence) picked from a dropdown. Hunter skips recipients already in the campaign and reports them in skipped_recipients, so a repeat call adds nothing new.',
     idempotent: false,

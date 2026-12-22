@@ -16,7 +16,7 @@ export const outlookCalendarGetEventAction = createAction({
   description: 'Gets one calendar event by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Gets one event in the signed-in user's mailbox by its ID (from List Events, Get Calendar View or Create Event), with subject, start, end, attendees, location, body and recurrence. Event IDs are mailbox-wide, so no calendar ID is needed.",
     idempotent: true,

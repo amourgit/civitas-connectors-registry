@@ -11,7 +11,7 @@ export const upsertSpaceSecret = createAction({
   displayName: 'Set Space Secret',
   description: 'Create or update a secret environment variable of a Hugging Face Space.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Creates or overwrites a secret (a private environment variable such as an API key) on a Space, keyed by name. Setting a secret restarts the Space, which briefly takes it offline and, on paid hardware, bills the restart. The value is never returned or readable back; the result only confirms the key. For non-sensitive settings use Set Space Variable. Re-setting the same key and value converges, so it is safe to retry. Requires a write-role token.",
     idempotent: true,

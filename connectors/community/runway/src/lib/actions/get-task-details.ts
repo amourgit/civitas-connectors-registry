@@ -46,7 +46,7 @@ export const getTaskDetails = createAction({
 	displayName: 'Get Task Details',
 	description: 'Get the status and output files of a Runway task.',
 	audience: 'both',
-	aiMetadata: { description: 'Looks up a Runway generation task by its ID and returns its current status, progress, and output URLs; optionally downloads the generated files as attachments when the task has succeeded. Use to poll the result of an image or video generation started by the generate actions. Read-only and idempotent; requires a valid task UUID.', idempotent: true },
+	usageHints: { description: 'Looks up a Runway generation task by its ID and returns its current status, progress, and output URLs; optionally downloads the generated files as attachments when the task has succeeded. Use to poll the result of an image or video generation started by the generate actions. Read-only and idempotent; requires a valid task UUID.', idempotent: true },
 	props: {
 		taskId: runwayTaskIdProperty,
 		downloadOutput: Property.Checkbox({ 

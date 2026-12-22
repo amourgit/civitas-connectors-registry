@@ -12,7 +12,7 @@ export const getCreditCardPaymentAction = createAction({
 	description: 'Gets one credit card payment by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one credit card payment with its credit card and bank accounts, amount and SyncToken. Get the id from List Credit Card Payments or Create Credit Card Payment.',
 		idempotent: true,

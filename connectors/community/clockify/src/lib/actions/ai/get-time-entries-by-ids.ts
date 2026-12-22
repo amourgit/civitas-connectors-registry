@@ -13,7 +13,7 @@ export const getTimeEntriesByIdsAction = createAction({
 	description: 'Gets several time entries by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns several time entries of a workspace in one call, by their IDs. Use it instead of repeating Get Time Entry.',
 		idempotent: true,

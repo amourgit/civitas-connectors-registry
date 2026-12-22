@@ -11,7 +11,7 @@ export const dripUpsertSubscriberAction = createAction({
   classification: 'WRITE',
   description: 'Creates a subscriber, or updates the one with this email.',
   audience: 'human',
-  aiMetadata: { description: 'Creates a subscriber in a Drip account, or updates the existing one matched by email address, setting tags, custom fields, and contact details (name, address, phone, location). Use to add a new contact or keep an existing contact in sync. Idempotent: matched on the stable email, so repeating with the same input converges to the same record.', idempotent: true },
+  usageHints: { description: 'Creates a subscriber in a Drip account, or updates the existing one matched by email address, setting tags, custom fields, and contact details (name, address, phone, location). Use to add a new contact or keep an existing contact in sync. Idempotent: matched on the stable email, so repeating with the same input converges to the same record.', idempotent: true },
   displayName: 'Create or Update Subscriber',
   propertyGroups: [
     { key: 'subscriber', display: 'section', label: 'Subscriber', icon: 'user', props: ['account_id', 'subscriber'] },

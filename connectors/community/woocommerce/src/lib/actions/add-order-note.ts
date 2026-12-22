@@ -16,7 +16,7 @@ export const wooAddOrderNote = createAction({
   displayName: 'Add Order Note',
   description: 'Add a note to an order, optionally visible to the customer',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a note to an existing WooCommerce order. A private note is visible only to store staff; a customer note is emailed to the customer and shown on the order page. Use when an agent needs to record why something happened on an order or communicate an update. Not idempotent: each call appends another note.',
     idempotent: false,

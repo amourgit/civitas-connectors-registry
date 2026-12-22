@@ -12,7 +12,7 @@ export const findRunningTimerAction = createAction({
 	displayName: 'Find Running Timer',
 	description: 'Finds running timers in a workspace.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the in-progress (currently running) time entries for the authenticated user on the given workspace. Use to check whether a timer is active before starting or stopping one. Read-only and idempotent.',
 		idempotent: true,

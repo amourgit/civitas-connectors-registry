@@ -12,7 +12,7 @@ export const lettaUpdateAgentBlock = createAction({
   classification: 'WRITE',
   audience: 'ai',
   outputSchema: lettaSchemas.block,
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates one core memory block of a Letta agent by label. Value replaces the whole block text (it is not appended), so read the block first if you want to keep existing content. Only filled fields are sent. Idempotent: the same update gives the same block.',
     idempotent: true,

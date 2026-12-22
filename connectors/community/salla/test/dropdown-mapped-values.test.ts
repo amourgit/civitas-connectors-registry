@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { HttpMethod, HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType, AppConnectionValueForAuthProperty, createMockActionContext, StaticPropsValue } from '@civitas/connector-sdk';
+import { CredentialType, CredentialValueForAuthProperty, createMockActionContext, StaticPropsValue } from '@civitas/connector-sdk';
 import { adjustStockAction } from '../src/lib/actions/adjust-stock';
 import { findOrdersAction } from '../src/lib/actions/find-orders';
 import { updateProductAction } from '../src/lib/actions/update-product';
@@ -13,8 +13,8 @@ import { CreateCouponInput, sallaMarketing } from '../src/lib/common/marketing';
 import { OrderFilters, sallaOrders } from '../src/lib/common/orders';
 import { sallaProducts } from '../src/lib/common/products';
 
-const AUTH: AppConnectionValueForAuthProperty<typeof sallaAuth> = {
-  type: AppConnectionType.OAUTH2,
+const AUTH: CredentialValueForAuthProperty<typeof sallaAuth> = {
+  type: CredentialType.OAUTH2,
   access_token: 'token',
   client_id: 'client',
   client_secret: 'secret',

@@ -9,7 +9,7 @@ export const getProductsAction = createAction({
   displayName: 'Get Products',
   description: 'Get every product, or those with a given title.',
   audience: 'both',
-  aiMetadata: { description: 'List Shopify products, optionally filtered by title, to discover products or look up their IDs. Use this read-only search before actions that need a product ID; omit the title to list products broadly. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'List Shopify products, optionally filtered by title, to discover products or look up their IDs. Use this read-only search before actions that need a product ID; omit the title to list products broadly. Read-only and idempotent.', idempotent: true },
   props: {
     title: Property.ShortText({
       displayName: 'Title',

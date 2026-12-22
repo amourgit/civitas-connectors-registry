@@ -11,7 +11,7 @@ export const reschedulePost = createAction({
   displayName: 'Reschedule a Post',
   description: 'Move a queued scheduled post to a new time',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the publish time of one queued scheduled post, by its letmepost post id, and returns the updated post. The new time must be in the future, and the post must still be queued; otherwise letmepost answers 409. To stop a post from publishing use Cancel a Scheduled Post. Setting the same time again leaves the post unchanged.',
     idempotent: true,

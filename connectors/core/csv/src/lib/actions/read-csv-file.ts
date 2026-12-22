@@ -9,7 +9,7 @@ export const readCsvFileAction = createAction({
   classification: 'READ',
   displayName: 'Read CSV File',
   description: 'Reads a CSV file (for example an email attachment) into rows you can loop over.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Parses an uploaded or mapped .csv file into rows keyed by column name, auto-detecting comma, semicolon, tab or pipe delimiters and handling byte-order marks, blank lines, uneven rows and duplicate column names. Pick this when the input is a file; use Convert CSV to JSON or the other CSV actions when you already have CSV text, and Convert Excel to CSV for .xlsx/.xls files. Files up to 20 MB and 100,000 rows; read-only and idempotent.',
     idempotent: true,

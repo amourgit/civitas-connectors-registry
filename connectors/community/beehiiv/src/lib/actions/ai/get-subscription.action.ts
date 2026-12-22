@@ -11,7 +11,7 @@ export const getSubscriptionAiAction = createAction({
 	displayName: 'Get Subscription',
 	description: 'Gets one subscriber by subscription ID or email.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one beehiiv subscriber by Subscription ID or exact Email (give exactly one), optionally with custom fields, tags, stats and newsletter lists. Fails with not found when no subscriber matches. Use it to check whether someone is subscribed. Read-only.',
 		idempotent: true,

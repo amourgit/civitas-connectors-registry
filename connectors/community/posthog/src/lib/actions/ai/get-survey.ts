@@ -53,7 +53,7 @@ export const getSurvey = createAction({
   displayName: 'Get Survey',
   description: 'Get one survey by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one PostHog survey by id (UUID from List Surveys): name, type, status (draft, running, complete, archived), questions (id, type, question text, choices), linked flag key, dates and responses limit. Use Get Survey Stats for response counts. Read-only.',
     idempotent: true,
   },

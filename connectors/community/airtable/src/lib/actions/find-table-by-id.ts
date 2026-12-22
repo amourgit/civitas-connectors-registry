@@ -11,7 +11,7 @@ export const airtableFindTableByIdAction = createAction({
   description: "Get a table's details and schema using its ID.",
   audience: 'both',
   outputSchema: findTableByIdActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       "Fetches a single table's details and field schema by its base and table ID. Use when you already have the table ID and need its structure (field names, types) before reading or writing records. Read-only and idempotent.",
     idempotent: true,

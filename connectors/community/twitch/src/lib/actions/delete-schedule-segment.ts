@@ -10,7 +10,7 @@ export const deleteScheduleSegment = createAction({
   description: 'Remove a segment from your streaming schedule.',
   classification: 'DESTRUCTIVE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete a segment from the connected account\'s own Twitch schedule by segment_id (from Get Channel Schedule). Requires channel:manage:schedule. Deleting a recurring segment removes the whole weekly series. Cannot be undone. Returns success and segment_id. This action is irreversible: confirm with the user before calling it.',
     idempotent: false,

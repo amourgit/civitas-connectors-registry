@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod, AuthenticationType } from '@civitas/connector-common';
 
-export const textcortexAuth = PieceAuth.SecretText({
+export const textcortexAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `To get your TextCortex API key:
 1. Sign up for free at https://textcortex.com

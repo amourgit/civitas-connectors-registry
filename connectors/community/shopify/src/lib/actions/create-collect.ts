@@ -9,7 +9,7 @@ export const createCollectAction = createAction({
   displayName: 'Add Product to Collection',
   description: `Add a product to a collection.`,
   audience: 'both',
-  aiMetadata: { description: 'Add a product to a custom collection in Shopify by linking a product ID and collection ID (a "collect"). Use to organize a product into a manual collection; requires both IDs. Each call creates a new link, so repeating it may produce duplicate collects.', idempotent: false },
+  usageHints: { description: 'Add a product to a custom collection in Shopify by linking a product ID and collection ID (a "collect"). Use to organize a product into a manual collection; requires both IDs. Each call creates a new link, so repeating it may produce duplicate collects.', idempotent: false },
   propertyGroups: [
     {
       key: 'link',

@@ -1,5 +1,5 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import FormData from 'form-data';
 import {
   AnalyzeAudioParams,
@@ -11,7 +11,7 @@ import {
   PredictionResponse,
   UploadFileParams,
 } from './types';
-export const vlmRunAuth = PieceAuth.SecretText({
+export const vlmRunAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Your VLM Run API Key',
   required: true,

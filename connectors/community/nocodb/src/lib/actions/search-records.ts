@@ -12,7 +12,7 @@ export const searchRecordsAction = createAction({
   displayName: 'Search Records',
   description: 'Finds records in a table, with an optional filter and sort.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists rows from a NocoDB table within the chosen base, optionally narrowed by a Where filter expression and ordered by a Sort field list; leaving the Where condition empty returns all records up to the Limit. Use when an agent needs to find or browse records by criteria rather than by a known Record ID. Idempotent read-only query.',
     idempotent: true,

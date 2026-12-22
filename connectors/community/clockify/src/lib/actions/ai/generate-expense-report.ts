@@ -14,7 +14,7 @@ export const generateExpenseReportAction = createAction({
 	description: 'Lists expenses in a period.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the expenses of the workspace in a period with totals, optionally filtered by project or user. Needs a Clockify plan with expenses (Pro or higher). Returns one page.',
 		idempotent: true,

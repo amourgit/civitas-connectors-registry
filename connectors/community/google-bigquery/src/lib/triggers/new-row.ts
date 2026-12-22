@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   Property,
   StaticPropsValue,
@@ -53,7 +53,7 @@ interface QueryResponse {
 }
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof bigQueryAuth>,
+  CredentialValueForAuthProperty<typeof bigQueryAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -128,7 +128,7 @@ export const newRowTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Row',
   description: 'Triggers when a new row is added to a BigQuery table.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires for each new row appended to a BigQuery table, detected by polling a TIMESTAMP/DATETIME sort column for values newer than the previous check. Each event represents one newly inserted row. Detection depends entirely on the chosen sort column advancing for new rows.',
   },

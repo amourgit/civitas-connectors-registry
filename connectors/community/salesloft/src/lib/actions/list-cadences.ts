@@ -9,7 +9,7 @@ export const listCadencesAction = createAction({
   displayName: 'List Cadences',
   description: 'Fetch a paginated list of cadences from Salesloft.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the available cadences (outreach sequences) in Salesloft with pagination. Use to browse cadences or resolve a cadence ID before adding a person to one. Read-only and idempotent.',
     idempotent: true,

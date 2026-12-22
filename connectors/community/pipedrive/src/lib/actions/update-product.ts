@@ -20,7 +20,7 @@ export const updateProductAction = createAction({
     displayName: 'Update Product',
     description: 'Updates an existing product.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Updates fields on an existing product identified by its product ID, such as name, code, pricing, tax, owner, active state, and custom fields; only supplied fields change. Use to edit a product you have the ID for (use Find Products to locate it first). Idempotent: repeating the same update converges to the same product state.',
         idempotent: true,

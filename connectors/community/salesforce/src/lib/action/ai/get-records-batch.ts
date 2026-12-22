@@ -13,7 +13,7 @@ export const getRecordsBatch = createAction({
 	displayName: 'Get Records Batch',
 	description: 'Get up to 2000 records of one object by their ids.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns up to 2000 records of one Salesforce object by id in a single call, with the fields you list (at least one field is required). Use it instead of calling Get Record repeatedly; to find records by criteria use Run SOQL Query. Ids that do not exist come back as null entries in the same position, so the output stays aligned with the input. Read-only; safe to retry.',
 		idempotent: true,

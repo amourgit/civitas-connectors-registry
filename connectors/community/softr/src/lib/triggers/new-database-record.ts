@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import dayjs from 'dayjs';
 import { SoftrAuth } from '../common/auth';
@@ -48,7 +48,7 @@ async function fetchNewestRecords({ apiKey, databaseId, tableId, lastFetchEpochM
 	return [...collected.values()];
 }
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof SoftrAuth>, Props> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof SoftrAuth>, Props> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	items: async ({ auth, propsValue, lastFetchEpochMS }) => {
 		const { databaseId, tableId } = propsValue;
@@ -70,7 +70,7 @@ export const newDatabaseRecord = createTrigger({
 	classification: 'READ',
 	displayName: 'New Database Record',
 	description: 'Triggers when a new record is added.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new record is added to the selected table of a Softr database. Polls on a schedule and emits each newly created record with field values keyed by field name, deduplicated by creation time.',
 	},

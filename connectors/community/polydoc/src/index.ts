@@ -1,19 +1,18 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { captureScreenshot } from './lib/actions/capture-screenshot';
 import { convertToPdf } from './lib/actions/convert-pdf';
 import { generateEinvoice } from './lib/actions/generate-einvoice';
 import { polydocAuth } from './lib/common/auth';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const polydoc = createPiece({
+export const polydoc = createConnector({
   displayName: 'PolyDoc',
   description:
     'Convert HTML or a URL to PDF, capture screenshots, and generate EU e-invoices (Factur-X / ZUGFeRD).',
   auth: polydocAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/polydoc.png',
-  categories: [PieceCategory.CONTENT_AND_FILES, PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.CONTENT_AND_FILES, ConnectorCategory.PRODUCTIVITY],
   authors: ['polydoc-tech', 'sanket-a11y'],
   actions: [
     convertToPdf,

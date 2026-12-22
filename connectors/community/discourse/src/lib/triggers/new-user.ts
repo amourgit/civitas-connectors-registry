@@ -11,7 +11,7 @@ export const newUserTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New User',
   description: 'Triggers when a user account is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once for each new user account created on the Discourse forum, with the public profile. Needs a global admin API key.',
   },
   props: {

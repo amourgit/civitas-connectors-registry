@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { httpClient } from '@civitas/connector-common'
-import { AppConnectionType, TriggerStrategy } from '@civitas/connector-sdk'
+import { CredentialType, TriggerStrategy } from '@civitas/connector-sdk'
 import '../src'
 import { deadlineTrigger as importedTrigger } from '../src/lib/triggers/deadline'
 
@@ -31,7 +31,7 @@ function idOf(value: unknown): string {
 function makeContext(): PollingContext {
     const data = new Map<string, string>()
     return {
-        auth: { type: AppConnectionType.BASIC_AUTH, username: 'api-key', password: 'token' },
+        auth: { type: CredentialType.BASIC_AUTH, username: 'api-key', password: 'token' },
         propsValue: { board_id: 'board1', list_id_opt: undefined, time_before_due: 24, time_unit: 'hours' },
         store: {
             put: async <T>(k: string, v: T) => { data.set(k, JSON.stringify(v)); return v },

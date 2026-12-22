@@ -20,7 +20,7 @@ export const shopifyAiListProductMedia = createAction({
   displayName: 'List Product Media',
   description: 'List the images, videos and 3D models of a product, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the media of one product in display order: id, type, processing status, alt text and URL. The ids are needed by update_product_media, delete_product_media, reorder_product_media and attach_variant_media. Paged: pass end_cursor back as the cursor while has_next_page is true. Read-only.',
     idempotent: true,

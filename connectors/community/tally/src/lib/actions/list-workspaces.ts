@@ -12,7 +12,7 @@ export const listWorkspacesAction = createAction({
 	description: 'List all workspaces in your Tally account',
 	audience: 'ai',
 	outputSchema: listWorkspacesActionOutputSchema,
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists workspaces with their ids, names, members, pending invites, and folders. Use to resolve a workspace id before calling Create Form, Create Workspace-scoped Folder, or other workspace/folder atomics. Read-only, safe to retry.',
 		idempotent: true,

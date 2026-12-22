@@ -22,7 +22,7 @@ export const upsertByExternalIdBulk = createAction({
   displayName: 'Bulk Upsert',
   description: 'Creates or updates records from a CSV with a Bulk API job.',
   audience: 'both',
-  aiMetadata: { description: 'Insert-or-update many records at once via the Bulk API, matching on a stable external-ID field and accepting CSV input. Idempotent on the external ID — rerunning with the same data does not create duplicates. Pick this for large batches; use Batch Upsert for small JSON payloads.', idempotent: true },
+  usageHints: { description: 'Insert-or-update many records at once via the Bulk API, matching on a stable external-ID field and accepting CSV input. Idempotent on the external ID — rerunning with the same data does not create duplicates. Pick this for large batches; use Batch Upsert for small JSON payloads.', idempotent: true },
   outputSchema: upsertByExternalIdBulkOutputSchema,
   props: {
     job_info: Property.MarkDown({

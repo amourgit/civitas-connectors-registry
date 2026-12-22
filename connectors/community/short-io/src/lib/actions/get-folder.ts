@@ -13,7 +13,7 @@ export const getFolderAction = createAction({
   description: 'Get a link folder by its ID.',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one link folder (ID and name) on a Short.io domain, given the domain and the folder ID from List Folders or a link’s FolderId. Use to turn a link’s folder ID into its name. Returns found=false when no folder has that ID. Read-only.',
     idempotent: true,

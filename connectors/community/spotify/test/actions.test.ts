@@ -87,9 +87,6 @@ afterEach(() => {
 });
 
 describe('piece metadata', () => {
-  test('minimumSupportedRelease is 0.88.2', () => {
-    expect(spotify.minimumSupportedRelease).toBe('0.88.2');
-  });
 
   test('update_playlist is human, its twin is ai, all other actions are both', () => {
     const audience = Object.fromEntries(actions.map((a) => [a.name, a.audience]));
@@ -100,10 +97,10 @@ describe('piece metadata', () => {
     expect(actions).toHaveLength(41);
   });
 
-  test('every action has an outputSchema, aiMetadata and a classification', () => {
+  test('every action has an outputSchema, usageHints and a classification', () => {
     for (const action of actions) {
       expect(action.outputSchema, action.name).toBeDefined();
-      expect(action.aiMetadata?.description, action.name).toBeTruthy();
+      expect(action.usageHints?.description, action.name).toBeTruthy();
       expect(action.classification, action.name).toBeTruthy();
     }
   });
@@ -280,8 +277,8 @@ describe('pagination', () => {
 
 describe('live round', () => {
   test('pause is not idempotent and says why', () => {
-    expect(pause.aiMetadata?.idempotent).toBe(false);
-    expect(pause.aiMetadata?.description).toContain('Restriction violated');
+    expect(pause.usageHints?.idempotent).toBe(false);
+    expect(pause.usageHints?.description).toContain('Restriction violated');
   });
 
   test('403 Forbidden on playlist items carries the dev-mode hint', async () => {
@@ -531,7 +528,7 @@ describe('update playlist', () => {
   });
 
   test('seek is not marked idempotent', () => {
-    expect(seek.aiMetadata?.idempotent).toBe(false);
+    expect(seek.usageHints?.idempotent).toBe(false);
   });
 });
 
@@ -674,7 +671,7 @@ describe('get_current_user schema', () => {
     expect(keys).not.toContain('product');
     expect(keys).not.toContain('country');
     expect(keys).not.toContain('followers');
-    expect(getCurrentUser.aiMetadata?.description).toContain('not returned on this connection');
+    expect(getCurrentUser.usageHints?.description).toContain('not returned on this connection');
   });
 });
 

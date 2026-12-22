@@ -10,7 +10,7 @@ export const listContactsAction = createAction({
   displayName: 'List Contacts',
   description: 'Fetch a paginated list of contacts from Elastic Email.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves a paginated list of contacts from the Elastic Email account using limit and offset. Use to browse or page through contacts. Read-only and idempotent.',
     idempotent: true,

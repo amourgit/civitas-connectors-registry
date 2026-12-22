@@ -10,7 +10,7 @@ export const clickupCreateTaskComment = createAction({
   classification: 'WRITE',
   description: 'Creates a comment on a task in ClickUp',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Post a new comment on a ClickUp task identified by its task ID. Use this to add a discussion note or @-style update to a task; to read existing comments use Get Task Comments, and to reply within a thread use Create Threaded Comment. Each call adds a distinct comment, so it is not idempotent; if no assignee is given the comment is attributed to the authenticated user.',
     idempotent: false,

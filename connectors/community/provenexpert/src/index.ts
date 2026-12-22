@@ -1,6 +1,6 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { provenExpertCommon } from './lib/common';
 import { getRatingSummaryAction } from './lib/actions/get-rating-summary';
 import { createSurveyInvitationUrlAction } from './lib/actions/create-survey-invitation-url';
@@ -9,13 +9,12 @@ import { listSurveysAction } from './lib/actions/list-surveys';
 import { getProfileAction } from './lib/actions/get-profile';
 import { provenExpertAuth } from './lib/common/auth';
 
-export const provenexpert = createPiece({
+export const provenexpert = createConnector({
   displayName: 'ProvenExpert',
   description:
     'Collect customer reviews, send survey invitations, and pull rating data from ProvenExpert.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/provenexpert.png',
-  categories: [PieceCategory.MARKETING, PieceCategory.FORMS_AND_SURVEYS],
+  categories: [ConnectorCategory.MARKETING, ConnectorCategory.FORMS_AND_SURVEYS],
   auth: provenExpertAuth,
   authors: ['sanket-a11y'],
   actions: [

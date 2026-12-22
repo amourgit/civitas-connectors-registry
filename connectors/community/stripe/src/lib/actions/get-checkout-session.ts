@@ -15,7 +15,7 @@ export const stripeGetCheckoutSession = createAction({
   displayName: 'Get Checkout Session (Agent)',
   description: 'Retrieve a Stripe Checkout Session by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single Checkout Session by its ID (e.g., cs_...), including payment status, customer, and amounts. Use List Checkout Sessions to discover IDs. Read-only and idempotent.',
     idempotent: true,

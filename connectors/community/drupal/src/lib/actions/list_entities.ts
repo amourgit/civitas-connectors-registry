@@ -14,7 +14,7 @@ export const drupalListEntitiesAction = createAction({
   displayName: 'List Entities',
   description: 'List entities of one type, with optional filters and sorting.',
   audience: 'both',
-  aiMetadata: { description: 'Lists/retrieves entities of a chosen type and bundle from Drupal via JSON:API, with optional filtering by published status, sorting, and a result limit (limit 0 returns all entities, following pagination). Use to query or scan existing content rather than fetch one known item. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Lists/retrieves entities of a chosen type and bundle from Drupal via JSON:API, with optional filtering by published status, sorting, and a result limit (limit 0 returns all entities, following pagination). Use to query or scan existing content rather than fetch one known item. Read-only and idempotent.', idempotent: true },
   propertyGroups: [
     { key: 'content', display: 'section', label: 'Entities to List', icon: 'inbox', props: ['entity_type', 'published_status'] },
     { key: 'sorting', display: 'section', label: 'Sorting', icon: 'sliders', props: ['sort_by', 'sort_direction'] },

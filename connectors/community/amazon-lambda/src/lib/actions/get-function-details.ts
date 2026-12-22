@@ -13,7 +13,7 @@ export const getFunctionConfiguration = createAction({
   audience: 'both',
   classification: 'READ',
   outputSchema: getFunctionDetailsOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Read the configuration of one AWS Lambda function by name or ARN: runtime, handler, memory, timeout, role, state and version. Use it to inspect a function before invoking it. Read-only and safe to retry.',
     idempotent: true,

@@ -1,21 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import { LocalesEnum } from '@civitas/connector-utils';
-import { PackageType, PieceCategory, PieceType } from '@civitas/connector-types';
+import { ConnectorCategory } from '@civitas/connector-types';
 import { createAction } from '../src/lib/action/action';
-import { pieceTranslation } from '../src/lib/i18n';
+import { connectorTranslation } from '../src/lib/i18n';
 import { OutputSchemaField } from '../src/lib/output-schema';
-import { createPiece } from '../src/lib/piece';
-import { PieceMetadataModel } from '../src/lib/piece-metadata';
-import { PieceAuth, Property } from '../src/lib/property';
+import { createConnector } from '../src/lib/connector';
+import { ConnectorMetadataModel } from '../src/lib/connector-metadata';
+import { ConnectorAuth, Property } from '../src/lib/property';
 import { createTrigger, TriggerStrategy } from '../src/lib/trigger/trigger';
 
-const buildPiece = (categories: PieceCategory[] = []): PieceMetadataModel => JSON.parse(JSON.stringify({
-  ...createPiece({
+const buildConnector = (categories: ConnectorCategory[] = []): ConnectorMetadataModel => JSON.parse(JSON.stringify({
+  ...createConnector({
     displayName: 'Mailer',
     categories,
     description: 'Send mail',
     logoUrl: 'https://example.com/logo.png',
-    auth: PieceAuth.SecretText({ displayName: 'API key', description: 'Your API key', required: true }),
+    auth: ConnectorAuth.SecretText({ displayName: 'API key', description: 'Your API key', required: true }),
     actions: [
       createAction({
         name: 'send',
@@ -42,9 +42,6 @@ const buildPiece = (categories: PieceCategory[] = []): PieceMetadataModel => JSO
   }).metadata(),
   name: '@civitas/connector-mailer',
   version: '0.1.0',
-  projectUsage: 0,
-  pieceType: PieceType.OFFICIAL,
-  packageType: PackageType.REGISTRY,
   i18n: {
     [LocalesEnum.JAPANESE]: {
       'Mailer': 'メーラー',
@@ -58,7 +55,7 @@ const buildPiece = (categories: PieceCategory[] = []): PieceMetadataModel => JSO
 }));
 
 const databaseTokenAuth = () =>
-  PieceAuth.CustomAuth({
+  ConnectorAuth.CustomAuth({
     displayName: 'Database Token (recommended)',
     description: 'Scoped, per-table access that works with 2FA.',
     required: true,
@@ -77,7 +74,7 @@ const databaseTokenAuth = () =>
           options: [{ label: 'Europe (EU)', value: 'eu' }],
         },
       }),
-      token: PieceAuth.SecretText({
+      token: ConnectorAuth.SecretText({
         displayName: 'Database Token',
         description: 'Your Baserow database token.',
         required: true,
@@ -86,7 +83,7 @@ const databaseTokenAuth = () =>
   });
 
 const emailPasswordAuth = () =>
-  PieceAuth.BasicAuth({
+  ConnectorAuth.BasicAuth({
     displayName: 'Email & Password (JWT)',
     description: 'Needed to register webhooks automatically.',
     required: true,
@@ -129,8 +126,8 @@ const french: Record<string, string> = {
   'List Rows': 'Lister les lignes',
 };
 
-const build = (auth: Parameters<typeof createPiece>[0]['auth']): PieceMetadataModel => ({
-  ...createPiece({
+const build = (auth: Parameters<typeof createConnector>[0]['auth']): ConnectorMetadataModel => ({
+  ...createConnector({
     displayName: 'Baserow',
     description: 'Read and write rows in Baserow.',
     logoUrl: 'https://example.com/logo.png',
@@ -142,23 +139,20 @@ const build = (auth: Parameters<typeof createPiece>[0]['auth']): PieceMetadataMo
   name: '@civitas/connector-baserow',
   version: '0.1.0',
   authors: [],
-  projectUsage: 0,
-  pieceType: PieceType.OFFICIAL,
-  packageType: PackageType.REGISTRY,
   i18n: { [LocalesEnum.FRENCH]: french },
 });
 
-const translate = (auth: Parameters<typeof createPiece>[0]['auth']) =>
-  pieceTranslation.translatePiece<PieceMetadataModel>({
-    piece: build(auth),
+const translate = (auth: Parameters<typeof createConnector>[0]['auth']) =>
+  connectorTranslation.translateConnector<ConnectorMetadataModel>({
+    connector: build(auth),
     locale: LocalesEnum.FRENCH,
   });
 
-const methods = (auth: PieceMetadataModel['auth']) => (Array.isArray(auth) ? auth : []);
+const methods = (auth: ConnectorMetadataModel['auth']) => (Array.isArray(auth) ? auth : []);
 
-describe('pieceTranslation.translatePiece', () => {
+describe('connectorTranslation.translateConnector', () => {
   it('translates every configured path', () => {
-    const translated = pieceTranslation.translatePiece({ piece: buildPiece(), locale: LocalesEnum.JAPANESE });
+    const translated = connectorTranslation.translateConnector({ connector: buildConnector(), locale: LocalesEnum.JAPANESE });
 
     expect(translated.description).toBe('メール送信');
     expect(translated.auth).toMatchObject({ displayName: 'API key', description: 'あなたのAPIキー' });
@@ -169,44 +163,44 @@ describe('pieceTranslation.translatePiece', () => {
     });
   });
 
-  it('never mutates the input piece', () => {
-    const piece = buildPiece();
-    const snapshot = structuredClone(piece);
+  it('never mutates the input connector', () => {
+    const connector = buildConnector();
+    const snapshot = structuredClone(connector);
 
-    pieceTranslation.translatePiece({ piece, locale: LocalesEnum.JAPANESE });
+    connectorTranslation.translateConnector({ connector, locale: LocalesEnum.JAPANESE });
 
-    expect(piece).toEqual(snapshot);
+    expect(connector).toEqual(snapshot);
   });
 
   it('shares untranslated subtrees with the input instead of copying them', () => {
-    const piece = buildPiece();
+    const connector = buildConnector();
 
-    const translated = pieceTranslation.translatePiece({ piece, locale: LocalesEnum.JAPANESE });
+    const translated = connectorTranslation.translateConnector({ connector, locale: LocalesEnum.JAPANESE });
 
-    expect(translated.actions['archive']).toBe(piece.actions['archive']);
-    expect(translated.triggers).toBe(piece.triggers);
+    expect(translated.actions['archive']).toBe(connector.actions['archive']);
+    expect(translated.triggers).toBe(connector.triggers);
   });
 
-  it('returns the same piece when the locale has no translations', () => {
-    const piece = buildPiece();
+  it('returns the same connector when the locale has no translations', () => {
+    const connector = buildConnector();
 
-    expect(pieceTranslation.translatePiece({ piece, locale: LocalesEnum.GERMAN })).toBe(piece);
+    expect(connectorTranslation.translateConnector({ connector, locale: LocalesEnum.GERMAN })).toBe(connector);
   });
 
-  it('translates the display name of a core piece', () => {
-    const translated = pieceTranslation.translatePiece({ piece: buildPiece([PieceCategory.CORE]), locale: LocalesEnum.JAPANESE });
+  it('translates the display name of a core connector', () => {
+    const translated = connectorTranslation.translateConnector({ connector: buildConnector([ConnectorCategory.CORE]), locale: LocalesEnum.JAPANESE });
 
     expect(translated.displayName).toBe('メーラー');
   });
 
-  it('keeps the display name of a non-core piece untranslated', () => {
-    const translated = pieceTranslation.translatePiece({ piece: buildPiece([PieceCategory.COMMUNICATION]), locale: LocalesEnum.JAPANESE });
+  it('keeps the display name of a non-core connector untranslated', () => {
+    const translated = connectorTranslation.translateConnector({ connector: buildConnector([ConnectorCategory.COMMUNICATION]), locale: LocalesEnum.JAPANESE });
 
     expect(translated.displayName).toBe('Mailer');
   });
 });
 
-describe('translatePiece on a piece exposing several auth methods', () => {
+describe('translateConnector on a connector exposing several auth methods', () => {
   it('translates the display name of every method', () => {
     expect(methods(translate([databaseTokenAuth(), emailPasswordAuth()]).auth).map((method) => method.displayName))
       .toStrictEqual(['Jeton de base de données (recommandé)', 'E-mail et mot de passe (JWT)']);
@@ -254,7 +248,7 @@ describe('translatePiece on a piece exposing several auth methods', () => {
   });
 });
 
-describe('translatePiece on a piece exposing a single auth method', () => {
+describe('translateConnector on a connector exposing a single auth method', () => {
   it('translates the auth description and props', () => {
     expect(translate(databaseTokenAuth()).auth).toMatchObject({
       description: 'Accès par table, compatible avec la 2FA.',
@@ -266,14 +260,14 @@ describe('translatePiece on a piece exposing a single auth method', () => {
   });
 
   it('translates every prop of a custom auth whose props are named username and password', () => {
-    const auth = PieceAuth.CustomAuth({
+    const auth = ConnectorAuth.CustomAuth({
       displayName: 'Database Token (recommended)',
       description: 'Scoped, per-table access that works with 2FA.',
       required: true,
       props: {
         apiUrl: Property.ShortText({ displayName: 'API URL', required: true }),
         username: Property.ShortText({ displayName: 'Email', required: true }),
-        password: PieceAuth.SecretText({ displayName: 'Password', required: true }),
+        password: ConnectorAuth.SecretText({ displayName: 'Password', required: true }),
       },
     });
     expect(translate(auth).auth).toMatchObject({
@@ -286,7 +280,7 @@ describe('translatePiece on a piece exposing a single auth method', () => {
   });
 
   it('walks past an auth prop named after a path segment', () => {
-    const auth = PieceAuth.CustomAuth({
+    const auth = ConnectorAuth.CustomAuth({
       displayName: 'Database Token (recommended)',
       description: 'Scoped, per-table access that works with 2FA.',
       required: true,
@@ -298,17 +292,17 @@ describe('translatePiece on a piece exposing a single auth method', () => {
         }),
       },
     });
-    const piece = translate(auth);
-    expect(piece.description).toBe('Lire et écrire des lignes dans Baserow.');
-    expect(piece.actions['list_rows'].displayName).toBe('Lister les lignes');
-    expect(piece.auth).toMatchObject({
+    const connector = translate(auth);
+    expect(connector.description).toBe('Lire et écrire des lignes dans Baserow.');
+    expect(connector.actions['list_rows'].displayName).toBe('Lister les lignes');
+    expect(connector.auth).toMatchObject({
       description: 'Accès par table, compatible avec la 2FA.',
       props: { description: { displayName: "URL de l'API" } },
     });
   });
 
   it('translates the hint text and option descriptions of auth props', () => {
-    const auth = PieceAuth.CustomAuth({
+    const auth = ConnectorAuth.CustomAuth({
       displayName: 'Database Token (recommended)',
       required: true,
       props: {
@@ -333,18 +327,18 @@ describe('translatePiece on a piece exposing a single auth method', () => {
   });
 });
 
-const translateWith = ({ auth, extra }: { auth: Parameters<typeof createPiece>[0]['auth'], extra: Record<string, string> }) =>
-  pieceTranslation.translatePiece<PieceMetadataModel>({
-    piece: { ...build(auth), i18n: { [LocalesEnum.FRENCH]: { ...french, ...extra } } },
+const translateWith = ({ auth, extra }: { auth: Parameters<typeof createConnector>[0]['auth'], extra: Record<string, string> }) =>
+  connectorTranslation.translateConnector<ConnectorMetadataModel>({
+    connector: { ...build(auth), i18n: { [LocalesEnum.FRENCH]: { ...french, ...extra } } },
     locale: LocalesEnum.FRENCH,
   });
 
-const buildCrmPiece = (): PieceMetadataModel => JSON.parse(JSON.stringify({
-  ...createPiece({
+const buildCrmConnector = (): ConnectorMetadataModel => JSON.parse(JSON.stringify({
+  ...createConnector({
     displayName: 'CRM',
     description: 'Manage contacts',
     logoUrl: 'https://example.com/logo.png',
-    auth: PieceAuth.SecretText({ displayName: 'API Key', description: 'Your CRM key', required: true }),
+    auth: ConnectorAuth.SecretText({ displayName: 'API Key', description: 'Your CRM key', required: true }),
     actions: [
       createAction({
         name: 'create_contact',
@@ -404,9 +398,6 @@ const buildCrmPiece = (): PieceMetadataModel => JSON.parse(JSON.stringify({
   }).metadata(),
   name: '@civitas/connector-crm',
   version: '0.1.0',
-  projectUsage: 0,
-  pieceType: PieceType.OFFICIAL,
-  packageType: PackageType.REGISTRY,
 }));
 
 const crmFrench: Record<string, string> = {
@@ -432,12 +423,12 @@ const crmFrench: Record<string, string> = {
 };
 
 const translateCrm = (translations: Record<string, string> = crmFrench) =>
-  pieceTranslation.translatePiece<PieceMetadataModel>({
-    piece: { ...buildCrmPiece(), i18n: { [LocalesEnum.FRENCH]: translations } },
+  connectorTranslation.translateConnector<ConnectorMetadataModel>({
+    connector: { ...buildCrmConnector(), i18n: { [LocalesEnum.FRENCH]: translations } },
     locale: LocalesEnum.FRENCH,
   });
 
-describe('translatePiece on the connection label, repeatable rows, hint text and outputs', () => {
+describe('translateConnector on the connection label, repeatable rows, hint text and outputs', () => {
   it('translates the label of a single auth', () => {
     expect(translateCrm().auth).toMatchObject({ displayName: 'Clé API' });
   });
@@ -465,9 +456,9 @@ describe('translatePiece on the connection label, repeatable rows, hint text and
   });
 
   it('translates output labels and descriptions at every depth', () => {
-    const piece = translateCrm();
+    const connector = translateCrm();
 
-    expect(piece.actions['create_contact'].outputSchema?.fields).toMatchObject([
+    expect(connector.actions['create_contact'].outputSchema?.fields).toMatchObject([
       { key: 'id', label: 'ID du contact' },
       {
         key: 'owner',
@@ -477,41 +468,41 @@ describe('translatePiece on the connection label, repeatable rows, hint text and
       },
       { key: 'tags', listItems: [{ key: 'title', value: 'title', label: "Titre de l'étiquette" }] },
     ]);
-    expect(piece.triggers['new_contact'].outputSchema?.fields).toMatchObject([{ key: 'email', label: 'E-mail du contact', format: 'email' }]);
+    expect(connector.triggers['new_contact'].outputSchema?.fields).toMatchObject([{ key: 'email', label: 'E-mail du contact', format: 'email' }]);
   });
 
   it('never translates output keys, data paths, formats or item label templates', () => {
-    const piece = translateCrm({ ...crmFrench, id: 'identifiant', title: 'titre', email: 'courriel', '{name}': '{nom}' });
+    const connector = translateCrm({ ...crmFrench, id: 'identifiant', title: 'titre', email: 'courriel', '{name}': '{nom}' });
 
-    expect(piece.actions['create_contact'].outputSchema).toMatchObject({
+    expect(connector.actions['create_contact'].outputSchema).toMatchObject({
       itemLabel: '{name}',
       fields: [{ key: 'id' }, { key: 'owner' }, { key: 'tags', listItems: [{ key: 'title', value: 'title' }] }],
     });
-    expect(piece.triggers['new_contact'].outputSchema?.fields[0]).toMatchObject({ key: 'email', format: 'email' });
+    expect(connector.triggers['new_contact'].outputSchema?.fields[0]).toMatchObject({ key: 'email', format: 'email' });
   });
 
-  it('translates an output label nested deeper than any piece uses today', () => {
+  it('translates an output label nested deeper than any connector uses today', () => {
     const deepest = Array.from({ length: 10 }).reduce<OutputSchemaField>((child, _, depth) => ({ key: `level${depth}`, children: [child] }), { key: 'leaf', label: 'First Name' });
-    const piece = buildCrmPiece();
-    piece.actions['create_contact'].outputSchema = { fields: [deepest] };
+    const connector = buildCrmConnector();
+    connector.actions['create_contact'].outputSchema = { fields: [deepest] };
 
-    const translated = pieceTranslation.translatePiece({ piece: { ...piece, i18n: { [LocalesEnum.FRENCH]: crmFrench } }, locale: LocalesEnum.FRENCH });
+    const translated = connectorTranslation.translateConnector({ connector: { ...connector, i18n: { [LocalesEnum.FRENCH]: crmFrench } }, locale: LocalesEnum.FRENCH });
 
     expect(JSON.stringify(translated.actions['create_contact'].outputSchema)).toContain('"label":"Prénom"');
   });
 
-  it('never mutates the input piece', () => {
-    const piece = buildCrmPiece();
-    const snapshot = structuredClone(piece);
+  it('never mutates the input connector', () => {
+    const connector = buildCrmConnector();
+    const snapshot = structuredClone(connector);
 
-    pieceTranslation.translatePiece({ piece: { ...piece, i18n: { [LocalesEnum.FRENCH]: crmFrench } }, locale: LocalesEnum.FRENCH });
+    connectorTranslation.translateConnector({ connector: { ...connector, i18n: { [LocalesEnum.FRENCH]: crmFrench } }, locale: LocalesEnum.FRENCH });
 
-    expect(piece).toEqual(snapshot);
+    expect(connector).toEqual(snapshot);
   });
 });
 
-const buildDropboxPiece = ({ categories = [], auth = PieceAuth.SecretText({ displayName: 'API key', description: 'Your API key', required: true }) }: BuildDropboxPieceParams = {}): PieceMetadataModel => JSON.parse(JSON.stringify({
-  ...createPiece({
+const buildDropboxConnector = ({ categories = [], auth = ConnectorAuth.SecretText({ displayName: 'API key', description: 'Your API key', required: true }) }: BuildDropboxConnectorParams = {}): ConnectorMetadataModel => JSON.parse(JSON.stringify({
+  ...createConnector({
     displayName: 'Dropbox',
     categories,
     description: 'Cloud storage',
@@ -559,14 +550,11 @@ const buildDropboxPiece = ({ categories = [], auth = PieceAuth.SecretText({ disp
   }).metadata(),
   name: '@civitas/connector-dropbox',
   version: '0.1.0',
-  projectUsage: 0,
-  pieceType: PieceType.OFFICIAL,
-  packageType: PackageType.REGISTRY,
 }));
 
-describe('pieceTranslation.translatableTextByJsonPath', () => {
+describe('connectorTranslation.translatableTextByJsonPath', () => {
   it('returns one concrete path per translatable string', () => {
-    expect(pieceTranslation.translatableTextByJsonPath({ piece: buildDropboxPiece() })).toEqual({
+    expect(connectorTranslation.translatableTextByJsonPath({ connector: buildDropboxConnector() })).toEqual({
       'description': 'Cloud storage',
       'auth.displayName': 'API key',
       'auth.description': 'Your API key',
@@ -593,25 +581,25 @@ describe('pieceTranslation.translatableTextByJsonPath', () => {
   });
 
   it('keeps an option path stable when options are reordered or inserted', () => {
-    const piece = buildDropboxPiece();
-    const mode = piece.actions['upload_file'].props['mode'];
-    const reordered = structuredClone(piece);
+    const connector = buildDropboxConnector();
+    const mode = connector.actions['upload_file'].props['mode'];
+    const reordered = structuredClone(connector);
     const options = [{ label: 'New', value: 'new' }, { label: 'Overwrite', value: 'overwrite' }, { label: 'Add', value: 'add' }];
     reordered.actions['upload_file'].props['mode'] = { ...mode, options: { disabled: false, options } };
 
-    const paths = pieceTranslation.translatableTextByJsonPath({ piece: reordered });
+    const paths = connectorTranslation.translatableTextByJsonPath({ connector: reordered });
 
     expect(paths['actions.upload_file.props.mode.options.options[value=add].label']).toBe('Add');
     expect(paths['actions.upload_file.props.mode.options.options[value=overwrite].label']).toBe('Overwrite');
   });
 
-  it('includes the display name of core pieces only', () => {
-    expect(pieceTranslation.translatableTextByJsonPath({ piece: buildDropboxPiece({ categories: [PieceCategory.CORE] }) })['displayName']).toBe('Dropbox');
-    expect(pieceTranslation.translatableTextByJsonPath({ piece: buildDropboxPiece() })['displayName']).toBeUndefined();
+  it('includes the display name of core connectors only', () => {
+    expect(connectorTranslation.translatableTextByJsonPath({ connector: buildDropboxConnector({ categories: [ConnectorCategory.CORE] }) })['displayName']).toBe('Dropbox');
+    expect(connectorTranslation.translatableTextByJsonPath({ connector: buildDropboxConnector() })['displayName']).toBeUndefined();
   });
 
   it('extracts custom auth props', () => {
-    const auth = PieceAuth.CustomAuth({
+    const auth = ConnectorAuth.CustomAuth({
       description: 'Connect',
       required: true,
       props: {
@@ -619,7 +607,7 @@ describe('pieceTranslation.translatableTextByJsonPath', () => {
       },
     });
 
-    expect(pieceTranslation.translatableTextByJsonPath({ piece: buildDropboxPiece({ auth }) })).toMatchObject({
+    expect(connectorTranslation.translatableTextByJsonPath({ connector: buildDropboxConnector({ auth }) })).toMatchObject({
       'auth.description': 'Connect',
       'auth.props.region.displayName': 'Region',
       'auth.props.region.options.options[value=eu].label': 'Europe',
@@ -627,34 +615,34 @@ describe('pieceTranslation.translatableTextByJsonPath', () => {
   });
 
   it('covers every method of a multi-auth array, matching the runtime which translates them', () => {
-    const piece = { ...buildDropboxPiece(), auth: [PieceAuth.SecretText({ displayName: 'Key', description: 'Multi', required: true })] };
+    const connector = { ...buildDropboxConnector(), auth: [ConnectorAuth.SecretText({ displayName: 'Key', description: 'Multi', required: true })] };
 
-    expect(Object.keys(pieceTranslation.translatableTextByJsonPath({ piece })).filter((path) => path.startsWith('auth'))).toEqual(['auth[0].description', 'auth[0].displayName']);
+    expect(Object.keys(connectorTranslation.translatableTextByJsonPath({ connector })).filter((path) => path.startsWith('auth'))).toEqual(['auth[0].description', 'auth[0].displayName']);
   });
 
   it('covers exactly the strings the runtime translates', () => {
-    const piece = buildDropboxPiece();
-    const textByJsonPath = pieceTranslation.translatableTextByJsonPath({ piece });
+    const connector = buildDropboxConnector();
+    const textByJsonPath = connectorTranslation.translatableTextByJsonPath({ connector });
     const translations = Object.fromEntries(Object.values(textByJsonPath).map((english) => [english, `«${english}»`]));
 
-    const translated = pieceTranslation.translatePiece({ piece: { ...piece, i18n: { [LocalesEnum.FRENCH]: translations } }, locale: LocalesEnum.FRENCH });
-    const roundTrip = pieceTranslation.translatableTextByJsonPath({ piece: translated });
+    const translated = connectorTranslation.translateConnector({ connector: { ...connector, i18n: { [LocalesEnum.FRENCH]: translations } }, locale: LocalesEnum.FRENCH });
+    const roundTrip = connectorTranslation.translatableTextByJsonPath({ connector: translated });
 
     expect(Object.keys(roundTrip)).toEqual(Object.keys(textByJsonPath));
     expect(Object.values(roundTrip).every((text) => text.startsWith('«'))).toBe(true);
   });
 
   it('falls back to the index for an element without a value or key', () => {
-    const piece = { actions: { send: { props: { format: { options: { options: [{ label: 'No value' }, { label: 'Has value', value: 'v' }] } } } } } };
+    const connector = { actions: { send: { props: { format: { options: { options: [{ label: 'No value' }, { label: 'Has value', value: 'v' }] } } } } } };
 
-    expect(pieceTranslation.translatableTextByJsonPath({ piece })).toEqual({
+    expect(connectorTranslation.translatableTextByJsonPath({ connector })).toEqual({
       'actions.send.props.format.options.options[0].label': 'No value',
       'actions.send.props.format.options.options[value=v].label': 'Has value',
     });
   });
 
   it('returns a path for the auth label, repeatable rows, hint text and output labels', () => {
-    expect(pieceTranslation.translatableTextByJsonPath({ piece: buildCrmPiece() })).toEqual({
+    expect(connectorTranslation.translatableTextByJsonPath({ connector: buildCrmConnector() })).toEqual({
       'description': 'Manage contacts',
       'auth.displayName': 'API Key',
       'auth.description': 'Your CRM key',
@@ -687,19 +675,19 @@ describe('pieceTranslation.translatableTextByJsonPath', () => {
   });
 
   it('covers exactly the strings the runtime translates in repeatable rows, hint text and outputs', () => {
-    const piece = buildCrmPiece();
-    const textByJsonPath = pieceTranslation.translatableTextByJsonPath({ piece });
+    const connector = buildCrmConnector();
+    const textByJsonPath = connectorTranslation.translatableTextByJsonPath({ connector });
     const translations = Object.fromEntries(Object.values(textByJsonPath).map((english) => [english, `«${english}»`]));
 
-    const translated = pieceTranslation.translatePiece({ piece: { ...piece, i18n: { [LocalesEnum.FRENCH]: translations } }, locale: LocalesEnum.FRENCH });
-    const roundTrip = pieceTranslation.translatableTextByJsonPath({ piece: translated });
+    const translated = connectorTranslation.translateConnector({ connector: { ...connector, i18n: { [LocalesEnum.FRENCH]: translations } }, locale: LocalesEnum.FRENCH });
+    const roundTrip = connectorTranslation.translatableTextByJsonPath({ connector: translated });
 
     expect(Object.keys(roundTrip)).toEqual(Object.keys(textByJsonPath));
     expect(Object.values(roundTrip).every((text) => text.startsWith('«'))).toBe(true);
   });
 });
 
-type BuildDropboxPieceParams = {
-  categories?: PieceCategory[]
-  auth?: ReturnType<typeof PieceAuth.SecretText> | ReturnType<typeof PieceAuth.CustomAuth>
+type BuildDropboxConnectorParams = {
+  categories?: ConnectorCategory[]
+  auth?: ReturnType<typeof ConnectorAuth.SecretText> | ReturnType<typeof ConnectorAuth.CustomAuth>
 }

@@ -15,7 +15,7 @@ export const getDriveChangesAction = createAction({
   description: 'Lists files and folders that changed in a document library.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the files and folders created, changed or deleted in a document library, one page at a time. The first call returns every item; follow @odata.nextLink, then keep the final @odata.deltaLink and pass it as Next Link later to get only newer changes. Start From Latest skips the existing items and returns just a delta link.',
     idempotent: true,

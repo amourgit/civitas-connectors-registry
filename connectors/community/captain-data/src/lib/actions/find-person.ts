@@ -9,7 +9,7 @@ export const findPerson = createAction({
   description:
     'Finds a single person by exact full name, optionally narrowed by company, and returns their LinkedIn profile URL. Costs 2 credits. Fails with an error when no unique person matches.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up one person by exact full name (and optional company name) and returns their Captain Data uid, li_profile_url and li_profile_id. Costs 2 credits per call. When there is no unique match the step fails with a Captain Data error (404 NO_RESULT) rather than returning an empty result; add company_name to narrow it. Pass li_profile_url to Enrich Person, or uid to the List Person Experiences/Skills/Certifications actions.',
     idempotent: true,

@@ -1,18 +1,17 @@
-import { createPiece, PieceAuth } from "@civitas/connector-sdk";
+import { createConnector, ConnectorAuth } from "@civitas/connector-sdk";
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { searchCompanies } from "./lib/actions/companies/search";
 import { enrichCompanies } from "./lib/actions/companies/enrich";
 
-export const lushaAuth = PieceAuth.SecretText({
+export const lushaAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: 'Please enter the API Key obtained from Lusha.',
 });
 
-export const lusha = createPiece({
+export const lusha = createConnector({
   displayName: "Lusha",
   auth: lushaAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/lusha.png",
   authors: ["Kevinyu-alan"],
   actions: [

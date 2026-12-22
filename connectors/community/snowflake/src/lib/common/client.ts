@@ -6,7 +6,7 @@ import type {
   FileAndStageBindStatement,
   SnowflakeError,
 } from 'snowflake-sdk';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { loadSnowflakeSdk } from './sdk';
 import { normalizePrivateKey } from './private-key';
 
@@ -17,7 +17,7 @@ export function buildConnectionOptions({
   auth: SnowflakeAuthValue;
   application?: string;
 }): ConnectionOptions {
-  if (auth.type === AppConnectionType.OAUTH2) {
+  if (auth.type === CredentialType.OAUTH2) {
     return {
       account: auth.props.account.trim(),
       authenticator: 'OAUTH',
@@ -270,7 +270,7 @@ export type CustomAuthProps = {
 
 export type SnowflakeAuthValue =
   | {
-      type: AppConnectionType.OAUTH2;
+      type: CredentialType.OAUTH2;
       access_token: string;
       props: {
         account: string;
@@ -280,7 +280,7 @@ export type SnowflakeAuthValue =
       };
     }
   | {
-      type: AppConnectionType.CUSTOM_AUTH;
+      type: CredentialType.CUSTOM_AUTH;
       props: CustomAuthProps;
     };
 

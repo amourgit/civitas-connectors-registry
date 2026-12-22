@@ -11,7 +11,7 @@ export const createTableAction = createAction({
   displayName: 'Create Table',
   description: 'Creates a new table in a base.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new table in a Teable base with a default grid view and default fields, and returns the table with its field IDs. Each call creates another table, so a retry makes a duplicate.',
     idempotent: false,

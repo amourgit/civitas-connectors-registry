@@ -13,7 +13,7 @@ export const getMonitorAction = createAction({
 	description: 'Gets one monitor by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns one monitor with its status, schedule, failure count and full config.',
 		idempotent: true,
 	},

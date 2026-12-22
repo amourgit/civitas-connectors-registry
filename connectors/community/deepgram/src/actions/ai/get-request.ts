@@ -14,7 +14,7 @@ export const getRequestAiAction = createAction({
   description:
     'Gets one past Deepgram request by ID with its status, duration and cost.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one past Deepgram API request by its request ID with status code, completion time, audio duration, cost in USD and callback delivery status. Get the ID from deepgram_list_requests or from the request_id that deepgram_transcribe_audio returns. Read-only.',
     idempotent: true,

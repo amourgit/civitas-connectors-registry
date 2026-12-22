@@ -186,7 +186,7 @@ describe('createDocumentAction', () => {
     expect(createDocumentAction.displayName).toBe('Create Document');
     expect(createDocumentAction.audience).toBe('both');
     expect(createDocumentAction.classification).toBe('READ');
-    expect(createDocumentAction.aiMetadata?.idempotent).toBe(true);
+    expect(createDocumentAction.usageHints?.idempotent).toBe(true);
     expect(Object.keys(createDocumentAction.props)).toEqual(['markdown', 'file_name']);
     expect(createDocumentAction.props.markdown.required).toBe(true);
     expect(createDocumentAction.props.file_name.required).toBe(false);

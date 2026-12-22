@@ -49,8 +49,8 @@ describe('Todoist Task Completed QA edge cases', () => {
     expect(await trigger.run(ctx({ store }))).toEqual([]);
     advance(2);
     complete({ id: 'gap' });
-    await trigger.onDisable(ctx({ store, isRepublish: true }));
-    await trigger.onEnable(ctx({ store, isRepublish: true }));
+    await trigger.onDisable(ctx({ store, isResubscribe: true }));
+    await trigger.onEnable(ctx({ store, isResubscribe: true }));
     advance(3);
     expect(ids(await trigger.run(ctx({ store })))).toEqual(['gap']);
   });

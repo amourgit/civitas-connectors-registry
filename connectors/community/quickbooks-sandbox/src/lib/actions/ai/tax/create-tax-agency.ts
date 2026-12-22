@@ -13,7 +13,7 @@ export const createTaxAgencyAction = createAction({
 	description: 'Creates a tax agency.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a tax agency, the authority sales tax is paid to, for use as the TaxAgencyId in Create Tax Code. US companies with automated sales tax only show system-created agencies, so check List Tax Agencies first. Not idempotent: each call creates a new agency.',
 		idempotent: false,

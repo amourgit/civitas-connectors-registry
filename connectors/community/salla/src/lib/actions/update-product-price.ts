@@ -11,7 +11,7 @@ export const updateProductPriceAction = createAction({
   displayName: 'Update Product Price',
   description: 'Sets the price of a product by its SKU, with an optional sale price.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the price of one Salla product found by its exact SKU (TSHIRT-RED-M), with an optional sale price and sale end date. Use Update Product to change other fields or to find the product by ID. Sending the same prices again gives the same result, so it is safe to retry.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const mauticGetCompanyAction = createAction({
 	description: 'Gets one Mautic company by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets a single company by its numeric id, with all field values. Get the id from List Companies.',
 		idempotent: true,

@@ -10,7 +10,7 @@ export const todoistUnarchiveProjectAction = createAction({
   displayName: 'Unarchive Project',
   description: 'Restore an archived Todoist project to active.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Restores an archived Todoist project back to the active project list, identified by project_id. Use to bring back a project found via List Archived Projects; unarchiving an already-active project has no effect. Idempotent: re-running leaves the project active.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const getProjectWebhookAction = createAction({
   description: 'Gets one project webhook with its URL and events.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one GitLab project webhook by numeric ID: URL, name, which events it fires on, branch filter and SSL verification. The secret token is never returned. Requires Maintainer role.',
     idempotent: true,
   },

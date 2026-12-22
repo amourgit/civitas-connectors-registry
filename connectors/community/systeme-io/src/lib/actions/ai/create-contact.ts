@@ -13,7 +13,7 @@ export const systemeCreateContact = createAction({
   displayName: 'Create Contact (AI)',
   description: 'Create a contact with fields and existing tag ids',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Systeme.io contact from an email, with optional locale, contact field values (slugs from systeme_list_contact_fields) and existing tag ids (from systeme_list_tags or create_tag). Use to add a new lead; check first with find_contacts when the email may already exist, since a duplicate email fails with a validation error. Not idempotent: each successful call creates a contact. Tag failures are reported per tag instead of failing the call.',
     idempotent: false,

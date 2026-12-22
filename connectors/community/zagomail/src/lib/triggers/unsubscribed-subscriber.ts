@@ -12,7 +12,7 @@ export const unsubscribedSubscriber = createTrigger({
   name: 'unsubscribedSubscriber',
   displayName: 'Unsubscribed Subscriber',
   description: 'Triggers when subscriber is unsubscribed.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a subscriber unsubscribes from a Zagomail list, representing a contact opting out of further mailings. The event payload includes the subscriber UID, list UID, email, status, and custom fields.',
   },
   props: {},

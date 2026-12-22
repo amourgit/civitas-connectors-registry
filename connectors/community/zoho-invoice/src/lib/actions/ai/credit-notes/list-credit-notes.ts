@@ -13,7 +13,7 @@ export const listCreditNotesAction = createAction({
 	description: 'Lists credit notes, one page at a time.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists credit notes with creditnote_id, number, customer, status, total and balance, one page at a time. Filter by status, customer or date, or search by number, customer name or reference.',
 		idempotent: true,

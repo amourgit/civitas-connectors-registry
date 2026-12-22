@@ -11,7 +11,7 @@ export const clickupUnlinkTasksAi = createAction({
   classification: 'WRITE',
   description: 'Remove a link between two tasks',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Remove a non-dependency link between two ClickUp tasks. Use Link Tasks to create one. Removing a link that does not exist is a no-op, so it is idempotent.',
     idempotent: true,

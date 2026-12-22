@@ -12,7 +12,7 @@ export const notionCreateDatabase = createAction({
   description:
     'Creates a new inline Notion database under a parent page, with a title and a property-schema object defining its columns.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new inline database under a parent PAGE (not a database), with a title and a property-schema object defining its columns. Use to set up a new structured table; resolve parent_page_id via notion_search. Exactly one property must be of the title type. Not idempotent — each call creates a distinct database.',
     idempotent: false,

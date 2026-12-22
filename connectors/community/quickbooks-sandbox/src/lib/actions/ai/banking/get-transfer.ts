@@ -12,7 +12,7 @@ export const getTransferAction = createAction({
 	description: 'Gets one transfer by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Reads one transfer with its from and to accounts, amount and SyncToken. Get the id from List Transfers or Create Transfer.',
 		idempotent: true,
 	},

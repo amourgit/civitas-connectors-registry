@@ -11,7 +11,7 @@ export const renameFolderAction = createAction({
 	displayName: 'Rename Folder',
 	description: 'Rename a folder',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Renames a folder to the given name. Requires a Pro (or higher) plan. Repeating the same call converges on the same state, so it is idempotent.',
 		idempotent: true,

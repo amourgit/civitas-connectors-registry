@@ -11,7 +11,7 @@ export const createClickupMessageReaction = createAction({
   classification: 'WRITE',
   description: 'React to a chat message with an emoji.',
   audience: 'both',
-  aiMetadata: { description: 'Add an emoji reaction to a Chat message in a ClickUp workspace, given the workspace and message IDs plus the emoji. Adding the same emoji again has no additional effect, but this is a write that changes the message state.', idempotent: false },
+  usageHints: { description: 'Add an emoji reaction to a Chat message in a ClickUp workspace, given the workspace and message IDs plus the emoji. Adding the same emoji again has no additional effect, but this is a write that changes the message state.', idempotent: false },
   displayName: 'Create Message Reaction',
   props: {
     workspace_id: clickupCommon.workspace_id(),

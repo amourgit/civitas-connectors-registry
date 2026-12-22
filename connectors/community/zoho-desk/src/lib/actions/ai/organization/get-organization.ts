@@ -13,7 +13,7 @@ export const zohoDeskGetOrganizationAction = createAction({
 	description: "Gets an organization's details.",
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Gets one organization's details: company name, portal URL, edition, time zone and currency.",
 		idempotent: true,

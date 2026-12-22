@@ -13,7 +13,7 @@ export const listTasks = createAction({
   audience: 'ai',
   classification: 'SEARCH',
   outputSchema: folkOutputSchemas.tasks,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Folk tasks one page at a time (hasMore and nextCursor). Filter by Record ID (tasks on one person, company or object), Assignee User ID, Only Mine, Status (open or done) and due date range. count is the number of items on this page. Read-only.',
     idempotent: true,

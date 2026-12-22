@@ -11,7 +11,7 @@ export const runDaxQueryAction = createAction({
   displayName: 'Run DAX Query',
   description: 'Executes a DAX (Data Analysis Expressions) query against a Power BI dataset and returns the resulting rows.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Runs a single read-only DAX query against a Power BI dataset and returns the result rows. Use this to pull specific values or a table out of a dataset without exporting a whole report. Only one query per call and one table per query are supported, up to 100,000 rows or 15MB. Read-only and idempotent.',
     idempotent: true,
   },

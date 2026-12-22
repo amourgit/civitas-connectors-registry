@@ -10,7 +10,7 @@ export const createAccount = createAction({
 	displayName: 'Create Account',
 	description: 'Create a new account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a Salesforce Account (company) with a required Name and optional phone, website, industry, billing address, owner and parent account; put custom fields in Additional Fields. Use Search Accounts first to avoid duplicates, and Update Account to change an existing one. Not idempotent: each call creates a new Account.',
 		idempotent: false,

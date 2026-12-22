@@ -12,7 +12,7 @@ export const getItemSalesReportAction = createAction({
 	description: 'Runs the Sales by Product/Service Summary report.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs the Sales by Product/Service Summary report: quantity, amount and average price sold per item for a date range or named period. Returns QuickBooks\' report body: Header, Columns and nested Rows.',
 		idempotent: true,

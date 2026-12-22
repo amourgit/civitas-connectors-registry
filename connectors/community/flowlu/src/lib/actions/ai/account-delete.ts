@@ -11,7 +11,7 @@ export const flowluAccountDelete = createAction({
   displayName: 'Delete CRM Account',
   description: 'Deletes a CRM contact or organization.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one Flowlu CRM account (contact or organization) by its numeric account_id. Use only when the record must be removed. Not idempotent: a second call fails because the account no longer exists.',
     idempotent: false,

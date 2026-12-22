@@ -1,6 +1,6 @@
 import {
-  AppConnectionType,
-  PieceAuth,
+  CredentialType,
+  ConnectorAuth,
   Property,
   tryCatch,
 } from '@civitas/connector-sdk';
@@ -9,7 +9,7 @@ import * as z from 'zod/mini';
 import { mongodbClient } from './common/client';
 import type { MongodbAuthValue } from './common/types';
 
-export const mongodbAuth = PieceAuth.CustomAuth({
+export const mongodbAuth = ConnectorAuth.CustomAuth({
   validate: async ({ auth }) => {
     const { error } = await tryCatch(() => validateAuth({ props: auth }));
     if (error) {
@@ -47,7 +47,7 @@ export const mongodbAuth = PieceAuth.CustomAuth({
       required: true,
       description: 'The username to use for connecting to the MongoDB server',
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       description: 'The password to use to identify at the MongoDB server',
       required: true,
@@ -73,7 +73,7 @@ async function validateAuth({ props }: { props: MongodbAuthValue['props'] }): Pr
   });
 
   const client = await mongodbClient.create({
-    auth: { type: AppConnectionType.CUSTOM_AUTH, props },
+    auth: { type: CredentialType.CUSTOM_AUTH, props },
   });
 
   await client.db('admin').command({ ping: 1 });

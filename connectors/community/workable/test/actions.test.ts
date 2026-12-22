@@ -35,7 +35,7 @@ describe('piece metadata', () => {
     expect(by('both')).toHaveLength(18);
     for (const action of actions) {
       expect(action.outputSchema, action.name).toBeDefined();
-      expect(action.aiMetadata?.description, action.name).toBeTruthy();
+      expect(action.usageHints?.description, action.name).toBeTruthy();
       expect(action.classification, action.name).toBeDefined();
     }
     for (const trigger of Object.values(workable.triggers())) {

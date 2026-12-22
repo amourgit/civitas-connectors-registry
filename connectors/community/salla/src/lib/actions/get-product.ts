@@ -10,7 +10,7 @@ export const getProductAction = createAction({
   displayName: 'Get Product',
   description: 'Gets one product by its product ID or SKU.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Salla product by its numeric product ID (1672932878) or its exact SKU (TSHIRT-RED-M), with prices, stock, images, categories, options and variants. Use List Products to search by keyword, status or category when you do not have the ID or SKU. Read-only and safe to retry.',
     idempotent: true,

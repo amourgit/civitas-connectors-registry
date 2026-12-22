@@ -13,7 +13,7 @@ export const createEmployeeAction = createAction({
 	description: 'Creates an employee.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an employee, needing at least a first or last name; the display name must be unique across customers, vendors and employees. With QuickBooks Payroll on, Display Name is read-only and Bill Rate is not supported. Not idempotent: each call creates a new employee.',
 		idempotent: false,

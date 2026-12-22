@@ -12,7 +12,7 @@ export const listCrmNotes = createAction({
 	displayName: 'List CRM Notes',
 	description: 'List the CRM notes in the Brevo account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists Brevo CRM notes, optionally restricted to notes attached to a company, deal or contact entity and to a date range. Use this to review or audit notes already logged on a CRM record instead of guessing their content. Read-only and idempotent.',
 		idempotent: true,

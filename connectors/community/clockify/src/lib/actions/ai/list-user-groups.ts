@@ -14,7 +14,7 @@ export const listUserGroupsAction = createAction({
 	description: 'Lists or searches the user groups of a workspace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the user groups (teams) of a Clockify workspace with their member IDs, optionally filtered by name or by project. Use it to find a user group ID. Returns one page.',
 		idempotent: true,

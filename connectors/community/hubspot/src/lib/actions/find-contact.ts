@@ -14,7 +14,7 @@ export const findContactAction = createAction({
 	displayName: 'Find Contact',
 	description: 'Finds up to 200 contacts matching one or two property values.',
 	audience: 'both',
-	aiMetadata: { description: 'Search HubSpot contacts by one or two property/value pairs (matched with equality) and return the matching contacts. Read-only and repeatable. Use this to resolve a contact before updating or enrolling it; pick a create action instead when no match should exist.', idempotent: true },
+	usageHints: { description: 'Search HubSpot contacts by one or two property/value pairs (matched with equality) and return the matching contacts. Read-only and repeatable. Use this to resolve a contact before updating or enrolling it; pick a create action instead when no match should exist.', idempotent: true },
 	outputSchema: contactSearchOutputSchema,
 	propertyGroups: [
 		{

@@ -12,7 +12,7 @@ export const getFileAction = createAction({
   displayName: 'Get File',
   description: 'Gets a Figma file as JSON: pages, layers, components and styles. Set a depth or node IDs to keep the result small.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Fetches the raw JSON document tree of a Figma file. Read-only and idempotent. Agents should use Get File Outline instead.',
     idempotent: true,
   },

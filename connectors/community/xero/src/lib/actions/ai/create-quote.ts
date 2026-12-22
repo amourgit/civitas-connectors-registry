@@ -12,7 +12,7 @@ export const xeroCreateQuoteAi = createAction({
   displayName: 'Create Quote',
   description: 'Creates a quote for a contact ID with line items.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a sales quote for an existing customer ContactID with a quote date and JSON line items, plus optional title, summary, terms and expiry date; saved as DRAFT unless Status is SENT. Not idempotent: each call creates another quote, so check before retrying.',
     idempotent: false,

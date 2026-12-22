@@ -12,7 +12,7 @@ export const gmailModifyThreadLabelsAction = createAction({
   description:
     'Add and/or remove labels across every message in a thread in a single call.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds and/or removes label IDs across every message in a single thread — the way to label, unlabel, mark read/unread (the UNREAD label), or archive (the INBOX label) an entire conversation at once by thread ID rather than one message at a time. Use Modify Labels instead when you only have individual message IDs, not a thread ID. Resolve label IDs with List Labels or Get or Create Label, and the thread ID with Search Email or Get Thread. At least one of Add Label IDs or Remove Label IDs must be set. Idempotent: true — re-applying the same add/remove sets converges on the same label state and has no additional effect.',
     idempotent: true,

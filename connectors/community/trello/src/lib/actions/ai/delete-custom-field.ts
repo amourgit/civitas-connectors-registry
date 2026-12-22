@@ -17,7 +17,7 @@ export const deleteCustomField = createAction({
   description: 'Permanently delete a custom field and every value stored in it.',
   audience: 'ai',
   outputSchema: deleteCustomFieldActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a custom field definition from its board, discarding the value every card held in that field. This cannot be undone and affects all cards on the board at once, so confirm the field with Get Custom Field first. Deleting an already-deleted field errors rather than succeeding, so it is not idempotent.',
     idempotent: false,

@@ -11,7 +11,7 @@ export const listFiles = createAction({
   displayName: 'List Files',
   description: 'List the files of the published deploy of a site.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every file served by the currently published deploy of one Netlify site, with path, MIME type, size and SHA-1. Use it to check whether a page or asset is live. Read-only.',
     idempotent: true,
@@ -30,7 +30,7 @@ export const listFilesById = createAction({
   displayName: 'List Files by Site ID',
   description: 'List the files of the published deploy of a site given its ID or domain.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every file served by the currently published deploy of one Netlify site, with path, MIME type, size and SHA-1. Use it to check whether a page or asset is live. Read-only. Get the site ID from List Sites.',
     idempotent: true,

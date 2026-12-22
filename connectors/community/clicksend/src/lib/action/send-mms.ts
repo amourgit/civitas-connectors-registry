@@ -9,7 +9,7 @@ export const clicksendSendMms = createAction({
   classification: 'WRITE',
   description: 'Send an MMS with an image to one phone number.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends an MMS multimedia message via ClickSend to a recipient phone number, attaching a media file referenced by URL along with a subject and body. Choose this over Send SMS when the message must include an image, video, or other media. Requires a publicly reachable media URL; not idempotent, as each call dispatches the message again.',
     idempotent: false,

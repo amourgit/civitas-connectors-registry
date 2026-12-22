@@ -13,7 +13,7 @@ export const mauticGetFieldAction = createAction({
 	description: 'Gets one Mautic field by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a single contact or company field by its numeric id.',
 		idempotent: true,
 	},

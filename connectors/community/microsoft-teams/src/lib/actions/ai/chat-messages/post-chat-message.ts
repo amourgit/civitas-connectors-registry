@@ -14,7 +14,7 @@ export const postChatMessage = createAction({
   description: 'Sends a message in an existing chat, optionally mentioning people.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a new message into an existing one-on-one, group or meeting chat as text or HTML; each call posts another message. To mention someone, use HTML and write <at id="N">displayName</at> in Content for the mention at index N. Chat IDs come from List Chats; user IDs from List Users.',
     idempotent: false,

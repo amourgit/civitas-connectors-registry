@@ -1,7 +1,7 @@
 import {
-  AppConnectionType,
-  AppConnectionValueForAuthProperty,
-  PieceAuth,
+  CredentialType,
+  CredentialValueForAuthProperty,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { JWT, OAuth2Client } from 'google-auth-library';
@@ -14,7 +14,7 @@ export const googleSlidesScopes = [
 ];
 
 export const googleSlidesAuth = [
-  PieceAuth.OAuth2({
+  ConnectorAuth.OAuth2({
     description: '',
 
     authUrl: 'https://accounts.google.com/o/oauth2/auth',
@@ -22,7 +22,7 @@ export const googleSlidesAuth = [
     required: true,
     scope: googleSlidesScopes,
   }),
-  PieceAuth.CustomAuth({
+  ConnectorAuth.CustomAuth({
     displayName: 'Service Account (Advanced)',
     description:
       'Authenticate via service account from https://console.cloud.google.com/ > IAM & Admin > Service Accounts > Create Service Account > Keys > Add key.  <br> <br> You can optionally use domain-wide delegation (https://support.google.com/a/answer/162106?hl=en#zippy=%2Cset-up-domain-wide-delegation-for-a-client) to access presentations without adding the service account to each one. <br> <br> **Note:** Without a user email, the service account only has access to files/folders you explicitly share with it. A service account also has no Drive storage of its own, so Generate from Template, which copies the template into a new file, fails unless domain-wide delegation is configured.',
@@ -42,7 +42,7 @@ export const googleSlidesAuth = [
     validate: async ({ auth }) => {
       try {
         await getAccessToken({
-          type: AppConnectionType.CUSTOM_AUTH,
+          type: CredentialType.CUSTOM_AUTH,
           props: { ...auth },
         });
       } catch (e) {
@@ -61,7 +61,7 @@ export const googleSlidesAuth = [
 export async function createGoogleClient(
   auth: GoogleSlidesAuthValue
 ): Promise<OAuth2Client> {
-  if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+  if (auth.type === CredentialType.CUSTOM_AUTH) {
     let serviceAccount;
     try {
       serviceAccount = JSON.parse(auth.props.serviceAccount);
@@ -85,7 +85,7 @@ export async function createGoogleClient(
 export const getAccessToken = async (
   auth: GoogleSlidesAuthValue
 ): Promise<string> => {
-  if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+  if (auth.type === CredentialType.CUSTOM_AUTH) {
     const googleClient = await createGoogleClient(auth);
     const response = await googleClient.getAccessToken();
     if (response.token) {
@@ -99,6 +99,6 @@ export const getAccessToken = async (
   return auth.access_token;
 };
 
-export type GoogleSlidesAuthValue = AppConnectionValueForAuthProperty<
+export type GoogleSlidesAuthValue = CredentialValueForAuthProperty<
   typeof googleSlidesAuth
 >;

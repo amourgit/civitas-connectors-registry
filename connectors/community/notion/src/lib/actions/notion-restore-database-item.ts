@@ -12,7 +12,7 @@ export const notionRestoreDatabaseItem = createAction({
   description:
     'Restores an archived Notion database item back to active status by its page id.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Un-archives a previously archived database row, returning it to active status. Use to recover a record archived via notion_archive_database_item; supply the archived row's page id. Safe to retry — restoring an already-active item is a no-op.",
     idempotent: true,

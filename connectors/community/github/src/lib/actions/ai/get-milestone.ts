@@ -12,7 +12,7 @@ export const githubGetMilestoneAction = createAction({
   displayName: 'Get Milestone (Agent)',
   description: 'Fetches a single milestone by number.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single milestone (GET /repos/{owner}/{repo}/milestones/{milestone_number}) including its open/closed issue counts. Resolve the number via List Milestones. Read-only and idempotent.',
     idempotent: true,

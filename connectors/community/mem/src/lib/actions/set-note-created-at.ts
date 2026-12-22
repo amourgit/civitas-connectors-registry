@@ -11,7 +11,7 @@ export const setNoteCreatedAtAction = createAction({
   displayName: 'Set Note Created At',
   description: 'Backdate the visible creation time of a note without changing its content.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Sets the visible creation timestamp of a Mem note without changing its content. The time must not be in the future and can only move the date earlier than when the note was really created. Trashed notes must be restored first. Idempotent: repeating with the same timestamp leaves the same state.',
     idempotent: true,
   },

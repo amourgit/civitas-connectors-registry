@@ -27,7 +27,7 @@ export const kitListSubscribers = createAction({
   displayName: 'List Subscribers',
   description: 'List or search subscribers, 50 per page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists subscribers 50 per page with total counts, optionally filtered by exact email address or created/updated date range. This is also the way to find a subscriber ID from an email. Kit returns active subscribers by default; set Sort Field to cancelled_at to list cancelled ones.',
     idempotent: true,

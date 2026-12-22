@@ -10,7 +10,7 @@ export const asanaListSectionTasksAction = createAction({
   displayName: 'List Section Tasks',
   description: 'List the tasks in one section of an Asana project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tasks in one section (board column or list heading), optionally only incomplete ones. Asana documents this endpoint for board-view projects; if it returns nothing for a list-view project, use List Project Tasks instead. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

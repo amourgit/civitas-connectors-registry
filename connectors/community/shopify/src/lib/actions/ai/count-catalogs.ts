@@ -10,7 +10,7 @@ export const shopifyAiCountCatalogs = createAction({
   displayName: 'Count Catalogs',
   description: 'Count the store\'s catalogs, optionally by type or search.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Counts catalogs (market, B2B company-location and app catalogs), optionally only one type or those matching Shopify search syntax such as "status:ACTIVE". Plan requirement: B2B company-location catalogs exist only on Shopify Plus stores, so on other plans only market catalogs count. Shopify stops counting at 10,000; precision is AT_LEAST when it did. The required access scope is not documented. Read-only.',
     idempotent: true,

@@ -5,8 +5,8 @@
       httpClient,
       HttpMethod,
     } from '@civitas/connector-common';
-    import { PieceAuth, createPiece } from "@civitas/connector-sdk";
-    import { PieceCategory } from '@civitas/connector-sdk';
+    import { ConnectorAuth, createConnector } from "@civitas/connector-sdk";
+    import { ConnectorCategory } from '@civitas/connector-sdk';
     import { listApps } from './lib/actions/list-apps';
     import { runApp } from './lib/actions/run-app';
     import { getJobStatus } from './lib/actions/get-job-status';
@@ -17,7 +17,7 @@
     import { listProjects } from './lib/actions/list-projects';
     import { newAppResult } from './lib/triggers/new-app-result';
 
-    export const promptmateAuth = PieceAuth.SecretText({
+    export const promptmateAuth = ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Your PromptMate API key',
       required: true,
@@ -42,13 +42,12 @@
       },
     });
 
-    export const promptmate = createPiece({
+    export const promptmate = createConnector({
       displayName: "PromptMate",
       description: "AI-powered automation platform",
       auth: promptmateAuth,
-      minimumSupportedRelease: '0.36.1',
       logoUrl: "https://cdn.activepieces.com/pieces/promptmate.png",
-      categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+      categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
       authors: ["onyedikachi-david"],
       actions: [
         listApps,

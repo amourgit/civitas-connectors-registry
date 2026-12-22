@@ -15,7 +15,7 @@ export const zohoDeskDissociateContactAccountsAction = createAction({
 	description: 'Unlinks accounts from a contact.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: { description: 'Unlinks one or more accounts from one contact.', idempotent: true },
+	usageHints: { description: 'Unlinks one or more accounts from one contact.', idempotent: true },
 	props: {
 		orgId: zohoDeskProps.orgId({
 			required: true,

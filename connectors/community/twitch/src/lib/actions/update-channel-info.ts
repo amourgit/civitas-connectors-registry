@@ -10,7 +10,7 @@ export const updateChannelInfo = createAction({
   description: 'Change the title, category, language, delay or tags of your own channel. Requires the channel:manage:broadcast scope.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update the connected account\'s own Twitch channel (requires the channel:manage:broadcast scope). Only fields you provide are changed; omitted fields keep their current value. title is the stream title, game_id a category ID from Search Categories (use "0" to clear the category), broadcaster_language an ISO 639-1 code, delay seconds of stream delay (Partners only), tags up to 10 tags of max 25 characters without spaces; set clear_tags to remove all tags. Returns success, broadcaster_id and updated_fields. Repeating the call with the same values leaves the channel unchanged.',
     idempotent: true,

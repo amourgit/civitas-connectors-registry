@@ -14,7 +14,7 @@ export const addProfileToList = createAction({
   description:
     'Add profiles to a specific list without changing subscription status.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Adds one or more existing profiles (by profile ID) to a Klaviyo list as members, without altering their email/SMS subscription consent. Use to manage list membership; for opt-in/consent changes use Subscribe Profile to Marketing instead. Requires a list ID and 1-1000 profile IDs; idempotent, since re-adding an existing member is a no-op.',
     idempotent: true,
   },

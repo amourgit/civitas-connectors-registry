@@ -13,7 +13,7 @@ export const microsoftTodoDeleteTaskAction = createAction({
   description: 'Permanently delete a task.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently delete a Microsoft To Do task with its checklist items, links and attachments; this cannot be undone. Identify it by list ID and task ID from List Tasks. Prefer Complete Task when the work is done. A retry after success fails with not found.',
     idempotent: false,

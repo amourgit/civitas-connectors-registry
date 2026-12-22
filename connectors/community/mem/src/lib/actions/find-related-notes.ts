@@ -11,7 +11,7 @@ export const findRelatedNotesAction = createAction({
   displayName: 'Find Related Notes',
   description: 'Find notes semantically related to a given note.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Finds Mem notes semantically related to the current content of a source note (by note ID), ranked by score. Works on newly created or updated notes. Returns up to 20 results with title, snippet, preview, score and collections. Read-only.',
     idempotent: true,
   },

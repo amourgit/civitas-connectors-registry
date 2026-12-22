@@ -10,7 +10,7 @@ export const shopifyAiDeleteCustomer = createAction({
   displayName: 'Delete Customer',
   description: 'Permanently delete a customer who has no orders.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one customer and their addresses. Shopify refuses when the customer has any orders (check can_delete on get_customer_profile). Cannot be undone; a repeat call fails because the customer is gone.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const searchGoogleAction = createAction({
 	description: 'Returns parsed Google search results for a query.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs a Google search and returns parsed organic results, related searches and pagination, 10 results per page. Use it to find pages, then pass a result link to Get Page Text or Ask a Question. Costs 15 credits per search.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const youtubeDeleteCommentAction = createAction({
   displayName: 'Delete Comment',
   description: 'Permanently delete a comment or reply.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a YouTube comment or reply via comments.delete. Use Set Comment Moderation Status to hold or reject a comment recoverably instead of destroying it. Only comments the authenticated account authored, or comments on its own videos, can be deleted, and a repeated call fails because the comment is gone.',
     idempotent: false,

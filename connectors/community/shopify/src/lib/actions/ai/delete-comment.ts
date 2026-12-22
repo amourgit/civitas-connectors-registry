@@ -10,7 +10,7 @@ export const shopifyAiDeleteComment = createAction({
   displayName: 'Delete Blog Comment',
   description: 'Permanently delete a blog comment.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one blog comment. To hide unwanted comments reversibly, use mark_comment_spam instead. Cannot be undone; a repeat call fails because the comment is gone. Needs the write_content access scope.',
     idempotent: false,

@@ -11,7 +11,7 @@ export const createResponseAiAction = createAction({
   displayName: 'Create Response (AI)',
   description: 'Creates a Formbricks response for a survey ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new Formbricks survey response. answers is a JSON object keyed by question ID (get IDs from Get Survey), for example {"abc123": "Very satisfied"}. Each call adds another response, so do not retry blindly.',
     idempotent: false,

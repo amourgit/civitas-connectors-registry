@@ -13,7 +13,7 @@ export const gristGetOrgAccessAction = createAction({
   description: 'Lists the users with access to an organization.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the users of an organization with their emails and access roles (owner, editor, viewer). Use it to look up user IDs or check permissions.',
     idempotent: true,

@@ -15,7 +15,7 @@ export const getRowByIdAction = createAction({
   displayName: 'Get Row by ID',
   description: 'Get the first row whose column matches a value.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the first row of a table whose chosen column equals a value; the row columns are spread next to found=true, or only found=false when nothing matches. For free-text table names use Get Row by Key. Read-only and safe to retry.',
     idempotent: true,

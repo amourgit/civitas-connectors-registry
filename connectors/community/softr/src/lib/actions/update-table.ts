@@ -14,7 +14,7 @@ export const updateTable = createAction({
 	displayName: 'Update Table',
 	description: 'Renames a Softr table or changes its description.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Renames a Softr table and/or changes its description (use Update Table Field for columns). Only the values you give change; tick Clear Description to blank it. Safe to retry.',
 		idempotent: true,

@@ -1,19 +1,18 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { askChatbot } from './lib/actions/ask-chatbot';
 import { retuneAuth } from './lib/auth';
 
 const RETUNE_API_URL = 'https://retune.so/api';
 
-export const retune = createPiece({
+export const retune = createConnector({
   displayName: 're:tune',
   description:
     'Everything you need to transform your business with AI, from custom chatbots to autonomous agents.',
 
   auth: retuneAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/retune.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ["kishanprmr","MoShizzle","abuaboud"],
   actions: [
     askChatbot,

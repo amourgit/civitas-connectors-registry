@@ -12,7 +12,7 @@ export const listSchemaTablesAction = createAction({
   description: 'List the tables in one schema of a database.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tables in one schema of a connected database, with their ids. Get schema names from List Database Schemas.',
     idempotent: true,

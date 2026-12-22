@@ -13,7 +13,7 @@ export const deleteSpaceAction = createAction({
 	description: 'Starts deleting a space and everything in it.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Starts permanently deleting a Confluence space, identified by its key, with all its content; this cannot be undone. Returns a long task ID; poll it with Get Long Task Status. Needs space admin. Not idempotent.',
 		idempotent: false,

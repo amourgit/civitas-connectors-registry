@@ -11,7 +11,7 @@ export const generateOrderInvoice = createAction({
   description: 'Generate a downloadable PDF invoice for an order.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Generates a PDF invoice for a paid Lemon Squeezy order with the billing name and address you give, and returns a temporary download URL. Calling it again regenerates the same invoice with the latest details. Send the URL to the customer; it expires.',
     idempotent: true,

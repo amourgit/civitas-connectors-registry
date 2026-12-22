@@ -1,9 +1,9 @@
     import { createCustomApiCallAction } from "@civitas/connector-common";
-    import { createPiece, PieceAuth, Property } from "@civitas/connector-sdk";
+    import { createConnector, ConnectorAuth, Property } from "@civitas/connector-sdk";
     import { generateRazorpayAuthHeader, RazorpayCredentials, razorpayURL } from "./lib/common/utils";
     import { createPaymentlink } from "./lib/actions/create-payment-link";
 
-    export const razorpayAuth = PieceAuth.CustomAuth({
+    export const razorpayAuth = ConnectorAuth.CustomAuth({
       description: `
           Enter your Key ID and Key Secret
 
@@ -19,17 +19,16 @@
             displayName: 'Key ID',
             required: true,
           }),
-          keySecret: PieceAuth.SecretText({
+          keySecret: ConnectorAuth.SecretText({
             displayName: 'Key Secret',
             required: true,
           }),
       }
   })
     
-    export const razorpay = createPiece({
+    export const razorpay = createConnector({
       displayName: "Razorpay",
       auth: razorpayAuth,
-      minimumSupportedRelease: '0.88.2',
       logoUrl: "https://cdn.activepieces.com/pieces/razorpay.png",
       authors: ['drona2938'],
       actions: [

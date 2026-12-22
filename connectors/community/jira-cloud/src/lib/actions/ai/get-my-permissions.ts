@@ -12,7 +12,7 @@ export const getMyPermissionsAiAction = createAction({
 	displayName: 'Get My Permissions',
 	description: 'Checks which permissions the user has, globally or in a project or issue.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Check whether the connected user holds specific permissions, globally or within one project or issue, returning havePermission for each key. Use it before a write to explain a likely permission failure; to list every project where a permission holds use Get Permitted Projects. Read-only.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const getAgentLink = createAction({
   description: 'Get a shareable link token for an agent',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the shareable link token of an agent, used to open it in the ElevenLabs web talk page.',
     idempotent: true,
   },

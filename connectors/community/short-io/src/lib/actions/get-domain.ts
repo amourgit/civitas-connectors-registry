@@ -13,7 +13,7 @@ export const getDomainAction = createAction({
   description: 'Get the settings of one Short.io domain.',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the details of one Short.io domain (ID, hostname, state, link type, redirects) given its hostname or numeric ID. Read-only.',
     idempotent: true,
   },

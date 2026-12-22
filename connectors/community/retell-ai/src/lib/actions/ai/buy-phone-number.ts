@@ -14,7 +14,7 @@ export const buyPhoneNumberAction = createAction({
   displayName: 'Buy Phone Number',
   description: 'Buys a new US or Canadian phone number.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Buys a new Retell phone number by area code or exact number (US/CA) and optionally binds inbound/outbound voice agents. Adds a monthly fee per number; each run buys another number, so never retry blindly. Use Update Phone Number Agents to rebind an existing number.',
     idempotent: false,

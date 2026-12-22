@@ -15,7 +15,7 @@ export const shopifyAiGetCollectionByHandle = createAction({
   displayName: 'Get Collection by Handle',
   description: 'Get one collection by its URL handle.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one collection by its URL handle (the last part of /collections/<handle>), with the same fields as get_collection. Fails when no collection has that handle. Read-only.',
     idempotent: true,

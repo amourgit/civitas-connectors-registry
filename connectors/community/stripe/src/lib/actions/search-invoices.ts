@@ -16,7 +16,7 @@ export const stripeSearchInvoices = createAction({
   displayName: 'Search Invoices (Agent)',
   description: 'Search invoices with a Stripe search query.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Searches invoices using the Stripe Search Query Language (e.g. \"status:'open' AND customer:'cus_...'\"). Use for ad-hoc filtered lookups; use List Invoices for simple paging or Get Invoice when you have the in_ ID. Read-only and idempotent.",
     idempotent: true,

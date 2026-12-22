@@ -12,7 +12,7 @@ export const deleteLabel = createAction({
   displayName: 'Delete Label',
   description: 'Delete a label.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a label. Pairs with Create Label. Not idempotent — deleting an already-removed label fails.',
     idempotent: false,

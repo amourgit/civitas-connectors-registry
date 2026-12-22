@@ -12,7 +12,7 @@ export const countRows = createAction({
   description: 'Counts the rows of a table that match the filters.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Counts the rows of a table or view matching all given filters, or every row when none are given. Use before Update Rows or Delete Rows to check how many rows a filter hits, or to plan paging with Find Rows. Read-only.',
     idempotent: true,
   },

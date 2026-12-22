@@ -26,7 +26,7 @@ export const createSharingLinkAction = createAction({
   description: 'Creates a sharing link for a file or folder.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a view, edit or embed sharing link for a file or folder, or returns the existing link of that type. Use Invite to File to share with named people by email instead; Grant Sharing Link Access adds people to the link.',
     idempotent: true,

@@ -16,7 +16,7 @@ export const shopifyAiUpdateFulfillmentTracking = createAction({
   displayName: 'Update Fulfillment Tracking',
   description: 'Change the carrier, tracking numbers or tracking URLs of a fulfillment.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates the tracking information of one existing fulfillment and returns it. Only the fields you supply are sent. Tracking numbers and tracking URLs are lists that REPLACE the stored lists when sent: to add a number, send the complete list including the numbers already on the fulfillment (read them with get_fulfillment_details first). At least one of tracking_company, tracking_numbers or tracking_urls is required. notify_customer is sent explicitly and defaults to false; with true the customer gets a shipping update email, and every call made with notify_customer=true sends another email, so set it to true only on the one call that should notify (never on retries). Repeating the same call leaves the same tracking in place. Needs the write_merchant_managed_fulfillment_orders access scope.',
     idempotent: true,

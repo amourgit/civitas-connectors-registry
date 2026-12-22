@@ -14,7 +14,7 @@ export const kitListPurchases = createAction({
   displayName: 'List Purchases',
   description: 'List the purchases recorded in the account, 50 per page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists purchase records in the account, newest pages last, 50 per page, with total counts for paging. Each purchase has its transaction ID, buyer email, currency, totals and products. There is no filter by buyer on this endpoint.',
     idempotent: true,

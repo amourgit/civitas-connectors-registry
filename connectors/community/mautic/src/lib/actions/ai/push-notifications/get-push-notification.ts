@@ -13,7 +13,7 @@ export const mauticGetPushNotificationAction = createAction({
 	description: 'Gets one Mautic push notification by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a single web push notification by its numeric id.',
 		idempotent: true,
 	},

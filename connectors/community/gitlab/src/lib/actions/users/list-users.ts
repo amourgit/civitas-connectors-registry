@@ -11,7 +11,7 @@ export const listUsersAction = createAction({
   description: 'Searches users by name, username or public email.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches GitLab users by name, username or public email, or finds one user by exact username. Use it to turn a username into the numeric user ID other actions need. Set Search or Username: without either gitlab.com returns an unhelpful list of arbitrary users. Returns one page plus nextPage/hasMore.',
     idempotent: true,

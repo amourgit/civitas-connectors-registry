@@ -113,7 +113,7 @@ export const wordpressNewPost = createTrigger({
     },
   },
   description: 'Triggers when a new post is published',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new post is published on the WordPress site, optionally filtered to specific authors. Each event represents one newly published post, including a post published with an earlier publish date, and emits that post record. Edits to existing posts do not fire, except an edit that moves the publish date of an older post to the current time, which fires like a newly published post. Polls periodically, so there may be a short delay after publishing.',
   },
   props: {
@@ -135,12 +135,12 @@ export const wordpressNewPost = createTrigger({
   async onEnable(ctx) {
     const authors = normalizeAuthors(ctx.propsValue.authors);
     const existing = await ctx.store.get<CursorState>(STATE_KEY);
-    if (ctx.isRepublish && !isNil(existing) && existing.authors === authors) {
+    if (ctx.isResubscribe && !isNil(existing) && existing.authors === authors) {
       return;
     }
     const legacyLastPoll = await ctx.store.get<number>(LEGACY_STATE_KEY);
     const budget = createBudget({ startedAt: Date.now() });
-    if (ctx.isRepublish && isNil(existing) && !isNil(legacyLastPoll)) {
+    if (ctx.isResubscribe && isNil(existing) && !isNil(legacyLastPoll)) {
       const migrated = await migrateLegacyCursor({ auth: ctx.auth, authors, legacyLastPoll, budget });
       await ctx.store.put(STATE_KEY, migrated);
       await ctx.store.delete(LEGACY_STATE_KEY);

@@ -16,7 +16,7 @@ export const createRock = createAction({
   displayName: 'Create Rock',
   description: 'Set a quarterly rock for a Ninety team',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one Ninety rock, the quarterly goal of the EOS model. Team, title, due date, status, level and quarter are all required. Use Create Milestone afterwards to break the rock into steps. Each call creates a new rock, so retries duplicate.',
     idempotent: false,

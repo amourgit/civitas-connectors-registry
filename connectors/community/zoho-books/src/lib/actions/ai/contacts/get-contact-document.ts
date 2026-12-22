@@ -14,7 +14,7 @@ export const getContactDocumentAction = createAction({
   description: 'Downloads a document attached to a Zoho Books contact.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads one document attached to a contact and returns it as a file. Document IDs come from the documents of Get Contact or from Add Contact Attachment.',
     idempotent: true,

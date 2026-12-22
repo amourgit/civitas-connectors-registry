@@ -12,7 +12,7 @@ export const escalateAlertAction = createAction({
     displayName: 'Escalate Alert',
     description: 'Escalate an alert to the next level of an escalation policy.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Escalates a JSM Operations alert through the chosen escalation policy, notifying its next recipients. Use Add Responder to Alert to notify one specific team or user. Needs an Atlassian account connection. Each call can notify further recipients, so retries are not safe.',
         idempotent: false,

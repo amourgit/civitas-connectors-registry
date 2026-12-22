@@ -1,7 +1,7 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import {
-  AppConnectionType,
-  AppConnectionValueForAuthProperty,
+  CredentialType,
+  CredentialValueForAuthProperty,
   createMockActionContext,
   InputPropertyMap,
   StaticPropsValue,
@@ -13,7 +13,7 @@ import { sendrAuth } from '../src/lib/auth';
 import { sendrApiCall } from '../src/lib/common';
 
 const API_KEY = 'sendr_test_key';
-const AUTH: AppConnectionValueForAuthProperty<typeof sendrAuth> = { type: AppConnectionType.SECRET_TEXT, secret_text: API_KEY };
+const AUTH: CredentialValueForAuthProperty<typeof sendrAuth> = { type: CredentialType.SECRET_TEXT, secret_text: API_KEY };
 const SERVER = { apiUrl: 'http://localhost:3000', publicUrl: 'http://localhost:4200', mintOidcToken: async () => 'test-oidc-token' };
 const SEAT = { email: 'seat@acme.test', workspaceName: 'Acme' };
 

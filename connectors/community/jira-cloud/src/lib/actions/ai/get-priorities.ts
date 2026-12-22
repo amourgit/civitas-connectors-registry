@@ -13,7 +13,7 @@ export const getPrioritiesAiAction = createAction({
 	displayName: 'Get Priorities',
 	description: 'Lists the issue priorities.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the issue priorities (e.g. Highest, High, Medium, Low) with their IDs, optionally limited to those available in one project. Use it to get the priority ID that Create Issue with Fields and Edit Issue expect. Read-only.',
 		idempotent: true,

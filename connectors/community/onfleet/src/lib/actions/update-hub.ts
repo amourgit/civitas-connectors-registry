@@ -10,7 +10,7 @@ export const updateHub = createAction({
   displayName: 'Update Hub',
   description: 'Update an existing hub',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update an existing Onfleet hub (a physical location workers operate from) selected by hub, changing its name and/or assigned teams. Idempotent: it edits the same hub in place, so repeating with the same values has no further effect. Only the fields you supply are changed.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const simulateAgentConversation = createAction({
   description: 'Simulate a conversation with an agent',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Runs a simulated conversation between the agent and a simulated user described by simulation_specification, and returns the transcript and analysis. Use to test an agent without a live call. Not idempotent: each run differs and consumes credits.',
     idempotent: false,
   },

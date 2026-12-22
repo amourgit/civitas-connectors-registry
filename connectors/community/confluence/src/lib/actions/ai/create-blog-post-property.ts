@@ -13,7 +13,7 @@ export const createBlogPostPropertyAction = createAction({
 	description: 'Stores a new content property on a blog post.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Stores a new content property (a key with a JSON value) on a Confluence blog post. Fails if the key already exists there; use Update Blog Post Property to change it. Not idempotent.',
 		idempotent: false,

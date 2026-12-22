@@ -13,7 +13,7 @@ export const youformListSubmissionsAction = createAction({
   description: 'Lists one page of submissions for a form.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists one page of a form's submissions (form slug from List Forms) with each submission's ID, answers, completion state and refill-link state, oldest first unless Sort Order says otherwise. Partial only needs a Youform Pro plan; other plans get an error for it. Page through with Page using the returned `current_page` and `last_page`.",
     idempotent: true,

@@ -12,7 +12,7 @@ export const map = createAction({
     description: 'List the links found on a website.',
     audience: 'human',
     outputSchema: mapWebsiteActionOutputSchema,
-    aiMetadata: { description: 'Discovers and returns the list of URLs reachable from a given website, optionally including subdomains, up to a configurable limit. Choose this for fast site-map / link discovery when you only need the URLs and not page content; follow with Scrape, Crawl, or Extract to fetch the pages. Read-only against the site, so repeating the call is safe.', idempotent: true },
+    usageHints: { description: 'Discovers and returns the list of URLs reachable from a given website, optionally including subdomains, up to a configurable limit. Choose this for fast site-map / link discovery when you only need the URLs and not page content; follow with Scrape, Crawl, or Extract to fetch the pages. Read-only against the site, so repeating the call is safe.', idempotent: true },
     props: {
       url: Property.ShortText({
         displayName: 'Website URL',

@@ -10,7 +10,7 @@ export const getCertificationFolderDocuments = createAction({
   displayName: "Lister les documents d'un dossier de certification",
   description: "Récupère les documents attachés à un dossier de certification.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "List the documents (files) attached to a single Wedof certification folder, identified by its externalId. Read-only and idempotent; returns the folder's file listing rather than the folder record itself.",
     idempotent: true,

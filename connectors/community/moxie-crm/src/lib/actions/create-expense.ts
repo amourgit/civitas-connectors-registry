@@ -14,7 +14,7 @@ export const moxieCreateExpenseAction = createAction({
   displayName: 'Create Expense',
   description: 'Record an expense, optionally billable to a client.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Records a Moxie expense with vendor and client picked from lists. For agents use moxie_expense_create. Not idempotent: each run records another expense.',
     idempotent: false,

@@ -15,7 +15,7 @@ export const updateIssue = createAction({
   displayName: 'Update Issue',
   description: 'Change an issue, move it between terms, or solve it',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates one Ninety issue by id. Only the fields you set are sent. Marking it completed is how an issue is solved, and changing the term moves it between the weekly list and the parking lot. Safe to retry.',
     idempotent: true,

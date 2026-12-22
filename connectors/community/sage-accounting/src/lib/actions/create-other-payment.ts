@@ -12,7 +12,7 @@ export const createOtherPaymentAction = createAction({
   displayName: 'Create Other Payment (Money Out)',
   description: 'Records money leaving the business in Sage Accounting that is not tied to an invoice, e.g. bank charges or drawings.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Record money paid out of the business in Sage Accounting that has no related invoice or bill (e.g. bank charges, owner drawings). Each call creates a new payment, so retries duplicate.',
     idempotent: false,

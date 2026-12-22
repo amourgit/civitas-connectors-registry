@@ -12,7 +12,7 @@ export const removeCampaignRecipientsAction = createAction({
   displayName: 'Remove Campaign Recipients',
   description: 'Remove recipients from a campaign (sequence) and cancel their pending emails.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes up to 50 emails from a Hunter campaign (ID from List Campaigns). In a draft campaign they are removed; in a started one they are canceled along with their scheduled messages. Emails not in the campaign come back in skipped_recipients, so repeating the call changes nothing more.',
     idempotent: true,

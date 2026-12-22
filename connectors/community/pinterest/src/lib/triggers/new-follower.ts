@@ -1,9 +1,9 @@
 import {
   createTrigger,
   TriggerStrategy,
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
   OAuth2PropertyValue,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   isNil,
 } from '@civitas/connector-sdk';
 import {
@@ -18,7 +18,7 @@ import { pinterestAuth } from '../common/auth';
 import { newFollowerTriggerOutputSchema } from '../output-schemas';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof pinterestAuth>,
+  CredentialValueForAuthProperty<typeof pinterestAuth>,
   Record<string, any>
 > = {
   strategy: DedupeStrategy.LAST_ITEM,
@@ -84,7 +84,7 @@ export const newFollower = createTrigger({
   outputSchema: newFollowerTriggerOutputSchema,
   displayName: 'New Follower',
   description: 'Triggers when a user gains a new follower.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fires when the authenticated Pinterest account gains a new follower, emitting the follower's account info. Polls the account's followers list and emits entries not seen before.",
   },

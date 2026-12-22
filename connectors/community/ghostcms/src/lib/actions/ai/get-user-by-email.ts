@@ -12,7 +12,7 @@ export const ghostGetUserByEmail = createAction({
   displayName: 'Get User by Email',
   description: 'Find a staff user by exact email address.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up a staff user (not a member) by exact email and returns found true with the user, or found false. Use Get Member by Email for members.',
     idempotent: true,

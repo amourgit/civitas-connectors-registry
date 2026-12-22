@@ -13,7 +13,7 @@ export const uploadFileAction = createAction({
   description: 'Uploads a list of email addresses as a file and starts bulk verification.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Uploads a list of email addresses as one file and starts bulk verification, returning the file_id and its status. Spends one credit per unique email; check Get Credits first. Verification runs in the background: poll Get Bulk File until status is "finished", then use Download Bulk Report.',
     idempotent: false,
   },

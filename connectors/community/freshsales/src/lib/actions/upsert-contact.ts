@@ -13,7 +13,7 @@ export const upsertContact = createAction({
   description: 'Update the contact with this email, or create it',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a contact, or updates the existing contact that has the same email address (Freshsales upsert keyed on emails). Use this instead of Create Contact when the contact may already exist. Idempotent: a second call with the same email updates the same contact and does not create a duplicate.',
     idempotent: true,

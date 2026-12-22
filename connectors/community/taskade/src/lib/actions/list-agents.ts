@@ -14,7 +14,7 @@ export const listAgentsAction = createAction({
 	description: 'Lists the AI agents in a workspace or folder.',
 	classification: 'SEARCH',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the Taskade AI agents in one workspace or folder (a workspace ID lists its home folder), with ID, name, workspace ID, description and command names, one page at a time. Use to get an agent ID for Ask AI Agent; pass nextPage to continue. Read-only and idempotent.',
 		idempotent: true,

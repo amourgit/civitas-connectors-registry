@@ -13,7 +13,7 @@ export const getAppDependenciesAction = createAction({
   description: 'Gets the apps an app depends on through its relationship fields, directly or indirectly.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the apps a Podio app depends on, directly or indirectly, through its relationship fields, with the dependency graph between them. For the apps that reference this app, use Get App Inverse Dependencies. The app id comes from List Apps, List Apps in Space or Get App.',
     idempotent: true,

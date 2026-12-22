@@ -11,7 +11,7 @@ export const listGlossaryEntriesAction = createAction({
   description: 'List business glossary terms.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the business glossary: terms and their definitions, with ids.',
     idempotent: true,

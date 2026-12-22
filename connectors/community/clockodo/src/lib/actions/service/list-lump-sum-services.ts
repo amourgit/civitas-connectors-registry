@@ -11,7 +11,7 @@ export default createAction({
   description: 'Fetches lump-sum services from Clockodo',
   audience: 'both',
   outputSchema: clockodoOutputSchemas.lumpSumServices,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all Clockodo lump-sum services (fixed-price items such as travel flat rates) with their id, name, price and unit, following every page. Set Only Active to true to skip archived ones. Read-only and idempotent.',
     idempotent: true,

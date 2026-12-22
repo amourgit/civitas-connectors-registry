@@ -11,7 +11,7 @@ export const outlookUpdateMailFolderAction = createAction({
 	displayName: 'Rename Mail Folder',
 	description: 'Renames a mail folder.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Renames a mail folder. The display name is the only writable property of a folder, so use Move Mail Folder to change its parent and Create Mail Folder to add a new one. Idempotent: applying the same name again changes nothing.',
 		idempotent: true,

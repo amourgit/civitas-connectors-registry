@@ -25,7 +25,7 @@ export const listSegmentsAction = createAction({
   description: 'List the segments in your Dittofeed workspace. Needs an Admin API Key.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: { description: 'Lists the segments in the Dittofeed workspace with their id, name, entry node type (e.g. Manual for manual segments), status and update times. Use to find a segment id before adding users to a manual segment. Read-only and idempotent. Requires the Admin API Key on the connection. Returns at most 500 segments.', idempotent: true },
+  usageHints: { description: 'Lists the segments in the Dittofeed workspace with their id, name, entry node type (e.g. Manual for manual segments), status and update times. Use to find a segment id before adding users to a manual segment. Read-only and idempotent. Requires the Admin API Key on the connection. Returns at most 500 segments.', idempotent: true },
   props: {},
   outputSchema: {
     fields: [

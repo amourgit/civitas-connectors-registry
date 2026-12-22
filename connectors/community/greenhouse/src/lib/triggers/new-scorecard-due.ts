@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -27,7 +27,7 @@ type GreenhouseScorecard = {
   candidate_rating: string;
 };
 
-type GreenhouseAuth = AppConnectionValueForAuthProperty<typeof greenhouseAuth>;
+type GreenhouseAuth = CredentialValueForAuthProperty<typeof greenhouseAuth>;
 
 const polling: Polling<GreenhouseAuth, Record<string, never>> = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -75,7 +75,7 @@ export const newScorecardDueTrigger = createTrigger({
   name: 'new_scorecard_due',
   displayName: 'New Scorecard Due',
   description: 'Triggers when a new scorecard is due — i.e. created but not yet submitted by the interviewer.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new scorecard becomes due in Greenhouse — created but still in draft, i.e. not yet submitted by the interviewer. Use to nudge interviewers for pending feedback; polls scorecards filtered to draft status.',
   },

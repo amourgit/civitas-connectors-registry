@@ -13,7 +13,7 @@ export const cloudinaryUpdateResourceMetadata = createAction({
   description: 'Sets structured metadata field values on multiple assets.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets structured metadata values on up to 100 assets, keyed by metadata field external_id (List Metadata Fields returns them). Enum and set fields take datasource value external_ids, set fields an array of them. Fields not given are unchanged; an empty string clears a field.',
     idempotent: true,

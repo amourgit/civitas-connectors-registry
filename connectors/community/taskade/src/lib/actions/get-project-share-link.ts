@@ -13,7 +13,7 @@ export const getProjectShareLinkAction = createAction({
 	description: 'Gets the view and edit share links of a project, if sharing is on.',
 	classification: 'READ',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the share links of one Taskade project (view link, edit link, and a check-only link when present), or enabled=false when the project has no share link. It does not turn sharing on. Anyone with the edit link can change the project, so only pass it to people the user names. Read-only and idempotent.',
 		idempotent: true,

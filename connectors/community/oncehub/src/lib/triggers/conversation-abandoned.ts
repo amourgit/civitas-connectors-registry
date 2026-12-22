@@ -9,7 +9,7 @@ export const conversationAbandoned = createTrigger({
   displayName: 'Conversation Abandoned',
   description:
     'Triggered when website visitor stops interacting with a bot for more than 10 minutes.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a website visitor stops interacting with a OnceHub chatbot for more than 10 minutes, marking the conversation as abandoned. The event carries the conversation with its contact and owner details.',
   },

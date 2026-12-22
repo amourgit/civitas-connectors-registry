@@ -15,7 +15,7 @@ export const shopifyAiGetPublication = createAction({
   displayName: 'Get Publication',
   description: 'Get one publication (sales channel or catalog) by id.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one publication by id: its title, catalog and whether new products are published to it automatically. Use list_publications to find publication ids. Needs the read_publications access scope. Read-only.',
     idempotent: true,

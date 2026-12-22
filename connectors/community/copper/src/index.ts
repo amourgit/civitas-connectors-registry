@@ -1,7 +1,7 @@
 import {
-  createPiece,
-  PieceAuth,
-  PiecePropValueSchema,
+  createConnector,
+  ConnectorAuth,
+  ConnectorPropValueSchema,
 } from '@civitas/connector-sdk';
 import { BASE_URL, CopperAuth } from './lib/common/constants';
 import { newPerson } from './lib/triggers/new-person';
@@ -34,16 +34,15 @@ import { searchForACompany } from './lib/actions/search-for-a-company';
 import { searchForAnOpportunity } from './lib/actions/search-for-an-opportunity';
 import { searchForAProject } from './lib/actions/search-for-a-project';
 import { newActivity } from './lib/triggers/new-activity';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const copper = createPiece({
+export const copper = createConnector({
   displayName: 'Copper',
   auth: CopperAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/copper.png',
   authors: ['gs03-dev'],
-  categories: [PieceCategory.SALES_AND_CRM, PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.SALES_AND_CRM, ConnectorCategory.PRODUCTIVITY],
   actions: [
     createPerson,
     updatePerson,

@@ -12,7 +12,7 @@ export const listPinsOnBoard = createAction({
   displayName: 'List Pins on Board',
   description: 'List the Pins saved on a board.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Pins saved on one board, returning each pin id with its title, description, link and media. Use it to audit or pick a Pin from a known board; use List Pins for every Pin on the account regardless of board, and List Pins on Board Section to narrow to a single section. Requires a numeric board id from List Boards and pages through an opaque bookmark cursor; read-only and idempotent.',
     idempotent: true,

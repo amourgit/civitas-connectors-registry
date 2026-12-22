@@ -2,7 +2,7 @@ import {
   createTrigger,
   TriggerStrategy,
   Property,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -17,7 +17,7 @@ import { surrealdbProps } from '../common/props';
 import type { SurrealdbRow } from '../common/types';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof surrealdbAuth>,
+  CredentialValueForAuthProperty<typeof surrealdbAuth>,
   {
     table: string;
     order_by: string;
@@ -106,7 +106,7 @@ export const newRowTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Row',
   description: 'Triggers when a new row is added to the defined table.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new row appears in the selected SurrealDB table. New rows are detected by polling and ordering on a chosen column (typically a created-at timestamp), so the table must have a reliable monotonic order-by field for detection to work correctly.',
   },
   props: {

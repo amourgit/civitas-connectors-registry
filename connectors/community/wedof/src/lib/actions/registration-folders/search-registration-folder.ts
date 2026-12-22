@@ -19,7 +19,7 @@ export const searchRegistrationFolder = createAction({
   displayName: 'Rechercher un ou plusieurs dossiers de formation',
   description: 'Liste les dossiers de formation qui correspondent aux critères choisis.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches and lists training registration folders across the organization, filtered by free-text query, period, type, lifecycle/billing/control state, certification, tags, and many other criteria, with paging and sorting. Read-only and safe to repeat. Use to find folders matching conditions; to fetch one known folder by its number use the get-folder action instead.',
     idempotent: true,

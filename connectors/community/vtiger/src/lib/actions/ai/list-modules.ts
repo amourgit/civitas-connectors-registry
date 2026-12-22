@@ -28,7 +28,7 @@ export const listModulesAction = createAction({
   description: 'Lists the Vtiger modules the connected user can access.',
   classification: 'SEARCH',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every Vtiger module (element type) visible to the connected user with its API name and label. Call this first to find the exact module name (e.g. Accounts for Organizations, Potentials for Deals) that the other actions take.',
     idempotent: true,

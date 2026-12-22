@@ -12,7 +12,7 @@ export const deleteFileAction = createAction({
   description: 'Permanently delete a batch file.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a batch file; it cannot be restored. Batches already created from it are not affected.',
     idempotent: true,

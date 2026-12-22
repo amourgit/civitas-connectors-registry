@@ -11,7 +11,7 @@ export const currentWeekFromUnixTimestampAction = createAction({
     displayName: 'Current Week from Unix Timestamp',
     description: 'Get the calendar week number and the first and last day of the week a Unix timestamp falls in.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Return the calendar week number of a Unix timestamp in seconds, plus the first and last day of that week. Use "Current Week from Date" when the date is text. Read-only and safe to retry.',
         idempotent: true,

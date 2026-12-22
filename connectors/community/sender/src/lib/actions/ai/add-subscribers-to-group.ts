@@ -14,7 +14,7 @@ export const senderAddSubscribersToGroupAction = createAction({
 	description: 'Adds subscribers to a group.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds existing subscribers, by email, to one group without touching their other groups. The response lists emails that were added and emails that do not exist in the account; create those with Create or Update Subscriber first. Repeating it leaves membership unchanged.',
 		idempotent: true,

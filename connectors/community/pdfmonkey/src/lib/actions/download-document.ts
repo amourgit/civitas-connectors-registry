@@ -11,7 +11,7 @@ export const downloadDocumentAction = createAction({
   displayName: 'Download Document',
   description: 'Download a generated document as a file you can attach or upload in later steps.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads the generated PDF (or image) of a PDFMonkey document by document ID and returns it as a file. The document must have status "success"; otherwise it fails and says the current status. Read-only.',
     idempotent: true,

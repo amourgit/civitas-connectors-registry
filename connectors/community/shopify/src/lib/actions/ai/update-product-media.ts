@@ -10,7 +10,7 @@ export const shopifyAiUpdateProductMedia = createAction({
   displayName: 'Update Product Media',
   description: 'Change the alt text, filename or image of an existing media file.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes one existing media file: its alt text, its filename (the extension must stay the same) or, for images, replaces the file content from a public URL while keeping the same media id. Fields left empty keep their values. The file must be in READY state. Needs the write_files (or write_themes) access scope. Re-running with the same values is safe.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const deactivateAppUser = createAction({
 	displayName: 'Deactivate App User',
 	description: 'Deactivates a user in a Softr app so they can no longer log in.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Stops a user of a published Softr app from logging in but keeps the account, which then no longer counts toward the plan user limit. Needs the app domain and user email. Prefer this over Delete App User when access may come back; undo it with Activate App User. Safe to retry.',
 		idempotent: true,

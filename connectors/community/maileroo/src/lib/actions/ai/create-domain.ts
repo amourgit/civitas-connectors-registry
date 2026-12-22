@@ -13,7 +13,7 @@ export const mailerooCreateDomain = createAction({
   description: 'Adds a custom domain or a free sub-domain.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Adds a domain to the account and returns the DNS records to configure. Use type custom with domain_name, or type free with sub_domain. Not idempotent: adding the same domain twice fails or duplicates. Requires an Account Key connection.',
     idempotent: false,
   },

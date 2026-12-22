@@ -12,7 +12,7 @@ export const updateMediaDetailsAction = createAction({
   displayName: 'Update Media Details',
   description: 'Changes the title, alt text, caption, description or attached post of a media file.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates the details of an existing WordPress media item by ID, sending only the fields you supply; the file itself is not replaced. Use it to add alt text or a caption after upload_media. Safe to retry with the same input.',
     idempotent: true,

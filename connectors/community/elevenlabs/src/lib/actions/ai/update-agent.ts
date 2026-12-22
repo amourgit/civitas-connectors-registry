@@ -12,7 +12,7 @@ export const updateAgent = createAction({
   description: 'Change the settings of an agent',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates an agent. Only the supplied fields change; conversation_config and platform_settings are merged by the API. Use Get Agent first to see the current values.',
     idempotent: true,
   },

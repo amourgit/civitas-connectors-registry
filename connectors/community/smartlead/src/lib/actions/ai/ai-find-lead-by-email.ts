@@ -10,7 +10,7 @@ export const aiFindLeadByEmailAction = createAction({
   displayName: 'Find Lead by Email',
   description: 'Look up a SmartLead lead by email address.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up a SmartLead lead by exact email address across the account. Returns found=true with the lead (id, name, company, custom_fields) or found=false with lead=null when no lead has that email. Use the lead id with the campaign lead tools. Read-only.',
     idempotent: true,

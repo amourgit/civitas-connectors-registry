@@ -12,7 +12,7 @@ export const deleteChannelAction = createAction({
   displayName: 'Delete Channel',
   description: 'Permanently deletes a channel and all its threads.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a channel together with its threads or chat messages. Use only when the user explicitly asks; this cannot be undone. A repeat call finds it gone and reports alreadyDeleted=true, so it is idempotent.',
     idempotent: true,
   },

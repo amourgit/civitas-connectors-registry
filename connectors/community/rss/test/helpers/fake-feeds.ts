@@ -93,18 +93,18 @@ function stringField({ item, key }: { item: unknown; key: string }): string {
 function triggerContext<Props extends InputPropertyMap>({
   propsValue,
   store,
-  isRepublish,
+  isResubscribe,
 }: {
   trigger: { props: Props };
   propsValue: StaticPropsValue<Props>;
   store: Store;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
 }) {
   return {
     ...createMockPollingTriggerContext<Props>({ propsValue }),
     store,
     files: unusedFiles,
-    isRepublish,
+    isResubscribe,
   };
 }
 

@@ -12,7 +12,7 @@ export const getDepositAction = createAction({
 	description: 'Gets one deposit by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Reads one deposit with its deposit-to account, lines, linked payments, total and SyncToken. Get the id from List Deposits or Create Deposit.',
 		idempotent: true,
 	},

@@ -11,7 +11,7 @@ export const deleteAgent = createAction({
 	displayName: 'Delete Agent',
 	description: 'Permanently delete a Mistral agent (Beta).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a Mistral agent (Beta) and all its versions by agent id; conversations can no longer be started with it. Confirm the id with Get Agent or List Agents first. Not idempotent: a repeat call fails because the agent is gone.',
 		idempotent: false,

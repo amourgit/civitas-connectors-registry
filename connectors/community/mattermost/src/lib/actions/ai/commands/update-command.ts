@@ -14,7 +14,7 @@ export const updateCommandAction = createAction({
   description: 'Changes a custom slash command\'s settings.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes a custom slash command\'s trigger, URL, method, title, description, response username or autocomplete settings; fields not given keep their value. Takes the ID from List Slash Commands or Create Slash Command. Use Move Slash Command to change its team.',
     idempotent: true,

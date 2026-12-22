@@ -16,7 +16,7 @@ export const calcomUpdateEventType = createAction({
   description: 'Update an existing Cal.com event type. Only the fields you set are changed.',
   audience: 'ai',
   outputSchema: eventTypeActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Partially updates an event type by id: an omitted field keeps its current value. Get the id from List Event Types. Use Additional Fields for any of the many advanced Cal.com event-type settings not exposed directly here (e.g. booking limits, recurrence, locations) — it is merged into the same request. To clear Title/Description, pass a single space; Cal.com silently ignores a true empty string. Idempotent: repeating with the same input yields the same final state.',
     idempotent: true,

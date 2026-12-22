@@ -11,7 +11,7 @@ export const wooAiListCustomers = createAction({
   displayName: 'List Customers',
   description: 'List customers, filtered by email, text or role.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches store customers and returns them with their ids, emails and addresses. Use it to find a customer id by exact email or by name before get_customer, update_customer, create_order or list_orders; role defaults to all, so shop staff and administrators are included. Paged: if a page returns exactly per_page items, request the next page.',
     idempotent: true,

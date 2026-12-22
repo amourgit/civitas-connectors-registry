@@ -1,4 +1,4 @@
-import { TriggerStrategy, createTrigger, PieceAuth, Property } from '@civitas/connector-sdk';
+import { TriggerStrategy, createTrigger, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { createGraphQLSubscription, deleteGraphQLSubscription } from './helpers';
 import { graphqlCommon } from '../common/common';
 
@@ -8,7 +8,7 @@ export const graphqlSubscriptionTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New GraphQL Subscription Event',
   description: 'Triggers on a new GraphQL subscription event',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires whenever the subscribed GraphQL subscription pushes a new event over its websocket connection. Each fire delivers one event payload matching the configured subscription query, representing a real-time update streamed from the GraphQL server (for example a new blockchain block or transaction). Use this to react to live data the moment the GraphQL endpoint emits it.',
   },
   type: TriggerStrategy.WEBHOOK,

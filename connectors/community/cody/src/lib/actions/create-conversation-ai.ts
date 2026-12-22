@@ -9,7 +9,7 @@ export const createConversationAiAction = createAction({
     displayName: 'Create Conversation (AI)',
     description: 'Start a new conversation thread with a Cody bot.',
     audience: 'ai',
-    aiMetadata: {
+    usageHints: {
         description:
             'Starts a new conversation thread with a specific Cody bot, returning a conversation ID to use with Send Message. Resolve the bot ID first via List Bots. Optionally pass document IDs (from List Documents, max 1000) to scope the bot to just those documents (focus mode). Requires a bot ID and a name; creates a new conversation each call, so it is not idempotent.',
         idempotent: false,

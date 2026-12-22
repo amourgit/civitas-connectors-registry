@@ -12,7 +12,7 @@ export const getCompany = createAction({
   description: 'Retrieve detailed information about a company from your Folk workspace.',
   audience: 'human',
   outputSchema: folkOutputSchemas.legacyCompanyGet,
-  aiMetadata: {
+  usageHints: {
     description: 'Fetches the full record of a single Folk company by its company ID. Use when you already have the company ID and need its current details; if you only have a name or email, find the ID first with Find Company. Read-only and idempotent.',
     idempotent: true,
   },

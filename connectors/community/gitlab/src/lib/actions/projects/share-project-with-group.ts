@@ -12,7 +12,7 @@ export const shareProjectWithGroupAction = createAction({
   description: 'Gives every member of a group access to a project.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Shares a GitLab project with a group so its members get the chosen access level, optionally until an expiry date. Find candidate groups with List Project Share Locations. Sharing with a group that already has access fails with 409.',
     idempotent: false,
   },

@@ -14,7 +14,7 @@ export const getOrganizationByUrlAction = createAction({
   description: 'Gets the organization that a Podio URL belongs to.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the organization that a Podio URL belongs to, such as https://company.podio.com or any page under it; use Get Organization when the id is known.',
     idempotent: true,

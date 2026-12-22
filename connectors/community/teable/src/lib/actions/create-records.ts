@@ -38,7 +38,7 @@ export const createRecordsAction = createAction({
   displayName: 'Create Records',
   description: 'Creates multiple records in a Teable table in one call.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds up to 1000 new rows to a Teable table in one call. Records is a JSON array of objects keyed by field name. Each call appends all records again, so a retry makes duplicates.',
     idempotent: false,

@@ -1,10 +1,10 @@
-import { AppConnectionValueForAuthProperty, DynamicPropsValue, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, DynamicPropsValue, Property } from '@civitas/connector-sdk';
 import { mondayClient } from './client';
 import { MondayColumnType, MondayNotWritableColumnType } from './constants';
 import { convertMondayColumnToActivepiecesProp } from './helper';
 import { mondayAuth } from '../auth';
 
-export function makeClient(auth: AppConnectionValueForAuthProperty<typeof mondayAuth>): mondayClient {
+export function makeClient(auth: CredentialValueForAuthProperty<typeof mondayAuth>): mondayClient {
   return new mondayClient(auth.secret_text);
 }
 

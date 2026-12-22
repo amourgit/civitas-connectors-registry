@@ -12,7 +12,7 @@ export const addTagToContactAiAction = createAction({
 	displayName: 'Add Tag to Contact (AI)',
 	description: 'Adds a tag to a contact.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds an existing tag to a contact (by contact ID or email). Find the tag ID with List Tags, or make one with Create Tag. Safe to repeat: when the contact already has the tag, nothing changes and created is false.',
 		idempotent: true,

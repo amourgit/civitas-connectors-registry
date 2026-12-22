@@ -13,7 +13,7 @@ export const zohoDeskCountAccountsAction = createAction({
 	description: 'Counts the accounts in a view.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the number of accounts in one account view (from List Views, module accounts).',
 		idempotent: true,

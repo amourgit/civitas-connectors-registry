@@ -18,7 +18,7 @@ export const createPin = createAction({
   displayName: 'Create Pin',
   description: 'Create a Pin on a board from an image URL or base64 image.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Pin on a Pinterest board by uploading media from a hosted image/video URL (or base64 image). Use to publish visual content to a board the user owns. Requires a valid board_id and a media source; each call creates a new Pin, so it is not idempotent.',
     idempotent: false,

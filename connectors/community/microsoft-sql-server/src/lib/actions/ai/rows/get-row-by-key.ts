@@ -12,7 +12,7 @@ export const getRowByKey = createAction({
   description: 'Returns the one row whose key columns equal the given values.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the single row whose key columns equal the given values, e.g. {"id": 42}, or found false with row null when none matches. Fails when the values match more than one row, so give every column of the primary or a unique key (see Describe Table or List Indexes). Use Find Rows to search by other columns. Read-only.',
     idempotent: true,
   },

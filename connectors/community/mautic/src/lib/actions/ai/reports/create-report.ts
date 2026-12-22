@@ -13,7 +13,7 @@ export const mauticCreateReportAction = createAction({
 	description: 'Creates a Mautic report.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a report. Name and Source are required, with the columns to show.',
 		idempotent: false,
 	},

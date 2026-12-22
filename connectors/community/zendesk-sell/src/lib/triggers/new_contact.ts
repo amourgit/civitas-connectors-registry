@@ -1,8 +1,8 @@
 import {
     createTrigger,
     TriggerStrategy,
-    PiecePropValueSchema,
-    AppConnectionValueForAuthProperty
+    ConnectorPropValueSchema,
+    CredentialValueForAuthProperty
 } from '@civitas/connector-sdk';
 import { HttpMethod, DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { zendeskSellAuth } from '../common/auth';
@@ -21,7 +21,7 @@ interface ZendeskContact {
 }
 
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof zendeskSellAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof zendeskSellAuth>, Record<string, never>> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, lastFetchEpochMS }) {
 		const response = await callZendeskApi<{ items: ZendeskContactItem[] }>(
@@ -47,7 +47,7 @@ export const newContact = createTrigger({
     name: 'new_contact',
     displayName: 'New Contact',
     description: 'Fires when a new contact is created in Zendesk Sell (polls for new records).',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a new contact (person or organization) is created in Zendesk Sell. Each event represents one newly added contact record, discovered by polling sorted by creation time.',
     },
     props: {

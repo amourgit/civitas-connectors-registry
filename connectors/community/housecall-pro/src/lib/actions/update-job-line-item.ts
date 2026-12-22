@@ -9,7 +9,7 @@ export const updateJobLineItem = createAction({
   displayName: "Update a single line item for a job",
   description: "Update a specific line item for a job",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Update fields on an existing line item of a Housecall Pro job, identified by job ID and line item ID; only supplied fields change. Idempotent because it targets a stable line item ID. To add a new line item use Add a line item to a job instead.",
     idempotent: true,
   },

@@ -12,7 +12,7 @@ export const getEmailCampaign = createAction({
 	displayName: 'Get Email Campaign',
 	description: 'Fetch a Brevo email campaign by id, including its statistics.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetches a single Brevo email campaign by its numeric id, including its recipients, content and send statistics. Pass Statistics to limit the returned report to one category (e.g. Global Stats) instead of the full report. Returns found:false instead of failing when the campaign id does not exist, so it is safe to branch on. Read-only and idempotent.',
 		idempotent: true,

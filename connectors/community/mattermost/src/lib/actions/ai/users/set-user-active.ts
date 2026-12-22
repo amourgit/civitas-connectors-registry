@@ -14,7 +14,7 @@ export const setUserActiveAction = createAction({
   description: 'Deactivates or reactivates a user account.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deactivates a user (Active false: they are signed out and cannot sign in) or reactivates them (Active true); the account and its content are kept. Users can deactivate themselves; anything else needs a system admin connection.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const todoistDeleteSectionAction = createAction({
   displayName: 'Delete Section',
   description: 'Delete a Todoist section and all tasks inside it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Todoist section identified by section_id AND every task within that section. Destructive — confirm the section is empty or that losing its tasks is intended before calling; to only rename a section use Update Section. Idempotent: deleting an already-removed section succeeds with no effect.',
     idempotent: true,

@@ -18,7 +18,7 @@ export const updateChecklistItem = createAction({
   description: 'Rename or reposition an item inside a checklist.',
   audience: 'ai',
   outputSchema: updateChecklistItemActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames a checklist item or moves it within its checklist, and can also set its complete or incomplete state in the same call. Anything left unset keeps its current value. Use Set Checklist Item State when only ticking or unticking is needed, and Add Checklist Item to create a new entry. Re-sending the same values converges on the same state, so it is idempotent.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const getRecurringTransactionAction = createAction({
 	description: 'Gets one recurring transaction by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one recurring transaction template, wrapped in its transaction type (e.g. {"Bill": {..., "RecurringInfo": {...}}}), with its schedule and SyncToken. Needs QuickBooks Online Essentials or higher. Get the id from List Recurring Transactions or Create Recurring Transaction.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const listCardsAction = createAction({
   description: 'List saved questions, models and metrics.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every saved question (card), model and metric the connection can see, optionally narrowed by a filter. Metabase returns the whole list in one call, so prefer Search to find a card by name in a large instance.',
     idempotent: true,

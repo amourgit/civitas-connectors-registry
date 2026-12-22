@@ -13,7 +13,7 @@ export const newLeadTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Lead',
   description: 'Triggers when a new lead is created',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new lead is captured in AskHandle, carrying the contact details and origin context (page, referrer, device). Use to kick off follow-up when a prospect is registered.',
   },
   type: TriggerStrategy.WEBHOOK,

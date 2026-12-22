@@ -12,7 +12,7 @@ export const listLinkedBusinesses = createAction({
   displayName: 'List Linked Businesses',
   description: 'List the business accounts linked to the connected account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the business accounts linked to the connected account, returning each business id and username. Use it when an action needs to operate on behalf of a linked business rather than the personal account. Takes no input; read-only and idempotent.',
     idempotent: true,

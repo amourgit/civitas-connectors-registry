@@ -12,7 +12,7 @@ export const downloadFile = createAction({
 	displayName: 'Download File',
 	description: 'Download the content of a Salesforce file.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Downloads the latest version of a Salesforce File by its content document id (starts with 069) and returns it as a file reference with its name, size and MIME type. Use Get File Info when you only need metadata. Read-only; safe to retry.',
 		idempotent: true,

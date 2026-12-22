@@ -1,8 +1,8 @@
 import {
   TriggerStrategy,
   createTrigger,
-  PiecePropValueSchema,
-  AppConnectionValueForAuthProperty,
+  ConnectorPropValueSchema,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { quickbooksAuth } from '../lib/auth';
 import {
@@ -15,7 +15,7 @@ import { QuickbooksPurchase } from '../lib/types';
 import dayjs from 'dayjs';
 
 const polling: Polling<
- AppConnectionValueForAuthProperty<typeof quickbooksAuth>,
+ CredentialValueForAuthProperty<typeof quickbooksAuth>,
   Record<string, unknown>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -54,7 +54,7 @@ export const newExpense = createTrigger({
   classification: 'READ',
   displayName: 'New Expense',
   description: 'Triggers when a new expense is recorded.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new expense (purchase transaction) is created in the connected QuickBooks company, emitting the newly created purchase record. Use to react to money being spent or a bill being recorded.',
   },
   props: {},

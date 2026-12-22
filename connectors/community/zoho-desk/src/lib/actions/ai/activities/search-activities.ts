@@ -14,7 +14,7 @@ export const zohoDeskSearchActivitiesAction = createAction({
 	description: 'Searches tasks, calls and events together.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches tasks, calls and events in one query by free text, subject, linked ticket number, assignee, status, priority or time range.',
 		idempotent: true,

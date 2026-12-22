@@ -13,7 +13,7 @@ export const mauticCreateFieldAction = createAction({
 	description: 'Creates a Mautic field.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a custom contact or company field. Label is required. Needs an administrator account.',
 		idempotent: false,

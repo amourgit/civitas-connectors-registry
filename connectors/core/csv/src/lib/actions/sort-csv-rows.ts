@@ -9,7 +9,7 @@ export const sortCsvRowsAction = createAction({
   classification: 'READ',
   displayName: 'Sort CSV Rows',
   description: 'Sorts the rows by one column, as text, numbers or dates.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sorts the rows of CSV text by one named column, ascending or descending, comparing as text (natural order, so item2 comes before item10), numbers or dates; blank or unreadable values always go last and rows with equal values keep their order. Pick this before taking the top rows or writing an ordered report; for dates use ISO (2026-09-29) or another unambiguous format. The CSV must have a header row; read-only and idempotent.',
     idempotent: true,

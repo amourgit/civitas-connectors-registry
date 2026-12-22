@@ -1,5 +1,5 @@
 import { HttpMethod, QueryParams } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 import { queryMetabaseApi } from './common';
 
@@ -2162,7 +2162,7 @@ type RequestParams = {
   body?: object;
 };
 
-export type MetabaseAuth = AppConnectionValueForAuthProperty<
+export type MetabaseAuth = CredentialValueForAuthProperty<
   typeof metabaseAuth
 >;
 

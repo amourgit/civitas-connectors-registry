@@ -12,7 +12,7 @@ export const createFieldAction = createAction({
   displayName: 'Create Field',
   description: 'Adds a field (column) to a table.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a new field to a Baserow table with a given name and type, plus optional type-specific settings (select options, number decimals, linked table, formula). Use Get Table Fields first to avoid duplicate names. Requires an Email & Password connection — Database Tokens cannot create fields. Not idempotent — a repeat call fails on the duplicate name.',
     idempotent: false,

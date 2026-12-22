@@ -12,7 +12,7 @@ export const pinDiscussion = createAction({
   displayName: 'Pin or Unpin Discussion',
   description: 'Pin a discussion to the top of a repository Community tab, or unpin it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Pins a discussion or pull request to the top of a model, dataset or Space repository's Community tab, or unpins it. Setting the same state again is a no-op, so it is safe to retry. Requires a write-role token with write or admin rights on the repository.",
     idempotent: true,

@@ -12,7 +12,7 @@ export const mailjetUploadImageAction = createAction({
 	description: 'Uploads an image to the image gallery.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Uploads a JPEG, PNG, GIF, SVG or WebP image (max 2 MB) to the gallery and returns its ID and URL for use in templates.',
 		idempotent: false,

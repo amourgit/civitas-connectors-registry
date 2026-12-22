@@ -12,7 +12,7 @@ export const listOrganizationUsers = createAction({
   displayName: 'List Organization Users',
   description: 'List the members of an organization.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every member of the organization across its workspaces, optionally filtered by name or email. Use Find User for a single workspace. Read-only.',
     idempotent: true,

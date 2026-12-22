@@ -22,7 +22,7 @@ export const getCompanyPicture = createAction({
   audience: 'both',
   classification: 'READ',
   outputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       "Retrieve a company's profile picture URL from its professional-network company page URL. Pick this when you only need the logo/avatar image link and not the full company record; it reads from cached profiles, costs no credits, and is read-only and idempotent.",
     idempotent: true,

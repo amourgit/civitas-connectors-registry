@@ -11,7 +11,7 @@ export const listTags = createAction({
   displayName: 'List Tags',
   description: 'Lists the tags used in your account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tag names used in the Tarvent account with how often each is used, up to 50 per call with hasMore and nextCursor. Use to pick existing tag names before tagging contacts. Read-only.',
     idempotent: true,

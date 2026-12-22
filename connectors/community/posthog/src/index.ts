@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { posthogCreateEvent } from './lib/actions/create-event';
 import { posthogCreateProject } from './lib/actions/create-project';
 import { posthogGetFeatureFlags } from './lib/actions/get-feature-flags';
@@ -48,12 +48,11 @@ import { posthogNewEvent } from './lib/triggers/new-event';
 export { posthogAuth };
 export type PostHogAuth = PostHogAuthValue;
 
-export const posthog = createPiece({
+export const posthog = createConnector({
   displayName: 'PostHog',
   description: 'Open-source product analytics',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/posthog.png',
-  categories: [PieceCategory.BUSINESS_INTELLIGENCE],
+  categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   auth: posthogAuth,
   actions: [
     posthogCreateEvent,

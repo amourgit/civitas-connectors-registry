@@ -1,7 +1,7 @@
-import { AppConnectionType, PieceAuth, Property, tryCatch } from '@civitas/connector-sdk';
+import { CredentialType, ConnectorAuth, Property, tryCatch } from '@civitas/connector-sdk';
 import { twentyApi } from './common/api';
 
-export const twentyAuth = PieceAuth.CustomAuth({
+export const twentyAuth = ConnectorAuth.CustomAuth({
   description:
     'Connect to your Twenty CRM instance.\n\n' +
     '1. Log in to your Twenty workspace.\n' +
@@ -15,14 +15,14 @@ export const twentyAuth = PieceAuth.CustomAuth({
         'The URL of your Twenty instance (e.g. https://app.twenty.com).',
       required: true,
     }),
-    api_key: PieceAuth.SecretText({
+    api_key: ConnectorAuth.SecretText({
       displayName: 'API Key',
       required: true,
     }),
   },
   validate: async ({ auth }) => {
     const { error } = await tryCatch(() =>
-      twentyApi.checkConnection({ auth: { type: AppConnectionType.CUSTOM_AUTH, props: auth } }),
+      twentyApi.checkConnection({ auth: { type: CredentialType.CUSTOM_AUTH, props: auth } }),
     );
     if (error) {
       return {

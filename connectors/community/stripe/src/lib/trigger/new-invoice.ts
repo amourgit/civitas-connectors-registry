@@ -24,7 +24,7 @@ export const stripeNewInvoice = createTrigger({
   classification: 'READ',
   displayName: 'New Invoice',
   description: 'Fires when an invoice is created.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an invoice is created in Stripe (the invoice.created event), emitting the new invoice. Optional filters narrow firing to a specific status, customer ID, or subscription ID. Use to react to newly issued invoices, for example to record or forward them.',
   },

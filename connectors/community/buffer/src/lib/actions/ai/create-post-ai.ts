@@ -12,7 +12,7 @@ export const createPostAi = createAction({
   displayName: 'Create a Post',
   description: 'Create, schedule or draft a post on one Buffer channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one post on one Buffer channel (Channel ID from List Channels). Share Mode: addToQueue (default, next free queue slot), shareNext, customScheduled (needs Scheduled For, a future ISO 8601 time with a timezone such as 2026-12-01T09:00:00Z; giving Scheduled For alone implies customScheduled), or shareNow, which publishes publicly at once, so use it only when the user clearly asked. Save as Draft = yes keeps it unpublished. Some services need Service Metadata: Facebook {"facebook":{"type":"post"}}, Instagram {"instagram":{"type":"post","shouldShareToFeed":true}} plus an image, Pinterest a board from Get a Channel, YouTube {"youtube":{"title":"...","categoryId":"22"}} (categoryId is a YouTube category ID such as 22 People & Blogs, 27 Education or 28 Science & Technology) and a video to publish. To post on several channels call it once per channel. Each call creates a new post, so do not retry after a success; on a timeout check List Posts first. Returns the saved post with its Post ID.',
     idempotent: false,

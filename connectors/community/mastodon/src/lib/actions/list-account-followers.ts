@@ -11,7 +11,7 @@ export const listAccountFollowers = createAction({
   displayName: 'List Account Followers',
   description: 'List the followers of an account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of accounts following the given account, with Link-header cursors for further pages. Empty when the account hides its social graph. Use List Account Following for the reverse direction. Read-only and safe to retry.',
     idempotent: true,

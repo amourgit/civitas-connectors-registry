@@ -12,7 +12,7 @@ export const deleteLeadAction = createAction({
 	displayName: 'Delete Lead',
 	description: 'Deletes a lead.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes one lead by its UUID; it cannot be restored via this piece. To turn a lead into a deal instead, use Convert Lead to Deal; to archive it, use Update Lead. Safe to retry: a repeat call on an already deleted record also succeeds.',
 		idempotent: true,

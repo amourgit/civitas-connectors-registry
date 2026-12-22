@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { skyvernApiCall } from './client';
 
-export const skyvernAuth = PieceAuth.SecretText({
+export const skyvernAuth = ConnectorAuth.SecretText({
 	displayName: 'API Key',
 	description: `You can obtain your API key by navigating to [Settings](https://app.skyvern.com/settings).`,
 	required: true,

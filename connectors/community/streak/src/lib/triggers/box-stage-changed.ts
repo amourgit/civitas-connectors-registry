@@ -5,7 +5,7 @@ export const boxStageChangedTrigger = createPipelineWebhookTrigger({
   name: 'box_stage_changed',
   displayName: 'Box Stage Changed',
   description: 'Triggers when a box moves between stages in the selected pipeline.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a box in the selected pipeline moves from one stage to another, representing progression through the pipeline; the event includes both the new and previous stage keys.',
   },

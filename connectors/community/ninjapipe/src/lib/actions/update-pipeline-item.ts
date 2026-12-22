@@ -14,7 +14,7 @@ export const updatePipelineItem = createAction({
   displayName: 'Update Pipeline Item',
   description: 'Updates an item (card) of a pipeline or moves it to another stage. Fields left blank keep their value.',
   audience: 'human',
-  aiMetadata: { description: 'Update or move a NinjaPipe pipeline item. Only filled fields change. Re-running with the same input gives the same result.', idempotent: true },
+  usageHints: { description: 'Update or move a NinjaPipe pipeline item. Only filled fields change. Re-running with the same input gives the same result.', idempotent: true },
   outputSchema: ninjapipeSchemas.pipelineItem,
   props: {
     pipelineId: ninjapipeProps.pipelineRequired(),

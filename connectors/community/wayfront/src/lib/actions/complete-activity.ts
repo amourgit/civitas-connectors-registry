@@ -15,7 +15,7 @@ export const completeActivityAction = createAction({
   displayName: 'Complete Activity',
   description: 'Marks a scheduled activity as complete for a client in Wayfront.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks a specific scheduled activity on a Wayfront client as complete. Use to close out a follow-up or task once done; requires both the client user ID and the activity ID. Idempotent: completing an already-completed activity leaves it complete with no additional effect.',
     idempotent: true,

@@ -1,19 +1,19 @@
 import {
-  AppConnectionType,
-  PieceAuth,
+  CredentialType,
+  ConnectorAuth,
   tryCatch,
 } from '@civitas/connector-sdk';
 
 import { youformApi } from './common/api';
 
-export const youformAuth = PieceAuth.SecretText({
+export const youformAuth = ConnectorAuth.SecretText({
   displayName: 'API Token',
   description: `Find your API token in Youform under [Account Settings](https://app.youform.com/account).`,
   required: true,
   validate: async ({ auth }) => {
     const { error } = await tryCatch(() =>
       youformApi.getMe({
-        auth: { type: AppConnectionType.SECRET_TEXT, secret_text: auth },
+        auth: { type: CredentialType.SECRET_TEXT, secret_text: auth },
       })
     );
     return error
@@ -28,7 +28,7 @@ export const youformAuth = PieceAuth.SecretText({
   getConnectionIdentifier: async ({ auth }) => {
     const { data } = await tryCatch(() =>
       youformApi.getMe({
-        auth: { type: AppConnectionType.SECRET_TEXT, secret_text: auth },
+        auth: { type: CredentialType.SECRET_TEXT, secret_text: auth },
       })
     );
     return data?.data.email;

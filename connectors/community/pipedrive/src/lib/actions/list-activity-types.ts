@@ -12,7 +12,7 @@ export const listActivityTypesAction = createAction({
 	displayName: 'List Activity Types',
 	description: 'Lists the activity types of the company.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every activity type (call, meeting, task, custom types) with its name and key_string. The key_string is the type value that Create Activity and Update Activity expect. Read-only and safe to retry.',
 		idempotent: true,

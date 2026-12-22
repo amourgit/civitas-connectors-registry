@@ -13,7 +13,7 @@ export const listSpaceContentLabelsAction = createAction({
 	description: 'Lists the labels used on content in a space.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the labels used on pages, blog posts and other content inside a Confluence space. Use List Space Labels for labels on the space itself. Pass nextCursor back as Cursor for the next page.',
 		idempotent: true,

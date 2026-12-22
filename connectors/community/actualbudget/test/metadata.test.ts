@@ -5,10 +5,10 @@ describe('piece metadata', () => {
   const actions = Object.values(actualbudget.actions());
   const triggers = Object.values(actualbudget.triggers());
 
-  test('every action has an outputSchema and aiMetadata', () => {
+  test('every action has an outputSchema and usageHints', () => {
     for (const action of actions) {
       expect(action.outputSchema, action.name).toBeDefined();
-      expect(action.aiMetadata?.description, action.name).toBeTruthy();
+      expect(action.usageHints?.description, action.name).toBeTruthy();
     }
     for (const trigger of triggers) {
       expect(trigger.outputSchema, trigger.name).toBeDefined();

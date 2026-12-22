@@ -13,7 +13,7 @@ export const moveCardsAction = createAction({
   description: 'Move several saved questions to a collection or dashboard.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves one or more questions (cards) into a collection, or into a dashboard, in one call. Set exactly one of Collection ID or Dashboard ID. Re-running converges on the same placement.',
     idempotent: true,

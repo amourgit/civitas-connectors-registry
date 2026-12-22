@@ -10,7 +10,7 @@ export const listLeads = createAction({
   displayName: 'List Leads',
   description: 'List all leads in your account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieve all leads in the account. Use to enumerate leads or to find a lead\'s ID before updating or assigning it. Read-only and idempotent.',
     idempotent: true,

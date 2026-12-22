@@ -13,7 +13,7 @@ export const mauticUpdateDeviceAction = createAction({
 	description: 'Updates fields of a Mautic device.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Updates an existing device. Only the fields given are changed.',
 		idempotent: true,
 	},

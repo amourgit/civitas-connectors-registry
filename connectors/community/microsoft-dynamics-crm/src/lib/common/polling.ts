@@ -94,9 +94,9 @@ async function initialState({ client, config }: { client: DynamicsCRMClient; con
   return { entitySet: config.entitySet, column: config.column, watermark, windowStart: topMillis, seen };
 }
 
-async function onEnable({ client, store, config, isRepublish }: EnableParams): Promise<void> {
+async function onEnable({ client, store, config, isResubscribe }: EnableParams): Promise<void> {
   const existing = readState({ value: await store.get(STATE_KEY), config });
-  if (isRepublish && existing !== undefined) {
+  if (isResubscribe && existing !== undefined) {
     return;
   }
   await store.put(STATE_KEY, await initialState({ client, config }));
@@ -248,7 +248,7 @@ type EnableParams = {
   client: DynamicsCRMClient;
   store: PollStore;
   config: PollConfig;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
 };
 
 type PollParams = {

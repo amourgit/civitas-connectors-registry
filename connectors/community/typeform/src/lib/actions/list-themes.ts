@@ -11,7 +11,7 @@ export const listThemesAction = createAction({
   displayName: 'List Themes',
   description: 'Lists themes available to the Typeform account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List Typeform themes with each ID, name, font, colors and visibility: private themes belong to the account and can be edited, public ones are Typeform presets. Paginated with Page and Page Size (up to 200). Read-only.',
     idempotent: true,

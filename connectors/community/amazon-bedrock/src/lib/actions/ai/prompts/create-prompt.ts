@@ -12,7 +12,7 @@ export const amazonBedrockCreatePrompt = createAction({
   description: 'Saves a reusable prompt template in Bedrock Prompt Management.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a prompt in Amazon Bedrock Prompt Management as a working DRAFT with one text template; write its variables in single braces ({ticket}), which Bedrock stores as {{ticket}} and fills at run time. Returns its id and ARN: pass the ARN as the model id in Converse with promptVariables to run it, and use Create Prompt Version to publish an immutable version. Not idempotent: each call creates a new prompt, even with the same name.',
     idempotent: false,

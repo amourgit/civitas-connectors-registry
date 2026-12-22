@@ -1,17 +1,16 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { flowiseAuth } from './lib/auth';
 import { flowiseClient } from './lib/common/client';
 import { flowiseAiActions } from './lib/actions/ai';
 import { makePredictionAction } from './lib/actions/make-prediction';
 
-export const flowise = createPiece({
+export const flowise = createConnector({
   displayName: 'Flowise',
   description: 'No-Code AI workflow builder',
   logoUrl: 'https://cdn.activepieces.com/pieces/flowise.png',
   auth: flowiseAuth,
-  minimumSupportedRelease: '0.88.2',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['aasimsani', 'kishanprmr', 'MoShizzle', 'abuaboud'],
   actions: [
     makePredictionAction,

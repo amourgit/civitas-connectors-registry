@@ -13,7 +13,7 @@ export const deleteTagAction = createAction({
 	description: 'Deletes a tag from a list.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a tag from an EmailOctopus list and removes it from every contact. To untag one contact, use Update Contact with Tags to Remove.',
 		idempotent: false,

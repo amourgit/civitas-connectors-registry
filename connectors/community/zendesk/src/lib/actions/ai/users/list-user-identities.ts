@@ -13,7 +13,7 @@ export const zendeskListUserIdentities = createAction({
   description: 'List the emails, phones and other identities of a user.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the identities of one user: email addresses, phone numbers and social accounts, with which is primary and verified. Identity IDs feed Update User Identity, Make User Identity Primary and Delete User Identity.',
     idempotent: true,

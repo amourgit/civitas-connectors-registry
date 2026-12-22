@@ -11,7 +11,7 @@ export const addBoardGroupAction = createAction({
   displayName: 'Add Board Group',
   description: 'Creates a new group on a board.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new group (section that holds items) on a monday.com board, optionally with a HEX color and positioned before or after an existing group. Check List Groups first to avoid duplicates; each call creates a new group, so retries duplicate.',
     idempotent: false,

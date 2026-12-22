@@ -11,7 +11,7 @@ export const listLicenseKeyInstances = createAction({
   description: 'List the activations (instances) of license keys.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the activations (instances, for example a machine or site) of Lemon Squeezy license keys, optionally for one license key ID, with page-based pagination. Use to see where a customer activated a key before raising its activation limit or helping them free a slot. Read-only and idempotent.',
     idempotent: true,

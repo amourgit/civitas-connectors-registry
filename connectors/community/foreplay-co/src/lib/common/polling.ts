@@ -115,8 +115,8 @@ function idsOf(ads: unknown[]): string[] {
   return ads.map(idOf).filter((id): id is string => id !== null);
 }
 
-async function seed({ store, fetchAds, isRepublish = false }: { store: Store; fetchAds: FetchAds; isRepublish?: boolean }): Promise<void> {
-  if (isRepublish && (await seenIds(store)) !== null) return;
+async function seed({ store, fetchAds, isResubscribe = false }: { store: Store; fetchAds: FetchAds; isResubscribe?: boolean }): Promise<void> {
+  if (isResubscribe && (await seenIds(store)) !== null) return;
   const { ads } = await fetchAds({ limit: undefined, cursor: undefined });
   await store.put(SEEN_KEY, idsOf(ads).slice(0, MAX_SEEN));
   await store.delete(LEGACY_LAST_POLL_KEY);

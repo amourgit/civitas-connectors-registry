@@ -16,7 +16,7 @@ const getLensReport = createAction({
   displayName: 'Get Lens Report',
   description: 'Get reporting rows from a Foreplay Lens.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns ad-account reporting rows (core metrics, actions, action values) from a Foreplay Lens for a date range, broken down by overall, country, "age,gender", user_segment_key or "publisher_platform,platform_position", for provider facebook or tiktok. Attribution windows 1d/7d/28d (click default 7d, view default 1d). Up to 10 rows per page; when hasMore is true call again with page set to nextPage. Costs 1 credit per call.',
     idempotent: true,
   },

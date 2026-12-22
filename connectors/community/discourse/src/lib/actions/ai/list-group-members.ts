@@ -14,7 +14,7 @@ export const listGroupMembersAction = createAction({
   displayName: 'List Group Members',
   description: 'Lists the members of a Discourse group.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List members of a Discourse group by group name, with Offset and Limit (max 1000) for paging; owners are marked is_owner. Read-only.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const createFolderAction = createAction({
   displayName: 'Create Folder',
   description: 'Creates a folder in a workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a folder in a monday.com workspace, optionally nested under a parent folder, to organize boards and docs. Use before placing boards with Create Board or Move Board. Each call creates another folder even with the same name, so retries duplicate.',
     idempotent: false,

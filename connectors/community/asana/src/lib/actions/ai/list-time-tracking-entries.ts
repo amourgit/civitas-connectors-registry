@@ -9,7 +9,7 @@ export const asanaListTimeTrackingEntriesAction = createAction({
   displayName: 'List Time Tracking Entries',
   description: 'List logged time entries for a task, project, portfolio, user or workspace (Advanced Asana plans and up).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists native Asana time tracking entries (minutes logged, date entered, who logged it, attributed project, categories). Filter by task, attributed project, portfolio or user. Asana requires Entered From or Entered To whenever Workspace GID is set, even together with another filter, so to list one user\'s time without a date range set User GID alone. Use it to total time spent on a task or project. Time tracking needs an Advanced or higher Asana plan; lower plans get a paid-plan error. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

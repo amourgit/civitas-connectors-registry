@@ -19,7 +19,7 @@ export const addCustomerMatchData = createAction({
   displayName: 'Add Customer Match Data',
   description: 'Upload e-mails, phones or addresses to a Customer Match audience list (Data Manager API)',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Add people to a CRM-based Customer Match audience list by e-mail, phone or full address; e-mails, phones, first and last names are normalized and SHA-256 hashed before upload, while country code and postal code are sent unhashed (trimmed, country code uppercased), as Google requires. Use to grow an audience for targeting; to take people out use Remove customer match data. Requires consent values and confirmation that the Customer Match terms were accepted. Processing is asynchronous; re-adding the same members does not duplicate them.',
     idempotent: true,

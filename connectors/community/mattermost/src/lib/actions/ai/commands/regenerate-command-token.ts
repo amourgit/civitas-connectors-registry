@@ -10,7 +10,7 @@ export const regenerateCommandTokenAction = createAction({
   description: 'Replaces a custom slash command\'s verification token.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Issues a new verification token for a custom slash command; the old token stops working, so the receiving service must be updated. Takes the ID from List Slash Commands or Create Slash Command. Not idempotent: each call issues a different token.',
     idempotent: false,

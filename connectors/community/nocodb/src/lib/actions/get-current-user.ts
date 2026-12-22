@@ -11,7 +11,7 @@ export const getCurrentUserAction = createAction({
 	displayName: 'Get Current User',
 	description: 'Returns the profile and roles of the authenticated user.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the identity, email, and roles of the account the connection belongs to, optionally scoped to a base. Use to confirm which account is authenticated or to check its role before a write. Idempotent read-only lookup.',
 		idempotent: true,

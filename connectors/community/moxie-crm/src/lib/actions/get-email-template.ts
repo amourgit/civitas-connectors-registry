@@ -13,7 +13,7 @@ export const moxieGetEmailTemplateAction = createAction({
   displayName: 'Get Email Template',
   description: 'Get the subject and HTML content of an email template.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the subject and raw HTML content of a Moxie email template by id; merge tokens are returned as written, not filled in. Use to reuse Moxie email wording in another tool. Read-only and idempotent.',
     idempotent: true,

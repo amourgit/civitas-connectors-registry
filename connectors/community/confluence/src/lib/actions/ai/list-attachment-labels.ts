@@ -13,7 +13,7 @@ export const listAttachmentLabelsAction = createAction({
 	description: 'Lists the labels on an attachment.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the labels on a Confluence attachment. Pass nextCursor back as Cursor for the next page.',
 		idempotent: true,

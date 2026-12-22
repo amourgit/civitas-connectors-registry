@@ -13,7 +13,7 @@ export const listPhoneNumbersAction = createAction({
   displayName: 'List Phone Numbers',
   description: 'Lists the phone numbers in the workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Retell phone numbers of the workspace with nickname and bound inbound/outbound agents. Use it to pick a From Number for calls or SMS. Pass pagination_key for the next page. Read-only.',
     idempotent: true,

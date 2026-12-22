@@ -10,7 +10,7 @@ export const findProductAction = createAction({
   displayName: 'Find Product',
   description: 'Searches for products in Sage Accounting by description or item code.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Sage Accounting products by description or item code (partial match). Returns zero or more matches. Read-only, safe to retry.',
     idempotent: true,

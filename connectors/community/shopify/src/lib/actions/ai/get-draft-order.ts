@@ -15,7 +15,7 @@ export const shopifyAiGetDraftOrder = createAction({
   displayName: 'Get Draft Order',
   description: 'Get one draft order with its line items and totals.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one draft order by id: status, invoice URL, totals, customer, payment terms, the first 100 line items and, once completed, the resulting order id. Use list_draft_orders to find a draft first. Read-only.',
     idempotent: true,

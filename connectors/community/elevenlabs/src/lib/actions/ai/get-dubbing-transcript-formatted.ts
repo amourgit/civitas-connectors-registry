@@ -12,7 +12,7 @@ export const getDubbingTranscriptFormatted = createAction({
   description: 'Get a dub transcript in a chosen format',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the transcript of a finished dub for one language in the requested format (srt, webvtt or json).',
     idempotent: true,
   },

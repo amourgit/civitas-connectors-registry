@@ -10,7 +10,7 @@ export const createInboxAiAction = createAction({
 	displayName: 'Create Inbox',
 	description: 'Create a new Airparser inbox.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new Airparser inbox with a name and a parsing engine (text for text documents, vision for scans and images). Returns the new Inbox ID. Not idempotent: each call creates another inbox, so check List Inboxes first.',
 		idempotent: false,

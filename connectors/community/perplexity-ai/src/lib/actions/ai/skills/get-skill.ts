@@ -13,7 +13,7 @@ export const getSkillAction = createAction({
   description: "Get a skill's metadata.",
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Reads one skill's metadata, at the active revision or at a given one; latest_revision always names the newest. Use its revision as Expected Revision in Update Skill or Delete Skill.",
     idempotent: true,

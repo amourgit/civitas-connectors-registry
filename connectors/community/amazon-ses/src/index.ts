@@ -1,6 +1,6 @@
 import {
-  createPiece,
-  PieceAuth,
+  createConnector,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { SES, GetSendQuotaCommand } from '@aws-sdk/client-ses';
@@ -13,10 +13,9 @@ import { sendCustomVerificationEmail } from './lib/actions/send-custom-verificat
 import { updateCustomVerificationEmailTemplate } from './lib/actions/update-custom-verification-email-template';
 import { amazonSesAuth } from './lib/auth';
 
-export const amazonSes = createPiece({
+export const amazonSes = createConnector({
   displayName: 'Amazon SES',
   auth: amazonSesAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/amazon-ses.png',
   authors: ["fortunamide"],
   actions: [

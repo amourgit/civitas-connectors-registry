@@ -14,7 +14,7 @@ export const attioUpdateRecordAction = createAction({
 	description: 'Updates attribute values on a record, appending to multiselect attributes.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Updates only the supplied attribute values on a record; other attributes are left untouched. Multiselect values are appended to existing ones; use Overwrite Record to replace them.',
 		idempotent: false,
 	},

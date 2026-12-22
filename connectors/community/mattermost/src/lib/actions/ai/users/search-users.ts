@@ -14,7 +14,7 @@ export const searchUsersAction = createAction({
   description: 'Searches users by username, name, nickname or email.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds users whose username, full name, nickname or email match a term, optionally only in or not in a team or channel. Use it to find a user ID for other actions. Not In Channel needs Team ID.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const deleteProductAction = createAction({
   displayName: 'Delete Product',
   description: 'Deletes an existing product from store.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently removes a product from a Quickzu store by its product ID. Use to delete a catalog item. Not idempotent: deleting a product that is already gone or does not exist fails with an error.',
     idempotent: false,

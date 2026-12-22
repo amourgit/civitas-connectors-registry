@@ -1,6 +1,6 @@
 import {
   ActionContext,
-  AppConnectionType,
+  CredentialType,
   InputPropertyMap,
   StaticPropsValue,
   TriggerHookContext,
@@ -54,7 +54,7 @@ export function triggerContext<Props extends InputPropertyMap>({
 
 export function testAuth({ token, baseUrl = 'https://ntfy.example.com/' }: { token?: string; baseUrl?: string } = {}) {
   return {
-    type: AppConnectionType.CUSTOM_AUTH as const,
+    type: CredentialType.CUSTOM_AUTH as const,
     props: { base_url: baseUrl, access_token: token },
   };
 }

@@ -13,7 +13,7 @@ export const getLiveCollectionItemAction = createAction({
 	description: 'Gets the published version of a CMS collection item.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets the live (published) version of one CMS collection item by id, with its field data keyed by field slug. For the staged version, including unpublished changes, use Get Collection Item. A collection created since the last site publish returns 404 here until a site publish finishes (Publish Site returns before the publish is done; retry after a few seconds). Get the collection id from List Collections and the item id from List Live Collection Items.',
 		idempotent: true,

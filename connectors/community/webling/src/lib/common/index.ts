@@ -1,4 +1,4 @@
-import { PiecePropValueSchema, Property } from '@civitas/connector-sdk';
+import { ConnectorPropValueSchema, Property } from '@civitas/connector-sdk';
 import { getCalendars } from './helpers';
 import { weblingAuth } from '../auth';
 

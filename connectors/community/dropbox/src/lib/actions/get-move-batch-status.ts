@@ -10,7 +10,7 @@ export const dropboxGetMoveBatchStatus = createAction({
   displayName: 'Get Move Batch Status',
   description: 'Check the status of a move batch job',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the status of a move batch started by Start Move Batch, returning in_progress or complete with one result per entry. Dropbox reports no overall failure for this job, so check each entry: a batch where every entry failed still reports complete. Call once per check rather than looping. Read-only.',
     idempotent: true,

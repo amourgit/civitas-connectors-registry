@@ -14,7 +14,7 @@ export const zohoDeskListContactHistoryAction = createAction({
 	description: 'Lists the activity history of a contact.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the activity history of one contact (tickets, replies, field changes), optionally only by one agent or in one department.',
 		idempotent: true,

@@ -11,7 +11,7 @@ export const updateContact = createAction({
     displayName: 'Update Contact',
     description: 'Updates a contact.',
     audience: 'human',
-    aiMetadata: { description: 'Update fields (name, email, phone, title, account, or arbitrary extra fields) on an existing Salesforce Contact identified by its record Id. Use when you already have the contact Id and want to modify it rather than create one. Idempotent: re-applying the same field values to the same Id yields the same result; omitted fields are left unchanged, and a call with no fields is a no-op.', idempotent: true },
+    usageHints: { description: 'Update fields (name, email, phone, title, account, or arbitrary extra fields) on an existing Salesforce Contact identified by its record Id. Use when you already have the contact Id and want to modify it rather than create one. Idempotent: re-applying the same field values to the same Id yields the same result; omitted fields are left unchanged, and a call with no fields is a no-op.', idempotent: true },
     outputSchema: successOutputSchema,
     propertyGroups: [
         { key: 'contact', display: 'section', label: 'Contact to Update', icon: 'user', props: ['contact_id'] },

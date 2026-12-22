@@ -1,16 +1,15 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import actions from './lib/actions';
 import triggers from './lib/triggers';
 import { clockodoAuth } from './lib/auth';
 
-export const clockodo = createPiece({
+export const clockodo = createConnector({
   displayName: 'Clockodo',
   description: 'Time tracking made easy',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/clockodo.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ["JanHolger","kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
   auth: clockodoAuth,
   actions,

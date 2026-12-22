@@ -13,7 +13,7 @@ const listActivities = createAction({
   displayName: 'List Activities',
   description: 'List notes, calls, emails, SMS and meetings, newest first.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Close activities newest first, one page at a time. Filter by leadId (lead_...); type (note, call, email, sms, meeting), contactId and userId only work together with leadId. createdAfter/createdBefore (ISO 8601) filter by creation time. limit 1-100 (default 25); pass nextSkip from the result as skip for the next page. Returns items, count, hasMore, nextSkip.',
     idempotent: true,
   },

@@ -1,7 +1,7 @@
 import { HttpError, httpClient, HttpMethod } from '@civitas/connector-common';
 import {
-    AppConnectionType,
-    AppConnectionValueForAuthProperty,
+    CredentialType,
+    CredentialValueForAuthProperty,
     createMockActionContext,
     InputPropertyMap,
     StaticPropsValue,
@@ -78,8 +78,8 @@ describe('piece definition', () => {
         const actions = Object.values(jumpcloud.actions()).filter((action) => action.name !== 'custom_api_call');
         actions.forEach((action) => {
             expect(action.audience).toBe('both');
-            expect(action.aiMetadata?.description?.length ?? 0).toBeGreaterThan(40);
-            expect(typeof action.aiMetadata?.idempotent).toBe('boolean');
+            expect(action.usageHints?.description?.length ?? 0).toBeGreaterThan(40);
+            expect(typeof action.usageHints?.idempotent).toBe('boolean');
             expect(action.classification).toBeDefined();
         });
     });
@@ -363,8 +363,8 @@ const FILTER_CASES: [ObjectTypeKey, string, string, string][] = [
     ['system_group', 'in', `${V2}/systemgroups`, 'department:in:Fin'],
 ];
 
-const CONNECTION: AppConnectionValueForAuthProperty<typeof jumpcloudAuth> = {
-    type: AppConnectionType.CUSTOM_AUTH,
+const CONNECTION: CredentialValueForAuthProperty<typeof jumpcloudAuth> = {
+    type: CredentialType.CUSTOM_AUTH,
     props: { apiKey: 'key', region: 'us', orgId: undefined },
 };
 

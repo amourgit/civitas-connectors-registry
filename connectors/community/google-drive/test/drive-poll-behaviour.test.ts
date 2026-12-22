@@ -123,7 +123,7 @@ afterEach(() => {
 type Hooks = {
   name: string;
   mimeType: string;
-  enable: (args: { store: TriggerStore; isRepublish?: boolean }) => Promise<unknown>;
+  enable: (args: { store: TriggerStore; isResubscribe?: boolean }) => Promise<unknown>;
   run: (args: { store: TriggerStore; teamDrives?: boolean; withContent?: boolean }) => Promise<unknown[]>;
 };
 
@@ -131,9 +131,9 @@ const triggers: Hooks[] = [
   {
     name: 'New File',
     mimeType: PDF,
-    enable: async ({ store, isRepublish }) => {
+    enable: async ({ store, isResubscribe }) => {
       const trigger = driveTestContext.asPolling(newFile);
-      return trigger.onEnable(driveTestContext.triggerContext({ trigger, propsValue: { parentFolder: undefined, include_team_drives: false, include_file_content: false }, store, isRepublish }));
+      return trigger.onEnable(driveTestContext.triggerContext({ trigger, propsValue: { parentFolder: undefined, include_team_drives: false, include_file_content: false }, store, isResubscribe }));
     },
     run: async ({ store, teamDrives = false, withContent = false }) => {
       const trigger = driveTestContext.asPolling(newFile);
@@ -143,9 +143,9 @@ const triggers: Hooks[] = [
   {
     name: 'New Folder',
     mimeType: FOLDER,
-    enable: async ({ store, isRepublish }) => {
+    enable: async ({ store, isResubscribe }) => {
       const trigger = driveTestContext.asPolling(newFolder);
-      return trigger.onEnable(driveTestContext.triggerContext({ trigger, propsValue: { parentFolder: undefined, include_team_drives: false }, store, isRepublish }));
+      return trigger.onEnable(driveTestContext.triggerContext({ trigger, propsValue: { parentFolder: undefined, include_team_drives: false }, store, isResubscribe }));
     },
     run: async ({ store, teamDrives = false }) => {
       const trigger = driveTestContext.asPolling(newFolder);
@@ -155,9 +155,9 @@ const triggers: Hooks[] = [
   {
     name: 'New or Updated File',
     mimeType: PDF,
-    enable: async ({ store, isRepublish }) => {
+    enable: async ({ store, isResubscribe }) => {
       const trigger = driveTestContext.asPolling(newOrUpdatedFile);
-      return trigger.onEnable(driveTestContext.triggerContext({ trigger, propsValue: { behaviourNote: undefined, parentFolder: undefined, include_team_drives: false, file_types: undefined, include_file_content: false }, store, isRepublish }));
+      return trigger.onEnable(driveTestContext.triggerContext({ trigger, propsValue: { behaviourNote: undefined, parentFolder: undefined, include_team_drives: false, file_types: undefined, include_file_content: false }, store, isResubscribe }));
     },
     run: async ({ store, teamDrives = false, withContent = false }) => {
       const trigger = driveTestContext.asPolling(newOrUpdatedFile);
@@ -188,7 +188,7 @@ describe.each(triggers)('$name poll', (hooks) => {
     clock += 60_000;
     expect(ids(await hooks.run({ store }))).toEqual(['a']);
     expect(ids(await hooks.run({ store }))).toEqual([]);
-    await hooks.enable({ store, isRepublish: true });
+    await hooks.enable({ store, isResubscribe: true });
     expect(ids(await hooks.run({ store }))).toEqual([]);
     add({ id: 'b', createdMs: 150_000, mimeType: hooks.mimeType });
     clock += 60_000;
@@ -277,7 +277,7 @@ describe.each(triggers)('$name after a rollback and a re-upgrade', (hooks) => {
     sentByOlderVersion.forEach((id, index) => add({ id, createdMs: 70_000 + index * 1_000, mimeType: hooks.mimeType }));
     clock += 60_000;
     store.write('lastPoll', Date.parse(at(72_000)));
-    await hooks.enable({ store, isRepublish: true });
+    await hooks.enable({ store, isResubscribe: true });
     clock += 60_000;
     expect(ids(await hooks.run({ store }))).toEqual([]);
     add({ id: 'after-upgrade', createdMs: clock - START, mimeType: hooks.mimeType });

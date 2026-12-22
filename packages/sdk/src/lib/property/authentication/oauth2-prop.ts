@@ -2,7 +2,7 @@ import { BOTH_CLIENT_CREDENTIALS_AND_AUTHORIZATION_CODE, OAuth2GrantType } from 
 import * as z from "zod/mini";
 import { ShortTextProperty } from '../input/text-property';
 import { SecretTextProperty } from './secret-text-property';
-import { BasePieceAuthSchema } from './common';
+import { BaseConnectorAuthSchema } from './common';
 import { TPropertyValue } from '../input/common';
 import { PropertyType } from '../input/property-type';
 import { StaticDropdownProperty } from '../input/dropdown/static-dropdown';
@@ -92,14 +92,14 @@ export type OAuth2PropertyValue<T extends OAuth2Props = any> = {
 };
 
 export const OAuth2Property = z.object({
-  ...BasePieceAuthSchema.shape,
+  ...BaseConnectorAuthSchema.shape,
   ...OAuth2ExtraProps.shape,
   ...TPropertyValue(OAuth2PropertyValue, PropertyType.OAUTH2).shape,
 })
 
 export type OAuth2Property<
   T extends OAuth2Props
-> = BasePieceAuthSchema<OAuth2PropertyValue<T>> &
+> = BaseConnectorAuthSchema<OAuth2PropertyValue<T>> &
   OAuth2ExtraProps &
   TPropertyValue<
     OAuth2PropertyValue<T>,

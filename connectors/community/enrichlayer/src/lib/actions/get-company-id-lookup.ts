@@ -21,7 +21,7 @@ export const getCompanyIdLookup = createAction({
   audience: 'both',
   classification: 'READ',
   outputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       "Resolve a company's vanity (public) identifier from its internal immutable numeric ID. Read-only, free, and safe to retry. Use only when you have the numeric company ID and need the vanity slug (returned as vanity_id, e.g. google; the company URL is https://www.linkedin.com/company/<vanity_id>); to find a company by name or domain use Look Up Company instead.",
     idempotent: true,

@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { newEmail } from './lib/triggers/new-email';
 import { imapAuth } from './lib/common';
 import { markEmailAsRead } from './lib/actions/mark-email-read';
@@ -22,12 +22,11 @@ import { archiveEmails } from './lib/actions/archive-emails';
 import { deleteEmails } from './lib/actions/delete-emails';
 import { createDraft } from './lib/actions/create-draft';
 
-export const imapPiece = createPiece({
+export const imapPiece = createConnector({
   displayName: 'IMAP',
   description: 'Watch for new emails and copy, move, mark or delete them over IMAP.',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/imap.png',
-  categories: [PieceCategory.BUSINESS_INTELLIGENCE],
+  categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   authors: ['kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'simonc'],
   auth: imapAuth,
   actions: [

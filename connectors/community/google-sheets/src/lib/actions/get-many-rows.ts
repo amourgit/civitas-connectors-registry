@@ -10,7 +10,7 @@ export const getManyRowsAction = createAction({
     displayName: 'Get All Rows',
     description: 'Read every row from a worksheet.',
     audience: 'human',
-    aiMetadata: {
+    usageHints: {
         description:
             'Reads every row from a worksheet in a single call, optionally keyed by header names. Use when an agent needs the full contents of a sheet rather than a search or a single row; be mindful of size on large sheets. Read-only and idempotent.',
         idempotent: true,

@@ -11,7 +11,7 @@ export default createAction({
   description: 'Retrieves the Clockodo user of this connection',
   audience: 'both',
   outputSchema: clockodoOutputSchemas.user,
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the Clockodo user that owns this connection (id, name, e-mail, role, team). Use it to learn your own user id before creating entries or absences for yourself. Read-only and idempotent; takes no input.',
     idempotent: true,

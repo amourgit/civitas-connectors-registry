@@ -11,7 +11,7 @@ export const deleteFolderAction = createAction({
 	displayName: 'Delete Folder',
 	description: 'Delete a folder and its subtree, moving contained forms to trash',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes a folder and its entire subtree of nested folders. Forms inside are moved to trash, not permanently deleted — recoverable from Tally\'s trash within its retention window. Requires a Pro (or higher) plan. A repeat call errors once the folder is gone, so this is not idempotent.',
 		idempotent: false,

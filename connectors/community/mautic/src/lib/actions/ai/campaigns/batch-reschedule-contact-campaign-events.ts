@@ -14,7 +14,7 @@ export const mauticBatchRescheduleContactCampaignEventsAction = createAction({
 	description: 'Changes when several Mautic campaign events run for contacts.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reschedules many contact campaign events in one request. Each record has "eventId", "contactId" and "triggerDate" (or "dateTriggered"). Per-record errors are in the response.',
 		idempotent: true,

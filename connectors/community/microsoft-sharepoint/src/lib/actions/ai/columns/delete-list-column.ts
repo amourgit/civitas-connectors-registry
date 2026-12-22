@@ -14,7 +14,7 @@ export const deleteListColumnAction = createAction({
   description: 'Deletes a column from a SharePoint list.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a column from a SharePoint list, including the values stored in it. Cannot be undone, and repeating it fails because the column is gone. List List Columns returns the column IDs.',
     idempotent: false,

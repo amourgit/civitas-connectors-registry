@@ -12,7 +12,7 @@ export const deleteTransaction = createAction({
   description:
     'Deletes a transaction (and its splits). This cannot be undone from the flow.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one transaction by ID (from Find Transactions), including its splits. Fails when no transaction has that ID, so a repeated call after success fails instead of silently passing. Not reversible.',
     idempotent: false,

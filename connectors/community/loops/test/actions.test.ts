@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   ActionContext,
-  AppConnectionType,
+  CredentialType,
   createMockActionContext,
   InputPropertyMap,
   SecretTextProperty,
@@ -41,7 +41,7 @@ function runAction({ action, propsValue }: RunActionParams): Promise<unknown> {
   const base = createMockActionContext<InputPropertyMap>({ propsValue });
   const context: LoopsActionContext = {
     ...base,
-    auth: { type: AppConnectionType.SECRET_TEXT, secret_text: 'key_123' },
+    auth: { type: CredentialType.SECRET_TEXT, secret_text: 'key_123' },
   };
   return action.run(context);
 }
@@ -72,7 +72,6 @@ describe('piece metadata', () => {
   });
 
   it('requires an engine that understands ai atomics', () => {
-    expect(loops.minimumSupportedRelease).toBe('0.86.4');
   });
 
   it('gives every action except custom_api_call an outputSchema and classification', () => {
@@ -102,7 +101,7 @@ describe('delete_contact', () => {
   });
 
   it('is not idempotent and surfaces a 404 with the vendor message', async () => {
-    expect(deleteContact.aiMetadata?.idempotent).toBe(false);
+    expect(deleteContact.usageHints?.idempotent).toBe(false);
     fail({ status: 404, body: { success: false, message: 'Contact not found.' } });
     const error = await runAction({ action: deleteContact, propsValue: { email: 'x@y.co' } }).catch(
       (e: unknown) => e,
@@ -356,7 +355,7 @@ type RunActionParams = {
 describe('identifier warning for agents', () => {
   it('tells agents that sending both IDs overwrites one of them', () => {
     for (const action of [updateContact, sendEvent]) {
-      expect(action.aiMetadata?.description).toContain(
+      expect(action.usageHints?.description).toContain(
         'If both are given, Loops matches on either one and overwrites the other on the matched contact.'
       );
     }

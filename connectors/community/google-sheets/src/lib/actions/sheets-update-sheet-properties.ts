@@ -12,7 +12,7 @@ export const sheetsUpdateSheetProperties = createAction({
 	displayName: 'Update Worksheet Properties',
 	description: 'Update a worksheet\'s frozen rows/columns, tab color, or hidden state.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates a worksheet\'s structural properties: frozen row/column counts, tab color, or hidden state, via a fielded PATCH (rename is handled by sheets_rename_worksheet). Use to freeze headers or color/hide a tab. Safe to retry — re-applying the same values is a no-op.',
 		idempotent: true,

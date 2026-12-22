@@ -11,7 +11,7 @@ export const documentCompleted = createTrigger({
   classification: 'READ',
   displayName: 'Document Completed',
   description: 'Triggers when a document is completed (all recipients have signed or approved).',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once when a PandaDoc document reaches the completed status, meaning every recipient has finished. Optionally limited to documents from specific templates or in specific folders. Delivers the full document with recipients, fields and metadata.',
   },

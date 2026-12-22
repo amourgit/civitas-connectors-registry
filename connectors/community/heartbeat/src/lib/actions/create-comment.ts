@@ -12,7 +12,7 @@ export const createCommentAction = createAction({
   displayName: 'Reply to Thread',
   description: 'Comments on a thread, or replies to a comment.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Adds a comment to a thread, or a reply under an existing top-level comment when Parent Comment ID is given (Heartbeat has two levels), as the API-key admin or another admin; @<ID> mentions notify people. Get IDs from Get Thread. Not idempotent: each call posts another comment.',
     idempotent: false,
   },

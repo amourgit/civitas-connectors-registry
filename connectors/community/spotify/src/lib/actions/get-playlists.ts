@@ -8,7 +8,7 @@ export default createAction({
   displayName: 'Get Playlists',
   description: 'Retrieves the list of playlists that you created or followed',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Lists the current user's own and followed playlists. Use it to discover a playlist's id before reading, updating, or modifying it. By default returns one page (limit/offset); enable All to page through every playlist (up to 5,000) in one call. Read-only and repeatable.",
     idempotent: true,
   },

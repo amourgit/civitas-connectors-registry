@@ -8,7 +8,7 @@ export const findSpace = createAction({
   displayName: 'Find Space',
   description: 'Finds a space by name.',
   audience: 'both',
-  aiMetadata: { description: 'Searches the account\'s Paperform spaces by name and returns matching spaces. Use to resolve a space ID from its name before updating it; this is a read-only search and is idempotent.', idempotent: true },
+  usageHints: { description: 'Searches the account\'s Paperform spaces by name and returns matching spaces. Use to resolve a space ID from its name before updating it; this is a read-only search and is idempotent.', idempotent: true },
   props: {
     search: Property.ShortText({
       displayName: 'Space Name',

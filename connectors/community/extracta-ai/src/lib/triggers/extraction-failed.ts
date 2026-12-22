@@ -7,7 +7,7 @@ export const extractionFailed = createTrigger({
   name: 'extraction_failed',
   displayName: 'Extraction Failed',
   description: 'Triggers when a document extraction fails.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once for each file Extracta.ai failed to process, emitting that file (extraction, batch and file IDs, file name, status, result, file URL). A repeated delivery of the same file is skipped. Only signed extraction.failed deliveries are accepted.',
   },
   props: {

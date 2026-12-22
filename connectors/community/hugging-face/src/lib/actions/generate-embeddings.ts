@@ -14,7 +14,7 @@ export const generateEmbeddings = createAction({
   displayName: 'Generate Text Embeddings',
   description: 'Turn text into embedding vectors with a feature-extraction model served by Inference Providers.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Converts one or more texts into numeric embedding vectors with a Hugging Face feature-extraction model served by Inference Providers, for semantic search, clustering or similarity. One text returns a single embedding with its dimensions; several texts return one vector per text in the same order. Spends Inference Providers credits; the result is deterministic for a fixed model, so it is safe to retry.",
     idempotent: true,

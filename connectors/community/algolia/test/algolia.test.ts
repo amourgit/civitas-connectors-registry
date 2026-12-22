@@ -320,7 +320,7 @@ describe('algolia actions and helpers', () => {
   });
 
   it('marks Delete Records by Filter as not idempotent', () => {
-    expect(deleteRecordsByFilterAction.aiMetadata?.idempotent).toBe(false);
+    expect(deleteRecordsByFilterAction.usageHints?.idempotent).toBe(false);
   });
 
   it('parses optional attribute lists', () => {

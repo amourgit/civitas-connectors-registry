@@ -11,7 +11,7 @@ export const deactivateAppAction = createAction({
   description: 'Deactivates an app: it leaves the app navigator and no new items can be added.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deactivates a Podio app without deleting it: the app leaves the app navigator and stops accepting new items, and existing items are kept. Reverse it with Activate App. The app id comes from List Apps, List Apps in Space or Get App.',
     idempotent: true,

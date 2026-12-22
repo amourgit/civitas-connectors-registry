@@ -13,7 +13,7 @@ export const updateRowByIdAction = createAction({
 	displayName: 'Update Row (by ID)',
 	description: 'Changes cells of one row by row ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Changes cells of one Coda row by row ID; columns you leave out stay as they are, and null or "" clears a cell. Use after List Rows or Get Row; calculated columns cannot be written. Setting the same values again changes nothing, so it is idempotent.',
 		idempotent: true,
 	},

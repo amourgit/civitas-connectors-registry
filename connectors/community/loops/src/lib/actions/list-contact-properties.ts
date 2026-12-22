@@ -11,7 +11,7 @@ export const listContactProperties = createAction({
   description: 'Lists the contact properties in your Loops account.',
   audience: 'both',
   outputSchema: loopsSchemas.contactProperties,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Loops contact properties with their key, label and type (string, number, boolean or date). Set scope to "custom" for only your custom properties or "all" to include the default ones. Use the keys in customProperties of create_contact or update_contact. Loops returns every property at once; offset and limit page through that result. Read-only.',
     idempotent: true,

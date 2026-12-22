@@ -11,7 +11,7 @@ export const addUserToProject = createAction({
   displayName: 'Add User to Project',
   description: 'Add a workspace member to a project.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a workspace member to a project by user ID, optionally as manager. Classic only. Returns the project membership; fails if they are already a member.',
     idempotent: false,

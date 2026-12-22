@@ -11,7 +11,7 @@ export const listLists = createAction({
   displayName: 'List Lists',
   description: 'List all of your lists.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns all lists owned by the connected account with their IDs, titles and settings; use it to resolve a list name to the List ID other list actions need. Read-only and safe to retry.',
     idempotent: true,

@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { entityDetectionAction } from './lib/actions/ai/entity-detection';
 import { languageDetectionAction } from './lib/actions/ai/language-detection';
 import { moodDetectionAction } from './lib/actions/ai/mood-detection';
@@ -77,13 +77,12 @@ import { utmParseAction } from './lib/actions/url/utm-parse';
 import { zeroCodeKitAuth } from './lib/auth';
 import { ZEROCODEKIT_BASE_URL, zeroCodeKitApi } from './lib/common/client';
 
-export const zeroCodeKit = createPiece({
+export const zeroCodeKit = createConnector({
     displayName: '0CodeKit',
     description:
         'Ready-made utilities for automations: dates and calendar weeks, conversions, validation, PDF and QR tools, file storage, AI text and image analysis, code execution, crypto and short links.',
-    minimumSupportedRelease: '0.82.0',
     logoUrl: 'https://cdn.activepieces.com/pieces/0codekit.png',
-    categories: [PieceCategory.DEVELOPER_TOOLS, PieceCategory.PRODUCTIVITY],
+    categories: [ConnectorCategory.DEVELOPER_TOOLS, ConnectorCategory.PRODUCTIVITY],
     auth: zeroCodeKitAuth,
     authors: ['OdaiAhmed99'],
     actions: [

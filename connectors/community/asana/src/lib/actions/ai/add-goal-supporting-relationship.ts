@@ -10,7 +10,7 @@ export const asanaAddGoalSupportingRelationshipAction = createAction({
   displayName: 'Add Goal Supporting Relationship',
   description: 'Link a subgoal, project, task or portfolio as supporting an Asana goal (Advanced Asana plans and up).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Links a goal, project, task or portfolio as supporting a parent goal and returns the new goal relationship (gid, type, contribution weight). Contribution Weight (0 to 1, default 0) sets how much the supporter\'s progress counts toward an automatically calculated parent goal; it must be above 0 to count. Check List Goal Relationships first so the same resource is not linked twice. Goals need an Advanced or higher Asana plan. Not idempotent: it creates a relationship record, and Asana does not document what a repeat does.',
     idempotent: false,

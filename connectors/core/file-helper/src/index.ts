@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { readFileAction } from './lib/actions/read-file';
 import { createFile } from './lib/actions/create-file';
 import { changeFileEncoding } from './lib/actions/change-file-encoding';
@@ -8,13 +8,12 @@ import { zipFiles } from './lib/actions/zip-files';
 import { unzipFile } from './lib/actions/unzip-file';
 import { getFileName } from './lib/actions/get-file-name';
 
-export const filesHelper = createPiece({
+export const filesHelper = createConnector({
   displayName: 'Files Helper',
   description: 'Read, create, convert, check, zip and unzip files in your flow.',
-  auth: PieceAuth.None(),
-  minimumSupportedRelease: '0.88.2',
+  auth: ConnectorAuth.None(),
   logoUrl: 'https://cdn.activepieces.com/pieces/new-core/file-helper.svg',
-  categories: [PieceCategory.CORE],
+  categories: [ConnectorCategory.CORE],
   authors: ['kishanprmr', 'MoShizzle', 'abuaboud', 'Seb-C', 'danielpoonwj'],
   actions: [
     readFileAction,

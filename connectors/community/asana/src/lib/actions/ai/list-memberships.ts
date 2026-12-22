@@ -10,7 +10,7 @@ export const asanaListMembershipsAction = createAction({
   displayName: 'List Memberships',
   description: 'List who has access to a project, goal or portfolio, or which projects a team is in.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists memberships with their access levels. Pass a Parent (project, goal or portfolio gid) to see its members, optionally filtered to one Member; or pass only a team as Member to list the projects shared with that team. Use it to find the membership gid for Delete Membership. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

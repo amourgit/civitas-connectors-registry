@@ -24,7 +24,7 @@ export const mobileDeviceAction = createAction({
   displayName: 'Mobile Device Action',
   description: 'Approve, block or wipe a managed mobile device',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends an administrative command to one managed mobile device: approve, block, wipe the Workspace account, factory-reset wipe, or cancel a pending wipe. Needs the device resourceId (from Search Records with type Mobile device). Wipes are irreversible once the device receives them, so do not retry blindly.',
     idempotent: false,

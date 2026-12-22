@@ -10,7 +10,7 @@ export const createWorkspaceAction = createAction({
 	displayName: 'Create Workspace',
 	description: 'Create a new workspace',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new workspace by name. Requires a Pro (or higher) subscription — fails with a permission error on a Free plan. Each call creates a new workspace, so it is not idempotent (retries duplicate).',
 		idempotent: false,

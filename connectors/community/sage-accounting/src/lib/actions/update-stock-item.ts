@@ -12,7 +12,7 @@ export const updateStockItemAction = createAction({
   displayName: 'Update Stock Item',
   description: 'Updates an existing stock item in Sage Accounting.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update fields on an existing Sage Accounting stock item, identified by its ID. Only the fields you provide are changed. Safe to retry with the same values.',
     idempotent: true,

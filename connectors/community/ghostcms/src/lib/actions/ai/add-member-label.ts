@@ -12,7 +12,7 @@ export const ghostAddMemberLabel = createAction({
   displayName: 'Add Member Label',
   description: 'Add one label to a member, keeping their other labels.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one existing label to a member without touching their other labels, and returns the updated member. Get the label ID from List Labels or Create Label. Adding a label the member already has is a no-op.',
     idempotent: true,

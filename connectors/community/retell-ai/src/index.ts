@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createBatchCallAction } from './lib/actions/create-batch-call';
 import { createPhoneNumber } from './lib/actions/create-phone-number';
 import { getAgent } from './lib/actions/get-agent';
@@ -54,13 +54,12 @@ import { callAnalyzedTrigger } from './lib/triggers/call-analyzed';
 import { callEndedTrigger } from './lib/triggers/call-ended';
 import { newCallTrigger } from './lib/triggers/new-call';
 
-export const retellAi = createPiece({
+export const retellAi = createConnector({
   displayName: 'Retell AI',
   auth: retellAiAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/retell-ai.png',
   authors: ['aryel780'],
-  categories: [PieceCategory.BUSINESS_INTELLIGENCE, PieceCategory.PRODUCTIVITY, PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.BUSINESS_INTELLIGENCE, ConnectorCategory.PRODUCTIVITY, ConnectorCategory.COMMUNICATION],
   actions: [
     makePhoneCall,
     createPhoneNumber,

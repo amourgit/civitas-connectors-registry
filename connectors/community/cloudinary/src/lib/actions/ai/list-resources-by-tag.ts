@@ -13,7 +13,7 @@ export const cloudinaryListResourcesByTag = createAction({
   description: 'Lists assets of one resource type that carry a given tag.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists assets of one resource type that carry an exact tag. Use when you know the tag; List Tags returns the available tag names. Pages with next_cursor (max 500 per page).',
     idempotent: true,

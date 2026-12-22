@@ -11,7 +11,7 @@ export const listRevisionsAction = createAction({
   description: 'List the change history of an item.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the revision history of a question, dashboard, document or segment: who changed what and when, with revision ids for Revert Revision.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const wooAiDeleteOrderNote = createAction({
   displayName: 'Delete Order Note',
   description: 'Permanently delete a note from an order.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one note from an order (find note ids with list_order_notes); order notes have no trash, so it cannot be restored. Deleting a note sent to the customer does not unsend the email. A second call for the same note fails.',
     idempotent: false,

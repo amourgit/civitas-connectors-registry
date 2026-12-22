@@ -1,7 +1,7 @@
 import { Readable } from 'node:stream';
 import {
   ActionContext,
-  AppConnectionType,
+  CredentialType,
   InputPropertyMap,
   SecretTextProperty,
   StaticPropsValue,
@@ -11,7 +11,7 @@ import { createMockActionContext } from '@civitas/connector-sdk';
 export function runAction<Props extends InputPropertyMap>({ action, propsValue }: RunActionParams<Props>) {
   const context: ActionContext<SecretTextProperty<true>, Props> = {
     ...createMockActionContext<Props>({ propsValue }),
-    auth: { type: AppConnectionType.SECRET_TEXT, secret_text: TEST_TOKEN },
+    auth: { type: CredentialType.SECRET_TEXT, secret_text: TEST_TOKEN },
   };
   return action.run(context);
 }

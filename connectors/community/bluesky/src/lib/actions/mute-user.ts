@@ -13,7 +13,7 @@ export const muteUser = createAction({
   description: 'Mute a Bluesky account privately',
   audience: 'both',
   outputSchema: muteOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Mutes a Bluesky account given its handle, DID or profile link, hiding its posts from the connected account\'s feeds and notifications; mutes are private. Use Unmute User to undo, or Block User for a public block. Idempotent: muting an already-muted account changes nothing.',
     idempotent: true,

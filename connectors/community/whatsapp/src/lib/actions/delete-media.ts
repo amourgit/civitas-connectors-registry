@@ -13,7 +13,7 @@ export const deleteMedia = createAction({
 	displayName: 'Delete Media',
 	description: 'Deletes an uploaded media file from WhatsApp.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a media file previously stored on WhatsApp by its media ID, so it can no longer be sent or downloaded. Use it to clean up after Upload Media; messages already delivered are unaffected. Not idempotent — a second call for the same ID fails because the media no longer exists.',
 		idempotent: false,

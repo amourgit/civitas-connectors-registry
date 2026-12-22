@@ -10,7 +10,7 @@ export const getRowAction = createAction({
   displayName: 'Get Row',
   description: 'Gets a single row by its ID from a table.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one row from a Baserow table by its numeric row ID. Use when you already know the exact row ID and want its full current field values; to locate a row by a field value instead, use Find Row. Read-only and idempotent.',
     idempotent: true,

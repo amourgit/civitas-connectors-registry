@@ -10,7 +10,7 @@ export const shopifyAiDeleteCustomerAddress = createAction({
   displayName: 'Delete Customer Address',
   description: 'Delete a saved address from a customer.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one saved address of a customer. Find the address id with list_customer_addresses. Cannot be undone; a repeat call fails because the address is gone.',
     idempotent: false,

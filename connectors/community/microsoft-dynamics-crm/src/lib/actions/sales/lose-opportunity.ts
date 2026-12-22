@@ -13,7 +13,7 @@ export const loseOpportunityAction = createAction({
   displayName: 'Lose Opportunity',
   description: 'Closes an opportunity as lost with a status reason.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Closes an open Dynamics 365 opportunity as lost. Not idempotent: a closed opportunity cannot be closed again.',
     idempotent: false,

@@ -14,7 +14,7 @@ export const deleteCardAttachment = createAction({
   displayName: 'Delete Card Attachment',
   description: 'Deletes an attachment from a card.',
   audience: 'both',
-  aiMetadata: { description: 'Permanently removes a specific attachment from a Trello card, identified by both card_id and attachment_id. Use to delete a file or link from a card. Requires both ids; deleting the same attachment again returns an error once it no longer exists.', idempotent: false },
+  usageHints: { description: 'Permanently removes a specific attachment from a Trello card, identified by both card_id and attachment_id. Use to delete a file or link from a card. Requires both ids; deleting the same attachment again returns an error once it no longer exists.', idempotent: false },
   propertyGroups: [
     { key: 'attachment', display: 'section', label: 'Attachment', icon: 'paperclip', props: ['card_id', 'attachment_id'] },
   ],

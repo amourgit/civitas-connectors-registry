@@ -11,7 +11,7 @@ export const listProcesses = createAction({
   description: 'Lists the connections running on the server and what each is doing.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists server connections, longest-running first: id, user, host, database, command, seconds in the current state, state and the statement being run. Without the PROCESS privilege only the connection user\'s own sessions are listed. Use to find long-running or blocking queries. Read-only.',
     idempotent: true,
   },

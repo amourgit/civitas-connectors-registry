@@ -13,7 +13,7 @@ export const zohoBookingsGetAppointmentAction = createAction({
 	description: 'Get one appointment by its booking ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Get the full details of one appointment (customer, service, staff, times, status) by its booking ID. Use List Appointments to search by date, customer or status instead.',
 		idempotent: true,

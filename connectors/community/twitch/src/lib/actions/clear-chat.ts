@@ -10,7 +10,7 @@ export const clearChat = createAction({
   description: 'Remove all messages from a channel\'s chat.',
   classification: 'DESTRUCTIVE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Remove every message from a Twitch channel\'s chat (default: the connected account) for all viewers. Requires moderator:manage:chat_messages; the connected account acts as the moderator and must have moderator rights. To delete one message use Delete Chat Message. Cannot be undone. Returns success and broadcaster_id. This action is irreversible: confirm with the user before calling it.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const deleteAttachableAction = createAction({
 	description: 'Permanently deletes an attachment or note.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one attachable (file or note) and removes it from every record it was linked to; it cannot be restored. To only unlink it from a record, use Update Attachable. Get the id from List Attachables.',
 		idempotent: false,

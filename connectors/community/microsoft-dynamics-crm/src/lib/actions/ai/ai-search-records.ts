@@ -12,7 +12,7 @@ export const aiSearchRecordsAction = createAction({
   displayName: 'Search Records',
   description: 'Searches records of a table with an OData filter.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Finds Dynamics 365 records with an OData $filter (e.g. emailaddress1 eq 'a@b.com', contains(name,'x'); lookups as _parentcustomerid_value). Returns up to pageSize records and a nextLink cursor for more. Use Run FetchXML for joins or aggregates. Read-only.",
     idempotent: true,

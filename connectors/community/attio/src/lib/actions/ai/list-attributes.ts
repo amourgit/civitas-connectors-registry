@@ -13,7 +13,7 @@ export const attioListAttributesAction = createAction({
 	description: 'Lists the attributes of an object or list.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists attributes (fields) of an object or list with their slug, type and settings. Use it before writing values to learn slugs and types.',
 		idempotent: true,
 	},

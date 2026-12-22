@@ -13,7 +13,7 @@ export const getRefundAction = createAction({
   displayName: 'Get Refund',
   description: 'Gets a refund and its status.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Reads one Square refund by refund ID (from a payment\'s refund IDs or List Refunds): status (PENDING, COMPLETED, REJECTED, FAILED), amount and the refunded payment. Read-only and safe to retry.',
     idempotent: true,
   },

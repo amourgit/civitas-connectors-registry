@@ -13,7 +13,7 @@ export const createCustomEvent = createAction({
   displayName: 'Create Custom Event',
   description: 'Log an event for a subscriber, for automations and segments',
   audience: 'both',
-  aiMetadata: { description: 'Records a named event (with optional properties) against an existing subscriber, identified by email, in an audience (list). Use to feed subscriber behavior into automations or segments. Not idempotent: each call logs a new, distinct event occurrence.', idempotent: false },
+  usageHints: { description: 'Records a named event (with optional properties) against an existing subscriber, identified by email, in an audience (list). Use to feed subscriber behavior into automations or segments. Not idempotent: each call logs a new, distinct event occurrence.', idempotent: false },
   outputSchema: mailchimpOutputSchemas['createCustomEvent'],
   propertyGroups: [
     {

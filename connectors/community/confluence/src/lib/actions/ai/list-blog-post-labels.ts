@@ -13,7 +13,7 @@ export const listBlogPostLabelsAction = createAction({
 	description: 'Lists the labels on a blog post.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the labels on a Confluence blog post, optionally filtered by prefix. Pass nextCursor back as Cursor for the next page.',
 		idempotent: true,

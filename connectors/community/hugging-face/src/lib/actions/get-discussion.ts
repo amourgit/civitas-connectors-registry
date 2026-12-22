@@ -13,7 +13,7 @@ export const getDiscussion = createAction({
   displayName: 'Get Discussion or PR',
   description: 'Get one discussion or pull request of a Hub repository, with its comments and events.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns one discussion or pull request of a Hub repository by its per-repository number: title, status, author, every comment and status/title event and, for pull requests, the diff URL, target branch and merge info. Get the number from List Discussions & PRs. Read-only and safe to retry.",
     idempotent: true,

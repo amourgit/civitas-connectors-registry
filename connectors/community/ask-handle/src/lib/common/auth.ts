@@ -1,9 +1,9 @@
 import { HttpMethod, httpClient } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 const BASE_URL = 'https://dashboard.askhandle.com/api/v1';
 
-export const askHandleAuth = PieceAuth.SecretText({
+export const askHandleAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `
 To get your API Key:

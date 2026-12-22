@@ -11,7 +11,7 @@ export const newDocumentProcessedTrigger = createTrigger({
   displayName: 'New Document Processed',
   description:
     'Fires when a new document is successfully processed and parsed by Parseur.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a document in the selected Parseur mailbox is successfully parsed, emitting the document with its extracted/structured fields. Use to react to newly available parsed data.',
   },

@@ -11,7 +11,7 @@ export const unsubscribeByIdAction = createAction({
   description: 'Stops a subscription by its id.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Stops one Podio subscription by id, so the connected user no longer gets notifications about its object; Subscribe on the same object follows it again. The subscription id comes from Subscribe or Get Subscription By Reference.',
     idempotent: false,

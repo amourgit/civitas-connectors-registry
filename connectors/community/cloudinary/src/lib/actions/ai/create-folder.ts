@@ -13,7 +13,7 @@ export const cloudinaryCreateFolder = createAction({
   description: 'Creates an empty folder, including any missing parent folders.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates an empty folder at the given path, creating missing parents too. Succeeds without change if the folder already exists. Returns name, path and the folder external_id.',
     idempotent: true,

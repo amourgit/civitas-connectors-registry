@@ -11,7 +11,7 @@ export const searchRecords = createAction({
   description: 'Search contacts, accounts and deals by keyword',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Full-text search across Freshsales contacts, accounts and deals (choose which types). Returns up to Limit matches with id, type, name and email. Use it to find a record ID by partial name; use Get Contact/Account/Deal for full details.',
     idempotent: true,

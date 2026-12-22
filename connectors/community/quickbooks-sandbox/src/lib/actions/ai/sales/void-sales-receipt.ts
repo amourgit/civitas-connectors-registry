@@ -12,7 +12,7 @@ export const voidSalesReceiptAction = createAction({
 	description: 'Voids a sales receipt, keeping it on record with zero amounts.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Voids one sales receipt: its amounts become zero and it stays on record marked Voided, unlike Delete Sales Receipt which removes it. Cannot be undone. Get the id from List Sales Receipts.',
 		idempotent: false,

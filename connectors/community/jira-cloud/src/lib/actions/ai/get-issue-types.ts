@@ -13,7 +13,7 @@ export const getIssueTypesAiAction = createAction({
 	displayName: 'Get Issue Types',
 	description: 'Lists the issue types available in a project.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the issue types (Task, Bug, Story, Epic, Subtask and custom ones) available in one project, with their numeric IDs and whether each is a subtask type. Call it to get the issue type ID that Create Issue with Fields and Get Issue Type Create Fields require. Read-only.',
 		idempotent: true,

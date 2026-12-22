@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { groqAiActions } from './lib/actions/ai';
 import { askAiAction } from './lib/actions/ask-ai';
 import { transcribeAudioAction } from './lib/actions/transcribe-audio';
@@ -7,13 +7,12 @@ import { translateAudioAction } from './lib/actions/translate-audio';
 import { groqAuth } from './lib/auth';
 import { groqClient } from './lib/common/client';
 
-export const groq = createPiece({
+export const groq = createConnector({
   displayName: 'Groq',
   description:
     "Use Groq's fast language models and audio processing capabilities.",
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/groq.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   auth: groqAuth,
   actions: [
     askAiAction,

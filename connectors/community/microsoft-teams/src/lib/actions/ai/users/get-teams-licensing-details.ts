@@ -12,7 +12,7 @@ export const getTeamsLicensingDetails = createAction({
   description: 'Gets whether the signed-in user has a Teams license.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reports whether the signed-in user has a Microsoft Teams license. Use it to explain a Teams error that may come from a missing license; it only covers the signed-in user.',
     idempotent: true,

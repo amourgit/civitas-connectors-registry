@@ -16,7 +16,7 @@ export const typeformNewSubmission = createTrigger({
   classification: 'READ',
   displayName: 'New Submission',
   description: 'Triggers when someone submits the form.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a respondent completes and submits the specified Typeform form. The event represents a single finished submission, delivered via webhook, and provides the form response payload including the submission token, landing/submission timestamps, the form definition, and the respondent\'s answers.',
   },

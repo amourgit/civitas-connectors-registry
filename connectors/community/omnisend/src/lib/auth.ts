@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { omnisendRequest } from './common/client';
 
@@ -10,7 +10,7 @@ To obtain your Omnisend API key:
 4. Copy the generated key and paste it here.
 `;
 
-export const omnisendAuth = PieceAuth.SecretText({
+export const omnisendAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: authDescription,
   required: true,

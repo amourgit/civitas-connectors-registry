@@ -13,7 +13,7 @@ export const getRecordByIdAction = createAction({
   description: 'Retrieves one Vtiger record by its webservice ID.',
   classification: 'READ',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches every field of one Vtiger record from its webservice ID (e.g. 12x345); the module is implied by the ID prefix. Use it when you already have the ID; to find a record by field values use Search Module Records.',
     idempotent: true,

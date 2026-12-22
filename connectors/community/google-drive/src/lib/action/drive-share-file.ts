@@ -10,7 +10,7 @@ export const driveShareFile = createAction({
   displayName: 'Share File with User',
   description: 'Grant a role on a Drive file or folder to a user by email.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Grants a role to a user (by email) on a file or folder, optionally emailing them. Use to share with a specific person; to share with anyone-with-the-link use drive_set_public_access, and to change an existing collaborator\'s role use drive_update_permission. Each call creates a new permission grant.',
     idempotent: false,

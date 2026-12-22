@@ -13,7 +13,7 @@ export const getBulkIngestResults = createAction({
 	displayName: 'Get Bulk Ingest Results',
 	description: 'Get the successful, failed or unprocessed rows of a Bulk API 2.0 ingest job.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the per-row outcome of a Bulk API 2.0 ingest job as rows: successful rows carry sf__Id and sf__Created, failed rows carry sf__Error. Results only exist once Get Bulk Ingest Job reports JobComplete or Failed; unprocessed rows are those never attempted (e.g. after an abort). Read-only; safe to retry.',
 		idempotent: true,

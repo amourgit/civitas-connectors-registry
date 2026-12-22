@@ -46,7 +46,7 @@ export const tagAddedToUser = createTrigger({
   classification: 'READ',
   displayName: 'Tag Added to User',
   description: 'Fires when tags are added to a user.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when one or more tags are added to a user in Zendesk. Useful for automating workflows based on user categorization or tagging events. Uses a Zendesk event-type webhook registered automatically, so no manual Zendesk Trigger setup is needed.',
   },
   auth: zendeskAuth,

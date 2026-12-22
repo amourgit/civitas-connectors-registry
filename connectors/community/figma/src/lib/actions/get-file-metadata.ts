@@ -12,7 +12,7 @@ export const getFileMetadataAction = createAction({
   displayName: 'Get File Metadata',
   description: 'Gets the name, project, last edit, creator and link of a Figma file without loading its content.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns metadata of a Figma file (name, project name, last edited time and user, creator, editor type, version, URL) without the document tree. Accepts a file URL or key. Cheap Tier 3 call: prefer it over Get File Outline when only metadata is needed. Read-only and idempotent.',
     idempotent: true,

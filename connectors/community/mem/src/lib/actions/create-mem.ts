@@ -10,7 +10,7 @@ export const createMemAction = createAction({
   displayName: 'Create Mem',
   description: 'Send raw content to Mem so it can process and file it for you. Returns only a request ID; the note appears in Mem a few seconds later.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Sends raw content (HTML, emails, transcripts, or plain notes) to Mem\'s asynchronous "mem-it" endpoint, which processes and files it into the knowledge base; optionally accepts processing instructions, background context and a timestamp. Returns only request_id because processing is asynchronous; the resulting note appears in Mem a few seconds later and cannot be read from this step output. Use to capture unstructured material and let Mem decide how to organize it; use Create Note to write a specific note. Not idempotent: each call ingests the content again.',
     idempotent: false,
   },

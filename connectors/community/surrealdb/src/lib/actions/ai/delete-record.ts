@@ -13,7 +13,7 @@ export const deleteRecordAction = createAction({
   description: 'Permanently deletes one record by its id.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes one record by its full "table:id" id and returns the record as it was before deletion. Fails when the record does not exist. There is no trash; use Delete Records to delete by filter.',
     idempotent: false,
   },

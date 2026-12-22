@@ -1,6 +1,6 @@
 import {
-  AppConnectionValueForAuthProperty,
-  PieceAuth,
+  CredentialValueForAuthProperty,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
@@ -21,7 +21,7 @@ const markdownDescription = `
 API keys are scoped to a single environment. Pick the same one the key was created in.
 `;
 
-export const qawafelAuth = PieceAuth.CustomAuth({
+export const qawafelAuth = ConnectorAuth.CustomAuth({
   description: markdownDescription,
   required: true,
   props: {
@@ -38,7 +38,7 @@ export const qawafelAuth = PieceAuth.CustomAuth({
         ],
       },
     }),
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Your Qawafel API key.',
       required: true,
@@ -77,4 +77,4 @@ function resolveQawafelBaseUrl(environment: string | undefined): string {
 export const PRODUCTION_API_BASE_URL = 'https://core.qawafel.sa/api/v1';
 export const DEVELOPMENT_API_BASE_URL =
   'https://core.development.qawafel.dev/api/v1';
-export type QawafelAuth = AppConnectionValueForAuthProperty<typeof qawafelAuth>;
+export type QawafelAuth = CredentialValueForAuthProperty<typeof qawafelAuth>;

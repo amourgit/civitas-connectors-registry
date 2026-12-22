@@ -12,7 +12,7 @@ export const cloudinaryCreateImageFromText = createAction({
   description: 'Renders text as a new PNG image asset.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new image asset that renders the given text with optional font, size, color, weight, style, alignment and background. Returns the asset with its public_id and URLs. Not idempotent: each call creates an asset unless the same Public ID is reused.',
     idempotent: false,

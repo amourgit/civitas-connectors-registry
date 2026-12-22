@@ -14,7 +14,7 @@ export const updatePageWebPartAction = createAction({
   description: 'Updates a web part on a SharePoint site page by its ID.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces the content of one web part on a SharePoint site page, found by its ID. List Page Web Parts returns the web part IDs; changes stay in draft until Publish Page.',
     idempotent: true,

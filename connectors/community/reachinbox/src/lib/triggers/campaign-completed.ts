@@ -11,7 +11,7 @@ export const campaignCompleted = createTrigger({
   classification: 'READ',
   displayName: 'Campaign Completed',
   description: 'Triggers when a campaign completes its sequence.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a ReachInbox campaign finishes its full sending sequence (SEQUENCE_COMPLETED). Represents the end of outreach for a campaign, carrying campaign and lead details. Requires the webhook to be configured in ReachInbox.',
   },

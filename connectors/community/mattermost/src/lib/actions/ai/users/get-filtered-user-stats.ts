@@ -14,7 +14,7 @@ export const getFilteredUserStatsAction = createAction({
   description: 'Counts the users matching filters.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns how many users match the filters: in a team or channel, with given roles, optionally counting bots and deactivated users. Needs a system admin connection. Team Roles needs In Team; Channel Roles needs In Channel.',
     idempotent: true,

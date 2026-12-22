@@ -13,7 +13,7 @@ export const gmailUpdateDraftAction = createAction({
   displayName: 'Update Draft',
   description: 'Replace the content of an existing draft email.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing draft (subject, body, recipients, attachments) by its draft ID. Subject and body are required and replace the previous values; omitted recipients (To/CC/BCC), attachments, and the thread association are preserved from the existing draft rather than cleared. Obtain the draft ID from List Drafts. Not idempotent in effect: each call rewrites the draft with the supplied content.',
     idempotent: false,

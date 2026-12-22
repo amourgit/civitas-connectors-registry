@@ -13,7 +13,7 @@ export const createRowsAction = createAction({
 	displayName: 'Create Rows',
 	description: 'Creates one or more rows in a table from a JSON list.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Adds 1-500 new rows to a Coda base table (not a view), each given as an object of column name or ID → value, and by default waits until Coda has applied them. Use Upsert Rows instead when rows may already exist. Not idempotent: each call inserts new rows.',
 		idempotent: false,
 	},

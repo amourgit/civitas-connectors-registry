@@ -1,9 +1,9 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 import { HttpMethod } from '@civitas/connector-common';
 import { makeRequest } from './client';
 
-export const ChatAidAuth = PieceAuth.SecretText({
+export const ChatAidAuth = ConnectorAuth.SecretText({
   displayName: 'Chat Aid API Key',
   description: `
     Generate your API key in the dashboard: https://app.chataid.com/settings/automations

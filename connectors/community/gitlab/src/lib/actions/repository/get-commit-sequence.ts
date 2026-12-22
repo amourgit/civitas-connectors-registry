@@ -11,7 +11,7 @@ export const getCommitSequenceAction = createAction({
   description: 'Gets how many commits lead up to a commit.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the sequence number of a GitLab commit: the count of commits reachable from it, following first parents only when that option is set. Useful for build numbers.',
     idempotent: true,

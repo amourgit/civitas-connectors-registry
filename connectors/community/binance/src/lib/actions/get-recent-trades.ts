@@ -12,7 +12,7 @@ export const getRecentTrades = createAction({
   displayName: 'Get Recent Trades',
   description: 'Get the most recent trades of a Binance spot trading pair.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the most recent public trades for one Binance spot pair such as BTCUSDT (price, quantity, quote quantity, time, and whether the buyer was the maker), oldest first, up to the requested count (1-1000, default 50). Use to see live trading activity; use Get Candles for aggregated price history over time. Only the latest trades are available, not a time range. Read-only and idempotent.',
     idempotent: true,

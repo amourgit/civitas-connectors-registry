@@ -13,7 +13,7 @@ export const newComment = createTrigger({
   classification: 'READ',
   displayName: 'New Comment',
   description: 'Triggers when a comment is created',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a user posts a new comment on the specified Box file or folder. Each event represents a single created comment, including the comment text, the item it was added to, and the author.',
   },

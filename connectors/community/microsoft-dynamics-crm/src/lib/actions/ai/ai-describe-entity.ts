@@ -12,7 +12,7 @@ export const aiDescribeEntityAction = createAction({
   displayName: 'Describe Entity',
   description: 'Describes the columns, option values, lookups and relationships of a table.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the columns (types, required level, option values), lookup bind keys for @odata.bind and collection relationships of one Dynamics 365 table. Call before creating, updating, filtering or associating records. Read-only.',
     idempotent: true,

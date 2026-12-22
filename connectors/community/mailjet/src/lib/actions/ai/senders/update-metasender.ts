@@ -13,7 +13,7 @@ export const mailjetUpdateMetasenderAction = createAction({
 	description: 'Updates the description of a metasender.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets the description of a metasender (from List Metasenders). The address itself cannot be changed.',
 		idempotent: true,

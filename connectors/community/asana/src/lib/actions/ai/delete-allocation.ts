@@ -11,7 +11,7 @@ export const asanaDeleteAllocationAction = createAction({
   displayName: 'Delete Allocation',
   description: 'Delete an Asana resource-management allocation (Advanced Asana plans and up).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one allocation, freeing that person\'s booked time on the project; the project and the user are not affected. To shorten or reassign a booking instead, use Update Allocation. Allocations need an Advanced or higher Asana plan. Irreversible; repeating the call on the same allocation fails.',
     idempotent: false,

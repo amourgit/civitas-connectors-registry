@@ -409,7 +409,7 @@ export const getPersonProfile = createAction({
   audience: 'both',
   classification: 'READ',
   outputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       "Retrieve a full structured person profile from a known professional-network, Twitter/X, or Facebook URL (supply exactly one); read-only and safe to retry. Use when you already have the profile URL. If you only have a name and company, call Look Up Person first to resolve the URL. Optional enrichments (contact numbers, personal emails, social IDs, Live Fetch) add credits.",
     idempotent: true,

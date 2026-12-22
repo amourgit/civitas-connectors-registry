@@ -14,7 +14,7 @@ export const amazonS3ListFilesAi = createAction({
 		'Lists files in the connected bucket, optionally under a folder, one page at a time.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists files (object keys) in the connected S3 bucket, optionally under a folder prefix, in key order, one page at a time; pass the returned nextContinuationToken to get the next page. Set "List Folders Separately" to see only the immediate files and subfolders of a prefix instead of every nested file. Use it to find the exact key that the read, copy, move, tag and delete actions need.',
 		idempotent: true,

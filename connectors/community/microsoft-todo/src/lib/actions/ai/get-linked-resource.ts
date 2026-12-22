@@ -14,7 +14,7 @@ export const microsoftTodoGetLinkedResourceAction = createAction({
   description: 'Get one linked resource of a task.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read one linked resource of a Microsoft To Do task (app name, title, URL, external ID). Get the linked resource ID from List Linked Resources. Read-only.',
     idempotent: true,

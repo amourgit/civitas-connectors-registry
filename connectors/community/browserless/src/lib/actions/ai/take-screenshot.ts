@@ -12,7 +12,7 @@ export const takeScreenshot = createAction({
     displayName: 'Take Screenshot (File Only)',
     description: 'Screenshot a web page or HTML and return only the stored image file.',
     audience: 'ai',
-    aiMetadata: {
+    usageHints: {
         description:
             'Renders a URL or raw HTML in a headless browser and stores a PNG, JPEG or WebP screenshot, returning only the file link plus name, size and MIME type (no base64 in the output). Use when you need an image of a page; to read page text use Smart Scrape. Give exactly one of url or html. Each call renders again and stores a new file.',
         idempotent: false,

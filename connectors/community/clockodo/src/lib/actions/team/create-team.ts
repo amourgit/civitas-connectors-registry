@@ -12,7 +12,7 @@ export default createAction({
   description: 'Creates a team in Clockodo',
   audience: 'both',
   outputSchema: clockodoOutputSchemas.team,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Clockodo team with the given name and optional leader user id and returns it with its numeric id. Not idempotent: each call adds another team even with the same name, so check Get Teams first. Requires a Clockodo plan with teams and an owner/admin API user.',
     idempotent: false,

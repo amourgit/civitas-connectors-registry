@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   MarkdownVariant,
   Property,
@@ -29,7 +29,7 @@ export const tidycalbookingcancelled = createTrigger({
   classification: 'READ',
   displayName: 'Booking Canceled',
   description: 'Triggers when a booking is canceled',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an existing TidyCal booking is canceled. The event represents the canceled appointment, including its id, booking type, start/end times, timezone, meeting URL, intake question answers, the cancellation timestamp, and the associated contact. Use this to react to cancellations, such as notifying the host, freeing resources, or updating downstream records.',
   },
   props,
@@ -70,7 +70,7 @@ export const tidycalbookingcancelled = createTrigger({
 });
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof tidyCalAuth>,
+  CredentialValueForAuthProperty<typeof tidyCalAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.TIMEBASED,

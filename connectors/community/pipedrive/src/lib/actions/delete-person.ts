@@ -12,7 +12,7 @@ export const deletePersonAction = createAction({
 	displayName: 'Delete Person',
 	description: 'Deletes a person.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes one person (contact) by numeric ID. The person is soft-deleted; Pipedrive purges it after 30 days and it cannot be restored via this piece. Not safe to retry blindly.',
 		idempotent: false,

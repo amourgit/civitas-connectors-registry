@@ -13,7 +13,7 @@ export const mauticGetFormAction = createAction({
 	description: 'Gets one Mautic form by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a single form by its numeric id, with its fields and submit actions.',
 		idempotent: true,
 	},

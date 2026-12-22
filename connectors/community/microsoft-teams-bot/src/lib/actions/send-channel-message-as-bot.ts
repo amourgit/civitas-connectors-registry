@@ -9,7 +9,7 @@ export const sendChannelMessageAsBotAction = createAction({
   displayName: 'Send Channel Message as Bot',
   description: 'Sends a message to a channel from the Activepieces Bot. The bot must be installed in the team first.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Sends a message to a Teams channel as the Activepieces Bot, instead of as the connected user. Requires the bot to already be installed in the target team (via the Teams app store or a sideloaded package). Each call posts a new message, so retries duplicate.',
     idempotent: false,
   },

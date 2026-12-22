@@ -15,7 +15,7 @@ export const getChat = createAction({
   description: 'Gets one chat by its ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one chat the signed-in user is in by its chat ID (from List Chats), with its topic, type, timestamps and web URL. Optionally include its members or a preview of its last message in the same call.',
     idempotent: true,

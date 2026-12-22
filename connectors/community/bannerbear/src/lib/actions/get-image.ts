@@ -11,7 +11,7 @@ export const getImageAction = createAction({
   displayName: 'Get Image',
   description: 'Get an image and its status by ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch one Bannerbear image by its ID to read its status and file URLs. Use after a create action returned status "pending". Read-only and safe to retry.',
     idempotent: true,

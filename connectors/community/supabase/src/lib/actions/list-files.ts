@@ -9,7 +9,7 @@ export const listFiles = createAction({
     displayName: 'List Files in Bucket',
     description: 'Lists files and folders inside a Storage bucket, optionally under a specific folder path.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description: "Lists files and folders inside a Storage bucket, optionally scoped to a folder path. Use to discover what's already stored before downloading, deleting, or generating a link for a file. Read-only and idempotent.",
         idempotent: true,
     },

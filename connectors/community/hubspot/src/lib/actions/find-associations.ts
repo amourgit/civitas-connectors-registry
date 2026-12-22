@@ -12,7 +12,7 @@ export const findAssociationsAction = createAction({
 	displayName: 'Find Associations',
 	description: 'Lists the records of one type linked to a record.',
 	audience: 'both',
-	aiMetadata: { description: 'Lists all associations from one CRM object to objects of another type (e.g. a company to its contacts or deals), paging through every result. Use to discover what records are linked to a known object given its ID and the from/to object types. Read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'Lists all associations from one CRM object to objects of another type (e.g. a company to its contacts or deals), paging through every result. Use to discover what records are linked to a known object given its ID and the from/to object types. Read-only and idempotent.', idempotent: true },
 	outputSchema: findAssociationsOutputSchema,
 	propertyGroups: [
 		{

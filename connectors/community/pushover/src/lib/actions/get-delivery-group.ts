@@ -11,7 +11,7 @@ export const getDeliveryGroup = createAction({
   displayName: 'Get Delivery Group',
   description: 'Read the name and members of one Pushover delivery group',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read one delivery group: its name and every member, including each member device, memo and whether the member is currently disabled. Use it to check membership before adding, removing, disabling or enabling a user. Resolve the group key with List Delivery Groups first. Safe to retry.',
     idempotent: true,

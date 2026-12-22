@@ -12,7 +12,7 @@ export const odooNameSearch = createAction({
   displayName: 'Find ID by Name',
   description: 'Find record IDs by name, like typing in an Odoo selection field.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Resolves a name to record IDs the way Odoo selection fields do (name_search), for example a customer, product, stage, user, country or tag name to the ID needed in create or update values. Returns id and name pairs, best matches first; has_more is true when more records match than the limit, so narrow the name or raise the limit. Read-only and idempotent.',
     idempotent: true,

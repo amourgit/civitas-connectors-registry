@@ -1,5 +1,5 @@
 
-import { createPiece, PieceAuth } from "@civitas/connector-sdk";
+import { createConnector, ConnectorAuth } from "@civitas/connector-sdk";
 import { createConversationWithSingleAgent } from "./lib/actions/create-conversation-with-single-agent";
 import { sendMessageToExistingConversation } from "./lib/actions/send-message-to-existing-conversation";
 import { findMessage } from "./lib/actions/find-message";
@@ -8,14 +8,13 @@ import { findConversation } from "./lib/actions/find-conversation";
 import { newAgent } from "./lib/triggers/new-agent";
 import { newConversation } from "./lib/triggers/new-conversation";
 import { AgentXAuth } from "./lib/common/auth";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 
-export const agentx = createPiece({
+export const agentx = createConnector({
   displayName: "AgentX",
   auth: AgentXAuth,
-  minimumSupportedRelease: '0.88.2',
-  categories:[PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories:[ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   logoUrl: "https://cdn.activepieces.com/pieces/agentx.png",
   authors: ['Niket2035','sanket-a11y','Talaljaber'],
   actions: [createConversationWithSingleAgent, sendMessageToExistingConversation, findMessage, searchAgents,findConversation],

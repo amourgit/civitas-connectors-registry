@@ -9,7 +9,7 @@ export const validateEmail = createAction({
   displayName: 'Validate Email',
   description: 'Check if an email address is valid and safe to send to.',
   audience: 'both',
-  aiMetadata: { description: 'Validates a single email address through ZeroBounce, returning its deliverability status (e.g. valid, invalid, catch-all, abuse) plus related quality signals. Use to verify an address before sending or storing it. Optionally caches the result in the project store so repeat lookups of the same address skip the API call; this is a read-only check that is safe to repeat.', idempotent: true },
+  usageHints: { description: 'Validates a single email address through ZeroBounce, returning its deliverability status (e.g. valid, invalid, catch-all, abuse) plus related quality signals. Use to verify an address before sending or storing it. Optionally caches the result in the project store so repeat lookups of the same address skip the API call; this is a read-only check that is safe to repeat.', idempotent: true },
   props: {
     email: Property.ShortText({
       displayName: 'Email',
@@ -27,7 +27,7 @@ export const validateEmail = createAction({
   async run({ store, propsValue, auth }) {
     const key = `_zerobounce_${propsValue.email}`;
     if (propsValue.cacheResponse) {
-      const cachedResponse = await store.get(key, StoreScope.PROJECT);
+      const cachedResponse = await store.get(key, StoreScope.SHARED);
       if (!isNil(cachedResponse)) {
         return cachedResponse
       }
@@ -38,7 +38,7 @@ export const validateEmail = createAction({
       queryParams: { email: propsValue.email, api_key: auth.secret_text },
     });
     if (propsValue.cacheResponse && isNil(res.body['error'])) {
-      await store.put(key, res.body, StoreScope.PROJECT);
+      await store.put(key, res.body, StoreScope.SHARED);
     }
     return res.body;
   },

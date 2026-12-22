@@ -15,7 +15,7 @@ export const countDocumentsAction = createAction({
   description: 'Count the documents in a collection that match a filter.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the exact number of documents in a collection that match a filter, without returning the documents. Pick it over Find Documents when only the number matters. The collection comes from List Collections.',
     idempotent: true,
   },

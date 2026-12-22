@@ -12,7 +12,7 @@ export const listAssistantsAction = createAction({
 	description: 'Lists the assistants in the workspace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the assistants in the workspace, optionally only one type. Each `details` field is a JSON string with the name, model and instructions. Returns the assistant ids that Get, Update and Delete Assistant take.',
 		idempotent: true,

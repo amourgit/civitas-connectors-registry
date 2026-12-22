@@ -13,7 +13,7 @@ export const getUserContactAction = createAction({
   description: 'Gets the contact profile of one Podio user by user id.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the contact profile (name, mail, phone, title and the other profile fields) of one Podio user by user id, not profile id. The user id comes from List Space Memberships, Get Organization Members or Get User Status.',
     idempotent: true,

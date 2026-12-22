@@ -11,7 +11,7 @@ export const pictureTextRecognitionAction = createAction({
     displayName: 'Picture Text Recognition',
     description: 'Read the text shown in an image (OCR).',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Run optical character recognition on an image reachable by a public URL and return every line of text found, both as a list and joined into one text with line breaks. The image must be a publicly accessible link; files from earlier steps are not accepted by this endpoint. Nothing is stored; safe to retry.',
         idempotent: true,

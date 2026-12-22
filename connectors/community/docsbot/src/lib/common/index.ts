@@ -1,5 +1,5 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import * as properties from './properties';
 import * as schemas from './schemas';
 import {
@@ -15,7 +15,7 @@ import {
   uploadToCloudStorageParams,
 } from './types';
 
-export const docsbotAuth = PieceAuth.SecretText({
+export const docsbotAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: 'The API key for authenticating with DocsBot.',

@@ -12,7 +12,7 @@ export const getUpdatedRecordIds = createAction({
 	displayName: 'Get Updated Record IDs',
 	description: 'List ids of records of one object changed in a time window.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the ids of records of one Salesforce object that were created or updated between a start and end time, plus the latest time covered. Use it for incremental sync; to fetch the records afterwards use Get Records Batch, and to filter on other criteria use Run SOQL Query. The window must fall within the last 30 days; times are UTC at minute precision. Read-only; safe to retry.',
 		idempotent: true,

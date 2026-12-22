@@ -11,7 +11,7 @@ export const githubCreateCommentOnAIssue = createAction({
   displayName: 'Create Comment on Issue',
   description: 'Adds a comment to an issue or pull request.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a comment on an issue (or pull request, which shares the issue number space) in a repository. Use to add a reply or note to an existing issue/PR identified by its number. Not idempotent: each call appends a new comment.',
     idempotent: false,

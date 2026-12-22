@@ -12,7 +12,7 @@ export const calcomCancelBooking = createAction({
   description: 'Cancel an active Cal.com booking by its uid.',
   audience: 'ai',
   outputSchema: bookingActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Cancels an active booking by uid, notifying the attendee. Get the uid from List Bookings or Get Booking. Not idempotent: a repeat call on an already-cancelled booking errors.',
     idempotent: false,

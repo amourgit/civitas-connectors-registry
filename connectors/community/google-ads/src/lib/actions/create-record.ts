@@ -14,7 +14,7 @@ export const createRecord = createAction({
   displayName: 'Create Record',
   description: 'Create a campaign, ad group, ad, keyword or audience list',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create one Google Ads campaign, ad group, ad, keyword or audience list from a JSON body in the REST API shape (camelCase, enums as strings, money in micros). Use Update record to change an existing one. Set Validate Only to dry-run. Each call creates a new record, so retries duplicate.',
     idempotent: false,

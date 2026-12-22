@@ -13,7 +13,7 @@ export const reopenCreditNoteAction = createAction({
 	description: 'Converts a voided credit note back to open.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Turns a voided credit note back to Open so its credit can be applied or refunded again. Use List Credit Notes to find the ID. Only works on void credit notes.',
 		idempotent: true,

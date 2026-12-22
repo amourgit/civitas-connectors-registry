@@ -15,7 +15,7 @@ export const listTemplatesAction = createAction({
   description: 'Lists the templates in a mailbox.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the templates of one Parseur mailbox with their ID, name, engine, status (DRAFT or PROD) and document count. Templates are made in the Parseur app; use this to get a template ID for Get, Copy or Delete Template.',
     idempotent: true,

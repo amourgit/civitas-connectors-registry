@@ -13,7 +13,7 @@ export const getCampaignAction = createAction({
   description: 'Get one SendFox campaign',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one campaign by ID with its title, subject, preview text, HTML, sender and scheduled and sent times. Campaign IDs come from List Campaigns.',
     idempotent: true,

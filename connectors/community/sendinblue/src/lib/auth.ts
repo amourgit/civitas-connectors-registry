@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const sendinblueAuth = PieceAuth.SecretText({
+export const sendinblueAuth = ConnectorAuth.SecretText({
 	displayName: 'API Key',
 	description: `To get your API key:
 1. Log in to Brevo.

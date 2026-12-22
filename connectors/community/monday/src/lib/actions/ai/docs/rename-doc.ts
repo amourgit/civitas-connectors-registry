@@ -12,7 +12,7 @@ export const renameDocAction = createAction({
   displayName: 'Rename Doc',
   description: 'Changes the name of a monday doc.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Rename an existing monday.com doc by its internal doc ID. Only changes the title, never the content. Safe to retry: re-applying the same name leaves the doc unchanged.',
     idempotent: true,

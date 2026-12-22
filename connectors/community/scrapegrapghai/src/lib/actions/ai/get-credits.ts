@@ -12,7 +12,7 @@ export const getCreditsAction = createAction({
 	description: 'Gets the remaining credit balance, plan and job quotas.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns remaining and used credits, the plan name, and crawl and monitor job slots used vs the plan limit. Free to call; use it before a large batch. Takes no inputs.',
 		idempotent: true,

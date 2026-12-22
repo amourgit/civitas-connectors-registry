@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { blueskyAuth } from './lib/common/auth';
 import { blueskyClient } from './lib/common/client';
@@ -48,14 +48,13 @@ import { newPost } from './lib/triggers/new-post';
 import { newNotification } from './lib/triggers/new-notification';
 import { newMention } from './lib/triggers/new-mention';
 
-export const bluesky = createPiece({
+export const bluesky = createConnector({
   displayName: 'Bluesky',
   description: 'Decentralized social network built on the AT Protocol.',
   auth: blueskyAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/bluesky.png',
   authors: ['Sanket6652'],
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   actions: [
     createPost,
     likePost,

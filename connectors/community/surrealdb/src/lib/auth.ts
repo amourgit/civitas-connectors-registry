@@ -1,9 +1,9 @@
 import { HttpError } from '@civitas/connector-common';
-import { AppConnectionType, PieceAuth, Property } from '@civitas/connector-sdk';
+import { CredentialType, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { surrealdbApi } from './common/api';
 import { surrealdbUtils } from './common/utils';
 
-export const surrealdbAuth = PieceAuth.CustomAuth({
+export const surrealdbAuth = ConnectorAuth.CustomAuth({
   props: {
     url: Property.ShortText({
       displayName: 'Connection URL',
@@ -39,7 +39,7 @@ export const surrealdbAuth = PieceAuth.CustomAuth({
   validate: async ({ auth }) => {
     try {
       const statements = await surrealdbApi.query({
-        auth: { type: AppConnectionType.CUSTOM_AUTH, props: auth },
+        auth: { type: CredentialType.CUSTOM_AUTH, props: auth },
         sql: 'INFO for db',
       });
       surrealdbUtils.lastStatementResult({ statements });

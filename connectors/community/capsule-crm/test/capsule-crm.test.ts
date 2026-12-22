@@ -194,7 +194,6 @@ describe('capsule-crm piece metadata', () => {
     }
     expect(actions.filter((action) => action.audience === 'ai')).toHaveLength(21);
     expect(actions.filter((action) => action.audience === 'both')).toHaveLength(0);
-    expect(capsuleCrm.minimumSupportedRelease).toBe('0.86.4');
   });
 });
 

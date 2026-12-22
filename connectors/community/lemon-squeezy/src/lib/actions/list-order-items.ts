@@ -11,7 +11,7 @@ export const listOrderItems = createAction({
   description: 'List order items, filtered by order, product or variant.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Lemon Squeezy order items (the product and variant lines of orders), optionally filtered by order ID, product ID or variant ID, with page-based pagination. Read-only and idempotent.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const shopifyAiDeactivateInventoryAtLocation = createAction({
   displayName: 'Stop Stocking Item at Location',
   description: 'Stop tracking an inventory item at a location.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Stops stocking one inventory item at one location: looks up the item\'s inventory level at that location, then removes it, discarding the quantities recorded there. An item must stay stocked at one location at least, and Shopify can refuse for other reasons, for example stock still committed to orders; the refusal reason is returned and nothing is changed. Re-stock with activate_inventory_at_location. A repeat call fails because the level is gone.',
     idempotent: false,

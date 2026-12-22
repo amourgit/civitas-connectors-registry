@@ -61,12 +61,12 @@ afterEach(() => {
 });
 
 describe('group D metadata', () => {
-  it('all are ai actions with outputSchema, aiMetadata and unique names', () => {
+  it('all are ai actions with outputSchema, usageHints and unique names', () => {
     const names = new Set<string>();
     for (const a of all) {
       expect(a.audience, a.name).toBe('ai');
       expect(a.outputSchema, a.name).toBeDefined();
-      expect(a.aiMetadata?.description, a.name).toBeTruthy();
+      expect(a.usageHints?.description, a.name).toBeTruthy();
       expect(names.has(a.name)).toBe(false);
       names.add(a.name);
     }

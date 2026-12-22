@@ -13,7 +13,7 @@ export const canvaExportDesignAi = createAction({
   audience: 'ai',
   classification: 'READ',
   outputSchema: canvaOutputSchemas.job,
-  aiMetadata: {
+  usageHints: {
     description:
       'Exports a Canva design to pdf, jpg, png, gif, pptx or mp4. Starts an export job and waits up to about 25 seconds. If status is success, urls holds one download link per page (valid 24 hours). If status is still in_progress, call canva_get_export_job with job_id. Fails when Canva reports the job failed (for example license_required for premium elements; retry with exportQuality regular). Call canva_get_export_formats first if unsure which formats a design supports. Each call starts a new job.',
     idempotent: false,

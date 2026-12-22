@@ -10,7 +10,7 @@ export const resolveAudienceAi = createAction({
   displayName: 'Resolve Audience',
   description: 'Find an audience ID from its name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Turns an audience (list) name into its list_id. Exact name matches (case-insensitive) win over partial matches. Returns found:false (not an error) when nothing matches; ambiguous:true with the other candidates when several match, in which case ask the user or use List Audiences. Read-only.',
     idempotent: true,
   },

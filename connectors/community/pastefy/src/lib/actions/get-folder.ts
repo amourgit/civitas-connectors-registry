@@ -11,7 +11,7 @@ export default createAction({
   displayName: 'Get Folder',
   description: 'Retrieves a folder with its subfolders and pastes.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Gets one folder picked from a dropdown, with its pastes and subfolders (each with their own pastes and subfolders) unless Include Contents is off; then only the direct subfolders (ID, name) are listed and pastes is empty. Read-only and idempotent. Needs an API key in the Pastefy connection.',
     idempotent: true,
   },

@@ -105,8 +105,8 @@ function memoryStore() {
   };
 }
 
-function hookContext({ store, isRepublish, propsValue }: { store: TriggerStore; isRepublish?: boolean; propsValue?: typeof baseProps }) {
-  return driveTestContext.triggerContext({ trigger, propsValue: propsValue ?? baseProps, store, isRepublish });
+function hookContext({ store, isResubscribe, propsValue }: { store: TriggerStore; isResubscribe?: boolean; propsValue?: typeof baseProps }) {
+  return driveTestContext.triggerContext({ trigger, propsValue: propsValue ?? baseProps, store, isResubscribe });
 }
 
 const ids = (events: unknown[]) => driveTestContext.driveEvents(events).map((event) => event.id);
@@ -142,8 +142,8 @@ describe('New File behaviour', () => {
     addItem({ id: 'new-3' });
     expect(ids(await trigger.run(hookContext({ store }))).sort()).toEqual(['new-1', 'new-2', 'new-3']);
     expect(await trigger.run(hookContext({ store }))).toEqual([]);
-    await trigger.onDisable(hookContext({ store, isRepublish: true }));
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onDisable(hookContext({ store, isResubscribe: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
     expect(await trigger.run(hookContext({ store }))).toEqual([]);
     addItem({ id: 'new-4' });
     expect(ids(await trigger.run(hookContext({ store })))).toEqual(['new-4']);

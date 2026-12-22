@@ -18,7 +18,7 @@ export const airtableUploadFileToColumnAction = createAction({
   description: 'Uploads a file to an attachment field of a record.',
   audience: 'human',
   outputSchema: uploadFileToColumnActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a file (given as a public URL or base64) into a multiple-attachments column on an existing record, identified by base, table, record ID and the attachment column. Use to attach files to a record. The file content type is required; each call adds an attachment, so it is not idempotent.',
     idempotent: false,

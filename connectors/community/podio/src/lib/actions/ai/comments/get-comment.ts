@@ -12,7 +12,7 @@ export const getCommentAction = createAction({
   description: 'Gets one comment by its id.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Podio comment with its text, author, files, embed and the object it is on. The comment id comes from List Comments or Create Comment.',
     idempotent: true,

@@ -2,7 +2,7 @@ import {
   createTrigger,
   TriggerStrategy,
   Property,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   StaticPropsValue,
 } from '@civitas/connector-sdk';
 import { DedupeStrategy, HttpMethod, Polling, pollingHelper } from '@civitas/connector-common';
@@ -22,7 +22,7 @@ const props = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof posthogAuth>,
+  CredentialValueForAuthProperty<typeof posthogAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -64,7 +64,7 @@ export const posthogNewEvent = createTrigger({
   classification: 'READ',
   displayName: 'New Event',
   description: 'Triggers when a new event is captured in PostHog',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new analytics event is captured in the connected PostHog project; polls for recently captured events and emits each one. Optionally filter to a single event name, or leave it empty to fire on every event type.',
   },
   type: TriggerStrategy.POLLING,

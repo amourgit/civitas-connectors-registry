@@ -13,7 +13,7 @@ export const getFlowContextAction = createAction({
   description: 'Gets the attributes available as variables on a flow.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the attributes (type and label, keyed by attribute id) that an existing Podio flow can use as variables in its effects. The flow id comes from List Flows.',
     idempotent: true,

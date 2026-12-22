@@ -11,7 +11,7 @@ export const searchAndRecolor = createAction({
   displayName: 'Search and Recolor',
   description: 'Change the color of an object in an image by describing it, no mask needed (5 credits).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds the object named in Select Prompt and recolors it as the English Prompt describes, keeping its shape; costs 5 credits. To swap the object for something else use Search and Replace. Each call is charged.',
     idempotent: false,

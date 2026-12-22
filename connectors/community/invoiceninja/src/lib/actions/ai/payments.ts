@@ -12,7 +12,7 @@ export const getPayment = createAction({
   displayName: 'Get Payment',
   description: 'Get one payment by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Invoice Ninja payment by ID with amount, refunded amount and the invoices it is applied to. Read-only.',
     idempotent: true,
   },
@@ -30,7 +30,7 @@ export const listPayments = createAction({
   displayName: 'List Payments',
   description: 'List payments, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Invoice Ninja payments, optionally for one client and by free-text search (number, reference). Returns {items, page, perPage, total, hasMore}. Read-only.',
     idempotent: true,
   },
@@ -65,7 +65,7 @@ export const createPayment = createAction({
   displayName: 'Create Payment',
   description: 'Record a manual payment from a client, optionally applied to an invoice.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Records a manual payment for client_id in Invoice Ninja. With invoice_id the whole amount is applied to that invoice (it must not exceed the invoice balance); without it the amount becomes unapplied client credit. date is YYYY-MM-DD (default today). Not idempotent: each call records another payment.',
     idempotent: false,
   },
@@ -103,7 +103,7 @@ export const refundPayment = createAction({
   displayName: 'Refund Payment',
   description: 'Record a refund of a payment in Invoice Ninja (no money is moved at a payment gateway).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Records a refund on an Invoice Ninja payment: amount (default: everything not yet refunded) is taken back from the invoices the payment was applied to, oldest allocation first, and their balances reopen. If part of the payment is unapplied credit, refund the invoice part first; the call fails with the amounts to use, and a second call refunds the credit. It never refunds through a payment gateway and sends no email. Not idempotent: each call refunds again until nothing is left.',
     idempotent: false,
   },
@@ -149,7 +149,7 @@ export const deletePayment = createAction({
   displayName: 'Delete Payment',
   description: 'Delete a payment (reopens the invoices it paid).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Deletes an Invoice Ninja payment by ID (soft delete); invoices it paid get their balance back. Use Refund Payment to record money returned instead. Ask the user before calling.',
     idempotent: false,
   },

@@ -1,10 +1,10 @@
-import { AppConnectionType, createMockActionContext, Store } from '@civitas/connector-sdk';
+import { CredentialType, createMockActionContext, Store } from '@civitas/connector-sdk';
 import { vi } from 'vitest';
 
 export const BASE = 'https://pod01.withmoxie.com/api/public';
 export const API_KEY = 'test-api-key';
 export const AUTH = {
-  type: AppConnectionType.CUSTOM_AUTH,
+  type: CredentialType.CUSTOM_AUTH,
   props: { baseUrl: BASE, apiKey: API_KEY },
 };
 export const WEBHOOK_URL = 'https://ap.example.com/api/v1/webhooks/flow123';

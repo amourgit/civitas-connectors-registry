@@ -13,7 +13,7 @@ export const refreshDocumentStoreAction = createAction({
 	description: 'Re-processes and re-upserts every document in a document store.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Re-runs every loader of a document store and upserts the result into its vector store, e.g. after the source content changed. Returns one upsert result per loader.',
 		idempotent: false,

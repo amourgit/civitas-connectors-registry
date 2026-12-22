@@ -10,7 +10,7 @@ export const shopifyAiDeleteAnalyticsAnnotation = createAction({
   displayName: 'Delete Analytics Annotation',
   description: 'Remove an analytics annotation this app created.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one analytics annotation, so its marker disappears from the store\'s analytics charts. Pass the id returned by create_analytics_annotation (there is no action to list annotations). Only annotations this app created can be deleted; any other id fails with NOT_FOUND. Deleting frees a slot when create_analytics_annotation answered LIMIT_REACHED. There is no undo: recreating it gives a new id. Confirm with the user first. A repeat call fails with NOT_FOUND because it is gone. Needs the write_analytics_annotations access scope.',
     idempotent: false,

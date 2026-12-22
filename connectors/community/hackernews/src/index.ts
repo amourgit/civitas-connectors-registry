@@ -1,17 +1,16 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
 
 import { hackernewsAiActions } from './lib/actions/ai';
 import { fetchTopStoriesAction } from './lib/actions/fetch-top-stories';
 import { hackernewsClient } from './lib/common/client';
 
-export const hackernews = createPiece({
+export const hackernews = createConnector({
 	displayName: 'Hacker News',
 	description: 'A social news website',
 
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/hackernews.png',
-	auth: PieceAuth.None(),
+	auth: ConnectorAuth.None(),
 	categories: [],
 	authors: ['kishanprmr', 'AbdulTheActivePiecer', 'khaledmashaly', 'abuaboud'],
 	actions: [

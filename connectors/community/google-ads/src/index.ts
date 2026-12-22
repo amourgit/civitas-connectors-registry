@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 
 import { addCustomerMatchData } from './lib/actions/add-customer-match-data';
 import { createRecord } from './lib/actions/create-record';
@@ -13,13 +13,12 @@ import { googleAdsClient } from './lib/common/client';
 import { googleAdsUtils } from './lib/common/utils';
 import { newRecord } from './lib/triggers/new-record';
 
-export const googleAds = createPiece({
+export const googleAds = createConnector({
   displayName: 'Google Ads',
   description: 'Manage campaigns, ad groups, ads, keywords, audiences and performance reports in Google Ads.',
   auth: googleAdsAuth,
-  minimumSupportedRelease: '0.88.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/google-ads.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ['fabio-kozlowski'],
   actions: [
     createRecord,

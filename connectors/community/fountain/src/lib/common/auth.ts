@@ -1,8 +1,8 @@
 import { fountainAuth } from '../auth';
 import { API_BASE_URL_DEFAULT } from '../auth';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
-export function getBaseUrl(auth: AppConnectionValueForAuthProperty<typeof fountainAuth>): string {
+export function getBaseUrl(auth: CredentialValueForAuthProperty<typeof fountainAuth>): string {
   const baseUrl = auth.props.baseUrl
   if (baseUrl) {
     let url = baseUrl;
@@ -14,7 +14,7 @@ export function getBaseUrl(auth: AppConnectionValueForAuthProperty<typeof founta
   return API_BASE_URL_DEFAULT;
 }
 
-export function getApiUrl(auth: AppConnectionValueForAuthProperty<typeof fountainAuth>, endpoint: string): string {
+export function getApiUrl(auth: CredentialValueForAuthProperty<typeof fountainAuth>, endpoint: string): string {
   const baseUrl = getBaseUrl(auth);
   if (baseUrl.includes('/api/v2') || baseUrl.endsWith('/v2')) {
     const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
@@ -24,7 +24,7 @@ export function getApiUrl(auth: AppConnectionValueForAuthProperty<typeof fountai
   return `${baseUrl}/v2${cleanEndpoint}`;
 }
 
-export function getAuthHeaders(auth: AppConnectionValueForAuthProperty<typeof fountainAuth>) {
+export function getAuthHeaders(auth: CredentialValueForAuthProperty<typeof fountainAuth>) {
   const apiKey = auth.props.apiKey
   return {
     'Authorization': `Bearer ${apiKey}`,

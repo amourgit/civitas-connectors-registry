@@ -12,7 +12,7 @@ export const createContactAction = createAction({
   displayName: 'Create CRM Contact',
   description: 'Creates a new contact in CRM.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new person-type CRM account (a contact) in Flowlu, requiring at least a first name. Use to add an individual to the CRM; for companies use Create CRM Account (Organization) instead. Not idempotent — each call creates a new contact record. For agents use flowlu_account_create.',
     idempotent: false,

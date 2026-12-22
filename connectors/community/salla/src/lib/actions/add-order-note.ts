@@ -11,7 +11,7 @@ export const addOrderNoteAction = createAction({
   displayName: 'Add Order Note',
   description: 'Adds a note to the order history without changing its status.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a text note to the history of one Salla order, identified by its internal order ID (2116149737), without changing the status. To change the status and leave a note in one step, use Update Order Status instead. Each call adds a new note, so a retry writes a duplicate.',
     idempotent: false,

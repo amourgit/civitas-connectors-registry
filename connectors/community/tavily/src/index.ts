@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { searchAction } from './lib/actions/search';
 import { extractAction } from './lib/actions/extract';
 import { crawlWebsiteAction } from './lib/actions/ai/crawl-website';
@@ -10,12 +10,11 @@ import { getResearchTaskAction } from './lib/actions/ai/get-research-task';
 import { getUsageAction } from './lib/actions/ai/get-usage';
 import { tavilyAuth } from './lib/auth';
 
-export const tavily = createPiece({
+export const tavily = createConnector({
 	displayName: 'Tavily',
 	description: 'Search engine tailored for AI agents.',
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/tavily.jpg',
-	categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+	categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
 	authors: ['OsamaHaikal'],
 	auth: tavilyAuth,
 	actions: [

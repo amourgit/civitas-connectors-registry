@@ -1,4 +1,4 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { newQueueItem } from '../src/lib/triggers/new-queue-item';
 import { newSentItem } from '../src/lib/triggers/new-sent-item';
@@ -15,7 +15,7 @@ vi.mock('@civitas/connector-common', async (importOriginal) => {
   };
 });
 
-const AUTH = { type: AppConnectionType.SECRET_TEXT, secret_text: 'key' };
+const AUTH = { type: CredentialType.SECRET_TEXT, secret_text: 'key' };
 const ORG = 'org1';
 
 function memoryStore({ lastPoll }: { lastPoll?: number }) {
@@ -334,16 +334,16 @@ describe('checkpoint upgrade and failure safety', () => {
   it('keeps the existing checkpoint on republish and resets it on a fresh enable', async () => {
     const store = memoryStore({ lastPoll: 1 });
     store.data.set('pollCheckpoint', { epoch: at, ids: ['b0'] });
-    await Reflect.apply(newSentItem.onEnable, undefined, [{ auth: AUTH, propsValue: { organizationId: ORG }, store, isRepublish: true }]);
+    await Reflect.apply(newSentItem.onEnable, undefined, [{ auth: AUTH, propsValue: { organizationId: ORG }, store, isResubscribe: true }]);
     expect(store.data.get('pollCheckpoint')).toEqual({ epoch: at, ids: ['b0'] });
     const before = Date.now();
-    await Reflect.apply(newSentItem.onEnable, undefined, [{ auth: AUTH, propsValue: { organizationId: ORG }, store, isRepublish: false }]);
+    await Reflect.apply(newSentItem.onEnable, undefined, [{ auth: AUTH, propsValue: { organizationId: ORG }, store, isResubscribe: false }]);
     expect(epochOf(store)).toBeGreaterThanOrEqual(before);
   });
 
   it('keeps a legacy lastPoll on republish so an upgraded flow resumes from it', async () => {
     const store = memoryStore({ lastPoll: at });
-    await Reflect.apply(newQueueItem.onEnable, undefined, [{ auth: AUTH, propsValue: { organizationId: ORG }, store, isRepublish: true }]);
+    await Reflect.apply(newQueueItem.onEnable, undefined, [{ auth: AUTH, propsValue: { organizationId: ORG }, store, isResubscribe: true }]);
     expect(store.data.has('pollCheckpoint')).toBe(false);
     expect(store.data.get('lastPoll')).toBe(at);
   });

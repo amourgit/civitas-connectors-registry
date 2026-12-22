@@ -11,7 +11,7 @@ export const resolveBrowserLinkAction = createAction({
 	displayName: 'Resolve Coda Link',
 	description: 'Finds the doc, page, table or row a Coda link points to and returns its IDs.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Turns a Coda / Superhuman Docs URL into the object it points to (doc, page, table, row, column…) with its ID and the doc and table IDs. Use first whenever the user gives a link instead of IDs. Read-only and idempotent.',
 		idempotent: true,
 	},

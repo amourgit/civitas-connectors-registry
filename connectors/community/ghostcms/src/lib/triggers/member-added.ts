@@ -11,7 +11,7 @@ export const memberAdded = createTrigger({
   classification: 'READ',
   displayName: 'Member Added',
   description: 'Triggers when a new member is added',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new member is created in the Ghost publication (member.added), e.g. a new signup or subscriber. Payload carries the new member record.',
   },
   type: TriggerStrategy.WEBHOOK,

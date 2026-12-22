@@ -14,7 +14,7 @@ export const getTagsOnSpaceAction = createAction({
   description: 'Lists the tags used in a workspace with their usage counts.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tags used on the items and statuses of a workspace, with how often each is used: the most used tags, sorted alphabetically. Use Get Objects On Space With Tag to find what carries a tag. The space id comes from List Org Spaces or Get Space.',
     idempotent: true,

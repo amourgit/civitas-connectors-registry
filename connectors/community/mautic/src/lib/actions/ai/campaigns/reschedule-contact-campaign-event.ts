@@ -13,7 +13,7 @@ export const mauticRescheduleContactCampaignEventAction = createAction({
 	description: 'Changes when a Mautic campaign event runs for a contact.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets when a campaign action runs for a contact who is in the campaign, or marks it as already run with Date Triggered. Fails if the event already ran for the contact or is a decision. Setting the same date again changes nothing.',
 		idempotent: true,

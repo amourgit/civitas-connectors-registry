@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createTaskAction } from './lib/actions/create-task';
 import { createTimeEntryAction } from './lib/actions/create-time-entry';
 import { findRunningTimerAction } from './lib/actions/find-running-timer';
@@ -14,10 +14,9 @@ import { newTimerStartedTrigger } from './lib/triggers/new-timer-started';
 import { clockifyAiActions } from './lib/actions/ai';
 import { clockifyAuth } from './lib/auth';
 
-export const clockify = createPiece({
+export const clockify = createConnector({
 	displayName: 'Clockify',
 	auth: clockifyAuth,
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/clockify.png',
 	authors: ['rimjhimyadav', 'kishanprmr', 'Talaljaber'],
 	actions: [

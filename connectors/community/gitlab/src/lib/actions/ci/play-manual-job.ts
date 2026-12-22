@@ -13,7 +13,7 @@ export const playManualJobAction = createAction({
   description: 'Starts a manual CI/CD job.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Starts a GitLab CI/CD job that waits for a manual action (status manual), e.g. a deploy step, optionally with job variables. Only works on manual jobs; a job that already ran fails with a 400 or 403. Find manual jobs with List Pipeline Jobs filtered to manual.',
     idempotent: false,
   },

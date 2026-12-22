@@ -11,7 +11,7 @@ export const zoomGetCurrentUser = createAction({
   description: 'Get the profile of the Zoom user behind this connection.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Returns the profile of the Zoom user behind this connection (ID, email, name, plan type, timezone, personal meeting ID). Use to learn whose account the agent acts on, whether the plan is free or licensed, or the user's timezone before scheduling. Read-only and idempotent.",
     idempotent: true,
   },

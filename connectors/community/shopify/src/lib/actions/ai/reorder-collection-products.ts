@@ -10,7 +10,7 @@ export const shopifyAiReorderCollectionProducts = createAction({
   displayName: 'Start Collection Product Reorder',
   description: 'Start moving products to new positions inside a manually sorted collection (runs in the background).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts moving products to new zero-based positions inside one collection. The collection\'s sort order must be MANUAL (set it with update_collection first). Shopify does the move in the background and returns only a job: poll get_job with job_id until done is true, then read the order with list_collection_products. Starts a new job on every call.',
     idempotent: false,

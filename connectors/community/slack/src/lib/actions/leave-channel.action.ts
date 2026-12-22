@@ -10,7 +10,7 @@ export const leaveChannelAction = createAction({
   displayName: 'Leave Channel',
   description: 'Leaves a channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Leave a channel so the bot is no longer a member, the counterpart to Join Channel. Idempotent: leaving a channel the bot is not in succeeds without changing anything. After leaving, the bot can no longer read or post in the channel until it rejoins.',
     idempotent: true,

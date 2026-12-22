@@ -4,8 +4,8 @@ import {
   HttpMethod,
   AuthenticationType,
 } from '@civitas/connector-common';
-import { PieceAuth, Property, createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property, createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { tryCatch } from '@civitas/connector-sdk';
 import { sendEmail } from './lib/actions/send-email';
 import { validateEmail } from './lib/actions/validate-email';
@@ -24,7 +24,7 @@ import { newOpenEvent } from './lib/triggers/new-open-event';
 import { newClickEvent } from './lib/triggers/new-click-event';
 import { newUnsubscribeEvent } from './lib/triggers/new-unsubscribe-event';
 
-export const mailgunAuth = PieceAuth.CustomAuth({
+export const mailgunAuth = ConnectorAuth.CustomAuth({
   displayName: 'Mailgun Connection',
   required: true,
   description: `To get your API key:
@@ -32,7 +32,7 @@ export const mailgunAuth = PieceAuth.CustomAuth({
 2. Go to **Settings > API Security**
 3. Copy your **Private API Key** (starts with \`key-\`)`,
   props: {
-    api_key: PieceAuth.SecretText({
+    api_key: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Your Mailgun private API key (starts with `key-`)',
       required: true,
@@ -78,13 +78,12 @@ export const mailgunAuth = PieceAuth.CustomAuth({
   },
 });
 
-export const mailgun = createPiece({
+export const mailgun = createConnector({
   displayName: 'Mailgun',
   description:
     'Email delivery service for sending, receiving, and tracking emails',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/mailgun.png',
-  categories: [PieceCategory.MARKETING, PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.MARKETING, ConnectorCategory.COMMUNICATION],
   auth: mailgunAuth,
   authors: ['bst1n', 'onyedikachi-david'],
   actions: [

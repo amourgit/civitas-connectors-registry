@@ -15,7 +15,7 @@ export const stripeAttachPaymentMethod = createAction({
   displayName: 'Attach Payment Method (Agent)',
   description: 'Attach a PaymentMethod to a customer.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Attaches a PaymentMethod to a customer so it can be charged off-session (e.g. for subscriptions or saved cards). Use after Create Payment Method. Idempotent: re-attaching the same PaymentMethod to the same customer is a no-op.',
     idempotent: true,

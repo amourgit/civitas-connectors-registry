@@ -10,7 +10,7 @@ export const getCustomer = createAction({
   description:
     'Retrieve a selection of customers. Useful for keeping track of customers in a local database.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists PayWhirl customers, returning all customers by default or narrowing the set with an optional keyword filter plus pagination (limit, before/after ID) and sort controls. Use to look up or enumerate customers. Read-only and idempotent.',
     idempotent: true,

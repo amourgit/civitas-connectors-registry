@@ -12,7 +12,7 @@ export const updateContactEmailAction = createAction({
   displayName: "Update Contact's Email Address",
   description: 'Change the email address of a contact in a list.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       "Changes a contact's email address within an EmailOctopus list, locating the contact by its current email. Use to correct or migrate a subscriber's address. Requires the list id, the current email (used to find the record), and the new email. Not idempotent — once changed, the original email no longer resolves to the contact, so a repeated call with the same inputs will not match.",
     idempotent: false,

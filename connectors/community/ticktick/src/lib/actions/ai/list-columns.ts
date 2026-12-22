@@ -12,7 +12,7 @@ export const listColumnsAction = createAction({
 	description: 'Lists the kanban columns of a TickTick project.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists a kanban project\'s columns with their ids and names. Only meaningful for projects with viewMode "kanban". Use to get the columnId for ticktick_update_column. Read-only.',
 		idempotent: true,

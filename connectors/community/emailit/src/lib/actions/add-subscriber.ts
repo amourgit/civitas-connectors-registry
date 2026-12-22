@@ -12,7 +12,7 @@ export const addSubscriberAction = createAction({
   description: 'Add an email address to an audience, creating the contact if needed.',
   audience: 'human',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds an email address to an Emailit audience (creating the contact if it does not exist) with optional first/last name and custom fields, which overwrite the contact\'s values. If the address is already subscribed nothing changes and alreadySubscribed=true is returned; if it had unsubscribed, this resubscribes it, so only use it when the person opted in again. Returns the subscriber (id = sub_…); pass that id or the email to Update Subscriber or Remove Subscriber. Needs a Full Access key.',
     idempotent: true,
@@ -32,7 +32,7 @@ export const addSubscriberByIdAction = createAction({
   description: 'Add an email address to an audience given by ID or name.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds an email address to an Emailit audience (creating the contact if it does not exist) with optional first/last name and custom fields, which overwrite the contact\'s values. If the address is already subscribed nothing changes and alreadySubscribed=true is returned; if it had unsubscribed, this resubscribes it, so only use it when the person opted in again. Returns the subscriber (id = sub_…); pass that id or the email to Update Subscriber or Remove Subscriber. Needs a Full Access key. Get the audience ID from List Audiences first.',
     idempotent: true,

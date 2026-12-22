@@ -15,7 +15,7 @@ export function buildSignatureTrigger(spec: SignatureTriggerSpec) {
     classification: 'READ',
     displayName: spec.displayName,
     description: spec.description,
-    aiMetadata: spec.aiMetadata,
+    usageHints: spec.usageHints,
     type: TriggerStrategy.WEBHOOK,
     props: {
       instructions: Property.MarkDown({
@@ -51,7 +51,7 @@ export type SignatureTriggerSpec = {
   name: string;
   displayName: string;
   description: string;
-  aiMetadata: { description: string };
+  usageHints: { description: string };
   event: string;
   sampleData: unknown;
 };

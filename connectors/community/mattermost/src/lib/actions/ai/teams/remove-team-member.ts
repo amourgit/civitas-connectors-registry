@@ -13,7 +13,7 @@ export const removeTeamMemberAction = createAction({
   description: 'Removes a user from a team.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a user from a team and its channels; pass "me" to leave the team as the connected user. Add Team Member adds them back. Removing someone else needs the remove_user_from_team permission.',
     idempotent: false,

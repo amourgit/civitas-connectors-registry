@@ -15,7 +15,7 @@ export const stripeCreateCreditNote = createAction({
   displayName: 'Create Credit Note (Agent)',
   description: 'Issue a credit note against a finalized invoice.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Issues a credit note against a finalized invoice — a post-payment adjustment (credit, refund, or out-of-band amount). Supply either a total credit_amount or itemized lines (in the smallest currency unit). The invoice must already be finalized. Not idempotent: each call creates a new credit note.',
     idempotent: false,

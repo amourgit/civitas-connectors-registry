@@ -1,11 +1,11 @@
 import {
-  AppConnectionValueForAuthProperty,
-  PieceAuth,
+  CredentialValueForAuthProperty,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { clicdataApiCall } from './client';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 const CLICDATA_SCOPES = [
   'account_read',
@@ -16,7 +16,7 @@ const CLICDATA_SCOPES = [
 ] as const;
 
 export const clicdataAuth = [
-  PieceAuth.OAuth2({
+  ConnectorAuth.OAuth2({
     description: 'Connect your ClicData account using OAuth2. Supports both Authorization Code (user-based) and Client Credentials (server-to-server) flows. Configure your preferred flow in ClicData under Account > API Apps.',
     authUrl: 'https://api.clicdata.com/oauth20/authorize',
     tokenUrl: 'https://api.clicdata.com/oauth20/token',
@@ -29,7 +29,7 @@ export const clicdataAuth = [
           method: HttpMethod.GET,
           path: '/account',
           auth: {
-            type: AppConnectionType.OAUTH2,
+            type: CredentialType.OAUTH2,
             access_token: auth.access_token,
           },
         });
@@ -44,7 +44,7 @@ export const clicdataAuth = [
     getConnectionIdentifier: async ({ auth }) =>
       fetchAccountLabel({ Authorization: `Bearer ${auth.access_token}` }),
   }),
-  PieceAuth.SecretText({
+  ConnectorAuth.SecretText({
     displayName: 'API Key',
     required: true,
     description: 'API key generated in ClicData under Account > API Apps',
@@ -54,7 +54,7 @@ export const clicdataAuth = [
           method: HttpMethod.GET,
           path: '/account',
           auth: {
-            type: AppConnectionType.SECRET_TEXT,
+            type: CredentialType.SECRET_TEXT,
             secret_text: auth,
           },
         });
@@ -69,7 +69,7 @@ export const clicdataAuth = [
     getConnectionIdentifier: async ({ auth }) =>
       fetchAccountLabel({ 'CLICDATA-API-KEY': auth }),
   }),
-  PieceAuth.CustomAuth({
+  ConnectorAuth.CustomAuth({
     displayName: 'Basic Auth',
     description: 'Sign in using your ClicData user credentials (used to build the Basic token).',
     required: true,
@@ -82,7 +82,7 @@ export const clicdataAuth = [
         displayName: 'User Email',
         required: true,
       }),
-      userPassword: PieceAuth.SecretText({
+      userPassword: ConnectorAuth.SecretText({
         displayName: 'User Password',
         required: true,
       }),
@@ -93,7 +93,7 @@ export const clicdataAuth = [
           method: HttpMethod.GET,
           path: '/account',
           auth: {
-            type: AppConnectionType.CUSTOM_AUTH,
+            type: CredentialType.CUSTOM_AUTH,
             props: {
               clientId: auth.clientId,
               userEmail: auth.userEmail,
@@ -114,7 +114,7 @@ export const clicdataAuth = [
   }),
 ];
 
-export type ClicdataAuthValue = AppConnectionValueForAuthProperty<
+export type ClicdataAuthValue = CredentialValueForAuthProperty<
   typeof clicdataAuth
 >;
 

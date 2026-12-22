@@ -20,7 +20,7 @@ export const firefliesCustomApiCall = createAction({
   audience: 'human',
   classification: 'WRITE',
   outputSchema: firefliesOutputSchemas.customApiCall,
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends any request to the Fireflies API at https://api.fireflies.ai with the connection API key, usually POST /graphql with a GraphQL query or mutation the other actions do not cover. Returns the status, headers and body. Can change data depending on the query.',
     idempotent: false,

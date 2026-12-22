@@ -1,6 +1,6 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
-export const mooninvoiceAuth = PieceAuth.CustomAuth({
+export const mooninvoiceAuth = ConnectorAuth.CustomAuth({
   displayName: 'MoonInvoice API Key',
   description: `
 # MoonInvoice Authentication

@@ -14,7 +14,7 @@ export const listDiscussions = createAction({
   displayName: 'List Discussions & PRs',
   description: 'List the discussions and pull requests of a Hub repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the discussions and pull requests of a model, dataset or Space repository, one page per call (page-number pagination with next_page), filterable by kind, status, author and text search. Each entry carries its per-repository number, which Get Discussion or PR needs. Read-only and safe to retry.",
     idempotent: true,

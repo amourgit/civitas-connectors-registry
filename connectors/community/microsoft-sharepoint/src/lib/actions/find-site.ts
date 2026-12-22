@@ -13,7 +13,7 @@ export const findSiteAction = createAction({
   displayName: 'Find Site',
   description: 'Finds SharePoint sites whose name matches a keyword.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Searches SharePoint sites across the tenant by a name keyword and returns matching sites with their IDs, names, and URLs. Use as the entry point to resolve a site ID needed by other SharePoint actions. Read-only and idempotent.',
     idempotent: true,
   },

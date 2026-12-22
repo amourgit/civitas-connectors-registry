@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import {
   createAudienceGroup,
   createContact,
@@ -62,13 +62,12 @@ import {
   transactionSentTrigger,
 } from './lib/triggers';
 
-export const tarvent = createPiece({
+export const tarvent = createConnector({
   displayName: 'Tarvent',
   description: 'Tarvent is an email marketing, automation, and email API platform that allows you to send campaigns, manage contacts, automate your marketing, and more.',
   auth: tarventAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/tarvent.png',
-  categories: [PieceCategory.MARKETING, PieceCategory.FORMS_AND_SURVEYS],
+  categories: [ConnectorCategory.MARKETING, ConnectorCategory.FORMS_AND_SURVEYS],
   authors: ['derekjdev', '206mph', 'OdaiAhmed99'],
   actions: [
     createContact,

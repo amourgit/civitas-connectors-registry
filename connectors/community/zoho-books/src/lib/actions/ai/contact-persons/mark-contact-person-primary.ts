@@ -15,7 +15,7 @@ export const markContactPersonPrimaryAction = createAction({
   description: 'Makes a contact person the primary contact person of its contact.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Makes a contact person the primary contact person of its contact; the previous primary person stays as a regular contact person.',
     idempotent: true,

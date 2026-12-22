@@ -15,7 +15,7 @@ export const shopifyAiGetFulfillmentDetails = createAction({
   displayName: 'Get Fulfillment Details',
   description: 'Get one fulfillment with its tracking, origin address and shipped line items.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one fulfillment (a recorded shipment): status, shipment status (display_status), tracking company, numbers and URLs, dates (in transit, delivered, estimated delivery), location, fulfillment service, origin address and up to 50 shipped line items with quantities (line_items_truncated tells when there are more). Needs the read_orders access scope. Read-only.',
     idempotent: true,

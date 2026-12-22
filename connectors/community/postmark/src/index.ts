@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { getDeliveryStats } from './lib/actions/get-delivery-stats';
 import { getEmailBounces } from './lib/actions/get-bounces';
@@ -8,14 +8,13 @@ import { sendEmail } from './lib/actions/send-email';
 import { sendEmailWithTemplate } from './lib/actions/send-email-with-template';
 import { postmarkAuth } from './lib/auth';
 
-export const postmark = createPiece({
+export const postmark = createConnector({
   displayName: 'Postmark',
   description:
     'Transactional email platform for sending email, templates, and retrieving delivery and bounce insights.',
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/postmark.png',
   authors: ['Harmatta','Angelebeats'],
-  categories: [PieceCategory.COMMUNICATION, PieceCategory.MARKETING],
+  categories: [ConnectorCategory.COMMUNICATION, ConnectorCategory.MARKETING],
   auth: postmarkAuth,
   actions: [
     sendEmail,

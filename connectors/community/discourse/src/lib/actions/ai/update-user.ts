@@ -14,7 +14,7 @@ export const updateUserAction = createAction({
   displayName: 'Update User',
   description: 'Updates the profile fields of a Discourse user.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update profile fields (name, title, bio, location, website) of a Discourse user by username. Omitted fields stay unchanged; tick Clear Fields to blank a field. Needs an admin key or the user own key. Sets absolute values, so safe to retry.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const updateBoardHierarchyAction = createAction({
   displayName: 'Move Board',
   description: 'Moves a board to another workspace, folder or product.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Move a monday.com board to a different workspace, folder, or account product. Only the destinations you provide are changed. To rename a board or edit its description use Update Board. Requires board-owner rights in both places; moving to the same destination again is a no-op.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const googleDriveTrashFile = createAction({
   classification: 'DESTRUCTIVE',
   description: 'Move a file to the bin, where it can be restored.',
   audience: 'human',
-  aiMetadata: { description: 'Moves a Drive file to the trash by its ID, a reversible deletion that can be restored from Drive. Use for safe removal instead of permanent deletion. Requires the file ID. Idempotent: re-trashing an already-trashed file leaves it in the same state.', idempotent: true },
+  usageHints: { description: 'Moves a Drive file to the trash by its ID, a reversible deletion that can be restored from Drive. Use for safe removal instead of permanent deletion. Requires the file ID. Idempotent: re-trashing an already-trashed file leaves it in the same state.', idempotent: true },
   displayName: 'Move File to Trash',
   props: {
     fileId: Property.ShortText({

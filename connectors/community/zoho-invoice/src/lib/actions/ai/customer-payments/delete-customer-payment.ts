@@ -13,7 +13,7 @@ export const deleteCustomerPaymentAction = createAction({
 	description: 'Deletes a customer payment.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a customer payment; the invoices it paid become unpaid again. Use List Customer Payments to find the ID. Cannot be undone.',
 		idempotent: false,

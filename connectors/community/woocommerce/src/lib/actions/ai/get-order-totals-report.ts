@@ -10,7 +10,7 @@ export const wooAiGetOrderTotalsReport = createAction({
   displayName: 'Get Order Totals Report',
   description: 'Get the number of orders in each status.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns how many orders the store currently holds in each status (pending payment, processing, on hold, completed, cancelled, refunded, failed and so on), across all time. Use it for a quick overview of the order pipeline; to see the orders themselves use list_orders with a status.',
     idempotent: true,

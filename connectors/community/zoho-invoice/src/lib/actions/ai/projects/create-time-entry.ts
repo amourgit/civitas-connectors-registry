@@ -14,7 +14,7 @@ export const createTimeEntryAction = createAction({
 	description: 'Logs time spent on a project task.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Logs time a user spent on a project task, as a duration or a begin and end time, or starts a timer. Use List Projects for the project ID, List Tasks for the task ID and List Project Users for the user ID. Not idempotent: each call logs another entry.',
 		idempotent: false,

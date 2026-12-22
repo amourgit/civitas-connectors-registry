@@ -75,7 +75,7 @@ export const createProjectWebhookAction = createAction({
   description: 'Adds a webhook to a project that calls a URL on the chosen events.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Adds a webhook to a GitLab project that POSTs to a URL on the events set to yes (push events default to yes in GitLab, the rest to no). No secret token is set here so it never lands in run history; add one in GitLab if the receiver needs it. Each call adds another webhook, even for the same URL; check List Project Webhooks first. Requires Maintainer role.',
     idempotent: false,
   },

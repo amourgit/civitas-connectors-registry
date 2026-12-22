@@ -13,7 +13,7 @@ export const insertImage = createAction({
   displayName: 'Insert Image',
   description: 'Add an image from a URL to a slide.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Place an image from a public URL on one slide (by number or object ID), optionally at an X/Y position and Width/Height in points (a standard 16:9 slide is 720 x 405 pt; the aspect ratio is kept). Use it to add a picture to a slide; to swap {{placeholder}} boxes for images use Replace Shapes with Image. The URL must be public, PNG/JPEG/GIF, under 50 MB. Not idempotent: each call adds another image.',
     idempotent: false,

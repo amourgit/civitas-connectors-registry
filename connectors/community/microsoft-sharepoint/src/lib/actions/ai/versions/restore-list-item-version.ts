@@ -13,7 +13,7 @@ export const restoreListItemVersionAction = createAction({
   description: 'Restores a previous version of a SharePoint list item.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Makes a previous version of a SharePoint list item the current one by saving its field values as a new version; all existing versions are kept. Each call adds another version. List List Item Versions returns the version IDs.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const listChannelMessageHostedContents = createAction({
   description: 'Lists the inline images and other hosted content of a channel message or reply.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the hosted contents (inline images, code snippets) of one channel message, or of one reply when Reply ID is set; read the bytes of one with Get Channel Message Hosted Content. Message IDs come from List Channel Messages and reply IDs from List Channel Message Replies.',
     idempotent: true,

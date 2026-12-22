@@ -9,7 +9,7 @@ export const createFolder = createAction({
   displayName: 'Create Folder',
   description: 'Creates a folder, optionally inside a parent folder.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates an IMAP folder, optionally nested under an existing parent path from list_folders. Use before move_emails or copy_emails when the target folder does not exist yet. If the folder already exists it returns created=false instead of failing, so it is safe to retry.',
     idempotent: true,

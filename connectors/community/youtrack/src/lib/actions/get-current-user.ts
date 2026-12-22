@@ -12,7 +12,7 @@ export const getCurrentUserAction = createAction({
   displayName: 'Get Current User',
   description: 'Gets the YouTrack user that owns the connection token.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read the YouTrack user who owns the connection token: ID, login, full name, email and profile time zone. Use to learn "me" before assigning or logging work. Read-only and idempotent.',
     idempotent: true,

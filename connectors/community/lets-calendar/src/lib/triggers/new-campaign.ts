@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -30,7 +30,7 @@ interface CampaignsResponse {
 }
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof letsCalendarAuth>,
+  CredentialValueForAuthProperty<typeof letsCalendarAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -64,7 +64,7 @@ export const newCampaign = createTrigger({
   name: 'newCampaign',
   displayName: 'New Campaign',
   description: 'Trigger when a new campaign is created',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new campaign is created in the connected Let\'s Calendar account, polling the campaigns list periodically and emitting each newly seen campaign by its creation time. Each event represents one newly created campaign with its title, subject, schedule, and timezone.',
   },
   props: {},

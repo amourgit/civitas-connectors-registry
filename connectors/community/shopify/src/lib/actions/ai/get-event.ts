@@ -15,7 +15,7 @@ export const shopifyAiGetEvent = createAction({
   displayName: 'Get Store Event',
   description: 'Get one store activity-log event.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one store event: its action (for example create, update, destroy, published), message, subject id and type for basic events or the raw comment text for staff comments, the app that caused it and when it happened. A numeric id is read as a basic event; pass the full "gid://shopify/CommentEvent/…" id for a staff comment. Find ids with list_events. No dedicated access scope is documented; the read scope of the event\'s subject is expected to apply (not yet confirmed on a store). Read-only.',
     idempotent: true,

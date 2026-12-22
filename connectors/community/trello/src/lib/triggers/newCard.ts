@@ -13,7 +13,7 @@ export const newCardTrigger = createTrigger({
 	displayName: 'New Card',
 	description: 'Fires when a card is created on the board or in the list.',
 	outputSchema: newCardTriggerOutputSchema,
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new card is created on the selected board, or within a specific list if one is provided. Represents a newly added task or item; emits the created card with its full details.',
 	},
 	propertyGroups: [

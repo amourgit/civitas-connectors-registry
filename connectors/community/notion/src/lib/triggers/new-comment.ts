@@ -6,7 +6,7 @@ import {
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import dayjs from 'dayjs';
 import { getNotionToken, NotionAuthValue, notionCommon } from '../common';
@@ -20,7 +20,7 @@ export const newComment = createTrigger({
   classification: 'READ',
   displayName: 'New Comment',
   description: 'Triggers when a comment is added to a page.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new comment is posted on the selected Notion page, emitting the comment. Use to react to feedback or discussion activity on a specific page; requires read-comments capability on the integration.',
   },
@@ -82,7 +82,7 @@ export const newComment = createTrigger({
 });
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof notionAuth>,
+  CredentialValueForAuthProperty<typeof notionAuth>,
   { page_id: string | undefined }
 > = {
   strategy: DedupeStrategy.LAST_ITEM,

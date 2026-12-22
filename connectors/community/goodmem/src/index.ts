@@ -1,9 +1,9 @@
 import {
-  PieceAuth,
-  createPiece,
+  ConnectorAuth,
+  createConnector,
   Property,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { createMemory } from './lib/actions/create-memory';
 import { retrieveMemories } from './lib/actions/retrieve-memories';
@@ -19,7 +19,7 @@ import { aiListModels } from './lib/actions/ai-list-models';
 import { goodmemApi } from './lib/common/client';
 import { goodmemValidationMessage } from './lib/common/errors';
 
-export const goodmemAuth = PieceAuth.CustomAuth({
+export const goodmemAuth = ConnectorAuth.CustomAuth({
   displayName: 'GoodMem Authentication',
   description:
     'Connect to your GoodMem API instance for vector-based memory storage and semantic retrieval',
@@ -30,7 +30,7 @@ export const goodmemAuth = PieceAuth.CustomAuth({
         'The base URL of your GoodMem API server (e.g., https://api.goodmem.ai or http://localhost:8080)',
       required: true,
     }),
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Your GoodMem API key for authentication (X-API-Key)',
       required: true,
@@ -53,14 +53,13 @@ export const goodmemAuth = PieceAuth.CustomAuth({
   required: true,
 });
 
-export const goodmem = createPiece({
+export const goodmem = createConnector({
   displayName: 'GoodMem',
   description:
     'Store documents as memories with vector embeddings and perform similarity-based semantic retrieval using GoodMem',
   auth: goodmemAuth,
-  minimumSupportedRelease: '0.86.4',
   logoUrl: 'https://cdn.activepieces.com/pieces/goodmem.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['bashareid', 'sanket-a11y'],
   actions: [
     createSpace,

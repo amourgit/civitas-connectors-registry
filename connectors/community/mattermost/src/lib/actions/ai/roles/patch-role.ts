@@ -12,7 +12,7 @@ export const patchRoleAction = createAction({
   description: 'Replaces the permissions a role grants.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces a role\'s whole permission list with the one given, so read it first with Get Role or Get Role By Name and send the full list. Without an Enterprise license the server only lets a few permissions be added or removed (such as bot, slash command, webhook and channel mention permissions) and rejects the rest. Needs a system admin connection.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const upsertSpaceVariable = createAction({
   displayName: 'Set Space Variable',
   description: 'Create or update a public environment variable of a Hugging Face Space.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Creates or overwrites a public environment variable (a non-sensitive setting such as a model name) on a Space, keyed by name. Variables are visible to anyone who can see the Space, so put API keys and passwords in Set Space Secret instead. Setting a variable restarts the Space. Re-setting the same key and value converges, so it is safe to retry. Requires a write-role token.",
     idempotent: true,

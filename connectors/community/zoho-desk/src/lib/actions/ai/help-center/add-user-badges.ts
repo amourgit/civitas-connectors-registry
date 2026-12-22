@@ -12,7 +12,7 @@ export const zohoDeskAddUserBadgesAction = createAction({
 	description: 'Awards badges to a help-center user.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: { description: 'Awards badges to one help-center user.', idempotent: true },
+	usageHints: { description: 'Awards badges to one help-center user.', idempotent: true },
 	props: {
 		orgId: zohoDeskProps.orgId({
 			required: true,

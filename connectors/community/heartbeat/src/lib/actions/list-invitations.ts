@@ -11,7 +11,7 @@ export const listInvitationsAction = createAction({
   displayName: 'List Invitation Links',
   description: 'Lists the invitation links with their role and groups.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every invitation link (ID, 6-character code, role and groups new members get). Use to find an invitation ID for Invite Emails to Invitation Link. Read-only and idempotent.',
     idempotent: true,
   },

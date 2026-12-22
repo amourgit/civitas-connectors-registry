@@ -10,7 +10,7 @@ export const getTeam = createAction({
   description: 'Get a Twitch team and its members by name or ID.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get one Twitch team by its name (the URL slug, for example "staff") or its numeric ID; give exactly one. Returns the team (id, team_name, team_display_name, info, thumbnail_url, banner, background_image_url, created_at, updated_at) and users[] (user_id, user_login, user_name). Fails with Twitch\'s 404 when the team does not exist.',
     idempotent: true,

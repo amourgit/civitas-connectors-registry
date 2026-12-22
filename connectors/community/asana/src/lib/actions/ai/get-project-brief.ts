@@ -11,7 +11,7 @@ export const asanaGetProjectBriefAction = createAction({
   displayName: 'Get Project Brief',
   description: 'Get the brief (overview document) of an Asana project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one project brief by gid with its title, plain text, rich text, project and link. The brief gid is the project_brief field of Get Project. Read-only and safe to retry.',
     idempotent: true,

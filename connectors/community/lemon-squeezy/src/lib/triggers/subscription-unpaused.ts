@@ -9,7 +9,7 @@ export const subscriptionUnpausedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Subscription Unpaused',
   description: 'Triggers when a subscription\'s payment collection is resumed after being previously paused',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a paused subscription in Lemon Squeezy has its payment collection resumed. Represents the subscription returning to normal billing after a pause.',
   },
   type: TriggerStrategy.WEBHOOK,

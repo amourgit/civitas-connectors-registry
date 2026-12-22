@@ -13,7 +13,7 @@ export const kitListForms = createAction({
   displayName: 'List Forms',
   description: 'List the forms and landing pages on the account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all forms and landing pages with their ID, name, type and embed URL. Use it to find a form ID for Add Subscriber To Form or List Form Subscriptions.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const getTaskAction = createAction({
 	description: 'Gets a task with its date, note, assignees and custom field values.',
 	classification: 'READ',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one Taskade task by project and task ID: text, parent, completion and, unless Include Details is off, its date, note, assignees and custom field values (empty when not set). With details it makes 5 requests, so turn details off when you only need the text. Read-only and idempotent.',
 		idempotent: true,

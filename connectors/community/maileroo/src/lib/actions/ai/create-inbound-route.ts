@@ -13,7 +13,7 @@ export const mailerooCreateInboundRoute = createAction({
   description: 'Creates an inbound route for a domain.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a rule that forwards mail received on a domain to email addresses or callback URLs. Match recipient needs Recipient, Match header needs Header Name and Header Content, Custom expression needs Custom Expression. Not idempotent: each call creates another route. Requires an Account Key connection.',
     idempotent: false,
   },

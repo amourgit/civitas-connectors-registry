@@ -12,7 +12,7 @@ export const getGeneralLedgerReportAction = createAction({
 	description: 'Runs the General Ledger report.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs the General Ledger report: every transaction posted to each account, with running balances, for a date range or named period. Filter by account, account type, customer, vendor, class or department to keep it small; an unfiltered year can be very large. Returns QuickBooks\' report body: Header, Columns and nested Rows.',
 		idempotent: true,

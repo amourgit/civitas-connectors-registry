@@ -13,7 +13,7 @@ export const updateEmailCampaign = createAction({
 	displayName: 'Update Email Campaign',
 	description: 'Update an existing Brevo email campaign.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates fields on an existing Brevo email campaign such as its name, subject, content, recipient lists or schedule. Only the fields you provide are changed; omitted fields are left untouched. Use before Send Email Campaign Now to adjust a draft. Idempotent — re-applying the same values converges on the same state.',
 		idempotent: true,

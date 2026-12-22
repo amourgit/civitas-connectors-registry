@@ -12,7 +12,7 @@ export const linearCommentResolveAtomic = createAction({
   displayName: 'Resolve Comment Thread (AI)',
   description: 'Mark a comment thread as resolved.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks a Linear comment thread as resolved, which collapses it on the issue; pass the top comment of the thread, optionally with the reply that resolved it. Use when a question in a thread has been answered; use Unresolve Comment Thread to reopen it. Idempotent: resolving a resolved thread keeps it resolved.',
     idempotent: true,

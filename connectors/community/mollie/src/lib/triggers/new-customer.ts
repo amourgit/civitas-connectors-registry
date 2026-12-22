@@ -1,8 +1,8 @@
 import {
   createTrigger,
   TriggerStrategy,
-  PiecePropValueSchema,
-  AppConnectionValueForAuthProperty,
+  ConnectorPropValueSchema,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import {
@@ -42,7 +42,7 @@ interface MollieCustomerResponse {
 }
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof mollieAuth>,
+  CredentialValueForAuthProperty<typeof mollieAuth>,
   Record<string, unknown>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -121,7 +121,7 @@ export const mollieNewCustomer = createTrigger({
   name: 'new_customer',
   displayName: 'New Customer',
   description: 'Fires when a new customer is created in Mollie',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new customer is created in the connected Mollie account. Polls the customer list and emits each newly created customer, representing a contact that can be used for payments and recurring mandates.',
   },

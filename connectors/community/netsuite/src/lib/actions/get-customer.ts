@@ -10,7 +10,7 @@ export const getCustomer = createAction({
   displayName: 'Get Customer',
   description: 'Gets customer details from NetSuite.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single customer record from NetSuite by its internal record ID. Use when you already have the customer ID and need its full details; this is a read-only lookup that is safe to repeat.',
     idempotent: true,

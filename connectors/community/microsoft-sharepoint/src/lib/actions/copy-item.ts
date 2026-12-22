@@ -20,7 +20,7 @@ export const copyItemAction = createAction({
   displayName: 'Copy File or Folder to Another Site',
   description: 'Copies a file or folder to another site in the same tenant.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Copies a file or folder from one SharePoint site/drive to a destination site, drive, and folder within the same tenant, optionally renaming the copy. Use to duplicate content across sites; for same-site copies use the within-site variant. The conflict behavior (fail, replace, or rename) controls what happens on a name clash. Not idempotent: each run produces another copy (rename mode) or overwrites the target (replace mode).',
     idempotent: false,
   },

@@ -1,9 +1,9 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { tryCatch } from '@civitas/connector-sdk';
 import { toFormUrlEncoded } from './common/form';
 
-export const uptimeRobotAuth = PieceAuth.SecretText({
+export const uptimeRobotAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `To get your API key:
 1. Log in to your [UptimeRobot Dashboard](https://dashboard.uptimerobot.com/)

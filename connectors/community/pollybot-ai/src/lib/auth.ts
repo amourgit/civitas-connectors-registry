@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { HttpMethod, httpClient } from '@civitas/connector-common';
 
-export const pollybotAuth = PieceAuth.CustomAuth({
+export const pollybotAuth = ConnectorAuth.CustomAuth({
   description: 'Connect to your PollyBot instance',
   required: true,
   props: {

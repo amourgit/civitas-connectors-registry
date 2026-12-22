@@ -13,7 +13,7 @@ export const mauticDeleteSmsAction = createAction({
 	description: 'Permanently deletes a Mautic text message.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a text message and its stats. Cannot be undone.',
 		idempotent: false,
 	},

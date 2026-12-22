@@ -10,7 +10,7 @@ export const updatedDeal = createTrigger({
   displayName: 'Updated Deal',
   description: 'Triggers when a deal is created or updated (e.g. stage change)',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a Freshsales deal is updated, including stage changes (new deals also count). Polls the All deals view sorted by update time; each event is the deal as it is now.',
   },

@@ -12,7 +12,7 @@ export const addContactToAutomationAiAction = createAction({
 	displayName: 'Add Contact to Automation',
 	description: 'Starts an automation for a contact.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Enrolls an existing contact (ID or email) in an automation from List Automations. An unknown email fails instead of creating a contact. Not safe to repeat: each call starts another run of the automation for the contact.',
 		idempotent: false,

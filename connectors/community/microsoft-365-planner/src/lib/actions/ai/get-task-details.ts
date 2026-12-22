@@ -13,7 +13,7 @@ export const getTaskDetailsAction = createAction({
   description: 'Gets a task’s description, checklist and links.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the details of a Planner task: its description, checklist items (keyed by item ID, with title and checked state) and attached links. The checklist item IDs are what Update Task Details needs to check, uncheck or remove items.',
     idempotent: true,

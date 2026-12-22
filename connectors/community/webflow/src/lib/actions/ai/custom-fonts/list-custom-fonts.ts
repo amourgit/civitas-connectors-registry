@@ -13,7 +13,7 @@ export const listCustomFontsAction = createAction({
 	description: 'Lists the custom fonts uploaded to a site.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists the custom fonts uploaded to a site, with each font's id, family, weight, style and hosted URL. Pages with limit and offset. Get the site id from List Sites.",
 		idempotent: true,

@@ -12,7 +12,7 @@ export const outlookDownloadMessageAttachmentAction = createAction({
 	displayName: 'Download Message Attachment',
 	description: 'Downloads one file attachment of a message.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Downloads the bytes of a single file attachment and stores it for downstream steps. Only file attachments can be downloaded; item attachments (an attached email or event) and reference attachments (a cloud link) are rejected with an explanatory error, so check the attachment kind with List Message Attachments first. Read-only and safe to retry.',
 		idempotent: true,

@@ -11,7 +11,7 @@ export const todoistSearchProjectsAction = createAction({
   displayName: 'Search Projects',
   description: 'Search Todoist projects by name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds Todoist projects whose name contains the given query (case-insensitive substring match over all active projects). Use to resolve a project by a partial or remembered name to its ID; to list every project use List Projects, to fetch one known ID use Get Project. Read-only and idempotent; matches client-side, so a blank query returns all projects.',
     idempotent: true,

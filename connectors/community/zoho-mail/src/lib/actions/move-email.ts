@@ -11,7 +11,7 @@ export const moveEmailAction = createAction({
 	displayName: 'Move Email to Folder',
 	description: 'Moves an email to a different folder.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Moves one Zoho Mail message from its current folder to a destination folder, identified by account ID, message ID, source folder, and destination folder. Use to reorganize or file a message. Idempotent: once the message is in the destination folder, repeating the move has no further effect.',
 		idempotent: true,

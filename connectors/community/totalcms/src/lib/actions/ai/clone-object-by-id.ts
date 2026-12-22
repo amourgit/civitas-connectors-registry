@@ -11,7 +11,7 @@ export const cloneObjectByIdAction = createAction({
   displayName: 'Duplicate Object (by ID)',
   description: 'Copies an object under a new ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Copies a Total CMS object, given the collection ID and object ID, with its fields and files, to a new ID in the same collection. Use it to start new content from a template. Fails if the new ID already exists, so a retry does not create a second copy.',
     idempotent: false,

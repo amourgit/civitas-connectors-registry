@@ -57,7 +57,7 @@ export default createTrigger({
   classification: 'READ',
   displayName: 'New Saved Track',
   description: 'Triggers when you save a track to Liked Songs.',
-  aiMetadata: {
+  usageHints: {
     description: "Fires once for each track newly saved to the user's Liked Songs since the last poll, emitting {added_at, track}. Tracks that were already saved when the trigger was turned on do not fire.",
   },
   auth: spotifyCommon.authentication,
@@ -78,29 +78,29 @@ export default createTrigger({
       external_urls: { spotify: 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT' },
     },
   },
-  onEnable: async ({ store, auth, isRepublish }) => {
-    if (isRepublish && !isNil(await store.get(CHECKPOINT_KEY, StoreScope.FLOW))) {
+  onEnable: async ({ store, auth, isResubscribe }) => {
+    if (isResubscribe && !isNil(await store.get(CHECKPOINT_KEY, StoreScope.SUBSCRIPTION))) {
       return;
     }
     const client = makeClient({ auth });
     const items = await fetchSince({ client, sinceMs: null });
-    await store.put(CHECKPOINT_KEY, spotifyPolling.baseline({ entries: toEntries(items) }), StoreScope.FLOW);
+    await store.put(CHECKPOINT_KEY, spotifyPolling.baseline({ entries: toEntries(items) }), StoreScope.SUBSCRIPTION);
   },
   onDisable: async () => {
     return;
   },
   run: async ({ store, auth }) => {
-    const stored = await store.get<SpotifyCheckpoint>(CHECKPOINT_KEY, StoreScope.FLOW);
+    const stored = await store.get<SpotifyCheckpoint>(CHECKPOINT_KEY, StoreScope.SUBSCRIPTION);
     const client = makeClient({ auth });
     if (!spotifyPolling.isCheckpoint(stored)) {
       const items = await fetchSince({ client, sinceMs: null });
-      await store.put(CHECKPOINT_KEY, spotifyPolling.baseline({ entries: toEntries(items) }), StoreScope.FLOW);
+      await store.put(CHECKPOINT_KEY, spotifyPolling.baseline({ entries: toEntries(items) }), StoreScope.SUBSCRIPTION);
       return [];
     }
     const items = await fetchSince({ client, sinceMs: stored.ms });
     const result = spotifyPolling.newSince({ entries: toEntries(items), checkpoint: stored });
     if (result.emitted.length > 0) {
-      await store.put(CHECKPOINT_KEY, result.checkpoint, StoreScope.FLOW);
+      await store.put(CHECKPOINT_KEY, result.checkpoint, StoreScope.SUBSCRIPTION);
     }
     return result.emitted;
   },

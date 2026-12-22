@@ -13,7 +13,7 @@ export const getOrderAction = createAction({
   displayName: 'Get Order',
   description: 'Gets an order with its line items and totals.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Square order by order ID (from an order trigger, Search Orders or a payment): state, customer, totals as decimal strings and up to 100 line items. Read-only and safe to retry.',
     idempotent: true,

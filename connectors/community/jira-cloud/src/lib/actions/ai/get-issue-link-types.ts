@@ -12,7 +12,7 @@ export const getIssueLinkTypesAiAction = createAction({
 	displayName: 'Get Issue Link Types',
 	description: 'Lists the issue link types configured in Jira.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the issue link types configured on the site (e.g. Blocks, Relates, Duplicates), each with its name and inward/outward wording. Call it before Create Issue Link to pick a valid link type name and the correct direction. Read-only.',
 		idempotent: true,

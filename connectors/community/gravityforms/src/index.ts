@@ -1,19 +1,18 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { gravityFormsAiActions } from './lib/actions/ai';
 import { gravityFormsAuth } from './lib/auth';
 import { gravityFormsClient } from './lib/common/client';
 import { newSubmissionTrigger } from './lib/triggers/new-submission';
 
-export const gravityforms = createPiece({
+export const gravityforms = createConnector({
   displayName: 'Gravity Forms',
   description: 'Build and publish your WordPress forms',
 
   auth: gravityFormsAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/gravityforms.svg',
   authors: ["Abdallah-Alwarawreh","kishanprmr","MoShizzle","abuaboud"],
-  categories: [PieceCategory.FORMS_AND_SURVEYS],
+  categories: [ConnectorCategory.FORMS_AND_SURVEYS],
   actions: [
     ...gravityFormsAiActions,
     createCustomApiCallAction({

@@ -1,5 +1,5 @@
 import { HttpError } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { newIssueTrigger } from '../src/lib/triggers/new-issue';
 import { updatedIssueTrigger } from '../src/lib/triggers/updated-issue';
@@ -17,7 +17,7 @@ vi.mock('@civitas/connector-common', async (importOriginal) => {
   };
 });
 
-const AUTH = { type: AppConnectionType.CUSTOM_AUTH, props: { baseUrl: 'https://x.youtrack.cloud', apiToken: 'perm:x' } };
+const AUTH = { type: CredentialType.CUSTOM_AUTH, props: { baseUrl: 'https://x.youtrack.cloud', apiToken: 'perm:x' } };
 const CHECKPOINT = Date.UTC(2026, 10, 5, 10, 0, 0);
 
 function memoryStore({ lastPoll }: { lastPoll?: number }) {

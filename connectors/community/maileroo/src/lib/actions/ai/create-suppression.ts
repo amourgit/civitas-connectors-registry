@@ -13,7 +13,7 @@ export const mailerooCreateSuppression = createAction({
   description: 'Adds an email address to the suppression list.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Blocks an address so no email is delivered to it until it is removed with maileroo_delete_suppression. Adding an address already suppressed leaves it suppressed. Requires an Account Key connection.',
     idempotent: true,
   },

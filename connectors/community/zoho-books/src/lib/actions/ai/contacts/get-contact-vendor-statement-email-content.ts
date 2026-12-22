@@ -15,7 +15,7 @@ export const getContactVendorStatementEmailContentAction = createAction({
   description: 'Gets the vendor statement email content for a Zoho Books vendor.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the default recipients, subject and body of the statement email for a vendor, to check or edit before sending it with Send Contact Vendor Statement Email. For customer statements use Get Contact Statement Email Content.',
     idempotent: true,

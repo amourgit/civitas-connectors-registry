@@ -10,7 +10,7 @@ export const listTicketTypesAction = createAction({
 	displayName: 'List Ticket Types',
 	description: 'Lists ticket types with their attributes and list options.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the ticket types in the workspace with each attribute (name, data type, required to create) and list option IDs. Call before Create Ticket (by Type ID), Update Ticket (by ID) or Convert Conversation to Ticket. Read-only.',
 		idempotent: true,

@@ -11,7 +11,7 @@ export const sheetsFindOrCreateWorksheet = createAction({
 	description:
 		'Look up a worksheet by title in a spreadsheet; if not found, create it with optional headers.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Looks up a worksheet by exact title; if not found, creates it with optional headers (returns created:true/false). Use to ensure a named tab exists without duplicating it. Idempotent — returns the existing tab when the title already matches.',
 		idempotent: true,

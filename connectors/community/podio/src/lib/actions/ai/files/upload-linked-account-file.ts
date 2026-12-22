@@ -14,7 +14,7 @@ export const uploadLinkedAccountFileAction = createAction({
   description: 'Brings a file from a linked storage account into Podio.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Podio file from a file in an external storage account (such as Dropbox or Google Drive) linked to Podio and returns its file id, ready for Attach File or Replace File. Needs a linked account; its id comes from Get Linked Accounts and the external file id from Get Linked Account Files. Each call creates another file.',
     idempotent: false,

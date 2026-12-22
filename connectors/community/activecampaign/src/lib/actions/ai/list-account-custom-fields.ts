@@ -11,7 +11,7 @@ export const listAccountCustomFieldsAction = createAction({
 	displayName: 'List Account Custom Fields',
 	description: 'Lists the account custom fields and their options.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every account custom field with its ID, type and allowed option values. Use it to build the Custom Fields object of Create Account (AI) and Update Account (AI). Read-only and safe to repeat.',
 		idempotent: true,

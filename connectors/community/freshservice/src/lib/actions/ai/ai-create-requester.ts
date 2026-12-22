@@ -14,7 +14,7 @@ export const aiCreateRequester = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: freshserviceSchemas.requester,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Freshservice requester (end user who raises tickets). Call Find Requester first: an email that already exists fails with a validation error. Department ids come from List Departments. Not idempotent — do not retry after a success.',
     idempotent: false,

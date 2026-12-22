@@ -12,7 +12,7 @@ export const listAllSubmissions = createAction({
   displayName: 'List All Submissions',
   description: 'List submissions across every form owned by the connected account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists submissions across all of the connected account\'s forms, each with its submission ID, form ID, submitter IP, creation date, status and answers. Use List Form Submissions instead when only one form matters.',
     idempotent: true,

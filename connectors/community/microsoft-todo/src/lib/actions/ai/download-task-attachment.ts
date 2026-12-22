@@ -15,7 +15,7 @@ export const microsoftTodoDownloadTaskAttachmentAction = createAction({
   description: 'Download a file attached to a task.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Download the content of one file attached to a Microsoft To Do task and return it as a file reference other steps can use. Get the attachment ID from List Task Attachments. Read-only.',
     idempotent: true,

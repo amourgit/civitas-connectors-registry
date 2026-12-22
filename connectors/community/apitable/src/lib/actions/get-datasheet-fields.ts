@@ -10,7 +10,7 @@ export const getDatasheetFieldsAction = createAction({
   displayName: 'Get Datasheet Fields',
   description: 'Reads the field (column) definitions of a datasheet.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the field (column) definitions of an AITable datasheet, including each field\'s name, type, and the option list for select/member fields. Use before creating or updating records to learn the valid field names and choices for that datasheet. Idempotent: it only reads data.',
     idempotent: true,

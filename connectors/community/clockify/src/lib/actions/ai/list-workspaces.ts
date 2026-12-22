@@ -19,7 +19,7 @@ export const listWorkspacesAction = createAction({
 	description: 'Lists the workspaces you belong to.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every Clockify workspace the connected user belongs to, with id, name, rates and settings. Call this first to get the workspace ID that every other Clockify action needs. Optionally keep only workspaces where the user has a given role.',
 		idempotent: true,

@@ -106,8 +106,8 @@ export async function zohoNow({ auth, module }: { auth: ZohoAuth; module: string
   return serverTimeOf(headers) ?? Date.now();
 }
 
-export async function initCursor({ store, isRepublish, now }: { store: Store; isRepublish?: boolean; now: () => Promise<number> }): Promise<void> {
-  if (isRepublish && (await store.get<PollCursor>(CURSOR_KEY))) {
+export async function initCursor({ store, isResubscribe, now }: { store: Store; isResubscribe?: boolean; now: () => Promise<number> }): Promise<void> {
+  if (isResubscribe && (await store.get<PollCursor>(CURSOR_KEY))) {
     return;
   }
   await store.put<PollCursor>(CURSOR_KEY, startCursor(await now()));

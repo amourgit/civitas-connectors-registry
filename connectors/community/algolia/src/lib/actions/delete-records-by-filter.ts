@@ -13,7 +13,7 @@ export const deleteRecordsByFilterAction = createAction({
   displayName: 'Delete Records by Filter',
   description: 'Deletes every record in an Algolia index that matches a filter. The API key needs the deleteIndex ACL.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes every record in one Algolia index that matches an Algolia filter expression, e.g. `category:books` or `price < 5`. The filter is required and cannot be empty. The API key needs the deleteIndex ACL (Algolia requires it for delete-by-query), otherwise the call fails with 403. Filter attributes must be in attributesForFaceting (see Get Index Settings), otherwise nothing matches; run Search Records with the same filters first to preview what will be deleted. Not idempotent: repeating it also deletes records that started matching the filter after the first call. Returns status published, or notPublished if Algolia was still deleting after 30 seconds (it will still be applied).',
     idempotent: false,
   },

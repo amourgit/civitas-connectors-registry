@@ -14,7 +14,7 @@ export const aiUpdateTicket = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: freshserviceSchemas.ticket,
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing Freshservice ticket by numeric ticket id. Only the fields you pass are changed; leave the rest empty. Use it to change status (2 Open, 3 Pending, 4 Resolved, 5 Closed), priority (1-4), assignment (agent/group ids from List Agents / List Groups) or other fields. Tags, when given, replace the existing tags. Idempotent — sending the same values again leaves the ticket unchanged.',
     idempotent: true,

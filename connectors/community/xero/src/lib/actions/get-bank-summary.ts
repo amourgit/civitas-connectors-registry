@@ -12,7 +12,7 @@ export const xeroGetBankSummary = createAction({
   displayName: 'Get Bank Summary',
   description: 'Opening, in, out and closing balance per bank account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs the Bank Summary report for a date range (defaults to the current month): one row per bank account with opening balance, cash received, cash spent and closing balance. Read-only and idempotent.',
     idempotent: true,

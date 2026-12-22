@@ -10,7 +10,7 @@ export const customApiCall = createAction({
   displayName: 'Custom API Call',
   description: 'Make a custom request to the Netlify API with this connection.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends one raw request to the Netlify API (https://api.netlify.com/api/v1) with the connected account. Use only when no dedicated Netlify action covers the endpoint. The effect depends on the method and path, so it is not safe to retry blindly.',
     idempotent: false,

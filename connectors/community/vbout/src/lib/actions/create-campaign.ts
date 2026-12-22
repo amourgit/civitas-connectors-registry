@@ -9,7 +9,7 @@ export const createEmailMarketingCampaignAction = createAction({
   displayName: 'Create Email Marketing Campaign',
   description: 'Creates an email campaign for one or more lists.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a new VBOUT email marketing campaign targeting one or more email lists, either standard or automated type. Use to set up an email send to existing recipients. Requires recipient list(s), name, subject, sender details, and message body; not idempotent, as each call creates a separate campaign.',
     idempotent: false,
   },

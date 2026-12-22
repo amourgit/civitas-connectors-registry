@@ -9,7 +9,7 @@ export const newSms = createTrigger({
     classification: 'READ',
     displayName: 'New SMS',
     description: 'Triggers when a text is received or sent.',
-    aiMetadata: {
+    usageHints: {
         description: 'Fires when a new SMS/MMS message is sent or received (configurable via Direction) for the selected ConnectUC domain, user, and recipient numbers. Represents a text with its content, sender, recipients, direction, and any media attachments.'
     },
     props: {

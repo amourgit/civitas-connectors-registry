@@ -13,7 +13,7 @@ export const mauticCreateNoteAction = createAction({
 	description: 'Creates a Mautic note.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a note to a contact. Contact Id and Text are required. Each call adds another note.',
 		idempotent: false,

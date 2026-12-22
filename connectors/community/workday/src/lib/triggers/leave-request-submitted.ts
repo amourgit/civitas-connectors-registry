@@ -2,7 +2,7 @@ import dayjs from 'dayjs';
 
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import {
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	TriggerStrategy,
 	createTrigger,
 } from '@civitas/connector-sdk';
@@ -12,7 +12,7 @@ import { workdayApi } from '../common/api';
 import { workdayUtils } from '../common/utils';
 
 const polling: Polling<
-	AppConnectionValueForAuthProperty<typeof workdayAuth>,
+	CredentialValueForAuthProperty<typeof workdayAuth>,
 	Record<string, never>
 > = {
 	strategy: DedupeStrategy.TIMEBASED,
@@ -41,7 +41,7 @@ export const leaveRequestSubmittedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Leave Request Submitted',
 	description: 'Triggers when a leave request is submitted in Workday.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a time-off or leave-of-absence request is submitted in Workday, detected by polling Request Time Off and Request Leave of Absence business process transactions by their initiation time. Use to start leave approval or coverage-planning automation.',
 	},

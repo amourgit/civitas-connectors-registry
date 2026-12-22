@@ -14,7 +14,7 @@ export const mailjetListLabelsAction = createAction({
 	description: 'Lists the labels used to tag templates and images.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists labels with their IDs, names and colors. Label IDs are used by template and image actions. Page with Limit and Offset.',
 		idempotent: true,

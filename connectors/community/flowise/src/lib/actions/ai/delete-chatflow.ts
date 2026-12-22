@@ -13,7 +13,7 @@ export const deleteChatflowAction = createAction({
 	description: 'Permanently deletes a chatflow.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a chatflow by ID. This cannot be undone.',
 		idempotent: false,
 	},

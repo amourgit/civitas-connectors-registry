@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { capsuleCrmAuth } from './lib/common/auth';
 import { createContactAction } from './lib/actions/create-contact';
 import { updateContactAction } from './lib/actions/update-contact';
@@ -36,10 +36,9 @@ import { newOpportunityTrigger } from './lib/triggers/new-opportunity';
 import { newTaskTrigger } from './lib/triggers/new-task';
 import { newProjectTrigger } from './lib/triggers/new-project';
 
-export const capsuleCrm = createPiece({
+export const capsuleCrm = createConnector({
   displayName: 'Capsule CRM',
   auth: capsuleCrmAuth,
-  minimumSupportedRelease: '0.86.4',
   logoUrl: 'https://cdn.activepieces.com/pieces/capsule-crm.png',
   authors: ['Prabhukiran161', 'onyedikachi-david'],
   actions: [

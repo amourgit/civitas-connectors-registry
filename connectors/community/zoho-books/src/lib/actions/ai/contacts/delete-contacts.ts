@@ -16,7 +16,7 @@ export const deleteContactsAction = createAction({
   description: 'Deletes several Zoho Books contacts (customers or vendors) at once.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes several customers or vendors in one call. It cannot be undone; use Delete Contact for a single contact or Mark Contact Inactive to keep the history.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const mauticUpdateUserAction = createAction({
 	description: 'Updates fields of a Mautic user.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates an existing user; give Password only to change it. Needs an administrator account. Only the fields given are changed.',
 		idempotent: true,

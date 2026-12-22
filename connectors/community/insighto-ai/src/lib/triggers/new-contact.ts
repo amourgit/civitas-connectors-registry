@@ -8,7 +8,7 @@ export const newContact = createTrigger({
   classification: 'READ',
   displayName: 'New Contact',
   description: 'Triggers when a new contact is created',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new contact appears in the Insighto.ai account. Polls the contact list on a schedule and emits each contact it has not seen before.',
   },
   props: {},
@@ -32,14 +32,14 @@ export const newContact = createTrigger({
   },
   type: TriggerStrategy.POLLING,
   async onEnable(context) {
-    if (context.isRepublish && !isNil(await context.store.get('seen_contacts'))) {
+    if (context.isResubscribe && !isNil(await context.store.get('seen_contacts'))) {
       return;
     }
     // Initialize with empty seen contacts
     await context.store.put('seen_contacts', []);
   },
   async onDisable(context) {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       return;
     }
     await context.store.delete('seen_contacts');

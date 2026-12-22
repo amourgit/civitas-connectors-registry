@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 const authDesc = `
 If you’d like to use your own custom Azure app instead of the default app, follow the [Azure app creation guide](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app#register-an-application),
@@ -21,7 +21,7 @@ const microsoftCloudProperty = Property.StaticDropdown({
   },
 });
 
-export const outlookCalendarAuth = PieceAuth.OAuth2({
+export const outlookCalendarAuth = ConnectorAuth.OAuth2({
   description: authDesc,
   props: {
     cloud: microsoftCloudProperty,

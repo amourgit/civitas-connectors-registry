@@ -17,7 +17,7 @@ export const gristUpdatedRecordTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Updated Record',
   description: 'Fires when a record in a table is changed.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an existing record is updated in the configured Grist document and table, via a Grist webhook on the update event. Each fired event represents a row whose values changed; an optional readiness column can gate when a row is considered ready.',
   },
   propertyGroups: [

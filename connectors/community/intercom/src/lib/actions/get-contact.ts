@@ -10,7 +10,7 @@ export const getContactAction = createAction({
 	displayName: 'Get Contact',
 	description: 'Gets one contact (user or lead) by ID, email or external ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one contact (user or lead) by Intercom ID, email or external ID. Fails when no contact matches, or when several contacts share the email (then use Search Contacts). Read-only and safe to retry.',
 		idempotent: true,

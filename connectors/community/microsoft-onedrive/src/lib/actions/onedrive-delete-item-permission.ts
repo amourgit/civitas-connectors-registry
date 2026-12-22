@@ -12,7 +12,7 @@ export const onedriveDeleteItemPermission = createAction({
   audience: 'ai',
   outputSchema: onedriveDeletePermissionOutputSchema,
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently removes one permission from a file or folder, which revokes that person\'s access or disables that sharing link for everyone who has it; it cannot be undone except by sharing again. Get the permission ID from List File Permissions; only non-inherited permissions can be removed, and a retry after success fails with not found.',
     idempotent: false,

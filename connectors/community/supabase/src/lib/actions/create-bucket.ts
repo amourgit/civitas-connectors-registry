@@ -9,7 +9,7 @@ export const createBucket = createAction({
     displayName: 'Create Storage Bucket',
     description: 'Creates a new Storage bucket, public or private.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description: 'Creates a new Storage bucket with a given name, either public (files reachable by direct URL) or private (files require a signed URL or download). Use before uploading files to a bucket that does not exist yet. Not idempotent: creating a bucket with a name that already exists errors.',
         idempotent: false,
     },

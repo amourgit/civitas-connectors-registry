@@ -13,7 +13,7 @@ export const gristUpdateDocumentAction = createAction({
   description: 'Renames or pins/unpins a document.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Changes a document's name and/or pinned state; omitted fields are left unchanged. Does not touch document contents. Setting the same values again is a no-op.",
     idempotent: true,

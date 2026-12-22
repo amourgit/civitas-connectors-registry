@@ -13,7 +13,7 @@ export const getContactAction = createAction({
   description: 'Gets a Zoho Books contact (customer or vendor) by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one customer or vendor by contact_id, with its addresses, contact persons, balances and custom fields. Use List Contacts to find a contact_id by name or email.',
     idempotent: true,

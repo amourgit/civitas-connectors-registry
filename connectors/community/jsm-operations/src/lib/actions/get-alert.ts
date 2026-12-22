@@ -11,7 +11,7 @@ export const getAlertAction = createAction({
     displayName: 'Get Alert',
     description: 'Get one alert by its ID or alias.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Reads a single JSM Operations alert by its alert ID or by its alias and returns its status, priority, owner, tags and timestamps. Use Find Alerts to search by criteria instead. Needs an Atlassian account connection. Safe to retry.',
         idempotent: true,

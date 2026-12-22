@@ -12,7 +12,7 @@ export const getPageContentAction = createAction({
 	displayName: 'Get Page Content',
 	description: 'Exports a page\'s content as Markdown or HTML text.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns the text of a Coda page as Markdown (or HTML), capped at 5 MB. Use to read or summarise a page; use Get Page for its metadata only. If Coda needs more than a minute, it returns Completed = false and an Export ID to pass back in a second call. Read-only and idempotent.',
 		idempotent: true,
 	},

@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
 import { getSchoolProfile } from './lib/actions/get-school-profile';
@@ -30,13 +30,12 @@ import { getCreditBalance } from './lib/actions/get-credit-balance';
 import { enrichlayerAuth } from './lib/auth';
 
 
-export const enrichlayer = createPiece({
+export const enrichlayer = createConnector({
   displayName: 'Enrich Layer',
   description:
     'Professional network data enrichment API — company profiles, person data, work emails, and more.',
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/enrichlayer.png',
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   authors: ['enrichlayer', 'OdaiAhmed99'],
   auth: enrichlayerAuth,
   actions: [

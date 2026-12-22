@@ -19,7 +19,7 @@ export const uploadFileAction = createAction({
   displayName: 'Upload File',
   description: 'Uploads a new file to provided Datastore.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a file as a new datasource into a specific Chaindesk (Askli) datastore so agents and datastore search can use its content. Returns the datasource with its ID and sync status; ingestion is asynchronous, so check it with Get Datasource until status is synched. Not idempotent: each call creates another datasource.',
     idempotent: false,

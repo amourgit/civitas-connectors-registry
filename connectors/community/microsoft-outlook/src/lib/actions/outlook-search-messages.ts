@@ -14,7 +14,7 @@ export const outlookSearchMessagesAction = createAction({
 	displayName: 'Search Messages',
 	description: 'Searches messages with a full-text query.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs a full-text Outlook search (KQL terms such as from:jane@contoso.com, subject:invoice or hasAttachments:true), optionally inside one folder, and returns matching messages newest first. Pick this when you have keywords; use List Messages when you need an exact OData filter or paging. Search cannot be combined with filters or server-side sorting, and is unreliable on personal Microsoft accounts. Read-only and safe to retry.',
 		idempotent: true,

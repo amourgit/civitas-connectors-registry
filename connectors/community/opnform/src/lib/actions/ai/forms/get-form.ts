@@ -13,7 +13,7 @@ export const opnformGetFormAction = createAction({
 	description: 'Gets a form with all its settings and fields.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one form by slug or UUID, including its settings and its fields (`properties`, each with the field id used as the answer key in Create Submission, Update Submission and Export Submissions).',
 		idempotent: true,

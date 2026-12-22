@@ -12,7 +12,7 @@ export const getTeamInviteInfoAction = createAction({
   description: 'Looks up which team an invite ID belongs to.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the ID, handle, display name and description of the team an invite ID belongs to, e.g. before Join Team By Invite.',
     idempotent: true,

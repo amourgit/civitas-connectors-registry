@@ -16,7 +16,7 @@ export const replyToReview = createAction({
   description:
     'Reply to a specific review within a date range for a selected application and collection',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a public reply to a specific app store review, identified by its review ID, for the selected application. Use to respond to user feedback in store reviews. Not idempotent: each call submits another reply.',
     idempotent: false,

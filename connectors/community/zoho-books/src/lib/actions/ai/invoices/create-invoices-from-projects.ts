@@ -16,7 +16,7 @@ export const createInvoicesFromProjectsAction = createAction({
   description: 'Creates Zoho Books invoices from the unbilled time and expenses of projects.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Bills the unbilled time and expenses of the given billable projects as new invoices and returns them with their invoice_id. Each call creates new invoices, so do not repeat it for the same projects.',
     idempotent: false,

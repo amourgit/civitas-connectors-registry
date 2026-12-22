@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { amazonSqsAuth } from './lib/auth';
 import { sendMessage } from './lib/actions/send-message';
 import { sendMessageBatch } from './lib/actions/send-message-batch';
@@ -21,10 +21,9 @@ import { newMessage } from './lib/triggers/new-message';
 
 export { amazonSqsAuth };
 
-export const awsSqs = createPiece({
+export const awsSqs = createConnector({
   displayName: 'Amazon SQS',
   auth: amazonSqsAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/aws-sqs.png',
   authors: ['abuaboud'],
   actions: [

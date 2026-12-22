@@ -13,7 +13,7 @@ export const redditSetPostFlair = createAction({
   description: 'Sets or clears the flair on one of your posts.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the flair on a post you authored (or any post if you moderate the subreddit). Flair Template ID comes from List Post Flairs; Text overrides the label when the template is editable. Leaving both empty clears the flair.',
     idempotent: true,

@@ -107,7 +107,7 @@ export const addField = createAction({
 	displayName: 'Add Field',
 	description: 'Adds a new field (column) to a table.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Builder version with solution and table pickers; agents should use Add Field (by ID). Adds one field: text, text area, number, currency, percent, date, yes/no, email, link, single or multiple select (with choices) or files. Changes the table schema for everyone using it and needs permission to edit the solution. Returns the new field with its slug. Not idempotent: each call adds another field.',
 		idempotent: false,
 	},
@@ -129,7 +129,7 @@ export const addFieldById = createAction({
 	displayName: 'Add Field (by ID)',
 	description: 'Adds a new field (column) to a table, by table ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Adds a field to a SmartSuite table (Table ID from List Tables (by ID)). Adds one field: text, text area, number, currency, percent, date, yes/no, email, link, single or multiple select (with choices) or files. Changes the table schema for everyone using it and needs permission to edit the solution. Returns the new field with its slug. Not idempotent: each call adds another field. Check Get Table Schema (by ID) first so you do not add a field that already exists; use the returned slug in record JSON.',
 		idempotent: false,
 	},

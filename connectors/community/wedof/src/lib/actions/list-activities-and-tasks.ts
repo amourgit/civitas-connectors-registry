@@ -10,7 +10,7 @@ export const listActivitiesAndTasks = createAction({
   displayName: "Lister les activités et tâches d'un dossier",
   description: "Récupère les activités et tâches d'un dossier de formation ou de certification.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all activities and tasks recorded on a single folder, which can be either a training (registration) folder or a certification folder selected via the folder-type input. Read-only and safe to repeat. Use to inspect the activity/task history of one specific folder by its number.',
     idempotent: true,

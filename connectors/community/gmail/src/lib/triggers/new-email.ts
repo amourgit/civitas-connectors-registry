@@ -21,7 +21,7 @@ export const gmailNewEmailTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Email',
   description: 'Triggers when a new email matching the filters arrives.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new email arrives in the connected Gmail account, optionally narrowed by sender, recipient, subject, label, or category filters. Each event represents one newly received message with its parsed contents and thread.',
   },
@@ -36,7 +36,7 @@ export const gmailNewEmailTrigger = createTrigger({
   sampleData: {},
   type: TriggerStrategy.POLLING,
   async onEnable(context) {
-    if (context.isRepublish && !isNil(await context.store.get('lastPoll'))) {
+    if (context.isResubscribe && !isNil(await context.store.get('lastPoll'))) {
       return;
     }
     await context.store.put('lastPoll', Date.now());

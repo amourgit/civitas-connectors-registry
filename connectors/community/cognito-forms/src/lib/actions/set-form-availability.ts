@@ -13,7 +13,7 @@ export const setFormAvailabilityAction = createAction({
   displayName: 'Set Form Availability',
   description: 'Opens or closes a form\'s public link for a date range. Leave both dates empty to make the form always available.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Sets when a Cognito Forms form\'s public link accepts entries: an optional start and end date-time plus the message shown outside that window. Omitting both dates makes the form available all the time. Replaces the previous availability settings. Idempotent.',
     idempotent: true,
   },

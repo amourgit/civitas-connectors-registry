@@ -13,7 +13,7 @@ export const updateAccount = createAction({
   description: 'Update fields of an existing account',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing Freshsales account by numeric ID. Only the fields you provide are changed. Returns the updated account. Idempotent: repeating the call with the same values gives the same result.',
     idempotent: true,

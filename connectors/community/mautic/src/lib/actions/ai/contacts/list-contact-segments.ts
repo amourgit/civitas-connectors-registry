@@ -13,7 +13,7 @@ export const mauticListContactSegmentsAction = createAction({
 	description: 'Lists the segments of a Mautic contact.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists the segments a contact belongs to.',
 		idempotent: true,
 	},

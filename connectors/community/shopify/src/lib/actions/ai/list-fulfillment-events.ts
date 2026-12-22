@@ -20,7 +20,7 @@ export const shopifyAiListFulfillmentEvents = createAction({
   displayName: 'List Fulfillment Events',
   description: 'List the tracking events recorded on a fulfillment.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tracking events of one fulfillment (label printed, in transit, out for delivery, delivered, …) with message, time and place. Sorted by when they happened unless another sort is chosen. Paged: pass end_cursor back as the cursor while has_next_page is true. Needs the read_orders access scope. Read-only.',
     idempotent: true,

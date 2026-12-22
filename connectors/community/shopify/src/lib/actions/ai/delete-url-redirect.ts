@@ -10,7 +10,7 @@ export const shopifyAiDeleteUrlRedirect = createAction({
   displayName: 'Delete URL Redirect',
   description: 'Delete a URL redirect.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one URL redirect; visitors of its old path get the page at that path again (often a 404). Recreate it with create_url_redirect if needed. A repeat call fails because the redirect is gone. Needs the write_online_store_navigation access scope.',
     idempotent: false,

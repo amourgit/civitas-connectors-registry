@@ -1,17 +1,16 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { detectingAiAuth, BASE_URL } from './lib/common';
 import { detectAiContent } from './lib/actions/detect-ai-content';
 import { checkPlagiarism } from './lib/actions/check-plagiarism';
 import { humanizeText } from './lib/actions/humanize-text';
 
-export const detectingAi = createPiece({
+export const detectingAi = createConnector({
   displayName: 'DETECTING-AI.COM',
   auth: detectingAiAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/detecting-ai.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['onyedikachi-david'],
   actions: [
     detectAiContent,

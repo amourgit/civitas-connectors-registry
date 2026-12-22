@@ -1,12 +1,12 @@
 import {
-  createPiece,
-  PieceAuth,
+  createConnector,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { BasicAuthConnectionValue } from '@civitas/connector-sdk';
+import { BasicAuthCredentialValue } from '@civitas/connector-sdk';
 
-export const scenarioAuth = PieceAuth.BasicAuth({
+export const scenarioAuth = ConnectorAuth.BasicAuth({
   description:
     'Follow [these instructions](https://docs.scenario.com/docs/get-api-key) to get your API key',
   required: true,
@@ -15,16 +15,15 @@ export const scenarioAuth = PieceAuth.BasicAuth({
     description: 'Starts with "api_"',
     required: true,
   }),
-  password: PieceAuth.SecretText({
+  password: ConnectorAuth.SecretText({
     displayName: 'API secret',
     required: true,
   }),
 });
 
-export const scenario = createPiece({
+export const scenario = createConnector({
   displayName: 'Scenario',
   auth: scenarioAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/scenario.png',
   authors: ['AdamSelene'],
   actions: [

@@ -12,7 +12,7 @@ export const createScreenshotAction = createAction({
   displayName: 'Create Screenshot',
   description: 'Take a screenshot of a web page (V2 API keys only).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Capture a screenshot of a public web page with Bannerbear. Only works with V2 API keys; V5 keys get an error. Each call starts a new capture and uses a credit.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const getRetellLlmAction = createAction({
   displayName: 'Get Retell LLM',
   description: 'Returns one Retell LLM response engine.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns one Retell LLM response engine with model, general prompt, begin message and knowledge base IDs. Get an agent's llm_id from Get Agent by ID. Read-only.",
     idempotent: true,

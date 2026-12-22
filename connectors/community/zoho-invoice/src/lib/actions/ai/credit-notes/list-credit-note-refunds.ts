@@ -13,7 +13,7 @@ export const listCreditNoteRefundsAction = createAction({
 	description: 'Lists the refunds of one credit note.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the refunds made from one credit note with creditnote_refund_id, date, mode and amount, one page at a time. Use List Credit Notes to find the ID; use List All Credit Note Refunds to search across credit notes.',
 		idempotent: true,

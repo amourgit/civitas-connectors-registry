@@ -12,7 +12,7 @@ export const calcomListEventTypes = createAction({
   description: 'List Cal.com event types, optionally filtered by owner.',
   audience: 'ai',
   outputSchema: listEventTypesActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists event types. With no filters, returns the event types owned by the connected API key. Use this to resolve an event type id before creating or updating a booking or event type.',
     idempotent: true,

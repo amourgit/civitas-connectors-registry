@@ -13,7 +13,7 @@ export const mauticDeleteFieldAction = createAction({
 	description: 'Permanently deletes a Mautic field.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a custom field and the value it holds on every contact or company. Needs an administrator account. Cannot be undone.',
 		idempotent: false,

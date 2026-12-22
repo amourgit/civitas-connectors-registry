@@ -11,7 +11,7 @@ export const newMergedRoute = createTrigger({
   classification: 'READ',
   displayName: 'New Merged Route',
   description: 'Triggers when a merged/populated route is created',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when DocuMerge completes a data route merge, delivered via a webhook the user configures on a route in their DocuMerge dashboard. The event represents a finished route merge and can carry the merged field data and a temporary download URL.',
   },
   props: {

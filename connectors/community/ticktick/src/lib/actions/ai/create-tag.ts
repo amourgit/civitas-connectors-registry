@@ -12,7 +12,7 @@ export const createTagAction = createAction({
 	description: 'Creates a tag.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a tag with the given label; its name is the label lowercased and trimmed. Check ticktick_list_tags first to avoid duplicates. Not idempotent, and the API has no delete-tag endpoint.',
 		idempotent: false,

@@ -12,7 +12,7 @@ export const asanaCreateTaskAction = createAction({
   classification: 'WRITE',
   description: 'Create a new task',
   audience: 'human',
-  aiMetadata: { description: 'Create a new task in an Asana project, setting its name, description (notes), optional due date, assignee, and tags. Use when an agent needs to add a work item to Asana. Requires a workspace and project; not idempotent — each call creates a separate task even with identical input.', idempotent: false },
+  usageHints: { description: 'Create a new task in an Asana project, setting its name, description (notes), optional due date, assignee, and tags. Use when an agent needs to add a work item to Asana. Requires a workspace and project; not idempotent — each call creates a separate task even with identical input.', idempotent: false },
   displayName: 'Create Task',
   outputSchema: asanaCreateTaskOutputSchema,
   propertyGroups: [

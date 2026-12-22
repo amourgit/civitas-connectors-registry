@@ -1,6 +1,6 @@
 import {
-  AppConnectionValueForAuthProperty,
-  PiecePropValueSchema,
+  CredentialValueForAuthProperty,
+  ConnectorPropValueSchema,
   Property,
   createTrigger,
 } from '@civitas/connector-sdk';
@@ -15,7 +15,7 @@ import { backBlazeS3Auth } from '../..';
 import { createBackBlazeS3 } from '../common';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof backBlazeS3Auth>,
+  CredentialValueForAuthProperty<typeof backBlazeS3Auth>,
   { folderPath?: string }
 > = {
   strategy: DedupeStrategy.LAST_ITEM,
@@ -48,7 +48,7 @@ export const newBackBlazeFileTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New File',
   description: 'Trigger when a new file is uploaded.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new object appears in the configured Backblaze B2 (S3-compatible) bucket, discovered by polling the bucket listing. An optional folder path restricts watching to objects under that prefix. Each event represents one newly seen object.',
   },
   props: {

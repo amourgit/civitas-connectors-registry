@@ -10,7 +10,7 @@ export const newProductTrigger = createTrigger({
   displayName: 'New Product',
   description: 'Triggers when a product is added to the Salla store.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each new product created in the connected Salla store (Salla event product.created). One payload is the full product: ID, name, SKU, type, status, quantity, prices, images, categories, variants and options.',
   },

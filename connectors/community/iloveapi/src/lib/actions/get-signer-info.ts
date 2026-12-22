@@ -11,7 +11,7 @@ export const getSignerInfoAction = createAction({
   description: 'Look up one signer of a signature request by the signer token.',
   audience: 'both',
   outputSchema: iloveSchemas.signerInfo,
-  aiMetadata: {
+  usageHints: {
     description:
       'Look up a single signer (receiver) of a signature request by its signer token, found in the "signers" list of Get Signature Status or Create Signature Request. Returns the signer\'s name, email, role and status. Read-only.',
     idempotent: true,

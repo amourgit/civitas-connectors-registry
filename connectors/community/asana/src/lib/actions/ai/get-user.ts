@@ -11,7 +11,7 @@ export const asanaGetUserAction = createAction({
   displayName: 'Get User',
   description: 'Get an Asana user by gid or email.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one user (gid, name, email) and the workspaces they share with the connected user. Accepts "me", an email address or a user gid, so it also turns an email into a gid. Use Get Current User for yourself and List Users to browse a workspace or team. Read-only and safe to retry.',
     idempotent: true,

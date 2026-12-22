@@ -12,7 +12,7 @@ export const createCustomerAction = createAction({
   displayName: 'Create Customer',
   description: 'Adds a customer to the store. Fails if another customer already has the mobile number or email.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one new Salla customer from a first name, last name and mobile number with its country code, plus optional email, gender, birthday and groups. Use Update Customer to change a customer who already exists, and Find Customers first if the person may already be in the store. Fails, and sends nothing, when another customer already has the mobile or the email, because Salla would otherwise overwrite that customer or add a duplicate. After a success, a retry fails for the same reason.',
     idempotent: false,

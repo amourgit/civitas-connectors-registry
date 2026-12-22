@@ -9,7 +9,7 @@ import { hubspotAuth } from '../auth';
 import { createHubspotClient } from '../common/client';
 import { hubspotPolling } from '../common/polling';
 import { crmObjectOutputSchema } from '../output-schemas';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 type Props = {
 	additionalPropertiesToRetrieve?: string | string[];
@@ -32,7 +32,7 @@ const polling = {
 			properties: propertiesToRetrieve,
 		});
 	},
-} satisfies Polling<AppConnectionValueForAuthProperty<typeof hubspotAuth>, Props>;
+} satisfies Polling<CredentialValueForAuthProperty<typeof hubspotAuth>, Props>;
 
 export const newContactTrigger = createTrigger({
 	auth: hubspotAuth,
@@ -40,7 +40,7 @@ export const newContactTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Contact',
 	description: 'Triggers when a new contact is created.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new contact is created in HubSpot. Each event represents one contact record with its properties such as name, email, company, phone, lifecycle stage, and address. Polls for contacts by creation date; does not fire on updates to existing contacts.',
 	},

@@ -11,7 +11,7 @@ export const markNotificationAsViewedAction = createAction({
   description: 'Marks one notification as viewed.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks one Podio notification as viewed, moving it from the inbox to the viewed archive; Mark Notification As Unviewed reverses it. The notification id comes from Get Notifications.',
     idempotent: true,

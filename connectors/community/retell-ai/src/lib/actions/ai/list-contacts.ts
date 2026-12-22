@@ -13,7 +13,7 @@ export const listContactsAction = createAction({
   displayName: 'List Contacts',
   description: 'Lists or searches contacts, newest first.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Retell contacts newest first, optionally matching a search text against phone number, names, external ID and custom fields, with the total number of matches. Pass pagination_key for the next page. Read-only.',
     idempotent: true,

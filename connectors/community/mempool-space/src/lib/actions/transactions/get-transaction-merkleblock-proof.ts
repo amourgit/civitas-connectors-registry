@@ -1,14 +1,14 @@
-import { createAction, PieceAuth, Property } from '@civitas/connector-sdk';
+import { createAction, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { MEMPOOL_API_BASE_URL } from '../../common';
 
 export const getTransactionMerkleblockProof = createAction({
- auth:PieceAuth.None(),
+ auth:ConnectorAuth.None(),
   name: 'get_transaction_merkleblock_proof',
   displayName: 'Get Transaction Merkleblock Proof',
   description: 'Get the merkle block proof for a transaction',
   audience: 'both',
-  aiMetadata: { description: 'Get the merkleblock-encoded inclusion proof for a confirmed transaction by its ID. Pick this for the Bitcoin merkleblock hex format; use Get Transaction Merkle Proof for the structured merkle-path form. Read-only.', idempotent: true },
+  usageHints: { description: 'Get the merkleblock-encoded inclusion proof for a confirmed transaction by its ID. Pick this for the Bitcoin merkleblock hex format; use Get Transaction Merkle Proof for the structured merkle-path form. Read-only.', idempotent: true },
   // category: 'Transactions',
   props: {
     txid: Property.ShortText({

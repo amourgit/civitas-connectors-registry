@@ -15,7 +15,7 @@ export const googleContactsAddContactAction = createAction({
   classification: 'WRITE',
   description: 'Add a new contact to your Google Contacts.',
   audience: 'human',
-  aiMetadata: { description: 'Creates a new person in the authenticated Google Contacts account from name, email, phone, company, and job title fields. Use when an agent needs to add someone to address book contacts; first and last name are required. Not idempotent — each call creates a separate contact even with identical input, so guard against duplicates.', idempotent: false },
+  usageHints: { description: 'Creates a new person in the authenticated Google Contacts account from name, email, phone, company, and job title fields. Use when an agent needs to add someone to address book contacts; first and last name are required. Not idempotent — each call creates a separate contact even with identical input, so guard against duplicates.', idempotent: false },
   displayName: 'Add Contact',
   outputSchema: addContactOutputSchema,
   props: {

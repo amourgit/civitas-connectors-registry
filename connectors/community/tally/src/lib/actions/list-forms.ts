@@ -12,7 +12,7 @@ export const listFormsAction = createAction({
 	description: 'List all forms in your Tally account',
 	audience: 'ai',
 	outputSchema: listFormsActionOutputSchema,
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists forms with pagination, including each form\'s id, name, workspace id, status, submission count, and closed state. Use to discover form ids before calling other form/submission/analytics atomics. Read-only, safe to retry.',
 		idempotent: true,

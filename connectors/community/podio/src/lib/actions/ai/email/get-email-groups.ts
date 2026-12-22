@@ -12,7 +12,7 @@ export const getEmailGroupsAction = createAction({
   description: 'Gets which groups of Podio emails the current user receives.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the connected user\'s email subscription settings: whether each group of Podio emails (digest, bulletin, reference, message, space, subscription) is on.',
     idempotent: true,

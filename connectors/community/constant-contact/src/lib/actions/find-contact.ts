@@ -12,7 +12,7 @@ export const findContact = createAction({
   displayName: 'Find Contact by Email',
   description: 'Looks up a contact by email address. Returns found = false instead of failing when there is no match. Deleted contacts are not returned.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Looks up one Constant Contact contact by exact email and returns it with lists, tags and custom fields, or found=false.',
     idempotent: true,
   },

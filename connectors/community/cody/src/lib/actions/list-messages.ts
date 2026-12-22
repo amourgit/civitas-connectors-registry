@@ -9,7 +9,7 @@ export const listMessagesAction = createAction({
     displayName: 'List Messages',
     description: "List the messages in a Cody conversation.",
     audience: 'ai',
-    aiMetadata: {
+    usageHints: {
         description:
             "Lists the message history of a single Cody conversation, returning each message's ID and content. The conversation ID is required (the list is scoped to one conversation); resolve it via List Conversations. Use to read a thread's history; to fetch one message use Get Message. Read-only and safe to retry.",
         idempotent: true,

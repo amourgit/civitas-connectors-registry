@@ -13,7 +13,7 @@ export const odooCreateRecord = createAction({
   displayName: 'Create Record',
   description: 'Create a record in any Odoo model from a JSON object of field values.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one record in any Odoo model from field values (create) and returns its id and display name. Use when no app-specific create action fits; check required fields with odoo_get_model_fields first. Not idempotent: each call creates a new record. If read_back_error is set, the record was created but could not be read back: do not create it again; read it with odoo_get_records using the returned id.',
     idempotent: false,

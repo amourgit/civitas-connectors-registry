@@ -12,7 +12,7 @@ export const lettaDetachTool = createAction({
   classification: 'WRITE',
   audience: 'ai',
   outputSchema: lettaSchemas.agentToolLink,
-  aiMetadata: {
+  usageHints: {
     description:
       'Detaches a tool from a Letta agent; the tool itself is kept and can be attached again. Returns the agent\'s remaining tool list. Idempotent in intent: detaching a detached tool leaves the same set.',
     idempotent: true,

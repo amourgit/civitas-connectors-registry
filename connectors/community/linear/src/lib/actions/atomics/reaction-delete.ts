@@ -11,7 +11,7 @@ export const linearReactionDeleteAtomic = createAction({
   displayName: 'Delete Reaction (AI)',
   description: 'Remove an emoji reaction by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one emoji reaction from a Linear comment, identified by the reaction ID returned by React to Comment. Only the reaction is removed, never the comment. Not idempotent: a second call fails because the reaction is already gone.',
     idempotent: false,

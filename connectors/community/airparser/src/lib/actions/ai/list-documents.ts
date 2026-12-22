@@ -20,7 +20,7 @@ export const listDocumentsAiAction = createAction({
 	displayName: 'List Documents',
 	description: 'List documents in an inbox, newest first, with optional filters.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists documents in one Airparser inbox, one page at a time (up to 100 per page), with optional date range (YYYY-MM-DD), text search and status filter. Returns document IDs and statuses plus hasNextPage; call again with page+1 while hasNextPage is true. Use Get Document for the parsed data. Read-only.',
 		idempotent: true,

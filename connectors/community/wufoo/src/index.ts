@@ -2,7 +2,7 @@ import {
   createCustomApiCallAction,
   HttpMethod,
 } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty, createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { wufooApiCall } from './lib/common/client';
 import { createFormEntryAction } from './lib/actions/create-form-entry';
 import { findFormAction } from './lib/actions/find-form';
@@ -10,13 +10,12 @@ import { findSubmissionByFieldAction } from './lib/actions/find-submission-by-fi
 import { getEntryDetailsAction } from './lib/actions/get-entry-details';
 import { newFormEntryTrigger } from './lib/triggers/new-form-entry';
 import { newFormTrigger } from './lib/triggers/new-form';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { wufooAuth } from './lib/auth';
 
-export const wufoo = createPiece({
+export const wufoo = createConnector({
   displayName: 'Wufoo',
   auth: wufooAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/wufoo.png',
   authors: ['krushnarout','onyedikachi-david'],
   actions: [

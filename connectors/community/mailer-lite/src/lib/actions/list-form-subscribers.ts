@@ -11,7 +11,7 @@ export const listFormSubscribersAction = createAction({
 	displayName: 'List Form Subscribers',
 	description: 'List the subscribers who signed up through a form.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the subscribers who signed up through a MailerLite form, given the form ID from list_forms. By default MailerLite returns active subscribers only; set status to list others. Cursor-paginated: pass meta.next_cursor back as cursor to get the next page. Read-only.',
 		idempotent: true,

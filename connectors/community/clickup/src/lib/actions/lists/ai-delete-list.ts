@@ -9,7 +9,7 @@ export const clickupDeleteList = createAction({
   classification: 'DESTRUCTIVE',
   description: 'Delete a ClickUp list by its ID',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently delete a ClickUp list (and all tasks it contains) by list ID. This is destructive and cannot be undone, so confirm the ID before calling. Resolve the list ID with Get Folder Lists / Get Folderless Lists for the intended folder/space first — do not reuse a stale or copied ID, as any list the connection can access will be deleted. Deleting an already-deleted list fails rather than succeeding, so treat it as non-idempotent.',
     idempotent: false,

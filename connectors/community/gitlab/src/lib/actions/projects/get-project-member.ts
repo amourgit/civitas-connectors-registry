@@ -12,7 +12,7 @@ export const getProjectMemberAction = createAction({
   description: 'Gets the membership and access level of one user in a project.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one user membership in a GitLab project with the access level. By default only direct members are found; set Include Inherited to also find members who get access through a parent or shared group. Not found means the user is not a member.',
     idempotent: true,
   },

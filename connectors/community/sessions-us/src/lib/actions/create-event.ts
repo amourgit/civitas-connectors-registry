@@ -14,7 +14,7 @@ export const createEvent = createAction({
   displayName: 'Create Event',
   description: 'Creates a draft event people can register for once published.',
   audience: 'both',
-  aiMetadata: { description: 'Create a new event on Sessions.us with a name, start/end time, and timezone. Use when an agent needs to schedule an event (a public, registration-based gathering, as opposed to a private session). Creates a new event each call, so it is not idempotent — repeating it produces duplicate events.', idempotent: false },
+  usageHints: { description: 'Create a new event on Sessions.us with a name, start/end time, and timezone. Use when an agent needs to schedule an event (a public, registration-based gathering, as opposed to a private session). Creates a new event each call, so it is not idempotent — repeating it produces duplicate events.', idempotent: false },
   propertyGroups: [
     {
       key: 'details',

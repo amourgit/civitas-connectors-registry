@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -39,7 +39,7 @@ interface IncomingPhoneNumbersResponse {
 }
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof twilioAuth>,
+  CredentialValueForAuthProperty<typeof twilioAuth>,
   Record<string, unknown>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -102,7 +102,7 @@ export const twilioNewPhoneNumber = createTrigger({
   classification: 'READ',
   displayName: 'New Phone Number',
   description: 'Triggers when you add a new phone number to your account.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new phone number is provisioned on the Twilio account. Each event represents one newly added incoming phone number with its capabilities and configuration.',
   },
   props: {},

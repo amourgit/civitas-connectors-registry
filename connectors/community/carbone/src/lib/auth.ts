@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { CarboneApiError, carboneClient } from './common/client';
 
-export const carboneAuth = PieceAuth.SecretText({
+export const carboneAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: `

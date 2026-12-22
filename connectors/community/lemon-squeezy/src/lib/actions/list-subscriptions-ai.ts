@@ -11,7 +11,7 @@ export const listSubscriptionsAi = createAction({
   description: 'List subscriptions filtered by IDs, email or status.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Lemon Squeezy subscriptions filtered by any of: store ID, order ID, order item ID, product ID, variant ID, exact customer email, status (on_trial, active, paused, past_due, unpaid, cancelled, expired). Page-based; check has_more. Read-only and idempotent.',
     idempotent: true,

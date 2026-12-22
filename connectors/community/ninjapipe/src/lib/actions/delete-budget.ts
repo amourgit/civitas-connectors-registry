@@ -11,7 +11,7 @@ export const deleteBudget = createAction({
   displayName: 'Delete Budget',
   description: 'Permanently deletes a budget.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently delete one NinjaPipe budget by ID (budgetId; get it from a list or search step). Cannot be undone. A second call fails with 404 because the budget is gone.',
     idempotent: false,
   },

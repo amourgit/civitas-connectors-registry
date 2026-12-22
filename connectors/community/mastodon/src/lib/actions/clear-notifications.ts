@@ -11,7 +11,7 @@ export const clearNotifications = createAction({
   displayName: 'Clear All Notifications',
   description: 'Remove all notifications of the connected account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently removes ALL notifications of the connected account in one call; this cannot be undone. Prefer Dismiss Notification to remove a single one. Repeating it is harmless.',
     idempotent: true,

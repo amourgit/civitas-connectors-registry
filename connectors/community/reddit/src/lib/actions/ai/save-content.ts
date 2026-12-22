@@ -12,7 +12,7 @@ export const redditSaveContent = createAction({
   description: 'Saves a post or comment to your saved items.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Saves a post (t3_) or comment (t1_) to your account\'s saved items; saving twice is harmless. Category only applies to Reddit Premium accounts (see List Saved Categories). Read saved items with List User Content (where = saved). Needs the `save` scope: older connections must reconnect.',
     idempotent: true,

@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { skyprepAuth } from './lib/common/auth';
 import { enrollAUserIntoACource } from './lib/actions/enroll-a-user-into-a-cource';
 import { enrollAUserIntoAUserGroup } from './lib/actions/enroll-a-user-into-a-user-group';
@@ -7,10 +7,9 @@ import { courceFailed } from './lib/triggers/cource-failed';
 import { newUser } from './lib/triggers/new-user';
 import { courcePassed } from './lib/triggers/cource-passed';
 
-export const skyprep = createPiece({
+export const skyprep = createConnector({
   displayName: 'SkyPrep',
   auth: skyprepAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/skyprep.png',
   description:
     ' SkyPrep is a powerful Learning Management System (LMS) designed to help businesses and organizations deliver effective training and educational content to their employees and users.',

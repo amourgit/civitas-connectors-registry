@@ -1,6 +1,6 @@
 import { DedupeStrategy, HttpMethod, Polling, pollingHelper } from '@civitas/connector-common';
 import {
-    AppConnectionValueForAuthProperty,
+    CredentialValueForAuthProperty,
     createTrigger,
     Property,
     StaticPropsValue,
@@ -17,7 +17,7 @@ export const newAlertTrigger = createTrigger({
     classification: 'READ',
     displayName: 'New Alert',
     description: 'Triggers when a new alert is created.',
-    aiMetadata: {
+    usageHints: {
         description:
             'Fires once per new JSM Operations alert, checked every few minutes, optionally limited by an alert search query. Each run carries one alert. Needs an Atlassian account connection.',
     },
@@ -51,7 +51,7 @@ function newAlertProps() {
     };
 }
 
-function polling(): Polling<AppConnectionValueForAuthProperty<typeof jsmOpsAuth>, StaticPropsValue<NewAlertProps>> {
+function polling(): Polling<CredentialValueForAuthProperty<typeof jsmOpsAuth>, StaticPropsValue<NewAlertProps>> {
     return {
         strategy: DedupeStrategy.TIMEBASED,
         items: async ({ auth, propsValue, lastFetchEpochMS }) => {
@@ -139,7 +139,7 @@ const TEST_PAGE_SIZE = 10;
 type NewAlertProps = ReturnType<typeof newAlertProps>;
 
 type FetchParams = {
-    auth: AppConnectionValueForAuthProperty<typeof jsmOpsAuth>;
+    auth: CredentialValueForAuthProperty<typeof jsmOpsAuth>;
     filter: string | undefined;
     since: number;
 };

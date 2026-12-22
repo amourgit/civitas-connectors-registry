@@ -14,7 +14,7 @@ export const getLinkClicksAction = createAction({
   displayName: 'Get Link Clicks',
   description: 'Retrieve click statistics for specific short links by their IDs.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves click counts for one or more short links (by link ID) on a domain, optionally for a start/end date range (both dates needed). Returns a map of link ID to clicks. Read-only and idempotent.',
     idempotent: true,

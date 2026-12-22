@@ -11,7 +11,7 @@ export const getBranchAction = createAction({
   description: 'Gets one branch with its latest commit.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one GitLab branch by name: latest commit, whether it is merged, protected or the default branch, and push/merge permissions for the connected user.',
     idempotent: true,

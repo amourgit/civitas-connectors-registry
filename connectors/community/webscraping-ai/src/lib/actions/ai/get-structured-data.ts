@@ -13,7 +13,7 @@ export const getStructuredDataAction = createAction({
 		'Returns parsed structured data for a page on a supported site such as YouTube, Instagram, LinkedIn or Reddit.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns parsed structured data (title, author, counts, comments and similar) for a page on a supported site such as a YouTube video, an Instagram post or profile, a LinkedIn profile, company or job, or a Reddit post. Check parse_status: an unsupported or missing page still returns 200. Reddit pages cost 50 credits. Read-only on the target site.',
 		idempotent: true,

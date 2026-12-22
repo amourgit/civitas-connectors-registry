@@ -11,7 +11,7 @@ export const createPageVideoPostAction = createAction({
   displayName: 'Create Page Video Post',
   description: 'Publishes a video on a Facebook Page from a video URL.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Publish a video to a Facebook Page from a publicly reachable video URL (up to 1 GB or 20 minutes), with an optional title and description. Facebook processes the video after the call returns. Returns the video ID only, which is not a post ID; find the resulting post with Get Page Posts. Not idempotent: each call uploads a new video.',
     idempotent: false,

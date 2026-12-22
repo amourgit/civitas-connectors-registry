@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { fliqrConfig } from './common/models';
 
-export const fliqrAuth = PieceAuth.SecretText({
+export const fliqrAuth = ConnectorAuth.SecretText({
   displayName: 'Fliqr API Access Token',
   required: true,
   description: `

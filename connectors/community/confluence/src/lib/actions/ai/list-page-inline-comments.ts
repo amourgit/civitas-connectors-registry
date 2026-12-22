@@ -13,7 +13,7 @@ export const listPageInlineCommentsAction = createAction({
 	description: 'Lists the inline comments on a page.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the top-level inline comments on a Confluence page, with their bodies. Use List Inline Comment Replies for the replies under a comment. Pass nextCursor back as Cursor for the next page.',
 		idempotent: true,

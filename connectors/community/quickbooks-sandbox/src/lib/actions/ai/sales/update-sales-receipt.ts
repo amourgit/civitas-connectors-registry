@@ -13,7 +13,7 @@ export const updateSalesReceiptAction = createAction({
 	description: 'Changes fields of an existing sales receipt.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you set on one sales receipt (a sparse update); the latest SyncToken is read first. Setting Lines replaces all existing lines, so pass the full list (from Get Sales Receipt) with your changes. Get the id from List Sales Receipts.',
 		idempotent: true,

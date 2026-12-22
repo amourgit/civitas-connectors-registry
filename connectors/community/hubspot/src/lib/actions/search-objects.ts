@@ -11,7 +11,7 @@ export const searchObjectsAction = createAction({
 	description: 'Searches any CRM object type with full filter, sort and paging support.',
 	audience: 'ai',
 	outputSchema: searchObjectsOutputSchema,
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches any CRM object type using HubSpot\'s full filter syntax, which the Find actions cannot express. Filter Groups are OR-ed together and the filters inside one group are AND-ed, so "deals over 10000 OR closing this month" is two groups while "over 10000 AND closing this month" is one group with two filters. HubSpot allows at most 5 groups, 6 filters per group and 18 filters overall. Each operator takes a specific key and sending the wrong one is rejected: EQ, NEQ, LT, LTE, GT, GTE and CONTAINS_TOKEN take a single "value"; IN and NOT_IN take an array called "values"; BETWEEN takes "value" as the lower bound together with "highValue" as the upper bound; HAS_PROPERTY and NOT_HAS_PROPERTY take neither. EQ alone is what the Find actions already do, so prefer them for a simple lookup. Results are paged with a cursor returned as paging.next.after and capped at 200 per page, dates are ISO 8601 or epoch milliseconds, and only the properties asked for come back. Read-only and idempotent.',
 		idempotent: true,

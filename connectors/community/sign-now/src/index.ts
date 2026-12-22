@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { signNowAuth } from './lib/common/auth';
 import { cancelInviteAction } from './lib/actions/cancel-invite';
 import { createDocumentFromTemplateAndSendInviteAction } from './lib/actions/create-document-from-template-and-send-invite';
@@ -15,14 +15,13 @@ import { newDocumentTrigger } from './lib/triggers/new-document';
 import { documentGroupCompletedTrigger } from './lib/triggers/document-group-completed';
 import { documentUpdatedTrigger } from './lib/triggers/document-updated';
 
-export const signNow = createPiece({
+export const signNow = createConnector({
   displayName: 'SignNow',
   description:
     'eSignature platform for sending, signing, and managing documents.',
   auth: signNowAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/sign-now.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: [],
   actions: [
     cancelInviteAction,

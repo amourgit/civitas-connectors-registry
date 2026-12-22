@@ -13,7 +13,7 @@ export const mauticDeletePointTriggerAction = createAction({
 	description: 'Permanently deletes a Mautic point trigger.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a point trigger and its events. Cannot be undone.',
 		idempotent: false,
 	},

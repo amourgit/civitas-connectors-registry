@@ -13,7 +13,7 @@ export const zohoBookingsRescheduleAppointmentAction = createAction({
 	description: 'Move an appointment to a new time or another staff member.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Move an appointment, by its booking ID, to a new start time and/or a different staff member or staff group. Provide at least one of the three; use Get Available Slots to pick a free time. Not idempotent.',
 		idempotent: false,

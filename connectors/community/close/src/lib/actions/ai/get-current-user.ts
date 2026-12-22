@@ -42,7 +42,7 @@ export const getCurrentUser = createAction({
   displayName: 'Get Current User',
   description: 'Get the Close user who owns the API key.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the Close user that owns the connection API key: id (user_...), email, first/last name, organization IDs and the connected email accounts (emailacct_... IDs with their sender emails, needed by Subscribe Contact to Sequence). Never returns API keys or tokens. Read-only.',
     idempotent: true,
   },

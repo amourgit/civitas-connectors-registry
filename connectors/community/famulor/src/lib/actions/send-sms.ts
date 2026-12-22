@@ -10,7 +10,7 @@ export const sendSms = createAction({
   displayName: 'Send SMS',
   description: 'Send an SMS message using one of your purchased phone numbers.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Send a single SMS text message from one of the account\'s purchased numbers to a recipient. Use for plain SMS delivery; for WhatsApp use the WhatsApp send actions instead. Each call delivers a new message, so it is not idempotent.',
     idempotent: false,

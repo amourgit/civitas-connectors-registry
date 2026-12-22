@@ -14,7 +14,7 @@ export const updateEstimateCommentAction = createAction({
 	description: 'Changes a comment on an estimate.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes the text or customer visibility of a comment on an estimate. Fields left empty are not sent. Use List Estimates for the estimate ID and List Estimate Comments for the comment ID.',
 		idempotent: true,

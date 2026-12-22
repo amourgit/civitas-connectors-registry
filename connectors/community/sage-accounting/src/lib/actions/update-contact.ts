@@ -13,7 +13,7 @@ export const updateContactAction = createAction({
   displayName: 'Update Contact',
   description: 'Updates an existing customer or vendor contact in Sage Accounting.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update fields on an existing Sage Accounting contact (customer or vendor), identified by its ID. Only the fields you provide are changed. Safe to retry with the same values.',
     idempotent: true,

@@ -57,7 +57,7 @@ export const listRecordsAtomic = createAction({
   displayName: 'List Records',
   description: 'Lists records of a module, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists records of one Zoho CRM module one page at a time (up to 200), sorted by id, Created_Time or Modified_Time, optionally within a custom view. Use to browse or page through a module; it does not filter by field value, so use Get Record when you know the id. Returns at most 50 fields per record (default: id, then custom fields, then standard fields, up to 50). Read-only and idempotent.',
     idempotent: true,
@@ -135,7 +135,7 @@ export const getRecordAtomic = createAction({
   displayName: 'Get Record',
   description: 'Gets one record by id.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Zoho CRM record by module API name and record id, with all fields (keys are field API names, custom fields included) unless a field list is given. Use when you hold a record id; use List Records to browse. Read-only and idempotent.',
     idempotent: true,
@@ -163,7 +163,7 @@ export const createRecordAtomic = createAction({
   displayName: 'Create Record',
   description: 'Creates a record in any module from a JSON object of fields.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one record in any Zoho CRM module (standard or custom) from a JSON object of field API names; prefer Create Lead, Create Contact, Create Deal or Create Event for those modules, and Upsert Record when the record may already exist. Resolve field API names and required fields with Get Module Fields first. Not idempotent: each call creates a new record.',
     idempotent: false,
@@ -191,7 +191,7 @@ export const updateRecordAtomic = createAction({
   displayName: 'Update Record',
   description: 'Updates the given fields of a record; other fields are unchanged.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates only the fields present in data on one Zoho CRM record; fields you omit keep their values and a field set to null is cleared. Multi-select picklists are replaced unless listed in append_multiselect_fields. Not idempotent: every call counts as an edit and runs the module\'s on-edit workflows unless automation is skipped.',
     idempotent: false,
@@ -231,7 +231,7 @@ export const deleteRecordAtomic = createAction({
   displayName: 'Delete Record',
   description: 'Deletes a record (moves it to the Recycle Bin).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one Zoho CRM record by module and id; it moves to the Recycle Bin, restorable only from the Zoho UI. Only use when the user asked to delete; to change data use Update Record. Not idempotent: a second call on the same id fails.',
     idempotent: false,
@@ -259,7 +259,7 @@ export const upsertRecordAtomic = createAction({
   displayName: 'Upsert Record',
   description: 'Updates the matching record or creates it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Inserts or updates one Zoho CRM record, matching on duplicate_check_fields (Zoho default: Email for Leads/Contacts, Account_Name for Accounts, Deal_Name for Deals, Name for custom modules); the result says action insert or update. Use as find-or-create. Not idempotent: when the data has no value for a duplicate-check field, every call inserts a new record.',
     idempotent: false,

@@ -15,7 +15,7 @@ export const rejectInvoiceAction = createAction({
   description: 'Rejects a Zoho Books invoice that is pending approval.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Rejects an invoice that is pending approval, with an optional reason; use Approve Invoice to approve it instead. Needs the invoice approval workflow enabled in Zoho Books.',
     idempotent: true,

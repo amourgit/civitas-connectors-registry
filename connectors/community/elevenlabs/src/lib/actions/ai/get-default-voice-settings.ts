@@ -12,7 +12,7 @@ export const getDefaultVoiceSettings = createAction({
   description: 'Get the default text-to-speech voice settings',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the default voice settings (stability, similarity_boost, style, speed, use_speaker_boost) applied to voices that have no custom settings. Use as a reference before tuning a voice.',
     idempotent: true,
   },

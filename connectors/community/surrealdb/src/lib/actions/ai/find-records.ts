@@ -13,7 +13,7 @@ export const findRecordsAction = createAction({
   description: 'Finds records in a table using filters, sorting and paging.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns records of a table matching all the filters, optionally only some fields, sorted by one field, with paging (has_more, next_start). Values are sent as typed variables, never spliced into the query. Use Count Records for totals and Get Record for one id; table names come from List Tables. Read-only.',
     idempotent: true,
   },

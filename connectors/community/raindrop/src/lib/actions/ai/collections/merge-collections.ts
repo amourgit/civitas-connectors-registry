@@ -15,7 +15,7 @@ export const raindropMergeCollectionsAction = createAction({
   description: 'Merges several collections into one.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves the bookmarks of the listed collections into a target collection and removes the merged collections. Get all IDs from List Collections or List Child Collections. Cannot be undone.',
     idempotent: false,

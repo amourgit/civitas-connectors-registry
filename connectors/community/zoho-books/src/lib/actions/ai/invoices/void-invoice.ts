@@ -15,7 +15,7 @@ export const voidInvoiceAction = createAction({
   description: 'Voids an invoice in Zoho Books.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Voids an invoice; its payments and applied credits are unlinked and become customer credits. Mark Invoice Draft reopens a voided invoice.',
     idempotent: false,

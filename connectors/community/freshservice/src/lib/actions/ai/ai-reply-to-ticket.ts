@@ -12,7 +12,7 @@ export const aiReplyToTicket = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: freshserviceSchemas.conversation,
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a public reply on a Freshservice ticket by numeric ticket id; the requester receives it by email. Use Add Ticket Note for internal comments. Not idempotent — each call sends another email.',
     idempotent: false,

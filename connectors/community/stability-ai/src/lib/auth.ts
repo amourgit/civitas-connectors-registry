@@ -1,5 +1,5 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { StabilityAiError, stabilityClient } from './common/client';
 
 async function validateApiKey(apiKey: string | undefined): Promise<{ valid: true } | { valid: false; error: string }> {
@@ -19,10 +19,10 @@ async function validateApiKey(apiKey: string | undefined): Promise<{ valid: true
   }
 }
 
-export const stabilityAiAuth = PieceAuth.CustomAuth({
+export const stabilityAiAuth = ConnectorAuth.CustomAuth({
   description: 'Create or copy an API key at https://platform.stability.ai/account/keys.',
   props: {
-    api_key: PieceAuth.SecretText({
+    api_key: ConnectorAuth.SecretText({
       displayName: 'API Key',
       required: true,
     }),

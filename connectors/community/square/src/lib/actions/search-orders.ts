@@ -12,7 +12,7 @@ export const searchOrdersAction = createAction({
   displayName: 'Search Orders',
   description: 'Finds orders by location, state, customer and creation date, newest first.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Searches Square orders with filters picked from lists; agents use Search Orders (by ID). Read-only and safe to retry.',
     idempotent: true,
   },

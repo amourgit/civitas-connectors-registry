@@ -14,7 +14,7 @@ export const moxieCreateOrUpdateCalendarEventAction = createAction({
   displayName: 'Create or Update Calendar Event',
   description: 'Create a Moxie calendar event, or update one by id.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Moxie calendar event when Event ID is empty (Start Time and End Time required), or updates the event with that id; when updating, pass every field the event should keep. Use to block time or mirror meetings from another calendar. Not idempotent in create mode: each call without an Event ID creates another event.',
     idempotent: false,

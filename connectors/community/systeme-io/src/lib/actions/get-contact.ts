@@ -12,7 +12,7 @@ export const getContact = createAction({
   displayName: 'Get Contact',
   description: 'Get a contact with its fields and tags',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves one Systeme.io contact by its numeric id, including all contact field values and assigned tags. Use when you already have the contact id (from a trigger or a search); use Find Contact by Email when you only have the email. Read-only and idempotent; fails with a not-found error for an unknown id.',
     idempotent: true,

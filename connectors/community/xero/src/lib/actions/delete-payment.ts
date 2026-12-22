@@ -12,7 +12,7 @@ export const xeroDeletePayment = createAction({
   displayName: 'Delete Payment',
   description: 'Deletes (reverses) a payment so the invoice or bill is unpaid again.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a payment by PaymentID by setting its status to DELETED, which puts the amount back on the invoice or bill; Xero refuses reconciled payments and batch payments. Use Search Payments to find the PaymentID. Idempotent: deleting an already deleted payment leaves it deleted.',
     idempotent: true,

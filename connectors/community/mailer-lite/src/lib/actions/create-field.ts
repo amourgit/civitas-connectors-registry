@@ -11,7 +11,7 @@ export const createFieldAction = createAction({
 	displayName: 'Create Field',
 	description: 'Create a custom subscriber field.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Create a MailerLite custom subscriber field with a name and type (text, number or date). The type cannot be changed later. Returns the field with its key, which is what goes into a subscriber\'s fields object. Check list_fields first: not idempotent, and a duplicate name returns a validation error.',
 		idempotent: false,

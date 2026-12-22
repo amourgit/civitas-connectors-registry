@@ -12,7 +12,7 @@ export const rerankDocumentsAction = createAction({
   description: 'Rank documents by relevance to a query.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Rank a list of text documents by relevance to a query using a Jina reranker model; returns each document index with a relevance score, best first. Use it to reorder search or retrieval results. Stateless compute with no side effects.',
     idempotent: true,

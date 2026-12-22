@@ -10,7 +10,7 @@ export const listLatestTopicsAction = createAction({
   displayName: 'List Latest Topics',
   description: 'Lists the latest Discourse topics, 30 per page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the most recently active public Discourse topics visible to the API user, 30 per page (page starts at 0), optionally ordered by created, activity, views, posts or likes. Use Search for keyword queries and List Category Topics for one category. Read-only.',
     idempotent: true,

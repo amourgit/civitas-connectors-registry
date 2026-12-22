@@ -12,7 +12,7 @@ export const getInboxNewCountAction = createAction({
   description: 'Counts your unread notifications.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns how many unviewed notifications are in the connected user\'s Podio inbox. To list them use Get Notifications with Viewed set to "false".',
     idempotent: true,

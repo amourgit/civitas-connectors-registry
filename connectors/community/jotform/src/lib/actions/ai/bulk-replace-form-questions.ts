@@ -12,7 +12,7 @@ export const bulkReplaceFormQuestions = createAction({
   displayName: 'Bulk Replace Form Questions',
   description: "Bulk-replace all of a form's questions from a JSON array.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Replaces a form's questions from a JSON array of question objects. Each entry with a \"qid\" replaces that existing question in place; entries with no qid are appended as new questions numbered from the array position. Not a merge — read the form's current questions first if any should be kept. Not idempotent — every call rewrites the question set.",
     idempotent: false,

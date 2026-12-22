@@ -14,7 +14,7 @@ export const updateProjectAction = createAction({
 	description: "Changes a project's name, customer, billing method or budget.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Changes a project's name, customer, description, billing method, rate or budget. Fields left empty keep their current value. Use List Projects to find the ID; use Create Task to add tasks.",
 		idempotent: true,

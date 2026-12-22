@@ -1,4 +1,4 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 type PostArgs = {
@@ -53,7 +53,7 @@ const { slackSendMessageToMultipleUsersAction } = await import(
 const { slackConcurrency, FLOW_TIMEOUT_DEFAULT_MS } = await import('../src/lib/common/concurrency');
 
 const auth = {
-  type: AppConnectionType.CUSTOM_AUTH,
+  type: CredentialType.CUSTOM_AUTH,
   props: { botToken: 'xoxb-secret-token-value' },
 };
 

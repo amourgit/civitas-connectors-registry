@@ -11,7 +11,7 @@ export const countTokensAction = createAction({
   classification: 'READ',
   displayName: 'Count Tokens',
   description: 'Counts how many input tokens a prompt would use for a given model, without generating a response.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Counts the input tokens a prompt and optional system prompt would use for a given Claude model, without sending it to be answered. Use to check a prompt fits a model\'s context window or to estimate cost before calling Ask Claude or Extract Structured Data. Idempotent: it only counts, it never generates.',
     idempotent: true,

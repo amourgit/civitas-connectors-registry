@@ -12,7 +12,7 @@ export default createAction({
   description: 'Permanently deletes an absence in Clockodo. The absence must be declined or cancelled first (use Update Absence).',
   audience: 'both',
   outputSchema: clockodoOutputSchemas.deleted,
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Clockodo absence identified by its numeric absence_id. Clockodo only deletes absences that are declined or cancelled; decline or cancel it with Update Absence first. Use to remove an absence record (e.g. a cancelled leave request); locate the absence_id first via Get Absences if unknown. Not idempotent: a second call for the same id fails because the absence no longer exists.',
     idempotent: false,

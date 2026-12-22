@@ -10,7 +10,7 @@ export const createTagAction = createAction({
 	displayName: 'Create Tag',
 	description: 'Creates a tag, or returns the existing tag with that name.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a tag with the given name, or returns the existing tag when one already has that name in any letter case (the existing name is left as it is). Calling it again returns the same tag, so it is safe to retry.',
 		idempotent: true,

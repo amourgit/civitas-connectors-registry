@@ -15,7 +15,7 @@ export const zohoDeskAddContactFollowersAction = createAction({
 	description: 'Adds agents as followers of a contact.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds agents (from List Agents) as followers of one contact so they get its updates.',
 		idempotent: true,

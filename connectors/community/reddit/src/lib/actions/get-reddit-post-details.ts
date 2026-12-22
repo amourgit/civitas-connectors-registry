@@ -12,7 +12,7 @@ export const getRedditPostDetails = createAction({
   displayName: 'Get Post Details',
   description: 'Get the title, text, score and other details of one post.',
   audience: 'human',
-  aiMetadata: { description: 'Looks up one specific Reddit post by its ID and returns its full metadata (title, author, body, score, counts, flags). Use it when you already have a post ID and need details for that single post, not to browse a subreddit. Accepts the ID with or without the t3_ prefix. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Looks up one specific Reddit post by its ID and returns its full metadata (title, author, body, score, counts, flags). Use it when you already have a post ID and need details for that single post, not to browse a subreddit. Accepts the ID with or without the t3_ prefix. Read-only and idempotent.', idempotent: true },
   props: {
     post_id: Property.ShortText({
       displayName: 'Post ID',

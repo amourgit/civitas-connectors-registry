@@ -10,7 +10,7 @@ export const shopifyAiDeleteMetaobjectDefinition = createAction({
   displayName: 'Delete Metaobject Definition',
   description: 'Permanently delete a metaobject type and every entry of it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one metaobject definition (a custom content type) AND every entry of that type; references to those entries from metafields break. Check metaobjects_count with list_metaobject_definitions and confirm before calling. To remove only some entries use delete_metaobject or bulk_delete_metaobjects. Cannot be undone; a repeat call fails because the definition is gone. Needs the write_metaobject_definitions access scope.',
     idempotent: false,

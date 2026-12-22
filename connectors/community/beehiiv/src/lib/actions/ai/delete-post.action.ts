@@ -11,7 +11,7 @@ export const deletePostAiAction = createAction({
 	displayName: 'Delete Post',
 	description: 'Deletes a draft post, or archives a published post.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes one beehiiv post by Post ID: a draft is removed permanently, a confirmed (published or scheduled) post is archived instead. Returns what happened. Running it again on a removed draft fails with not found.',
 		idempotent: false,

@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createApplication } from './lib/actions/create-application';
 import { customApiCall } from './lib/actions/custom-api-call';
 import { deleteApplication } from './lib/actions/delete-application';
@@ -13,12 +13,11 @@ import { sendNotification } from './lib/actions/send-notification';
 import { updateApplication } from './lib/actions/update-application';
 import { gotifyAuth } from './lib/auth';
 
-export const gotify = createPiece({
+export const gotify = createConnector({
   displayName: 'Gotify',
   description: 'Self-hosted push notification service',
   logoUrl: 'https://cdn.activepieces.com/pieces/gotify.png',
-  minimumSupportedRelease: '0.88.2',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   authors: ['MyWay', 'kishanprmr', 'khaledmashaly', 'abuaboud'],
   auth: gotifyAuth,
   actions: [

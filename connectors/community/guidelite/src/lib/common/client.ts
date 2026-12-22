@@ -1,11 +1,11 @@
 import { HttpMethod, httpClient } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { guideliteAuth } from '../common/auth';
 
 export const BASE_URL = `https://api.guidelite.ai/external-api/v1`;
 
 export async function makeRequest(
-  {secret_text}: AppConnectionValueForAuthProperty<typeof guideliteAuth>,
+  {secret_text}: CredentialValueForAuthProperty<typeof guideliteAuth>,
   method: HttpMethod,
   path: string,
   body?: unknown

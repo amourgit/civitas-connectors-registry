@@ -12,7 +12,7 @@ export const getBudgetAction = createAction({
 	description: 'Gets one budget by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one budget with its period, type, per-account amounts (BudgetDetail) and SyncToken. Needs QuickBooks Online Plus or Advanced. Get the id from List Budgets or Create Budget.',
 		idempotent: true,

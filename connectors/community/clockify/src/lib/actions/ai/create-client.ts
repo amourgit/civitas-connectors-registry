@@ -13,7 +13,7 @@ export const createClientAction = createAction({
 	description: 'Creates a client in a workspace.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a client in a Clockify workspace and returns it with its ID, to attach projects to. Not idempotent: client names must be unique, so a repeat fails.',
 		idempotent: false,

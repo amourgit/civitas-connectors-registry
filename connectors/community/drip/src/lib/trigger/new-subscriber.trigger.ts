@@ -14,7 +14,7 @@ export const dripNewSubscriberEvent = createTrigger({
   classification: 'READ',
   displayName: 'New Subscriber',
   description: 'Triggers when a subscriber is created in your Drip account.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new subscriber is created in the selected Drip account (Drip event subscriber.created), with the subscriber profile. Represents a contact being added to the list.',
   },
   props: {

@@ -12,7 +12,7 @@ export const listChatflowsAction = createAction({
 	description: 'Lists every chatflow in the Flowise workspace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists all chatflows (including agentflows) in the workspace with their ids, names, type and deployment state. Use it to find the Chatflow ID that Make Prediction, Get Chatflow and the chat message, feedback and lead actions take.',
 		idempotent: true,

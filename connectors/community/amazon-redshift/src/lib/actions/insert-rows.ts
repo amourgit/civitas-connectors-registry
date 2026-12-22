@@ -30,7 +30,7 @@ export const insertRows = createAction({
   description: 'Inserts one or more rows into a table.',
   audience: 'both',
   outputSchema: insertRowsOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: `Inserts up to ${MAX_ROWS} rows into an Amazon Redshift table in one INSERT statement, each row a map of column names to values; if any row fails, none are inserted. Columns a row leaves empty get the column default. Returns only the inserted row count, because Redshift cannot return the stored rows. Not idempotent: each call appends new rows.`,
     idempotent: false,
   },

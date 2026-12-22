@@ -15,7 +15,7 @@ export const sportsNewsSearch = createAction({
   description:
     'Find articles from Sportsnaut, Forever Blueshirts and other sports sites.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Dappier sports-news sources for articles matching a natural-language query or URL. Choose this for sports-specific content rather than the general web search action. Optionally tune result count, restrict to a preferred domain, and pick the search algorithm (semantic, most recent, most recent + semantic, or trending) to control whether matching is contextual or recency-driven. Read-only and safe to repeat.',
     idempotent: true,

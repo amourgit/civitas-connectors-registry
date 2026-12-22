@@ -20,7 +20,7 @@ export const updateLineItemAction = createAction({
     displayName: 'Update Line Item',
     description: 'Updates a line item in HubSpot.',
     audience: 'both',
-    aiMetadata: { description: 'Update properties (product, quantity, price, etc.) on an existing HubSpot line item identified by Line Item ID; only supplied fields change. Applying the same values repeatedly is idempotent. Use a find action to obtain the line item ID first.', idempotent: true },
+    usageHints: { description: 'Update properties (product, quantity, price, etc.) on an existing HubSpot line item identified by Line Item ID; only supplied fields change. Applying the same values repeatedly is idempotent. Use a find action to obtain the line item ID first.', idempotent: true },
     outputSchema: crmObjectOutputSchema,
     propertyGroups: [
         {

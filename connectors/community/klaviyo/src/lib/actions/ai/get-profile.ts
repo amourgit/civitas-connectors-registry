@@ -12,7 +12,7 @@ export const getProfileAi = createAction({
   displayName: 'Get Profile',
   description: 'Get one Klaviyo profile by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Klaviyo profile by profile ID: identity, location, custom properties and, on request, marketing consent and the IDs of the lists and segments it belongs to. Find the ID with Find Profile by Email/Phone or List Profiles. Read-only and idempotent.',
     idempotent: true,
   },

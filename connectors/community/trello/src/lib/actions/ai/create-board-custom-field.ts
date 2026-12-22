@@ -17,7 +17,7 @@ export const createBoardCustomField = createAction({
   description: 'Define a new custom field on a board.',
   audience: 'ai',
   outputSchema: customFieldActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Defines a new custom field on a board and returns its id. Use it when a board lacks a field the workflow needs; check List Board Custom Fields first, because Trello allows two fields with the same name and each call creates another one. A dropdown field is created empty, so follow up with Create Custom Field Option for each choice before any card can be given a value. Requires the Custom Fields Power-Up on the board; not idempotent.',
     idempotent: false,

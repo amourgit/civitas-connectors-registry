@@ -17,7 +17,7 @@ export const listCardVotes = createAction({
   description: 'List the members who voted on a card.',
   audience: 'ai',
   outputSchema: listCardVotesActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the members who have voted on a card, returning each member id and username, with the count as the vote tally. Use it to rank cards by support, or to check whether a member has already voted before calling Vote On Card or Remove Card Vote. Requires the Voting Power-Up on the board. Read-only and idempotent.',
     idempotent: true,

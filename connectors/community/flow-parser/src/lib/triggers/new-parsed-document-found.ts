@@ -4,7 +4,7 @@ import {
   pollingHelper,
 } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   TriggerStrategy,
   createTrigger,
 } from '@civitas/connector-sdk';
@@ -14,7 +14,7 @@ import dayjs from 'dayjs';
 
 const BASE_URL = 'https://api.flowparser.one/v1';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof flowParserAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof flowParserAuth>, Record<string, never>> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ auth, lastFetchEpochMS }) => {
     try {
@@ -68,7 +68,7 @@ export const newParsedDocumentFound = createTrigger({
   name: 'new_parsed_document_found',
   displayName: 'New Parsed Document Found',
   description: 'Triggers when a document has been successfully parsed',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires whenever any document reaches the parsed status in FlowParser, polling all status changes regardless of which template was used. Represents a newly extracted/parsed document and is the template-agnostic counterpart to the by-template trigger.',
   },
   props: {},

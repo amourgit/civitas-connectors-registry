@@ -9,7 +9,7 @@ export const getJob = createAction({
   displayName: "Get a Job",
   description: "Retrieves a single job by ID from Housecall Pro.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Fetch one Housecall Pro job by its job ID, optionally expanding attachments and/or appointments. Read-only and repeatable. Use when you already have a job ID; to discover jobs by customer, status, or date range use Get Jobs instead.",
     idempotent: true,
   },

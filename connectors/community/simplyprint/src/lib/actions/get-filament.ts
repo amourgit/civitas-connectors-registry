@@ -11,7 +11,7 @@ export const getFilamentAction = createAction({
   displayName: 'Get Filament',
   description: 'Get detailed information about a specific filament spool by numeric ID or 4-character short ID (uid).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read-only lookup of a single filament spool\'s full details by numeric spool ID or 4-char short ID (uid). Pick this when you already have one spool reference and need its current attributes (material, color, remaining amount, etc.); to enumerate spools instead, use the list action.',
     idempotent: true,

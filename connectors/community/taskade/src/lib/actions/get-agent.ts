@@ -14,7 +14,7 @@ export const getAgentAction = createAction({
 	description: 'Gets an AI agent with its commands and their prompts.',
 	classification: 'READ',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one Taskade AI agent by ID: name, workspace ID, description (its system prompt), whether knowledge is on, and its commands with their prompts. Read-only and idempotent.',
 		idempotent: true,

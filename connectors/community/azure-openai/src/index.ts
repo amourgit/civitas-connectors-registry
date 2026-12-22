@@ -1,13 +1,12 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { askGpt } from './lib/actions/ask-gpt';
 import { azureOpenaiAuth } from './lib/auth';
 
-export const azureOpenai = createPiece({
+export const azureOpenai = createConnector({
   displayName: 'Azure OpenAI',
   description: 'Powerful AI tools from Microsoft',
   auth: azureOpenaiAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/azure-openai.png',
   authors: ["MoShizzle","abuaboud"],
   actions: [

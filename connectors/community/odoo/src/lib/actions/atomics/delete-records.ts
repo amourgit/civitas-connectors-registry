@@ -13,7 +13,7 @@ export const odooDeleteRecords = createAction({
   displayName: 'Delete Records',
   description: 'Permanently delete records of any Odoo model.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes records of any Odoo model (unlink); this cannot be undone and Odoo refuses when other records depend on them. Prefer archiving with odoo_call_method action_archive when the record should stay recoverable. Not idempotent: a second call fails because the records are gone.',
     idempotent: false,

@@ -10,7 +10,7 @@ export const cancelSubscription = createAction({
   description:
     "Cancel a customer's existing subscription. This will prevent the subscription from making any additional charges and unbind the customer from the plan.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Cancels a PayWhirl subscription so it stops billing the customer. Target the subscription either by its subscription ID or by customer ID (one of the two is required). Use when ending recurring billing for a customer. Not idempotent: this mutates billing state, so guard against repeated calls.",
     idempotent: false,

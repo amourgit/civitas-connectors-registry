@@ -1,6 +1,6 @@
 import {
-  AppConnectionValueForAuthProperty,
-  PieceAuth,
+  CredentialValueForAuthProperty,
+  ConnectorAuth,
   Property,
   StaticPropsValue,
 } from '@civitas/connector-sdk';
@@ -18,14 +18,14 @@ const whatConvertsAuthProps = {
     description: 'Your WhatConverts API Token.',
     required: true,
   }),
-  api_secret: PieceAuth.SecretText({
+  api_secret: ConnectorAuth.SecretText({
     displayName: 'API Secret',
     description: 'Your WhatConverts API Secret.',
     required: true,
   }),
 };
 
-export const whatConvertsAuth = PieceAuth.CustomAuth({
+export const whatConvertsAuth = ConnectorAuth.CustomAuth({
   description: `
   To get your API credentials:
   1. Log in to your WhatConverts dashboard.
@@ -63,4 +63,4 @@ export const whatConvertsAuth = PieceAuth.CustomAuth({
   },
 });
 
-export type WhatConvertsAuth = AppConnectionValueForAuthProperty<typeof whatConvertsAuth>;
+export type WhatConvertsAuth = CredentialValueForAuthProperty<typeof whatConvertsAuth>;

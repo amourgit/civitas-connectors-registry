@@ -11,7 +11,7 @@ export const createTask = createAction({
   displayName: 'Create Task',
   description: 'Create a task in Nifty.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new task in Nifty in a chosen project and status column, optionally in a milestone or list, as a subtask, with dates and assignees, picked from dropdowns (agents: use nifty_task_create, which takes IDs). Requires a task name and a status. Not idempotent: each call creates a separate task even with identical input.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const githubListMilestonesAction = createAction({
   displayName: 'List Milestones (Agent)',
   description: 'Lists the milestones in a repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the milestones in a repository (GET /repos/{owner}/{repo}/milestones) filtered by state. Use to resolve a milestone number for Update Issue. Returns all pages. Read-only and idempotent.',
     idempotent: true,

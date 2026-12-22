@@ -11,7 +11,7 @@ export const updateCustomer = createAction({
   description: "Update a customer's details or archive the customer.",
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a Lemon Squeezy customer by ID: name, email, city, region, country (2-letter code), or archives the customer. Only the fields you provide change; at least one is required. Idempotent: repeating the same update leaves the customer unchanged.',
     idempotent: true,

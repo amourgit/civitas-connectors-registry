@@ -12,7 +12,7 @@ export const getLongTaskAction = createAction({
 	description: 'Gets the status of a long-running task.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads the status of a long-running Confluence task once: percent complete, finished and successful flags, and any messages or errors. Use it with the task ID returned by Archive Pages or Delete Space; call it again until finished is true.',
 		idempotent: true,

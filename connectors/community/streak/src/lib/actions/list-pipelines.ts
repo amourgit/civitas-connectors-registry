@@ -12,7 +12,7 @@ export const listPipelinesAction = createAction({
   displayName: 'List Pipelines',
   description: 'List all pipelines the connected user can access.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List every Streak pipeline the connected user can access, returning each pipeline_key and name with stage and field counts. Use first to find the pipeline_key needed by List Stages, List Boxes, List Pipeline Fields and Create Box. Read-only and idempotent; takes no input.',
     idempotent: true,

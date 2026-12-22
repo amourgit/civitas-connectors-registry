@@ -12,7 +12,7 @@ export const addSubscriberToGroupAction = createAction({
   displayName: 'Add Subscriber to Group',
   description: 'Adds a subscriber to groups and keeps their current groups',
   audience: 'human',
-  aiMetadata: { description: 'Assigns a single subscriber to one or more groups/lists in a Sender account, identified by their subscriber ID. Use to segment a contact for targeted campaigns. Idempotent: adding a contact already in a group leaves membership unchanged.', idempotent: true },
+  usageHints: { description: 'Assigns a single subscriber to one or more groups/lists in a Sender account, identified by their subscriber ID. Use to segment a contact for targeted campaigns. Idempotent: adding a contact already in a group leaves membership unchanged.', idempotent: true },
   props: {
     subscriber: senderProps.subscriber({ required: true }),
     groups: senderProps.groupIds({ required: true, description: 'Groups to add the subscriber to.' }),

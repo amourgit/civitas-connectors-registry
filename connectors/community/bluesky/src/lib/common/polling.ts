@@ -94,15 +94,15 @@ async function seed<T>({ store, storeKey, fetchPage, seenCap = SEEN_CAP, seedPag
   return state;
 }
 
-async function onEnable<T>({ store, storeKey, fetchPage, isRepublish, seenCap, seedPages }: SeedParams<T> & { isRepublish?: boolean }): Promise<void> {
-  if (isRepublish && isPollState(await store.get<unknown>(storeKey))) {
+async function onEnable<T>({ store, storeKey, fetchPage, isResubscribe, seenCap, seedPages }: SeedParams<T> & { isResubscribe?: boolean }): Promise<void> {
+  if (isResubscribe && isPollState(await store.get<unknown>(storeKey))) {
     return;
   }
   await seed({ store, storeKey, fetchPage, seenCap, seedPages });
 }
 
-async function onDisable({ store, storeKey, isRepublish }: { store: PollStore; storeKey: string; isRepublish?: boolean }): Promise<void> {
-  if (isRepublish) {
+async function onDisable({ store, storeKey, isResubscribe }: { store: PollStore; storeKey: string; isResubscribe?: boolean }): Promise<void> {
+  if (isResubscribe) {
     return;
   }
   await store.delete(storeKey);

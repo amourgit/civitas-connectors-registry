@@ -12,7 +12,7 @@ export const getAccountInsights = createAction({
   displayName: 'Get Account Insights',
   description: 'Read reach, views and interaction metrics for the account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads account-level Instagram metrics such as reach, profile views and accounts engaged, over a chosen period. Metrics cover professional accounts only and lag real time by a few hours, so a very recent post may not be reflected yet. Read-only and idempotent.',
     idempotent: true,

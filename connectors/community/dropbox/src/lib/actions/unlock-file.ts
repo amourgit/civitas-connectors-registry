@@ -10,7 +10,7 @@ export const dropboxUnlockFile = createAction({
   displayName: 'Unlock File',
   description: 'Release a lock on a file',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Releases a lock previously taken on a Dropbox file so other members can edit it again. Use after finishing the write that Lock File protected. Idempotent: unlocking a file that is not locked leaves it unlocked.',
     idempotent: true,

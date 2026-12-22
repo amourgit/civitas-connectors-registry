@@ -11,7 +11,7 @@ export const getPipeline = createAction({
   displayName: 'Get Pipeline',
   description: 'Gets one pipeline by ID.',
   audience: 'both',
-  aiMetadata: { description: 'Fetch a single NinjaPipe pipeline by ID including its stages (stage IDs are used by pipeline items). Read-only.', idempotent: true },
+  usageHints: { description: 'Fetch a single NinjaPipe pipeline by ID including its stages (stage IDs are used by pipeline items). Read-only.', idempotent: true },
   outputSchema: ninjapipeSchemas.pipeline,
   props: {
     pipelineId: ninjapipeProps.pipelineRequired(),

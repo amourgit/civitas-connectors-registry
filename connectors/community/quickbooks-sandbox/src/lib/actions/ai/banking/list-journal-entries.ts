@@ -12,7 +12,7 @@ export const listJournalEntriesAction = createAction({
 	description: 'Lists journal entries, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists journal entries one page at a time, with an optional QuickBooks query filter (e.g. "TxnDate >= \'2025-01-01\'" or "DocNumber = \'JE-12\'") and sort. Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

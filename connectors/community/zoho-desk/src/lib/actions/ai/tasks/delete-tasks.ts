@@ -14,7 +14,7 @@ export const zohoDeskDeleteTasksAction = createAction({
 	description: 'Moves tasks to the recycle bin.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Moves one or more tasks to the recycle bin, where an admin can restore them.',
 		idempotent: true,
 	},

@@ -12,7 +12,7 @@ export const getPreferencesAction = createAction({
 	description: 'Gets the connected company\'s preferences.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads the connected company\'s settings: accounting (class and location tracking), sales forms, products and services, vendors and purchases, time tracking, tax, currency and email messages. Use it to check whether a feature is on before calling actions that need it. Takes no input.',
 		idempotent: true,

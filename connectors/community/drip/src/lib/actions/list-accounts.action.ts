@@ -10,7 +10,7 @@ export const listAccountsAction = createAction({
   description: 'Lists the Drip accounts this API token can access.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every Drip account the connected API token can access, with account ID, name, website and sender details. Use first when another Drip step needs an Account ID and the token may have more than one account. Read-only and idempotent.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const todoistListProjectsAction = createAction({
   displayName: 'List Projects',
   description: 'List all Todoist projects.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every Todoist project (active, not archived) with id and name. Use this to resolve a project name to its ID before any project-scoped operation, or to enumerate available projects; to match by a name fragment use Search Projects, for archived ones use List Archived Projects. Read-only and idempotent.',
     idempotent: true,

@@ -1,9 +1,9 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
 export const trueLayerCommon = {
   baseUrl: 'https://api.truelayer.com',
-  auth: PieceAuth.OAuth2({
+  auth: ConnectorAuth.OAuth2({
     description: 'Authentication for TrueLayer API',
     authUrl:'https://auth.truelayer.com',
     tokenUrl: 'https://auth.truelayer.com/connect/token',

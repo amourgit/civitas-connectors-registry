@@ -16,7 +16,7 @@ export const outlookCalendarListEventInstancesAction = createAction({
   description: 'Lists the occurrences of a recurring event inside a date range.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the occurrences and exceptions of one recurring series between Start and End. Event ID is the series master ID (an event with type "seriesMaster" from List Events, or the seriesMasterId of an occurrence from Get Calendar View). Returns @odata.nextLink when more pages exist; pass it as Page URL.',
     idempotent: true,

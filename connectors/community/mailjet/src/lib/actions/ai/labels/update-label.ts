@@ -13,7 +13,7 @@ export const mailjetUpdateLabelAction = createAction({
 	description: 'Renames or recolors a label.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Updates the name and/or color of a label. Only the fields you set change.',
 		idempotent: true,
 	},

@@ -26,7 +26,7 @@ export const listFiles = createAction({
   displayName: 'List Files',
   description: 'List the files in your bucket or in one of its folders.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists objects in the configured S3 bucket, optionally filtered to a folder prefix (empty prefix lists the whole bucket), capped at a maximum count (1-1000, default 1000) and sorted newest-first. Use to discover files or look up an object key before reading, moving, or deleting it. Read-only and idempotent.',
     idempotent: true,
   },

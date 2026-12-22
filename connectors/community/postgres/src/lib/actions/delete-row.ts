@@ -11,7 +11,7 @@ export const deleteRow = createAction({
   description: 'Deletes one or more rows from a table',
   audience: 'human',
   outputSchema: deleteRowOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Deletes every row in a PostgreSQL table whose search column equals a given value, and returns how many rows were removed. Use to remove records matched by a single column. Enable Return Deleted Rows to also get the deleted rows back, but leave it off when the delete can match many rows. Idempotent: once the matching rows are gone, re-running with the same input deletes nothing further.',
     idempotent: true,
   },

@@ -13,7 +13,7 @@ export const createProjectFromTemplateAction = createAction({
 	description: 'Creates a project from a template project.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a project copied from a template project (its tasks, rates and settings). Template projects are found with List Projects and Template = Yes, and made with Update Project Template. Needs a Clockify plan with project templates (Pro or higher). Not idempotent.',
 		idempotent: false,

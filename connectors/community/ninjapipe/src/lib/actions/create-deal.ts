@@ -13,7 +13,7 @@ export const createDeal = createAction({
   displayName: 'Create Deal',
   description: 'Creates a deal.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Create a NinjaPipe deal. Required: name. Not idempotent: each call creates another deal.',
     idempotent: false,
   },

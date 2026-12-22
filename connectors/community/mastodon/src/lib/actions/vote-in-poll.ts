@@ -11,7 +11,7 @@ export const voteInPoll = createAction({
   displayName: 'Vote in Poll',
   description: 'Cast a vote in a poll.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Casts the connected account\'s vote in a poll using 0-based option indexes (read the options with Get Poll or Get Status). Pass several indexes only when the poll allows multiple choices. A vote cannot be changed: voting again or voting in an expired poll is rejected, so do not retry. Returns the updated poll.',
     idempotent: false,

@@ -14,7 +14,7 @@ export const discordDeleteMessage = createAction({
   displayName: 'Delete Message',
   description: 'Delete a single message from a channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a single message by channel ID and message ID (DELETE /channels/{channel_id}/messages/{message_id}). Idempotent: deleting an already-removed message returns success (alreadyAbsent). Deleting another author\'s message requires the bot to have Manage Messages permission.',
     idempotent: true,

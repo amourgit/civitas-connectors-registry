@@ -11,7 +11,7 @@ export const listDatabasesByIdAction = createAction({
   displayName: 'List Databases',
   description: 'Lists the databases in a space.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the databases (tables) in a Bika.ai space, given its space ID from List Spaces, with each database ID, name and folder path (first 200). Use it to find the database ID that Get Database Fields and the record actions need. Read-only.',
     idempotent: true,

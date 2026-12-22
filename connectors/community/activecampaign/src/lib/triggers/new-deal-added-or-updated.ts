@@ -12,7 +12,7 @@ export const newDealAddedOrUpdatedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New or Updated Deal',
 	description: 'Triggers when a deal is created or updated.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a deal (CRM sales opportunity) is created or when an existing deal is updated, covering both add and update events. The payload identifies which event occurred and lists the changed fields for updates.',
 	},
 	outputSchema: dealTriggerOutputSchema,

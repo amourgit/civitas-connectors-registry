@@ -9,7 +9,7 @@ export const convertToRangeAction = createAction({
   classification: 'WRITE',
   description: 'Turn a table back into a normal range of cells.',
   audience: 'both',
-  aiMetadata: { description: 'Convert an existing Excel table back into a plain cell range, removing table structure while keeping the data and formatting. Pick this as the inverse of Create Table when you no longer need table behavior. Not idempotent: re-running fails once the table no longer exists.', idempotent: false },
+  usageHints: { description: 'Convert an existing Excel table back into a plain cell range, removing table structure while keeping the data and formatting. Pick this as the inverse of Create Table when you no longer need table behavior. Not idempotent: re-running fails once the table no longer exists.', idempotent: false },
   displayName: 'Convert to Range',
   propertyGroups: [
     {

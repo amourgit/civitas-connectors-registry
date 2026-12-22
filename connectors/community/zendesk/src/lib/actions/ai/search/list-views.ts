@@ -13,7 +13,7 @@ export const zendeskListViews = createAction({
   description: 'List the ticket views available to the connected agent.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists ticket views, the saved ticket filters agents work from, with their conditions. Use a view ID with List View Tickets or Count View Tickets.',
     idempotent: true,

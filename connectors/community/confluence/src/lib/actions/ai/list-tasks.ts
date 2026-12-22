@@ -13,7 +13,7 @@ export const listTasksAction = createAction({
 	description: 'Lists inline tasks, filtered by status, space, page or assignee.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists Confluence inline tasks (checklist items on pages and blog posts), filtered by status, space, page, assignee or creator account ID. Use Update Task to complete or reopen one. Pass nextCursor back as Cursor, with the same filters, to get the next page.',
 		idempotent: true,

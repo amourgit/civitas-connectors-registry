@@ -11,7 +11,7 @@ export const setUserPropertiesAction = createAction({
   description: 'Sets one or more stored properties of the connected user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Stores several named properties on the connected user at once, each value a JSON object; properties not named are kept. Properties are private to this connection\'s OAuth client. For a single one use Set User Property.',
     idempotent: true,

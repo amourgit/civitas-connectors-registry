@@ -1,6 +1,6 @@
 import {
   createAction,
-  PieceAuth,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { propsValidation } from '@civitas/connector-common';
@@ -12,10 +12,10 @@ export const modulo = createAction({
   name: 'modulo_math',
   classification: 'READ',
   outputSchema: moduloActionOutputSchema,
-  auth: PieceAuth.None(),
+  auth: ConnectorAuth.None(),
   displayName: 'Modulo',
   description: 'Get the remainder after dividing the first number by the second.',
-  aiMetadata: { description: 'Compute the remainder of first_number divided by second_number using JavaScript % semantics, so the sign of the result follows the dividend (-7 with divisor 3 yields -1, not 2). Pick this for divisibility or every-Nth checks and for cycling an index over a fixed range; use the sibling Division action when you want the quotient instead. Like Division, second_number is validated and must not be zero, or the step fails before computing; read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Compute the remainder of first_number divided by second_number using JavaScript % semantics, so the sign of the result follows the dividend (-7 with divisor 3 yields -1, not 2). Pick this for divisibility or every-Nth checks and for cycling an index over a fixed range; use the sibling Division action when you want the quotient instead. Like Division, second_number is validated and must not be zero, or the step fails before computing; read-only and idempotent.', idempotent: true },
   propertyGroups: [
     {
       key: 'numbers',

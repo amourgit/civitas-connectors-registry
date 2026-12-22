@@ -13,7 +13,7 @@ export const updateCreditMemoAction = createAction({
 	description: 'Changes fields of an existing credit memo.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you set on one credit memo (a sparse update); the latest SyncToken is read first. Setting Lines replaces all existing lines, so pass the full list (from Get Credit Memo) with your changes. Get the id from List Credit Memos.',
 		idempotent: true,

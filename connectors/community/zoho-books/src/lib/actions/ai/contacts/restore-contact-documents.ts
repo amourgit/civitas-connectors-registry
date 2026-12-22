@@ -16,7 +16,7 @@ export const restoreContactDocumentsAction = createAction({
   description: 'Restores deleted documents of Zoho Books contacts.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Restores contact documents removed with Delete Contact Document, by their document IDs. Restoring a document that is already restored changes nothing.',
     idempotent: true,

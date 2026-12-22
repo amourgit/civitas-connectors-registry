@@ -15,7 +15,7 @@ export const previewInvoiceCouponsAction = createAction({
   description: 'Previews the effect of coupons on a Zoho Books invoice before it is created.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Previews the totals of an invoice with coupons applied, without creating it; use Create Invoice to create it afterwards. Needs coupons configured in Zoho Books.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const listTicketsAction = createAction({
 	classification: 'SEARCH',
 	description: 'Lists tickets in a Zoho Desk organization.',
 	audience: 'human',
-	aiMetadata: { description: 'Retrieves tickets from a Zoho Desk organization, optionally expanding related data (contacts, products, departments, team, isRead, assignee) via the include option. Use to browse or page through existing tickets when you do not have a specific ticket ID; requires the organization ID. Read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'Retrieves tickets from a Zoho Desk organization, optionally expanding related data (contacts, products, departments, team, isRead, assignee) via the include option. Use to browse or page through existing tickets when you do not have a specific ticket ID; requires the organization ID. Read-only and idempotent.', idempotent: true },
 	displayName: 'List Tickets',
 	propertyGroups: [
 		{ key: 'tickets', display: 'section', label: 'Tickets', icon: 'inbox', props: ['orgId', 'include', 'pageNote'] },

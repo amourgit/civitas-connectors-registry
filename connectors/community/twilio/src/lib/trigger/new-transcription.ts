@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -30,7 +30,7 @@ interface TranscriptionsResponse {
 }
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof twilioAuth>,
+  CredentialValueForAuthProperty<typeof twilioAuth>,
   Record<string, unknown>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -95,7 +95,7 @@ export const twilioNewTranscription = createTrigger({
   classification: 'READ',
   displayName: 'New Transcription',
   description: 'Triggers when a new call recording transcription is completed.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a call recording transcription reaches completed status on the Twilio account. Each event represents one finished transcription tied to a recording, including its transcribed text.',
   },
   props: {},

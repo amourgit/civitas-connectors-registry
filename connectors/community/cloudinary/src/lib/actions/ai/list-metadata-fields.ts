@@ -13,7 +13,7 @@ export const cloudinaryListMetadataFields = createAction({
   description: 'Lists the structured metadata field definitions.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all structured metadata fields (type, external_id, label, mandatory, default, validation, datasource values), or only the given external_ids. Use to find the field and value external_ids that Update Resource Metadata and Search Assets (metadata.<id>) need.',
     idempotent: true,

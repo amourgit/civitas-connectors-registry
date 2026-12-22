@@ -12,7 +12,7 @@ export const sendMediaMessage = createAction({
   displayName: 'Send Media Message',
   description: 'Send an image, video or audio file as a direct message.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends an image, video or audio file as an Instagram direct message, given a publicly reachable URL and the recipient Instagram-scoped user id. The same 24 hour reply window applies as for a text message. Not idempotent, since each call sends another message.',
     idempotent: false,

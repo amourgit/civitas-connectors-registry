@@ -12,7 +12,7 @@ export const deleteRecord = createAction({
   displayName: 'Delete Record',
   description: 'Remove a campaign, ad group, ad, keyword or audience list (Google marks it REMOVED; it cannot be restored)',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently remove a Google Ads campaign, ad group, ad, keyword or audience list by id or resource name; Google marks it REMOVED and it cannot be restored. To stop delivery reversibly, use Update record with status PAUSED instead. A retry of a completed removal fails.',
     idempotent: false,

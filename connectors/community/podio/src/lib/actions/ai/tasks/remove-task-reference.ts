@@ -11,7 +11,7 @@ export const removeTaskReferenceAction = createAction({
   description: 'Detaches a task from the object it is linked to.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Detaches one Podio task from the item, status or other object it is linked to, leaving the task itself. Use Update Task Reference to link it again. The task id comes from List Tasks, List Object Tasks or Create Task.',
     idempotent: true,

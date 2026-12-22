@@ -12,7 +12,7 @@ export const startTimerAction = createAction({
 	displayName: 'Start Timer',
 	description: 'Starts a timer that runs until you stop it.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Starts a live, currently-running timer on a Clockify workspace from the current moment, optionally tied to a project, task, tags, and billable flag. Use to begin tracking ongoing work; use Stop Timer to end it and Create Time Entry to log a finished interval. Not idempotent: each call starts a new running entry.',
 		idempotent: false,

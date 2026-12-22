@@ -10,7 +10,7 @@ export const clickupCreateList = createAction({
   classification: 'WRITE',
   description: 'Create a new list inside a ClickUp folder',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new list inside a specific ClickUp folder. Pick this when the list should live under a folder; use Create Folderless List when it should sit directly under a space. Each call creates a new list even with the same name, so retries duplicate it.',
     idempotent: false,

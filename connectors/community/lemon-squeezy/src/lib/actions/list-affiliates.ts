@@ -11,7 +11,7 @@ export const listAffiliates = createAction({
   description: 'List affiliates, optionally by store or email.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Lemon Squeezy affiliates with their status and total/unpaid earnings in cents, optionally filtered by store ID or exact affiliate email, with page-based pagination. Use to look up an affiliate before a payout or to report on the affiliate program. Read-only and idempotent.',
     idempotent: true,

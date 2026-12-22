@@ -14,7 +14,7 @@ export const getProjectAction = createAction({
 	description: 'Gets a project by ID or link.',
 	classification: 'READ',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one Taskade project (ID, name, icon, archived state and link) from its ID or https://www.taskade.com/d/ link. Use to check a project exists or is archived before working on it. Read-only and idempotent.',
 		idempotent: true,

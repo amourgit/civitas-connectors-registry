@@ -13,7 +13,7 @@ export const findProject = createAction({
   displayName: 'Find Project',
   description: 'Find projects in a workspace by name and status.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists projects in a workspace, optionally filtered by name, status, billable, ownership, or template flag. On Toggl 2.0 "inactive" means archived. Returns an array of projects. Read-only.',
     idempotent: true,

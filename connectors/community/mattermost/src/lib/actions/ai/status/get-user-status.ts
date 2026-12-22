@@ -13,7 +13,7 @@ export const getUserStatusAction = createAction({
   description: 'Gets a user\'s presence status.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a user\'s presence (online, away, dnd or offline) and when it last changed; pass "me" for the connected account. For several users at once use Get User Statuses.',
     idempotent: true,

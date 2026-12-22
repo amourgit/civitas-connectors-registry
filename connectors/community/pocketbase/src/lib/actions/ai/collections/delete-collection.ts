@@ -13,7 +13,7 @@ export const deleteCollectionAction = createAction({
   description: 'Permanently deletes a collection and all its records.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a collection together with all its records and files; this cannot be undone. Fails if another collection has a relation field or view that depends on it. To empty a collection but keep it, use Truncate Collection.',
     idempotent: false,
   },

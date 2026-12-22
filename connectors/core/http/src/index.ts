@@ -1,14 +1,13 @@
-import { PieceAuth, createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { httpSendRequestAction } from './lib/actions/send-http-request-action';
 import { parseUrl } from './lib/actions/parse-url';
 
-export const http = createPiece({
+export const http = createConnector({
   displayName: 'HTTP',
   description: 'Send HTTP requests to any URL and use the response in your flow',
   logoUrl: 'https://cdn.activepieces.com/pieces/new-core/http.svg',
-  categories: [PieceCategory.CORE],
-  auth: PieceAuth.None(),
-  minimumSupportedRelease: '0.88.2',
+  categories: [ConnectorCategory.CORE],
+  auth: ConnectorAuth.None(),
   actions: [httpSendRequestAction, parseUrl],
   authors: [
     'bibhuty-did-this',

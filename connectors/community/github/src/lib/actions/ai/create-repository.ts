@@ -12,7 +12,7 @@ export const githubCreateRepositoryAction = createAction({
   displayName: 'Create Repository (Agent)',
   description: 'Creates a new repository for the authenticated user.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new repository under the connected user account (POST /user/repos). Set private and auto_init (adds an initial README) as needed. For an org-owned repo use Create Organization Repository. Not idempotent: a second call with the same name returns 422 (name already exists).',
     idempotent: false,

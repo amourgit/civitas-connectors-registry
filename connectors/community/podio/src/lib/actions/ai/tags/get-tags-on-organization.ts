@@ -14,7 +14,7 @@ export const getTagsOnOrganizationAction = createAction({
   description: 'Lists the tags used in an organization with their usage counts.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tags used on items and statuses across the workspaces of an organization the user belongs to, with how often each is used: the most used tags, sorted alphabetically. Use Get Objects On Organization With Tag to find what carries a tag. The organization id comes from List Organizations.',
     idempotent: true,

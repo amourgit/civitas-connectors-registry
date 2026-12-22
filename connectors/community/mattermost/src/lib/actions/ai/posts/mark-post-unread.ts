@@ -13,7 +13,7 @@ export const markPostUnreadAction = createAction({
   description: 'Marks a channel as unread from a given post onward.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks the post\'s channel as unread for a user starting at that post; pass "me" for the connected account. To mark a reply unread in a followed thread use Mark Thread Unread.',
     idempotent: true,

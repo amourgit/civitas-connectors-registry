@@ -13,7 +13,7 @@ export const inviteUsersByEmailAction = createAction({
   description: 'Emails team invitations to a list of addresses.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a team invitation email to each address. Only works when the server has email invitations enabled and SMTP configured; the server allows about 20 invitation emails per hour. Needs the invite_user and add_user_to_team permissions. Not idempotent: each call sends new emails.',
     idempotent: false,

@@ -14,7 +14,7 @@ export const raindropUnshareCollectionAction = createAction({
   description: 'Stops sharing a collection you own, or leaves a collection shared with you.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'For a collection you own, unshares it and removes every collaborator; for a collection shared with you, removes you from it. Collection ID comes from List Collections. To remove a single person use Remove Collaborator.',
     idempotent: false,

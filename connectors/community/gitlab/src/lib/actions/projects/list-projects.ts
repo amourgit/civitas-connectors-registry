@@ -28,7 +28,7 @@ export const listProjectsAction = createAction({
   description: 'Lists projects you are a member of, one page at a time.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists GitLab projects the connected user is a member of (Member Only defaults to yes), with optional name search, owned-only, archived and visibility filters. Member Only can be set to no only together with Search or Owned Only, because gitlab.com would otherwise return every public project. Returns one page plus nextPage/hasMore.',
     idempotent: true,
   },

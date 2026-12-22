@@ -10,7 +10,7 @@ export const listPartnerships = createAction({
   displayName: "Lister les partenariats",
   description: "Récupère les partenariats d'une certification.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "List the training-organization partnerships of a Wedof certification, with filters for certifier SIRET, access state, compliance, connection issues, free-text query, plus sorting and pagination. Pick this to discover partners or find a partnership's SIRET for a certification. Read-only and idempotent. Requires the certification's certifInfo.",
     idempotent: true,

@@ -713,12 +713,12 @@ describe('metadata', () => {
     (action) => action.name !== 'custom_api_call'
   );
 
-  it('every action declares audience, classification and aiMetadata', () => {
+  it('every action declares audience, classification and usageHints', () => {
     for (const action of actions) {
       expect(action.audience, action.name).toBeDefined();
       expect(action.classification, action.name).toBeDefined();
-      expect(action.aiMetadata?.description, action.name).toBeTruthy();
-      expect(typeof action.aiMetadata?.idempotent, action.name).toBe('boolean');
+      expect(action.usageHints?.description, action.name).toBeTruthy();
+      expect(typeof action.usageHints?.idempotent, action.name).toBe('boolean');
     }
   });
 
@@ -750,7 +750,7 @@ describe('metadata', () => {
     );
   });
 
-  it('aiMetadata names only sibling actions that agents can see', () => {
+  it('usageHints names only sibling actions that agents can see', () => {
     const visible = new Set(
       actions.filter((a) => a.audience !== 'human').map((a) => a.displayName)
     );
@@ -760,13 +760,12 @@ describe('metadata', () => {
     for (const action of actions.filter((a) => a.audience !== 'human')) {
       for (const name of hidden) {
         expect(
-          action.aiMetadata?.description?.includes(`${name} `) &&
+          action.usageHints?.description?.includes(`${name} `) &&
             !visible.has(name),
           `${action.name} names ${name}`
         ).toBeFalsy();
       }
     }
-    expect(gitlab.minimumSupportedRelease).toBe('0.88.2');
   });
 });
 

@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   Action,
-  AppConnectionType,
-  AppConnectionValueForAuthProperty,
+  CredentialType,
+  CredentialValueForAuthProperty,
   createMockActionContext,
   InputPropertyMap,
-  PieceAuthProperty,
+  ConnectorAuthProperty,
   StaticPropsValue,
   Store,
   StoreScope,
@@ -41,8 +41,8 @@ function createFakeStore() {
   return { data, store, spies };
 }
 
-const NO_AUTH: AppConnectionValueForAuthProperty<PieceAuthProperty> = {
-  type: AppConnectionType.SECRET_TEXT,
+const NO_AUTH: CredentialValueForAuthProperty<ConnectorAuthProperty> = {
+  type: CredentialType.SECRET_TEXT,
   secret_text: '',
 };
 
@@ -52,7 +52,7 @@ function runAction<Props extends InputPropertyMap>({
   propsValue,
   mode = 'run',
 }: {
-  action: Action<PieceAuthProperty, Props>;
+  action: Action<ConnectorAuthProperty, Props>;
   store: Store;
   propsValue: StaticPropsValue<Props>;
   mode?: 'run' | 'test';
@@ -77,7 +77,7 @@ describe('piece registration', () => {
   it('new actions are read-only, idempotent and visible to both audiences', () => {
     for (const action of [peekQueue, getQueueSize]) {
       expect(action.classification).toBe('READ');
-      expect(action.aiMetadata?.idempotent).toBe(true);
+      expect(action.usageHints?.idempotent).toBe(true);
       expect(action.audience).toBe('both');
       expect(action.outputSchema).toBeDefined();
     }
@@ -120,7 +120,7 @@ describe('queue key', () => {
     await runAction({ action: pushToQueue, store: fake.store, propsValue: { info: undefined, warning: undefined, queueName: 'q', items: ['test'] }, mode: 'test' });
     expect(fake.data.get(REAL_KEY('q'))).toEqual(['real']);
     expect(fake.data.get(TEST_KEY('q'))).toEqual(['test']);
-    expect(fake.spies.put).toHaveBeenCalledWith(REAL_KEY('q'), ['real'], StoreScope.PROJECT);
+    expect(fake.spies.put).toHaveBeenCalledWith(REAL_KEY('q'), ['real'], StoreScope.SHARED);
   });
 });
 
@@ -268,7 +268,7 @@ describe('clear-queue', () => {
     expect(await runAction({ action: clearQueue, store: fake.store, propsValue: { info: undefined, warning: undefined, queueName: 'q' } })).toEqual({ success: true });
     expect(await runAction({ action: clearQueue, store: fake.store, propsValue: { info: undefined, warning: undefined, queueName: 'q' } })).toEqual({ success: true });
     expect(fake.data.has(REAL_KEY('q'))).toBe(false);
-    expect(fake.spies.delete).toHaveBeenCalledWith(REAL_KEY('q'), StoreScope.PROJECT);
+    expect(fake.spies.delete).toHaveBeenCalledWith(REAL_KEY('q'), StoreScope.SHARED);
   });
 
   it('clears only the testing queue in test()', async () => {

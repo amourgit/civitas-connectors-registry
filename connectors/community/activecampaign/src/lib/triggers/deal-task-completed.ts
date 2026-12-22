@@ -12,7 +12,7 @@ export const dealTaskCompletedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Deal Task Completed',
 	description: 'Triggers when a deal task is completed.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a task attached to a deal is marked complete. Use to react to finished sales activities; the payload includes the related deal and contact.',
 	},
 	outputSchema: dealTaskCompletedTriggerOutputSchema,

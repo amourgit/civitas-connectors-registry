@@ -11,7 +11,7 @@ export const listViews = createAction({
   description: 'Lists the views in the connection database.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the views in the connection database, optionally in one schema and matching a name pattern: schema, name, whether it is schema-bound or indexed, and when it was created and last changed. Views can be read with Find Rows and Count Rows like tables; use Get View Definition for the query behind one. Read-only.',
     idempotent: true,
   },

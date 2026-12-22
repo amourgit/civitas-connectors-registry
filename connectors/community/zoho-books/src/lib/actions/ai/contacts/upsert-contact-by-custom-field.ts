@@ -16,7 +16,7 @@ export const upsertContactByCustomFieldAction = createAction({
     'Updates the Zoho Books contact matching a unique custom field value, or creates it when none matches.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds the contact whose unique custom field equals the given value and updates it; with Create If Missing set to Yes, creates the contact when none matches. The custom field must be set to accept unique values only. Use Update Contact when the contact_id is known.',
     idempotent: true,

@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
 const markdownDescription = `
@@ -7,7 +7,7 @@ Follow these instructions to get your Clarifai (Personal Access Token) PAT Key:
 2. Copy the PAT token and paste it in the PAT Key field.
 `;
 
-export const clarifaiAuth = PieceAuth.SecretText({
+export const clarifaiAuth = ConnectorAuth.SecretText({
   displayName: 'PAT Key',
   description: markdownDescription,
   required: true,

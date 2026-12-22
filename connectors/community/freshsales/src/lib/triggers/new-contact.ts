@@ -10,7 +10,7 @@ export const newContact = createTrigger({
   displayName: 'New Contact',
   description: 'Triggers when a new contact is created',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new contact is created in Freshsales. Polls the All contacts view sorted by creation time; each event is one new contact record.',
   },

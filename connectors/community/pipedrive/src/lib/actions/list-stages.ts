@@ -12,7 +12,7 @@ export const listStagesAction = createAction({
 	displayName: 'List Stages',
 	description: 'Lists pipeline stages.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists deal stages with their IDs, names and pipeline, optionally for one pipeline only, one page at a time. Use it to turn a stage name into the Stage ID that deal filters, Create Deal, Update Deal and Convert Lead to Deal expect. Read-only and safe to retry.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const mailjetGetImportListJobAction = createAction({
 	description: 'Gets the status of an Import Contact List job.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads the status and counts of a job started by Import Contact List. Call again until it completes.',
 		idempotent: true,

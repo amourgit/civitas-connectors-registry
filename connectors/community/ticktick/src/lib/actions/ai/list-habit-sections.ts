@@ -12,7 +12,7 @@ export const listHabitSectionsAction = createAction({
 	description: 'Lists the habit sections (such as morning, afternoon, night) of the connected account.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists habit sections with their ids. Use to get the sectionId for ticktick_create_habit or ticktick_update_habit. Read-only.',
 		idempotent: true,

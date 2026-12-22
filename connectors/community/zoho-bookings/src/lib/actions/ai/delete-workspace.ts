@@ -13,7 +13,7 @@ export const zohoBookingsDeleteWorkspaceAction = createAction({
 	description: 'Permanently delete a workspace.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently delete a workspace by ID. Fails while it has future appointments or a booked group service; by default it also fails when it has past appointments. To hide a workspace instead, set its status to inactive with Update Workspace.',
 		idempotent: false,

@@ -16,7 +16,7 @@ export const xeroCreateBankTransaction = createAction({
   displayName: 'Create Bank Transaction',
   description: 'Records a spend or receive money transaction.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Record a Spend Money (SPEND) or Receive Money (RECEIVE) bank transaction against one of the organization\'s bank accounts, attributed to a contact with at least one line item (Description, UnitAmount, AccountCode). Pick this for direct money in/out of a bank account, not for paying an invoice (use Create Payment) or moving money between own accounts (use Create Bank Transfer). Not idempotent: each call records another transaction.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const attioCreateAttributeAction = createAction({
 	description: 'Creates an attribute on an object or list.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a new attribute (field) on an object or list. Attributes cannot be deleted through the API, only archived with Update Attribute. Record-reference and currency types need Config.',
 		idempotent: false,
 	},

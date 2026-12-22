@@ -12,7 +12,7 @@ export const getRowHistoryAction = createAction({
   displayName: 'Get Row History',
   description: 'Lists the change history of a row.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the change log of a Baserow row, newest first: who changed which fields, when, and the before/after values. Use to audit edits or recover a previous value. History is kept for a limited period (180 days by default). Requires an Email & Password connection. Read-only and idempotent.',
     idempotent: true,

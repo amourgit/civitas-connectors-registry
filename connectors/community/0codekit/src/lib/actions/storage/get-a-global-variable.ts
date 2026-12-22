@@ -11,7 +11,7 @@ export const getAGlobalVariableAction = createAction({
     displayName: 'Get a Global Variable',
     description: 'Read the value of a global variable saved in 0CodeKit.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Return the name and current text value of one global variable, identified by its name, from the connected 0CodeKit account. Only variables created with this account are visible. Read-only and safe to retry.',
         idempotent: true,

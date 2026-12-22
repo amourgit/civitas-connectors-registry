@@ -11,7 +11,7 @@ export const getAccount = createAction({
   displayName: 'Get Account',
   description: 'Get a Mastodon account profile by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches an account profile by its local ID. If you only have a handle, use Lookup Account (known accounts) or Search with resolve (remote accounts) to get the ID first. Read-only and safe to retry.',
     idempotent: true,

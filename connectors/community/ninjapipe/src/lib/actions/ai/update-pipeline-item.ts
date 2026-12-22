@@ -14,7 +14,7 @@ export const aiUpdatePipelineItem = createAction({
   displayName: 'Update Pipeline Item',
   description: 'Updates or moves an item (card) of a pipeline.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Change an item of a NinjaPipe pipeline by pipeline_id and item_id (from ai_list_pipeline_items); set stage_id to move it to another stage. Only the fields you give change; clear_fields empties them. Repeating the same call gives the same result.',
     idempotent: true,

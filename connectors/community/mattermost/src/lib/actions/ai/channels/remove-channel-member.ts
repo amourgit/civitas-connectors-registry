@@ -13,7 +13,7 @@ export const removeChannelMemberAction = createAction({
   description: 'Removes a user from a channel.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one user from a public or private channel; pass "me" to leave it as the connected user. Add Channel Member reverses it. Members cannot be removed from direct or group messages or the default channel.',
     idempotent: false,

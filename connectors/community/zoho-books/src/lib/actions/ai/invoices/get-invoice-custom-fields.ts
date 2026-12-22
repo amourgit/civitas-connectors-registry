@@ -15,7 +15,7 @@ export const getInvoiceCustomFieldsAction = createAction({
   description: 'Gets the custom fields of a Zoho Books invoice.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the custom fields configured for an invoice with their customfield_id, which Update Invoice Custom Fields takes.',
     idempotent: true,

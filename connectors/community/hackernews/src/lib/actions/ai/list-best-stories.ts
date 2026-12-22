@@ -11,7 +11,7 @@ export const listBestStoriesAction = createAction({
 	description: 'Lists the best recent Hacker News stories, with full details.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the highest-voted recent Hacker News stories (up to 500), with full details for the first `limit` stories (default 10, max 100). Use for the strongest recent stories rather than the live front page. Use Get Item with a story id from here to read a single story again later.',
 		idempotent: true,

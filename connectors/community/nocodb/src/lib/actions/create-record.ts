@@ -11,7 +11,7 @@ export const createRecordAction = createAction({
 	displayName: 'Create a Record',
 	description: 'Creates a new record in the given table.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Inserts a new row into a specific NocoDB table, with column values supplied as fields. Use when an agent needs to add data to a base; the target table is required and the create is determined by base/table plus the provided column values. Not idempotent: each call appends another record, so repeating it creates duplicates.',
 		idempotent: false,

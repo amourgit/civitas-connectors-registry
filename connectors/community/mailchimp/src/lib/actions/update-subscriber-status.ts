@@ -11,7 +11,7 @@ export const updateSubscriberInList = createAction({
   displayName: 'Update Subscriber Status',
   description: 'Change the status of a subscriber already in an audience',
   audience: 'human',
-  aiMetadata: { description: 'Updates the subscription status (subscribed, unsubscribed, cleaned, pending, transactional) of an existing member in an audience (list), identified by email. Use to change a known contact\'s status; the member must already exist, or the call fails. Idempotent: setting the same status repeatedly converges to that state.', idempotent: true },
+  usageHints: { description: 'Updates the subscription status (subscribed, unsubscribed, cleaned, pending, transactional) of an existing member in an audience (list), identified by email. Use to change a known contact\'s status; the member must already exist, or the call fails. Idempotent: setting the same status repeatedly converges to that state.', idempotent: true },
   outputSchema: mailchimpOutputSchemas['member'],
   propertyGroups: [
     {

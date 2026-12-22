@@ -13,7 +13,7 @@ export const cloudinaryListRootFolders = createAction({
   description: 'Lists the top-level folders of the media library.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the top-level folders (name, path, external_id). Use List Subfolders to go deeper, or Search Folders to find folders by name or path anywhere. Pages with next_cursor (max 500).',
     idempotent: true,

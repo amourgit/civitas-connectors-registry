@@ -15,7 +15,7 @@ export const zohoDeskUpdateManyTasksAction = createAction({
 	description: 'Sets one field to the same value on several tasks.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets one field (by API name, e.g. "status") to the same value on several tasks at once.',
 		idempotent: true,

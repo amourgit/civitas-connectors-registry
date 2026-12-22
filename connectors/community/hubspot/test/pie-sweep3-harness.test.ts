@@ -186,8 +186,8 @@ function submit({ id, values }: { id: string; values: FormValue[] }) {
 }
 
 const conversions = (events: unknown[]) => events.map((event) => hubspotTestKit.textField({ value: event, key: 'conversionId' }));
-const formCtx = ({ store, isRepublish }: { store: Store; isRepublish?: boolean }) =>
-	({ ...hubspotTestKit.pollingContext({ store, propsValue: {}, isRepublish }), propsValue: { formId: 'F1', allowMultipleFiles: false } });
+const formCtx = ({ store, isResubscribe }: { store: Store; isResubscribe?: boolean }) =>
+	({ ...hubspotTestKit.pollingContext({ store, propsValue: {}, isResubscribe }), propsValue: { formId: 'F1', allowMultipleFiles: false } });
 
 function changeRecords({ type, count, from }: { type: CrmType; count: number; from: number }) {
 	const base = Date.now() + 1;
@@ -218,8 +218,8 @@ const propertyCases = [
 	{ name: 'New Ticket Property Change', type: crmTypeOf({ value: 'tickets' }), trigger: newTicketPropertyChangeTrigger },
 ];
 
-const propertyCtx = ({ store, isRepublish }: { store: Store; isRepublish?: boolean }) =>
-	({ ...hubspotTestKit.pollingContext({ store, propsValue: {}, isRepublish }), propsValue: { propertyName: WATCHED } });
+const propertyCtx = ({ store, isResubscribe }: { store: Store; isResubscribe?: boolean }) =>
+	({ ...hubspotTestKit.pollingContext({ store, propsValue: {}, isResubscribe }), propsValue: { propertyName: WATCHED } });
 
 const listCtx = ({ store }: { store: Store }) => ({
 	...hubspotTestKit.pollingContext({ store, propsValue: {} }),
@@ -291,8 +291,8 @@ for (const tz of TIMEZONES) {
 			submit({ id: 'a', values: [{ name: 'email', value: 'a@example.com' }] });
 			expect(conversions(await newFormSubmissionTrigger.run(formCtx({ store })))).toEqual(['a']);
 			submit({ id: 'between', values: [{ name: 'email', value: 'b@example.com' }] });
-			await newFormSubmissionTrigger.onDisable(formCtx({ store, isRepublish: true }));
-			await newFormSubmissionTrigger.onEnable(formCtx({ store, isRepublish: true }));
+			await newFormSubmissionTrigger.onDisable(formCtx({ store, isResubscribe: true }));
+			await newFormSubmissionTrigger.onEnable(formCtx({ store, isResubscribe: true }));
 			expect(conversions(await newFormSubmissionTrigger.run(formCtx({ store })))).toEqual(['between']);
 			expect(await newFormSubmissionTrigger.run(formCtx({ store }))).toEqual([]);
 		});
@@ -365,8 +365,8 @@ describe('Property change triggers under a 100-per-10-second limit', () => {
 		changeRecords({ type: 'companies', count: 3, from: 1 });
 		expect(hubspotTestKit.ids({ events: await newCompanyPropertyChangeTrigger.run(propertyCtx({ store })) })).toHaveLength(3);
 		changeRecords({ type: 'companies', count: 2, from: 10 });
-		await newCompanyPropertyChangeTrigger.onDisable(propertyCtx({ store, isRepublish: true }));
-		await newCompanyPropertyChangeTrigger.onEnable(propertyCtx({ store, isRepublish: true }));
+		await newCompanyPropertyChangeTrigger.onDisable(propertyCtx({ store, isResubscribe: true }));
+		await newCompanyPropertyChangeTrigger.onEnable(propertyCtx({ store, isResubscribe: true }));
 		expect(hubspotTestKit.ids({ events: await newCompanyPropertyChangeTrigger.run(propertyCtx({ store })) }).sort()).toEqual(['10', '11']);
 		expect(await newCompanyPropertyChangeTrigger.run(propertyCtx({ store }))).toEqual([]);
 	});

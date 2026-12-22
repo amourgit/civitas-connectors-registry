@@ -10,7 +10,7 @@ export const duckdbDeduplicateRows = createAction({
     'Remove duplicate rows from a JSON array, matching on key columns or on the whole row.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes duplicates from a JSON array of row objects and returns the remaining rows unchanged, in their original order, plus how many were removed. Rows are duplicates when their key columns are equal, or when every value is equal if no key columns are given; keep chooses whether the first or last occurrence survives. Use before duckdb_compare_datasets when a key repeats.',
     idempotent: true,

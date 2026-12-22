@@ -10,7 +10,7 @@ export const searchForAnIssueOccurrence = createAction({
   description:
     'Search for occurrences of an issue by ID with optional snoozed filter',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves the individual occurrences of a specific Intruder issue, identified by its issue ID, with an optional filter for snoozed occurrences. Use when an agent needs to see where and how a known issue manifests across targets. Requires the issue ID. Idempotent: a read-only lookup that does not modify any data.',
     idempotent: true,

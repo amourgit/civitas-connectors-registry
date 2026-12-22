@@ -9,7 +9,7 @@ export const readBackBlazeFileAction = createAction({
   displayName: 'Read File',
   description: 'Read a file from Backblaze bucket to use it in other steps.',
   audience: 'both',
-  aiMetadata: { description: 'Fetches an object from the configured Backblaze B2 (S3-compatible) bucket by its key and writes it to a downstream file reference for use in later steps. Use to retrieve previously stored file content. Requires the exact object key including any extension. Idempotent: it only reads, leaving the bucket unchanged.', idempotent: true },
+  usageHints: { description: 'Fetches an object from the configured Backblaze B2 (S3-compatible) bucket by its key and writes it to a downstream file reference for use in later steps. Use to retrieve previously stored file content. Requires the exact object key including any extension. Idempotent: it only reads, leaving the bucket unchanged.', idempotent: true },
   props: {
     key: Property.ShortText({
       displayName: 'Key',

@@ -1,7 +1,7 @@
 import {
   createTrigger,
   MarkdownVariant,
-  PieceAuth,
+  ConnectorAuth,
   Property,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -20,9 +20,9 @@ export const simplePDFNewSubmission = createTrigger({
   name: 'new-submission',
   classification: 'READ',
   displayName: 'New Submission',
-  auth: PieceAuth.None(),
+  auth: ConnectorAuth.None(),
   description: 'Triggers when someone submits a SimplePDF form',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an end user submits a SimplePDF form, delivering the completed PDF submission via webhook. The event represents a single form submission and includes the source document (id and name), the submission (id, submitted_at timestamp, and a URL to the filled PDF), and any context such as environment and customer_id.',
   },

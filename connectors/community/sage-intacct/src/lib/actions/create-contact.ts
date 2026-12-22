@@ -11,7 +11,7 @@ export const createContactAction = createAction({
   description: 'Create a contact in the Sage Intacct company contact list.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a contact in the Sage Intacct company contact list. contact_name is the unique contact name (its ID). print_as is the name printed on documents; when empty it is built from first and last name, else the contact name. Optional: company_name, first_name, last_name, email, phone, mobile and mailing address. Returns the saved contact with its key. Not idempotent: repeating with the same contact_name fails as a duplicate.',
     idempotent: false,

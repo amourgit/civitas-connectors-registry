@@ -14,7 +14,7 @@ export const kitTagSubscriber = createAction({
   displayName: 'Tag Subscriber',
   description: 'Apply a tag to a subscriber by email, creating the subscriber if needed.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Applies a tag (plus optional extra tags) to a subscriber by email, creating the subscriber if missing and optionally setting first name and custom fields. Re-applying the same tag is a no-op. Tagging can start automations tied to that tag and may reactivate an address that unsubscribed. To act on a subscriber ID, get the email with Get Subscriber first.',
     idempotent: true,

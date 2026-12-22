@@ -11,7 +11,7 @@ export const wooAiBatchUpdateProducts = createAction({
   displayName: 'Batch Update Products',
   description: 'Update the price, stock or status of up to 100 products in one call.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates prices, stock quantity or status of 1 to 100 products in a single request; only the fields given for each product change. The call succeeds as a whole even when some products fail, so check each returned entry for an error. For other fields, or a single product, use update_product.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const mauticListAssignableRolesAction = createAction({
 	description: 'Lists the roles a Mautic user can be given.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists role ids and names to use as Role Id in Create User or Update User.',
 		idempotent: true,
 	},

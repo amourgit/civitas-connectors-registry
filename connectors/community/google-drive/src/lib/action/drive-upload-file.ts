@@ -16,7 +16,7 @@ export const driveUploadFile = createAction({
   displayName: 'Upload File',
   description: 'Upload a file in your Google Drive',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a binary file (from a URL or base64 input) into Drive; MIME type is inferred from the extension. Use to store an existing file or attachment; for plain generated text use `drive_create_file_from_text`, and to fetch a remote URL server-side use `drive_upload_from_url`. Each call creates a new file.',
     idempotent: false,

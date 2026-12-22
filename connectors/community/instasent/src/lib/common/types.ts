@@ -1,7 +1,7 @@
-import { AppConnectionValueForAuthProperty } from "@civitas/connector-sdk";
+import { CredentialValueForAuthProperty } from "@civitas/connector-sdk";
 import { instasentAuth } from '../auth';
 
-export type InstasentAuthType = AppConnectionValueForAuthProperty<typeof instasentAuth>;
+export type InstasentAuthType = CredentialValueForAuthProperty<typeof instasentAuth>;
 export interface EventSpec {
     uid: string;
     name: string;

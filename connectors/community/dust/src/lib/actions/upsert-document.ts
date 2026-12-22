@@ -14,7 +14,7 @@ export const upsertDocument = createAction({
   description:
     'Insert a new document to a Data Source (or update an existing one)',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Upsert a text document into a Dust Data Source: creates the document if the given Document ID is new, or overwrites it if it already exists. Requires the Data Source name, Document ID, and content. Idempotent because it is keyed on the stable Document ID — repeating with the same input yields the same stored document.',
     idempotent: true,

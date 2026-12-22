@@ -11,7 +11,7 @@ export const apifyGetRunLog = createAction({
   description: 'Retrieves the plain-text log of an Actor run or build by ID.',
   audience: 'ai',
   outputSchema: getRunLogActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Get the plain-text log of an Actor run (or build) by its ID. Use this to diagnose why a run failed or what it did, after Get Actor Run reports a FAILED/ABORTED status. Pass a run ID (from Run Actor) or a build ID (from Get Build). Read-only and idempotent.',
     idempotent: true,

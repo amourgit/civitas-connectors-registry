@@ -11,7 +11,7 @@ export const enrichCompanyAction = createAction({
   displayName: 'Enrich Company',
   description: 'Get company data (industry, size, location, tech) from a domain. Uses 0.2 credit per match.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up a company by domain: name, description, industry, employee range, location, founding year, social handles and technologies. Returns found=false with company null when Hunter has no data. Costs 0.2 Hunter credit per match (none when not found). Read-only.',
     idempotent: true,

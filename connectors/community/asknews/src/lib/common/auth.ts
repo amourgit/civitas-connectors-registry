@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const asknewsAuth = PieceAuth.SecretText({
+export const asknewsAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `
 To obtain your AskNews API key:

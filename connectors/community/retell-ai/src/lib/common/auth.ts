@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { retellApiCall, toRetellError } from './client';
 
-export const retellAiAuth = PieceAuth.CustomAuth({
+export const retellAiAuth = ConnectorAuth.CustomAuth({
   description: `
   To get your Retell AI API key:
 
@@ -11,7 +11,7 @@ export const retellAiAuth = PieceAuth.CustomAuth({
   3. Copy an existing key or create a new one.
   4. To use the webhook triggers, use the key marked with the **webhook** badge: Retell signs webhooks with that key only.`,
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Your Retell AI API Key.',
       required: true,

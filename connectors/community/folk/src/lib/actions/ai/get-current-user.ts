@@ -11,7 +11,7 @@ export const getCurrentUser = createAction({
   audience: 'ai',
   classification: 'READ',
   outputSchema: folkOutputSchemas.user,
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the Folk user behind the connection (id usr_..., full name, email), e.g. to assign tasks to yourself. Read-only.',
     idempotent: true,
   },

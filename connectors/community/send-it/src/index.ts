@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { sendItAuth } from './lib/common/auth';
 import { BASE_URL, apiKeyOf, authHeaders } from './lib/common/client';
@@ -19,14 +19,13 @@ import { postPublished } from './lib/triggers/post-published';
 import { postScheduled } from './lib/triggers/post-scheduled';
 import { postFailed } from './lib/triggers/post-failed';
 
-export const sendIt = createPiece({
+export const sendIt = createConnector({
   displayName: 'SendIt',
   description:
     'Multi-platform social media publishing. Schedule and publish content to LinkedIn, Instagram, Threads, TikTok, X, and 30+ more platforms.',
   auth: sendItAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/send-it.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ['infiniteappsai', 'sanket-a11y', 'OdaiAhmed99'],
   actions: [
     publishPost,

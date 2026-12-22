@@ -14,7 +14,7 @@ export const ghostListTiers = createAction({
   displayName: 'List Tiers',
   description: 'List membership tiers with prices and benefits.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists membership tiers (the free tier and paid tiers) with prices, benefits and active state. Filter type:paid+active:true for sellable paid tiers. The tier ID is what Create Offer needs.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const zohoBookingsUpdateAppointmentStatusAction = createAction({
 	description: 'Mark an appointment as completed, cancelled or no-show.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Set an appointment's status to completed, cancelled or no-show by its booking ID. Completed and no-show are accepted only after the appointment's start time. Cancelling frees the slot and can't be undone through the API. Use Reschedule Appointment to move it instead.",
 		idempotent: true,

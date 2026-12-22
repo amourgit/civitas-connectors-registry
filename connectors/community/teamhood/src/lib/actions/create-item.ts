@@ -18,7 +18,7 @@ export const createItemAction = createAction({
   displayName: 'Create Item',
   description: 'Create a new item (task) in a Teamhood board.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new task item on a Teamhood board, requiring a workspace, board, and title; optionally set assignee, owner, status, row/swimlane, dates, estimation, budget, progress, tags, and milestone/completed flags. Use to add work into Teamhood. Not idempotent — each call creates a separate item.',
     idempotent: false,

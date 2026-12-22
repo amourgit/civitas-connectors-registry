@@ -10,7 +10,7 @@ export const duckdbSummarizeData = createAction({
     'Per-column statistics (min, max, distinct count, average, quartiles, null %) for a JSON array of rows.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs DuckDB SUMMARIZE over a JSON array of row objects and returns, for every column, its type, min, max, approximate distinct count, average, standard deviation, 25/50/75th percentiles, value count and null percentage. Use to profile or sanity-check a dataset; use duckdb_describe_data when column names and types are enough.',
     idempotent: true,

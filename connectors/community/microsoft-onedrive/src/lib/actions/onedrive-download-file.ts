@@ -14,7 +14,7 @@ export const onedriveDownloadFile = createAction({
   audience: 'ai',
   outputSchema: onedriveDownloadFileOutputSchema,
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Download the current content of one file together with its metadata, returning a file reference other steps can use. Provide either the item ID (from Search Files and Folders or List Folder Contents) or a path relative to the drive root; use Get File or Folder when you only need metadata, and Convert and Download File to get an Office file as PDF. Folders are rejected. Read-only and safe to retry.',
     idempotent: true,

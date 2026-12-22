@@ -13,7 +13,7 @@ export const getVcardAction = createAction({
   description: 'Gets one contact as a vCard.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Podio contact as vCard text, for import into an address book. Use Get Contacts By ID for the contact as structured data. The profile id comes from List Contacts or Get Space Contacts.',
     idempotent: true,

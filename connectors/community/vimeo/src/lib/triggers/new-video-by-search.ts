@@ -1,4 +1,4 @@
-import { PiecePropValueSchema, Property, createTrigger, TriggerStrategy, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { ConnectorPropValueSchema, Property, createTrigger, TriggerStrategy, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { vimeoAuth } from '../auth';
 import { apiRequest } from '../common';
 import { DedupeStrategy, Polling, pollingHelper, HttpMethod } from '@civitas/connector-common';
@@ -8,7 +8,7 @@ type Props = {
   query: string;
 };
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof vimeoAuth>, Props> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof vimeoAuth>, Props> = {
   strategy: DedupeStrategy.TIMEBASED,
   async items({ auth, propsValue, lastFetchEpochMS }) {
     const { query } = propsValue;
@@ -55,7 +55,7 @@ export const newVideoBySearch = createTrigger({
   classification: 'READ',
   displayName: 'New Video by Search',
   description: 'Triggers when a new video is added that matches a search query',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a newly published public video on Vimeo matches the configured search query. Polls Vimeo\'s global video search sorted by date and emits each new match, letting an agent monitor public content by keyword.',
   },
   auth: vimeoAuth,

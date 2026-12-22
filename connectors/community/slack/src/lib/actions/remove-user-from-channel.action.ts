@@ -10,7 +10,7 @@ export const removeUserFromChannelAction = createAction({
   displayName: 'Remove User from Channel',
   description: 'Removes a user from a channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Remove (kick) a user from a channel, the counterpart to Invite Users to Channel. Not idempotent: removing a user who is not in the channel returns a "not_in_channel" error rather than a silent no-op, so do not retry blindly. The bot must have permission to remove members.',
     idempotent: false,

@@ -251,7 +251,7 @@ describe('trigger wiring', () => {
     expect(names.some((n) => n.startsWith('proposal'))).toBe(false);
     for (const trigger of moxieCRMTriggers) {
       expect(trigger.classification).toBe('READ');
-      expect(trigger.aiMetadata?.description).toBeTruthy();
+      expect(trigger.usageHints?.description).toBeTruthy();
     }
   });
 

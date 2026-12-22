@@ -17,7 +17,7 @@ export const setCardCustomFieldValue = createAction({
   description: "Set a custom field's value on a card.",
   audience: 'ai',
   outputSchema: setCardCustomFieldValueActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets one custom field value on one card. The Field Type must match the field definition from List Board Custom Fields, because Trello rejects a value written in the wrong shape: text, number and date take the value directly, checkbox takes true or false, and a dropdown takes an option id from List Custom Field Options rather than the option text. Writing the same value again produces the same state, so it is idempotent.',
     idempotent: true,

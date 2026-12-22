@@ -1,9 +1,9 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
 const BASE_URL = 'https://app.editionguard.com/api/v2';
 
-export const editionguardAuth = PieceAuth.SecretText({
+export const editionguardAuth = ConnectorAuth.SecretText({
   displayName: 'API Token',
   description: `Your EditionGuard API token.
 

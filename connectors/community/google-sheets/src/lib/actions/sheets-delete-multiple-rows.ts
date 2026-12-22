@@ -10,7 +10,7 @@ export const sheetsDeleteMultipleRows = createAction({
 	displayName: 'Delete Multiple Rows',
 	description: 'Delete a contiguous range of rows, or a list of specific row numbers.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes a contiguous range of rows or a comma-separated list of row numbers (1-based) in one batch. Use to remove several rows; the action deletes list rows in descending order so indices stay valid. Not idempotent — rows renumber after deletion.',
 		idempotent: false,

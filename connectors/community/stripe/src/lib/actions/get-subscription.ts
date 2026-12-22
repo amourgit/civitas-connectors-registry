@@ -15,7 +15,7 @@ export const stripeGetSubscription = createAction({
   displayName: 'Get Subscription (Agent)',
   description: 'Retrieve a Stripe subscription by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single Stripe subscription by its subscription ID (e.g., sub_...). Use List/Search Subscriptions to discover IDs. Read-only and idempotent.',
     idempotent: true,

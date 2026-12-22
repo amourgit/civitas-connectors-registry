@@ -12,7 +12,7 @@ export const getViewDefinition = createAction({
   description: 'Returns the CREATE VIEW statement behind a view.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the T-SQL CREATE VIEW statement of one view, to understand which tables and filters it draws on. View names come from List Views. Fails when the view is encrypted or the login lacks VIEW DEFINITION. Read-only.',
     idempotent: true,
   },

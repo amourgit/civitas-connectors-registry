@@ -13,7 +13,7 @@ export const deleteProjectAction = createAction({
 	description: 'Deletes a project from Zoho Invoice.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a project with its tasks. Use List Projects to find the ID. Prefer Deactivate Project to keep the history. Cannot be undone.',
 		idempotent: false,

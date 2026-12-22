@@ -10,7 +10,7 @@ export const dropboxGetFilePreview = createAction({
   displayName: 'Get File Preview',
   description: 'Get a PDF or HTML preview of a document',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a PDF or HTML preview of a Dropbox document and its metadata. Supports office and text formats such as doc, docx, xls, xlsx, ppt, pptx, rtf and csv; use Get File Thumbnail for images. Read-only.',
     idempotent: true,

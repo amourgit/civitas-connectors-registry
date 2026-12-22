@@ -1,10 +1,10 @@
-import { AppConnectionValueForAuthProperty, createTrigger, StaticPropsValue, TriggerStrategy } from "@civitas/connector-sdk";
+import { CredentialValueForAuthProperty, createTrigger, StaticPropsValue, TriggerStrategy } from "@civitas/connector-sdk";
 import { quickbaseAuth } from '../auth';
 import { DedupeStrategy, Polling, pollingHelper } from "@civitas/connector-common";
 import { QuickbaseClient } from "../common/client";
 import { QuickbaseRecordResponse, QuickbaseField } from "../common/types";
 import { appIdProp, tableIdProp } from "../common/props";
-type QuickbaseAuth = AppConnectionValueForAuthProperty<typeof quickbaseAuth>;
+type QuickbaseAuth = CredentialValueForAuthProperty<typeof quickbaseAuth>;
 const props = {
   appId: appIdProp,
   tableId: tableIdProp,
@@ -72,7 +72,7 @@ export const newOrUpdatedRecord = createTrigger({
   name: 'new_or_updated_record',
   displayName: 'New or Updated Record',
   description: 'Triggers when a record is created or updated in a Quickbase table',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a record in the selected Quickbase table is either created or modified. Detected by polling the table ordered on its most recent modified/created timestamp field, so it surfaces both brand-new rows and edits to existing ones. Use when changes to records matter, not just new ones.',
   },
   props,

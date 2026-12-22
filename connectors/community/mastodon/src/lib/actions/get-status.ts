@@ -11,7 +11,7 @@ export const getStatus = createAction({
   displayName: 'Get Status',
   description: 'Get a single status by its ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one status by its local ID, including text, author, counts, media attachments and poll. Use it to read a post before replying, editing or engaging with it; for a status URL from another server, first import it with Search (resolve) to get a local ID. Read-only and safe to retry.',
     idempotent: true,

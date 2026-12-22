@@ -12,7 +12,7 @@ export const createListAction = createAction({
   displayName: 'Create List',
   description: 'Creates a new subscriber list for a client.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new subscriber list under a Campaign Monitor client and returns its list ID. Choose this to set up a fresh audience before adding subscribers. Not idempotent: every call creates another list, even with the same title.',
     idempotent: false,

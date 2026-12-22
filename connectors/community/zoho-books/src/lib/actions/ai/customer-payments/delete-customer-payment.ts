@@ -15,7 +15,7 @@ export const deleteCustomerPaymentAction = createAction({
   description: 'Deletes a payment received from a customer in Zoho Books.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one customer payment; the invoices it paid become unpaid again. It cannot be undone. Use Delete Customer Payments for several at once.',
     idempotent: false,

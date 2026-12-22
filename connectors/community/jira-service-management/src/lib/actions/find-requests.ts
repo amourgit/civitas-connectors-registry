@@ -12,7 +12,7 @@ export const findRequestsAction = createAction({
 	displayName: 'Find Requests',
 	description: 'Finds customer requests by service desk, text and status.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Search Jira Service Management customer requests, newest first, optionally limited to one service desk, a text match and open or closed status. Use to look requests up when you do not know the key; with a known key use Get Request. Returns at most Max Results requests. Read-only, safe to retry.',
 		idempotent: true,

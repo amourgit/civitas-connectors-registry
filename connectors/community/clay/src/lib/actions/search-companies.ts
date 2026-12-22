@@ -10,7 +10,7 @@ export const searchCompaniesAction = createAction({
     displayName: 'Search Companies',
     description: 'Searches Clay\'s company database using structured filters.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Search Clay\'s proprietary GTM database for companies matching structured filters (identifiers, industry, size, revenue, type, headquarters country, keyword). Use Search People instead when looking up individuals. Safe to retry; results may change between calls.',
         idempotent: true,

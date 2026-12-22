@@ -20,7 +20,7 @@ export const shopifyAiListStandardMetafieldDefinitionTemplates = createAction({
   displayName: 'List Standard Metafield Templates',
   description: 'List Shopify\'s standard metafield definition templates.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Shopify\'s ready-made standard metafield definitions (for example product subtitle, care guide or ingredients) with namespace, key, name, type, the owner types they apply to and their validations. exclude_activated Yes hides templates the store already uses. Paged: pass end_cursor back as the cursor while has_next_page is true. No access scope needed. Read-only.',
     idempotent: true,

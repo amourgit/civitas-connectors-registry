@@ -12,7 +12,7 @@ export const getContentPublishingLimit = createAction({
   displayName: 'Get Content Publishing Limit',
   description: 'Check how many posts the account has published in the last 24 hours.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads how much of the Instagram publishing quota the account has consumed in the rolling 24 hour window. Instagram allows 100 API-published posts per 24 hours, and a carousel counts as one. Call this before a batch of posts to avoid hitting the cap mid-run. Read-only and idempotent.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const deleteProjectAction = createAction({
   description: 'Deletes a project. On gitlab.com it is marked for deletion and removed after the retention period.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Deletes a GitLab project with its repository, issues, merge requests and pipelines. On gitlab.com the project is first marked for deletion and removed after the retention period (an Owner can restore it in the UI until then). Requires the Owner role. Use Archive Project to make it read-only instead.',
     idempotent: false,
   },

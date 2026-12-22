@@ -15,7 +15,7 @@ export const listThumbnailsAction = createAction({
   description: 'Lists the thumbnail images of a file or folder.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the thumbnail sets of one file or folder, each with small, medium and large image URLs and sizes. Files without a preview return an empty list; List Folder Children, Find File and Search return item IDs.',
     idempotent: true,

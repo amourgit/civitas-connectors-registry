@@ -11,7 +11,7 @@ export const asanaRemoveTaskDependenciesAction = createAction({
   displayName: 'Remove Task Dependencies',
   description: 'Unlink dependency tasks from an Asana task (paid Asana plans only).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Unlinks the given dependency tasks from a task so it no longer waits on them; the tasks themselves are not changed or deleted. Read the current dependencies with List Task Dependencies. Needs a paid Asana plan; a free workspace gets a paid-plan error. Removing a link that is already gone converges, so it is safe to retry.',
     idempotent: true,

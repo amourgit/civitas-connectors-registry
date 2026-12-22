@@ -4,7 +4,7 @@ import {
     pollingHelper,
 } from '@civitas/connector-common';
 import {
-    AppConnectionValueForAuthProperty,
+    CredentialValueForAuthProperty,
     TriggerStrategy,
     createTrigger,
 } from '@civitas/connector-sdk';
@@ -21,7 +21,7 @@ export const newFieldHistoryEvent = createTrigger({
     classification: 'READ',
     displayName: 'New Field History Event',
     description: 'Fires when a tracked field is updated on a specified object.',
-    aiMetadata: {
+    usageHints: {
         description: 'Fires once for each field-history entry recorded when a history-tracked field changes on the selected Salesforce object (for example Account, Contact, or a custom object). Each event represents a single field change and includes the field name, old value, new value, and ParentId (the id of the changed record) for both standard and custom objects. Requires field history tracking to be enabled for that object and field in Salesforce; standard objects use the <Object>History table and custom objects use the <Object>__History table.',
     },
     outputSchema: newFieldHistoryEventTriggerOutputSchema,
@@ -46,7 +46,7 @@ export const newFieldHistoryEvent = createTrigger({
         return await pollingHelper.test(polling, ctx);
     },
     async onEnable(ctx) {
-        await salesforcePolling.resetScanCursor({ store: ctx.store, isRepublish: ctx.isRepublish });
+        await salesforcePolling.resetScanCursor({ store: ctx.store, isResubscribe: ctx.isResubscribe });
         await pollingHelper.onEnable(polling, ctx);
     },
     async onDisable(ctx) {
@@ -57,7 +57,7 @@ export const newFieldHistoryEvent = createTrigger({
     },
 });
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof salesforceAuth>, { object: string | undefined }> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof salesforceAuth>, { object: string | undefined }> = {
     strategy: DedupeStrategy.TIMEBASED,
     items: async ({ auth, store, propsValue, lastFetchEpochMS }) => {
         const { object } = propsValue;

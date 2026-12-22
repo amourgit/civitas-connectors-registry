@@ -10,7 +10,7 @@ export const stripeDeactivatePaymentLink = createAction({
   displayName: 'Deactivate Payment Link',
   description: 'Turn off a payment link so no one can pay with it.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deactivates an existing Stripe payment link by its ID so it can no longer accept payments. Use to retire a shared checkout URL. Idempotent in effect: re-running on an already-inactive link leaves it inactive.',
     idempotent: true,

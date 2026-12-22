@@ -14,7 +14,7 @@ export const addContactToDoNotMailAction = createAction({
 	description: 'Blocks an email address from all future campaigns.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Moves an email address to the account-wide Do-Not-Mail registry so no campaign is ever sent to it again, across every list. Use Unsubscribe Contact to leave a single list instead. Cannot be undone through the API; idempotent.',
 		idempotent: true,

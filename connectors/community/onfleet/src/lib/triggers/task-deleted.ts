@@ -10,7 +10,7 @@ export const taskDeleted = createTrigger({
   name: 'task_deleted',
   displayName: 'Task Deleted',
   description: 'Triggers when a task is deleted',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an Onfleet task is permanently removed from the organization. Represents cancellation or cleanup of a task that will no longer be dispatched or completed, useful for reconciling external records. The payload includes the deleted task object or its identifier.',
   },

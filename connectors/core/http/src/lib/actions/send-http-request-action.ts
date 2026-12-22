@@ -13,7 +13,7 @@ import {
   ApFile,
   createAction,
   DynamicPropsValue,
-  PieceAuth,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { assertNotNullOrUndefined, isEmpty } from '@civitas/connector-sdk';
@@ -33,7 +33,7 @@ export const httpSendRequestAction = createAction({
   classification: 'WRITE',
   displayName: 'Send HTTP request',
   description: 'Call any URL with a chosen method, optional authentication and body.',
-  aiMetadata: { description: 'Sends an HTTP request to any URL with a chosen method, optional Basic or Bearer auth, an optional JSON, raw or multipart body, and can retry or continue the flow on 4xx/5xx. Use it as the generic escape hatch for an API with no dedicated piece — prefer that app\'s own piece when one exists, and Parse URL to pull a URL apart without calling it. Requires an absolute URL and a method; not idempotent, since a call\'s effect follows the method and POST/PATCH-style calls mutate remote data.', idempotent: false },
+  usageHints: { description: 'Sends an HTTP request to any URL with a chosen method, optional Basic or Bearer auth, an optional JSON, raw or multipart body, and can retry or continue the flow on 4xx/5xx. Use it as the generic escape hatch for an API with no dedicated piece — prefer that app\'s own piece when one exists, and Parse URL to pull a URL apart without calling it. Requires an absolute URL and a method; not idempotent, since a call\'s effect follows the method and POST/PATCH-style calls mutate remote data.', idempotent: false },
   props: {
     method: httpMethodDropdown,
     url: Property.ShortText({
@@ -68,7 +68,7 @@ export const httpSendRequestAction = createAction({
     authFields: Property.DynamicProperties({
       displayName: 'Authentication Fields',
       required: false,
-      auth: PieceAuth.None(),
+      auth: ConnectorAuth.None(),
       refreshers: ['authType'],
       props: async ({ authType }): Promise<DynamicPropsValue> => {
         if (authType === AuthType.BASIC) {
@@ -102,7 +102,7 @@ export const httpSendRequestAction = createAction({
       description: 'How to encode the request body.',
       required: false,
       defaultValue: 'none',
-      auth: PieceAuth.None(),
+      auth: ConnectorAuth.None(),
       refreshers: ['method'],
       options: async ({ method }) => {
         if (!acceptsRequestBody(method as HttpMethod)) {
@@ -127,7 +127,7 @@ export const httpSendRequestAction = createAction({
       displayName: 'Body',
       refreshers: ['body_type', 'method'],
       required: false,
-      auth: PieceAuth.None(),
+      auth: ConnectorAuth.None(),
       props: async ({ body_type, method }): Promise<DynamicPropsValue> => {
         if (!acceptsRequestBody(method as HttpMethod)) {
           return {};
@@ -199,7 +199,7 @@ export const httpSendRequestAction = createAction({
       advanced: true,
     }),
     proxy_settings: Property.DynamicProperties({
-      auth: PieceAuth.None(),
+      auth: ConnectorAuth.None(),
       displayName: 'Proxy Settings',
       refreshers: ['use_proxy'],
       required: false,

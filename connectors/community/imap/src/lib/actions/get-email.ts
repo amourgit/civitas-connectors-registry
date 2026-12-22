@@ -27,7 +27,7 @@ export const getEmail = createAction({
   displayName: 'Get Email',
   description: 'Gets the full content of one email, including attachments.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches and parses one email by UID: headers, text and HTML bodies, flags, and attachments saved as files. Use after search_emails to read a specific message. The message is not marked as read. Pass the uid_validity from the same search_emails call so a stale UID is reported instead of returning an unrelated email. Messages over 25 MB are refused. Read-only, safe to retry.',
     idempotent: true,

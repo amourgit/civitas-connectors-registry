@@ -13,7 +13,7 @@ export const getBudget = createAction({
   description:
     'Gets the budget for one month: totals plus budgeted, spent and balance per category (amounts in cents).',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Builder version of Get Budget Month with month and year dropdowns. Returns the month totals and every category group with budgeted, spent and balance in integer cents. Read-only and idempotent.',
     idempotent: true,

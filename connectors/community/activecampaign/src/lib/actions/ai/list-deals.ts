@@ -12,7 +12,7 @@ export const listDealsAction = createAction({
 	displayName: 'List Deals',
 	description: 'Lists or searches deals.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches deals by text (title, contact or organization), pipeline, stage, status or owner, one page at a time. Values are in cents in value and as a decimal in valueFormatted. Use Get Deal for one deal. Read-only and safe to repeat.',
 		idempotent: true,

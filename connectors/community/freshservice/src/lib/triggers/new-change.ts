@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -14,7 +14,7 @@ import { freshserviceSchemas } from '../common/schemas';
 import { FreshserviceChange } from '../common/props';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof freshserviceAuth>,
+  CredentialValueForAuthProperty<typeof freshserviceAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -52,7 +52,7 @@ export const newChange = createTrigger({
   outputSchema: freshserviceSchemas.change,
   displayName: 'New Change',
   description: 'Triggers when a new change request is created in Freshservice.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new change request is created in Freshservice, representing a freshly proposed IT change entering change management. Polls every page of records since the last check, by creation time across all changes in the account.',
   },
   props: {},
@@ -83,7 +83,7 @@ export const newChange = createTrigger({
   async onEnable(context) {
     const hadCheckpoint = (await context.store.get<number>('lastPoll')) !== null;
     await pollingHelper.onEnable(polling, context);
-    if (!hadCheckpoint || !context.isRepublish) {
+    if (!hadCheckpoint || !context.isResubscribe) {
       await markPollStart({ store: context.store, epochMs: Number(await context.store.get<number>('lastPoll')) || Date.now() });
     }
   },

@@ -7,7 +7,7 @@ export const getBlocks = createAction({
   displayName: 'Get Blocks',
   description: 'Get list of blocks',
   audience: 'both',
-  aiMetadata: { description: 'List recent Ethereum blocks across the chain (newest first), takes no inputs. Read-only. Use this for chain-wide block browsing; to fetch one specific block use Get Block by Hash or Number.', idempotent: true },
+  usageHints: { description: 'List recent Ethereum blocks across the chain (newest first), takes no inputs. Read-only. Use this for chain-wide block browsing; to fetch one specific block use Get Block by Hash or Number.', idempotent: true },
   // category: 'Blocks',
   props: {},
   async run(context) {

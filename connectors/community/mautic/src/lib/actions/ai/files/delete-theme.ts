@@ -13,7 +13,7 @@ export const mauticDeleteThemeAction = createAction({
 	description: 'Deletes an installed Mautic theme.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes an installed theme; emails and pages built on it lose their layout. Default themes cannot be deleted.',
 		idempotent: false,

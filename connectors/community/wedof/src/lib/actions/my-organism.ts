@@ -10,7 +10,7 @@ export const myOrganism = createAction({
     displayName: "Récupérer mon organisme",
     description: "Récupère les détails de l'organisme lié à la clé API.",
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Retrieve the details of the Wedof organism (organization) tied to the authenticated API key. Takes no inputs; read-only and safe to retry. Use this to discover the current account/organization context before acting on its certifications or partnerships.',
         idempotent: true,

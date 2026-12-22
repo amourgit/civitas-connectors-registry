@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { hunterAuth } from './lib/auth';
 import { hunterCustomApiCallAction } from './lib/actions/custom-api-call';
 import { addRecipientsAction } from './lib/actions/add-recipients';
@@ -26,15 +26,14 @@ import { deleteLeadByIdAction } from './lib/actions/ai/delete-lead-by-id';
 import { addCampaignRecipientsByIdAction } from './lib/actions/ai/add-campaign-recipients-by-id';
 import { newLeadTrigger } from './lib/triggers/new-lead';
 
-export const hunter = createPiece({
+export const hunter = createConnector({
   displayName: 'Hunter',
   description:
     'Find, verify and manage professional email addresses at scale. Automate email discovery, validation, lead tracking, and campaign outreach with Hunter.io.',
   auth: hunterAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/hunter.png',
   authors: ['varshith257', 'OdaiAhmed99'],
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   actions: [
     addRecipientsAction,
     countEmailsAction,

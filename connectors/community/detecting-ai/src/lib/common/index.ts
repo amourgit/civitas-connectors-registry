@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import {
   httpClient,
   HttpMethod,
@@ -9,7 +9,7 @@ import {
 
 export const BASE_URL = 'https://api.detecting-ai.com';
 
-export const detectingAiAuth = PieceAuth.SecretText({
+export const detectingAiAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description:
     'You can obtain your API key from the [DETECTING-AI.COM Dashboard](https://detecting-ai.com) in the API section.',

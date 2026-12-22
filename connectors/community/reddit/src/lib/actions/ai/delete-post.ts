@@ -12,7 +12,7 @@ export const redditDeletePost = createAction({
   description: 'Permanently deletes one of your posts.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a post you authored; this cannot be undone. Accepts the post id with or without the t3_ prefix. Reddit reports success even when the post is not yours or already deleted, so confirm with Get Posts or Comments by ID if it matters.',
     idempotent: false,

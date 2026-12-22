@@ -18,7 +18,7 @@ export const listContactsAction = createAction({
 	description: 'Lists the contacts of a mailing list, optionally filtered by status or email.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists contacts of a mailing list (key from List Mailing Lists) with email, name, phone and company, filtered by status and paged with From Index and Range. Email Contains keeps only contacts whose email contains the text (case-insensitive) within the returned page. Returns an empty list when the list has no contacts with that status.',
 		idempotent: true,

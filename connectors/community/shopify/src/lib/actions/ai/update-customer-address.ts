@@ -17,7 +17,7 @@ export const shopifyAiUpdateCustomerAddress = createAction({
   displayName: 'Update Customer Address',
   description: 'Change fields of a saved customer address.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes one saved address of a customer and can make it the default. Only the address fields you fill in are sent; with no address fields and set_as_default = Yes it only makes the address the default. Find the address id with list_customer_addresses. Re-running with the same values is safe.',
     idempotent: true,

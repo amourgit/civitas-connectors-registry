@@ -15,7 +15,7 @@ export const getCommitRefsAction = createAction({
   description: 'Lists the branches and tags that contain a commit.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the branches and/or tags of a GitLab repository that contain a given commit, e.g. to check whether a fix reached a release branch. Returns one page plus nextPage/hasMore.',
     idempotent: true,

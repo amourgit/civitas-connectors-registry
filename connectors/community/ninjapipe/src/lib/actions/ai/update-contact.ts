@@ -13,7 +13,7 @@ export const aiUpdateContact = createAction({
   displayName: 'Update Contact',
   description: 'Updates a contact.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Change fields of an existing NinjaPipe contact by contact_id. Only the fields you give change; list field names in clear_fields to empty them (e.g. assigned_to to unassign). Custom fields are merged into the existing ones. Repeating the same call gives the same result.',
     idempotent: true,

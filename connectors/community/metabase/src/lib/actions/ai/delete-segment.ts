@@ -12,7 +12,7 @@ export const deleteSegmentAction = createAction({
   description: 'Delete a segment.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retires a segment, with a revision message kept in its history. Metabase archives rather than erases it: Get Segment still returns it with archived = true, and it no longer appears in List Segments or the query builder. Needs an admin key.',
     idempotent: false,

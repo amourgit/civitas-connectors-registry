@@ -13,7 +13,7 @@ export const getRootSiteAction = createAction({
   description: "Gets the organization's root SharePoint site.",
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Gets the tenant's root SharePoint site with its ID, name, URL and hostname. Use it to learn the SharePoint hostname for Get Site by Path, or as a starting site for List Subsites.",
     idempotent: true,

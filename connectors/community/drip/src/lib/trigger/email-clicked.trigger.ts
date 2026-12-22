@@ -14,7 +14,7 @@ export const dripEmailClickedEvent = createTrigger({
   classification: 'READ',
   displayName: 'Email Link Clicked',
   description: 'Triggers when a subscriber clicks a link in a Drip email.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a subscriber clicks a link in a Drip email in the selected account (Drip event subscriber.clicked_email); data.properties has the URL, email subject and email ID. Can fire often on large lists.',
   },
   props: {

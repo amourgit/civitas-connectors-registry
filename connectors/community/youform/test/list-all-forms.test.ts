@@ -1,6 +1,6 @@
 import { HttpMethod } from '@civitas/connector-common';
 import {
-  AppConnectionType,
+  CredentialType,
   createMockActionContext,
   InputPropertyMap,
   PropertyContext,
@@ -16,7 +16,7 @@ import type {
 } from '../src/lib/common/types';
 
 const AUTH: YouformAuthValue = {
-  type: AppConnectionType.SECRET_TEXT,
+  type: CredentialType.SECRET_TEXT,
   secret_text: 'token',
 };
 

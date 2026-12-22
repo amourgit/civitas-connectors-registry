@@ -9,7 +9,7 @@ export const asanaListPortfolioItemsAction = createAction({
   displayName: 'List Portfolio Items',
   description: 'List the projects and nested portfolios inside an Asana portfolio (Advanced Asana plans and up).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the items of a portfolio (projects and nested portfolios) as compact records with gid, name and resource_type. Use Get Project or Get Portfolio for details of an item. Portfolios need an Advanced or higher Asana plan. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

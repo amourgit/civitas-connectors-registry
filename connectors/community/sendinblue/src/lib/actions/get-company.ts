@@ -12,7 +12,7 @@ export const getCompany = createAction({
 	displayName: 'Get Company',
 	description: 'Fetch a Brevo CRM company by its id.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Looks up a single Brevo CRM company by its id and returns its attributes and linked contacts/deals. Returns found:false instead of failing when no company matches that id, so it is safe to branch on. Read-only and idempotent.',
 		idempotent: true,

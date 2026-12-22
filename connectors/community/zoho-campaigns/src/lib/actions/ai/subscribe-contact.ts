@@ -14,7 +14,7 @@ export const subscribeContactAction = createAction({
 	description: 'Adds a contact to a mailing list, or updates the contact if it exists.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a contact to a mailing list (key from List Mailing Lists), or updates the contact matched by email, setting standard fields and any field from List Contact Fields via Additional Fields. New contacts get a confirmation email and join the list only after they confirm; use Add Contacts to Mailing List to add contacts without confirmation. Idempotent upsert keyed on email.',
 		idempotent: true,

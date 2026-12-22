@@ -10,7 +10,7 @@ export const driveGetFile = createAction({
   displayName: 'Get File or Folder',
   description: 'Get a file folder for files/sub-folders',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches metadata for a single file or folder by its exact ID (name, MIME type, parents, owners, links). Use when you already have an ID (e.g. from a trigger or `drive_search_files`) and need its details, including its parent folder IDs. Read-only and safe to retry.',
     idempotent: true,

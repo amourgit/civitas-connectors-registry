@@ -12,7 +12,7 @@ export const updateOrderStatusAction = createAction({
   displayName: 'Update Order Status',
   description: 'Updates status of order in store.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the status of an existing Quickzu order (identified by order ID) to one of the predefined status values. Use to advance or change an order in its fulfillment lifecycle. Idempotent: setting the same status repeatedly leaves the order in the same state.',
     idempotent: true,

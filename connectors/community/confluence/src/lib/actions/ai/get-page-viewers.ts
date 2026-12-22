@@ -13,7 +13,7 @@ export const getPageViewersAction = createAction({
 	description: 'Gets the number of distinct viewers of a page or blog post.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the number of distinct viewers of a Confluence page or blog post, optionally counted from a start date. Needs a paid plan with analytics.',
 		idempotent: true,

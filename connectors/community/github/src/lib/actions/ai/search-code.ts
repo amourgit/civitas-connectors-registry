@@ -12,7 +12,7 @@ export const githubSearchCodeAction = createAction({
   displayName: 'Search Code (Agent)',
   description: 'Searches file contents across repositories.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches code (GET /search/code?q=) using qualifiers like "in:file", "repo:owner/name", "language:", "path:", "filename:". The query must include at least one search term. Returns a search result (total_count + items) capped at 1000. Read-only and idempotent.',
     idempotent: true,

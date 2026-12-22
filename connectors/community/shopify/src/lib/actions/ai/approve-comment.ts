@@ -15,7 +15,7 @@ export const shopifyAiApproveComment = createAction({
   displayName: 'Approve Blog Comment',
   description: 'Approve a blog comment so it is published on the article.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Approves one blog comment (for example one listed by list_comments with "status:pending") so it shows on the article, and returns the comment with its new status. Approving an already published comment leaves it published, so repeating is safe. Author details may be null without protected customer data access. Needs the write_content access scope.',
     idempotent: true,

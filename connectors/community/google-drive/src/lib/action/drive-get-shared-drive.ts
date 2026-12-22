@@ -10,7 +10,7 @@ export const driveGetSharedDrive = createAction({
   displayName: 'Get Shared Drive',
   description: 'Fetch metadata for one shared drive by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches metadata and capabilities for one shared drive by ID (resolve the ID via drive_list_shared_drives). Use to inspect a shared drive\'s settings before modifying it. Read-only.',
     idempotent: true,

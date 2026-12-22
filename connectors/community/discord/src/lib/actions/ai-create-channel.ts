@@ -14,7 +14,7 @@ export const discordCreateChannelAi = createAction({
   displayName: 'Create Channel',
   description: 'Create a new channel in a guild.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new channel in a guild by guild ID (POST /guilds/{guild_id}/channels). Each call creates a separate channel even with the same name, so it is not idempotent. Requires the bot to have Manage Channels permission in the guild.',
     idempotent: false,

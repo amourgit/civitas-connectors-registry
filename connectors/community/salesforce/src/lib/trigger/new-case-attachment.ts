@@ -4,7 +4,7 @@ import {
     pollingHelper,
 } from '@civitas/connector-common';
 import {
-    AppConnectionValueForAuthProperty,
+    CredentialValueForAuthProperty,
     OAuth2PropertyValue,
     TriggerStrategy,
     createTrigger,
@@ -20,7 +20,7 @@ export const newCaseAttachment = createTrigger({
     classification: 'READ',
     displayName: 'New Case Attachment',
     description: 'Fires when a new Attachment or a newly uploaded File is added to a Case. A File fires once per Case it is linked to.',
-    aiMetadata: {
+    usageHints: {
         description: 'Fires once when an attachment is added to any Case in Salesforce, covering both classic Attachments and modern Files (ContentDocumentLink). Each event represents one attachment and includes ParentId (the Case id), Name, ContentType, CreatedDate (when the Attachment or File was uploaded) and an attachment_type field of either "Classic" or "File". Detected by polling for Attachments and File uploads created since the last poll. A newly uploaded File fires once per Case it is linked to. These do not fire: uploading a new version of any File, re-sharing or renaming an attachment, and linking an existing File (from the Files library or another record) to a Case.',
     },
     outputSchema: newCaseAttachmentTriggerOutputSchema,
@@ -39,10 +39,10 @@ export const newCaseAttachment = createTrigger({
     },
     async onEnable(ctx) {
         const existing = await ctx.store.get<string[]>(SEEN_FILE_LINKS_KEY);
-        if (!ctx.isRepublish || existing === null) {
+        if (!ctx.isResubscribe || existing === null) {
             await ctx.store.put<string[]>(SEEN_FILE_LINKS_KEY, []);
         }
-        await salesforcePolling.resetScanCursor({ store: ctx.store, isRepublish: ctx.isRepublish });
+        await salesforcePolling.resetScanCursor({ store: ctx.store, isResubscribe: ctx.isResubscribe });
         await pollingHelper.onEnable(polling, ctx);
     },
     async onDisable(ctx) {
@@ -53,7 +53,7 @@ export const newCaseAttachment = createTrigger({
     },
 });
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof salesforceAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof salesforceAuth>, Record<string, never>> = {
     strategy: DedupeStrategy.TIMEBASED,
     items: async ({ auth, store, lastFetchEpochMS }) => {
         const deadline = salesforcePolling.createDeadline();

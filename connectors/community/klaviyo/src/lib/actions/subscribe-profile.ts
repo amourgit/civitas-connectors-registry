@@ -20,7 +20,7 @@ export const subscribeProfile = createAction({
   displayName: 'Subscribe Profile',
   description: 'Subscribe profiles to email or SMS marketing on a list. This grants marketing consent: it re-subscribes profiles that had unsubscribed or were suppressed, and a double opt-in list sends a confirmation email. Klaviyo queues the change; Job ID is null when Klaviyo returns no job ID.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Opts profiles in to email and/or SMS marketing consent via a bulk subscription job on the selected list. Grants consent: it lifts unsubscribe, spam-report and manual suppressions, and a double opt-in list sends a confirmation email. Enabling historical import bypasses double opt-in and requires a consent date. Not idempotent: a repeat may send another confirmation email (max 1000 profiles).',
     idempotent: false,
   },

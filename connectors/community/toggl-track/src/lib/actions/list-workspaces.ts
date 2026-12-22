@@ -11,7 +11,7 @@ export const listWorkspaces = createAction({
   displayName: 'List Workspaces',
   description: 'List the workspaces you belong to.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the workspaces the connection can reach (id, name, organization ID). On Toggl 2.0 the other fields are null. Read-only.',
     idempotent: true,

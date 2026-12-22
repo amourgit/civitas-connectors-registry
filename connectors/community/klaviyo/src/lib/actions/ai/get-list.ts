@@ -12,7 +12,7 @@ export const getListAi = createAction({
   displayName: 'Get List',
   description: 'Get one Klaviyo list with its member count.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Klaviyo list by list ID with its name, opt-in process and profile_count (number of members). Find the ID with List Lists or Find List by Name; to read the members use List List Members. Klaviyo allows only about 1 call per second here. Read-only and idempotent.',
     idempotent: true,
   },

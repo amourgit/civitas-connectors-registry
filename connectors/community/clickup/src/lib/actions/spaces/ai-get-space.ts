@@ -10,7 +10,7 @@ export const clickupGetSpace = createAction({
   classification: 'READ',
   description: 'Get a single ClickUp space by its ID',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read-only: fetch the details of one ClickUp space by space ID. Use when you already know which space you want; to discover space IDs first, use Get Spaces. Safe to call repeatedly.',
     idempotent: true,

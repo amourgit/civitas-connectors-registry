@@ -14,7 +14,7 @@ export const sendContact = createAction({
 	displayName: 'Send Contact',
 	description: 'Sends a contact card the recipient can save.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a WhatsApp contact card with a name and optional phone numbers, emails, company and website that the recipient can save to their address book. Choose this over Send Message when sharing a person or business as a savable contact. Free-form, so it only delivers inside the 24-hour customer service window. Not idempotent — each call sends a new message.',
 		idempotent: false,

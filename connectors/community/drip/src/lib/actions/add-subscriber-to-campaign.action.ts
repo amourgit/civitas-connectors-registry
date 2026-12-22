@@ -11,7 +11,7 @@ export const dripAddSubscriberToCampaign = createAction({
   classification: 'WRITE',
   description: 'Subscribes a person to an Email Series.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       "Subscribes a contact (by email) to a Drip Email Series Campaign picked from the account, optionally attaching tags and custom fields; this starts the sequence, and if the series has double opt-in on, Drip first emails a confirmation. Not idempotent: each call re-subscribes and can restart the series.",
     idempotent: false,

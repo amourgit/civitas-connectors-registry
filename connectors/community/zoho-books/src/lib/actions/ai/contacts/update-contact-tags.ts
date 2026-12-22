@@ -15,7 +15,7 @@ export const updateContactTagsAction = createAction({
   description: 'Sets reporting tag options on a Zoho Books contact.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets reporting tag options on a contact: each tag given gets the option given, and the other tags already on the contact are kept. It reads the contact first, so an edit made in between can be overwritten. Current tags are in Get Contact; to remove a tag use Remove Contact Tag.',
     idempotent: true,

@@ -9,7 +9,7 @@ export const newContactAddedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Contact Added',
   description: 'Triggers when a contact is added.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new contact is created in the Kommo CRM account, emitting the full new contact record. Represents a person being added to the CRM, regardless of source.',
   },
   type: TriggerStrategy.WEBHOOK,

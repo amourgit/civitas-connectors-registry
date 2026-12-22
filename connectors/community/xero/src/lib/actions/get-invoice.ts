@@ -12,7 +12,7 @@ export const xeroGetInvoice = createAction({
   displayName: 'Get Invoice',
   description: 'Gets one invoice or bill by ID or number, with its lines.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single sales invoice or supplier bill by its Xero InvoiceID or its invoice number, with line items, totals, amounts due and paid. Use it when you already know which invoice you need; use Search Invoices to find invoices by contact, status or date. Read-only and idempotent.',
     idempotent: true,

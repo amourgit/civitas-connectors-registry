@@ -9,7 +9,7 @@ export default createAction({
   displayName: 'Get Album Tracks',
   description: 'Lists the tracks of an album',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the tracks of one album, given its ID, spotify:album: URI or open.spotify.com link. By default returns one page (limit up to 50, offset); enable All to page through every track. Read-only and repeatable.',
     idempotent: true,
   },

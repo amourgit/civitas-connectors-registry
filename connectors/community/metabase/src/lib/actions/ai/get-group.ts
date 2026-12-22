@@ -12,7 +12,7 @@ export const getGroupAction = createAction({
   description: 'Get a permission group with its members.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a permission group with its members; each member carries the membership_id that Remove Group Member needs. Needs an admin key.',
     idempotent: true,

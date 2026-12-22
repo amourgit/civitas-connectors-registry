@@ -55,7 +55,7 @@ export const mailChimpNewCampaignTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Campaign',
   description: 'Fires when a campaign is sent to this audience',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires on a campaign event tied to the selected audience (list) — when a campaign is created or sent. The event carries the campaign id, title, subject, send time, and status.',
   },
   type: TriggerStrategy.WEBHOOK,

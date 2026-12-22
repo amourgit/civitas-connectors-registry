@@ -13,7 +13,7 @@ export const mauticAddContactUtmTagsAction = createAction({
 	description: 'Records a set of UTM tags on a Mautic contact.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Records one UTM tag entry (campaign, source, medium, content, term, URL, referrer) on a contact. Each call adds a new entry. Returns the contact with its UTM tags; each entry id is what Remove Contact UTM Tags takes.',
 		idempotent: false,

@@ -13,7 +13,7 @@ export const zendeskListTicketFollowers = createAction({
   description: 'List the agents following a ticket.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the agents following a ticket, who get notified of its updates but are not emailed as CCs. Email CCs come from List Ticket Email CCs.',
     idempotent: true,

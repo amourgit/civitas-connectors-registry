@@ -12,7 +12,7 @@ export const githubAddAssigneesToIssueAction = createAction({
   displayName: 'Add Assignees to Issue (Agent)',
   description: 'Assigns users to an issue or pull request.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Assigns up to 10 users to an issue (POST /repos/{owner}/{repo}/issues/{issue_number}/assignees), keeping existing assignees (ADDITIVE). Works on pull request numbers too. Resolve assignable logins via List Assignees. Idempotent: re-adding an existing assignee is a no-op. Note: logins that cannot be assigned are silently ignored by GitHub.',
     idempotent: true,

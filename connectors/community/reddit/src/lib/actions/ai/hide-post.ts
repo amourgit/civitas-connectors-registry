@@ -12,7 +12,7 @@ export const redditHidePost = createAction({
   description: 'Hides one or more posts from your listings.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Hides posts from your own front page and subreddit listings; nobody else is affected and Unhide Posts reverses it. Accepts comma-separated post ids with or without t3_. Needs the `report` scope: older connections must reconnect.',
     idempotent: true,

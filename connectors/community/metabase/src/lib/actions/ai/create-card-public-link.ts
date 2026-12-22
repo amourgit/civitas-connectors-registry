@@ -13,7 +13,7 @@ export const createCardPublicLinkAction = createAction({
   description: 'Create a public, no-login link to a saved question.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Makes a question (card) viewable by anyone with the link and returns its public UUID; the link is {base URL}/public/question/{uuid}. Returns the existing UUID if the card is already shared. Needs an admin key and public sharing enabled.',
     idempotent: true,

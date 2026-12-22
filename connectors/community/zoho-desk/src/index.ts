@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { zohoDeskAuth } from './lib/auth';
 import { zohoDeskClient } from './lib/common/client';
@@ -8,12 +8,11 @@ import { createTicketAction } from './lib/actions/create-ticket';
 import { findContactAction } from './lib/actions/find-contact';
 import { zohoDeskAiActions } from './lib/actions/ai';
 
-export const piecesZohoDesk = createPiece({
+export const piecesZohoDesk = createConnector({
 	displayName: 'Zoho Desk',
 	description: 'Helpdesk management software',
 	auth: zohoDeskAuth,
-	categories: [PieceCategory.CUSTOMER_SUPPORT],
-	minimumSupportedRelease: '0.88.2',
+	categories: [ConnectorCategory.CUSTOMER_SUPPORT],
 	logoUrl: 'https://cdn.activepieces.com/pieces/zoho-desk.png',
 	authors: ['volubile', 'kishanprmr'],
 	actions: [

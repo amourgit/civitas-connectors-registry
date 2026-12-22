@@ -28,7 +28,7 @@ export const bulkDeleteRecords = createAction({
 	displayName: 'Delete Records (Bulk)',
 	description: `Deletes up to ${MAX_BULK} records in one request.`,
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Builder version with solution and table pickers; agents should use Delete Records (Bulk, by ID). Deletes 1-25 records. Moves the records to the solution trash in a single request; they can be brought back with Restore Record. Returns the IDs SmartSuite reports as deleted. Idempotent in effect: deleting records that are already in the trash leaves them deleted.',
 		idempotent: true,
 	},
@@ -50,7 +50,7 @@ export const bulkDeleteRecordsById = createAction({
 	displayName: 'Delete Records (Bulk, by ID)',
 	description: `Deletes up to ${MAX_BULK} records in one request, by table ID.`,
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Deletes 1-25 SmartSuite records (record IDs from List Records) from one table (Table ID from List Tables (by ID)). Moves the records to the solution trash in a single request; they can be brought back with Restore Record. Returns the IDs SmartSuite reports as deleted. Idempotent in effect: deleting records that are already in the trash leaves them deleted. To undo, use List Deleted Records (by ID) then Restore Record (by ID).',
 		idempotent: true,
 	},

@@ -15,7 +15,7 @@ export const createRecordAction = createAction({
   displayName: 'Create Record',
   description: 'Creates a new record in a datasheet.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new row in an AITable datasheet from a set of field values. Use when an agent needs to add data to a datasheet; requires the target space and datasheet IDs. Not idempotent: each call appends a new record, so repeating it creates duplicates.',
     idempotent: false,

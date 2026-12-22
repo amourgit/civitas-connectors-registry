@@ -13,7 +13,7 @@ export const slackSendDirectMessageAiAction = createAction({
   displayName: 'Send Direct Message',
   description: 'Send a direct message (DM) to a single Slack user.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Open a DM with one user (by user ID, e.g. U0123ABCD) and post a message to them privately, optionally with Block Kit blocks. Resolve a handle or email to a user ID first with Find User by Email or Find User by Handle. Use Post Message to send to a channel instead. Each call posts a new DM, so it is not idempotent.',
     idempotent: false,

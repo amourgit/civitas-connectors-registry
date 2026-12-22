@@ -12,7 +12,7 @@ export const xeroGetAgedPayables = createAction({
   displayName: 'Get Aged Payables for Contact',
   description: 'What you owe one supplier, by bill and age.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs the Aged Payables by Contact report for one supplier ContactID: each outstanding bill with its amount due and how overdue it is. Needs a connection created with Xero piece 0.8.0 or later. Read-only and idempotent.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const exaAnswerAction = createAction({
   displayName: 'Answer a Question',
   description: 'Answers a question from live web results and returns the sources it used.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Answers a natural-language question from a live Exa web search and returns the answer text with the cited source pages. Use for a quick factual answer with sources in one call ($0.005); use exa_search to get the pages themselves or exa_create_agent_run for multi-step research. Read-only and idempotent, though wording can vary between calls as web data changes.',
     idempotent: true,

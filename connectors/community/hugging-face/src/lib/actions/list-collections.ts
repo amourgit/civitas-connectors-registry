@@ -13,7 +13,7 @@ export const listCollections = createAction({
   displayName: 'List Collections',
   description: 'List or search curated collections on the Hugging Face Hub.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists Hugging Face collections (curated groups of models, datasets, Spaces and papers), filterable by owner, contained item and text, one page per call with a next_cursor. Each entry carries its slug ('namespace/title-id'), which Get Collection needs to return every item. Read-only and safe to retry.",
     idempotent: true,

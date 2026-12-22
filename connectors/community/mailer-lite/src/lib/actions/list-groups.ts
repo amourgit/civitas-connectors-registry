@@ -10,7 +10,7 @@ export const listGroupsAction = createAction({
 	displayName: 'List Groups',
 	description: 'List groups in the account, one page at a time.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists MailerLite groups with their subscriber counts and engagement stats. Use this to discover which groups exist before assigning a subscriber, or to report on list sizes. Returns one page at a time: read `meta.last_page` and `meta.total` from the response and call again with an increased Page to walk an account that has more groups than the chosen Limit. Read-only and idempotent.',
 		idempotent: true,

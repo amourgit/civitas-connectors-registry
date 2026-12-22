@@ -1,4 +1,4 @@
-import { createPiece } from "@civitas/connector-sdk";
+import { createConnector } from "@civitas/connector-sdk";
 import { pinchPaymentsAuth } from "./lib/common/auth";
 import { createOrUpdatePayerAction } from "./lib/actions/create-or-update-payer";
 import { createRealtimePaymentAction } from "./lib/actions/create-realtime-payment";
@@ -22,14 +22,13 @@ import { scheduledProcessTrigger } from "./lib/triggers/scheduled-process";
 import { transferTrigger } from "./lib/triggers/transfer";
 import { disputeCreatedTrigger } from "./lib/triggers/dispute-created";
 import { disputeUpdatedTrigger } from "./lib/triggers/dispute-updated";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const pinchPayments = createPiece({
+export const pinchPayments = createConnector({
   displayName: "Pinch Payments",
   description: "Australian payment processing platform for direct debits, credit cards, and recurring payments. Create payers, process payments, manage subscriptions, and handle payment sources with comprehensive webhook support.",
   auth: pinchPaymentsAuth,
-  minimumSupportedRelease: '0.36.1',
-  categories: [PieceCategory.PAYMENT_PROCESSING],
+  categories: [ConnectorCategory.PAYMENT_PROCESSING],
   logoUrl: "https://cdn.activepieces.com/pieces/pinch-payments.jpg",
   authors: ['onyedikachi-david', 'dkarzon'],
   actions: [

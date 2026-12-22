@@ -12,7 +12,7 @@ export const assignTaskAction = createAction({
   description: 'Makes a user responsible for a task, or removes the responsible user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets who is responsible for one Podio task: give Responsible User ID to assign it, or set Unassign to "true" to leave nobody responsible; exactly one of the two. The task id comes from List Tasks, List Object Tasks or Create Task. The user id comes from List Space Members.',
     idempotent: true,

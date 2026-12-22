@@ -14,7 +14,7 @@ export const ghostUnsubscribeMemberFromNewsletters = createAction({
   displayName: 'Unsubscribe Member from Newsletters',
   description: 'Remove newsletter subscriptions from a member.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Unsubscribes a member from the given newsletters, or from every newsletter when Unsubscribe from All is on, keeping the member account. Each newsletter is removed on its own in Ghost, so a subscription added to the member at the same time is never lost. Returns the updated member. Unsubscribing twice is a no-op.',
     idempotent: true,

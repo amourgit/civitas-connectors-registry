@@ -15,7 +15,7 @@ export const outlookCalendarGetEventAttachmentAction = createAction({
   description: 'Gets one attachment of an event, including its content.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one attachment of an event by ID, including its name, content type, size and, for file attachments, the base64 content in contentBytes. The attachment ID comes from List Event Attachments or Add Event Attachment.',
     idempotent: true,

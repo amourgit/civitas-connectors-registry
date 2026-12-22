@@ -13,7 +13,7 @@ export const duplicateSlide = createAction({
   displayName: 'Duplicate Slide',
   description: 'Copy a slide within the same presentation.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Duplicate one slide (by number or object ID) inside the same presentation, with all its elements; the copy goes right after the original or at a chosen 1-based position. Use it to reuse a designed slide, then change the copy\'s text with Replace Text limited to the new slide ID. Not idempotent: each call adds another copy.',
     idempotent: false,

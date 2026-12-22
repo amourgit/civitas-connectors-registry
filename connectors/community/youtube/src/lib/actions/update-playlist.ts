@@ -17,7 +17,7 @@ export const youtubeUpdatePlaylistAction = createAction({
   description:
     'Update the title, description, tags or privacy of an existing playlist.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a playlist owned by the authenticated channel via playlists.update, reading the playlist first and merging only the fields you supply so untouched fields survive. Use it to rename or re-describe an existing playlist; use Create Playlist for a new one. The playlist must belong to the connected account, and applying the same values again converges on the same state.',
     idempotent: true,

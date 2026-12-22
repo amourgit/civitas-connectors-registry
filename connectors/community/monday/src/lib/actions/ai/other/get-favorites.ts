@@ -10,7 +10,7 @@ export const getFavoritesAction = createAction({
   displayName: 'Get Favorites',
   description: 'Lists the connected user\'s favorite boards, dashboards and docs.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the monday.com favorites of the user who owns the API token, each with the favorited object\'s ID and type (e.g. Board, Overview for dashboards, Document). Use to find the boards and docs the user works with most. Read-only and safe to retry.',
     idempotent: true,

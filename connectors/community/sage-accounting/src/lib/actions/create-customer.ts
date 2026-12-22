@@ -13,7 +13,7 @@ export const createCustomerAction = createAction({
   displayName: 'Create Customer',
   description: 'Creates a new customer contact in Sage Accounting.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new customer contact in Sage Accounting. Use when you need to add a customer that does not already exist; for changing an existing customer use Update Contact instead. Each call creates a new customer, so retries duplicate.',
     idempotent: false,

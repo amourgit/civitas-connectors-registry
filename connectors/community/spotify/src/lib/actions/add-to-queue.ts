@@ -9,7 +9,7 @@ export default createAction({
   displayName: 'Add to Queue',
   description: 'Adds a track or episode to the end of the playback queue',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Adds one track or episode (Spotify URI or open.spotify.com link) to the end of the user's playback queue on the active or a given device. Needs Spotify Premium and an open Spotify app. Not idempotent: each call queues the item again.",
     idempotent: false,
   },

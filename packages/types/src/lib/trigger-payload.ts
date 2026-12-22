@@ -32,4 +32,3 @@ export type ParseEventResponse = {
     }
 }
 
-export type ResumePayload = TriggerPayload

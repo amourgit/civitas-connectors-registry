@@ -10,7 +10,7 @@ export const getRandomCityAction = createAction({
     displayName: 'Get a Random City',
     description: 'Generate a random, fictional city and country name for test data.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Generate a random fictional city name with a country, for mock or test data. Each call returns a different value and has no side effects.',
         idempotent: true,

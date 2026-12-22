@@ -12,7 +12,7 @@ export const getLeadAction = createAction({
   displayName: 'Get Lead',
   description: 'Retrieve details of a specific lead.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Gets the full record of one lead picked from a dropdown (contact, company, verification, list). Read-only and idempotent.',
     idempotent: true,
   },

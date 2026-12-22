@@ -10,7 +10,7 @@ export const listMembers = createAction({
   description: 'List the members of your Nifty workspace.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the members of the Nifty workspace with their member ID, name, email and role; removed members are left out unless asked for. Use to get the member IDs that assignee options need. Read-only and idempotent.',
     idempotent: true,

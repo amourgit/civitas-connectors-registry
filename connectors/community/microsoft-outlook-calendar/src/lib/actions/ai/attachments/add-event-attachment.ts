@@ -15,7 +15,7 @@ export const outlookCalendarAddEventAttachmentAction = createAction({
   description: 'Attaches a file of up to 3 MB to an event.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Attaches a file to an event and returns the new attachment with its ID. The file must be 3 MB or smaller; larger files are rejected. Each call adds another attachment, even with the same file. The event ID comes from List Events or Create Event.',
     idempotent: false,

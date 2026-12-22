@@ -13,7 +13,7 @@ export const resolveCommentThreadAction = createAction({
 	description: 'Resolves or reopens a comment thread on a site.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets a Designer comment thread to resolved ("true") or reopens it ("false"). Get the site id from List Sites and the thread id from List Comment Threads.',
 		idempotent: true,

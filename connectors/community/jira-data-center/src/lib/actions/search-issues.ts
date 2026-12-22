@@ -10,7 +10,7 @@ export const searchIssuesAction = createAction({
 	displayName: 'Search Issues',
 	description: 'Finds issues that match a JQL query.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches issues in Jira Data Center/Server using a JQL query and returns the matching issues (capped by Max Results, 1-100). Use when an agent needs to find or list issues by any criteria expressible in JQL — project, status, assignee, date, label, etc. Requires a valid JQL string. Read-only and idempotent.',
 		idempotent: true,

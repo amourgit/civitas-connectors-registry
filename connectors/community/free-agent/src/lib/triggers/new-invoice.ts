@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   Property,
   TriggerStrategy,
@@ -46,7 +46,7 @@ type PropsValue = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof freeAgentAuth>,
+  CredentialValueForAuthProperty<typeof freeAgentAuth>,
   PropsValue
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -93,7 +93,7 @@ export const freeAgentNewInvoiceTrigger = createTrigger({
   name: 'new_invoice',
   displayName: 'New Invoice',
   description: 'Triggers when a new invoice is created',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new invoice appears in FreeAgent, detected by polling. Can be filtered to a specific invoice status (open, overdue, draft, paid, etc.) or left to watch all invoices.',
   },
   type: TriggerStrategy.POLLING,

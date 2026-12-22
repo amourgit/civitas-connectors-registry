@@ -15,7 +15,7 @@ export const stripeCreateRefundAi = createAction({
   displayName: 'Create Refund (Agent)',
   description: 'Create a full or partial refund for a payment.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Issues a refund against a payment identified by its PaymentIntent ID; refunds the full amount by default, or a partial amount if given, with an optional reason. Amount is in the major currency unit as a decimal. Use to return funds for a captured payment. Not idempotent: each call creates a new refund and moves money again.',
     idempotent: false,

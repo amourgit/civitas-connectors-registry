@@ -10,7 +10,7 @@ export const publishEvent = createAction({
   displayName: 'Publish Event',
   description: 'Publishes a draft event so people can register for it.',
   audience: 'both',
-  aiMetadata: { description: 'Publish an existing draft event on Sessions.us so it becomes live and open for registration, identified by its event id. Use after Create Event when the event should go public. Requires a valid event id; publishing an already-published event has no further effect, so the call is effectively idempotent.', idempotent: true },
+  usageHints: { description: 'Publish an existing draft event on Sessions.us so it becomes live and open for registration, identified by its event id. Use after Create Event when the event should go public. Requires a valid event id; publishing an already-published event has no further effect, so the call is effectively idempotent.', idempotent: true },
   props: {
     event: Property.Dropdown({
       auth: sessionAuth,

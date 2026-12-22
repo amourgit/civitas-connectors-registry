@@ -14,7 +14,7 @@ export const createCustomFontsBatchAction = createAction({
 	description: 'Uploads 1 to 25 font files as custom fonts on a site in one call.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates 1-25 custom fonts on a site (e.g. the Regular, Bold and Italic files of one family): registers them in one request, then uploads each file to Webflow storage. Fonts Webflow rejects come back in failed (e.g. FontLimitReached) and are not uploaded. If an upload fails the error lists which font records exist without a file, for Delete Custom Font. Get the site id from List Sites.',
 		idempotent: false,

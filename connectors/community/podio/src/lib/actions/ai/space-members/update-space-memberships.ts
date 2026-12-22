@@ -13,7 +13,7 @@ export const updateSpaceMembershipsAction = createAction({
   description: 'Changes the role of one or more members of a space.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the role of one or more existing space members to light, regular or admin. User ids come from List Space Members.',
     idempotent: true,

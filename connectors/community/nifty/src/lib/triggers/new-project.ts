@@ -12,7 +12,7 @@ export const newProject = createTrigger({
   displayName: 'New Project',
   description: 'Triggers when a new project appears in your Nifty workspace.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per Nifty project that newly appears in the list the connection can see, optionally only in one portfolio, including projects you are newly added to. Projects that already existed when the flow was turned on do not fire.',
   },
@@ -25,7 +25,7 @@ export const newProject = createTrigger({
   async onEnable(context) {
     const fp = fingerprintOf({ portfolio: context.propsValue.portfolio });
     const stored = niftyPolling.readIdState({ value: await context.store.get<unknown>(KNOWN_KEY), fp });
-    if (context.isRepublish && stored) {
+    if (context.isResubscribe && stored) {
       return;
     }
     await context.store.put(KNOWN_KEY, await seed({ auth: context.auth, portfolio: context.propsValue.portfolio }));

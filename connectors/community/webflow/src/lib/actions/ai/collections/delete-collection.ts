@@ -13,7 +13,7 @@ export const deleteCollectionAction = createAction({
 	description: 'Deletes a CMS collection and all of its items.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a CMS collection together with all of its items and fields; there is no undo. Get the collection id from List Collections.',
 		idempotent: false,

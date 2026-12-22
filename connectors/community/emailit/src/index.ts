@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { addSubscriberAction, addSubscriberByIdAction } from './lib/actions/add-subscriber';
 import { addSuppressionAction } from './lib/actions/add-suppression';
 import { cancelEmailAction } from './lib/actions/cancel-email';
@@ -23,12 +23,11 @@ import { verifyDomainAction, verifyDomainByIdAction } from './lib/actions/verify
 import { verifyEmailAddressAction } from './lib/actions/verify-email-address';
 import { emailitAuth } from './lib/auth';
 
-export const emailit = createPiece({
+export const emailit = createConnector({
   displayName: 'Emailit',
   description: 'Send transactional emails with Emailit',
   logoUrl: 'https://cdn.activepieces.com/pieces/emailit.svg',
-  categories: [PieceCategory.COMMUNICATION, PieceCategory.PRODUCTIVITY],
-  minimumSupportedRelease: '0.88.2',
+  categories: [ConnectorCategory.COMMUNICATION, ConnectorCategory.PRODUCTIVITY],
   authors: ['dennisklappe', 'onyedikachi-david'],
   auth: emailitAuth,
   actions: [

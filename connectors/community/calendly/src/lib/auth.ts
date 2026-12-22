@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { calendlyCommon } from './common';
 
 const markdown = `
@@ -9,7 +9,7 @@ const markdown = `
 4. Copy the token and paste it in the field below
 `;
 
-export const calendlyAuth = PieceAuth.SecretText({
+export const calendlyAuth = ConnectorAuth.SecretText({
   displayName: 'Personal Token',
   required: true,
   description: markdown,

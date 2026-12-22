@@ -11,7 +11,7 @@ export const notionGetUser = createAction({
   displayName: 'Get User',
   description: "Fetches a single workspace user's details by id.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single workspace user\'s details by id (resolve via notion_list_users). Use to confirm a user\'s name/type/email before referencing them. Requires the "Read user information" capability. Read-only.',
     idempotent: true,

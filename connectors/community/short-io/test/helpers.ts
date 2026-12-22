@@ -1,4 +1,4 @@
-import { AppConnectionType, Store } from '@civitas/connector-sdk';
+import { CredentialType, Store } from '@civitas/connector-sdk';
 import { vi } from 'vitest';
 
 export type SeenRequest = { url: URL; method: string; headers: Headers; body: unknown };
@@ -59,7 +59,7 @@ export function memoryStore(initial: Record<string, unknown> = {}): Store & { re
 
 export function testContext(propsValue: Record<string, unknown>): TestContext {
   return {
-    auth: { type: AppConnectionType.CUSTOM_AUTH, props: { apiKey: API_KEY } },
+    auth: { type: CredentialType.CUSTOM_AUTH, props: { apiKey: API_KEY } },
     propsValue,
     store: memoryStore(),
     files: { write: async ({ fileName }: { fileName: string }): Promise<string> => `file://${fileName}` },
@@ -88,7 +88,7 @@ export function link(overrides: Record<string, unknown> = {}): Record<string, un
 }
 
 export type TestContext = {
-  auth: { type: AppConnectionType.CUSTOM_AUTH; props: { apiKey: string } };
+  auth: { type: CredentialType.CUSTOM_AUTH; props: { apiKey: string } };
   propsValue: Record<string, unknown>;
   store: Store;
   files: { write: (input: { fileName: string; data: Buffer }) => Promise<string> };

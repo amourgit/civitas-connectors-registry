@@ -13,7 +13,7 @@ export const addCreditNoteCommentAction = createAction({
 	description: 'Adds a comment to a credit note.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Adds an internal comment to a credit note's history. Use List Credit Notes to find the ID. Not idempotent: repeating the call adds the comment again.",
 		idempotent: false,

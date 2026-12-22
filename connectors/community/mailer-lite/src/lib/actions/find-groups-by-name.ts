@@ -11,7 +11,7 @@ export const findGroupsByNameAction = createAction({
 	displayName: 'Find Groups by Name',
 	description: 'Find subscriber groups whose name contains a text.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Search MailerLite groups by name (partial, case-insensitive match) and return the matching groups with their IDs and subscriber counts. Use it to resolve a group name to the group ID other actions need. Page-paginated: use meta.last_page and pass page to get more. Read-only.',
 		idempotent: true,

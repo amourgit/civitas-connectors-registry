@@ -14,7 +14,7 @@ export const saveFileAsPdf = createAction({
   classification: 'WRITE',
   description: 'Export a Google Doc, Sheet or Slides as a PDF into a folder.',
   audience: 'human',
-  aiMetadata: { description: 'Exports a Google document to PDF and saves it as a new file in a target Drive folder. Use to produce a PDF rendition of a Google Doc/Sheet/Slides for sharing or archival. Requires the source document ID and destination folder ID. Not idempotent: each call creates a new PDF file.', idempotent: false },
+  usageHints: { description: 'Exports a Google document to PDF and saves it as a new file in a target Drive folder. Use to produce a PDF rendition of a Google Doc/Sheet/Slides for sharing or archival. Requires the source document ID and destination folder ID. Not idempotent: each call creates a new PDF file.', idempotent: false },
   props: {
     documentId: Property.ShortText({
       displayName: 'Document ID',

@@ -11,7 +11,7 @@ export const markEmailAsUnreadAction = createAction({
 	displayName: 'Mark Email as Unread',
 	description: 'Marks an email as unread.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Clears the read flag on one Zoho Mail message identified by account ID and message ID, returning it to unread state. Use to re-surface a message for later attention. Idempotent: re-running on an already-unread message leaves it unread.',
 		idempotent: true,

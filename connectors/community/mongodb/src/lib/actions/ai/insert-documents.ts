@@ -15,7 +15,7 @@ export const insertDocumentsAiAction = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: insertDocumentsOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Inserts one document (an object) or several (an array of objects) into a collection, creating the collection if it does not exist, and returns the new _id values. Each call adds new documents, so repeating it creates duplicates.',
     idempotent: false,
   },

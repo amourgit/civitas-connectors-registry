@@ -17,7 +17,7 @@ export const updateProjectAction = createAction({
   displayName: 'Rename Project',
   description: 'Changes the name of a Deepgram project.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames a Deepgram project and returns the project as stored afterwards. Only the name changes. Setting the same name again changes nothing, so it is idempotent. May require an owner API key, since changing project settings is owner-only.',
     idempotent: true,

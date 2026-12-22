@@ -16,7 +16,7 @@ export const getListItemActivityStatsAction = createAction({
   description: 'Gets activity counts for an item in a SharePoint list per day, week or month.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets activity counts (views, edits, deletes and more, with action and actor counts) on a SharePoint list item for each day, week or month in a date range, one page of intervals at a time. Daily counts cover at most 90 days. Use Get List Item Analytics for all-time or last-seven-days totals. Takes the numeric item ID from List List Items (or the listItemUniqueId GUID) and looks up the GUID that analytics needs.',
     idempotent: true,

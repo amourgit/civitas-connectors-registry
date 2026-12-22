@@ -20,7 +20,7 @@ export const slackPostMessageAction = createAction({
   displayName: 'Post Message',
   description: 'Post a message to a Slack channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Post a message to a channel, optionally as a threaded reply or with Block Kit blocks. Pass a channel ID (e.g. C0123ABCD); resolve a #name first with Find Channel. Use Send Direct Message to message one person privately, or Schedule Message to send at a future time. Each call posts a new message, so it is not idempotent; provide either text or blocks.',
     idempotent: false,

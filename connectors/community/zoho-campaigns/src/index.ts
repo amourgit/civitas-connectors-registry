@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { zohoCampaignsAiActions } from './lib/actions/ai';
 import { addContactToMailingListAction } from './lib/actions/add-contact-to-mailing-list';
 import { addTagToContactAction } from './lib/actions/add-tag-to-contact';
@@ -17,12 +17,11 @@ import { newCampaignTrigger } from './lib/triggers/new-campaign';
 import { newContactTrigger } from './lib/triggers/new-contact';
 import { unsubscribeTrigger } from './lib/triggers/unsubscribe';
 
-export const zohoCampaigns = createPiece({
+export const zohoCampaigns = createConnector({
   displayName: 'Zoho Campaigns',
   description:
     'Zoho Campaigns is an email marketing platform for managing mailing lists, sending campaigns, tracking engagement, and automating subscriber workflows.',
   auth: zohoCampaignsAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/zoho-campaigns.png',
   authors: ['LuizDMM', 'onyedikachi-david'],
   actions: [

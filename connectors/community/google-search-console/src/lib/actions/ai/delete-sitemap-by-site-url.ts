@@ -12,7 +12,7 @@ export const deleteSitemapBySiteUrl = createAction({
   displayName: 'Delete Sitemap (by Site URL)',
   description: 'Removes a sitemap from the Sitemaps report of a property.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a submitted sitemap from the Sitemaps report of a property. Google may keep crawling the sitemap and its URLs; resubmitting restores the entry. Needs siteOwner or siteFullUser permission; confirm with the user first. Deleting a sitemap that is already gone also succeeds, so it is safe to retry.',
     idempotent: true,

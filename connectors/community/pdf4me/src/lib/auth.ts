@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const pdf4meAuth = PieceAuth.SecretText({
+export const pdf4meAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `To get your PDF4me API key:
 1. Go to your [API Keys dashboard](https://dev.pdf4me.com/dashboard/#/api-keys/)

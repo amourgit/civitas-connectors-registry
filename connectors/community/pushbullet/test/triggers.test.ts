@@ -20,8 +20,8 @@ function makeStore() {
   };
 }
 
-function ctx({ store, isRepublish }: { store: ReturnType<typeof makeStore>; isRepublish?: boolean }) {
-  return { auth: AUTH, propsValue: {}, store, files: {}, server: {}, setSchedule: () => undefined, isRepublish };
+function ctx({ store, isResubscribe }: { store: ReturnType<typeof makeStore>; isResubscribe?: boolean }) {
+  return { auth: AUTH, propsValue: {}, store, files: {}, server: {}, setSchedule: () => undefined, isResubscribe };
 }
 
 function push({ iden, createdSec, extra = {} }: { iden: string; createdSec: number; extra?: Record<string, unknown> }) {
@@ -152,7 +152,7 @@ describe('new_push trigger', () => {
   it('onEnable on a republish keeps the existing lastPoll', async () => {
     const store = makeStore();
     store.data.set('lastPoll', 1_000);
-    await call({ fn: newPushTrigger.onEnable, c: ctx({ store, isRepublish: true }) });
+    await call({ fn: newPushTrigger.onEnable, c: ctx({ store, isResubscribe: true }) });
     expect(store.data.get('lastPoll')).toBe(1_000);
   });
 

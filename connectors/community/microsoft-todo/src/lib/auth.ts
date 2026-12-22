@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { microsoftCloudProperty } from './common/microsoft-cloud';
 
 const authDesc = `
@@ -9,7 +9,7 @@ If you’d like to use your own custom Azure app instead of the default app, fol
  - offline_access
 `;
 
-export const microsoftToDoAuth = PieceAuth.OAuth2({
+export const microsoftToDoAuth = ConnectorAuth.OAuth2({
   description: authDesc,
   props: {
     cloud: microsoftCloudProperty,

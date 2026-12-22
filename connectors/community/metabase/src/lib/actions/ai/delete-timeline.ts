@@ -12,7 +12,7 @@ export const deleteTimelineAction = createAction({
   description: 'Permanently delete a timeline and its events.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a timeline and all its events. To hide it instead (recoverable), use Update Timeline with Archived = Yes.',
     idempotent: false,

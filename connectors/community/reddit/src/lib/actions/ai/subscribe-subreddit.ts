@@ -13,7 +13,7 @@ export const redditSubscribeSubreddit = createAction({
   description: 'Subscribes your account to a subreddit.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Subscribes (joins) your account to a subreddit; joining one you already follow is harmless. Undo with Leave Subreddit. Needs the `subscribe` scope: older connections must reconnect.',
     idempotent: true,

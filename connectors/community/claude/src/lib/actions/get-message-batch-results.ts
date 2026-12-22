@@ -12,7 +12,7 @@ export const getMessageBatchResultsAction = createAction({
   classification: 'READ',
   displayName: 'Get Message Batch Results',
   description: 'Reads the per-request results of a finished message batch.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Reads the results of a message batch once Get Message Batch reports processing_status 'ended', returning each request's custom_id alongside its outcome ('succeeded' with the Message, or 'errored'/'canceled'/'expired'). Results are not guaranteed to be in request order; match on custom_id. Idempotent: it only reads data.",
     idempotent: true,

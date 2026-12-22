@@ -10,7 +10,7 @@ export const sendSmsAction = createAction({
   displayName: 'Send SMS',
   description: 'Send a text message from one of your Telnyx numbers.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends an outbound SMS via Telnyx from a sender number/ID to a destination phone number (E.164) with the given message body; optionally scope it to a specific messaging profile. Use to deliver a text message to a recipient. Not idempotent: each call sends a new message, so repeating it sends duplicates.',
     idempotent: false,

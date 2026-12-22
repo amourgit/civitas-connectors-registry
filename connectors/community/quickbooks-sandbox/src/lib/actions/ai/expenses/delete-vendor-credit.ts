@@ -12,7 +12,7 @@ export const deleteVendorCreditAction = createAction({
 	description: 'Permanently deletes a vendor credit.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one vendor credit; it cannot be restored. Reads the latest SyncToken first. Get the id from List Vendor Credits.',
 		idempotent: false,

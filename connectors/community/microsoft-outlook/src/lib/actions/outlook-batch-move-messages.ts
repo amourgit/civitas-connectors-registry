@@ -12,7 +12,7 @@ export const outlookBatchMoveMessagesAction = createAction({
 	displayName: 'Batch Move Messages',
 	description: 'Moves several messages to one folder in a single batched call.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Moves many messages into the same destination folder using Microsoft Graph batching, in chunks of 20 sub-requests. Every moved message gets a NEW ID, returned per item, and the original IDs stop resolving. Individual items can fail while others succeed, so always read the failed list. Use Move Message for a single message. Not idempotent: a retry with the old IDs fails.',
 		idempotent: false,

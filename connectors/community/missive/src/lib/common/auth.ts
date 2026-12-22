@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod, AuthenticationType } from '@civitas/connector-common';
 
-export const missiveAuth = PieceAuth.SecretText({
+export const missiveAuth = ConnectorAuth.SecretText({
     displayName: 'API Token',
     required: true,
     description: `

@@ -11,7 +11,7 @@ export const activateAppAction = createAction({
   description: 'Activates a deactivated app so it shows in the app navigator and accepts new items again.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reactivates a Podio app that Deactivate App turned off, putting it back in the app navigator and allowing new items. The app id comes from List Apps, List Apps in Space or Get App.',
     idempotent: true,

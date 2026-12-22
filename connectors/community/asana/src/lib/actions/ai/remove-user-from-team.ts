@@ -11,7 +11,7 @@ export const asanaRemoveUserFromTeamAction = createAction({
   displayName: 'Remove User from Team',
   description: 'Remove a user from an Asana team.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a user from a team, revoking the access they had through it (team projects that are not shared with them otherwise). The connected user must be a member of the team to remove themselves or others. The user\'s own tasks and projects are kept, and Add User to Team restores the membership. Converges on repeat: the user stays out of the team.',
     idempotent: true,

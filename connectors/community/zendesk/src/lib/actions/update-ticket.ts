@@ -22,7 +22,7 @@ export const updateTicketAction = createAction({
   displayName: 'Update Ticket',
   description: "Change a ticket's fields or status, or add a comment.",
   audience: 'human',
-  aiMetadata: { description: 'Updates an existing ticket identified by ticket ID, changing fields such as subject, status, priority, type, assignee, organization, tags, due date, or custom fields. Use to advance or edit a ticket already created. Two effects to note: setting the tags array REPLACES all existing tags (use Add Tag to Ticket to append), and supplying a comment body APPENDS a new comment on each call, so repeated calls with a comment are not idempotent; field-only updates are effectively idempotent. At least one field must be provided.', idempotent: false },
+  usageHints: { description: 'Updates an existing ticket identified by ticket ID, changing fields such as subject, status, priority, type, assignee, organization, tags, due date, or custom fields. Use to advance or edit a ticket already created. Two effects to note: setting the tags array REPLACES all existing tags (use Add Tag to Ticket to append), and supplying a comment body APPENDS a new comment on each call, so repeated calls with a comment are not idempotent; field-only updates are effectively idempotent. At least one field must be provided.', idempotent: false },
   propertyGroups: [
     {
       key: 'ticket',

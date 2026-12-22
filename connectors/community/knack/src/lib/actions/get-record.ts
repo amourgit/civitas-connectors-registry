@@ -13,7 +13,7 @@ export const getRecordAction = createAction({
   description: 'Gets one Knack record by its ID.',
   audience: 'ai',
   outputSchema: splitRecordOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Fetches one record from a Knack object by its record ID. Returns the ID and the field values keyed by field key: "field_N" is the formatted value and "field_N_raw" the structured value. Use Get Object Fields (Agent) to translate keys to names. A missing ID returns a not-found error. Read-only and idempotent.',
     idempotent: true,
   },

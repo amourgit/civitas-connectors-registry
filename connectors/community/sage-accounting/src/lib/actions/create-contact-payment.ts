@@ -12,7 +12,7 @@ export const createContactPaymentAction = createAction({
   displayName: 'Create Contact Payment',
   description: 'Records a new payment against a contact in Sage Accounting.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Record a payment received from a customer or made to a vendor in Sage Accounting, optionally allocated against existing invoices. Each call creates a new payment, so retries duplicate.',
     idempotent: false,

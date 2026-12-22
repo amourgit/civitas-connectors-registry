@@ -13,7 +13,7 @@ export const getCallByIdAction = createAction({
   displayName: 'Get Call by ID',
   description: 'Returns one call with transcript, recording and analysis.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns one call's status, transcript, recording link, post-call analysis and cost. Transcript appears after the call ends and analysis after it is analyzed. Use List Calls to find call IDs. Read-only.",
     idempotent: true,

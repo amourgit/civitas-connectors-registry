@@ -10,7 +10,7 @@ export const getWorker = createAction({
   displayName: 'Get Worker',
   description: "Get an existing worker's details",
   audience: 'both',
-  aiMetadata: { description: "Fetches a single Onfleet worker (driver) by worker ID. Read-only and idempotent. Requires a known worker ID; there is no list-all-workers action in this set, so obtain the ID from another source first.", idempotent: true },
+  usageHints: { description: "Fetches a single Onfleet worker (driver) by worker ID. Read-only and idempotent. Requires a known worker ID; there is no list-all-workers action in this set, so obtain the ID from another source first.", idempotent: true },
   props: {
     worker: common.worker,
   },

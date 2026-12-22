@@ -8,7 +8,7 @@ export const updateContactAction = createAction({
   auth: mauticAuth,
   description: "Update a contact's fields by its Mautic ID.",
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       "Update an existing Mautic contact, identified by its numeric contact id, with the provided field values. Use when you already know the contact id (resolve it first with Search Contact if you only have an email or name). Idempotent: applying the same field values to the same id repeatedly leaves the contact in the same state.",
     idempotent: true,

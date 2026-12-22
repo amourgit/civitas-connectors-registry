@@ -12,7 +12,7 @@ export const pineconeListIndexesAction = createAction({
 	description: 'Lists every index in the Pinecone project.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every index in the connected Pinecone project with its name, host, status, deployment and schema. Use it to find the index name that other actions take.',
 		idempotent: true,

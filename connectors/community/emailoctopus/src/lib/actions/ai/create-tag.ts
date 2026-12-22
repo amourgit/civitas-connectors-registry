@@ -13,7 +13,7 @@ export const createTagAction = createAction({
 	description: 'Creates a tag on a list.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a tag on an EmailOctopus list. Fails if the tag already exists. Contact actions can also add tags directly, which creates them as needed.',
 		idempotent: false,

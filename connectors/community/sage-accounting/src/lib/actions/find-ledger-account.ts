@@ -10,7 +10,7 @@ export const findLedgerAccountAction = createAction({
   displayName: 'Find Ledger Account',
   description: 'Searches for ledger accounts (chart of accounts) in Sage Accounting by nominal code or display name.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Sage Accounting ledger accounts (chart of accounts) by nominal code or display name (partial match). Returns zero or more matches. Read-only, safe to retry.',
     idempotent: true,

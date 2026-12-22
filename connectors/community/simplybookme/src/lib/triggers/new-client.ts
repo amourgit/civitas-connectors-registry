@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   TriggerStrategy
 } from '@civitas/connector-sdk';
@@ -10,7 +10,7 @@ import {
 } from '@civitas/connector-common';
 import { simplybookAuth, makeJsonRpcCall } from '../common';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof simplybookAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof simplybookAuth>, Record<string, never>> = {
   strategy: DedupeStrategy.LAST_ITEM,
   items: async ({ auth }) => {
     const authData = auth;
@@ -47,7 +47,7 @@ export const newClient = createTrigger({
   classification: 'READ',
   displayName: 'New Client',
   description: 'Triggers when a new client is added (via booking or manually) in SimplyBook.me',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new client is added to the SimplyBook.me company, whether created through a booking or entered manually. Polls the client list and emits each newly seen client.',
   },
   type: TriggerStrategy.POLLING,

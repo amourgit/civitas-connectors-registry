@@ -15,7 +15,7 @@ export const getContactEmailContentAction = createAction({
   description: 'Gets the default email content for emailing a Zoho Books contact.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the default recipients, subject and body Zoho Books would use to email a contact, to reuse in Email Contact. Nothing is sent.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const describeTable = createAction({
   description: 'Lists the columns of a table with their types, keys and defaults.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns every column of a table in order: name, data and column type, nullability, default, key (PRI, UNI, MUL) and extra (auto_increment, generated). Use before reading or writing rows to learn column names, required columns and the primary key. Table names come from Get Tables. Read-only.',
     idempotent: true,
   },

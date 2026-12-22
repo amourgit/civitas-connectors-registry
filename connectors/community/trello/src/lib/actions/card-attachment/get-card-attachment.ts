@@ -16,7 +16,7 @@ export const getCardAttachment = createAction({
   description: 'Gets a specific attachment on a card.',
   audience: 'both',
   outputSchema: getCardAttachmentActionOutputSchema,
-  aiMetadata: { description: 'Retrieves the details of one specific attachment on a Trello card, identified by both card_id and attachment_id. Use to inspect a single attachment when you already know its id (e.g. from Get All Card Attachments). Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Retrieves the details of one specific attachment on a Trello card, identified by both card_id and attachment_id. Use to inspect a single attachment when you already know its id (e.g. from Get All Card Attachments). Read-only and idempotent.', idempotent: true },
   propertyGroups: [
     { key: 'attachment', display: 'section', label: 'Attachment', icon: 'paperclip', props: ['card_id', 'attachment_id'] },
   ],

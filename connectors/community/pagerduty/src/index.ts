@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { acknowledgeIncident } from './lib/actions/acknowledge-incident';
 import { createIncident } from './lib/actions/create-incident';
 import { getIncident } from './lib/actions/get-incident';
@@ -12,13 +12,12 @@ import { incidentAcknowledged } from './lib/triggers/incident-acknowledged';
 import { incidentResolved } from './lib/triggers/incident-resolved';
 import { newIncident } from './lib/triggers/new-incident';
 
-export const pagerduty = createPiece({
+export const pagerduty = createConnector({
   displayName: 'PagerDuty',
   description: 'Incident management workflows for PagerDuty REST API v2.',
   auth: pagerDutyAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/pagerduty.png',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   authors: ['Harmatta', 'sanket-a11y'],
   actions: [
     createIncident,

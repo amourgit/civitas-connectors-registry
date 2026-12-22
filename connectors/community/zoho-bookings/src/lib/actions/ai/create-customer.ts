@@ -13,7 +13,7 @@ export const zohoBookingsCreateCustomerAction = createAction({
 	description: 'Create a guest customer.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Create a customer, added as a guest. Pass Name, or First Name and Last Name, depending on how the account's customer name field is set up. Keep the returned customer ID: there is no action to look customers up later, and Update Customer and Delete Customer need it. Not idempotent.",
 		idempotent: false,

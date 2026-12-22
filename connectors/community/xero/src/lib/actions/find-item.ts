@@ -17,7 +17,7 @@ export const xeroFindItem = createAction({
   displayName: 'Find Item',
   description: 'Finds an item by name or code.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Look up a Xero item by exact code or exact name, with optional ordering. Read-only and idempotent; use it to confirm an item exists or resolve its details before referencing it on a line item or creating a duplicate. Both search modes require an exact match.',
     idempotent: true,

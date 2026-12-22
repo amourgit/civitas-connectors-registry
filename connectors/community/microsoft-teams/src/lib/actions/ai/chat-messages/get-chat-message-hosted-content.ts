@@ -13,7 +13,7 @@ export const getChatMessageHostedContent = createAction({
   description: 'Downloads one hosted content of a chat message as base64.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads the bytes of one hosted content (an inline image or code snippet) of a chat message, base64-encoded. Chat IDs come from List Chats; message IDs from List Chat Messages; hosted content IDs from List Chat Message Hosted Contents.',
     idempotent: true,

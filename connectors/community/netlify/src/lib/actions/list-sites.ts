@@ -11,7 +11,7 @@ export const listSites = createAction({
   displayName: 'List Sites',
   description: 'List the sites your account can access, optionally by name.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Netlify sites the connected user can access across all teams, one page at a time (Per Page up to 100; ask for the next page when a full page comes back), optionally filtered by part of the site name. Each site has its ID, name, URLs, team and published deploy; use the ID with the other Netlify actions. Read-only.',
     idempotent: true,

@@ -16,7 +16,7 @@ export const shopifyAiFindDiscountByCode = createAction({
   displayName: 'Find Discount By Code',
   description: 'Look up the code discount that a redeem code belongs to.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds the code discount behind a code customers type, for example "SPRING15", and returns it with the same fields as get_discount (value, target, eligibility, limits, status). found=false (and every other field null or empty) when no discount uses that code. Use it to check whether a code exists before creating one, or to get the discount id for update_basic_discount_code, delete_discount or the redeem code actions. Needs the read_discounts access scope. Read-only.',
     idempotent: true,

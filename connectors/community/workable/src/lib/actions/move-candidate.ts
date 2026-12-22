@@ -11,7 +11,7 @@ export const moveCandidate = createAction({
   displayName: 'Move Candidate',
   description: 'Moves a candidate to another stage of their job pipeline.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Move a Workable candidate to a pipeline stage picked from dropdowns, recorded as the chosen hiring-team member. Running it again with the same stage leaves the candidate in that stage.',
     idempotent: false,

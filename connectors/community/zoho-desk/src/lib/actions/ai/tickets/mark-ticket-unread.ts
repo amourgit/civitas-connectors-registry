@@ -14,7 +14,7 @@ export const zohoDeskMarkTicketUnreadAction = createAction({
 	description: 'Marks a ticket as unread for the connected agent.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Marks one ticket as unread for the connected agent only.',
 		idempotent: true,
 	},

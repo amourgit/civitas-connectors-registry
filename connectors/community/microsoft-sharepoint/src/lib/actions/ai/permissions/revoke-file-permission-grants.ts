@@ -15,7 +15,7 @@ export const revokeFilePermissionGrantsAction = createAction({
   description: 'Removes people from a sharing link on a file or folder.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes some people from a sharing link that is scoped to specific users, keeping the link for everyone else. Only works on such sharing links, not direct grants or anonymous and organization links; use Delete File Permission for those. List File Permissions returns the permission IDs.',
     idempotent: false,

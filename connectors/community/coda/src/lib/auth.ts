@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { codaApi } from './common/client';
 
-export const codaAuth = PieceAuth.SecretText({
+export const codaAuth = ConnectorAuth.SecretText({
 	displayName: 'Coda API Key',
 	description: `Create an API token in Coda (now Superhuman Docs): open [Account settings](https://coda.io/account), scroll to **API settings**, click **Generate API token**, and paste it here.`,
 	required: true,

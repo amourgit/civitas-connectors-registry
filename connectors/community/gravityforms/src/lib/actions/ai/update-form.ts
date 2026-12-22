@@ -15,7 +15,7 @@ export const updateFormAction = createAction({
   description: 'Changes a form\'s title, description, fields or other properties.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a form by id. Reads the current form, applies only the properties you set, and saves the whole form; Fields, when given, replaces the full field list. Form ids come from List Forms.',
     idempotent: true,

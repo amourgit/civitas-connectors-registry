@@ -14,7 +14,7 @@ const listSpyderRankedAds = createAction({
   displayName: 'List Spyder Ranked Ads',
   description: 'Ranked ads of a tracked page, filtered to breakout or evergreen.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the ranked ads of a page on the user\'s Spyder watchlist, one page at a time, with each ad\'s rank, previous rank, peak rank and days running. category: all (default), breakout (fast risers) or evergreen (long-running performers). Takes the numeric Facebook page ID. When hasMore is true call again with offset set to nextOffset. Fails with 403 if the page is not tracked. Costs 1 credit per call.',
     idempotent: true,
   },

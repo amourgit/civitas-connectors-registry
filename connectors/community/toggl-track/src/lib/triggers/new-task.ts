@@ -19,7 +19,7 @@ export const newTask = createTrigger({
   classification: 'READ',
   displayName: 'New Task',
   description: 'Fires when a new task is created, optionally in one project.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a task is created in the workspace, delivering the task; an optional filter narrows it to one project. Needs a webhook created manually in Toggl. Classic only.',
   },
   propertyGroups: [

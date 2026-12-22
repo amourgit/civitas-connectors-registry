@@ -1,18 +1,18 @@
 import {
-  PieceAuth,
-  createPiece,
+  ConnectorAuth,
+  createConnector,
   Property,
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
 } from '@civitas/connector-sdk';
 import { getVendor } from './lib/actions/get-vendor';
 import { getCustomer } from './lib/actions/get-customer';
 import { runSuiteQL } from './lib/actions/run-suiteql';
 import { executeDataset } from './lib/actions/execute-dataset';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { createOAuthHeader } from './lib/common/oauth';
 
-export const netsuiteAuth = PieceAuth.CustomAuth({
+export const netsuiteAuth = ConnectorAuth.CustomAuth({
   required: true,
   props: {
     accountId: Property.ShortText({
@@ -25,7 +25,7 @@ export const netsuiteAuth = PieceAuth.CustomAuth({
       required: true,
       description: 'Your NetSuite consumer key',
     }),
-    consumerSecret: PieceAuth.SecretText({
+    consumerSecret: ConnectorAuth.SecretText({
       displayName: 'Consumer Secret',
       required: true,
       description: 'Your NetSuite consumer secret',
@@ -35,7 +35,7 @@ export const netsuiteAuth = PieceAuth.CustomAuth({
       required: true,
       description: 'Your NetSuite token ID',
     }),
-    tokenSecret: PieceAuth.SecretText({
+    tokenSecret: ConnectorAuth.SecretText({
       displayName: 'Token Secret',
       required: true,
       description: 'Your NetSuite token secret',
@@ -43,10 +43,10 @@ export const netsuiteAuth = PieceAuth.CustomAuth({
   },
 });
 
-export const netsuite = createPiece({
+export const netsuite = createConnector({
   displayName: 'NetSuite',
   logoUrl: 'https://cdn.activepieces.com/pieces/netsuite.png',
-  categories: [PieceCategory.ACCOUNTING],
+  categories: [ConnectorCategory.ACCOUNTING],
   auth: netsuiteAuth,
   authors: ['geekyme', 'danielpoonwj'],
   actions: [

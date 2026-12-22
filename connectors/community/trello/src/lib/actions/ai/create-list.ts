@@ -18,7 +18,7 @@ export const createList = createAction({
   description: 'Create a list (column) on a Trello board.',
   audience: 'ai',
   outputSchema: createListActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new list (column) on a Trello board. Returns the new list id for use with card actions. Obtain board_id from List Boards. Each call creates a distinct list, so it is not idempotent.',
     idempotent: false,

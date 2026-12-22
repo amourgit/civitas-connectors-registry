@@ -12,7 +12,7 @@ export const getConcurrencyAction = createAction({
   displayName: 'Get Concurrency',
   description: 'Returns current and maximum concurrent calls.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns how many calls run right now, the concurrency limit and how many slots are free. Check it before placing many calls, since calls over the limit fail. Read-only.',
     idempotent: true,

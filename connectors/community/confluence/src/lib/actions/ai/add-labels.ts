@@ -12,7 +12,7 @@ export const addLabelsAction = createAction({
 	description: 'Adds labels to a page, blog post or attachment.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds one or more labels, all with the same prefix, to a Confluence page, blog post or attachment. Idempotent: adding a label that is already there leaves the labels unchanged.',
 		idempotent: true,

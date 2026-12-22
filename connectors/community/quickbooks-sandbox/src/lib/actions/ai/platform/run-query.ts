@@ -12,7 +12,7 @@ export const runQueryAction = createAction({
 	description: 'Runs a raw QuickBooks query.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs one raw QuickBooks query statement against any entity, including SELECT COUNT(*) and selected columns. Pick it over a List action for counts or entities with no List action. Returns QuickBooks\' QueryResponse as-is: an array named after the entity (e.g. QueryResponse.Invoice) with startPosition and maxResults, or totalCount for a COUNT(*). Results are capped at 1000 rows per call; page with STARTPOSITION and MAXRESULTS in the statement.',
 		idempotent: true,

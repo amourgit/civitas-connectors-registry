@@ -14,7 +14,7 @@ const getActivity = createAction({
   displayName: 'Get Activity',
   description: 'Get one note, call, email, SMS or meeting by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Gets one Close activity by activityId (acti_...) and its type: note, call, email, sms or meeting (the type field from List Activities, lowercased). Throws if the ID does not exist for that type. Returns the activity.',
     idempotent: true,
   },

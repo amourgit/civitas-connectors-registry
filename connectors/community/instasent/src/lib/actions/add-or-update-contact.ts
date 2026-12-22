@@ -19,7 +19,7 @@ export const addOrUpdateContact = createAction({
     displayName: 'Save Contact',
     description: 'Creates a contact, or updates it if the User ID already exists.',
     audience: 'both',
-    aiMetadata: { description: 'Upserts one contact in an Instasent datasource, keyed on the contact User ID (mandatory) — creates it if new, updates it otherwise. Use to push or sync contact attributes; the available attribute fields are loaded dynamically from the datasource. Enable the Instant option only when a following step must add an event for this contact (it processes synchronously instead of queuing). Idempotent: re-running with the same User ID and data converges to the same contact.', idempotent: true },
+    usageHints: { description: 'Upserts one contact in an Instasent datasource, keyed on the contact User ID (mandatory) — creates it if new, updates it otherwise. Use to push or sync contact attributes; the available attribute fields are loaded dynamically from the datasource. Enable the Instant option only when a following step must add an event for this contact (it processes synchronously instead of queuing). Idempotent: re-running with the same User ID and data converges to the same contact.', idempotent: true },
     auth: instasentAuth,
     propertyGroups: [
         { key: 'contact', display: 'section', label: 'Contact', icon: 'user', props: ['contact_note', 'contact'] }

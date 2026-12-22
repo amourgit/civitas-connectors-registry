@@ -13,7 +13,7 @@ export const removeTeamIconAction = createAction({
   description: 'Removes a team\'s custom icon.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes the team\'s custom icon so the default initials show again; the image is not kept. Needs the manage_team permission.',
     idempotent: false,

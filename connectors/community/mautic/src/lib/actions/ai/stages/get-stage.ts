@@ -13,7 +13,7 @@ export const mauticGetStageAction = createAction({
 	description: 'Gets one Mautic stage by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a single stage by its numeric id.',
 		idempotent: true,
 	},

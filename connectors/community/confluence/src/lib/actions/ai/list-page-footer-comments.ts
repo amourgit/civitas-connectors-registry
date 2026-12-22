@@ -13,7 +13,7 @@ export const listPageFooterCommentsAction = createAction({
 	description: 'Lists the footer comments on a page.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the top-level footer comments on a Confluence page, with their bodies. Use List Footer Comment Replies for the replies under a comment. Pass nextCursor back as Cursor for the next page.',
 		idempotent: true,

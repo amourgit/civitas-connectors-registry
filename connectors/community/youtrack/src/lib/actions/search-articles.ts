@@ -12,7 +12,7 @@ export const searchArticlesAction = createAction({
   displayName: 'Search Articles',
   description: 'Searches Knowledge Base articles.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       `Search YouTrack Knowledge Base articles by text (leave empty to list articles), returning ID, readable ID, summary, project, parent article, reporter and timestamps (no content; use Get Article for the content). Returns items plus hasMore; Skip and Limit count matching articles. With search text, at most the first ${youtrackClient.SEARCH_MAX_ROWS} articles are checked, and scanLimitReached is true when more were not checked (use more specific words). Read-only and idempotent.`,
     idempotent: true,

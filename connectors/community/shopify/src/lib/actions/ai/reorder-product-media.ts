@@ -10,7 +10,7 @@ export const shopifyAiReorderProductMedia = createAction({
   displayName: 'Start Product Media Reorder',
   description: 'Start moving product media to new positions (runs in the background).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts moving media of one product to new positions (0 is first). Shopify does the move in the background and returns only a job: poll get_job with job_id until done is true, then read the order with list_product_media. Starts a new job on every call.',
     idempotent: false,

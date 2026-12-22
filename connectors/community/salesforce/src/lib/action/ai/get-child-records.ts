@@ -12,7 +12,7 @@ export const getChildRecords = createAction({
 	displayName: 'Get Child Records',
 	description: 'List the related child records of a parent record.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the child records under one parent record through a child relationship name, e.g. Contacts or Opportunities on an Account, or Cases on a Contact. Relationship names come from Describe Object (childRelationships); for filtered or sorted child lookups use Run SOQL Query instead. If next_records_url is not null, fetch more with Get Next Query Page. Read-only; safe to retry.',
 		idempotent: true,

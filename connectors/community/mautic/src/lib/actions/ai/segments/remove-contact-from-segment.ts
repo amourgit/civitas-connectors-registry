@@ -13,7 +13,7 @@ export const mauticRemoveContactFromSegmentAction = createAction({
 	description: 'Removes a contact from a Mautic segment.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes a contact from a segment manually; a filter-based segment will not add it back. Repeating it leaves the contact out.',
 		idempotent: true,

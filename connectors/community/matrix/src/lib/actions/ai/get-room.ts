@@ -13,7 +13,7 @@ export const getRoom = createAction({
   displayName: 'Get Room',
   description: 'Get a room\'s name, topic, alias, encryption and member counts. Accepts an alias.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Looks up a room by room ID (!...) or alias (#room:server) and returns roomId, name, topic, canonicalAlias, encrypted, joinRule, historyVisibility, roomVersion, creator, roomType (m.space for spaces) and joined/invited member counts. Use it to turn an alias into a room ID. The account must be in the room (or the room must be world-readable). Read-only.',
     idempotent: true,
   },

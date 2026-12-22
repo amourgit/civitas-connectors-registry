@@ -20,7 +20,7 @@ export const shopifyAiListBulkOperations = createAction({
   displayName: 'List Bulk Operations',
   description: 'List this app\'s bulk queries and bulk mutations, newest first.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the bulk operations this app token started (bulk queries and bulk mutations), newest first by default, with status, type, counts and result URLs. Use status RUNNING to see what is still in progress before starting another one (up to five of each type can run per shop at the same time from API version 2026-01). Optional filters: status, type, and extra Shopify search syntax such as "created_at:>2026-09-01". Paged: pass end_cursor back as the cursor while has_next_page is true. Read-only.',
     idempotent: true,

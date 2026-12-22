@@ -12,7 +12,7 @@ export const deleteRepoBranch = createAction({
   displayName: 'Delete Branch',
   description: 'Delete a branch from a Hub repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Permanently deletes a branch from a model, dataset or Space repository ('main' is always refused); commits reachable only from that branch are lost. Confirm the exact branch with List Branches & Tags first and only delete branches the user asked to remove. A retry after success fails because the branch is gone. Requires a write-role token.",
     idempotent: false,

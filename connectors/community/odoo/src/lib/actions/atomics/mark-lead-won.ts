@@ -14,7 +14,7 @@ export const odooMarkLeadWon = createAction({
   displayName: 'Mark Lead Won',
   description: 'Mark an Odoo CRM opportunity as won.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks one Odoo CRM lead or opportunity as won (action_set_won): moves it to the won stage and sets probability to 100, restoring it first if it was lost. Needs the CRM app. Idempotent: a second call leaves it won.',
     idempotent: true,

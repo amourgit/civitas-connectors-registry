@@ -16,7 +16,7 @@ export const stripeListPaymentIntents = createAction({
   displayName: 'List Payment Intents (Agent)',
   description: 'List Stripe PaymentIntents.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pages through PaymentIntents, newest first, optionally filtered by customer or a created timestamp range. Use to enumerate payments or resolve a PaymentIntent ID; for query-language matching use Search Payment Intents, or Get Payment Intent when you have the pi_ ID. Read-only and idempotent.',
     idempotent: true,

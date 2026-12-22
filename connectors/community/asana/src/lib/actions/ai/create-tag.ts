@@ -11,7 +11,7 @@ export const asanaCreateTagAction = createAction({
   displayName: 'Create Tag',
   description: 'Create a tag in an Asana workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new tag in a workspace, with optional color and description. Check List Tags or Search Workspace Objects first to reuse an existing tag instead of making a look-alike; apply it with Add Tag to Task. Each call creates a separate tag, so retries duplicate.',
     idempotent: false,

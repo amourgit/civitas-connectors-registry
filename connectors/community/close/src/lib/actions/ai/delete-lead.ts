@@ -11,7 +11,7 @@ const deleteLead = createAction({
   displayName: 'Delete Lead',
   description: 'Permanently delete a lead with its contacts, opportunities, tasks and activities.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a Close lead by lead id (lead_...), together with all its contacts, opportunities, tasks and activities. This cannot be undone. Repeating it on an already-deleted lead returns not found.',
     idempotent: false,
   },

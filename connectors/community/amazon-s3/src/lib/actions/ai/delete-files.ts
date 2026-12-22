@@ -13,7 +13,7 @@ export const amazonS3DeleteFiles = createAction({
 	description: 'Deletes up to 1000 files from the connected bucket in one call.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes up to 1000 files by key from the connected S3 bucket in one call and reports which keys were deleted and which failed. On a versioned bucket this adds a delete marker and older versions stay restorable. Keys that do not exist count as deleted, so repeating the call is safe.',
 		idempotent: true,

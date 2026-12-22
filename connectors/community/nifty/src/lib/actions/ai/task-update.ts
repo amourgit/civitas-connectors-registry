@@ -10,7 +10,7 @@ export const niftyTaskUpdate = createAction({
   description: 'Updates a task by ID. Built for AI agents.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes fields on an existing Nifty task by ID: name, description, status column, milestone/list, start and due dates, story points, and completion (complete or reopen). Only the fields you pass change; use the clear options to blank the description or a date, and Add/Remove Task Assignees for people. Requires task_id and at least one change. Idempotent: repeating the same update leaves the task in the same state.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const githubCreateReleaseAction = createAction({
   displayName: 'Create Release (Agent)',
   description: 'Creates a release for a tag.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a release (POST /repos/{owner}/{repo}/releases) for a tag. If the tag does not exist it is created from target_commitish (a branch or SHA, defaults to the default branch). Set draft/prerelease as needed. Not idempotent: each call creates a new release (and 422s if a release for the tag already exists).',
     idempotent: false,

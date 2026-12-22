@@ -1,6 +1,6 @@
-import type { AppConnectionType } from '@civitas/connector-sdk';
+import type { CredentialType } from '@civitas/connector-sdk';
 
-export type WebscrapingAiAuthValue = { type: AppConnectionType.SECRET_TEXT; secret_text: string };
+export type WebscrapingAiAuthValue = { type: CredentialType.SECRET_TEXT; secret_text: string };
 
 export type WebscrapingAiQueryValue = string | number | boolean | null | undefined;
 

@@ -15,7 +15,7 @@ export const zohoDeskAddTicketTagsAction = createAction({
 	description: 'Adds tags to a ticket.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Adds tags to one ticket, creating tags that don't exist yet. Tags already on the ticket are kept.",
 		idempotent: true,

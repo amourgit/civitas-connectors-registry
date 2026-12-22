@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { sageAccountingAuth } from '../auth';
@@ -9,7 +9,7 @@ import { sageAccountingClient } from '../client';
 import { newSalesInvoiceTriggerOutputSchema } from '../output-schemas';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof sageAccountingAuth>,
+  CredentialValueForAuthProperty<typeof sageAccountingAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -37,7 +37,7 @@ export const newSalesInvoiceTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Sales Invoice',
   description: 'Triggers when a new sales invoice is created in Sage Accounting.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once for each new sales invoice created in Sage Accounting.',
   },
   outputSchema: newSalesInvoiceTriggerOutputSchema,

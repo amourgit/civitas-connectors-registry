@@ -13,7 +13,7 @@ export const ghostCreateMember = createAction({
   displayName: 'Create Member',
   description: 'Add a new member to the publication.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a free member by email with optional name, note, labels (by name, created if missing) and newsletter IDs. Without Newsletter IDs Ghost subscribes the member to the newsletters that auto-subscribe new signups. Ghost rejects an email that is already a member, so use Get Member by Email first.',
     idempotent: false,

@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { generateAltTextAction } from './lib/actions/generate-alt-text';
 import { getImageAction } from './lib/actions/get-image';
@@ -10,11 +10,10 @@ import { getAccountAction } from './lib/actions/get-account';
 import { altTextAiAuth } from './lib/common/auth';
 import { BASE_URL } from './lib/common/constants';
 
-export const altTextAi = createPiece({
+export const altTextAi = createConnector({
   displayName: 'AltText.ai',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   auth: altTextAiAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/alt-text-ai.png',
   authors: ['kishanprmr'],
   actions: [

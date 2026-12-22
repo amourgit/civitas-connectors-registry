@@ -31,7 +31,7 @@ export const getRoleLookup = createAction({
   audience: 'both',
   classification: 'SEARCH',
   outputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Find the single person who best matches a given role (e.g. "ceo", "vp of engineering") at a named company. Read-only and safe to retry; credits are charged even when the result is null. Use when you need the one person holding a role; to get many people by job-title keyword use Search Company Employees. Profile enrichment adds a credit.',
     idempotent: true,

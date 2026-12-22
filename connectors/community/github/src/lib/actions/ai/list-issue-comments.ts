@@ -12,7 +12,7 @@ export const githubListIssueCommentsAction = createAction({
   displayName: 'List Issue Comments (Agent)',
   description: 'Lists the comments on an issue or pull request.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the comment thread on an issue (GET /repos/{owner}/{repo}/issues/{issue_number}/comments). Works on pull request numbers too (issues and PRs share the number space). Returns all pages. Read-only and idempotent.',
     idempotent: true,

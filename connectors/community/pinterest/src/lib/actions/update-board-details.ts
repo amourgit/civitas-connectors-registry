@@ -12,7 +12,7 @@ export const updateBoardDetails = createAction({
   displayName: 'Update Board Details',
   description: 'Change the name, description or privacy of a board.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a board in place: its name, description or privacy setting. Anything left unset keeps its current value, so one field can be corrected without resending the rest, and at least one field must be supplied. Use Rename Board Section for a section rather than a board. Re-sending the same values converges on the same state, so it is idempotent.',
     idempotent: true,

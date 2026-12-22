@@ -10,7 +10,7 @@ export const asanaListTaskTagsAction = createAction({
   displayName: 'List Task Tags',
   description: 'List the tags on an Asana task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tags currently applied to one task. Use it before Remove Tag from Task. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

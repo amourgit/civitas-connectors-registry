@@ -43,7 +43,7 @@ export default createTrigger({
   classification: 'READ',
   displayName: 'New Recently Played Track',
   description: 'Triggers when you finish playing a track; podcast episodes are not reported.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once for each track play Spotify records in the user\'s recently played history since the last poll, emitting {played_at, track, context}. Spotify records a play after the track has played for a while, and does not report podcast episodes. Plays from before the trigger was turned on do not fire. Reads every page since the last poll (up to 500 plays); beyond that the poll fails without saving progress, and turning the trigger off and on starts again from now.',
   },
   auth: spotifyCommon.authentication,
@@ -65,31 +65,31 @@ export default createTrigger({
     },
     context: { type: 'playlist', uri: 'spotify:playlist:3cEYpjA9oz9GiPac4AsH4n' },
   },
-  onEnable: async ({ store, auth, isRepublish }) => {
-    if (isRepublish && !isNil(await store.get(CHECKPOINT_KEY, StoreScope.FLOW))) {
+  onEnable: async ({ store, auth, isResubscribe }) => {
+    if (isResubscribe && !isNil(await store.get(CHECKPOINT_KEY, StoreScope.SUBSCRIPTION))) {
       return;
     }
     const client = makeClient({ auth });
     const res = await client.getRecentlyPlayed({ limit: PAGE_SIZE });
     const items = Array.isArray(res.items) ? res.items : [];
-    await store.put(CHECKPOINT_KEY, spotifyPolling.baseline({ entries: toEntries(items) }), StoreScope.FLOW);
+    await store.put(CHECKPOINT_KEY, spotifyPolling.baseline({ entries: toEntries(items) }), StoreScope.SUBSCRIPTION);
   },
   onDisable: async () => {
     return;
   },
   run: async ({ store, auth }) => {
-    const stored = await store.get<SpotifyCheckpoint>(CHECKPOINT_KEY, StoreScope.FLOW);
+    const stored = await store.get<SpotifyCheckpoint>(CHECKPOINT_KEY, StoreScope.SUBSCRIPTION);
     const client = makeClient({ auth });
     if (!spotifyPolling.isCheckpoint(stored)) {
       const res = await client.getRecentlyPlayed({ limit: PAGE_SIZE });
       const items = Array.isArray(res.items) ? res.items : [];
-      await store.put(CHECKPOINT_KEY, spotifyPolling.baseline({ entries: toEntries(items) }), StoreScope.FLOW);
+      await store.put(CHECKPOINT_KEY, spotifyPolling.baseline({ entries: toEntries(items) }), StoreScope.SUBSCRIPTION);
       return [];
     }
     const items = await readPlaysSince({ client, after: stored.ms > 0 ? stored.ms - 1 : undefined });
     const result = spotifyPolling.newSince({ entries: toEntries(items), checkpoint: stored });
     if (result.emitted.length > 0) {
-      await store.put(CHECKPOINT_KEY, result.checkpoint, StoreScope.FLOW);
+      await store.put(CHECKPOINT_KEY, result.checkpoint, StoreScope.SUBSCRIPTION);
     }
     return result.emitted;
   },

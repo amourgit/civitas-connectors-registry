@@ -11,7 +11,7 @@ export const sendEmail = createAction({
     displayName: 'Log Email',
     description: 'Records an email on a contact or lead. Salesforce does not send it.',
     audience: 'human',
-    aiMetadata: { description: 'Send an email to a Contact or Lead (body may be plain text or HTML) and log it as an EmailMessage, optionally related to another record. Not idempotent — each call sends and records another email.', idempotent: false },
+    usageHints: { description: 'Send an email to a Contact or Lead (body may be plain text or HTML) and log it as an EmailMessage, optionally related to another record. Not idempotent — each call sends and records another email.', idempotent: false },
     outputSchema: sobjectCreateResponseOutputSchema,
     propertyGroups: [
         { key: 'recipient', display: 'section', label: 'Recipient', icon: 'send', props: ['delivery_warning', 'recipientId', 'relatedToId'] },

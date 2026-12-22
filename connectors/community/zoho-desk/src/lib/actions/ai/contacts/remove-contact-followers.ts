@@ -15,7 +15,7 @@ export const zohoDeskRemoveContactFollowersAction = createAction({
 	description: 'Removes followers from a contact.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Removes agents from the followers of one contact.',
 		idempotent: true,
 	},

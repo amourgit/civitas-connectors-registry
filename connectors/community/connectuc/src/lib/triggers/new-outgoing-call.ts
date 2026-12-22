@@ -9,7 +9,7 @@ export const newOutgoingCall = createTrigger({
     classification: 'READ',
     displayName: 'New Outgoing Call',
     description: 'Triggers when a new outgoing call is initiated',
-    aiMetadata: {
+    usageHints: {
         description: 'Fires when a new outbound call is initiated for the selected ConnectUC domain and users. Represents a live outgoing call event with the originating extension/device, destination number, and call IDs.',
     },
     props: {

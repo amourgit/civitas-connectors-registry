@@ -20,7 +20,7 @@ export const shopifyAiListMarketRelationships = createAction({
   displayName: 'List Market Relationships',
   description: 'List the parent/child links between the store\'s Markets.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every parent/child link between the store\'s Markets in one flat list, so you can rebuild the whole market tree without calling get_market per market. Each item has the relationship id and the parent_market_id/name/handle and child_market_id/name/handle (parent fields can be empty). Shopify rebuilds these links in the background after a market, its conditions or its regions change, so right after such a change the list can still show the old hierarchy: relationships_version identifies the build that was read; read again later and compare it with a previous value to know whether the rebuild has landed. Market ids work with get_market. Paged: pass end_cursor back as the cursor while has_next_page is true; keep the same relationships_version across pages, and if it changes while paging, start over. Needs the read_markets access scope. Read-only.',
     idempotent: true,

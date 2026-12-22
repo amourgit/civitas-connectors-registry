@@ -65,11 +65,11 @@ afterEach(() => {
 });
 
 describe('trigger metadata', () => {
-  test('every trigger is READ with aiMetadata, sampleData and an outputSchema', () => {
+  test('every trigger is READ with usageHints, sampleData and an outputSchema', () => {
     expect(triggers.map((t) => t.name)).toEqual(['playlist_items_changed', 'new_saved_track', 'new_playlist_item', 'new_recently_played_track']);
     for (const t of triggers) {
       expect(t.classification).toBe('READ');
-      expect(t.aiMetadata?.description).toBeTruthy();
+      expect(t.usageHints?.description).toBeTruthy();
       expect(t.outputSchema).toBeDefined();
       expect(Object.keys(Object(t.sampleData)).length).toBeGreaterThan(0);
     }
@@ -187,7 +187,7 @@ describe('new_saved_track', () => {
     const { store, data } = memoryStore();
     await store.put('new_saved_track_checkpoint', { ms: 5, keys: ['k'] });
     const seen = stubFetch(() => ({ status: 200, body: { items: [], next: null } }));
-    await hook({ trigger: newSavedTrack, name: 'onEnable', ctx: { store, isRepublish: true } });
+    await hook({ trigger: newSavedTrack, name: 'onEnable', ctx: { store, isResubscribe: true } });
     expect(seen).toHaveLength(0);
     expect(data.get('new_saved_track_checkpoint')).toEqual({ ms: 5, keys: ['k'] });
   });
@@ -293,7 +293,7 @@ describe('playlist size limits', () => {
     await store.put('playlist_changed_trigger_hash_v2', { playlistId: PL, hash: 'old' });
     stubFetch(() => ({ status: 200, body: { items: [playlistEntry({ n: 1, addedAt: 'x' })], next: null } }));
     const ctx = { store, propsValue: { playlist_id: '37i9dQZF1DXcBWIGoYBM5M' } };
-    await hook({ trigger: playlistItemsChanged, name: 'onEnable', ctx: { ...ctx, isRepublish: true } });
+    await hook({ trigger: playlistItemsChanged, name: 'onEnable', ctx: { ...ctx, isResubscribe: true } });
     expect(await hook({ trigger: playlistItemsChanged, name: 'run', ctx })).toEqual([]);
   });
 
@@ -437,7 +437,7 @@ describe('qa trigger edge cases', () => {
   });
 });
 
-describe('republish keeps the checkpoint (self-hosted order: onDisable without a flag, then onEnable with isRepublish)', () => {
+describe('republish keeps the checkpoint (self-hosted order: onDisable without a flag, then onEnable with isResubscribe)', () => {
   const recent = (n: number, at: string) => ({ played_at: at, track: { uri: uri(n) }, context: null });
   const cases = [
     {
@@ -489,7 +489,7 @@ describe('republish keeps the checkpoint (self-hosted order: onDisable without a
       items = c.after();
       await hook({ trigger: c.trigger, name: 'onDisable', ctx });
       expect(data.get(c.key)).toEqual(baseline);
-      await hook({ trigger: c.trigger, name: 'onEnable', ctx: { ...ctx, isRepublish: true } });
+      await hook({ trigger: c.trigger, name: 'onEnable', ctx: { ...ctx, isResubscribe: true } });
       expect(data.get(c.key)).toEqual(baseline);
       expect(await hook({ trigger: c.trigger, name: 'run', ctx })).toHaveLength(1);
     });

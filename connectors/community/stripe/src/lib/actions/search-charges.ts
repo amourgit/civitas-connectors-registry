@@ -16,7 +16,7 @@ export const stripeSearchCharges = createAction({
   displayName: 'Search Charges (Agent)',
   description: 'Search charges with a Stripe search query.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Searches charges using the Stripe Search Query Language (e.g. \"status:'succeeded' AND amount>1000\"). Use for ad-hoc filtered lookups; use List Charges for simple paging or Retrieve Charge when you have the ch_ ID. Read-only and idempotent.",
     idempotent: true,

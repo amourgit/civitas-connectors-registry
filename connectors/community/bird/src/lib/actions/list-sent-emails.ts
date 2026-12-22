@@ -13,7 +13,7 @@ export const listSentEmailsAction = createAction({
   description: 'List sent and scheduled emails, newest first.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'List one page of sent or scheduled emails using optional filters. Use the returned cursor to get another page. Filter messages and return one page with pagination cursors. Map next_cursor to Next page cursor to read another page. This is a read-only request.',
     idempotent: true,

@@ -1,12 +1,12 @@
 import { HttpMethod, httpClient } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import FormData from 'form-data';
 import { frontAuth } from './auth';
 
 export const BASE_URL = `https://api2.frontapp.com`;
 
 export async function makeRequest(
-    {secret_text}: AppConnectionValueForAuthProperty<typeof frontAuth>,
+    {secret_text}: CredentialValueForAuthProperty<typeof frontAuth>,
     method: HttpMethod,
     path: string,
     body?: unknown
@@ -45,7 +45,7 @@ export async function makeMultipartRequest({ auth, method, path, form }: Multipa
 }
 
 type MultipartRequestParams = {
-    auth: AppConnectionValueForAuthProperty<typeof frontAuth>;
+    auth: CredentialValueForAuthProperty<typeof frontAuth>;
     method: HttpMethod;
     path: string;
     form: FormData;

@@ -18,7 +18,7 @@ export const eventOnDataUpdated = createTrigger({
   classification: 'READ',
   displayName: 'Event On Data Updated',
   description: 'Handle EventOnData update event via webhooks',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an existing data record is updated on the chosen Kizeo Forms form. Represents a modification to a previously submitted record.',
   },
   props: {

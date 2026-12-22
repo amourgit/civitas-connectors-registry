@@ -15,7 +15,7 @@ export const newCollaboratorTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Collaborator',
   description: 'Triggers when someone is added as a collaborator.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a collaborator is added to the chosen repository (member event with action added; other member events are ignored). Represents a user gaining access to the repo.',
   },

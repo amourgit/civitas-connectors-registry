@@ -12,7 +12,7 @@ export const customApiCall = createAction({
   requireAuth: true,
   audience: 'human',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Send a signed request to any AWS Lambda API path in the connection\'s region. Use only when no dedicated action covers the call; the effect and retry safety depend on the method and path.',
     idempotent: false,

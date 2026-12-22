@@ -12,7 +12,7 @@ export const updateDocumentAction = createAction({
   description: 'Rename, rewrite, move or archive a document.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you set on a document. Text or Content replaces the whole body. Archived = Yes moves it to the trash (recoverable).',
     idempotent: true,

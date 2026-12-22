@@ -10,7 +10,7 @@ export const addAttendeesToEventAction = createAction({
   displayName: 'Add Attendees to Event',
   description: 'Adds guests to an existing event.',
   audience: 'both',
-  aiMetadata: { description: 'Adds one or more guests (by email) to an existing Google Calendar event, identified by calendar and event ID, preserving the current attendee list. Use to invite people to an event that already exists rather than recreating it. Sends the invitation email to all guests unless Send Notifications says otherwise. Not idempotent: re-running appends the same emails again, producing duplicate attendee entries.', idempotent: false },
+  usageHints: { description: 'Adds one or more guests (by email) to an existing Google Calendar event, identified by calendar and event ID, preserving the current attendee list. Use to invite people to an event that already exists rather than recreating it. Sends the invitation email to all guests unless Send Notifications says otherwise. Not idempotent: re-running appends the same emails again, producing duplicate attendee entries.', idempotent: false },
   propertyGroups: [
     {
       key: 'event',

@@ -1,6 +1,6 @@
 import { createCustomApiCallAction, httpClient, HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { zoomCreateMeeting } from './lib/actions/create-meeting';
 import { zoomCreateMeetingRegistrant } from './lib/actions/create-meeting-registrant';
 import { zoomFindMeeting } from './lib/actions/find-meeting';
@@ -13,7 +13,7 @@ import { zoomGetCurrentUser } from './lib/actions/get-current-user';
 import { zoomListPastMeetingInstances } from './lib/actions/list-past-meeting-instances';
 import { zoomListRecordings } from './lib/actions/list-recordings';
 
-export const zoomAuth = PieceAuth.OAuth2({
+export const zoomAuth = ConnectorAuth.OAuth2({
   description: `
   1. Go to [marketplace.zoom.us](https://marketplace.zoom.us/) and log in to your account.
   2. In the upper-right corner, click **Develop** then **Build App**.
@@ -45,13 +45,12 @@ export const zoomAuth = PieceAuth.OAuth2({
   },
 });
 
-export const zoom = createPiece({
+export const zoom = createConnector({
   displayName: 'Zoom',
   description: 'Video conferencing, web conferencing, webinars, screen sharing',
 
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/zoom.png',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   actions: [
     zoomCreateMeeting,
     zoomCreateMeetingRegistrant,

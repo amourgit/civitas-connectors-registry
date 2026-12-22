@@ -15,7 +15,7 @@ export const stripeCancelPaymentIntent = createAction({
   displayName: 'Cancel Payment Intent (Agent)',
   description: 'Cancel a PaymentIntent that has not been captured.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Cancels a PaymentIntent that has not yet been captured (e.g., a manual-capture authorization or an abandoned payment), with an optional cancellation reason. Use to release an authorization or abandon a payment. Idempotent: re-running on an already-canceled PaymentIntent leaves it canceled.',
     idempotent: true,

@@ -1,8 +1,8 @@
-import { PieceAuth, OAuth2PropertyValue } from '@civitas/connector-sdk';
+import { ConnectorAuth, OAuth2PropertyValue } from '@civitas/connector-sdk';
 import { AuthenticationType, httpClient, HttpMethod } from '@civitas/connector-common';
 import { MEISTERTASK_API_URL } from './common/common';
 
-export const meistertaskAuth = PieceAuth.OAuth2({
+export const meistertaskAuth = ConnectorAuth.OAuth2({
   description: 'Authentication for MeisterTask (uses MindMeister OAuth2)',
   authUrl: 'https://www.mindmeister.com/oauth2/authorize',
   tokenUrl: 'https://www.mindmeister.com/oauth2/token',

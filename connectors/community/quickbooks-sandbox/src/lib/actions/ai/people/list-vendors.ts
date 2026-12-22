@@ -12,7 +12,7 @@ export const listVendorsAiAction = createAction({
 	description: 'Lists vendors, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists vendors one page at a time, with an optional QuickBooks query filter (e.g. "DisplayName LIKE \'%Supply%\'" or "PrimaryEmailAddr = \'ap@example.com\'") and sort. Only active vendors are returned unless the filter includes "Active = false". Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

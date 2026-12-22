@@ -10,7 +10,7 @@ export const deletePost = createAction({
   displayName: 'Delete Post',
   description: 'Delete a post from its location.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one local post from a Google Business Profile location, identified by its full resource name. The post stops appearing on the listing and cannot be restored. Idempotent in effect: deleting an already deleted post leaves nothing further to remove, though Google answers with an error.',
     idempotent: true,

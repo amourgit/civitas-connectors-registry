@@ -14,7 +14,7 @@ export const createNotebookAiAction = createAction({
   description: 'Creates a OneNote notebook.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a OneNote notebook and returns it with its ID. Fails if a notebook with the same name exists.',
     idempotent: false,

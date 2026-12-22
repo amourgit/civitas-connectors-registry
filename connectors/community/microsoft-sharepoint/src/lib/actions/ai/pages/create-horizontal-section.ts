@@ -14,7 +14,7 @@ export const createHorizontalSectionAction = createAction({
   description: 'Creates a horizontal section on a SharePoint site page.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a horizontal section on a SharePoint site page with a column layout, optionally with its columns and web parts. Microsoft Graph requires a new section ID that the page does not use yet (List Horizontal Sections shows the ones in use). Use Add Section Web Part to add content to an existing column later; changes stay in draft until Publish Page.',
     idempotent: false,

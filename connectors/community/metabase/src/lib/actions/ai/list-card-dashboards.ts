@@ -13,7 +13,7 @@ export const listCardDashboardsAction = createAction({
   description: 'List the dashboards that use a saved question.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the dashboards a question (card) appears on. Use before changing or deleting a card to see what it affects.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const aiWhoAmIAction = createAction({
   displayName: 'Who Am I',
   description: 'Returns the connected user and business unit IDs.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the connected Dynamics 365 user ID, business unit and organization, for owner binds (ownerid@odata.bind: /systemusers(<userId>)) or "my records" filters (_ownerid_value eq <userId>). Read-only.',
     idempotent: true,

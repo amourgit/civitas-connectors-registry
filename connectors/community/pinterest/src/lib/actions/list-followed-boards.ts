@@ -12,7 +12,7 @@ export const listFollowedBoards = createAction({
   displayName: 'List Followed Boards',
   description: 'List the boards the connected account follows.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists boards owned by other accounts that the connected account follows. Use it to see which boards feed this account; use List Boards for the boards the account itself owns, which is what pin actions need. Pages through an opaque bookmark cursor. Read-only and idempotent.',
     idempotent: true,

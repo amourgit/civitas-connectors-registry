@@ -11,7 +11,7 @@ export const outlookAddMessageCategoriesAction = createAction({
 	displayName: 'Add Categories to Message',
 	description: 'Adds categories (labels) to a message.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds one or more Outlook categories to a message, merging them with the categories already on it so nothing is overwritten. Use Remove Categories from Message for the inverse, and Update Message when other fields change too. Idempotent: re-adding the same categories leaves the message unchanged.',
 		idempotent: true,

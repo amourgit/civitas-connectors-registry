@@ -12,7 +12,7 @@ export const getPostAnalytics = createAction({
   displayName: 'Get Post Analytics',
   description: 'Get engagement metrics for posts published on one platform',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets per-post engagement metrics SendIt collected for one platform (lowercase platform value such as instagram, linkedin, bluesky), optionally between startDate and endDate (ISO-8601). X analytics are disabled by SendIt (pay-per-use read charges) and return an error. posts is empty when nothing was published in the range. Read-only and idempotent.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const attioListListEntryAttributeValuesAction = createAction({
 	description: 'Lists current or historic values of one attribute on a list entry.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists the values of one list attribute on an entry, optionally including historic values to see how it changed, e.g. stage history.',
 		idempotent: true,
 	},

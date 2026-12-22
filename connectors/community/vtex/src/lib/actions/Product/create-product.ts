@@ -8,7 +8,7 @@ export const createProduct = createAction({
   displayName: 'Create New Product',
   description: 'Create a new product in your catalog',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new product in a VTEX store catalog, requiring name, title, description, and an existing brand ID and category ID. Optionally pass a product ID to set it explicitly. Not idempotent: each call creates a separate product.',
     idempotent: false,

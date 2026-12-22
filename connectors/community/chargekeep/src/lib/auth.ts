@@ -1,5 +1,5 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { ChargekeepApiError, chargekeepClient } from './common/client';
 
 const markdownDescription = `
@@ -10,7 +10,7 @@ To get your ChargeKeep API key:
 3. Create a key and paste it below. Pick the Base URL of the site you signed in to.
 `;
 
-export const chargekeepAuth = PieceAuth.CustomAuth({
+export const chargekeepAuth = ConnectorAuth.CustomAuth({
   description: markdownDescription,
   required: true,
   props: {
@@ -32,7 +32,7 @@ export const chargekeepAuth = PieceAuth.CustomAuth({
         ],
       },
     }),
-    api_key: PieceAuth.SecretText({
+    api_key: ConnectorAuth.SecretText({
       displayName: 'Secret API Key',
       description: 'Created on the API keys page of your ChargeKeep admin settings.',
       required: true,

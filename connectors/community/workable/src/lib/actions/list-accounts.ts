@@ -10,7 +10,7 @@ export const listAccounts = createAction({
   displayName: 'List Accounts',
   description: 'Lists the Workable accounts this token can use, with their subdomains.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the Workable accounts the connected token can access, with name and subdomain. Steps use the first account unless Account Subdomain is filled, so call this when the token may cover several accounts. Read-only.',
     idempotent: true,

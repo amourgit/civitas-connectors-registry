@@ -13,7 +13,7 @@ export const updateRecordsAction = createAction({
   description: 'Merges fields into every record that matches filters.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Merges the given fields into every record of a table that matches all the filters, in one transaction, and returns the updated records. Fails without changing anything when more records match than Max Rows (default 100). Filters are required; use Merge Record for one id.',
     idempotent: true,
   },

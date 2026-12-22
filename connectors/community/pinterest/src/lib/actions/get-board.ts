@@ -12,7 +12,7 @@ export const getBoard = createAction({
   displayName: 'Get Board',
   description: 'Read a single board by its id.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one board by id and returns its name, description, privacy, owner and pin and follower counts. Use it to confirm a board exists and check its privacy before pinning to it; use List Boards or Search Boards when only the name is known. The board id is a numeric string taken from List Boards, Search Boards or a pin record; read-only and idempotent.',
     idempotent: true,

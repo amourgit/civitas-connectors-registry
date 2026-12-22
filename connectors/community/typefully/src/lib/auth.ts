@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { typefullyApiCall } from './common/client';
 import { HttpMethod } from '@civitas/connector-common';
 
@@ -13,7 +13,7 @@ function isHttpError(e: unknown): e is { response: { status: number } } {
   );
 }
 
-export const typefullyAuth = PieceAuth.SecretText({
+export const typefullyAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'You can obtain your API key from **Typefully Settings → API**.',
   required: true,

@@ -1,10 +1,10 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { getGraphBaseUrl } from './lib/common/microsoft-cloud';
 import {
-  createPiece,
+  createConnector,
   OAuth2PropertyValue,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { addAttachmentAction } from './lib/actions/add-attachment';
 import { completeTaskAction } from './lib/actions/complete-task';
@@ -55,12 +55,11 @@ import { newTaskCreatedTrigger } from './lib/triggers/new-task-created';
 import { taskCompletedTrigger } from './lib/triggers/task-completed';
 import { newOrUpdatedTaskTrigger } from './lib/triggers/task-updated';
 
-export const microsoftTodo = createPiece({
+export const microsoftTodo = createConnector({
   displayName: 'Microsoft To Do',
   description: 'Cloud based task management application.',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   auth: microsoftToDoAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-todo.png',
   authors: ['onyedikachi-david', 'david-oluwaseun420'],
   actions: [

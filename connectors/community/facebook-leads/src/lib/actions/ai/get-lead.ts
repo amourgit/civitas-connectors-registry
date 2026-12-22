@@ -13,7 +13,7 @@ export const getLeadAction = createAction({
 	description: 'Gets one lead by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one lead by ID with its answers keyed by question, its form and its ad, ad set and campaign. Lead IDs come from List Leads or the New Lead trigger. Leads older than 90 days are no longer returned by Facebook.',
 		idempotent: true,

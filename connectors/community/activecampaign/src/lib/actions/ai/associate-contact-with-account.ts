@@ -12,7 +12,7 @@ export const associateContactWithAccountAction = createAction({
 	displayName: 'Associate Contact with Account (AI)',
 	description: 'Links a contact to an account (company). A contact can belong to only one account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Links a contact (by ID or email) to an account, optionally with the contact\'s job title there. Find the account ID with List Accounts. A contact can belong to only one account: if it is already linked to any account, including this one, ActiveCampaign rejects the call with a 422, so do not repeat it.',
 		idempotent: false,

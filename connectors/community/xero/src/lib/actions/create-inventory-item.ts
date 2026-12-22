@@ -12,7 +12,7 @@ export const xeroCreateInventoryItem = createAction({
   displayName: 'Create Inventory Item',
   description: 'Creates a new inventory item in Xero.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Xero item (product or service) keyed by its item code, optionally tracked as inventory via sales, purchase, COGS and inventory-asset accounts picked by account. Pick this to register a catalog item that line items can later reference by ItemCode; use Create or Update Item to work with account codes directly. Idempotent on the code: if an item with this code already exists, Xero updates it instead of creating a duplicate.',
     idempotent: true,

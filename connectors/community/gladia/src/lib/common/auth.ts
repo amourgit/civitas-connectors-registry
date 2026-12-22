@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { makeRequest } from './client';
 import { HttpMethod } from '@civitas/connector-common';
 
-export const gladiaAuth = PieceAuth.SecretText({
+export const gladiaAuth = ConnectorAuth.SecretText({
   displayName: 'Gladia API Key',
   description: `
   Enter your Gladia API Key. You can find it in your Gladia account (https://app.gladia.io/apikeys).

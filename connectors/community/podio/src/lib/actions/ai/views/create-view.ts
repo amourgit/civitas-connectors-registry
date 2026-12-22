@@ -14,7 +14,7 @@ export const createViewAction = createAction({
   description: 'Creates a saved view (filters, sorting, layout, grouping) on an app.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a saved view on a Podio app from filters, sorting, layout and grouping, and returns its view_id for Filter Items by View, Update View or Set Default View. The app id comes from List Apps or Get App; filter keys are field ids from Get App.',
     idempotent: false,

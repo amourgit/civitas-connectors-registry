@@ -12,7 +12,7 @@ export const collectionList = createAction({
   displayName: 'Get Collection List',
   description: 'Get the list of all the collections of your database',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'List all collections in the connected Qdrant instance. Use to discover available collection names before targeting one with another action. Takes no input. Read-only and idempotent.',
     idempotent: true,

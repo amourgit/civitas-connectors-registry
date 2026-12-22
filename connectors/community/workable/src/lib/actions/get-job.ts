@@ -13,7 +13,7 @@ export const getJob = createAction({
   displayName: 'Get Job',
   description: 'Gets the details of a job.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch one Workable job by its shortcode, with title, state, department, location and URLs; turn on Include Description for the description, requirements and benefits. Find shortcodes with List Jobs. Read-only.',
     idempotent: true,

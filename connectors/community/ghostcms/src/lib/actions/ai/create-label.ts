@@ -11,7 +11,7 @@ export const ghostCreateLabel = createAction({
   displayName: 'Create Label',
   description: 'Create a member label.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a member label used to segment members. Ghost rejects a duplicate name, so check List Labels first. Returns the label ID for Add Member Label.',
     idempotent: false,

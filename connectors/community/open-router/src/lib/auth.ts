@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { AuthenticationType, httpClient, HttpMethod, HttpRequest } from '@civitas/connector-common';
 
 const markdownDescription = `
@@ -7,7 +7,7 @@ const markdownDescription = `
 3. Paste it here. It starts with \`sk-or-\`.
 `;
 
-export const openRouterAuth = PieceAuth.SecretText({
+export const openRouterAuth = ConnectorAuth.SecretText({
   description: markdownDescription,
   displayName: 'API Key',
   required: true,

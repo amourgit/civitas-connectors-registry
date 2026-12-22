@@ -13,7 +13,7 @@ export const mauticListDynamicContentsAction = createAction({
 	description: 'Lists Mautic dynamic contents.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists dynamic content items, the personalized HTML blocks for websites and emails. Page with Start and Limit; the response has the total count.',
 		idempotent: true,

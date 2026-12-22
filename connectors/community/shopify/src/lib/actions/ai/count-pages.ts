@@ -10,7 +10,7 @@ export const shopifyAiCountPages = createAction({
   displayName: 'Count Online Store Pages',
   description: 'Count the online store\'s content pages.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Counts all online store content pages, published and hidden alike (Shopify offers no filter for this count). Shopify stops counting at 10,000 by default; precision is AT_LEAST when it did. Use list_pages to see or filter them. Needs the read_content access scope. Read-only.',
     idempotent: true,

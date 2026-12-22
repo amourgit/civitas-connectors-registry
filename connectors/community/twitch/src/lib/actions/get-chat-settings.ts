@@ -10,7 +10,7 @@ export const getChatSettings = createAction({
   description: 'Get the chat modes of a channel (slow, follower-only, subscriber-only and so on).',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get the chat settings of a Twitch channel (default: the connected account): emote_mode, follower_mode with follower_mode_duration (minutes), slow_mode with slow_mode_wait_time (seconds), subscriber_mode, unique_chat_mode, and, only when the connected account is a moderator, non_moderator_chat_delay with its duration. Requires moderator:read:chat_settings for the delay fields.',
     idempotent: true,

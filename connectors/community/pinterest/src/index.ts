@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { pinterestAuth } from './lib/common/auth';
 import { createPin } from './lib/actions/create-pin';
 import { createBoard } from './lib/actions/create-board';
@@ -39,12 +39,11 @@ import { newBoard } from './lib/triggers/new-board';
 import { newFollower } from './lib/triggers/new-follower';
 import { newPinOnBoard } from './lib/triggers/new-pin-on-board';
 
-export const pinterest = createPiece({
+export const pinterest = createConnector({
   displayName: 'Pinterest',
   auth: pinterestAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/pinterest.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ['Sanket6652', 'Talaljaber', 'OdaiAhmed99'],
   actions: [
     createPin,

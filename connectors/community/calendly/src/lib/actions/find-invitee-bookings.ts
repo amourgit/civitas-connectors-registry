@@ -11,7 +11,7 @@ export const findInviteeBookingsAction = createAction({
   displayName: 'Find Events by Invitee Email',
   description: "Finds the meetings an invitee booked with you, by the invitee's email.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Find the Calendly meetings a person booked with the connected user, by the invitee's email: up to the 100 most recent, newest first. Returns found=false when there are none. Read-only.",
     idempotent: true,

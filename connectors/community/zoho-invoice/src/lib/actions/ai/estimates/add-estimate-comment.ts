@@ -14,7 +14,7 @@ export const addEstimateCommentAction = createAction({
 	description: 'Adds a comment to an estimate.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a comment to an estimate, optionally visible to the customer. Use List Estimates to find the ID. Not idempotent: each call adds another comment.',
 		idempotent: false,

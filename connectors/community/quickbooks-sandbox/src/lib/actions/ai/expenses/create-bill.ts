@@ -13,7 +13,7 @@ export const createBillAiAction = createAction({
 	description: 'Creates a bill from a vendor.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a bill, an amount owed to a vendor (accounts payable). Needs the vendor id (from List Vendors) and at least one line; expense account ids come from List Accounts and item ids from List Items. Pay it with Create Bill Payment. Not idempotent: each call creates a new bill.',
 		idempotent: false,

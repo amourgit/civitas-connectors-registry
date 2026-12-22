@@ -14,7 +14,7 @@ export const listPostFilesAction = createAction({
   description: 'Lists the files attached to a post.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the info (ID, name, extension, size, MIME type) of every file attached to a post. Pass a file ID to the file actions to download or link it.',
     idempotent: true,

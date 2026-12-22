@@ -13,7 +13,7 @@ export const deleteCustomerPaymentRefundAction = createAction({
 	description: 'Deletes a refund of a customer payment.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Deletes a customer payment refund, returning its amount to the payment's unused balance. Use List Customer Payments for the payment ID and List Customer Payment Refunds for the refund ID. Cannot be undone.",
 		idempotent: false,

@@ -13,7 +13,7 @@ export const updateVendorCreditAction = createAction({
 	description: 'Changes fields of an existing vendor credit.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you set on one vendor credit (a sparse update); the latest SyncToken is read first. Setting Lines replaces all existing lines, so pass the full list (from Get Vendor Credit) with your changes. Get the id from List Vendor Credits.',
 		idempotent: true,

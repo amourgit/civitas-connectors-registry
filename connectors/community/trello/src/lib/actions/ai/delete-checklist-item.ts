@@ -15,7 +15,7 @@ export const deleteChecklistItem = createAction({
   displayName: 'Delete Checklist Item (Agent)',
   description: 'Remove one item from a checklist.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a single check item from a checklist. Both ids come from List Card Checklists: checklist_id (idChecklist) and checkitem_id (idCheckItem). Deleting the same item again returns an error once it no longer exists, so it is not idempotent.',
     idempotent: false,

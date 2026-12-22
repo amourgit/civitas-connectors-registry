@@ -12,7 +12,7 @@ export const createActionAction = createAction({
   description: 'Create a Metabase action on a model.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Creates a Metabase action on a model: a SQL write query, or a basic create/update/delete row action. Needs actions enabled on the model's database. Each call creates a new action.",
     idempotent: false,

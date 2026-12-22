@@ -10,7 +10,7 @@ export const shopifyAiUnpublishResource = createAction({
   displayName: 'Unpublish Product or Collection',
   description: 'Remove a product or collection from one or more sales channels or catalogs.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Unpublishes one product or collection from the given publications (find them with list_publications), hiding it on those channels. The product or collection itself is not deleted and can be published again with publish_resource. Unpublishing from a publication it is not on leaves it unpublished. Needs the write_publications access scope.',
     idempotent: true,

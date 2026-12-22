@@ -11,7 +11,7 @@ export const deleteFeatureFlag = createAction({
   displayName: 'Delete Feature Flag',
   description: 'Delete a feature flag by its numeric ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Deletes a PostHog feature flag by numeric flag id (PostHog marks it deleted; it stops being served to users immediately and disappears from lists). Code that checks the flag key will get false. Repeating it on an already-deleted flag returns not found.',
     idempotent: false,
   },

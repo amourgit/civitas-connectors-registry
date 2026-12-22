@@ -13,7 +13,7 @@ export const updateRecordAiAction = createAction({
   description: 'Updates fields of a Knack record from a JSON object.',
   audience: 'ai',
   outputSchema: splitRecordOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Updates an existing Knack record by ID. Send only the fields to change as a JSON object keyed by field key (e.g. {"field_2": "Active"}); fields not sent are left unchanged. Value formats match Create Record (Agent). Knack accepts any value for a choice field without validating it, so use values from the options returned by Get Object Fields (Agent). A missing record ID returns a not-found error. Idempotent: sending the same values again yields the same record.',
     idempotent: true,
   },

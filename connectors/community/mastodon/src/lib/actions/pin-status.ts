@@ -11,7 +11,7 @@ export const pinStatus = createAction({
   displayName: 'Pin Status to Profile',
   description: 'Feature one of your statuses at the top of your profile.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pins one of the connected account\'s own public, unlisted or (Mastodon 3.5+) followers-only statuses to the top of its profile, visible to profile visitors; direct messages cannot be pinned and servers cap the number of pins. Pinning an already-pinned status may be rejected, so do not blindly retry. Returns the updated status.',
     idempotent: false,

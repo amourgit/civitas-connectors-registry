@@ -14,7 +14,7 @@ export const createSharedReportAction = createAction({
 	description: 'Saves a detailed, summary or weekly report as a shareable link.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Saves a detailed, summary or weekly report for a period (optionally filtered by project or user) as a shared report, and returns it with its ID. Share it publicly or with chosen users. Not idempotent.',
 		idempotent: false,

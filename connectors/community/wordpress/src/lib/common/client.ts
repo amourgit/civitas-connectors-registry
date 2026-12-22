@@ -6,7 +6,7 @@ import {
   HttpResponse,
   QueryParams,
 } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { wordpressAuth } from '../..';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -292,7 +292,7 @@ export class WordpressApiError extends Error {
 
 export const wordpressApi = { request, list, trashItem, getOrCreateTerm, forceDelete };
 
-export type WordpressAuthValue = AppConnectionValueForAuthProperty<
+export type WordpressAuthValue = CredentialValueForAuthProperty<
   typeof wordpressAuth
 >;
 

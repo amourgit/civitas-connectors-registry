@@ -9,7 +9,7 @@ export const conversationUnsnoozed = createTrigger({
 	classification: 'READ',
 	displayName: 'Conversation Unsnoozed',
 	description: 'Triggers when a conversation is unsnoozed.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a previously snoozed conversation is unsnoozed in Intercom, either because its snooze period elapsed or an admin reopened it manually, returning it to an active state. Outputs the whole webhook notification (id, topic, created_at); the conversation, with the new parts, is under data.item.',
 	},
 	props: {},

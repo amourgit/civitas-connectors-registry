@@ -8,7 +8,7 @@ export default createAction({
   displayName: 'Set Repeat Mode',
   description: 'Repeats the current track, the current context, or turns repeat off',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Sets the repeat mode of the player: 'track' repeats the current item, 'context' repeats the album or playlist, 'off' disables repeat. Needs Spotify Premium and an active device. Idempotent: the same mode gives the same state.",
     idempotent: true,
   },

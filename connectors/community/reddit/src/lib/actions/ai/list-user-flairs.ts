@@ -13,7 +13,7 @@ export const redditListUserFlairs = createAction({
   description: 'Lists the user flair templates available in a subreddit.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists a subreddit\'s user flair templates (the badge shown next to usernames there), with id, text, whether the text is editable and whether it is moderator-only. Fails with 403 when the subreddit does not let users pick flair.',
     idempotent: true,

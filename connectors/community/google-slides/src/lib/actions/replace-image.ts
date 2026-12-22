@@ -13,7 +13,7 @@ export const replaceImage = createAction({
   displayName: 'Replace Image',
   description: 'Swap an existing image for a new one from a URL, keeping its position and size.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replace one existing image (by its object ID) with a new image from a public URL; the frame keeps its position and size, and the new picture is fitted (CENTER_INSIDE, default) or cropped to fill (CENTER_CROP). Use it to refresh a logo, chart picture or photo; use Insert Image to add a new image and Replace Shapes with Image to swap {{tag}} text boxes. The image objectId comes from List Slide Elements (type IMAGE). Idempotent.',
     idempotent: true,

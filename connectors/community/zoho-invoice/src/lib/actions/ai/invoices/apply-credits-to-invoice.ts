@@ -14,7 +14,7 @@ export const applyCreditsToInvoiceAction = createAction({
 	description: 'Applies customer credit notes or excess payments to an invoice.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reduces the invoice balance with open credit notes and/or unused customer payments of the same customer. Use List Credit Notes for credit note IDs, List Customer Payments for payment IDs and List Invoices for the invoice ID. Not idempotent: each call applies the amounts again.',
 		idempotent: false,

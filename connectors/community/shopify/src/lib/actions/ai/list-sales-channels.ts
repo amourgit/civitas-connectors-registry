@@ -20,7 +20,7 @@ export const shopifyAiListSalesChannels = createAction({
   displayName: 'List Sales Channels',
   description: 'List the sales channels installed on the store.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the sales channels of the store (for example Online Store, Point of Sale, Shop), built from the store\'s app publications: each item has the channel name and handle (from the channel app) and its publication_id. Put publication_id in publication_ids of publish_resource or unpublish_resource to show or hide products and collections on that channel. Markets and B2B catalogs are not channels and are listed by list_publications. Paged: pass end_cursor back as the cursor while has_next_page is true. Read-only.',
     idempotent: true,

@@ -15,7 +15,7 @@ export const getInvoiceMetadataAction = createAction({
   description: 'Gets a metadata value stored against a Zoho Books invoice.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the metadata value stored under a name against an invoice; Update Invoice Metadata sets it.',
     idempotent: true,

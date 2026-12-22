@@ -1,14 +1,14 @@
-import { createAction, PieceAuth, Property } from '@civitas/connector-sdk';
+import { createAction, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { MEMPOOL_API_BASE_URL } from '../../common';
 
 export const getTransactionStatus = createAction({
- auth:PieceAuth.None(),
+ auth:ConnectorAuth.None(),
   name: 'get_transaction_status',
   displayName: 'Get Transaction Status',
   description: 'Get the confirmation status of a transaction',
   audience: 'both',
-  aiMetadata: { description: 'Check whether a transaction is confirmed and, if so, in which block (height, hash, time) by its transaction ID. Pick this for a quick confirmed/unconfirmed answer; use Get Transaction for the full transaction detail. Read-only.', idempotent: true },
+  usageHints: { description: 'Check whether a transaction is confirmed and, if so, in which block (height, hash, time) by its transaction ID. Pick this for a quick confirmed/unconfirmed answer; use Get Transaction for the full transaction detail. Read-only.', idempotent: true },
   // category: 'Transactions',
   props: {
     txid: Property.ShortText({

@@ -12,7 +12,7 @@ export const getActivityAction = createAction({
 	displayName: 'Get Activity',
 	description: 'Retrieves an activity by its ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one activity (call, meeting, task, etc.) by numeric ID, including its attendees and linked deal, lead, person and organization. Use when you already hold the activity ID; to browse activities of a deal or person use List Activities, and for an exact single-field match use Find Activity. Read-only and safe to retry.',
 		idempotent: true,

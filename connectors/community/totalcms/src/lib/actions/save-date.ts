@@ -12,7 +12,7 @@ export const saveDateAction = createAction({
   displayName: 'Save Date',
   description: 'Creates or replaces a date object.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the date and time stored in a Total CMS date object, creating the object if the ID is new. Use for countdowns or event dates shown on the site. Takes an ISO 8601 date; repeating the call is safe.',
     idempotent: true,

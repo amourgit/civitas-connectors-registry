@@ -4,7 +4,7 @@ import { fleetActivitiesWebhook } from '../src/lib/common/activities-webhook';
 import { fleetClient } from '../src/lib/common/client';
 import { newActivityWebhook, newActivityWebhookTrigger } from '../src/lib/triggers/new-activity-webhook';
 import { newActivityTrigger } from '../src/lib/triggers/new-activity';
-import { AppConnectionType, Store } from '@civitas/connector-sdk';
+import { CredentialType, Store } from '@civitas/connector-sdk';
 import { createMockPollingTriggerContext } from '@civitas/connector-sdk';
 
 const auth = { serverUrl: 'https://fleet.example.com', apiToken: 'tok' };
@@ -177,7 +177,7 @@ describe('instant trigger on/off wiring', () => {
     await newActivityWebhook.enableWebhook({ auth, webhookUrl: flowUrl, store, settleMs: 0 });
     expect(await store.get<string>('fleet_activities_webhook_secret')).toBe(secret);
     expect(fleet.patches).toHaveLength(1);
-    await newActivityWebhook.disableWebhook({ auth, webhookUrl: flowUrl, isRepublish: undefined, store });
+    await newActivityWebhook.disableWebhook({ auth, webhookUrl: flowUrl, isResubscribe: undefined, store });
     expect(store.size()).toBe(0);
     expect(fleet.state).toEqual({ destinationUrl: '', enabled: false });
   });
@@ -185,7 +185,7 @@ describe('instant trigger on/off wiring', () => {
   it('a same-input republish leaves the Fleet webhook in place', async () => {
     const fleet = fakeFleet({ destinationUrl: flowUrl, enabled: true });
     const store = memoryStore({ initial: { [key]: flowUrl } });
-    await newActivityWebhook.disableWebhook({ auth, webhookUrl: flowUrl, isRepublish: true, store });
+    await newActivityWebhook.disableWebhook({ auth, webhookUrl: flowUrl, isResubscribe: true, store });
     expect(fleet.patches).toHaveLength(0);
     expect(store.size()).toBe(1);
   });
@@ -195,7 +195,7 @@ describe('instant trigger on/off wiring', () => {
     const spy = vi.mocked(httpClient.sendRequest);
     spy.mockClear();
     const store = memoryStore({ initial: { [key]: flowUrl, fleet_activities_webhook_secret: 'k' } });
-    await newActivityWebhook.enableWebhook({ auth, webhookUrl: flowUrl, isRepublish: true, store });
+    await newActivityWebhook.enableWebhook({ auth, webhookUrl: flowUrl, isResubscribe: true, store });
     expect(spy).not.toHaveBeenCalled();
   });
 
@@ -203,7 +203,7 @@ describe('instant trigger on/off wiring', () => {
     const registered = `${flowUrl}?secret=old`;
     const fleet = fakeFleet({ destinationUrl: registered, enabled: true });
     const store = memoryStore({ initial: { [key]: registered, fleet_activities_webhook_secret: 'old', fleet_activities_webhook_server: 'https://fleet.example.com' } });
-    await newActivityWebhook.disableWebhook({ auth, webhookUrl: flowUrl, isRepublish: false, store });
+    await newActivityWebhook.disableWebhook({ auth, webhookUrl: flowUrl, isResubscribe: false, store });
     expect(fleet.state).toEqual({ destinationUrl: '', enabled: false });
     expect(await store.get('fleet_activities_webhook_secret')).toBe('old');
     await newActivityWebhook.enableWebhook({ auth, webhookUrl: flowUrl, store, settleMs: 0 });
@@ -215,7 +215,7 @@ describe('instant trigger on/off wiring', () => {
     const registered = `${flowUrl}?secret=old`;
     const fleet = fakeFleet({ destinationUrl: registered, enabled: true, forbidPatch: true });
     const store = memoryStore({ initial: { [key]: registered, fleet_activities_webhook_secret: 'old', fleet_activities_webhook_server: 'https://fleet.example.com' } });
-    await newActivityWebhook.disableWebhook({ auth, webhookUrl: flowUrl, isRepublish: false, store });
+    await newActivityWebhook.disableWebhook({ auth, webhookUrl: flowUrl, isResubscribe: false, store });
     expect(fleet.state).toEqual({ destinationUrl: registered, enabled: true });
     expect(await store.get(key)).toBeNull();
     expect(await store.get('fleet_activities_webhook_secret')).toBe('old');
@@ -238,7 +238,7 @@ describe('instant trigger on/off wiring', () => {
     const registered = `${flowUrl}?secret=old`;
     const fleet = fakeFleet({ destinationUrl: registered, enabled: true });
     const store = memoryStore({ initial: { [key]: registered, fleet_activities_webhook_secret: 'old', fleet_activities_webhook_server: 'https://fleet.example.com' } });
-    await newActivityWebhook.disableWebhook({ auth, webhookUrl: flowUrl, isRepublish: false, store });
+    await newActivityWebhook.disableWebhook({ auth, webhookUrl: flowUrl, isResubscribe: false, store });
     expect(fleet.state).toEqual({ destinationUrl: '', enabled: false });
     const otherFlow = 'https://ap.example.com/api/v1/webhooks/other-flow';
     await newActivityWebhook.enableWebhook({ auth, webhookUrl: otherFlow, store: memoryStore({ initial: {} }), settleMs: 0 });
@@ -249,7 +249,7 @@ describe('instant trigger on/off wiring', () => {
     const registered = `${flowUrl}?secret=k`;
     const fleet = fakeFleet({ destinationUrl: registered, enabled: true, gitops: true });
     const store = memoryStore({ initial: { [key]: registered, fleet_activities_webhook_secret: 'k' } });
-    await newActivityWebhook.disableWebhook({ auth, webhookUrl: flowUrl, isRepublish: false, store });
+    await newActivityWebhook.disableWebhook({ auth, webhookUrl: flowUrl, isResubscribe: false, store });
     await newActivityWebhook.enableWebhook({ auth, webhookUrl: flowUrl, store });
     expect(fleet.patches).toHaveLength(0);
     expect(await store.get(key)).toBe(registered);
@@ -259,7 +259,7 @@ describe('instant trigger on/off wiring', () => {
     const registered = `${flowUrl}?secret=k`;
     const fleet = fakeFleet({ destinationUrl: registered, enabled: true, gitops: true });
     const store = memoryStore({ initial: { [key]: registered, fleet_activities_webhook_secret: 'k' } });
-    await newActivityWebhook.disableWebhook({ auth, webhookUrl: flowUrl, isRepublish: undefined, store });
+    await newActivityWebhook.disableWebhook({ auth, webhookUrl: flowUrl, isResubscribe: undefined, store });
     expect(store.size()).toBe(2);
     await newActivityWebhook.enableWebhook({ auth, webhookUrl: flowUrl, store });
     expect(fleet.patches).toHaveLength(0);
@@ -270,7 +270,7 @@ describe('instant trigger on/off wiring', () => {
     const registered = `${flowUrl}?secret=old`;
     const fleet = fakeFleet({ destinationUrl: registered, enabled: true, gitops: true });
     const store = memoryStore({ initial: { [key]: registered, fleet_activities_webhook_secret: 'old', fleet_activities_webhook_server: 'https://old-fleet.example.com' } });
-    await newActivityWebhook.disableWebhook({ auth, webhookUrl: flowUrl, isRepublish: false, store });
+    await newActivityWebhook.disableWebhook({ auth, webhookUrl: flowUrl, isResubscribe: false, store });
     fleet.state.destinationUrl = '';
     fleet.state.enabled = false;
     await newActivityWebhook.enableWebhook({ auth, webhookUrl: flowUrl, store }).catch(() => undefined);
@@ -283,7 +283,7 @@ describe('instant trigger on/off wiring', () => {
     const spy = vi.spyOn(httpClient, 'sendRequest');
     const store = memoryStore({ initial: {} });
     const propsValue = { activity_types: [], other_activity_types: undefined, actor: undefined, host: undefined, detail_matches: { policy_id: { id: 1 } } };
-    const base = { ...createMockPollingTriggerContext<typeof newActivityTrigger.props>({ propsValue }), auth: { type: AppConnectionType.CUSTOM_AUTH, props: auth }, store, isRepublish: undefined };
+    const base = { ...createMockPollingTriggerContext<typeof newActivityTrigger.props>({ propsValue }), auth: { type: CredentialType.CUSTOM_AUTH, props: auth }, store, isResubscribe: undefined };
     await expect(newActivityTrigger.onEnable(base)).rejects.toThrow('Detail Matches: the value for "policy_id"');
     await expect(newActivityWebhookTrigger.onEnable({ ...base, webhookUrl: flowUrl, payload: { body: {}, headers: {}, queryParams: {} } })).rejects.toThrow('Detail Matches: the value for "policy_id"');
     expect(spy).not.toHaveBeenCalled();
@@ -294,7 +294,7 @@ describe('instant trigger on/off wiring', () => {
     const registered = `${flowUrl}?secret=old`;
     fakeFleet({ destinationUrl: registered, enabled: true, forbidGet: true });
     const store = memoryStore({ initial: { [key]: registered, fleet_activities_webhook_secret: 'old', fleet_activities_webhook_server: 'https://fleet.example.com' } });
-    await newActivityWebhook.disableWebhook({ auth, webhookUrl: flowUrl, isRepublish: undefined, store });
+    await newActivityWebhook.disableWebhook({ auth, webhookUrl: flowUrl, isResubscribe: undefined, store });
     expect(store.size()).toBe(0);
   });
 
@@ -311,7 +311,7 @@ describe('instant trigger on/off wiring', () => {
     const registered = `${flowUrl}?secret=k`;
     const fleet = fakeFleet({ destinationUrl: registered, enabled: true });
     const store = memoryStore({ initial: { [key]: registered, fleet_activities_webhook_secret: 'k' } });
-    await newActivityWebhook.disableWebhook({ auth, webhookUrl: flowUrl, isRepublish: undefined, store });
+    await newActivityWebhook.disableWebhook({ auth, webhookUrl: flowUrl, isResubscribe: undefined, store });
     expect(fleet.state).toEqual({ destinationUrl: '', enabled: false });
     expect(store.size()).toBe(0);
   });
@@ -387,7 +387,7 @@ describe('instant trigger on/off wiring', () => {
   it('a failed removal is reported and keeps the record, so a later enable reuses the URL', async () => {
     vi.spyOn(httpClient, 'sendRequest').mockRejectedValue({ response: { status: 500, body: { message: 'Fleet is down' } } });
     const store = memoryStore({ initial: { [key]: flowUrl } });
-    await expect(newActivityWebhook.disableWebhook({ auth, webhookUrl: flowUrl, isRepublish: undefined, store })).rejects.toThrow();
+    await expect(newActivityWebhook.disableWebhook({ auth, webhookUrl: flowUrl, isResubscribe: undefined, store })).rejects.toThrow();
     expect(store.size()).toBe(1);
   });
 
@@ -400,7 +400,7 @@ describe('instant trigger on/off wiring', () => {
     const fleet = fakeFleet({});
     const kept = memoryStore({ initial: { [key]: flowUrl } });
     await newActivityWebhook.enableWebhook({ auth, webhookUrl: testUrl, store: kept });
-    await newActivityWebhook.disableWebhook({ auth, webhookUrl: testUrl, isRepublish: undefined, store: kept });
+    await newActivityWebhook.disableWebhook({ auth, webhookUrl: testUrl, isResubscribe: undefined, store: kept });
     expect(kept.size()).toBe(1);
     expect(fleet.patches).toHaveLength(0);
   });

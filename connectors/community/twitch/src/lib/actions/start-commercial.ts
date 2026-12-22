@@ -10,7 +10,7 @@ export const startCommercial = createAction({
   description: 'Run an ad break on your live channel.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Start a commercial (ad break) on the connected account\'s own live Twitch channel. Requires channel:edit:commercial; the channel must be live (Twitch returns 400 otherwise). length is 1 to 180 seconds (Twitch may shorten it). Returns length (actual seconds), message and retry_after (seconds until the next commercial is allowed). Not idempotent: each call runs an ad break.',
     idempotent: false,

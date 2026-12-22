@@ -11,7 +11,7 @@ export default createAction({
   displayName: 'Delete Folder',
   description: 'Deletes a folder.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a folder picked from a dropdown. Fails when the folder no longer exists, so a repeat call is not silent; not idempotent. Needs an API key in the Pastefy connection.',
     idempotent: false,
   },

@@ -15,7 +15,7 @@ export const newLabelTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Label',
   description: 'Triggers when a label is created.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new label is created in the chosen repository (label event with action created; edits and deletions are ignored). Represents a newly added label definition.',
   },

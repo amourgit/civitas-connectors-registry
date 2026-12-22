@@ -11,7 +11,7 @@ export const deleteRecordByIdAi = createAction({
 	displayName: 'Delete Record (by ID)',
 	description: 'Moves one record to the trash by table ID and record ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Moves one SmartSuite record to the solution trash, given the Table ID and Record ID. It can be brought back with Restore Record (by ID). Use Delete Records (Bulk, by ID) for several. Idempotent: deleting a record already in the trash succeeds again, and a record that no longer exists (404) returns alreadyDeleted true.',
 		idempotent: true,
 	},

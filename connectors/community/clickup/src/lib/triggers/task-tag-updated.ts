@@ -18,7 +18,7 @@ export const triggerTaskTagUpdated = createTrigger({
   classification: 'READ',
   displayName: 'Task Tag Updated in Space',
   description: 'Triggered when a tag is added or removed or renamed on a task.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a tag on a ClickUp task changes — a tag is added to the task, removed from it, or renamed. The event represents the updated tag state for that task, useful for reacting to tag-based categorization or status labeling in the selected workspace and space.',
   },

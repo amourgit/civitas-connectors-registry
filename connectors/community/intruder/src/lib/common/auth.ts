@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { makeRequest } from './client';
 import { HttpMethod } from '@civitas/connector-common';
 
-export const intruderAuth = PieceAuth.SecretText({
+export const intruderAuth = ConnectorAuth.SecretText({
   displayName: 'Intruder API Key',
   description: 'API Key for Intruder. Get it from your Intruder account.',
   required: true,

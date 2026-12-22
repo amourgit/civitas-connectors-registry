@@ -11,7 +11,7 @@ export const deleteShortenedUrlAction = createAction({
     displayName: 'Delete Shortened Url',
     description: 'Permanently remove a short link so it stops redirecting.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Permanently delete a shortened URL, identified by its identifier, from the connected 0CodeKit account. The short link stops redirecting and cannot be recovered. Only links created with this account can be deleted. Fails if the link no longer exists.',
         idempotent: false,

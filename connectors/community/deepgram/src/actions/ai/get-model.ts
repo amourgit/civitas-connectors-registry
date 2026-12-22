@@ -10,7 +10,7 @@ export const getModelAction = createAction({
   displayName: 'Get Model',
   description: 'Gets one Deepgram model build by its UUID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Deepgram speech-to-text model or text-to-speech voice build by its UUID: canonical name, architecture, languages, version, batch/streaming support and voice traits. Get the UUID from deepgram_list_models with One Row per Build on; a canonical name such as nova-3-general is not accepted. Empty project ID reads the public catalog. Read-only.',
     idempotent: true,

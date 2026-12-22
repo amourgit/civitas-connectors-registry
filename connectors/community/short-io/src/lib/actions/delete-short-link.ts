@@ -11,7 +11,7 @@ export const deleteShortLinkAction = createAction({
   displayName: 'Delete Short Link',
   description: 'Permanently delete a short link by its unique link ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a short link identified by its link ID (lnk_…); the short URL stops working and this cannot be undone. Not idempotent: a repeat call fails with a not-found error once the link is gone (Delete Short Link (AI) reports alreadyDeleted instead).',
     idempotent: false,

@@ -12,7 +12,7 @@ export const createCrmContactAction = createAction({
   displayName: 'Create a CRM Contact',
   description: 'Add a new contact to your WhatsScale CRM',
   audience: 'both',
-  aiMetadata: { description: 'Create a new WhatsScale CRM contact from a phone number (with country code), optionally setting a name and a list of tags. Not idempotent: calling it again may produce a duplicate contact, so look the phone up first with Find a CRM Contact by Phone if you need to avoid duplicates.', idempotent: false },
+  usageHints: { description: 'Create a new WhatsScale CRM contact from a phone number (with country code), optionally setting a name and a list of tags. Not idempotent: calling it again may produce a duplicate contact, so look the phone up first with Find a CRM Contact by Phone if you need to avoid duplicates.', idempotent: false },
   outputSchema: crmContactOutputSchema,
   props: {
     phone: Property.ShortText({

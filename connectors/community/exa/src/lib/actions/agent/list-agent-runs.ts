@@ -11,7 +11,7 @@ export const listAgentRunsAction = createAction({
   displayName: 'List Agent Runs',
   description: 'Lists your team\'s Exa Agent runs, newest first, one page at a time.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the team\'s Exa Agent runs newest first, returning id, status, query, effort and cost per run plus has_more and next_cursor for paging. Use to find an earlier run id when it was not kept; to read one run\'s full result use exa_get_agent_run. Returns one page only, so pass next_cursor as Cursor to continue. Read-only and idempotent.',
     idempotent: true,

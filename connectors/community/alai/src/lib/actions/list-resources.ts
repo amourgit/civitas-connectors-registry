@@ -23,7 +23,7 @@ export const listPresentations = createAction({
   description: 'List your presentations, newest first, optionally filtered by title.',
   audience: 'both',
   outputSchema: alaiOutputSchemas.listPresentations,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Alai presentations of the connected user, newest first, as id and title. Optional titleContains filters case-insensitively; limit caps the result (default 100) and total/truncated say how many matched. Use it to find a presentation ID. Read-only and idempotent.',
     idempotent: true,
@@ -65,7 +65,7 @@ export const listThemes = createAction({
   description: 'List the themes you can use when generating a presentation.',
   audience: 'both',
   outputSchema: alaiOutputSchemas.listThemes,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Alai themes available to the connected user (id and name). Pass a theme id as themeId to Generate Presentation. Read-only and idempotent.',
     idempotent: true,
@@ -86,7 +86,7 @@ export const listVibes = createAction({
   description: 'List the vibes (visual styles) you can use when generating a presentation.',
   audience: 'both',
   outputSchema: alaiOutputSchemas.listVibes,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Alai vibes (visual style presets) available to the connected user (id, name, source). Pass a vibe id as vibeId to Generate Presentation. Read-only and idempotent.',
     idempotent: true,

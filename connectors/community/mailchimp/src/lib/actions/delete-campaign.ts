@@ -12,7 +12,7 @@ export const deleteCampaign = createAction({
   displayName: 'Delete Campaign',
   description: 'Delete a campaign. Sent campaigns cannot be deleted.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Deletes a campaign (campaign_id) that has not been sent; it cannot be undone. Not idempotent: a second call fails because the campaign no longer exists.',
     idempotent: false,
   },

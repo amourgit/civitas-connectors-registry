@@ -12,7 +12,7 @@ export const canvaGetDesignAi = createAction({
   audience: 'ai',
   classification: 'READ',
   outputSchema: canvaOutputSchemas.aiDesign,
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns metadata for one Canva design: title, owner, temporary edit/view links (valid 30 days), page count and thumbnail. Needs the design ID; use canva_list_designs to find it. Fails with 404 when the design does not exist or is not shared with the user.',
     idempotent: true,

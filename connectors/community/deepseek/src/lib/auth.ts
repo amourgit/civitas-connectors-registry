@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import OpenAI from 'openai';
 import { baseUrl, unauthorizedMessage } from './common/common';
 
-export const deepseekAuth = PieceAuth.SecretText({
+export const deepseekAuth = ConnectorAuth.SecretText({
       description: `To get your API key:
 1. Sign in at [platform.deepseek.com/api_keys](https://platform.deepseek.com/api_keys).
 2. Click **Create new API key**, name it, and copy the key (it starts with \`sk-\`).`,

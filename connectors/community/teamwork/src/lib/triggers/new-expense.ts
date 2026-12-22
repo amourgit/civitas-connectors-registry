@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy, Property, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, Property, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { teamworkAuth } from '../common/auth';
 import { teamworkRequest } from '../common/client';
 import { HttpMethod } from '@civitas/connector-common';
@@ -8,7 +8,7 @@ export const newExpense = createTrigger({
 	classification: 'READ',
 	displayName: 'New Expense',
 	description: 'Fires when a new expense entry is added.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when an expense entry is added in Teamwork (EXPENSE.CREATED webhook), optionally filtered to a single project. Each event represents one newly logged expense.',
 	},
 	auth: teamworkAuth,

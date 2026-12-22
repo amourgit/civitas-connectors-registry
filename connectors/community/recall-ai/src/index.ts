@@ -1,17 +1,16 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { recallAiAuth } from './lib/common/auth';
 import { createBot } from './lib/actions/create-bot';
 import { retrieveBot } from './lib/actions/retrieve-bot';
 import { sendChatMessage } from './lib/actions/send-chat-message';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const recallAi = createPiece({
+export const recallAi = createConnector({
   displayName: 'Recall.ai',
   auth: recallAiAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/recall-ai.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['sanket-a11y'],
   actions: [
     createBot,

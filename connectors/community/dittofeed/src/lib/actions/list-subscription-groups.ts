@@ -20,7 +20,7 @@ export const listSubscriptionGroupsAction = createAction({
   description: 'List the subscription groups in your Dittofeed workspace. Needs an Admin API Key.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: { description: 'Lists the Dittofeed subscription groups with id, name, channel (Email, Sms, MobilePush, Webhook) and type (OptIn or OptOut). Use to find a subscription group id before changing a user\'s subscription. Read-only and idempotent. Requires the Admin API Key on the connection. Returns at most 500 groups.', idempotent: true },
+  usageHints: { description: 'Lists the Dittofeed subscription groups with id, name, channel (Email, Sms, MobilePush, Webhook) and type (OptIn or OptOut). Use to find a subscription group id before changing a user\'s subscription. Read-only and idempotent. Requires the Admin API Key on the connection. Returns at most 500 groups.', idempotent: true },
   props: {},
   outputSchema: {
     fields: [

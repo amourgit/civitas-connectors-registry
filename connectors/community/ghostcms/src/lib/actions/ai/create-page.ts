@@ -12,7 +12,7 @@ export const ghostCreatePage = createAction({
   displayName: 'Create Page',
   description: 'Create a static page as a draft, published or scheduled.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a static page (such as About or Contact, not a blog post) from a title and optional HTML. It is saved as a draft unless Status says otherwise; pages are never emailed. Each call creates a new page.',
     idempotent: false,

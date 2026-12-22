@@ -12,7 +12,7 @@ export const getHistoryItem = createAction({
   description: 'Get one generated audio item',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the metadata of one generated audio item: text, voice, model, character count, state and settings. The history_item_id comes from List History Items.',
     idempotent: true,
   },

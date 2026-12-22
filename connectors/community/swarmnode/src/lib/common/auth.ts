@@ -1,8 +1,8 @@
-import { PieceAuth } from "@civitas/connector-sdk";
+import { ConnectorAuth } from "@civitas/connector-sdk";
 import {AuthenticationType, httpClient, HttpMethod} from "@civitas/connector-common";
 import { BASE_URL } from "./constants";
 
-export const swarmnodeAuth = PieceAuth.SecretText({
+export const swarmnodeAuth = ConnectorAuth.SecretText({
     displayName:'API Key',
     required:true,
     description:`You can obtain your API key from [Settings](https://app.swarmnode.ai/settings/api-keys/).`,

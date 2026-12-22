@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { fleetCustomApiCall } from './lib/actions/custom-api-call';
 import { getHostAction } from './lib/actions/get-host';
 import { getScriptResultAction } from './lib/actions/get-script-result';
@@ -16,12 +16,11 @@ import { newActivityTrigger } from './lib/triggers/new-activity';
 import { newActivityWebhookTrigger } from './lib/triggers/new-activity-webhook';
 import { policyFailingHostTrigger } from './lib/triggers/policy-failed';
 
-export const fleet = createPiece({
+export const fleet = createConnector({
   displayName: 'Fleet',
   description: 'Open-source device management (fleetdm.com) for macOS, Windows, Linux and mobile devices.',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/fleet.png',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   auth: fleetAuth,
   authors: ['OdaiAhmed99'],
   actions: [

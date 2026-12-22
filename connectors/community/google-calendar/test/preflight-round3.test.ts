@@ -1,7 +1,7 @@
 /// <reference types="vitest/globals" />
 
 import { HttpError, HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 const importMock = vi.fn();
 
@@ -25,7 +25,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const auth = Reflect.apply(() => ({ type: AppConnectionType.OAUTH2, access_token: 'token-123', data: {} }), undefined, []);
+const auth = Reflect.apply(() => ({ type: CredentialType.OAUTH2, access_token: 'token-123', data: {} }), undefined, []);
 const importBase = {
   calendar_id: 'primary',
   ical_uid: 'abc@google.com',
@@ -142,5 +142,5 @@ function context(propsValue: Record<string, unknown>) {
 }
 
 function fakeContext(propsValue: Record<string, unknown>) {
-  return { auth: { type: AppConnectionType.OAUTH2, access_token: 'token-123', data: {} }, propsValue, store: {}, files: {} };
+  return { auth: { type: CredentialType.OAUTH2, access_token: 'token-123', data: {} }, propsValue, store: {}, files: {} };
 }

@@ -14,7 +14,7 @@ export const raindropDeleteCollectionsAction = createAction({
   description: 'Deletes several collections at once.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes several collections in one call; their bookmarks move to Trash. Nested collections are not removed with their parent here, so list their IDs too (from List Child Collections). Use Delete Collection for a single collection with all its descendants.',
     idempotent: false,

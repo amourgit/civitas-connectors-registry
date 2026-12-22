@@ -10,7 +10,7 @@ export const findContactAction = createAction({
   displayName: 'Find Contact',
   description: 'Searches for customer or vendor contacts in Sage Accounting by name or reference.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Sage Accounting contacts (customers and vendors) by name or reference (partial match). Returns zero or more matches. Read-only, safe to retry.',
     idempotent: true,

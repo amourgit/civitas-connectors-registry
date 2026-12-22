@@ -11,7 +11,7 @@ export const createImageFromJsonAction = createAction({
   displayName: 'Create Image from JSON',
   description: 'Render an image from a template ID and layer changes as JSON.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Render an image from a Bannerbear template ID and a JSON array of layer modifications. Call Get Template first to learn the layer names. Each call starts a new render and uses a credit, so retries create duplicates.',
     idempotent: false,

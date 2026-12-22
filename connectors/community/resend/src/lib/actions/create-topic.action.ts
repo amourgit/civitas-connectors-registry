@@ -12,7 +12,7 @@ export const createTopic = createAction({
   outputSchema: createTopicOutputSchema,
   description: 'Create a new topic to segment audience preferences',
   audience: 'ai',
-  aiMetadata: { description: 'Creates a new topic (an opt-in/opt-out subscription category shown on the unsubscribe page) and returns its ID. The default subscription state is permanent once set. Not idempotent — each call creates a new topic even if the name matches an existing one.', idempotent: false },
+  usageHints: { description: 'Creates a new topic (an opt-in/opt-out subscription category shown on the unsubscribe page) and returns its ID. The default subscription state is permanent once set. Not idempotent — each call creates a new topic even if the name matches an existing one.', idempotent: false },
   props: {
     name: Property.ShortText({
       displayName: 'Name',

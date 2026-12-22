@@ -12,7 +12,7 @@ export const listKbDocuments = createAction({
   description: 'List knowledge base documents',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists knowledge base documents and folders with their ids, names and types. Search by name and page with next_cursor. Use to find a documentation_id.',
     idempotent: true,
   },

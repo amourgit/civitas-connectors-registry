@@ -1,7 +1,7 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const moonclerkAuth = PieceAuth.SecretText({
+export const moonclerkAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description:
     'Your Moonclerk API Key. You can find it in your Moonclerk account settings. (https://app.moonclerk.com/settings/api-key)',

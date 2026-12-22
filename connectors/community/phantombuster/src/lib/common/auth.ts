@@ -1,7 +1,7 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { makeRequest } from './client';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 const authHelpDescription = `
 1. Login to your Pushbullet Dashboard.
@@ -10,14 +10,14 @@ const authHelpDescription = `
 4. Copy the API Key to the clipboard and paste it.
 `;
 
-export const phantombusterAuth = PieceAuth.SecretText({
+export const phantombusterAuth = ConnectorAuth.SecretText({
   displayName: 'API Token',
   description: authHelpDescription,
   required: true,
   validate: async (auth) => {
     try {
       await makeRequest(
-        { secret_text: auth.auth, type: AppConnectionType.SECRET_TEXT },
+        { secret_text: auth.auth, type: CredentialType.SECRET_TEXT },
         HttpMethod.GET,
         '/agents/fetch-all'
       );

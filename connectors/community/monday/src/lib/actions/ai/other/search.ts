@@ -11,7 +11,7 @@ export const searchAction = createAction({
   displayName: 'Search',
   description: 'Searches items, boards, docs or workspaces across the account by keyword.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search the whole monday.com account by free-text query (keyword plus semantic matching) for items, boards, docs or workspaces and get back IDs, names and URLs ranked by relevance (max 20). Use when you know roughly what something is called but not its ID; to filter items on a known board by exact column values use Search Items by Column Values. Read-only and safe to retry.',
     idempotent: true,

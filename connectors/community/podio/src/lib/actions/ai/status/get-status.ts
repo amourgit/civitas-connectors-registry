@@ -12,7 +12,7 @@ export const getStatusAction = createAction({
   description: 'Gets one status message by its id.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Podio status message with its text, author, comments, tasks, files, likes and poll. The status id comes from Create Status or a stream action such as Get Space Stream.',
     idempotent: true,

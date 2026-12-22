@@ -12,7 +12,7 @@ export const searchKnowledgeArticles = createAction({
 	displayName: 'Search Knowledge Articles',
 	description: 'Search published Salesforce Knowledge articles by keyword.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches published Salesforce Knowledge articles by keyword in one language and returns titles, summaries and ids. Use it to answer support questions from the knowledge base; the id is the KnowledgeArticle id, not an article version id. Requires Knowledge enabled and a Knowledge User license on the connected user; page size defaults to 20, max 100. Read-only; safe to retry.',
 		idempotent: true,

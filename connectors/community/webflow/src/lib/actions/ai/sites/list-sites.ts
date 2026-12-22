@@ -12,7 +12,7 @@ export const listSitesAiAction = createAction({
 	description: 'Lists the Webflow sites this connection can access.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every Webflow site this connection can access, with each site\'s id, name, domains and locales. Start here to get the site id other actions need.',
 		idempotent: true,

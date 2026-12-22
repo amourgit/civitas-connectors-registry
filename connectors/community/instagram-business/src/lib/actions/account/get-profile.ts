@@ -12,7 +12,7 @@ export const getProfile = createAction({
   displayName: 'Get Profile',
   description: 'Read the profile of the connected Instagram professional account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the profile of one Instagram professional account: username, name, biography, website, profile picture, follower count, follows count and total media count. Use it to identify the connected account or to check follower numbers. Read-only and idempotent.',
     idempotent: true,

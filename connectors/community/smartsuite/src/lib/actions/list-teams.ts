@@ -11,7 +11,7 @@ export const listTeams = createAction({
 	displayName: 'List Teams',
 	description: 'Lists the teams in your SmartSuite workspace.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns one page of SmartSuite teams with team ID, name, owner IDs and member IDs. Page with offset. Read-only and idempotent.',
 		idempotent: true,
 	},

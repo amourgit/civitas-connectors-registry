@@ -18,7 +18,7 @@ export const updateBoard = createAction({
   description: 'Rename or redescribe a Trello board.',
   audience: 'ai',
   outputSchema: updateBoardActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates the name and/or description of a Trello board identified by board_id. Obtain board_id from List Boards. Only provided fields change; setting the same values again converges to the same board, so it is idempotent.',
     idempotent: true,

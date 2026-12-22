@@ -11,7 +11,7 @@ export const getSiteSettingsAction = createAction({
   displayName: 'Get Site Settings',
   description: 'Gets the site title, tagline, URL, timezone, date format and reading settings.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the WordPress site settings: title, tagline, URL, admin email, timezone, date and time formats, default category and post format, and front-page setup. Use it to learn the site timezone before scheduling a post, or the default category ID. Needs an Administrator connection. Read-only and safe to retry.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const listExpensesAction = createAction({
 	description: 'Lists the expenses of an organization.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists expenses with expense_id, date, category, amount, customer and status, one page at a time. Filter by status, date range or search text. Use it to find the expense IDs other actions need.',
 		idempotent: true,

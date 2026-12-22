@@ -14,7 +14,7 @@ export const updateObjectAction = createAction({
     displayName: 'Update Object',
     description: 'Change fields on a user, device, group or application. Fields you leave empty keep their current value.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Updates the given fields of one JumpCloud user, system (device), user group, device group or SSO application by ID and returns the updated object. Only provided fields change; to lock or unlock a user use Lock User / Unlock User. Safe to retry with the same values.',
         idempotent: true,

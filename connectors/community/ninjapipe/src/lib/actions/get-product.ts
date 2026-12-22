@@ -11,7 +11,7 @@ export const getProduct = createAction({
   displayName: 'Get Product',
   description: 'Gets one product by ID.',
   audience: 'both',
-  aiMetadata: { description: 'Fetch a single NinjaPipe product by ID. Read-only.', idempotent: true },
+  usageHints: { description: 'Fetch a single NinjaPipe product by ID. Read-only.', idempotent: true },
   outputSchema: ninjapipeSchemas.product,
   props: {
     productId: ninjapipeProps.productRequired(),

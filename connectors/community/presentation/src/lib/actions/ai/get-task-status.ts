@@ -12,7 +12,7 @@ export const getTaskStatus = createAction({
   description: 'Check the status of an asynchronous Presenton task.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the current status of a Presenton async task once, returning status, message, error and result data when completed. Use the id returned by presentation_generate_presentation when it did not finish within its wait window.',
     idempotent: true,

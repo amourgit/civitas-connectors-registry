@@ -10,7 +10,7 @@ export const newLeadTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Lead',
   description: 'Fires when a new lead is created.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each lead created in the connected Hunter account, emitting the lead record (oldest first). Polls the leads list and pages back to the last lead it saw, emitting the oldest 1000 new leads per poll and the rest on the next polls, so bulk imports are not lost.',
   },
@@ -43,10 +43,10 @@ export const newLeadTrigger = createTrigger({
     created_at: '2026-10-26 10:00:00 UTC',
   },
   async onEnable(context) {
-    if (context.isRepublish && typeof (await context.store.get(LAST_LEAD_ID_KEY)) === 'number') {
+    if (context.isResubscribe && typeof (await context.store.get(LAST_LEAD_ID_KEY)) === 'number') {
       return;
     }
-    const legacyLastPoll = context.isRepublish ? await context.store.get<number>(LEGACY_LAST_POLL_KEY) : null;
+    const legacyLastPoll = context.isResubscribe ? await context.store.get<number>(LEGACY_LAST_POLL_KEY) : null;
     if (typeof legacyLastPoll === 'number') {
       const cursor = await cursorFromLegacyCheckpoint({ apiKey: apiKeyOf(context.auth), lastPollMs: legacyLastPoll });
       await context.store.put(LAST_LEAD_ID_KEY, cursor);

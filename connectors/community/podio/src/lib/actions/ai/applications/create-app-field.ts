@@ -14,7 +14,7 @@ export const createAppFieldAction = createAction({
   description: 'Adds a new field to an app.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one field to a Podio app and returns its field_id; the type cannot be changed later, only the configuration through Update App Field. The app id comes from List Apps, List Apps in Space or Get App.',
     idempotent: false,

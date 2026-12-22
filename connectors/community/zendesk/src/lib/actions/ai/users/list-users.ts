@@ -13,7 +13,7 @@ export const zendeskListUsers = createAction({
   description: 'List users, optionally by role.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists users one page at a time, optionally only end users, agents or admins (e.g. role agent to find assignees). Use Search Users to look up a user by email, name or other attribute.',
     idempotent: true,

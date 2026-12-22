@@ -12,7 +12,7 @@ export const listTags = createAction({
   displayName: 'List Tags',
   description: 'List the tags of a Buffer organization.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tags of one Buffer organization, sorted by name, with their Tag IDs. Use the IDs to file posts with Create a Post or Edit a Post, or to filter List Posts, List Ideas and Get Post Metrics. Returns one page; when hasNextPage is true, call again with nextCursor. Read-only.',
     idempotent: true,

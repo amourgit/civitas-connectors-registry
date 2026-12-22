@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -31,7 +31,7 @@ function toEpochMs(value: unknown): number {
 }
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof snowflakeAuth>,
+  CredentialValueForAuthProperty<typeof snowflakeAuth>,
   NewViewProps
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -69,7 +69,7 @@ export const newViewTrigger = createTrigger({
   description: 'Fires when a view is created in the selected schema.',
   classification: 'READ',
   outputSchema: newViewOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       "Fires when a new view is created in the selected Snowflake database and schema, detected by polling and comparing each view's creation time against the last-seen watermark. Each newly created view produces one event with its name, owner, definition text, and metadata.",
   },

@@ -11,7 +11,7 @@ export const aiRemoveAttendee = createAction({
   description:
     'Remove one attendee (by email) from an existing Google Calendar event, preserving the rest of the guest list.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Remove a single attendee, matched by email, from an existing event by fetching the current attendee list, dropping that one guest, and patching the event. Use this to uninvite one person without disturbing the other guests; to add guests use the add-attendees action instead. Resolve calendarId via google_calendar_list_calendars and eventId via google_calendar_list_events / google_calendar_search_events_all_calendars. Not idempotent (notifications may fire), though re-removing an already-absent attendee is a no-op on state. It uses optimistic concurrency (If-Match on the event revision), so a simultaneous edit by someone else fails with a retry-able conflict instead of silently clobbering their change.',
     idempotent: false,

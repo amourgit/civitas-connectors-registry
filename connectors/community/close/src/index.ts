@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { createLead } from './lib/actions/create-lead';
 import { findLead } from './lib/actions/find-lead';
@@ -51,11 +51,10 @@ import { updateOpportunity } from './lib/actions/ai/update-opportunity';
 import { updateTask } from './lib/actions/ai/update-task';
 import { closeAuth } from './lib/auth';
 
-export const close = createPiece({
+export const close = createConnector({
   displayName: 'Close',
   description: 'Sales automation and CRM integration for Close',
   auth: closeAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/close.png',
   authors: ['Ani-4x', 'kishanprmr', 'OdaiAhmed99'],
   actions: [

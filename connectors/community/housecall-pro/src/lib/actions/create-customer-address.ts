@@ -9,7 +9,7 @@ export const createCustomerAddress = createAction({
   displayName: "Create an Address on a Customer",
   description: "Creates an address on a customer.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Add a new address to an existing Housecall Pro customer. Not idempotent: each call creates another address on the customer, so repeating can produce duplicates. Street, city, state, zip, and country are required.",
     idempotent: false,
   },

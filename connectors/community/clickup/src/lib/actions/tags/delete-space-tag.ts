@@ -13,7 +13,7 @@ export const clickupDeleteSpaceTag = createAction({
   classification: 'DESTRUCTIVE',
   description: 'Delete a tag from a ClickUp space',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete a tag from a ClickUp space by name, which also removes it from every task it was applied to in that space. To merely detach a tag from a single task without deleting it, use Remove Tag From Task instead. This is destructive across the space; confirm the name (via List Space Tags) before calling.',
     idempotent: false,

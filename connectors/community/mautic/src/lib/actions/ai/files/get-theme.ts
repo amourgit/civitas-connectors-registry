@@ -13,7 +13,7 @@ export const mauticGetThemeAction = createAction({
 	description: 'Downloads a Mautic theme as a zip file.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Downloads an installed theme as a zip file and returns the file. Theme names come from List Themes.',
 		idempotent: true,

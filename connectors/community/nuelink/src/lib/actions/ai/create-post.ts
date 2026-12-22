@@ -12,7 +12,7 @@ export const aiCreatePost = createAction({
   displayName: 'Create Post',
   description: 'Creates a post (caption, poll or both) in a Nuelink collection as a draft, in the queue, scheduled or published now.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a post in a collection; it goes to every channel of that collection (check them with nuelink_list_collections). publishMode defaults to DRAFT; use IMMEDIATE only when the user explicitly asks to post now, and QUEUE or SCHEDULE only on explicit intent to publish. scheduledAt must be ISO-8601 with an offset (e.g. 2026-10-12T09:00:00+03:00), at least 10 minutes ahead; it is converted to the brand timezone from nuelink_list_brands. Needs a caption, a poll, or both; polls cannot be edited later and only reach LinkedIn, X, Telegram, Threads, Mastodon and Bluesky. Each call creates a new post: after a timeout, check nuelink_list_brand_posts before retrying.',
     idempotent: false,

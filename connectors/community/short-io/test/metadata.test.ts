@@ -21,13 +21,12 @@ describe('piece metadata', () => {
     expect(nonCustom).toHaveLength(34);
     expect(byName['custom_api_call']).toBeDefined();
     expect(Object.keys(shortIo.triggers())).toEqual(['new_link_created']);
-    expect(shortIo.minimumSupportedRelease).toBe('0.88.2');
   });
-  test.each(nonCustom.map((action) => [action.name, action]))('%s has audience, classification, aiMetadata and outputSchema', (_name, action) => {
+  test.each(nonCustom.map((action) => [action.name, action]))('%s has audience, classification, usageHints and outputSchema', (_name, action) => {
     expect(['both', 'ai', 'human']).toContain(action.audience);
     expect(['READ', 'SEARCH', 'WRITE', 'DESTRUCTIVE']).toContain(action.classification);
-    expect(action.aiMetadata?.description?.length ?? 0).toBeGreaterThan(60);
-    expect(typeof action.aiMetadata?.idempotent).toBe('boolean');
+    expect(action.usageHints?.description?.length ?? 0).toBeGreaterThan(60);
+    expect(typeof action.usageHints?.idempotent).toBe('boolean');
     expect(action.outputSchema?.fields.length).toBeGreaterThan(0);
   });
   test('8 dropdown actions are human, 7 AI twins are ai, 19 are both', () => {
@@ -42,11 +41,11 @@ describe('piece metadata', () => {
     }
   });
   test('non-idempotent actions are the creating ones', () => {
-    expect(nonCustom.filter((action) => action.aiMetadata?.idempotent === false).map((action) => action.name).sort()).toEqual(
+    expect(nonCustom.filter((action) => action.usageHints?.idempotent === false).map((action) => action.name).sort()).toEqual(
       ['create-country-targeting-rule', 'create-short-link', 'create_folder', 'create_link', 'create_links_bulk', 'delete-short-link', 'duplicate_link', 'set_country_rule'].sort(),
     );
   });
-  test('trigger has aiMetadata, outputSchema and no password in sample data', () => {
+  test('trigger has usageHints, outputSchema and no password in sample data', () => {
     const trigger = shortIo.triggers()['new_link_created'];
     expect(trigger.outputSchema?.fields.length).toBeGreaterThan(0);
     expect(trigger.sampleData).not.toHaveProperty('password');

@@ -1,15 +1,15 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import {
   createCustomApiCallAction,
   HttpMethod,
 } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { BASE_URL, makeRequest } from './lib/common';
 import { runWorkflow } from './lib/actions/run-workflow';
 import { runWorkflowAsync } from './lib/actions/run-workflow-async';
 import { getExecution } from './lib/actions/get-execution';
 
-export const airOpsAuth = PieceAuth.SecretText({
+export const airOpsAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description:
     'Your API key can be found in the **Workspace Settings** section of your AirOps account.',
@@ -29,13 +29,12 @@ export const airOpsAuth = PieceAuth.SecretText({
   },
 });
 
-export const airOps = createPiece({
+export const airOps = createConnector({
   displayName: 'AirOps',
   description: 'Build and deploy AI-powered workflows and agents.',
   auth: airOpsAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/air-ops.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['onyedikachi-david'],
   actions: [
     runWorkflow,

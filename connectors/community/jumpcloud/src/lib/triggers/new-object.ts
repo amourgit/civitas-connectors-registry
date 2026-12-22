@@ -11,7 +11,7 @@ export const newObjectTrigger = createTrigger({
     classification: 'READ',
     displayName: 'New Object',
     description: 'Triggers when a new user, device, group or application appears in JumpCloud.',
-    aiMetadata: {
+    usageHints: {
         description:
             'Fires once per new JumpCloud object of the selected type (user, system/device, user group, device group or SSO application), checked every few minutes. Each run carries one object with its fields and object_type.',
     },
@@ -52,7 +52,7 @@ export const newObjectTrigger = createTrigger({
     async onEnable(context) {
         const type = jumpcloudObjects.parseType(context.propsValue.objectType);
         const existing = await context.store.get<Checkpoint>(CHECKPOINT_KEY);
-        if (context.isRepublish === true && existing !== null && existing.type === type) {
+        if (context.isResubscribe === true && existing !== null && existing.type === type) {
             return;
         }
         await context.store.put(CHECKPOINT_KEY, await initialCheckpoint({ auth: context.auth.props, type }));

@@ -11,7 +11,7 @@ export const addTagsAction = createAction({
     displayName: 'Add Tags to Alert',
     description: 'Add one or more tags to an alert.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Adds tags to a JSM Operations alert by ID or alias, keeping its existing tags. Use Remove Tags from Alert to take tags off. Needs an Atlassian account connection. Adding a tag that is already there has no effect, so it is safe to retry.',
         idempotent: true,

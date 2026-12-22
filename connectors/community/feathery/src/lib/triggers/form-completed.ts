@@ -2,7 +2,7 @@ import {
   createTrigger,
   Property,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -14,7 +14,7 @@ import dayjs from 'dayjs';
 import { featheryAuth } from '../common/auth';
 import { featheryCommon } from '../common/client';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof featheryAuth>, { form_id: string }> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof featheryAuth>, { form_id: string }> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ auth, propsValue, lastFetchEpochMS }) => {
     const { form_id } = propsValue;
@@ -62,7 +62,7 @@ export const formCompletedTrigger = createTrigger({
   name: 'form_completed',
   displayName: 'Form Completed',
   description: 'Triggers when a form is completed by an end user.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an end user fully completes the selected Feathery form (only completed submissions, unlike the new-submission trigger which also includes partial ones). Each event represents one completed submission with its field values and user ID.',
   },
   props: {

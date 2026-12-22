@@ -13,7 +13,7 @@ export const getRepoSize = createAction({
   displayName: 'Get Repo Size',
   description: 'Get the total size in bytes of a repository, or of one folder in it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the total size in bytes of every file under a path of a Hub repository at a revision (the whole repository when the path is empty), counting LFS files at their real size. Use it to judge download cost before fetching a model; for per-file sizes use List Repo Files or Get File/Folder Info. Read-only and safe to retry.',
     idempotent: true,

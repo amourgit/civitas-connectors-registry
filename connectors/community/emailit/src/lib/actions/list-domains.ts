@@ -13,7 +13,7 @@ export const listDomainsAction = createAction({
   description: 'List the sending domains of the workspace with their verification status.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Emailit workspace\'s sending domains (id, name, verification_status and per-record SPF/DKIM/return-path status), one page at a time {items, count, page, hasMore}. Use it to find a verified domain to send from. Read-only; needs a Full Access key.',
     idempotent: true,

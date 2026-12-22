@@ -12,7 +12,7 @@ const discoverBrandsByAds = createAction({
   displayName: 'Discover Brands by Ads',
   description: 'Find brands whose ads match filters such as niche, format or platform.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Discovers brands by the characteristics of their ads, e.g. brands running live video ads on TikTok in the beauty niche. At least one filter is required (running-day filters are not supported by this endpoint). Costs 1 credit per call regardless of how many brands come back (limit default 10, max 100 here).',
     idempotent: true,
   },

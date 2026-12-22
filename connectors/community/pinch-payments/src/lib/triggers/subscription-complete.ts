@@ -8,7 +8,7 @@ export const subscriptionCompleteTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Subscription Complete',
   description: 'Triggers when a subscription is run to completion',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a recurring subscription reaches the end of its term and runs to completion in Pinch Payments (all scheduled payments done), as distinct from being cancelled early. Use to react when a finite billing plan finishes.',
   },
   type: TriggerStrategy.WEBHOOK,

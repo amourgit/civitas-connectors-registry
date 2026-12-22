@@ -13,7 +13,7 @@ export const newUnsubscriberFromGroupTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Unsubscriber from Group',
   description: 'Fires when a subscriber leaves a specific group',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a subscriber is removed from or unsubscribes from one specific group/list (identified by group ID) in the connected Sender account, representing that contact leaving the monitored group.',
   },
   type: TriggerStrategy.WEBHOOK,

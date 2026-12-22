@@ -1,5 +1,5 @@
 import { HttpMethod, httpClient, HttpMessageBody, QueryParams } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { greipAuth } from './auth';
 
 const BASE_URL = 'https://greipapi.com';
@@ -9,7 +9,7 @@ export type GreipApiCallParams = {
   path: string;
   queryParams?: Record<string, string | number | string[] | undefined>;
   body?: any;
-  auth: AppConnectionValueForAuthProperty<typeof greipAuth>;
+  auth: CredentialValueForAuthProperty<typeof greipAuth>;
 };
 
 export async function greipApiCall<T extends HttpMessageBody>({

@@ -13,7 +13,7 @@ export const pineconeDeleteIndexAction = createAction({
 	description: 'Permanently deletes an index and all of its data.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes an index and every record in it; this cannot be undone. Fails while deletion protection is enabled (turn it off with Configure Index first).',
 		idempotent: false,

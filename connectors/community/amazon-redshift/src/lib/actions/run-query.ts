@@ -11,7 +11,7 @@ export const runQuery = createAction({
   description: 'Runs one SQL statement.',
   audience: 'both',
   outputSchema: runQueryOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Runs a single SQL statement against Amazon Redshift and returns its rows and row count. Use it when no specific action fits: joins, aggregates, ranges, DDL. Always pass dynamic values in Arguments and reference them as $1, $2; never put them in the SQL text. Not idempotent: the statement may change data.',
     idempotent: false,
   },

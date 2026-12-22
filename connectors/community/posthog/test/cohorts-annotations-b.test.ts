@@ -24,7 +24,7 @@ describe('metadata', () => {
   it.each([getCohort, createCohort, addPersonsToStaticCohort, getAnnotation, updateAnnotation])('$name is ai with schema', (a) => {
     expect(a.audience).toBe('ai');
     expect(a.outputSchema).toBeDefined();
-    expect(a.aiMetadata?.description).toBeTruthy();
+    expect(a.usageHints?.description).toBeTruthy();
   });
 });
 

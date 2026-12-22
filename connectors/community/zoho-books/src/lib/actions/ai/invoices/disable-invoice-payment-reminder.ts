@@ -15,7 +15,7 @@ export const disableInvoicePaymentReminderAction = createAction({
   description: 'Turns off automated payment reminders for an invoice in Zoho Books.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Stops automated payment reminders for one invoice. Enable Invoice Payment Reminder turns them back on.',
     idempotent: true,

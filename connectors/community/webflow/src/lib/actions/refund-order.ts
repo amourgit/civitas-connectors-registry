@@ -13,7 +13,7 @@ export const refundOrderAction = createAction({
 	description: "Refunds an order's payment to the customer.",
 	displayName: 'Refund Order',
 	audience: 'both',
-	aiMetadata: { description: 'Issues a refund for an existing Webflow Ecommerce order, identified by site ID and order ID. Use to reverse a customer payment. This moves money and is not idempotent — repeating it risks duplicate refund attempts, so call it once per order.', idempotent: false },
+	usageHints: { description: 'Issues a refund for an existing Webflow Ecommerce order, identified by site ID and order ID. Use to reverse a customer payment. This moves money and is not idempotent — repeating it risks duplicate refund attempts, so call it once per order.', idempotent: false },
 	propertyGroups: [
 		{ key: 'target', display: 'section', label: 'Order to Refund', icon: 'inbox', props: ['site_id', 'order_id'] },
 	],

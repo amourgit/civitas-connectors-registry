@@ -13,7 +13,7 @@ export const getCreditNoteEmailHistoryAction = createAction({
 	description: 'Lists the emails sent for a credit note.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every email sent for a credit note with recipients, subject and send time. Use List Credit Notes to find the ID.',
 		idempotent: true,

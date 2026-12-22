@@ -14,7 +14,7 @@ export const zohoDeskDeleteCallsAction = createAction({
 	description: 'Moves calls to the recycle bin.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Moves one or more calls to the recycle bin. Needs the Desk.calls.ALL scope.',
 		idempotent: true,
 	},

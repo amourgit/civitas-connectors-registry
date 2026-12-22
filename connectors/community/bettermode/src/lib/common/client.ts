@@ -212,7 +212,7 @@ async function getStoredSession({
     expiresAt: sessionExpiry({ token: session.token, ttlMs: STORE_TTL_MS }),
   };
   try {
-    await store.put(key, value, StoreScope.PROJECT);
+    await store.put(key, value, StoreScope.SHARED);
   } catch {
     return { session, fromStore: false };
   }
@@ -222,7 +222,7 @@ async function getStoredSession({
 async function readStoredToken({ store, key }: { store: BettermodeTokenStore; key: string }): Promise<StoredToken | null> {
   let value: unknown;
   try {
-    value = await store.get(key, StoreScope.PROJECT);
+    value = await store.get(key, StoreScope.SHARED);
   } catch {
     return null;
   }
@@ -250,7 +250,7 @@ async function dropSession({ credentials }: { credentials: BettermodeCredentials
     return;
   }
   try {
-    await store.delete(storeKey(credentials), StoreScope.PROJECT);
+    await store.delete(storeKey(credentials), StoreScope.SHARED);
   } catch {
     return;
   }

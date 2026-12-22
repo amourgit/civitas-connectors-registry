@@ -1,15 +1,15 @@
 import {
-  AppConnectionValueForAuthProperty,
-  PieceAuth,
+  CredentialValueForAuthProperty,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { sendJiraRequest } from './lib/common';
 import { HttpError, HttpMethod } from '@civitas/connector-common';
 import * as z from 'zod/mini'
 import { propsValidation } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
-export const jiraCloudAuth = PieceAuth.CustomAuth({
+export const jiraCloudAuth = ConnectorAuth.CustomAuth({
   description: `
 You can generate your API token from:
 ***https://id.atlassian.com/manage-profile/security/api-tokens***
@@ -27,7 +27,7 @@ You can generate your API token from:
       description: 'The email you use to login to Jira',
       required: true,
     }),
-    apiToken: PieceAuth.SecretText({
+    apiToken: ConnectorAuth.SecretText({
       displayName: 'API Token',
       description: 'Your Jira API Token',
       required: true,
@@ -42,7 +42,7 @@ You can generate your API token from:
 
       await sendJiraRequest({
         auth: {
-          type: AppConnectionType.CUSTOM_AUTH,
+          type: CredentialType.CUSTOM_AUTH,
           props: auth,
         },
         method: HttpMethod.GET,
@@ -61,4 +61,4 @@ You can generate your API token from:
   },
 });
 
-export type JiraAuth = AppConnectionValueForAuthProperty<typeof jiraCloudAuth>;
+export type JiraAuth = CredentialValueForAuthProperty<typeof jiraCloudAuth>;

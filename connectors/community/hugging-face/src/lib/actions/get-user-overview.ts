@@ -11,7 +11,7 @@ export const getUserOverview = createAction({
   displayName: 'Get User Profile',
   description: 'Get the public profile of a Hugging Face user.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the public profile of a Hugging Face user: full name, avatar URL, PRO status, organizations, follower counts and how many models, datasets and Spaces they own. Use Get Current User & Token for the connected account itself and Get Organization Profile for an organization. Social handles are not included. Read-only and safe to retry.",
     idempotent: true,

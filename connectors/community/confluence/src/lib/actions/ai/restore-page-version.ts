@@ -13,7 +13,7 @@ export const restorePageVersionAction = createAction({
 	description: 'Restores an earlier version of a page as a new version.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Restores an earlier version of a Confluence page or blog post by publishing its content as a new version; history is kept. Get version numbers from List Page Versions. Not idempotent: each call adds another version.',
 		idempotent: false,

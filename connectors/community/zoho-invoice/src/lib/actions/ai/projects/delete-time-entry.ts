@@ -13,7 +13,7 @@ export const deleteTimeEntryAction = createAction({
 	description: 'Deletes a time entry from Zoho Invoice.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one time entry. Use List Time Entries to find the ID. Cannot be undone.',
 		idempotent: false,

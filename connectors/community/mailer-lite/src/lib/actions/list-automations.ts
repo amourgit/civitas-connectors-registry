@@ -11,7 +11,7 @@ export const listAutomationsAction = createAction({
 	displayName: 'List Automations',
 	description: 'List the automations in the account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List MailerLite automations with their IDs, enabled state and stats. Optionally filter by enabled state, name, or a group ID from list_groups. Page-paginated. Read-only.',
 		idempotent: true,

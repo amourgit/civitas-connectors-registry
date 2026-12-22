@@ -12,7 +12,7 @@ export const youtubeCreatePlaylistAction = createAction({
   displayName: 'Create Playlist',
   description: 'Create a new playlist on the authenticated account channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a playlist on the authenticated YouTube channel via playlists.insert and returns its new playlist ID. Use it before Add Video To Playlist; use Update Playlist to change an existing one instead. Every call creates another playlist, so retries duplicate it.',
     idempotent: false,

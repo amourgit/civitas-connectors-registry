@@ -13,7 +13,7 @@ export const listEmployeesAction = createAction({
 	description: 'Lists the employees of a Zoho Invoice organization.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the employees of an organization with employee_id, name and email, one page at a time. Employees are expense payers, not login users; use List Users for those.',
 		idempotent: true,

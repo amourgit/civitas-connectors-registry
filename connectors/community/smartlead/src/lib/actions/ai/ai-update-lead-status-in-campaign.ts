@@ -10,7 +10,7 @@ export const aiUpdateLeadStatusInCampaignAction = createAction({
   displayName: 'Update Lead Status in Campaign',
   description: 'Pause, resume or unsubscribe a lead in a SmartLead campaign.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes how a SmartLead campaign treats one lead, by numeric campaign_id and lead_id. action is pause (stop sending to this lead for now), resume (continue the sequence) or unsubscribe (permanently stop emailing this lead in this campaign). Idempotent: repeating the same action leaves the lead in the same state.',
     idempotent: true,

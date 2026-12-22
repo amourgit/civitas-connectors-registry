@@ -12,7 +12,7 @@ export const calcomGetMyProfile = createAction({
   description: 'Get the profile of the connected Cal.com user.',
   audience: 'ai',
   outputSchema: profileActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves the authenticated user\'s own profile: id, name, email, username and default timezone. Common prerequisite for actions that need the current user\'s id or timezone.',
     idempotent: true,

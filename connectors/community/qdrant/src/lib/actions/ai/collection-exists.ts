@@ -13,7 +13,7 @@ export const collectionExistsAction = createAction({
 	description: 'Checks whether a collection exists.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Check whether a collection with the given name exists, returning exists true or false instead of failing. Use before Create Collection, which fails on an existing name.',
 		idempotent: true,

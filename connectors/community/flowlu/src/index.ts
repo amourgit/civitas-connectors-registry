@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createContactAction } from './lib/actions/accounts/create-contact';
 import { createOrganizationAction } from './lib/actions/accounts/create-organization';
 import { deleteContactAction } from './lib/actions/accounts/delete-contact';
@@ -42,13 +42,12 @@ import { newOpportunityTrigger } from './lib/triggers/new-opportunity';
 import { newProjectTrigger } from './lib/triggers/new-project';
 import { newTaskTrigger } from './lib/triggers/new-task';
 
-export const flowlu = createPiece({
+export const flowlu = createConnector({
   displayName: 'Flowlu',
   description: 'Business management software',
   auth: flowluAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/flowlu.png',
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   authors: ['kishanprmr', 'abuaboud', 'Talaljaber'],
   actions: [
     createContactAction,

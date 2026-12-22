@@ -15,7 +15,7 @@ export const shopifyAiSetDefaultCustomerAddress = createAction({
   displayName: 'Set Default Customer Address',
   description: "Make one of a customer's saved addresses the default.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Makes one saved address the customer's default address. Find the address id with list_customer_addresses. Setting the address that is already the default changes nothing, so repeating is safe.",
     idempotent: true,

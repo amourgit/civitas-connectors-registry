@@ -12,7 +12,7 @@ export const deleteRowAiAction = createAction({
   displayName: 'Delete Row',
   description: 'Deletes a row by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one row from a Baserow table by numeric row ID; the row moves to the Baserow trash and can be restored there. For many rows use Batch Delete Rows. Confirm the ID first with Find Row or Get Row. Not idempotent — a repeat call fails because the row is gone.',
     idempotent: false,

@@ -39,13 +39,13 @@ function pollingTrigger() {
     return found
 }
 
-function ctx({ isRepublish = false }: { isRepublish?: boolean } = {}) {
+function ctx({ isResubscribe = false }: { isResubscribe?: boolean } = {}) {
     return {
         ...createMockPollingTriggerContext({ propsValue: { channel_identifier: 'UCchan' } }),
         auth: undefined,
         store,
         files: createMockActionContext({ propsValue: {} }).files,
-        isRepublish,
+        isResubscribe,
     }
 }
 

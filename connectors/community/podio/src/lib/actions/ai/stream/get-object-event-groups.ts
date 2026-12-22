@@ -14,7 +14,7 @@ export const getObjectEventGroupsAction = createAction({
   description: 'Lists the grouped activity history of one object.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the activity groups of one Podio object, such as an item or status, most recent first, paged with limit and offset or bounded by group ids. Use Get Stream Object for only the latest activity. The type and id come from a stream entry or, for items, from Filter Items.',
     idempotent: true,

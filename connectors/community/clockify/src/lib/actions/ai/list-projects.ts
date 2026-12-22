@@ -14,7 +14,7 @@ export const listProjectsAction = createAction({
 	description: 'Lists or searches the projects of a workspace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the projects of a Clockify workspace, optionally filtered by name, client, billable, archived or template state. Use it to find a project ID. Returns one page.',
 		idempotent: true,

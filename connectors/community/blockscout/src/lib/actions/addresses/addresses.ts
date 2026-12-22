@@ -7,7 +7,7 @@ export const getAddresses = createAction({
   displayName: 'Get Addresses',
   description: 'Get list of native coin holders',
   audience: 'both',
-  aiMetadata: { description: 'List the top native-coin (ETH) holding addresses on the chain, ordered by balance. Pick this to discover or rank wealthy accounts; it takes no input and does not target a specific address (use Get Address by Hash for a single account). Read-only lookup on eth.blockscout.com.', idempotent: true },
+  usageHints: { description: 'List the top native-coin (ETH) holding addresses on the chain, ordered by balance. Pick this to discover or rank wealthy accounts; it takes no input and does not target a specific address (use Get Address by Hash for a single account). Read-only lookup on eth.blockscout.com.', idempotent: true },
   // category: 'Addresses',
   props: {},
   async run(context) {

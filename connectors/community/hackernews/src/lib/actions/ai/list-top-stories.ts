@@ -11,7 +11,7 @@ export const listTopStoriesAction = createAction({
 	description: 'Lists the stories on the Hacker News front page, with full details.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the current Hacker News front-page ranking (up to 500 ranked stories, including job posts), with full details for the first `limit` stories (default 10, max 100). Use for "what is trending on Hacker News now". Use Get Item with a story id from here to read a single story again later.',
 		idempotent: true,

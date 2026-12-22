@@ -15,7 +15,7 @@ export const shopifyAiListMetafieldDefinitionTypes = createAction({
   displayName: 'List Metafield Types',
   description: 'List every metafield type Shopify supports, with its validations.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every metafield type Shopify supports (for example single_line_text_field, number_integer, date, json, product_reference and their list.* variants) with its category and the validation rules it accepts. Use the name as the type in set_metafields, and the validation names in update_metafield_definition. Returns the full list in one call (no paging). No access scope needed. Read-only.',
     idempotent: true,

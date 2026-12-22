@@ -8,7 +8,7 @@ export const getProductById = createAction({
   displayName: 'Get Product By ID',
   description: "Find a product in your catalog by it's id",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieve a single catalog product from a VTEX store by its numeric product ID. Use to look up product details when you already know the product ID. Read-only and idempotent.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const getPin = createAction({
   displayName: 'Get Pin',
   description: 'Read a single Pin by its id.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Pin by id and returns its title, description, destination link, alt text, media and the board it lives on. Use it to inspect a Pin before updating or deleting it; use Search Pins or List Pins when only the text or board is known. Enable Include Metrics to add 90-day and lifetime counts, which Pinterest omits by default. Read-only and idempotent.',
     idempotent: true,

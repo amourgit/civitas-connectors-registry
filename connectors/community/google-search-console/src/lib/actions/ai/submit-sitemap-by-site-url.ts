@@ -12,7 +12,7 @@ export const submitSitemapBySiteUrl = createAction({
   displayName: 'Submit Sitemap (by Site URL)',
   description: 'Submits a sitemap for a property.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Submits a sitemap URL to a property so Google can find its pages, or resubmits it after the sitemap changed. Needs siteOwner or siteFullUser permission. Resubmitting the same URL only refreshes it, so it is safe to retry.',
     idempotent: true,

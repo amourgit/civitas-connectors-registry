@@ -53,7 +53,7 @@ export const generateTextAction = createAction({
   displayName: 'Generate Text',
   description: 'Get a reply from the AI model of your choice.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Generate a chat/LLM completion from a prompt through Eden AI, routing to a chosen provider (OpenAI, Anthropic, Google, Meta, Mistral, and others) with optional system prompt, model override, temperature, and fallback providers. Choose it for one-shot text generation when you want provider flexibility behind a single call rather than calling a specific LLM piece directly. Requires a provider and prompt; optionally pass an image URL for vision-capable models. Generative and non-deterministic, but stateless — repeating the call creates no extra side effect.',
     idempotent: true,

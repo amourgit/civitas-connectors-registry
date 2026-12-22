@@ -6,7 +6,7 @@ import {
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import dayjs from 'dayjs';
 import { getNotionToken, NotionAuthValue, notionCommon } from '../common';
@@ -22,7 +22,7 @@ export const newDatabaseItem = createTrigger({
   classification: 'READ',
   displayName: 'New Database Item',
   description: 'Triggers when an item is added to a database.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new item (row) is created in the selected Notion database, emitting the new page. Use to start a workflow whenever a record is added to a specific database.',
   },
@@ -132,7 +132,7 @@ export const newDatabaseItem = createTrigger({
 });
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof notionAuth>,
+  CredentialValueForAuthProperty<typeof notionAuth>,
   { database_id: string | undefined }
 > = {
   strategy: DedupeStrategy.LAST_ITEM,

@@ -14,7 +14,7 @@ export const discordUnpinMessage = createAction({
   displayName: 'Unpin Message',
   description: 'Remove a pinned message from a channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Unpins a message in a channel by channel ID and message ID (DELETE /channels/{channel_id}/pins/{message_id}). Idempotent: unpinning a message that is not pinned returns success (alreadyAbsent). Requires the bot to have Manage Messages permission.',
     idempotent: true,

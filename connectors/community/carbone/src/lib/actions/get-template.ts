@@ -16,7 +16,7 @@ export const getTemplateAction = createAction({
   displayName: 'Get Template',
   description: 'Get the details of one Carbone template by its ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the metadata (name, category, tags, comment, version ID, type, size, timestamps) of the deployed version of one Carbone template identified by its template ID (or a version ID or legacy template ID). Fails if no template has that ID. Use List Template Versions for every version. Idempotent: read-only lookup.',
     idempotent: true,
   },

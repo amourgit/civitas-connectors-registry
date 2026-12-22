@@ -15,7 +15,7 @@ export const postVideoStatusAction = createAction({
   displayName: 'Post a Video Status',
   description: 'Post a video WhatsApp Status (story) with an optional caption.',
   audience: 'both',
-  aiMetadata: { description: 'Posts a video WhatsApp Status update visible to your contacts for 24 hours, with an optional caption. This broadcasts to your status feed, not to a specific recipient. Takes either a directly downloadable video URL or a file from a previous step; the post completes asynchronously. Not idempotent: each call posts another status.', idempotent: false },
+  usageHints: { description: 'Posts a video WhatsApp Status update visible to your contacts for 24 hours, with an optional caption. This broadcasts to your status feed, not to a specific recipient. Takes either a directly downloadable video URL or a file from a previous step; the post completes asynchronously. Not idempotent: each call posts another status.', idempotent: false },
   outputSchema: sendMessageResultOutputSchema,
   props: {
     session: whatsscaleProps.session,

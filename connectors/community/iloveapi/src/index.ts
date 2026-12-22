@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory, createPiece } from '@civitas/connector-sdk';
+import { ConnectorCategory, createConnector } from '@civitas/connector-sdk';
 import { iLoveApi } from './lib/common/client';
 import { iloveapiAuth } from './lib/common/auth';
 import { compressPdfAction } from './lib/actions/compress-pdf';
@@ -53,15 +53,14 @@ import {
 
 const CUSTOM_API_BASE = 'https://api.ilovepdf.com/v1';
 
-export const iloveapi = createPiece({
+export const iloveapi = createConnector({
   displayName: 'iLoveAPI',
   description:
     'Compress, merge, split, convert, OCR, watermark, protect and sign PDFs and images using iLovePDF / iLoveIMG / iLoveSign.',
   auth: iloveapiAuth,
-  minimumSupportedRelease: '0.86.4',
   logoUrl: 'https://cdn.activepieces.com/pieces/iloveapi.png',
   authors: ['sanket-a11y', 'OdaiAhmed99'],
-  categories: [PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.CONTENT_AND_FILES],
   actions: [
     compressPdfAction,
     mergePdfAction,

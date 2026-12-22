@@ -10,7 +10,7 @@ export const listProjectsAction = createAction({
   displayName: 'List Projects',
   description: 'Lists the Deepgram projects this API key can access.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches all Deepgram projects accessible to the authenticated API key, with no inputs or filters. Use it to discover project IDs before project-scoped operations or to verify account access. Read-only and safe to call repeatedly.',
     idempotent: true,

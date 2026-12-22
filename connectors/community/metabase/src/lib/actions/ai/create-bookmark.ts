@@ -11,7 +11,7 @@ export const createBookmarkAction = createAction({
   description: 'Bookmark a question, dashboard, collection or document.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Bookmarks an item for the connection's user. Fails if it is already bookmarked.",
     idempotent: false,

@@ -1,4 +1,4 @@
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
 import { fetchCryptoPairPrice } from './lib/actions/fetch-pair-price';
 import { binanceGetPrice } from './lib/actions/get-price';
 import { getMultiplePrices } from './lib/actions/get-multiple-prices';
@@ -11,14 +11,13 @@ import { getCandles } from './lib/actions/get-candles';
 import { listTradingPairs } from './lib/actions/list-trading-pairs';
 import { getTradingPairRules } from './lib/actions/get-trading-pair-rules';
 
-export const binance = createPiece({
+export const binance = createConnector({
   displayName: 'Binance',
   description:
     'Get public Binance spot market data: prices, 24h statistics, order book, recent trades, candles and trading pairs. No API key needed.',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/binance.png',
   categories: [],
-  auth: PieceAuth.None(),
+  auth: ConnectorAuth.None(),
   actions: [
     fetchCryptoPairPrice,
     binanceGetPrice,

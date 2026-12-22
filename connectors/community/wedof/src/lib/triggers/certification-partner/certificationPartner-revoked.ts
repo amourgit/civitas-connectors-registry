@@ -8,7 +8,7 @@ export const certificationPartnerRevoked = createTrigger({
   classification: 'READ',
   displayName: 'Partenariat révoqué',
   description: 'Se déclenche quand un partenariat est révoqué.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fires when a certification partnership (partenariat) is revoked in Wedof, permanently ending the partner organisation's authorisation to manage certification folders for the certifier. The payload describes the partnership webhook event and links to the organisation involved.",
   },
@@ -38,16 +38,7 @@ export const certificationPartnerRevoked = createTrigger({
   type: TriggerStrategy.WEBHOOK,
 
   async onEnable(context) {
-    const flows = await context.flows.list();
-    const flow = flows.data.find(
-      (flow) => flow.id === context.flows.current.id
-    );
-    const name = `<a href="${context.webhookUrl
-      .split('/')
-      .slice(0, 3)
-      .join('/')}/projects/${context.project.id}/flows/${
-      context.flows.current.id
-    }">${flow?.version.displayName}</a>`;
+    const name = `Subscription ${context.subscriptionId}`;
 
     await wedofCommon.handleWebhookSubscription(
       ['certificationPartner.revoked'],

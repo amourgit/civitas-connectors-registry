@@ -6,7 +6,7 @@ import {
   HttpResponse,
   QueryParams,
 } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { ntfyAuth } from '../auth';
 
 const NTFY_ID_PATTERN = /^[-_A-Za-z0-9]{1,64}$/;
@@ -472,7 +472,7 @@ export const ntfyClient = {
   advanceCursor,
 };
 
-export type NtfyAuthValue = AppConnectionValueForAuthProperty<typeof ntfyAuth>;
+export type NtfyAuthValue = CredentialValueForAuthProperty<typeof ntfyAuth>;
 
 export type NtfyMessage = {
   id: string;

@@ -14,7 +14,7 @@ export const zohoDeskSearchTicketsAction = createAction({
 	description: 'Searches tickets by text, ticket number, email, contact, account or date range.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches tickets across the organization by free text (supports a trailing * wildcard), ticket number, requester email or phone, contact, account, assignee, status, priority or time range. Use it to resolve a ticket number like "#123" to a ticket ID. Page with From and Limit.',
 		idempotent: true,

@@ -18,7 +18,7 @@ export const updatedRowTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Row Updated',
 	description: 'Triggers when an existing row is updated.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when an existing row is modified in the configured Smartsheet sheet, delivering the update event with the fetched full row details. Represents any edit to a row on that sheet, such as changed cell values.',
 	},
 	props: {

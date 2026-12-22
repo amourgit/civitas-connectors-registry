@@ -15,7 +15,7 @@ export const listUsersAction = createAction({
   displayName: 'List Users',
   description: 'Lists the users in your Flowlu portal.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists Flowlu portal users (id, name, email login, admin flag) with optional text search, one page at a time with has_more. Use to resolve a person's name or email to the user ID needed for task assignee/owner, opportunity assignee, account owner or project manager. Read-only and idempotent.",
     idempotent: true,

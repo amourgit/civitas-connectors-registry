@@ -13,7 +13,7 @@ export const listInvoiceCreditsAppliedAction = createAction({
 	description: 'Lists the credit notes applied to an invoice.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the credit notes applied to an invoice with the credit note and amount applied. Use Apply Credits to Invoice to add more. Use List Invoices to find the ID.',
 		idempotent: true,

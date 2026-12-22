@@ -1,6 +1,6 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { oncehubAuth } from './lib/common/auth';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { findContact } from './lib/actions/find-contact';
 import { createContact } from './lib/actions/create-contact';
 import { createCustomApiCallAction } from '@civitas/connector-common';
@@ -14,12 +14,11 @@ import { conversationAbandoned } from './lib/triggers/conversation-abandoned';
 import { conversationClosed } from './lib/triggers/conversation-closed';
 import { conversationStarted } from './lib/triggers/conversation-started';
 
-export const oncehub = createPiece({
+export const oncehub = createConnector({
   displayName: 'Oncehub',
   auth: oncehubAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/oncehub.png',
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   description:
     'Build meaningful on-brand scheduling experiences with OnceHubs online appointment booking software',
   authors: ['sanket-a11y'],

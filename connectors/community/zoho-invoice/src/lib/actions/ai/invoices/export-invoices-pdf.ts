@@ -13,7 +13,7 @@ export const exportInvoicesPdfAction = createAction({
 	description: 'Exports up to 25 invoices into one PDF file.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Exports up to 25 invoices into a single PDF file and returns the stored file. Use it for one invoice too. Use List Invoices to find the IDs.',
 		idempotent: true,

@@ -14,7 +14,7 @@ export const getListAction = createAction({
   description: 'Gets a SharePoint list by its ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one SharePoint list with its name, display name, template, URL and dates. List Lists returns the list IDs; use List List Items to read its items.',
     idempotent: true,

@@ -64,7 +64,7 @@ export const listLookupValuesAction = createAction({
   description:
     'Lists pipelines, stages, sources, categories, workflows and other reference values with their IDs.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the IDs and names of one kind of Flowlu reference value: sales pipelines, pipeline stages (pass parent_id = pipeline ID), opportunity sources, loss reasons, account categories, industries, honorific titles, task workflows, task statuses (parent_id = workflow ID), project templates or project portfolios. Use to turn a name into the ID that create/update actions need. Returns up to 1000 values with has_more. Read-only and idempotent.',
     idempotent: true,

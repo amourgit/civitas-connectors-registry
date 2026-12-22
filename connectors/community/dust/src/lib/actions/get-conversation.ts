@@ -7,7 +7,7 @@ export const getConversation = createAction({
   displayName: 'Get existing conversation',
   description: 'Get an existing conversation',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fetch an existing Dust conversation and its content by conversation sID. Use to read the assistant's latest answer or the message history for a known conversation. Read-only and idempotent.",
     idempotent: true,

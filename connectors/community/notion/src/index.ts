@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { notionAuth } from './lib/auth';
 import { getNotionToken, NotionAuthValue, notionCommon } from './lib/common';
 import { appendToPage } from './lib/actions/append-to-page';
@@ -46,12 +46,11 @@ import { notionFindDatabaseItem } from './lib/actions/notion-find-database-item'
 import { notionArchiveDatabaseItem } from './lib/actions/notion-archive-database-item';
 import { notionRestoreDatabaseItem } from './lib/actions/notion-restore-database-item';
 
-export const notion = createPiece({
+export const notion = createConnector({
   displayName: 'Notion',
   description: 'The all-in-one workspace',
   logoUrl: 'https://cdn.activepieces.com/pieces/notion.png',
-  categories: [PieceCategory.PRODUCTIVITY],
-  minimumSupportedRelease: '0.88.2',
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: [
     'ShayPunter',
     'kishanprmr',

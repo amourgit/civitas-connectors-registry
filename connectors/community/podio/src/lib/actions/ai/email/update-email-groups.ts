@@ -12,7 +12,7 @@ export const updateEmailGroupsAction = createAction({
   description: 'Turns groups of Podio emails on or off for the current user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Turns groups of Podio emails on or off for the connected user; a group left unset keeps its current setting. Get Email Groups reads the current settings.',
     idempotent: true,

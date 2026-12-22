@@ -14,7 +14,7 @@ export const deleteHorizontalSectionAction = createAction({
   description: 'Deletes a horizontal section from a SharePoint site page.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one horizontal section from a SharePoint site page together with its columns and web parts. List Horizontal Sections returns the section IDs.',
     idempotent: false,

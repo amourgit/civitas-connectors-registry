@@ -1,9 +1,9 @@
-import { AppConnectionValueForAuthProperty, createAction, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, createAction, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { fountainAuth } from '../auth';
 import { getAuthHeaders, getApiUrl } from '../common/auth';
 
-async function getApplicantsDropdown(auth: AppConnectionValueForAuthProperty<typeof fountainAuth>): Promise<{ label: string; value: string }[]> {
+async function getApplicantsDropdown(auth: CredentialValueForAuthProperty<typeof fountainAuth>): Promise<{ label: string; value: string }[]> {
   try {
     const response = await httpClient.sendRequest({
       method: HttpMethod.GET,
@@ -28,7 +28,7 @@ export const fountainGetInterviewSessions = createAction({
   displayName: 'Get Interview Sessions',
   description: 'Returns the applicant\'s interview sessions',
   audience: 'both',
-  aiMetadata: { description: 'Lists the booked interview slots/sessions for a single applicant, identified by their applicant ID. Use to check a candidate\'s scheduled interviews. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Lists the booked interview slots/sessions for a single applicant, identified by their applicant ID. Use to check a candidate\'s scheduled interviews. Read-only and idempotent.', idempotent: true },
   props: {
     id: Property.Dropdown({
       displayName: 'Applicant',

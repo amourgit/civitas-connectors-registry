@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const ticktickAuth = PieceAuth.OAuth2({
+export const ticktickAuth = ConnectorAuth.OAuth2({
 	authUrl: 'https://ticktick.com/oauth/authorize',
 	tokenUrl: 'https://ticktick.com/oauth/token',
 	required: true,

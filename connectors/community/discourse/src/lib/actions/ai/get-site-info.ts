@@ -13,7 +13,7 @@ export const getSiteInfoAction = createAction({
   displayName: 'Get Site Info',
   description: 'Returns basic information about the Discourse forum.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Get basic facts about the connected Discourse forum: title, description, logos, locale and whether login is required. Read-only.',
     idempotent: true,
   },

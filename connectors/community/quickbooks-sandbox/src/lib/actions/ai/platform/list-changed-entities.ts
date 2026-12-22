@@ -13,7 +13,7 @@ export const listChangedEntitiesAction = createAction({
 	description: 'Lists records of the given entity types changed since a time.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every record of the given entity types created, changed or deleted since a time (change data capture); deleted records come back with status "Deleted". The time must be within the last 30 days, and each entity type returns at most 1000 records. Use Run Query for older changes.',
 		idempotent: true,

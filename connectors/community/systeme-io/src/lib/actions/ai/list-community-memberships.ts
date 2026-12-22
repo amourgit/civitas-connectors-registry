@@ -12,7 +12,7 @@ export const systemeListCommunityMemberships = createAction({
   displayName: 'List Community Memberships',
   description: 'List community memberships, filtered by community and/or contact',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Systeme.io community memberships (membership id, community and contact id), optionally filtered by community_id and/or contact_id. Use to check whether a contact is already a member; a membership added with add_contact_to_community can take a moment to appear. Read-only and idempotent.',
     idempotent: true,

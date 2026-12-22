@@ -12,7 +12,7 @@ export const mauticListDashboardWidgetTypesAction = createAction({
 	description: 'Lists the Mautic dashboard widget types.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the dashboard widget types (e.g. "created.leads.in.time", "emails.in.time", "page.hits.in.time") whose data Get Dashboard Widget Data returns.',
 		idempotent: true,

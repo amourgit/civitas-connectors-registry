@@ -10,7 +10,7 @@ export const createTag = createAction({
   displayName: 'Create Tag',
   description: 'Create a tag, or return the existing tag with the same name',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the Systeme.io tag with the given name, creating it only if no tag has that name (matched case-insensitively). Use to get a tag id before tagging contacts, without creating duplicates. Idempotent when calls run one after another: a repeat returns the same tag with created=false. Two calls at the same moment can both find no tag and both create one. Names are at most 64 characters.',
     idempotent: true,

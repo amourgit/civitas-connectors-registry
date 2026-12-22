@@ -41,7 +41,7 @@ export const mailChimpSubscribeTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Member Subscribed to Audience',
   description: 'Fires when a new subscriber joins the audience',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a contact subscribes (opts in) to the selected Mailchimp audience (list), representing a new or re-activated subscriber. The event carries the subscriber email, merge fields, and signup metadata.',
   },
   type: TriggerStrategy.WEBHOOK,

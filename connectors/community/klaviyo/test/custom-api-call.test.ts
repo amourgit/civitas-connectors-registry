@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { HttpMethod, httpClient } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { klaviyoCustomApiCallAction } from '../src/lib/actions/custom-api-call';
 import { klaviyoTransport } from '../src/lib/common/client';
 
@@ -12,7 +12,7 @@ afterEach(() => {
 function run({ url, headers, failsafe }: { url: string; headers?: Record<string, string>; failsafe?: boolean }): Promise<unknown> {
   return klaviyoCustomApiCallAction.run(
     Object.assign(Object.create(null), {
-      auth: { type: AppConnectionType.SECRET_TEXT, secret_text: 'pk_test' },
+      auth: { type: CredentialType.SECRET_TEXT, secret_text: 'pk_test' },
       propsValue: { method: HttpMethod.GET, url: { url }, headers: headers ?? {}, queryParams: {}, failsafe: failsafe ?? false },
       files: {},
     }),

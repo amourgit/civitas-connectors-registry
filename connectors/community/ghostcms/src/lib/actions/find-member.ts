@@ -13,7 +13,7 @@ export const findMember = createAction({
   displayName: 'Find Member',
   description: 'Find a member by email',
   audience: 'human',
-  aiMetadata: { description: 'Looks up Ghost members filtered by an exact email address and returns the matches. Use to check whether a member exists or to resolve a member id before updating. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Looks up Ghost members filtered by an exact email address and returns the matches. Use to check whether a member exists or to resolve a member id before updating. Read-only and idempotent.', idempotent: true },
   auth: ghostAuth,
   props: {
     email: Property.ShortText({

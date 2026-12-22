@@ -13,7 +13,7 @@ export const getChannelMessageHostedContent = createAction({
   description: 'Downloads one hosted content (such as an inline image) of a channel message or reply as base64.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads the bytes of one hosted content (inline image, code snippet) of a channel message, or of one reply when Reply ID is set, as base64. Hosted content IDs come from List Channel Message Hosted Contents, called with the same message and reply IDs.',
     idempotent: true,

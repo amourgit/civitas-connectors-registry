@@ -13,7 +13,7 @@ export const searchDashboardParameterValuesAction = createAction({
   description: 'Search the allowed values of a dashboard filter.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns a dashboard filter's values that match a search text. Use it instead of List Dashboard Parameter Values when the filter has many values.",
     idempotent: true,

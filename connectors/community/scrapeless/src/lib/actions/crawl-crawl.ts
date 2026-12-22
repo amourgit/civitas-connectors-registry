@@ -9,7 +9,7 @@ export const crawlCrawlApi = createAction({
   displayName: 'Crawl Data from All Pages',
   description: 'Crawl a website from one URL and get the content of each page.',
   audience: 'both',
-  aiMetadata: { description: 'Crawls a website starting from the given URL, following linked subpages up to a configurable page limit, and returns the extracted content from all visited pages. Choose this when you need data across multiple pages of a site rather than a single page (use the scrape action for one page). Requires a starting URL and a subpage limit; read-only and idempotent with no side effects.', idempotent: true },
+  usageHints: { description: 'Crawls a website starting from the given URL, following linked subpages up to a configurable page limit, and returns the extracted content from all visited pages. Choose this when you need data across multiple pages of a site rather than a single page (use the scrape action for one page). Requires a starting URL and a subpage limit; read-only and idempotent with no side effects.', idempotent: true },
   props: {
     url: Property.ShortText({
       displayName: 'Start URL',

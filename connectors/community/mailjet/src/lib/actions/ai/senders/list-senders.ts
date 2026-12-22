@@ -14,7 +14,7 @@ export const mailjetListSendersAction = createAction({
 	description: 'Lists sender addresses and domains.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists senders (addresses or *@domain) with their IDs and status; only Active senders can send. Filter by email, domain or status. Page with Limit and Offset.',
 		idempotent: true,

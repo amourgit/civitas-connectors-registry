@@ -10,7 +10,7 @@ export const aiCompleteTask = createAction({
   displayName: 'Complete Task',
   description: 'Marks a task as completed.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Marks a Capsule CRM task as completed by Task ID and returns the updated task. Completing an already completed task leaves it completed.',
     idempotent: true,
   },

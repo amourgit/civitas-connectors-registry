@@ -14,7 +14,7 @@ export const copyProjectAction = createAction({
 	description: 'Copies a project, with its tasks, into a workspace or folder.',
 	classification: 'WRITE',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Duplicates a Taskade project with all its tasks into a workspace or folder, optionally with a new title. Returns the copy\'s project ID and link. Not idempotent: each call makes another copy.',
 		idempotent: false,

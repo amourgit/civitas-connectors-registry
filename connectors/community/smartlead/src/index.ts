@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
 import { smartleadAuth } from './lib/auth';
@@ -25,14 +25,13 @@ import { aiListEmailAccountsAction } from './lib/actions/ai/ai-list-email-accoun
 import { aiGetLeadMessageHistoryAction } from './lib/actions/ai/ai-get-lead-message-history';
 import { newCampaignEventTrigger } from './lib/triggers/new-campaign-event';
 
-export const smartlead = createPiece({
+export const smartlead = createConnector({
   displayName: 'SmartLead',
   description:
     'Powerful cold email outreach platform with multi-account rotation, email warmup, unified inbox, and advanced analytics.',
   auth: smartleadAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/smartlead.png',
-  categories: [PieceCategory.MARKETING, PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.MARKETING, ConnectorCategory.SALES_AND_CRM],
   authors: ['Harmatta', 'OdaiAhmed99'],
   actions: [
     createCampaignAction,

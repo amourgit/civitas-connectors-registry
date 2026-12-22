@@ -22,7 +22,7 @@ export const odooFindSaleOrders = createAction({
   displayName: 'Find Sales Orders',
   description: 'Search Odoo quotations and sales orders.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Odoo quotations and sales orders (sale.order) by status, customer (including its contacts), order reference or customer reference, and order date range, newest first with offset paging. Needs the Sales app. Read-only and idempotent.',
     idempotent: true,

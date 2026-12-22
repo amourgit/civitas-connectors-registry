@@ -13,7 +13,7 @@ export const listFolderChildrenAction = createAction({
 	description: 'Lists the direct children of a folder.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the direct children of a Confluence folder: pages, folders, whiteboards and other content, each with its type. Pass nextCursor back as Cursor for the next page.',
 		idempotent: true,

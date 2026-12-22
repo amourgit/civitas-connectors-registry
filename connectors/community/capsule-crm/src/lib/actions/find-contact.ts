@@ -10,7 +10,7 @@ export const findContactAction = createAction({
   displayName: 'Find Contact',
   description: 'Find a Person by search criteria. Returns up to 1,000 matches (10 pages); narrow the search if you need more.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Capsule CRM contacts by a free-text term (such as a name or email) and returns only matches of type person, filtering out organisations. Use to look up an existing person before creating or referencing one. Idempotent: it is a read-only search that does not modify any data.',
     idempotent: true,

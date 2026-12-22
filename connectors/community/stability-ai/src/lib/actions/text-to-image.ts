@@ -112,7 +112,7 @@ export const textToImage = createAction({
   description:
     'Generate images from a text prompt with the legacy SDXL 1.0 engine. For newer models use Generate Image.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Generates one or more images from a text prompt with the legacy Stable Diffusion XL 1.0 engine (REST v1). Prefer Generate Image for Stable Image Ultra, Core or SD 3.5. Costs about 0.9 credits per image at up to 30 steps; each call generates new images and is charged again.',
     idempotent: false,

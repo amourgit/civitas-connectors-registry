@@ -14,7 +14,7 @@ export const createContactPersonAction = createAction({
 	description: 'Adds a person to a customer contact.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a contact person (name, email, phones, job) to a contact. Use List Contacts to find the contact ID. Enabling portal access sends the person a real invitation email. Not idempotent: each call adds a new person.',
 		idempotent: false,

@@ -1,6 +1,6 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { griptapeAuth } from './lib/common/auth';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createAssistantRun } from './lib/actions/create-assistant-run';
 import { createStructureRun } from './lib/actions/create-structure-run';
 import { getAssistantRun } from './lib/actions/get-assistant-run';
@@ -12,14 +12,13 @@ import { assistantRunSucceedes } from './lib/triggers/assistant-run-succeedes';
 import { structureRunCompletes } from './lib/triggers/structure-run-completes';
 import { structureRunSucceeds } from './lib/triggers/structure-run-succeeds';
 
-export const griptape = createPiece({
+export const griptape = createConnector({
   displayName: 'Griptape Cloud',
   auth: griptapeAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/griptape.png',
   categories: [
-    PieceCategory.ARTIFICIAL_INTELLIGENCE,
-    PieceCategory.DEVELOPER_TOOLS,
+    ConnectorCategory.ARTIFICIAL_INTELLIGENCE,
+    ConnectorCategory.DEVELOPER_TOOLS,
   ],
   authors: ['sanket-a11y'],
   actions: [

@@ -21,7 +21,7 @@ export const listQueryHistoryAction = createAction({
   displayName: 'List Query History',
   description: 'List recent queries visible to the current role.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists recent queries (last 7 days, newest first) from INFORMATION_SCHEMA.QUERY_HISTORY with ID, text, status, user, warehouse, timing and error. Use to find a query ID for Get Query Status or to inspect failures; optionally filter by status. Safe to retry.',
     idempotent: true,

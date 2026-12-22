@@ -13,7 +13,7 @@ export const truncateCollectionAction = createAction({
   description: 'Permanently deletes every record in a collection, keeping the collection.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes every record and file in a collection while keeping the collection and its fields; this cannot be undone. Relations that cascade delete in other collections are removed too. To delete one record use Delete Record.',
     idempotent: false,
   },

@@ -12,7 +12,7 @@ export const outlookSendEmailAction = createAction({
 	displayName: 'Send Email',
 	description: 'Composes and sends a new email.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Composes and immediately sends a brand new email from the connected Outlook mailbox, with optional CC, BCC and attachments, and saves a copy in Sent Items. Use Reply to Message or Forward Message instead when responding to existing mail, and Create Draft when the message should be staged rather than sent. Not idempotent: every call dispatches another email.',
 		idempotent: false,

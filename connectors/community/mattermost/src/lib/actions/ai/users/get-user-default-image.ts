@@ -12,7 +12,7 @@ export const getUserDefaultImageAction = createAction({
   description: 'Downloads a user\'s generated default profile picture.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads the generated default profile picture (initials) of a user and returns it as a file, even if they uploaded their own. For the current picture use Get User Image.',
     idempotent: true,

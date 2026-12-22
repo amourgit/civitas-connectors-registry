@@ -13,7 +13,7 @@ export const createOrUpdateSubscriberAction = createAction({
   description: 'Creates a subscriber or updates the one with this email or ID, without picking the account from a list.',
   classification: 'WRITE',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Drip subscriber or updates the one with this email (or Drip subscriber ID), setting name, address, phone, time zone, lifetime value and custom fields, adding tags and removing tags; New Email changes their address. Fields you leave out stay unchanged. Matched on email or ID, so repeating the same input is idempotent.',
     idempotent: true,

@@ -1,4 +1,4 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { customFieldsHelper, ProjectField } from '../src/lib/common/custom-fields';
 
@@ -14,7 +14,7 @@ vi.mock('@civitas/connector-common', async (importOriginal) => {
   };
 });
 
-const AUTH = { type: AppConnectionType.CUSTOM_AUTH, props: { baseUrl: 'https://x.youtrack.cloud', apiToken: 'perm:x' } };
+const AUTH = { type: CredentialType.CUSTOM_AUTH, props: { baseUrl: 'https://x.youtrack.cloud', apiToken: 'perm:x' } };
 
 function schemaRow({ name, id, multi }: { name: string; id: string; multi?: boolean }) {
   return { field: { name, fieldType: { id, isMultiValue: multi ?? id.endsWith('[*]') } } };

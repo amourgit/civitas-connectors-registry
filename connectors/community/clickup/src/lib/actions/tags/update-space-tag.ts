@@ -14,7 +14,7 @@ export const clickupUpdateSpaceTag = createAction({
   classification: 'WRITE',
   description: 'Rename or recolor an existing tag in a ClickUp space',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Rename or recolor an existing ClickUp space tag, identified by its current name. Use List Space Tags to find the current name; to add a brand-new tag use Create Space Tag instead. This sets the tag to the supplied end state, so repeating the same update is idempotent.',
     idempotent: true,

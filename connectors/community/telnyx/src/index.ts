@@ -1,18 +1,17 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { telnyxAuth } from './lib/auth';
 import { sendSmsAction } from './lib/actions/send-sms';
 import { makeCallAction } from './lib/actions/make-call';
 import { messageReceivedTrigger } from './lib/triggers/message-received';
 
-export const telnyx = createPiece({
+export const telnyx = createConnector({
   displayName: 'Telnyx',
   description:
     'Telecom API platform for SMS messaging, voice calls, and messaging webhooks.',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/telnyx.png',
-  categories: [PieceCategory.COMMUNICATION, PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.COMMUNICATION, ConnectorCategory.DEVELOPER_TOOLS],
   auth: telnyxAuth,
   authors: ['Harmatta', 'sanket-a11y', 'Talaljaber'],
   actions: [

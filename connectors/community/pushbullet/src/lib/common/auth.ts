@@ -1,5 +1,5 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { PushbulletApiError, pushbulletApi } from './client';
 
 const authHelpDescription = `
@@ -7,7 +7,7 @@ const authHelpDescription = `
 2. Go to **https://www.pushbullet.com/#settings/account**.
 3. Click **Create Access Token**, copy the token and paste it here.`;
 
-export const bushbulletAuth = PieceAuth.SecretText({
+export const bushbulletAuth = ConnectorAuth.SecretText({
   displayName: 'API Token',
   description: authHelpDescription,
   required: true,

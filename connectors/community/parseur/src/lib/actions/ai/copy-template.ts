@@ -14,7 +14,7 @@ export const copyTemplateAction = createAction({
   description: 'Copies a template into another mailbox.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Copies a Parseur template into another mailbox (or the same one). Asynchronous and returns no new ID: find the copy with List Templates on the target mailbox. Every call makes another copy.',
     idempotent: false,

@@ -11,7 +11,7 @@ export const updateDocumentStyle = createAction({
 	displayName: 'Update Document Style',
 	description: 'Update the page margins or other document-level style properties of a Google Docs document.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates document-level style properties such as page margins. Only the properties you provide are changed — leave any margin empty to leave it unchanged. Re-applying the same values leaves the document in the same state, so it is idempotent. Use this to set consistent page margins before exporting or sharing a document.',
 		idempotent: true,

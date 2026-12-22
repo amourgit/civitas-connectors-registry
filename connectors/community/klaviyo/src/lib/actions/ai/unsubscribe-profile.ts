@@ -20,7 +20,7 @@ export const unsubscribeProfileAi = createAction({
   displayName: 'Unsubscribe Profile from Marketing',
   description: 'Remove one person\'s email and/or SMS marketing consent.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Revokes email and/or SMS marketing consent for one person by email and/or phone number. With a list ID, a person who is not on that list is unsubscribed from all marketing; without one they are unsubscribed globally. An email or phone that matches no profile creates a new, unsubscribed profile. Klaviyo applies it asynchronously. Idempotent: repeating it leaves the person unsubscribed.',
     idempotent: true,
   },

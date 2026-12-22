@@ -11,7 +11,7 @@ export const updateAppOrderAction = createAction({
   description: 'Sets the order of the apps in a workspace navigator.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the navigator order of the apps in a Podio workspace. Pass every app id of the workspace, in the new order; read them first with List Apps in Space. The space id comes from List Organizations or Get Space.',
     idempotent: true,

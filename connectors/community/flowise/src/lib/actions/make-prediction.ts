@@ -11,7 +11,7 @@ export const makePredictionAction = createAction({
 	displayName: 'Make Prediction',
 	description: 'Send a question to a Flowise chatflow and get its answer.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a question/input to a specific Flowise chatflow by its Chatflow ID and returns the prediction, optionally passing prior conversation history and runtime override config. Use to invoke a deployed Flowise AI workflow (chatbot, RAG, agent) for inference. Requires the target Chatflow ID; not idempotent since each call generates a fresh model response.',
 		idempotent: false,

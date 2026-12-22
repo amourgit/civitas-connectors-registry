@@ -19,7 +19,7 @@ export const asanaListFavoritesAction = createAction({
   displayName: 'List My Favorites',
   description: 'List the connected user\'s favorites of one type in a workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the connected user\'s own favorites (projects, tasks, tags, users, portfolios or project templates) in one workspace, in sidebar order. Asana only returns favorites for the authenticated user, so there is no way to read another user\'s favorites. A quick way to find the projects the user cares about. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

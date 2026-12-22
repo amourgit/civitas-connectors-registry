@@ -13,7 +13,7 @@ export const kitListSequences = createAction({
   displayName: 'List Sequences',
   description: 'List the email sequences on the account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all sequences (automated email courses) with their ID and name. Use it to find a sequence ID for a sequence webhook or enrolment.',
     idempotent: true,

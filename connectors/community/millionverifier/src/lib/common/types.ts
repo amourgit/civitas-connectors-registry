@@ -1,6 +1,6 @@
-import type { AppConnectionType } from '@civitas/connector-sdk';
+import type { CredentialType } from '@civitas/connector-sdk';
 
-export type MillionVerifierAuthValue = { type: AppConnectionType.SECRET_TEXT; secret_text: string };
+export type MillionVerifierAuthValue = { type: CredentialType.SECRET_TEXT; secret_text: string };
 
 export type MillionVerifierVerifyResult = {
   email?: string;

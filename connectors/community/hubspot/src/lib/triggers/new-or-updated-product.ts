@@ -12,7 +12,7 @@ import { OBJECT_TYPE } from '../common/constants';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 
 import { crmObjectOutputSchema } from '../output-schemas';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 const polling = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, propsValue, lastFetchEpochMS, store }) {
@@ -31,7 +31,7 @@ const polling = {
 			properties: propertiesToRetrieve,
 		});
 	},
-} satisfies Polling<AppConnectionValueForAuthProperty<typeof hubspotAuth>,{ additionalPropertiesToRetrieve?: string[] | string }>;
+} satisfies Polling<CredentialValueForAuthProperty<typeof hubspotAuth>,{ additionalPropertiesToRetrieve?: string[] | string }>;
 
 export const newOrUpdatedProductTrigger = createTrigger({
 	auth: hubspotAuth,
@@ -39,7 +39,7 @@ export const newOrUpdatedProductTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New or Updated Product',
 	description: 'Triggers when a product is created or updated.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a product is created or modified in the HubSpot product library. Each event represents one product record with properties such as name, description, price, and tax. Polls by last-modified date, so both new and edited products trigger it.',
 	},

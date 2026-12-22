@@ -20,7 +20,7 @@ export const grantSharingLinkAccessAction = createAction({
   description: 'Gives people access to an existing sharing link.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds people by email address to an existing sharing link, given the link URL from Create Sharing Link or List File Permissions. The role must match the link\'s role unless it is an existing-access link. The returned link may have a new URL.',
     idempotent: false,

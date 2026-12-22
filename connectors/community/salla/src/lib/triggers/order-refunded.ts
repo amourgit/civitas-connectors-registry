@@ -10,7 +10,7 @@ export const orderRefundedTrigger = createTrigger({
   displayName: 'Order Refunded',
   description: 'Triggers when an order is refunded in the Salla store.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an order in the connected Salla store is refunded (Salla event order.refunded). One payload is the refunded order, including its amounts and current status.',
   },
   type: TriggerStrategy.WEBHOOK,

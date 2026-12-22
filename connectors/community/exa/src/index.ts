@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { getContentsAction } from './lib/actions/get-contents';
 import { generateAnswerAction } from './lib/actions/generate-answer';
 import { performSearchAction } from './lib/actions/perform-search';
@@ -15,13 +15,12 @@ import { newSearchMonitorResultsTrigger } from './lib/triggers/new-search-monito
 import { exaCustomApiCallAction } from './lib/actions/custom-api-call';
 import { exaAuth } from './lib/auth';
 
-export const exa = createPiece({
+export const exa = createConnector({
   displayName: 'Exa',
   description: 'AI-powered search and content extraction from the web.',
   auth: exaAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/exa.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE,PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE,ConnectorCategory.PRODUCTIVITY],
   authors: ['krushnarout','kishanprmr'],
   actions: [
     getContentsAction,

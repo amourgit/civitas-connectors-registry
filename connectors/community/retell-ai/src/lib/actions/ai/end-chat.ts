@@ -12,7 +12,7 @@ export const endChatAction = createAction({
   displayName: 'End Chat',
   description: 'Ends an ongoing chat.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Ends one ongoing Retell chat so no more messages can be sent and post-chat analysis starts. A chat cannot be reopened.',
     idempotent: false,

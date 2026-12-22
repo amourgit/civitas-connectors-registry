@@ -1,11 +1,11 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { shortIoClient } from './client';
 
-export const shortIoAuth = PieceAuth.CustomAuth({
+export const shortIoAuth = ConnectorAuth.CustomAuth({
   description: 'Use a secret API key from Short.io > Integrations & API. Public keys only work in a browser.',
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'The secret key, not the public one.',
       required: true,

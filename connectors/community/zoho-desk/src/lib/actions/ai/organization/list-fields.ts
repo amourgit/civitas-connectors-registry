@@ -15,7 +15,7 @@ export const zohoDeskListFieldsAction = createAction({
 	description: 'Lists the fields of a module, including custom fields and allowed values.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the fields of one module with their API names, types and allowed values, including custom fields (`cf_*`) and ticket statuses. Use it to learn the names and values that create, update and update-many actions accept.',
 		idempotent: true,

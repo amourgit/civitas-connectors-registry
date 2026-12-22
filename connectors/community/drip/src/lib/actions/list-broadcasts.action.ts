@@ -11,7 +11,7 @@ export const listBroadcastsAction = createAction({
   description: 'Lists Single-Email Campaigns (broadcasts) one page at a time.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Drip Single-Email Campaigns (broadcasts) one page at a time with ID, name, status (draft, scheduled, sending, sent, canceled), subject and send time. Use to report on or look up a broadcast; this cannot create or send one. Pass the next page while hasMore is true. Read-only and idempotent.',
     idempotent: true,

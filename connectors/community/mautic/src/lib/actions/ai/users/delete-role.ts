@@ -13,7 +13,7 @@ export const mauticDeleteRoleAction = createAction({
 	description: 'Permanently deletes a Mautic role.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a role; it must have no users. Needs an administrator account. Cannot be undone.',
 		idempotent: false,

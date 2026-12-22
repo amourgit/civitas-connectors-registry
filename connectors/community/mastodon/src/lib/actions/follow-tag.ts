@@ -11,7 +11,7 @@ export const followTag = createAction({
   displayName: 'Follow Hashtag',
   description: 'Follow a hashtag so its posts appear in your home timeline.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Follows a hashtag so posts using it appear in the connected account\'s home timeline. Requires Mastodon 4.0 or later; repeating it is harmless on 4.1 and later. Returns the hashtag.',
     idempotent: true,

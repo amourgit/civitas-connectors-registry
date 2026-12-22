@@ -1,6 +1,6 @@
-import { OAuth2GrantType, PieceAuth, Property } from '@civitas/connector-sdk';
+import { OAuth2GrantType, ConnectorAuth, Property } from '@civitas/connector-sdk';
 
-export const zohoCampaignsAuth = PieceAuth.OAuth2({
+export const zohoCampaignsAuth = ConnectorAuth.OAuth2({
 	props: {
 		location: Property.StaticDropdown({
 			displayName: 'Data Center',

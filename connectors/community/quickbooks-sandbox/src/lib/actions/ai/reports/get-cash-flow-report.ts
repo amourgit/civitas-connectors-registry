@@ -12,7 +12,7 @@ export const getCashFlowReportAction = createAction({
 	description: 'Runs the Statement of Cash Flows report.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs the Statement of Cash Flows: cash in and out from operating, investing and financing activities for a date range or named period, optionally split into columns by month, quarter, customer and more. Returns QuickBooks\' report body: Header, Columns and nested Rows.',
 		idempotent: true,

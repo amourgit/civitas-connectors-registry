@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { pandadocRequest } from './client';
 
-export const pandadocAuth = PieceAuth.SecretText({
+export const pandadocAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `Your PandaDoc API key.
 

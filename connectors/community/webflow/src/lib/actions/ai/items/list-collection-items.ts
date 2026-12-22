@@ -13,7 +13,7 @@ export const listCollectionItemsAction = createAction({
 	description: 'Lists the staged (draft and published) items of a CMS collection.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists the staged items of a CMS collection, including drafts, with each item's id, field data (keyed by field slug) and draft, archived and publish state. Filter by exact name or slug, sort, and page with limit and offset. For only what is live on the site use List Live Collection Items. Get the collection id from List Collections.",
 		idempotent: true,

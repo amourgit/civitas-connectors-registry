@@ -10,7 +10,7 @@ export const newDeal = createTrigger({
   displayName: 'New Deal',
   description: 'Triggers when a new deal is created',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new deal is created in Freshsales. Polls the All deals view sorted by creation time; each event is one new deal record.',
   },

@@ -26,7 +26,7 @@ export const listDeliveriesAction = createAction({
   description: 'List recent message deliveries, optionally for one user. Needs an Admin API Key.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: { description: 'Lists recent Dittofeed message deliveries (emails, SMS, push, webhooks sent by journeys or broadcasts) with user, status, template and send time, newest first. Optionally filter by userId. Use to check whether a user received a message. Returns at most 100 deliveries per call; pass the returned cursor to get the next page. Read-only and idempotent. Requires the Admin API Key on the connection.', idempotent: true },
+  usageHints: { description: 'Lists recent Dittofeed message deliveries (emails, SMS, push, webhooks sent by journeys or broadcasts) with user, status, template and send time, newest first. Optionally filter by userId. Use to check whether a user received a message. Returns at most 100 deliveries per call; pass the returned cursor to get the next page. Read-only and idempotent. Requires the Admin API Key on the connection.', idempotent: true },
   props: {
     userId: Property.ShortText({
       displayName: 'User ID',

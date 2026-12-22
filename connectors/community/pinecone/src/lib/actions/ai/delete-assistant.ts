@@ -12,7 +12,7 @@ export const pineconeDeleteAssistantAction = createAction({
 	description: 'Permanently deletes an assistant and its files.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes an assistant and every file uploaded to it; this cannot be undone.',
 		idempotent: false,

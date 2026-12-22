@@ -10,7 +10,7 @@ export default createAction({
   displayName: 'Add Items to Playlist',
   description: 'Adds tracks or episodes to the playlist',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Adds tracks or episodes (Spotify URIs or open.spotify.com links) to a playlist, optionally at a 0-based position. Lists over 100 items are sent in batches of 100. Use it to append items; to overwrite the whole playlist use Replace Playlist Items. Not idempotent: repeating the call adds the items again, creating duplicates.",
     idempotent: false,
   },

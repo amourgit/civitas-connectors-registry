@@ -12,7 +12,7 @@ export const slackGetChannelHistoryAiAction = createAction({
   description:
     'Retrieve top-level messages from a Slack channel, optionally bounded by timestamps.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieve top-level (non-thread) messages from a channel you already have the ID for, paging through the full range and optionally bounded by oldest/latest timestamps; read-only and repeatable. Pass a channel ID (e.g. C0123ABCD); resolve a #name with Find Channel. Use Search Messages to find messages by content across the workspace, or Get Thread Replies to read replies within a thread.',
     idempotent: true,

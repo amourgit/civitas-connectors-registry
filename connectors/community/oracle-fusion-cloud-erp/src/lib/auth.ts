@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 const authDesc = `
 Connect to your Oracle Fusion Cloud ERP instance using Basic Authentication.
@@ -11,7 +11,7 @@ Connect to your Oracle Fusion Cloud ERP instance using Basic Authentication.
 Contact your Oracle administrator if you need REST API access enabled.
 `;
 
-export const oracleFusionCloudErpAuth = PieceAuth.CustomAuth({
+export const oracleFusionCloudErpAuth = ConnectorAuth.CustomAuth({
     description: authDesc,
     required: true,
     props: {
@@ -25,7 +25,7 @@ export const oracleFusionCloudErpAuth = PieceAuth.CustomAuth({
             description: 'Your Oracle Cloud username',
             required: true,
         }),
-        password: PieceAuth.SecretText({
+        password: ConnectorAuth.SecretText({
             displayName: 'Password',
             description: 'Your Oracle Cloud password',
             required: true,

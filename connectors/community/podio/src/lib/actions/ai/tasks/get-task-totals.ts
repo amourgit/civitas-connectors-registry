@@ -14,7 +14,7 @@ export const getTaskTotalsAction = createAction({
   description: 'Counts the active tasks of the connected user by due date.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns task counts for the connected user (completed yesterday, overdue, today, tomorrow, upcoming, later), for tasks assigned to them and tasks they reassigned, optionally limited to some workspaces. Space ids come from List Org Spaces.',
     idempotent: true,

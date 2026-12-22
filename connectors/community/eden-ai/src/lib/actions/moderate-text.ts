@@ -150,7 +150,7 @@ export const moderateTextAction = createAction({
   displayName: 'Moderate Text',
   description: 'Check text for explicit or harmful content.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moderate a text for explicit or policy-violating content via Eden AI, routed to a chosen provider, returning an NSFW likelihood plus per-category labels. Use it to screen user-generated or untrusted text before publishing or acting on it. Requires a provider and the text; language defaults to auto-detection. Read-only analysis with no side effect, so it is safe to repeat.',
     idempotent: true,

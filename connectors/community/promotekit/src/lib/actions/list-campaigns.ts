@@ -9,7 +9,7 @@ export const listCampaigns = createAction({
   displayName: 'List Campaigns',
   description: 'List all campaigns in your PromoteKit account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Retrieve all campaigns (up to 100) in the PromoteKit account, each with its commission type and amount. Use to discover campaign IDs and commission terms, e.g. before assigning an affiliate to a campaign. Read-only and safe to repeat.',
     idempotent: true,
   },

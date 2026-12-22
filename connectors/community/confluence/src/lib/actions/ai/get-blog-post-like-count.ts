@@ -13,7 +13,7 @@ export const getBlogPostLikeCountAction = createAction({
 	description: 'Gets how many likes a blog post has.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns the number of likes on a Confluence blog post.',
 		idempotent: true,
 	},

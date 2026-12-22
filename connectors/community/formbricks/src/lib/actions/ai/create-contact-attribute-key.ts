@@ -11,7 +11,7 @@ export const createContactAttributeKeyAiAction = createAction({
   displayName: 'Create Contact Attribute Key (AI)',
   description: 'Creates a custom contact attribute key in a workspace ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a custom Formbricks contact attribute key (letters, numbers, underscores) in a workspace. Usually not needed before upserting contacts, since unknown keys are created automatically there. Fails with a conflict if the key already exists, so check List Contact Attribute Keys first.',
     idempotent: false,

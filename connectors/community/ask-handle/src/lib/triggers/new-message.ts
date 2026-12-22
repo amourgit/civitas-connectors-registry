@@ -13,7 +13,7 @@ export const newMessageTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Message',
   description: 'Triggers when a new message is received',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new message is added to any AskHandle chat room, including who sent it and whether it came from a support agent. Use to react to incoming conversation activity in real time.',
   },
   type: TriggerStrategy.WEBHOOK,

@@ -11,7 +11,7 @@ export const extractTextFromPdf = createAction({
 	displayName: 'Extract Plain Text from PDF',
 	description: 'Extracts plain text content from a PDF document.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Extracts the text of a source PDF (referenced by URL), optionally limited to specific pages (first page is 0). By default it reads the embedded text (4 credits per page); turn on OCR for scanned documents or layout-preserving text (21 credits per page). Use when an agent needs the raw text of a document. Read-only and idempotent.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const getCampaignSummaryAction = createAction({
   displayName: 'Get Campaign Summary',
   description: 'Returns the reporting summary of a sent campaign.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the reporting totals of one sent Campaign Monitor campaign: recipients, total and unique opens, clicks, unsubscribes, bounces, spam complaints, forwards, likes, mentions and the web version and Worldview links. Read-only and idempotent.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const listMessages = createAction({
   displayName: 'List Messages',
   description: 'List recent events in a room, newest first.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the timeline of a room, newest first, up to limit (1-100, default 20). room accepts a room ID or alias. By default only m.room.message events are returned; set messagesOnly false to include reactions, state and other events. When hasMore is true pass nextToken back as from for the next older page. Encrypted rooms return encrypted true events without body. Read-only.',
     idempotent: true,

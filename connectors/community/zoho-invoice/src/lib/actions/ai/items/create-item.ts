@@ -14,7 +14,7 @@ export const createItemAction = createAction({
 	description: 'Creates a product or service item.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an item (product or service) that can be added to invoices and estimates. Not idempotent: each call creates a new item, so use List Items first to avoid duplicates.',
 		idempotent: false,

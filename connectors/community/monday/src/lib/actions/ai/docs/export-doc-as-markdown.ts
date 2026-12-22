@@ -12,7 +12,7 @@ export const exportDocAsMarkdownAction = createAction({
   displayName: 'Export Doc as Markdown',
   description: 'Exports the content of a monday doc as markdown.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read a monday.com doc (or only selected block IDs) as a single markdown string. Prefer this over Get Doc Blocks whenever you need to read or summarize the doc content. Read-only and safe to retry.',
     idempotent: true,

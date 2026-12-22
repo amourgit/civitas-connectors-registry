@@ -10,7 +10,7 @@ export const addTaskAssignees = createAction({
   description: 'Assign members to a task, keeping the current assignees.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Adds one or more members to a Nifty task's assignees without touching the others. Use after List Members to get member IDs; requires task_id and at least one member ID. Idempotent: adding someone already assigned changes nothing.",
     idempotent: true,

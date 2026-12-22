@@ -16,7 +16,7 @@ export const shopifyAiCreateBlog = createAction({
   displayName: 'Create Blog',
   description: 'Create a new blog on the online store.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a blog on the online store and returns it with its id. Only the title is required; the handle is generated from the title when left empty. comment_policy decides whether readers can comment (CLOSED, MODERATED or AUTO_PUBLISHED); when empty Shopify\'s default applies. Each call creates another blog, so do not repeat it after a success. Needs the write_content access scope.',
     idempotent: false,

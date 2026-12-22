@@ -1,4 +1,4 @@
-import { PieceAuth, OAuth2AuthorizationMethod } from '@civitas/connector-sdk';
+import { ConnectorAuth, OAuth2AuthorizationMethod } from '@civitas/connector-sdk';
 import { OAuth2GrantType } from '@civitas/connector-sdk';
 
 const markdown = `
@@ -16,7 +16,7 @@ To obtain your Reddit API credentials:
 6. Note down the client ID (under the app name) and client secret.
 `;
 
-export const redditAuth = PieceAuth.OAuth2({
+export const redditAuth = ConnectorAuth.OAuth2({
   description: markdown,
   authUrl: 'https://www.reddit.com/api/v1/authorize',
   tokenUrl: 'https://www.reddit.com/api/v1/access_token',

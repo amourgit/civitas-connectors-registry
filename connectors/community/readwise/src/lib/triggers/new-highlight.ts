@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -17,7 +17,7 @@ import {
 } from '../common/client';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof readwiseAuth>,
+  CredentialValueForAuthProperty<typeof readwiseAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -45,7 +45,7 @@ export const newHighlight = createTrigger({
   name: 'new_highlight',
   displayName: 'New Highlight',
   description: 'Fires when a new highlight is saved to Readwise.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new highlight is created in the connected Readwise account, emitting that highlight. Polls Readwise on an interval and surfaces each newly added highlight as a separate event.',
   },

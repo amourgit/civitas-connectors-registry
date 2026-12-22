@@ -1,10 +1,10 @@
 import {
   createTrigger,
   TriggerStrategy,
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
   Property,
   StaticPropsValue,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -21,7 +21,7 @@ const props = {
     required: false,
   }),
 };
-const polling: Polling<AppConnectionValueForAuthProperty<typeof appfollowAuth>, StaticPropsValue<typeof props>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof appfollowAuth>, StaticPropsValue<typeof props>> = {
   strategy: DedupeStrategy.LAST_ITEM,
   items: async ({ auth, propsValue, lastItemId }) => {
     if (lastItemId === undefined || lastItemId === null) {
@@ -42,7 +42,7 @@ export const newTag = createTrigger({
   classification: 'READ',
   displayName: 'New Tag',
   description: 'Triggered when a new tag is added',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new tag is added to the AppFollow account. Each event represents a single newly created tag with its name, category, and color.',
   },

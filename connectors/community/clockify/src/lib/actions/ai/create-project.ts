@@ -13,7 +13,7 @@ export const createProjectAction = createAction({
 	description: 'Creates a project in a workspace.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a project in a Clockify workspace, optionally for a client, and returns it with its ID. Not idempotent: project names must be unique per client, so a repeat fails.',
 		idempotent: false,

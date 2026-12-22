@@ -4,7 +4,7 @@ import {
   OAuth2PropertyValue,
   Property,
   DropdownOption,
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
 } from '@civitas/connector-sdk';
 import { getGraphBaseUrl } from '../common/microsoft-cloud';
 import { microsoftSharePointCommon } from '../common';
@@ -27,7 +27,7 @@ export const copyItemWithinSiteAction = createAction({
   displayName: 'Copy File or Folder Within Site',
   description: 'Copy a file or folder to another folder within the same site.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Copies a file or folder to another folder within the same SharePoint site and drive, optionally renaming the copy; select the root to copy to the drive top level. Use for same-site duplication; for cross-site copies use the across-sites variant. The conflict behavior (fail, replace, or rename) controls name clashes. Not idempotent: each run produces another copy (rename mode) or overwrites the target (replace mode).',
     idempotent: false,
   },
@@ -72,7 +72,7 @@ export const copyItemWithinSiteAction = createAction({
             options: [],
           };
         }
-        const authValue = auth as PiecePropValueSchema<
+        const authValue = auth as ConnectorPropValueSchema<
           typeof microsoftSharePointAuth
         >;
         const cloud = (authValue as OAuth2PropertyValue).props?.['cloud'] as string | undefined;

@@ -13,7 +13,7 @@ export const linearProjectStatusUpdateEditAtomic = createAction({
   displayName: 'Edit Project Status Update (AI)',
   description: 'Change the text or health of a posted project status update.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edits a posted Linear project status update: replaces its markdown body and/or changes its health; whatever you leave out stays as it is. This edits the progress report, not the project (use Update Project for that). Idempotent: repeating the same edit leaves the update unchanged.',
     idempotent: true,

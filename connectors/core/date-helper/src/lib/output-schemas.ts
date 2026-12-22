@@ -66,5 +66,5 @@ export const lastDayOfPreviousMonthActionOutputSchema = formattedDateResult(
  * wrong on the calendar fields — it renders a year as "2,026".
  *
  * The units each action supports are already enumerated in its
- * `aiMetadata.description`, so AI/MCP consumers are not left guessing.
+ * `usageHints.description`, so AI/MCP consumers are not left guessing.
  */

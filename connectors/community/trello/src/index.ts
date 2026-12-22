@@ -4,8 +4,8 @@ import {
   createCustomApiCallAction,
   httpClient,
 } from '@civitas/connector-common';
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCard } from './lib/actions/card/create-card';
 import { getCard } from './lib/actions/card/get-card';
 import { updateCard } from './lib/actions/card/update-card';
@@ -97,7 +97,7 @@ To obtain your API key and token, follow these steps:
 7. Authorize the app and copy the generated token.
 8. Paste the token into the Trello Token field.
 `;
-export const trelloAuth = PieceAuth.BasicAuth({
+export const trelloAuth = ConnectorAuth.BasicAuth({
   description: markdownProperty,
   required: true,
   username: {
@@ -139,13 +139,12 @@ export const trelloAuth = PieceAuth.BasicAuth({
   },
 });
 
-export const trello = createPiece({
+export const trello = createConnector({
   displayName: 'Trello',
   description: 'Project management tool for teams',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/trello.png',
   authors: ["Salem-Alaa", "kishanprmr", "MoShizzle", "khaledmashaly", "abuaboud", "AshotZaqoyan", "OdaiAhmed99"],
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   auth: trelloAuth,
   actions: [createCard, getCard, updateCard, deleteCard, getCardAttachments, addCardAttachment, getCardAttachment, deleteCardAttachment,
     // audience:'ai' agent atomics

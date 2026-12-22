@@ -11,7 +11,7 @@ export const getContactSurveyLinkAiAction = createAction({
   displayName: 'Get Personal Survey Link (AI)',
   description: 'Generates a personal survey link for a survey ID and contact ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Generate a personalized Formbricks link survey URL for one contact, so the answers are attributed to that contact. Optional expirationDays (1 to 365); otherwise the link never expires. Creates no record and does not send anything; safe to retry.',
     idempotent: true,

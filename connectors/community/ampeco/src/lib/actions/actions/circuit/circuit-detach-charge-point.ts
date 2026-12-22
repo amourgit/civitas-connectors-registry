@@ -15,7 +15,7 @@ export const circuitDetachChargePointAction = createAction({
   displayName: 'Actions - Circuit - Detach Charge Point',
   description: 'Circuit / Detach Charge Point.',
   audience: 'both',
-  aiMetadata: { description: 'Remove a charge point from a circuit\'s dynamic load management, addressed by circuit and charge point IDs. Inverse of circuit-attach-charge-point. Idempotent: detaching a charge point that is not on the circuit has no further effect.', idempotent: true },
+  usageHints: { description: 'Remove a charge point from a circuit\'s dynamic load management, addressed by circuit and charge point IDs. Inverse of circuit-attach-charge-point. Idempotent: detaching a charge point that is not on the circuit has no further effect.', idempotent: true },
   props: {
         
   circuit: Property.Number({

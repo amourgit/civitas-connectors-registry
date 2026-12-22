@@ -11,7 +11,7 @@ export const deleteDraftAction = createAction({
 	displayName: 'Delete Draft',
 	description: 'Delete an existing draft.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a Typefully draft identified by its draft ID within a social set. Use to remove an unwanted draft; this is destructive and cannot be undone. Requires both the social set ID and the draft ID. Repeating the call on an already-deleted draft has no further effect.',
 		idempotent: false,

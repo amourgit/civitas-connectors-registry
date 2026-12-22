@@ -13,7 +13,7 @@ export const updateDocumentChunkAction = createAction({
 	description: 'Replaces the text and metadata of one chunk.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Replaces the text (and optionally the metadata) of one chunk of a document loader. Chunk IDs come from Get Document Chunks. Run Refresh Document Store or Upsert Document afterwards to update the vector store.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export default createAction({
   description: 'Fetches customers from Clockodo',
   audience: 'both',
   outputSchema: clockodoOutputSchemas.customers,
-  aiMetadata: { description: 'List Clockodo customers, optionally filtered by active status. Read-only and repeatable. Use to discover customers or resolve a customer ID by name before another call; supply a page number to read one page at a time, or omit it to retrieve all matching customers.', idempotent: true },
+  usageHints: { description: 'List Clockodo customers, optionally filtered by active status. Read-only and repeatable. Use to discover customers or resolve a customer ID by name before another call; supply a page number to read one page at a time, or omit it to retrieve all matching customers.', idempotent: true },
   props: {
     active_filter: Property.Checkbox({
       displayName: 'Active Filter',

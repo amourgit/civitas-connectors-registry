@@ -15,7 +15,7 @@ export const sendNotification = createAction({
   displayName: 'Send Notification',
   description: 'Send a push notification to a Pushover user or group.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Sends a push notification through Pushover to the device(s) tied to the configured user/group key. Use to alert a person or group on their phone/desktop. The message body is required; optional priority (-2 to 2) controls urgency, and emergency priority (2) additionally requires retry and expire values. Not idempotent: each call delivers a new notification.',
     idempotent: false,
   },

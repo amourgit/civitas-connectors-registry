@@ -14,7 +14,7 @@ export const getBotAction = createAction({
   description: 'Gets a bot account by its user ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one bot account (username, display name, description, owner). Takes the bot\'s user ID from Create Bot or List Bots. A disabled bot is only found with Include Disabled set to "true".',
     idempotent: true,

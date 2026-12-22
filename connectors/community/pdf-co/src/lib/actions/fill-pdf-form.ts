@@ -13,7 +13,7 @@ export const fillPdfForm = createAction({
 	description: 'Fill the form fields of a fillable PDF by field name.',
 	audience: 'both',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fills existing form fields of a fillable PDF (public URL or file) by exact field name, optionally flattening the result so it can no longer be edited. Get the exact names from Get PDF Form Fields; checkboxes take "true". Costs 21 credits per page. Not idempotent: each call runs a new job and creates a new output.',
 		idempotent: false,

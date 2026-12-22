@@ -12,7 +12,7 @@ export const getClassSalesReportAction = createAction({
 	description: 'Runs the Sales by Class Summary report.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs the Sales by Class Summary report: sales totals per class for a date range or named period. Needs class tracking turned on in the company settings. Returns QuickBooks\' report body: Header, Columns and nested Rows.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const listLeadFormsAction = createAction({
 	description: 'Lists the lead forms of a Facebook Page.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every lead form (instant form) on a Facebook Page, active and archived, with its id, name, status, locale, creation time and lead count. Use it to find the Form ID that List Leads and Get Lead Form need.',
 		idempotent: true,

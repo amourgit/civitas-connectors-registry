@@ -13,7 +13,7 @@ export const getOnCallAction = createAction({
     displayName: 'Get Who Is On Call',
     description: 'Get who is on call for a schedule, now or at a given time.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Returns the on-call participants of one JSM Operations schedule at the current time or a given date, including users reached through teams or escalations, plus a comma-separated list of on-call user account IDs. Needs an Atlassian account connection. Safe to retry.',
         idempotent: true,

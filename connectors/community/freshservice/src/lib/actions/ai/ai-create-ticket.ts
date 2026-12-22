@@ -12,7 +12,7 @@ export const aiCreateTicket = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: freshserviceSchemas.ticket,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Freshservice ticket (incident or service request). Identify the requester either by numeric requester_id (from Find Requester) or by email; an unknown email creates a new requester. Status defaults to 2 (Open) and priority to 1 (Low). Agent, group and department ids come from List Agents, List Groups and List Departments. Not idempotent — every call creates a new ticket, so do not retry after a success.',
     idempotent: false,

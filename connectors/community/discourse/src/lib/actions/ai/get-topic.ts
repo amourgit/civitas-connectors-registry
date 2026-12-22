@@ -14,7 +14,7 @@ export const getTopicAction = createAction({
   displayName: 'Get Topic',
   description: 'Returns a Discourse topic by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get one Discourse topic by numeric topic ID: title, category, tags, status flags, counts and the first post HTML. Use Get Topic Posts for the replies. Read-only.',
     idempotent: true,

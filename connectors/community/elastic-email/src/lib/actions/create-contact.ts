@@ -10,7 +10,7 @@ export const createContactAction = createAction({
   displayName: 'Create Contact',
   description: 'Create a new contact in Elastic Email.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new contact in Elastic Email from an email address, with optional name, status, and custom fields, without attaching it to any mailing list. Use when you only need the contact to exist; use Add Contact to Mailing List when it must also join specific lists. Each call appends the contact, so it is not idempotent.',
     idempotent: false,

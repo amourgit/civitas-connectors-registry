@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { SoftrAuth } from './lib/common/auth';
 import { softrClient } from './lib/common/client';
@@ -35,12 +35,11 @@ import { updateRecordAi } from './lib/actions/update-record-ai';
 import { upsertRecordAi } from './lib/actions/upsert-record-ai';
 import { newDatabaseRecord } from './lib/triggers/new-database-record';
 
-export const softr = createPiece({
+export const softr = createConnector({
 	displayName: 'Softr',
 	auth: SoftrAuth,
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/softr.png',
-	categories: [PieceCategory.CONTENT_AND_FILES, PieceCategory.PRODUCTIVITY],
+	categories: [ConnectorCategory.CONTENT_AND_FILES, ConnectorCategory.PRODUCTIVITY],
 	authors: ['Sanket6652', 'Talaljaber'],
 	actions: [
 		createAppUser,

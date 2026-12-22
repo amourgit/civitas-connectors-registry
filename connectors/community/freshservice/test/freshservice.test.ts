@@ -208,7 +208,7 @@ describe('triggers', () => {
       .mockResolvedValueOnce(okResponse({ tickets: [{ id: 7, updated_at: '2026-10-01T00:00:00Z' }] }))
       .mockResolvedValueOnce(okResponse({ tickets: [{ id: 7, updated_at: '2026-10-01T00:00:00Z' }] }));
     expect((await updatedTicket.run({ auth, propsValue: {}, store, files: {} })).map(readId)).toEqual([7]);
-    await updatedTicket.onEnable({ auth, propsValue: {}, store, files: {}, webhookUrl: '', isRepublish: true });
+    await updatedTicket.onEnable({ auth, propsValue: {}, store, files: {}, webhookUrl: '', isResubscribe: true });
     expect((await updatedTicket.run({ auth, propsValue: {}, store, files: {} })).map(readId)).toEqual([]);
     expect(spy).toHaveBeenCalledTimes(2);
   });
@@ -238,7 +238,7 @@ describe('triggers', () => {
   it('a republish of a flow last polled by a version without the boundary key does not re-fire the last ticket', async () => {
     const lastPoll = Date.parse('2026-10-01T00:00:05Z');
     const store = makeStore({ lastPoll });
-    await updatedTicket.onEnable({ auth, propsValue: {}, store, files: {}, webhookUrl: '', isRepublish: true });
+    await updatedTicket.onEnable({ auth, propsValue: {}, store, files: {}, webhookUrl: '', isResubscribe: true });
     vi.spyOn(httpClient, 'sendRequest').mockResolvedValueOnce(okResponse({ tickets: [{ id: 9, updated_at: '2026-10-01T00:00:05Z' }] }));
     expect(await updatedTicket.run({ auth, propsValue: {}, store, files: {} })).toHaveLength(0);
   });
@@ -310,7 +310,6 @@ describe('ai actions', () => {
     expect(actions.filter((a) => a.audience === 'human' && a.name !== 'custom_api_call')).toHaveLength(11);
     const aiNames = actions.filter((a) => a.audience === 'ai').map((a) => a.name);
     expect(new Set(aiNames).size).toBe(aiNames.length);
-    expect(freshservice.minimumSupportedRelease).toBe('0.86.4');
   });
 
   it('every action except custom api call and every trigger has an outputSchema', () => {

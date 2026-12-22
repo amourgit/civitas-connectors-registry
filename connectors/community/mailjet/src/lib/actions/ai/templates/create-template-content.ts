@@ -13,7 +13,7 @@ export const mailjetCreateTemplateContentAction = createAction({
 	description: 'Adds a new draft content version to a template.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Saves a new draft content version (HTML, text and/or MJML plus headers) for a template. Provide at least one of HTML Part, Text Part or MJML Part. Publish it with Publish Template Content.',
 		idempotent: false,

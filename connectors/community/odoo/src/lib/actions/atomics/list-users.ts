@@ -14,7 +14,7 @@ export const odooListUsers = createAction({
   displayName: 'List Users',
   description: 'List internal Odoo users (salespeople, assignees).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists internal Odoo users (res.users, portal users excluded), optionally filtered by name, login or email. Use to get the user ID for salesperson, project manager or task assignee fields. Read-only and idempotent.',
     idempotent: true,

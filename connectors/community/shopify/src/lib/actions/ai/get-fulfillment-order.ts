@@ -16,7 +16,7 @@ export const shopifyAiGetFulfillmentOrder = createAction({
   displayName: 'Get Fulfillment Order',
   description: 'Get one fulfillment order with its status, holds, location and line items.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one fulfillment order: status and request status, assigned location, destination, delivery method, active holds (with the hold ids release_fulfillment_order_hold needs), the actions Shopify allows on it right now (supported_actions, for example CREATE_FULFILLMENT, HOLD, MOVE, RELEASE_HOLD) and its line items with remaining quantities, 50 per call: while line_items_truncated is true, call again with line_items_after set to line_items_end_cursor to read the next 50. Destination name, email and phone may be redacted on Basic-plan stores (see redacted_fields). Needs the read_merchant_managed_fulfillment_orders access scope. Read-only.',
     idempotent: true,

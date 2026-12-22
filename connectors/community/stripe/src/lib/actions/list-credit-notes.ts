@@ -16,7 +16,7 @@ export const stripeListCreditNotes = createAction({
   displayName: 'List Credit Notes (Agent)',
   description: 'List Stripe credit notes.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pages through credit notes, newest first, optionally filtered by invoice or customer. Use to enumerate credit notes or resolve a credit note ID; use Get Credit Note when you have the cn_ ID. Read-only and idempotent.',
     idempotent: true,

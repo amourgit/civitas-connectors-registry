@@ -60,7 +60,7 @@ export const getCampaignAnalytics = createAction({
   displayName: 'Get Campaign Analytics',
   description: 'Gets opens, clicks and replies for one campaign over a date range.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves performance analytics (sent, opens, clicks, replies, per-step breakdowns, and activity) for one ReachInbox campaign over a date range. Use to report on or evaluate a specific campaign. Requires a campaign id and start/end dates in YYYY-MM-DD format; read-only and idempotent.',
     idempotent: true,

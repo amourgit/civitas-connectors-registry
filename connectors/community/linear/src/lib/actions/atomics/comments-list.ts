@@ -13,7 +13,7 @@ export const linearCommentsListAtomic = createAction({
   displayName: 'List Comments (AI)',
   description: 'List comments, usually the comments of one issue.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Linear comments with body, author and thread parent, normally for one issue (UUID or identifier like ENG-123), one page at a time. Without an issue it lists recent comments across the workspace. Use to read a discussion or find the comment ID to reply to, resolve or react to. Read-only and idempotent.',
     idempotent: true,

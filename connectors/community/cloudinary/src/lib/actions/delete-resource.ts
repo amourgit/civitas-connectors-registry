@@ -11,7 +11,7 @@ export const deleteResource = createAction({
   displayName: 'Delete Resource',
   description: 'Permanently delete images, videos, or files from Cloudinary.',
   audience: 'human',
-  aiMetadata: { description: 'Permanently deletes Cloudinary assets, selected either by a list of public IDs, by a tag, or by a public-ID prefix. Use to remove media from the account; this is a destructive bulk operation, so confirm the selection before calling. Not idempotent: it mutates account state and can also strip derived assets or invalidate the CDN cache.', idempotent: false },
+  usageHints: { description: 'Permanently deletes Cloudinary assets, selected either by a list of public IDs, by a tag, or by a public-ID prefix. Use to remove media from the account; this is a destructive bulk operation, so confirm the selection before calling. Not idempotent: it mutates account state and can also strip derived assets or invalidate the CDN cache.', idempotent: false },
   propertyGroups: [
     { key: 'mode', display: 'section', label: 'What to Delete', icon: 'trash', props: ['deletion_mode', 'mode_info', 'resource_type'] },
     { key: 'public_ids', display: 'section', label: 'By Public IDs', icon: 'file', props: ['public_ids_dropdown', 'public_ids_manual'] },

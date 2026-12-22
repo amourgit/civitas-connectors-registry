@@ -17,7 +17,7 @@ export const newPostsByAuthor = createTrigger({
   classification: 'READ',
   displayName: 'New Posts by Author',
   description: 'Triggers when a selected author creates a new post',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a chosen Bluesky author (picked from your following list or by handle) publishes a new post; each event represents one new post by that author, optionally including their replies and the posts they repost.',
   },
@@ -116,12 +116,12 @@ export const newPostsByAuthor = createTrigger({
           store: context.store,
           storeKey: STORE_KEY,
           fetchPage: authorPage({ agent, config, did: await authorDid({ agent, config }) }),
-          isRepublish: context.isRepublish,
+          isResubscribe: context.isResubscribe,
         }),
     });
   },
   async onDisable(context) {
-    await blueskyPolling.onDisable({ store: context.store, storeKey: STORE_KEY, isRepublish: context.isRepublish });
+    await blueskyPolling.onDisable({ store: context.store, storeKey: STORE_KEY, isResubscribe: context.isResubscribe });
   },
   async run(context) {
     const config = authorConfig(context.propsValue);

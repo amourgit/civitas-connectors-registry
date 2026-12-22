@@ -11,7 +11,7 @@ export const deleteFile = createAction({
 	displayName: 'Delete File',
 	description: 'Permanently delete an uploaded file.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one uploaded file and its metadata by UUID; this cannot be undone and breaks any batch job or OCR call that still references it. Confirm the id with List Files or Get File first. Not idempotent: a repeat call fails because the file is gone.',
 		idempotent: false,

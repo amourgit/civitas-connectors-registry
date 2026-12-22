@@ -9,7 +9,7 @@ export const findAccount = createAction({
   displayName: 'Find Account',
   description: 'List company accounts and optionally filter by email domain or external ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List Front company accounts, optionally narrowing the results by email domain or external ID. Use to look up an account ID before updating it or to enumerate accounts. Read-only and idempotent: it never modifies data.',
     idempotent: true,

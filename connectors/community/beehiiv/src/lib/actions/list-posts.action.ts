@@ -14,7 +14,7 @@ export const listPostsAction = createAction({
 	description:
 		'Retrieves posts of a publication, newest first by default. With Limit and Page empty it returns all matching posts (up to 10,000, or 1,000 when content is expanded); otherwise it returns only the requested page with paging info.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists posts of a beehiiv publication (Publication ID from "List Publications"), filtered by Audience (all, free, premium), Platform (all, web, email, both), Status (all, draft, confirmed = published or scheduled, archived), Content Tags (any tag matches) and Slugs, sorted by Order By and Direction (default created, newest first). Agents should always set Limit (1-100) and Page (1-100): the result is { items, page, limit, total_pages, total_results, has_more }; call again with Page + 1 while has_more is true. With Limit and Page both empty it returns every match in items (fails past 10,000, or past 1,000 when Extra Data includes any content; narrow the filters). Extra Data adds stats or rendered HTML; content can be very large, so in lists request only Stats and use "Get Post" for one post body. Read-only.',
 		idempotent: true,

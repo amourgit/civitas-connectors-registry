@@ -14,7 +14,7 @@ export const updateItemValuesAction = createAction({
   description: 'Sets the values of several fields on an item.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the values of the fields in the map on an item, keyed by field id or external id; [] clears a field. Use Update Item to also change tags, files or the external id, or to guard against conflicting edits with a revision. The item id comes from Filter Items or Get Item; field ids from Get App.',
     idempotent: true,

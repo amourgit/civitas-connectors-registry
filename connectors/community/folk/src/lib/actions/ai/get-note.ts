@@ -12,7 +12,7 @@ export const getNote = createAction({
   audience: 'ai',
   classification: 'READ',
   outputSchema: folkOutputSchemas.note,
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Folk note by ID: content, visibility, the record it belongs to, author and parent note. Read-only.',
     idempotent: true,
   },

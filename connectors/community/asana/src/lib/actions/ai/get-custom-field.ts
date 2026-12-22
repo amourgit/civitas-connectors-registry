@@ -10,7 +10,7 @@ export const asanaGetCustomFieldAction = createAction({
   displayName: 'Get Custom Field',
   description: 'Get the definition of an Asana custom field (paid Asana plans only).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one custom field definition: name, type, description, number format and precision, notification setting and, for select fields, every enum option with its gid, color and enabled flag. Use it to find enum option gids before Update Custom Field Enum Option or Reorder Custom Field Enum Option. Needs a paid Asana plan; a free workspace gets a paid-plan error. Read-only and safe to retry.',
     idempotent: true,

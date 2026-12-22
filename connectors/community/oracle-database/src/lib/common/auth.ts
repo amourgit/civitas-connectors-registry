@@ -1,12 +1,12 @@
 import {
-  PieceAuth,
+  ConnectorAuth,
   Property,
   StaticPropsValue,
 } from '@civitas/connector-sdk';
 import { OracleRunnerError, runnerPool } from './runner-pool';
 import type { RunnerAuth } from './runner-protocol';
 
-export const oracleDbAuth = PieceAuth.CustomAuth({
+export const oracleDbAuth = ConnectorAuth.CustomAuth({
   description: `Connect to Oracle Database using either Service Name (host/port/service) or a full connection string.`,
   required: true,
   props: {
@@ -47,7 +47,7 @@ export const oracleDbAuth = PieceAuth.CustomAuth({
       displayName: 'Username',
       required: true,
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       required: true,
     }),

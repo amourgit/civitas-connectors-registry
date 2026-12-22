@@ -13,7 +13,7 @@ export const kitCreateCustomField = createAction({
   displayName: 'Create Custom Field',
   description: 'Create a custom subscriber field.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one custom subscriber field from a label; Kit derives its key (lowercase, underscored) and returns it. Labels must be unique and the account allows at most 140 fields. Check List Custom Fields first, because a retry with an existing label fails.',
     idempotent: false,

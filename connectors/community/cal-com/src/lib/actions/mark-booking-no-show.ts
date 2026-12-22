@@ -23,7 +23,7 @@ export const calcomMarkBookingNoShow = createAction({
   description: 'Mark the host and/or a specific attendee absent for a Cal.com booking.',
   audience: 'ai',
   outputSchema: bookingActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Flags whether the host and/or one attendee (by email) were absent for a booking. At least one of Host Absent or Attendee Email must be set. Idempotent: re-applying the same absent flag is a no-op.',
     idempotent: true,

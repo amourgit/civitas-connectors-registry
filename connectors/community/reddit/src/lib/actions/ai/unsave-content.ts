@@ -12,7 +12,7 @@ export const redditUnsaveContent = createAction({
   description: 'Removes a post or comment from your saved items.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a post (t3_) or comment (t1_) from your saved items; harmless when it is not saved. Needs the `save` scope: older connections must reconnect.',
     idempotent: true,

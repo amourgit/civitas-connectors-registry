@@ -12,7 +12,7 @@ export const setTopicStatusAction = createAction({
   displayName: 'Set Topic Status',
   description: 'Closes, archives, pins or unlists a Discourse topic, or reverses it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Turn one status flag of a Discourse topic on or off by numeric topic ID: closed (no new replies), archived (read-only), pinned (top of category, optional until date), pinned_globally, or visible (listed). Needs moderator rights. Reversible by calling again with Enabled flipped; safe to retry.',
     idempotent: true,

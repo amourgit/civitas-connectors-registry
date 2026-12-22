@@ -14,7 +14,7 @@ export const unlikePost = createAction({
   description: 'Remove your like from a post',
   audience: 'both',
   outputSchema: unlikePostOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the connected account\'s like from a Bluesky post given its bsky.app link or AT-URI. Use to undo Like Post. Idempotent: when the post is not liked it changes nothing and returns removed=false.',
     idempotent: true,

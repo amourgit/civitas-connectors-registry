@@ -12,7 +12,7 @@ export const getAgent = createAction({
 	displayName: 'Get Agent',
 	description: 'Get the configuration of a Mistral agent (Beta).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one Mistral agent’s configuration (Beta) by agent id: model, instructions, tools, libraries and version numbers, optionally at a specific version. Get agent ids from List Agents or Create Agent. Read-only; safe to retry.',
 		idempotent: true,

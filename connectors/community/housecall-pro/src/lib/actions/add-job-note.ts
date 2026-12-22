@@ -9,7 +9,7 @@ export const addJobNote = createAction({
   displayName: "Add job note",
   description: "Add a note to a job",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Append a text note to a Housecall Pro job by job ID. Not idempotent: each call adds another note, so repeating it creates duplicate notes.",
     idempotent: false,
   },

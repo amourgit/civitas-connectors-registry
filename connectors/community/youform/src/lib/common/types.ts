@@ -1,6 +1,6 @@
-import type { AppConnectionType } from '@civitas/connector-sdk';
+import type { CredentialType } from '@civitas/connector-sdk';
 
-export type YouformAuthValue = { type: AppConnectionType.SECRET_TEXT; secret_text: string };
+export type YouformAuthValue = { type: CredentialType.SECRET_TEXT; secret_text: string };
 
 export type YouformUser = { id: number; first_name?: string; last_name?: string; email?: string };
 export type YouformForm = {

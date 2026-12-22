@@ -13,7 +13,7 @@ export const createDatabase = createAction({
 	displayName: 'Create Database',
 	description: 'Creates a new database in a Softr workspace.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a new, empty Softr database and returns its ID. Needs the workspace ID, which the user copies from the Softr Studio URL (no API can look it up). Add tables next with Create Table. Each call creates another database.',
 		idempotent: false,

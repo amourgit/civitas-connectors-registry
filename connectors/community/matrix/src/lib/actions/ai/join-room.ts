@@ -12,7 +12,7 @@ export const joinRoom = createAction({
   displayName: 'Join Room',
   description: 'Join a room by ID or alias, or accept an invite.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Joins a room (or accepts a pending invite) by room ID (!...) or alias (#room:server) and returns the roomId. Rooms on other servers may need via (server names that are in the room). Joining a room the account is already in succeeds and changes nothing. Fails for invite-only rooms without an invite.',
     idempotent: true,
   },

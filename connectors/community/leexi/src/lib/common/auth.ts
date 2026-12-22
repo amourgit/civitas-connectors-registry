@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { LeexiApiError, leexiApi } from './client';
 
-export const leexiAuth = PieceAuth.BasicAuth({
+export const leexiAuth = ConnectorAuth.BasicAuth({
   required: true,
   description: `You can obtain Key ID and secret from [API Keys Settings](https://app.leexi.ai/en/settings/api_keys).
 

@@ -11,7 +11,7 @@ export const fetchMessages = createAction({
   displayName: 'Fetch Messages',
   description: 'Read the messages the server has cached for one or more topics.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads cached messages from one or more ntfy topics, newest first, optionally only since a duration, Unix timestamp or message ID, and filtered by priority, tags, exact title or exact message. "latest" returns only the newest entry, which is dropped when it is a clear/delete event and those are not included. Use to look back at what was sent; use List Scheduled Messages for pending ones. Only works while the server caches messages (12 hours on ntfy.sh); ntfy.sh writes its cache in batches, so a message published 1-3 seconds earlier may not be returned yet. Read-only and idempotent.',
     idempotent: true,

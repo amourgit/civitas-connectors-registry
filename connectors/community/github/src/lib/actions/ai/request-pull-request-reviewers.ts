@@ -12,7 +12,7 @@ export const githubRequestPullRequestReviewersAction = createAction({
   displayName: 'Request Pull Request Reviewers (Agent)',
   description: 'Requests reviews from users or teams on a pull request.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Requests reviews on a pull request (POST /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers) from user logins and/or team slugs. Provide at least one of reviewers or team_reviewers. Resolve logins via List Collaborators or Search Users. Idempotent: re-requesting an already-requested reviewer leaves the request in place.',
     idempotent: true,

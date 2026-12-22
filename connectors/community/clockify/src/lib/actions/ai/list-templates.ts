@@ -14,7 +14,7 @@ export const listTemplatesAction = createAction({
 	description: 'Lists the timesheet templates of a workspace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the timesheet templates (saved sets of project/task rows) in a workspace, optionally filtered by name. Use it to find a template ID. Returns one page.',
 		idempotent: true,

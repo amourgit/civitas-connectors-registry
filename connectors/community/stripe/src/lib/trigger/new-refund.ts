@@ -24,7 +24,7 @@ export const stripeNewRefund = createTrigger({
   classification: 'READ',
   displayName: 'New Refund',
   description: 'Fires when a refund is created, full or partial.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a refund is created in Stripe (the refund.created event), for a full or partial refund, emitting the refund record. Optional filters narrow firing to a specific charge ID or payment intent ID. Use to react to money returned to a customer, such as updating accounting or notifying them.',
   },

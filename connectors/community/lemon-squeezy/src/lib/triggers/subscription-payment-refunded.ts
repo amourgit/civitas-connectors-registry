@@ -9,7 +9,7 @@ export const subscriptionPaymentRefundedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Subscription Payment Refunded',
   description: 'Triggers when a subscription payment is refunded',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a subscription payment in Lemon Squeezy is refunded. Represents the refunded subscription invoice.',
   },
   type: TriggerStrategy.WEBHOOK,

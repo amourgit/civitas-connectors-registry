@@ -12,7 +12,7 @@ export default createAction({
   description: 'Updates a project in Clockodo',
   audience: 'human',
   outputSchema: clockodoOutputSchemas.project,
-  aiMetadata: { description: 'Update an existing Clockodo project identified by its numeric project ID, changing only the fields you supply (name, customer, budget, billing default, completed, note); marking completed needs at least one billable entry; billing complete marks all entries of the project as billed or not billed; billed amount is not used. Idempotent: re-sending the same values leaves the project unchanged. Requires a project ID; use Create Project to add a new one.', idempotent: true },
+  usageHints: { description: 'Update an existing Clockodo project identified by its numeric project ID, changing only the fields you supply (name, customer, budget, billing default, completed, note); marking completed needs at least one billable entry; billing complete marks all entries of the project as billed or not billed; billed amount is not used. Idempotent: re-sending the same values leaves the project unchanged. Requires a project ID; use Create Project to add a new one.', idempotent: true },
   props: {
     project_id: clockodoCommon.project_id(true, false, null),
     customer_id: clockodoCommon.customer_id(false),

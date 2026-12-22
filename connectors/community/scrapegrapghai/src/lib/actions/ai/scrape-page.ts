@@ -14,7 +14,7 @@ export const scrapePageAction = createAction({
 	description: 'Fetches a URL and returns its content in one or more formats.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetches one public URL and returns it in every selected format in a single call: markdown, HTML, links, images, an AI summary, an AI JSON extraction (with JSON Prompt), branding or a screenshot URL. Pick it for the raw page content; use Extract Data when you only need prompt-driven structured fields. Each format costs credits.',
 		idempotent: true,

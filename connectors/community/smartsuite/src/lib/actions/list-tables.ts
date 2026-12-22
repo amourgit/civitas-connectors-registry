@@ -28,7 +28,7 @@ export const listTables = createAction({
 	displayName: 'List Tables',
 	description: 'Lists the tables in a solution.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Builder version with a solution picker; agents should use List Tables (by ID). Returns the tables of the solution with ID, name, slug and field count. Read-only and idempotent.',
 		idempotent: true,
 	},
@@ -48,7 +48,7 @@ export const listTablesById = createAction({
 	displayName: 'List Tables (by ID)',
 	description: 'Lists the tables in a solution, by solution ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns the tables (SmartSuite calls them applications) in one solution, with ID, name, slug and field count. Needs a Solution ID from List Solutions. Next: Get Table Schema (by ID) to learn the field slugs before reading or writing records. Read-only and idempotent.',
 		idempotent: true,
 	},

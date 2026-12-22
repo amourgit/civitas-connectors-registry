@@ -17,7 +17,7 @@ export const updateBoard = createAction({
   displayName: 'Update Board',
   description: "Update a board's name, description, or privacy settings.",
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       "Updates an existing board's name, description, and/or privacy setting, identified by board_id. Use to rename or reconfigure a board the user owns; at least one field must be supplied. Mutates the board on each call, so it is not idempotent.",
     idempotent: false,

@@ -14,7 +14,7 @@ export const listPrivateChannelsAction = createAction({
   description: 'Lists all private channels of a team.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a page of every private channel in a team, including ones the connected user is not in. Needs the manage_system permission; regular users can see their own private channels with List User Team Channels.',
     idempotent: true,

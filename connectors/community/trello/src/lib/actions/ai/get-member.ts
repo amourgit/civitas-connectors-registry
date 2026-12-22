@@ -17,7 +17,7 @@ export const getMember = createAction({
   description: 'Get a Trello member by id or username.',
   audience: 'ai',
   outputSchema: getMemberActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves a Trello member profile by member id or username. Obtain a member id from Search Members or List Board Members. Read-only and idempotent.',
     idempotent: true,

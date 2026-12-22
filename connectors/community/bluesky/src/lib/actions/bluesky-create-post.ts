@@ -14,7 +14,7 @@ export const blueskyCreatePost = createAction({
   description: 'Publish one post with optional reply, quote, images, link card, labels and tags',
   audience: 'ai',
   outputSchema: aiCreatePostOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Publishes one new post from the connected Bluesky account: text up to 300 visible characters, with an optional reply target, quoted post, up to 4 image URLs with alt text, a link card, self-labels (sexual, nudity, porn, graphic-media), up to 3 language codes and up to 8 tags. Use for a single post or reply; use Delete Post to remove one. Not idempotent: each call creates a new post.',
     idempotent: false,

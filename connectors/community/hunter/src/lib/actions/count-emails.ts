@@ -12,7 +12,7 @@ export const countEmailsAction = createAction({
   displayName: 'Count Emails',
   description: 'Returns the number of email addresses found for a domain or company.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns how many email addresses Hunter knows for a domain or company (total, personal, generic, and counts by department and seniority), optionally only personal or generic ones. Use to gauge coverage before Domain Search. Give a domain or a company name (domain wins when both are set). Free: uses no credits. Read-only and idempotent.',
     idempotent: true,

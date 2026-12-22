@@ -13,7 +13,7 @@ export const getCampaignSummaryReportAction = createAction({
 	description: 'Gets sent, open, click, bounce and unsubscribe totals for a campaign.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets the engagement totals for a sent EmailOctopus campaign: sent, opened, clicked, bounced, complained and unsubscribed. Use Get Campaign Contact Report for the contacts behind a number.',
 		idempotent: true,

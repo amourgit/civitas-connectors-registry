@@ -3,7 +3,7 @@ import {
   httpClient,
   HttpMethod,
 } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 const markdownDescription = `
 Follow these instructions to get your CometAPI Key:
@@ -15,7 +15,7 @@ Follow these instructions to get your CometAPI Key:
 
 export const BASE_URL = 'https://api.cometapi.com/v1';
 
-export const cometApiAuth = PieceAuth.SecretText({
+export const cometApiAuth = ConnectorAuth.SecretText({
   description: markdownDescription,
   displayName: 'API Key',
   required: true,

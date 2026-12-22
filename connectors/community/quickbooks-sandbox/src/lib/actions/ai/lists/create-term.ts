@@ -13,7 +13,7 @@ export const createTermAction = createAction({
 	description: 'Creates a payment term such as Net 30.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a payment term, referenced by SalesTermRef on invoices and bills. Set either Due Days (a standard term, e.g. Net 30) or Day of Month Due (a date-driven term), not both. Not idempotent: each call creates a new term, and a duplicate name is rejected.',
 		idempotent: false,

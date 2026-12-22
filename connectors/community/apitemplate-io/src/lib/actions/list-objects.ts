@@ -13,7 +13,7 @@ export const listObjects = createAction({
   description:
     'Retrieves a list of generated PDFs and images with optional filtering',
   audience: 'both',
-  aiMetadata: { description: 'Lists previously generated PDFs and images for the account, optionally narrowed by template ID, transaction reference, date range, or external reference (meta); with no filters it returns the full recent set. Supports limit/offset pagination (max 300 per call). Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Lists previously generated PDFs and images for the account, optionally narrowed by template ID, transaction reference, date range, or external reference (meta); with no filters it returns the full recent set. Supports limit/offset pagination (max 300 per call). Read-only and idempotent.', idempotent: true },
   propertyGroups: [
     {
       key: 'files',

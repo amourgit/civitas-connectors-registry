@@ -13,7 +13,7 @@ export const redditGetPostRequirements = createAction({
   description: 'Gets the validation rules a new post in a subreddit must meet.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the machine-checked requirements for posting in a subreddit: title length and required or banned words, body rules, whether flair is required, banned and allowed domains, and link repost rules. Call before Create Post to avoid rejected submissions.',
     idempotent: true,

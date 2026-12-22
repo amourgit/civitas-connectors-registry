@@ -15,7 +15,7 @@ export const stripeUpdateSubscription = createAction({
   displayName: 'Update Subscription (Agent)',
   description: 'Update an existing Stripe subscription.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing subscription: change its items (price + quantity), proration behavior, metadata, or schedule cancellation at period end. cancel_at_period_end takes true, false or unchanged; leave it out or pass unchanged to keep any scheduled cancellation as it is. To cancel outright use Cancel Subscription. Only the fields you supply change. Idempotent: re-applying the same update converges.',
     idempotent: true,

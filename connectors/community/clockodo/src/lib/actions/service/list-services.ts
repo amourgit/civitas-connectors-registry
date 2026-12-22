@@ -11,7 +11,7 @@ export default createAction({
   description: 'Fetches services from Clockodo',
   audience: 'both',
   outputSchema: clockodoOutputSchemas.services,
-  aiMetadata: { description: 'List all Clockodo services (billable activity types). Read-only, repeatable, and takes no filters. Use to discover available services or resolve a service ID by name before another call.', idempotent: true },
+  usageHints: { description: 'List all Clockodo services (billable activity types). Read-only, repeatable, and takes no filters. Use to discover available services or resolve a service ID by name before another call.', idempotent: true },
   props: {},
   async run({ auth }) {
     const services = await makeClient(auth.props).listServices();

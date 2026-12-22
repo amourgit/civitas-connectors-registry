@@ -12,7 +12,7 @@ export const getAudioNativeSettings = createAction({
   description: 'Get the player settings of an Audio Native project',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns whether the Audio Native project is enabled, its current snapshot id and the player settings.',
     idempotent: true,
   },

@@ -13,7 +13,7 @@ export const newThreadTrigger = createTrigger({
   displayName: 'New Thread',
   description: 'Fires when a new thread is posted, in any channel or one channel.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once when a thread is posted in a posts channel (any channel, or only the chosen one) and returns the thread with content, author ID, channel ID and link, re-read from Heartbeat.',
   },
   props: {

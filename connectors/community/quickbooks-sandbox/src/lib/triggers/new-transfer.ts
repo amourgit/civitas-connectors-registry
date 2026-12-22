@@ -1,7 +1,7 @@
 import {
   TriggerStrategy,
   createTrigger,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { quickbooksAuth } from '../auth';
 import dayjs from 'dayjs';
@@ -15,7 +15,7 @@ import type { QuickbooksEntityResponse, QuickbooksInvoice } from '../common/type
 import { newTransferOutputSchema } from '../output-schemas';
 
 const polling: Polling<
- AppConnectionValueForAuthProperty<typeof quickbooksAuth>,
+ CredentialValueForAuthProperty<typeof quickbooksAuth>,
   Record<string, unknown>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -50,7 +50,7 @@ export const newTransfer = createTrigger({
   displayName: 'New Transfer',
   description:
     'Triggers when a Transfer is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new transfer is created in the connected QuickBooks company, emitting the newly created transfer record. Use to react to funds being moved between two accounts.',
   },
   props: {},

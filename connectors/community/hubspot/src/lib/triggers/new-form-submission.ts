@@ -18,7 +18,7 @@ import {
 import { formDropdown } from '../common/props';
 import { hubspotPolling, TieCursor } from '../common/polling';
 import { newFormSubmissionTriggerOutputSchema } from '../output-schemas';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 type Props = {
 	formId: string;
@@ -116,7 +116,7 @@ function formatSubmissionValues({
 	return Object.fromEntries(formatted);
 }
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof hubspotAuth>, Props> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof hubspotAuth>, Props> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, propsValue, lastFetchEpochMS, store }) {
 		const authValue = auth as HubspotAuthValue;
@@ -318,7 +318,7 @@ export const newFormSubmissionTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Form Submission',
 	description: 'Triggers when a form is submitted. HubSpot returns submissions newest first, so if thousands arrive between two checks, a check can stop before reaching the oldest of them and those are skipped.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when the selected HubSpot form receives a submission. Each event represents one submission, with field values mapped to their human-readable form labels plus metadata such as submission timestamp, conversion ID, and page URL. Polls the form-integrations submissions API.',
 	},

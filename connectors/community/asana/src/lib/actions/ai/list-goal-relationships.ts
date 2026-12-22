@@ -14,7 +14,7 @@ export const asanaListGoalRelationshipsAction = createAction({
   displayName: 'List Goal Relationships',
   description: 'List the subgoals and supporting work linked to an Asana goal (Advanced Asana plans and up).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists what supports a goal: its subgoals and the projects, tasks and portfolios linked as supporting work, each with its contribution weight. Use it before Add Goal Supporting Relationship to avoid linking the same resource twice. Goals need an Advanced or higher Asana plan. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

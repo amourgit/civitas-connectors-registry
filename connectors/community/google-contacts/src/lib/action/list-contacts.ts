@@ -14,7 +14,7 @@ export const googleContactsListContactsAction = createAction({
   displayName: 'List Contacts',
   description: 'List the contacts of the connected Google account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the connected account contacts with the resourceName and etag every write action needs, plus display name, emails, phone numbers and organization. Use this to resolve a person name to a resourceName before Update Contact Fields, Delete Contact or group membership changes; use Search Contacts when you already have a query string. Read-only and safe to retry.',
     idempotent: true,

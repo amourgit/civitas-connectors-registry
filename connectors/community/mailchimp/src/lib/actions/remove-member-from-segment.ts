@@ -12,7 +12,7 @@ export const removeMemberFromSegment = createAction({
   displayName: 'Remove Member from Static Segment',
   description: 'Remove an audience member from a static segment or tag.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Removes a member (list_id + email) from a static segment or tag by numeric segment_id (from List Segments or Resolve Segment). The member stays in the audience. Not idempotent: Mailchimp returns 400 "Member does not belong to the static segment" when the member is no longer in it, so a repeat call fails.',
     idempotent: false,
   },

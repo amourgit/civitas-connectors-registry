@@ -13,7 +13,7 @@ export const raindropUploadFileAction = createAction({
   description: 'Uploads a file and saves it as a new bookmark.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a file (image, PDF, document) to Raindrop.io and saves it as a new bookmark in Unsorted; move it with Update Bookmark. Use Create Bookmark to save a web URL instead. Not idempotent: each call stores another copy.',
     idempotent: false,

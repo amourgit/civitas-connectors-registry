@@ -13,7 +13,7 @@ export const listFormsAction = createAction({
   description: 'Lists the web forms of an app.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the web forms of one Podio app with their settings, domains and fields; this is where form ids come from. The app id comes from List Apps or Get App.',
     idempotent: true,

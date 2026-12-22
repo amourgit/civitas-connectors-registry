@@ -46,7 +46,7 @@ export default createAction({
   description: 'Fetches entries from Clockodo',
   audience: 'both',
   outputSchema: clockodoOutputSchemas.entries,
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches Clockodo time-record entries within a required start/end date range, optionally narrowed by user, customer, project, service, and billable status. Prefer billable_status (all, billable, not_billable, billed); it overrides the billable/billed checkboxes, and leaving both checkboxes unticked applies no billable filter. Use to find or report on entries by time period; supports two modes: leave page empty to retrieve all matching entries across pages, or set a page number to read just that single page. Read-only and idempotent.',
     idempotent: true,

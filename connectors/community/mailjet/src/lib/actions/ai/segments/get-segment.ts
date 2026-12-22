@@ -13,7 +13,7 @@ export const mailjetGetSegmentAction = createAction({
 	description: 'Gets one contact segment.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a segment by its numeric ID, including its expression.',
 		idempotent: true,
 	},

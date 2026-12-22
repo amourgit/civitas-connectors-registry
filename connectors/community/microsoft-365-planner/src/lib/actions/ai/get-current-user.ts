@@ -12,7 +12,7 @@ export const getCurrentUserAction = createAction({
   description: 'Gets the signed-in Microsoft 365 user.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the signed-in Microsoft 365 user: ID, name, email and user principal name. Use the ID to assign tasks to yourself.',
     idempotent: true,

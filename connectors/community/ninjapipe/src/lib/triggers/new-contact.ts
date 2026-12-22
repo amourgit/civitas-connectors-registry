@@ -12,7 +12,7 @@ export const newContact = createTrigger({
   classification: 'READ',
   displayName: 'New Contact',
   description: 'Triggers when a contact is created.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each newly created NinjaPipe contact, found by polling contacts sorted by created_at. The payload is the contact record: id, first_name, last_name, email, phone, status, owner_id, assigned_to, company_id, fields and timestamps. It does not fire on later updates.',
   },

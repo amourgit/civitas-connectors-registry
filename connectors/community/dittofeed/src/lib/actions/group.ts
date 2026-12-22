@@ -10,7 +10,7 @@ export const groupAction = createAction({
   description: 'Link a user to a group, such as a company or team, with optional group traits.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: { description: 'Sends a group event to Dittofeed that links a user (userId or anonymousId) to a group such as a company, team or account, optionally with group traits. Use to model account-level membership for segmentation. Provide exactly one of userId or anonymousId plus the groupId. Each call appends a new event with a fresh messageId, so it is not idempotent.', idempotent: false },
+  usageHints: { description: 'Sends a group event to Dittofeed that links a user (userId or anonymousId) to a group such as a company, team or account, optionally with group traits. Use to model account-level membership for segmentation. Provide exactly one of userId or anonymousId plus the groupId. Each call appends a new event with a fresh messageId, so it is not idempotent.', idempotent: false },
   props: {
     userId: dittofeedProps.userIdProp(),
     anonymousId: dittofeedProps.anonymousIdProp(),

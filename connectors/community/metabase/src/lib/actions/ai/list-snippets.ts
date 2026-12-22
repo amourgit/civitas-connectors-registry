@@ -11,7 +11,7 @@ export const listSnippetsAction = createAction({
   description: 'List reusable SQL snippets.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists reusable SQL snippets (referenced in SQL as {{snippet: Name}}) with their ids and content.',
     idempotent: true,

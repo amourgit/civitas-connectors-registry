@@ -13,7 +13,7 @@ export const createContact = createAction({
   displayName: 'Create Contact',
   description: 'Creates a contact. Choose what happens when a contact with the same email already exists.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Create a NinjaPipe contact. When the email already exists, the If Contact Exists mode decides: fail, skip, return the existing contact, or update it. The default (fail) is not safe to retry.',
     idempotent: false,
   },

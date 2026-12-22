@@ -14,7 +14,7 @@ export const getVerticalSectionWebPartAction = createAction({
   description: 'Gets a web part in the vertical section of a SharePoint site page by its index.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one web part in the vertical section of a SharePoint site page by its index. List Vertical Section Web Parts returns the web parts in index order.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const redditListSubredditModerators = createAction({
   description: 'Lists a subreddit\'s moderators.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the moderators of a subreddit with their permissions and the date they were added. To contact them, use Send Private Message with To set to "/r/<subreddit>".',
     idempotent: true,

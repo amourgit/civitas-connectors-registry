@@ -14,7 +14,7 @@ export const updateUserStatusAction = createAction({
   description: 'Sets a user\'s presence status.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Manually sets a user\'s presence to online, away, offline or dnd (do not disturb); it stays until set to online again, which returns it to automatic. DND End Time only goes with dnd. Another user needs permission to edit other users. For a custom status message use Set Custom Status.',
     idempotent: true,

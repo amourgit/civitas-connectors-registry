@@ -14,7 +14,7 @@ export const zohoDeskListContractCommentsAction = createAction({
 	description: 'Lists the comments on a contract.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists the comments on one contract (agent notes).',
 		idempotent: true,
 	},

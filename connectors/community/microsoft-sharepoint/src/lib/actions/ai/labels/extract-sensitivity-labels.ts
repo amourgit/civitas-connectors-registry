@@ -14,7 +14,7 @@ export const extractSensitivityLabelsAction = createAction({
   description: 'Gets the sensitivity labels assigned to a file.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the Purview sensitivity labels on a file, re-reading them from the file content when the stored ones are stale, with each label ID and how it was assigned. Use it to check the result of Assign Sensitivity Label. Supported file types only; List Folder Children, Find File or Search return the item ID.',
     idempotent: true,

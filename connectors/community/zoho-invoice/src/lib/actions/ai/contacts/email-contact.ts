@@ -14,7 +14,7 @@ export const emailContactAction = createAction({
 	description: 'Sends an email to a customer contact.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a real email to a contact from Zoho Invoice, optionally with their statement PDF attached. Use List Contacts to find the contact ID. To send only a statement for a date range use Email Contact Statement. Not idempotent: each call sends another email.',
 		idempotent: false,

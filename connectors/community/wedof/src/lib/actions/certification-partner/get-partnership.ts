@@ -11,7 +11,7 @@ export const getPartnership = createAction({
   description:
     "Récupère un partenariat à partir de la certification et du SIRET du partenaire.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Look up a single certification partnership by the certification certifInfo and the partner SIRET number. Read-only and safe to retry; pick this when you already know both identifiers and need the current partnership record. To remove a partnership use the delete action instead.',
     idempotent: true,

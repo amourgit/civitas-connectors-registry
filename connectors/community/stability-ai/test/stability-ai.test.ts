@@ -1,7 +1,7 @@
 import {
   ActionContext,
   ApFile,
-  AppConnectionType,
+  CredentialType,
   createMockActionContext,
   InputPropertyMap,
   StaticPropsValue,
@@ -82,7 +82,7 @@ function runAction({ action, propsValue }: RunActionParams): Promise<unknown> {
   const base = createMockActionContext<InputPropertyMap>({ propsValue });
   const context: StabilityActionContext = {
     ...base,
-    auth: { type: AppConnectionType.CUSTOM_AUTH, props: { api_key: API_KEY } },
+    auth: { type: CredentialType.CUSTOM_AUTH, props: { api_key: API_KEY } },
     files: { ...base.files, write },
   };
   return action.run(context);
@@ -178,8 +178,8 @@ describe('piece metadata', () => {
   it.each(agentActions.map((action) => [action.name, action]))('%s is an agent tool with full metadata', (_name, action) => {
     expect(action.audience).toBe('both');
     expect(action.classification).toBeDefined();
-    expect(action.aiMetadata?.description?.length).toBeGreaterThan(40);
-    expect(typeof action.aiMetadata?.idempotent).toBe('boolean');
+    expect(action.usageHints?.description?.length).toBeGreaterThan(40);
+    expect(typeof action.usageHints?.idempotent).toBe('boolean');
     expect(action.outputSchema?.fields.length).toBeGreaterThan(0);
   });
 
@@ -191,8 +191,8 @@ describe('piece metadata', () => {
   it('classifies async generation as READ (not idempotent) and the engine list as SEARCH', () => {
     expect(creativeUpscale.classification).toBe('READ');
     expect(replaceBackgroundAndRelight.classification).toBe('READ');
-    expect(creativeUpscale.aiMetadata?.idempotent).toBe(false);
-    expect(replaceBackgroundAndRelight.aiMetadata?.idempotent).toBe(false);
+    expect(creativeUpscale.usageHints?.idempotent).toBe(false);
+    expect(replaceBackgroundAndRelight.usageHints?.idempotent).toBe(false);
     expect(listEngines.classification).toBe('SEARCH');
     expect(generateImage.classification).toBe('READ');
   });
@@ -202,7 +202,6 @@ describe('piece metadata', () => {
     expect(names).toHaveLength(agentActions.length + 2);
     expect(names).toContain('text-to-image');
     expect(names).toContain('custom_api_call');
-    expect(stabilityAi.minimumSupportedRelease).toBe('0.86.4');
   });
 
   it('names only registered actions in its prose', () => {
@@ -1035,8 +1034,8 @@ describe('account and engine actions', () => {
   });
 
   it('steers agents to Generate Image, not the human-only Text to Image', () => {
-    expect(listEngines.aiMetadata?.description).toContain('Generate Image');
-    expect(listEngines.aiMetadata?.description).not.toContain('Text to Image');
+    expect(listEngines.usageHints?.description).toContain('Generate Image');
+    expect(listEngines.usageHints?.description).not.toContain('Text to Image');
   });
 
   it('trims the key in the Custom API Call auth mapping', async () => {
@@ -1047,7 +1046,7 @@ describe('account and engine actions', () => {
     const base = createMockActionContext<InputPropertyMap>({
       propsValue: { url: { url: 'https://api.stability.ai/v1/user/balance' }, method: HttpMethod.GET, headers: {}, queryParams: {}, failsafe: false, timeout: 0 },
     });
-    await customApiCall.run({ ...base, auth: { type: AppConnectionType.CUSTOM_AUTH, props: { api_key: `  ${API_KEY}  ` } } });
+    await customApiCall.run({ ...base, auth: { type: CredentialType.CUSTOM_AUTH, props: { api_key: `  ${API_KEY}  ` } } });
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     const init = fetchSpy.mock.calls[0][1];
     expect(new Headers(init?.headers).get('authorization')).toBe(`Bearer ${API_KEY}`);

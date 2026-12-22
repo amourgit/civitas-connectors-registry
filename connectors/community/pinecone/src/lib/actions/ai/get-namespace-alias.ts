@@ -13,7 +13,7 @@ export const pineconeGetNamespaceAliasAction = createAction({
 	description: 'Gets one namespace alias.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one namespace alias by name and the namespace it points to.',
 		idempotent: true,
 	},

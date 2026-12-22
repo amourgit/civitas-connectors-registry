@@ -22,7 +22,7 @@ export const newDisputedCase = createTrigger({
     classification: 'READ',
     displayName: 'New Disputed Case',
     description: "Triggers when a collection process was disputed by the debtor.",
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a debtor disputes (contests) an ongoing collection case, carrying the debtor/invoice details plus the dispute context and any attachment. Use to react to a contested debt that may need manual review.',
     },
     auth: respaidAuth,

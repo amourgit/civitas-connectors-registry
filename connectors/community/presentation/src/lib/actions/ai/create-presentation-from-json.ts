@@ -12,7 +12,7 @@ export const createPresentationFromJson = createAction({
   description: 'Create a presentation from explicit slide layouts and content.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Builds a presentation synchronously from a list of slides, each with a layout name and a content object. Get the standard_template id from presentation_list_standard_templates and valid layouts and content schemas from presentation_get_standard_template. Each call creates a new presentation.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const getConversationByIdAction = createAction({
 	displayName: 'Get Conversation (by ID)',
 	description: 'Gets a conversation and its messages by conversation ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetch one conversation by its ID, with every message flattened into parts (author type, author ID and name, part type, body, time). Use after Search Conversations or a trigger gives you the ID; use Search Conversations when you only know the customer or topic. Read-only and safe to retry.',
 		idempotent: true,

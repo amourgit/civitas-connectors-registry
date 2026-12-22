@@ -10,7 +10,7 @@ export const convertIpToGeoAction = createAction({
     displayName: 'Convert IP to Geo',
     description: 'Look up the country, city, coordinates and provider of an IP address.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Geolocate a public IPv4 or IPv6 address and return its country, region, city, postal code, latitude/longitude, time zone and internet provider. Private or local addresses cannot be located. Read-only and safe to retry.',
         idempotent: true,

@@ -14,7 +14,7 @@ export const pineconeUpsertDocumentsAction = createAction({
 	description: 'Inserts or replaces documents in a namespace of a documents index.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Writes documents into a namespace; a document with an existing "_id" is replaced whole. Each document is {"_id": "...", <field>: <value>} where fields match the index schema (text fields, "embedding" dense values) plus any metadata fields. Works only on documents indexes (created by Create Index with Full-Text Fields).',
 		idempotent: true,

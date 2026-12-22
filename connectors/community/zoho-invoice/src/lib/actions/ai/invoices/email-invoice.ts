@@ -14,7 +14,7 @@ export const emailInvoiceAction = createAction({
 	description: 'Emails an invoice to the given recipients.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a real email with the invoice to the given addresses and marks a draft invoice as sent. Use Get Invoice Email Content for the default subject and body,. Not idempotent: each call sends another email.',
 		idempotent: false,

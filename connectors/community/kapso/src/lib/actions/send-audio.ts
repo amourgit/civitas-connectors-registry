@@ -15,7 +15,7 @@ export const sendAudio = createAction({
   displayName: 'Send Audio',
   description: 'Send an audio message via WhatsApp.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Sends an audio file to a WhatsApp recipient. Supply the audio either as a public URL or as the media ID of a previously uploaded file (use one or the other). Each call delivers a new message, so it is not idempotent.',
     idempotent: false,
   },

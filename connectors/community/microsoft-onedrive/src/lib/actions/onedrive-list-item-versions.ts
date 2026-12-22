@@ -12,7 +12,7 @@ export const onedriveListItemVersions = createAction({
   audience: 'ai',
   outputSchema: onedriveListItemVersionsOutputSchema,
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the version history of one file, newest first, with each version ID, size, modification time and who made it, one page per call. Use it to get the version ID that Download File Version and Restore File Version need. Provide the item ID (from Search Files and Folders or List Folder Contents) or a path; retention is controlled by the account or admin, so the list can be short. Read-only and safe to retry.',
     idempotent: true,

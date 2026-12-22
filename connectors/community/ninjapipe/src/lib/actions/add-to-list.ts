@@ -12,7 +12,7 @@ export const addToList = createAction({
   displayName: 'Add to List',
   description: 'Adds a contact or a company to a CRM list. Contact lists take contacts, company lists take companies.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Add one member to a NinjaPipe CRM list by list ID: give exactly one of contactId or companyId, matching the list type. Safe to retry: adding a member already on the list returns already_in_list: true.',
     idempotent: true,
   },

@@ -11,7 +11,7 @@ export const formSubmission = createTrigger({
   classification: 'READ',
   displayName: 'form submission',
   description: 'Triggered when a form is submitted',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a visitor submits a form within a Chatsistant chatbot conversation, delivering the captured form fields (such as name and email) along with the originating session identifier. Requires the Form Submission webhook to be configured in the Chatsistant account.',
   },

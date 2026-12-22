@@ -10,7 +10,7 @@ export const getMonitor = createAction({
   displayName: 'Get Monitor',
   description: 'Look up a monitor by ID',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch a single monitor by its ID, optionally including signature-reveal data. Read-only and repeatable; requires a known monitor ID rather than search criteria.',
     idempotent: true,

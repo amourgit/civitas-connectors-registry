@@ -14,7 +14,7 @@ export const clearPayloadAction = createAction({
 	description: 'Removes the whole payload from points.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Remove the entire payload from the points selected by exactly one of Point IDs or Filter. The vectors stay.',
 		idempotent: false,

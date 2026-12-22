@@ -10,7 +10,7 @@ export const createTextDocument = createAction({
   displayName: 'Create Text Document',
   description: 'Create a new Google Docs document with a title and plain text',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Google Docs document with the given title and writes the provided plain text into it, returning the new document metadata (including its ID). Use when an agent has plain text to put in a fresh document; for Markdown-formatted content use Create Document from Markdown instead. Not idempotent: each call creates a separate new document.',
     idempotent: false,

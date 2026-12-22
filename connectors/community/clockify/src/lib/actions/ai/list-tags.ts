@@ -14,7 +14,7 @@ export const listTagsAction = createAction({
 	description: 'Lists or searches the tags of a workspace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the tags of a Clockify workspace, optionally filtered by name (exact or contains) or archived state. Use it to find tag IDs for time entries. Returns one page.',
 		idempotent: true,

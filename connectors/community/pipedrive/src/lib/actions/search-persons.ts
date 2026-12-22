@@ -12,7 +12,7 @@ export const searchPersonsAction = createAction({
 	displayName: 'Search Persons',
 	description: 'Searches persons by name, email, phone, notes or custom field text.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fuzzy text search over person names, emails, phones, notes and custom fields, ranked by relevance and optionally limited to one organization; returns one page with next_cursor. Use this to find a contact like "Jane at Acme"; Find Person instead does an exact match on one chosen field. The term needs at least 2 characters (1 with Exact Match). Read-only and safe to retry.',
 		idempotent: true,

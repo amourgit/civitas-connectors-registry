@@ -21,7 +21,7 @@ export const xeroCreateInvoice = createAction({
   description: 'Creates a sales invoice, or updates one when Invoice is picked.',
   displayName: 'Create or Update Invoice',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new ACCREC sales invoice for a customer (resolving or creating the contact from name/email) or update an existing invoice when an invoice ID is supplied. Use this for a single sales invoice; for recurring billing use Create Repeating Sales Invoice. Supplying an invoice ID updates that record (idempotent on a fixed ID); omitting it creates a new invoice each call.',
     idempotent: false,

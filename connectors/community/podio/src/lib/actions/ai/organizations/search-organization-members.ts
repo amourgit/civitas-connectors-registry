@@ -14,7 +14,7 @@ export const searchOrganizationMembersAction = createAction({
   description: 'Searches the members of an organization by name.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds members of an organization whose name matches a search term; works without organization admin rights, unlike Get Organization Members. The organization id comes from List Organizations.',
     idempotent: true,

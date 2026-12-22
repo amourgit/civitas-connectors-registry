@@ -13,7 +13,7 @@ export const zendeskGetTicketTags = createAction({
   description: 'List the tags on a ticket.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tags currently on one ticket. Change them with Add Ticket Tags or Remove Ticket Tags.',
     idempotent: true,

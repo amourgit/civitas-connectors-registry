@@ -14,7 +14,7 @@ export const setInventoryCountAction = createAction({
   displayName: 'Set Inventory Count',
   description: 'Sets the in-stock count of an item variation after a stock take. Needs a connection created or reconnected with piece version 1.0.0 or later.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Sets the absolute in-stock count of a variation picked from lists; agents use Set Inventory Count (by ID). Setting the same count again is safe.',
     idempotent: true,
   },

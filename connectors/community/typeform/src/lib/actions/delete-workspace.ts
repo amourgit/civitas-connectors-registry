@@ -11,7 +11,7 @@ export const deleteWorkspaceAction = createAction({
   displayName: 'Delete Workspace',
   description: 'Deletes an empty workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete an empty Typeform workspace. Typeform would delete every form in a workspace and all their responses along with it, so this action refuses workspaces that still contain forms; move them with Update Form or delete them first. The default workspace cannot be deleted. Cannot be undone; confirm with the user first.',
     idempotent: false,

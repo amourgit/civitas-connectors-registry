@@ -12,7 +12,7 @@ export const deleteDocument = createAction({
   displayName: 'Delete Document',
   description: 'Deletes a document.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete a PandaDoc document by ID. It moves to the PandaDoc trash and disappears from searches and signing. A document that no longer exists (404) is reported as already deleted; PandaDoc answers 403 for a document already in its trash, which is reported as an error that says so.',
     idempotent: true,

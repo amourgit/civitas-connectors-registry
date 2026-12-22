@@ -13,7 +13,7 @@ export const mailjetUpdateSegmentAction = createAction({
 	description: 'Updates a contact segment.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates the name, expression and/or description of a segment. Only the fields you set change.',
 		idempotent: true,

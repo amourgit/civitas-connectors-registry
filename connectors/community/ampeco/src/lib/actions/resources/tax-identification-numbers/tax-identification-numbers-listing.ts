@@ -16,7 +16,7 @@ export const taxIdentificationNumbersListingAction = createAction({
   displayName: 'Resources - Tax Identification Numbers - Listing',
   description: 'Get all Tax Identification Numbers.',
   audience: 'both',
-  aiMetadata: { description: 'List tax identification numbers, optionally auto-paginating across all pages to gather every record. Use to browse or find a TIN; read-only and safe to retry. To fetch one known record by ID use the read action instead.', idempotent: true },
+  usageHints: { description: 'List tax identification numbers, optionally auto-paginating across all pages to gather every record. Use to browse or find a TIN; read-only and safe to retry. To fetch one known record by ID use the read action instead.', idempotent: true },
   props: {
         
     per_page: Property.Number({

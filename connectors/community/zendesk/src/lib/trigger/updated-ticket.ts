@@ -36,7 +36,7 @@ export const updatedTicket = createTrigger({
   classification: 'READ',
   displayName: 'Updated Ticket',
   description: 'Fires when a ticket is updated.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an existing ticket is updated in Zendesk (any change such as status, priority, assignee, or comment), delivered via a registered webhook. Can optionally be scoped to a single organization, otherwise fires for all. Requires a Zendesk Trigger configured to notify the active webhook.',
   },
   auth: zendeskAuth,

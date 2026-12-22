@@ -13,7 +13,7 @@ export const outlookCalendarDeleteEventExtensionAction = createAction({
   description: 'Permanently deletes an open extension and its custom data from an event.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one open extension and all its custom data from an event; it cannot be recovered. The extension is identified by its extensionName or ID, from Create Event Extension.',
     idempotent: false,

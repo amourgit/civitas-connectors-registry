@@ -42,7 +42,7 @@ export const listNotesAtomic = createAction({
   displayName: 'List Notes',
   description: 'Lists notes of a record, or all notes.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists notes attached to one Zoho CRM record (give parent_module and parent_id), or all notes in the org when both are empty (admin users only), one page of up to 200; page numbers reach the first 2,000 notes. Read-only and idempotent.',
     idempotent: true,
@@ -86,7 +86,7 @@ export const getNoteAtomic = createAction({
   displayName: 'Get Note',
   description: 'Gets a note by id.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Fetches one Zoho CRM note by id with its title, content, parent record and owner. Read-only and idempotent.',
     idempotent: true,
   },
@@ -113,7 +113,7 @@ export const createNoteAtomic = createAction({
   displayName: 'Create Note',
   description: 'Adds a note to a record.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a note (content required, title optional) to one Zoho CRM record identified by module API name and record id. Use to log context such as a call summary. Not idempotent: each call adds another note.',
     idempotent: false,
@@ -143,7 +143,7 @@ export const updateNoteAtomic = createAction({
   displayName: 'Update Note',
   description: 'Changes the title or content of a note.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the title and/or content of one Zoho CRM note; a field you leave out keeps its value (only title and content can change). Idempotent: re-sending the same text converges on the same note.',
     idempotent: true,
@@ -174,7 +174,7 @@ export const deleteNoteAtomic = createAction({
   displayName: 'Delete Note',
   description: 'Deletes a note.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Deletes one Zoho CRM note by id. Only use when asked to remove the note. Not idempotent: deleting it again returns an error.',
     idempotent: false,
   },
@@ -199,7 +199,7 @@ export const listTagsAtomic = createAction({
   displayName: 'List Tags',
   description: 'Lists the tags of a module.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the tags defined for one Zoho CRM module (name, id, color). Use to check tag names before Add Tags or Remove Tags. Read-only and idempotent.',
     idempotent: true,
   },
@@ -225,7 +225,7 @@ export const createTagAtomic = createAction({
   displayName: 'Create Tag',
   description: 'Creates a tag in a module, or returns it if it exists.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets or creates a tag by name (case-insensitive) in one Zoho CRM module, returning created false when it already existed. Use before Add Tags when the tag may be new; a module holds at most 100 tags. Idempotent: repeating returns the same tag.',
     idempotent: true,
@@ -265,7 +265,7 @@ export const addTagsAtomic = createAction({
   displayName: 'Add Tags',
   description: 'Adds tags to one or more records.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds tags by name to up to 500 records of one Zoho CRM module, keeping tags the records already have (max 10 per record). A tag name the module does not have yet is created by Zoho on the fly; use Create Tag first only to pick its color. Idempotent: re-adding an existing tag changes nothing.',
     idempotent: true,
@@ -285,7 +285,7 @@ export const removeTagsAtomic = createAction({
   displayName: 'Remove Tags',
   description: 'Removes tags from one or more records.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes tags by name from up to 500 records of one Zoho CRM module; the tags themselves stay defined in the module. Idempotent: removing a tag that is not on a record changes nothing.',
     idempotent: true,

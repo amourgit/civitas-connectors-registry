@@ -12,7 +12,7 @@ export const onedriveCreateFolder = createAction({
   audience: 'ai',
   outputSchema: onedriveCreateFolderOutputSchema,
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets or creates a folder by name inside a parent folder (the drive root by default): if a folder with that name already exists it is returned with `created` false instead of making a duplicate. Call it before Upload File or Move File or Folder when the destination may not exist. It fails if a file (not a folder) already holds the name; safe to retry.',
     idempotent: true,

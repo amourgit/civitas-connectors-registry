@@ -1,4 +1,4 @@
-import { AppConnectionType, PieceAuth, tryCatch } from '@civitas/connector-sdk';
+import { CredentialType, ConnectorAuth, tryCatch } from '@civitas/connector-sdk';
 import { mailjetApi } from './common/api';
 
 const authDescription = `Connect with a Mailjet API key and secret key.
@@ -7,7 +7,7 @@ const authDescription = `Connect with a Mailjet API key and secret key.
 2. Open **Account settings** → **REST API** → **API Key Management (Primary and Sub-account)**, or go straight to [API keys](https://app.mailjet.com/account/apikeys).
 3. Copy the **API Key** and the **Secret Key** and paste them below. If the secret is hidden, use **Generate Secret Key** and copy the new one.`;
 
-export const mailjetAuth = PieceAuth.BasicAuth({
+export const mailjetAuth = ConnectorAuth.BasicAuth({
   description: authDescription,
   required: true,
   username: {
@@ -21,7 +21,7 @@ export const mailjetAuth = PieceAuth.BasicAuth({
   validate: async ({ auth }) => {
     const { error } = await tryCatch(() =>
       mailjetApi.get({
-        auth: { type: AppConnectionType.BASIC_AUTH, ...auth },
+        auth: { type: CredentialType.BASIC_AUTH, ...auth },
         path: '/v3/REST/user',
       })
     );

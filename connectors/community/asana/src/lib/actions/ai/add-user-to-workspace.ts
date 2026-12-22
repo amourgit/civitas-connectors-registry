@@ -11,7 +11,7 @@ export const asanaAddUserToWorkspaceAction = createAction({
   displayName: 'Add User to Workspace',
   description: 'Invite or add a user to an Asana workspace or organization.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a user to a workspace or organization by email or gid and returns the user record. Only workspace admins can do this. An email that has no Asana account receives an invitation, and a new member may take a paid seat on paid plans, so confirm with the user first. Adding someone who is already a member leaves them in place.',
     idempotent: true,

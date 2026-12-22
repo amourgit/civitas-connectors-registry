@@ -11,7 +11,7 @@ export const searchGoogleWebAi = createAction({
   displayName: 'Google Search (Agent)',
   description: 'Run a Google web search and return organic results for a query.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search the web with Google and get ranked organic results for a query. Use for general web lookups, current information, rankings, or topic research. For news pick Search Google News, for videos Search YouTube, for products Search Google Shopping.',
     idempotent: true,

@@ -1,6 +1,6 @@
 import {
-  AppConnectionValueForAuthProperty,
-  PieceAuth,
+  CredentialValueForAuthProperty,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { HttpMethod, httpClient } from '@civitas/connector-common';
@@ -13,7 +13,7 @@ function isJwtMode(authType: string | undefined, props: { token?: string; email?
   return Boolean(props.email && props.password && !props.token);
 }
 
-export const baserowAuth = PieceAuth.CustomAuth({
+export const baserowAuth = ConnectorAuth.CustomAuth({
   displayName: 'Authentication',
   description,
   required: true,
@@ -43,7 +43,7 @@ export const baserowAuth = PieceAuth.CustomAuth({
 #### 🔑 Database Token
 Go to **Settings → Database tokens** in Baserow, create a token, copy it, and paste it below. Leave Email and Password blank.`,
     }),
-    token: PieceAuth.SecretText({
+    token: ConnectorAuth.SecretText({
       displayName: 'Database Token',
       description: 'Your Baserow database token. Leave blank when using Email & Password.',
       required: false,
@@ -58,7 +58,7 @@ Enter your Baserow login credentials below. Leave Database Token blank. Accounts
       description: 'Your Baserow account email. Leave blank when using Database Token.',
       required: false,
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       description: 'Your Baserow account password. Leave blank when using Database Token.',
       required: false,
@@ -111,4 +111,4 @@ export const baserowAuthHelpers = {
     isJwtMode(auth.props.authType, auth.props),
 };
 
-export type BaserowAuthValue = AppConnectionValueForAuthProperty<typeof baserowAuth>;
+export type BaserowAuthValue = CredentialValueForAuthProperty<typeof baserowAuth>;

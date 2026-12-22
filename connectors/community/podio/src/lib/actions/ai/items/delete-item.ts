@@ -12,7 +12,7 @@ export const deleteItemAction = createAction({
   description: 'Permanently deletes an item.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one item and removes it from all views; it cannot be restored. Use Bulk Delete Items for many items of one app. The item id comes from Filter Items or Get Item.',
     idempotent: false,

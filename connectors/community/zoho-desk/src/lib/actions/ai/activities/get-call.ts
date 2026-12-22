@@ -13,7 +13,7 @@ export const zohoDeskGetCallAction = createAction({
 	description: 'Gets a call by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one call by ID with its subject, status, start time, duration, contact and ticket. Needs the Desk.calls.ALL scope.',
 		idempotent: true,

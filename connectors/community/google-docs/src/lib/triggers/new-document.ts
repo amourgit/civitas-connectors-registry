@@ -1,7 +1,7 @@
 import { googleDocsAuth, createGoogleClient } from '../auth';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import {
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	createTrigger,
 	TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -71,7 +71,7 @@ async function listNewDocuments({
 	return items;
 }
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof googleDocsAuth>, Props> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof googleDocsAuth>, Props> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, propsValue, lastFetchEpochMS }) {
 		const folderId = propsValue.folderId;
@@ -109,7 +109,7 @@ export const newDocumentTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Document',
 	description: 'Triggers when a new document is created in Drive or a chosen folder.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new Google Docs document is created, optionally limited to a specific Drive folder. Use to react when a document first appears; it does not fire on edits to existing documents.',
 	},

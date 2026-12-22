@@ -12,7 +12,7 @@ export const getFavoriteFiltersAiAction = createAction({
 	displayName: 'Get Favorite Filters',
 	description: 'Lists the filters the user has starred.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the saved filters the connected user has starred as favourites, with each filter ID, name and JQL. A quick way to find the searches the user relies on; use Search Filters to search all visible filters. Read-only.',
 		idempotent: true,

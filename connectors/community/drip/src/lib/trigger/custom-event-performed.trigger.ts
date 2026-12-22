@@ -14,7 +14,7 @@ export const dripCustomEventPerformedEvent = createTrigger({
   classification: 'READ',
   displayName: 'Custom Event Performed',
   description: 'Triggers when a custom event is recorded for a subscriber.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a custom event (such as "Logged in") is recorded for a subscriber in the selected Drip account (Drip event subscriber.performed_custom_event), optionally only for one event name; data.properties has the action and its properties.',
   },
   props: {

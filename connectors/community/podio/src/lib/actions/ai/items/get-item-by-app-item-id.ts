@@ -13,7 +13,7 @@ export const getItemByAppItemIdAction = createAction({
   description: 'Gets one Podio item by its number within its app.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Podio item by its app item id, the per-app sequence number shown in the item URL, and returns the same body as Get Item. The app id comes from List Apps in Space or Get App.',
     idempotent: true,

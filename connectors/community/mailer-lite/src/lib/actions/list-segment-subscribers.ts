@@ -11,7 +11,7 @@ export const listSegmentSubscribersAction = createAction({
 	displayName: 'List Segment Subscribers',
 	description: 'List the subscribers that match a segment.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the subscribers that match a MailerLite segment, given the segment ID from list_segments. By default MailerLite returns active subscribers only; set status to list unsubscribed, unconfirmed, bounced or junk ones instead. Cursor-paginated: pass meta.next_cursor back as cursor to get the next page. Read-only.',
 		idempotent: true,

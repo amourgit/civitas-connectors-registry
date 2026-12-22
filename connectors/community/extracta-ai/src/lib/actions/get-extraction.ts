@@ -10,7 +10,7 @@ export const getExtraction = createAction({
   description: 'Returns the configuration of an extraction and the list of its batches.',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Reads an Extracta.ai extraction by extractionId: name, description, language, status, options, fields, and batches[] (batchId, filesNo, status, startTime, origin). Use it to find batch IDs for Get Extraction Results or Delete Extraction, or to read fields before Update Extraction. There is no endpoint to list extractions; the ID must come from Create Extraction, a trigger or the user. Read-only.',
     idempotent: true,
   },

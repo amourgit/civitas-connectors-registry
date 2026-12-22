@@ -16,7 +16,7 @@ export const outlookCalendarGetCalendarViewAction = createAction({
   description: 'Lists every event occurrence inside a date range.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the events, occurrences and exceptions of recurring series that fall between Start and End, in the user's default calendar or in one calendar when Calendar ID is set. Use it to answer what is on the calendar in a period; List Events returns series masters instead of occurrences. Returns @odata.nextLink when more pages exist; pass it as Page URL.",
     idempotent: true,

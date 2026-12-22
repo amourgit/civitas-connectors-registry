@@ -14,7 +14,7 @@ export const listTasksAction = createAction({
   description: 'Lists tasks matching filters such as workspace, app, responsible user or reference.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Podio tasks matching all given filters, one page at a time with Limit and Offset. At least one of Organization IDs, Space IDs, App IDs, Responsible, Reference, Created By or Completed By is required. Org ids come from List Organizations, space ids from List Org Spaces, user ids from List Space Members.',
     idempotent: true,

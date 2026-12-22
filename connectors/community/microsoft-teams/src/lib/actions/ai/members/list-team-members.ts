@@ -16,7 +16,7 @@ export const listTeamMembers = createAction({
   description: 'Lists the members of a team, optionally only those with an exact email or display name.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the members of one team with each membership ID, user ID, email and roles, one page at a time; set Email or Display Name to find one person (exact match). Team IDs come from List Joined Teams; pass @odata.nextLink back as Next Page Link for the next page.',
     idempotent: true,

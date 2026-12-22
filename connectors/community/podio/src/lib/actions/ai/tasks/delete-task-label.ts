@@ -11,7 +11,7 @@ export const deleteTaskLabelAction = createAction({
   description: 'Deletes a task label.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one of the connected user\'s task labels, removing it from every task that has it. The label id comes from List Task Labels or Create Task Label.',
     idempotent: false,

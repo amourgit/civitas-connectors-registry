@@ -13,7 +13,7 @@ export const slackSendEphemeralMessageAction = createAction({
   description:
     'Post a message visible only to one user within a channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Post an ephemeral message that is visible only to one specified user inside a channel and is not stored in the channel history. Pass a channel ID and the target user ID; the user must be a member of that channel and the bot must be in it. Use Post Message for a normal message everyone sees, or Send Direct Message for a private DM. Each call posts a new ephemeral message, so it is not idempotent.',
     idempotent: false,

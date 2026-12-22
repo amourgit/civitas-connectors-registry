@@ -13,7 +13,7 @@ export const getTodo = createAction({
   displayName: 'Get Todo',
   description: 'Retrieve a specific todo by ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Fetch a single todo from a Hedy session by its ID. Requires both the owning session ID (prefixed "sess_") and the todo ID. Read-only and idempotent.',
     idempotent: true,
   },

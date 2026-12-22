@@ -11,7 +11,7 @@ export const getOrgLimits = createAction({
 	displayName: 'Get Org Limits',
 	description: 'Get the org limits and how much of each is used.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the Salesforce org limits (e.g. DailyApiRequests, DataStorageMB, DailyBulkApiBatches) with max, remaining and used values. Use it to check API or storage headroom before heavy work; for per-object record totals use Get Record Counts. Filter with Name to return only matching limits. Read-only; safe to retry.',
 		idempotent: true,

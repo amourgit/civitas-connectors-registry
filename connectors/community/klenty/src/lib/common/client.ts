@@ -3,12 +3,12 @@ import {
   QueryParams,
   httpClient,
 } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 import { klentyAuth } from '../auth';
 import { DEFAULT_PAGE_SIZE, KLENTY_API_BASE } from './constants';
 
-export type KlentyAuthValue = AppConnectionValueForAuthProperty<typeof klentyAuth>;
+export type KlentyAuthValue = CredentialValueForAuthProperty<typeof klentyAuth>;
 
 export type KlentyProspect = {
   Email?: string;

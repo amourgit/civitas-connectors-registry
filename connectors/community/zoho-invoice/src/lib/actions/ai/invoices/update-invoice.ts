@@ -14,7 +14,7 @@ export const updateInvoiceAction = createAction({
 	description: 'Changes the details or line items of an invoice.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes an invoice; fields left empty keep their current value. Line Items, when given, replace the whole list: include line_item_id (from Get Invoice) to keep or edit an existing line, omit it to add a new one, and leave a line out to remove it. Use List Invoices to find the ID.',
 		idempotent: true,

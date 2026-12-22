@@ -10,7 +10,7 @@ export const updateTask = createAction({
 	displayName: 'Update Task',
 	description: 'Update fields on an existing task.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates an existing Salesforce Task by id, e.g. its subject, due date (YYYY-MM-DD), status, priority, assignee or linked records; only the fields you supply change. To simply mark it done use Complete Task. At least one field is required; custom fields go in Additional Fields (null clears a value). Safe to retry with the same values.',
 		idempotent: true,

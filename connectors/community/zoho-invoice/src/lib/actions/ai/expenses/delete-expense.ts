@@ -13,7 +13,7 @@ export const deleteExpenseAction = createAction({
 	description: 'Deletes an expense.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes an expense. Use List Expenses to find the ID. Cannot be undone.',
 		idempotent: false,

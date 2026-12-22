@@ -11,7 +11,7 @@ export const createNote = createAction({
     displayName: 'Create Note',
     description: 'Creates a note on a record.',
     audience: 'human',
-    aiMetadata: { description: 'Create a classic Salesforce Note (title and body) and attach it to a parent record via its record Id. Use to add a free-text note to an existing record. Not idempotent: each call creates a new Note, so re-running adds a duplicate.', idempotent: false },
+    usageHints: { description: 'Create a classic Salesforce Note (title and body) and attach it to a parent record via its record Id. Use to add a free-text note to an existing record. Not idempotent: each call creates a new Note, so re-running adds a duplicate.', idempotent: false },
     outputSchema: sobjectCreateResponseOutputSchema,
     propertyGroups: [
         { key: 'record', display: 'section', label: 'Record', icon: 'file', props: ['object', 'parent_id'] },

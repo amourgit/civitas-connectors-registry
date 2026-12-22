@@ -12,7 +12,7 @@ export const sendCampaignAction = createAction({
   displayName: 'Send Campaign',
   description: 'Sends or schedules a draft campaign.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a Campaign Monitor draft campaign to its lists and segments, either immediately or at a scheduled time (YYYY-MM-DD HH:MM in the client time zone), and emails a confirmation to the given addresses. Once sent, emails cannot be recalled. Not idempotent: a draft can only be sent once, so a retry after success fails.',
     idempotent: false,

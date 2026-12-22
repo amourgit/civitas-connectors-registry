@@ -12,7 +12,7 @@ export const removeContactsFromListAiAction = createAction({
   displayName: 'Remove Contacts from Lists',
   description: 'Removes contacts from lists.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes up to 500 Constant Contact contacts from up to 50 lists in one background activity; the contacts are kept. Waits up to about 12 seconds and returns the activity state. Fails when the activity reports errors. status.items_total_count 0 means nothing changed: the contacts were already in that state, or the IDs do not exist; check with Get Contact.',
     idempotent: true,

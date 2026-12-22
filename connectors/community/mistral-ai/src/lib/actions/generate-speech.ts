@@ -11,7 +11,7 @@ export const generateSpeech = createAction({
 	displayName: 'Generate Speech',
 	description: 'Turn text into a spoken audio file.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Converts text into spoken audio with Mistral text-to-speech and returns it as a file in the chosen format (mp3 by default). A voice is required: a preset slug (default en_paul_neutral) or a custom voice UUID. Use Transcribe Audio for the reverse direction. Not idempotent: each call bills a new generation and produces a new file.',
 		idempotent: false,

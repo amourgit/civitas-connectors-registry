@@ -10,7 +10,7 @@ export const listTagsAction = createAction({
   displayName: 'List Tags',
   description: 'List all tags used to organize your Carbone templates.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns all tag names currently used to organize Carbone templates. Use to discover existing tag values before uploading or updating templates; List Templates cannot filter by tag. Idempotent: read-only lookup with no inputs.',
     idempotent: true,
   },

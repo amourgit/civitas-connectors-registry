@@ -13,7 +13,7 @@ export const getRecommendedSharesAction = createAction({
   description: 'Lists the recommended apps or packs in the app market for web or mobile.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the shares the Podio app market recommends for the "web" or "mobile" area, with the share ids Get Share and Install Share take.',
     idempotent: true,
   },

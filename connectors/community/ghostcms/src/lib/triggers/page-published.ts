@@ -11,7 +11,7 @@ export const pagePublished = createTrigger({
   classification: 'READ',
   displayName: 'Page Published',
   description: 'Triggers when a page is published',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a page is published in the Ghost publication (page.published), i.e. a page transitions to published status. Payload carries the published page record.',
   },
   type: TriggerStrategy.WEBHOOK,

@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const perplexityAiAuth = PieceAuth.SecretText({
+export const perplexityAiAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: `To get your API key:

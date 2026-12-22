@@ -1,4 +1,4 @@
-import { OutputSchema, PiecePropValueSchema, Property } from '@civitas/connector-sdk';
+import { OutputSchema, ConnectorPropValueSchema, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import amqp, { Channel, ChannelModel, ConfirmChannel, GetMessage } from 'amqplib';
 import type { rabbitmqAuth } from '../auth';
@@ -293,7 +293,7 @@ export const rabbitmqCommon = {
   publishOptionProps,
 };
 
-export type RabbitmqAuthProps = PiecePropValueSchema<typeof rabbitmqAuth>;
+export type RabbitmqAuthProps = ConnectorPropValueSchema<typeof rabbitmqAuth>;
 
 export type PublishTarget =
   | { type: 'queue'; queue: string }

@@ -13,7 +13,7 @@ export const addToGlobalSuppression = createAction({
   displayName: 'Add to Global Unsubscribe List',
   description: 'Stop all emails to one or more addresses',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Adds email addresses to SendGrid's global suppression (unsubscribe) list, blocking every future send to them regardless of list membership. Use to suppress dormant or offboarded recipients; to manage a contact's marketing list membership instead, use Create or Update Contact. Idempotent — repeating the same emails leaves them suppressed.",
     idempotent: true,

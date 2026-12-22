@@ -12,7 +12,7 @@ export const updateColumnAction = createAction({
 	description: 'Renames a kanban column.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Renames a kanban column by columnId from ticktick_list_columns. Sets state, so repeating it is safe.',
 		idempotent: true,

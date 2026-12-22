@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   StaticPropsValue,
   Property,
 } from '@civitas/connector-sdk';
@@ -52,7 +52,7 @@ const props = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof weekdoneAuth>,
+  CredentialValueForAuthProperty<typeof weekdoneAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.LAST_ITEM,
@@ -98,7 +98,7 @@ export const newObjectiveTrigger = createTrigger({
   name: 'new_objective',
   displayName: 'New Objective',
   description: 'Triggers when a new OKR objective is added in Weekdone.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new OKR objective is created in Weekdone, optionally limited to a specific level (company, department, team, or personal) or quarter. Represents a newly defined goal.',
   },
   props,

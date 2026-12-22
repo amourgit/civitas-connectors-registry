@@ -13,7 +13,7 @@ export const fulfillOrderAction = createAction({
 	description: 'Marks an order as fulfilled, optionally emailing the customer.',
 	displayName: 'Fulfill Order',
 	audience: 'both',
-	aiMetadata: { description: 'Marks an existing Webflow Ecommerce order as fulfilled, identified by site ID and order ID, optionally sending the customer a fulfillment email. Use after shipping or completing an order. Setting fulfilled state is idempotent, but enabling the email may resend a notification, so prefer leaving it off when retrying.', idempotent: false },
+	usageHints: { description: 'Marks an existing Webflow Ecommerce order as fulfilled, identified by site ID and order ID, optionally sending the customer a fulfillment email. Use after shipping or completing an order. Setting fulfilled state is idempotent, but enabling the email may resend a notification, so prefer leaving it off when retrying.', idempotent: false },
 	propertyGroups: [
 		{ key: 'target', display: 'section', label: 'Order to Fulfill', icon: 'inbox', props: ['site_id', 'order_id'] },
 		{ key: 'notify', display: 'section', label: 'Notification', icon: 'send', props: ['send_order_fulfilled_email'] },

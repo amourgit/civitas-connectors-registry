@@ -16,7 +16,7 @@ export const updateMyProfile = createAction({
   displayName: 'Update My Profile',
   description: 'Update the display name, bio and settings of the connected account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates the connected account\'s public profile and posting defaults; only the fields you set change, the rest stay as they are. Profile metadata fields, avatar and header are not handled here. Changes are visible to everyone who views the profile. Setting the same values again converges, so it is safe to retry.',
     idempotent: true,

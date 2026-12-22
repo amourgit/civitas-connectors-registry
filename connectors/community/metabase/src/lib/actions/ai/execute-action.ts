@@ -12,7 +12,7 @@ export const executeActionAction = createAction({
   description: 'Run a Metabase action (writes to the database).',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs a Metabase action, which writes to the connected database (insert, update or delete rows, or custom SQL). Parameter ids come from Get Action. Each call runs the write again.',
     idempotent: false,

@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth, tryCatch } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth, tryCatch } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { LinearClient } from '@linear/sdk';
 import { linearCreateComment } from './lib/actions/comments/create-comment';
 import { linearCreateIssue } from './lib/actions/issues/create-issue';
@@ -34,7 +34,7 @@ To get your API key:
 
 Triggers need a key created by a workspace admin.`;
 
-export const linearAuth = PieceAuth.SecretText({
+export const linearAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: markdown,
@@ -63,14 +63,13 @@ export const linearAuth = PieceAuth.SecretText({
     };
   },
 });
-export const linear = createPiece({
+export const linear = createConnector({
   displayName: 'Linear',
   description: 'Issue tracking for modern software teams',
   auth: linearAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/linear.png',
   authors: ['lldiegon', 'kishanprmr', 'abuaboud'],
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   actions: [
     linearCreateIssue,
     linearUpdateIssue,

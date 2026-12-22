@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { JUMPCLOUD_REGION, jumpcloudApi } from './common/client';
 
-export const jumpcloudAuth = PieceAuth.CustomAuth({
+export const jumpcloudAuth = ConnectorAuth.CustomAuth({
     displayName: 'JumpCloud Connection',
     description: `Connect with a JumpCloud administrator API key.
 
@@ -13,7 +13,7 @@ export const jumpcloudAuth = PieceAuth.CustomAuth({
 The key acts with the permissions of the admin who owns it.`,
     required: true,
     props: {
-        apiKey: PieceAuth.SecretText({
+        apiKey: ConnectorAuth.SecretText({
             displayName: 'API Key',
             description: 'The administrator API key from My API Key in the Admin Portal.',
             required: true,

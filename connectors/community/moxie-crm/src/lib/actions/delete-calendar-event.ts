@@ -13,7 +13,7 @@ export const moxieDeleteCalendarEventAction = createAction({
   displayName: 'Delete Calendar Event',
   description: 'Delete a Moxie calendar event.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Moxie calendar event by its id. Use to remove an event that was cancelled elsewhere. Not idempotent: a second call for the same id fails with a not-found error.',
     idempotent: false,

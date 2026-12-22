@@ -12,7 +12,7 @@ export const getEntryAction = createAction({
   description: 'Gets one entry with its field values.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one entry by id: its properties (form_id, status, date_created, payment fields) and field values keyed by field id. Entry ids come from List Entries or Create Entry.',
     idempotent: true,

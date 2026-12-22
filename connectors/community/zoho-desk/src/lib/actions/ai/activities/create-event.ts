@@ -14,7 +14,7 @@ export const zohoDeskCreateEventAction = createAction({
 	description: 'Schedules an event.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Schedules an event (meeting or appointment) with a contact, optionally on a ticket. Not idempotent: each call creates a new event.',
 		idempotent: false,

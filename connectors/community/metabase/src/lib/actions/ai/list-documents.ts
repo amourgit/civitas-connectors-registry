@@ -11,7 +11,7 @@ export const listDocumentsAction = createAction({
   description: 'List documents.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Metabase documents (rich-text reports that can embed questions) with their ids and collections.',
     idempotent: true,

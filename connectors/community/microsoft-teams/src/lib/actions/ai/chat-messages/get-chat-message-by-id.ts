@@ -13,7 +13,7 @@ export const getChatMessageById = createAction({
   description: 'Gets one message in a chat by its ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one chat message by chat ID and message ID, with its body, sender, mentions, reactions, attachments and edit or delete state. Chat IDs come from List Chats; message IDs from List Chat Messages or Post Chat Message.',
     idempotent: true,

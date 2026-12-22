@@ -13,7 +13,7 @@ export const listAllChannels = createAction({
   description: 'Lists the channels of a team, including channels shared into it.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the channels hosted in one team plus the channels shared into it from other teams, optionally only those whose name matches Channel Name exactly; use it to resolve a channel name to its ID. Team IDs come from List Joined Teams; use List Incoming Channels for only the shared-in channels.',
     idempotent: true,

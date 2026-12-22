@@ -12,7 +12,7 @@ export const calcomGetDefaultSchedule = createAction({
   description: 'Get the connected user\'s default availability schedule.',
   audience: 'ai',
   outputSchema: scheduleActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves the authenticated user\'s own default availability schedule directly, without needing its id. Prefer List Schedules when you need every schedule, not just the default.',
     idempotent: true,

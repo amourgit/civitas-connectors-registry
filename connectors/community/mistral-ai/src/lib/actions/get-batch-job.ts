@@ -12,7 +12,7 @@ export const getBatchJob = createAction({
 	displayName: 'Get Batch Job',
 	description: 'Check the status and results of a batch job.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one batch job’s current status and request counts, plus the output and error file ids once it finishes; this is a single check, so call it again until the status is SUCCESS, FAILED, TIMEOUT_EXCEEDED or CANCELLED. Download results with Download File using the output file id, or enable Inline Results for small jobs. Read-only; safe to retry.',
 		idempotent: true,

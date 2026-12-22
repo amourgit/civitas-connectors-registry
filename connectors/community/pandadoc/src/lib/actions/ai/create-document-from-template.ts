@@ -12,7 +12,7 @@ export const createDocumentFromTemplateAi = createAction({
   displayName: 'Create Document from Template (AI)',
   description: 'Creates a document from a PandaDoc template by template ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a PandaDoc document from a template ID (find it with List Templates). Recipients need an email and a role that exists in the template (see Get Template Details); field values are keyed by merge field name; tokens fill template variables. By default waits until the document is in draft so Send Document can follow. Not idempotent: every call creates a new document.',
     idempotent: false,

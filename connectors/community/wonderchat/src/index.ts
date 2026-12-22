@@ -1,12 +1,12 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { askQuestion } from './lib/actions/ask-question';
 import { addPage } from './lib/actions/add-page';
 import { addTag } from './lib/actions/add-tag';
 import { removeTag } from './lib/actions/remove-tag';
 import { newUserMessage } from './lib/triggers/new-user-message';
 
-export const wonderchatAuth = PieceAuth.SecretText({
+export const wonderchatAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `
   1. Log in to your Wonderchat account.
@@ -18,15 +18,14 @@ export const wonderchatAuth = PieceAuth.SecretText({
   required: true,
 });
 
-export const wonderchat = createPiece({
+export const wonderchat = createConnector({
   displayName: 'Wonderchat',
   description:
     'Wonderchat is a no-code chatbot platform that lets you deploy AI-powered chatbots for websites quickly.',
   auth: wonderchatAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/wonderchat.png',
   categories: [
-    PieceCategory.ARTIFICIAL_INTELLIGENCE,
+    ConnectorCategory.ARTIFICIAL_INTELLIGENCE,
   ],
   authors: ['devroy10', 'sanket-a11y'],
   actions: [askQuestion, addPage, addTag, removeTag],

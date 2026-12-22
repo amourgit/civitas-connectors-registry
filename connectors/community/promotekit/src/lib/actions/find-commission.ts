@@ -9,7 +9,7 @@ export const findCommission = createAction({
   displayName: 'Find Commission',
   description: 'Get details of a specific commission by ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Fetch a single commission by its PromoteKit commission ID. Use when you already have the exact ID and need that commission\'s details; to discover IDs, list commissions first. Read-only and safe to repeat.',
     idempotent: true,
   },

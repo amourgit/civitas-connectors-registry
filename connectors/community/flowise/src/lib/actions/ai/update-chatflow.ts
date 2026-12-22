@@ -13,7 +13,7 @@ export const updateChatflowAction = createAction({
 	description: 'Updates a chatflow. Only the fields you set are changed.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates a chatflow by ID: name, flow graph, deployment, public access or category. Fields left empty stay as they are.',
 		idempotent: true,

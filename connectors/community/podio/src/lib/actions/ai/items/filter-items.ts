@@ -13,7 +13,7 @@ export const filterItemsAction = createAction({
   description: 'Lists the items of an app that match filters, one page at a time.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists one page of an app\'s items matching the filters, with total and filtered counts; page with offset. Filter keys are field ids or external ids and keys like created_on, created_by or tags. Use Filter Items by View for a saved view. The app id comes from List Apps in Space or Get App, field ids from Get App, and the optional space id from Get Space.',
     idempotent: true,

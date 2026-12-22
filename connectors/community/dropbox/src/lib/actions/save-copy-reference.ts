@@ -10,7 +10,7 @@ export const dropboxSaveCopyReference = createAction({
   displayName: 'Save Copy Reference',
   description: 'Save a copy reference into this account',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Saves a copy reference produced by Create Copy Reference into this Dropbox account at the given path. Use to complete a cross-account copy. Not idempotent: each call writes another copy at the destination path.',
     idempotent: false,

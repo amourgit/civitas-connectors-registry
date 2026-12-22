@@ -14,7 +14,7 @@ export const askAiAction = createAction({
 	classification: 'READ',
 	displayName: 'Ask AI',
 	description: 'Send a question or instruction to a Groq model and get a text reply.',
-	aiMetadata: { description: 'Sends a prompt to a Groq-hosted chat model (Whisper speech models are excluded from the model list) and returns the generated text, with optional sampling controls and a roles array for system instructions. Runs stateless by default, or shares conversation history across runs and flows when a memory key is set. This is the only text-generation action in the piece - pick the sibling Transcribe Audio or Translate Audio actions when the input is a sound file rather than text. Requires a model, a question, and a maximum token count; not idempotent: each call produces a fresh completion and, when a memory key is set, appends to the stored project-scoped history.', idempotent: false },
+	usageHints: { description: 'Sends a prompt to a Groq-hosted chat model (Whisper speech models are excluded from the model list) and returns the generated text, with optional sampling controls and a roles array for system instructions. Runs stateless by default, or shares conversation history across runs and flows when a memory key is set. This is the only text-generation action in the piece - pick the sibling Transcribe Audio or Translate Audio actions when the input is a sound file rather than text. Requires a model, a question, and a maximum token count; not idempotent: each call produces a fresh completion and, when a memory key is set, appends to the stored project-scoped history.', idempotent: false },
 	propertyGroups: [
 		{ key: 'settings', display: 'section', label: 'Settings', icon: 'sliders', props: ['model', 'maxTokens'] },
 		{ key: 'message', display: 'section', label: 'Message', icon: 'text', props: ['prompt'] },
@@ -92,7 +92,7 @@ export const askAiAction = createAction({
 
 		let messageHistory: GroqChatMessage[] = [];
 		if (memoryKey) {
-			messageHistory = (await store.get<GroqChatMessage[]>(memoryKey, StoreScope.PROJECT)) ?? [];
+			messageHistory = (await store.get<GroqChatMessage[]>(memoryKey, StoreScope.SHARED)) ?? [];
 		}
 
 		messageHistory.push({
@@ -133,7 +133,7 @@ export const askAiAction = createAction({
 		messageHistory = [...messageHistory, completion.choices[0].message];
 
 		if (memoryKey) {
-			await store.put(memoryKey, messageHistory, StoreScope.PROJECT);
+			await store.put(memoryKey, messageHistory, StoreScope.SHARED);
 		}
 
 		const rawContent = completion.choices[0].message.content;

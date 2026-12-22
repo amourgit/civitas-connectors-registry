@@ -13,7 +13,7 @@ export const deleteRows = createAction({
   description: 'Deletes every row where a column equals a value.',
   audience: 'both',
   outputSchema: deleteRowsOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes every row of an Amazon Redshift table whose search column equals the search value. Returns the number of rows deleted. Use Run Query for more complex conditions. Not idempotent in result: a repeat deletes nothing and returns 0.',
     idempotent: false,
   },

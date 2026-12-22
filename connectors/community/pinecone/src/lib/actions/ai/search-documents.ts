@@ -14,7 +14,7 @@ export const pineconeSearchDocumentsAction = createAction({
 	description: 'Searches documents by full-text query or by vector similarity.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches a namespace and returns the Top K documents. Scoring Method: "text" (BM25 over Fields with Query), "query_string" (Lucene syntax in Query), "dense_vector" (Query Vector against Field, e.g. "embedding") or "sparse_vector" (Sparse Indices/Values against Field). Optional metadata filter. Works only on documents indexes (created by Create Index with Full-Text Fields).',
 		idempotent: true,

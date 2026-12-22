@@ -13,7 +13,7 @@ export const zendeskListTicketAudits = createAction({
   description: 'List the change history of a ticket.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the audit trail of one ticket: every update, oldest first, with its author, channel and events (field changes, comments, notifications, triggers fired). Use it to answer who changed what and when; use List Ticket Comments when only the conversation matters.',
     idempotent: true,

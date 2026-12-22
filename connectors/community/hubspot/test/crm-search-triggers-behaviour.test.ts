@@ -131,8 +131,8 @@ function memoryStore() {
 }
 
 type Store = ReturnType<typeof memoryStore>
-const ctx = ({ store, propsValue, isRepublish }: { store: Store, propsValue: Record<string, unknown>, isRepublish?: boolean }) =>
-    hubspotTestKit.pollingContext({ store, propsValue, isRepublish })
+const ctx = ({ store, propsValue, isResubscribe }: { store: Store, propsValue: Record<string, unknown>, isResubscribe?: boolean }) =>
+    hubspotTestKit.pollingContext({ store, propsValue, isResubscribe })
 const ids = (events: unknown[]) => hubspotTestKit.ids({ events })
 
 beforeEach(() => {
@@ -167,8 +167,8 @@ describe('New Company behaviour', () => {
         touchCompany({ id: 'old-1' })
         expect(await newCompanyTrigger.run(ctx({ store, propsValue: props }))).toEqual([])
         addCompany({ id: 'between' })
-        await newCompanyTrigger.onDisable(ctx({ store, propsValue: props, isRepublish: true }))
-        await newCompanyTrigger.onEnable(ctx({ store, propsValue: props, isRepublish: true }))
+        await newCompanyTrigger.onDisable(ctx({ store, propsValue: props, isResubscribe: true }))
+        await newCompanyTrigger.onEnable(ctx({ store, propsValue: props, isResubscribe: true }))
         expect(ids(await newCompanyTrigger.run(ctx({ store, propsValue: props })))).toEqual(['between'])
         expect(await newCompanyTrigger.run(ctx({ store, propsValue: props }))).toEqual([])
     })
@@ -290,8 +290,8 @@ describe('New Company Property Change behaviour', () => {
         touchCompany({ id: 'b' })
         expect(await newCompanyPropertyChangeTrigger.run(ctx({ store, propsValue: props }))).toEqual([])
         setIndustry({ id: 'b', value: '' })
-        await newCompanyPropertyChangeTrigger.onDisable(ctx({ store, propsValue: props, isRepublish: true }))
-        await newCompanyPropertyChangeTrigger.onEnable(ctx({ store, propsValue: props, isRepublish: true }))
+        await newCompanyPropertyChangeTrigger.onDisable(ctx({ store, propsValue: props, isResubscribe: true }))
+        await newCompanyPropertyChangeTrigger.onEnable(ctx({ store, propsValue: props, isResubscribe: true }))
         expect(ids(await newCompanyPropertyChangeTrigger.run(ctx({ store, propsValue: props })))).toEqual(['b'])
         expect(await newCompanyPropertyChangeTrigger.run(ctx({ store, propsValue: props }))).toEqual([])
     })
@@ -329,8 +329,8 @@ describe('Updated Deal Stage behaviour', () => {
         expect(ids(await dealStageUpdatedTrigger.run(ctx({ store, propsValue: props })))).toEqual(['d1'])
         expect(await dealStageUpdatedTrigger.run(ctx({ store, propsValue: props }))).toEqual([])
         moveDeal({ id: 'd2', stage: 'closedwon' })
-        await dealStageUpdatedTrigger.onDisable(ctx({ store, propsValue: props, isRepublish: true }))
-        await dealStageUpdatedTrigger.onEnable(ctx({ store, propsValue: props, isRepublish: true }))
+        await dealStageUpdatedTrigger.onDisable(ctx({ store, propsValue: props, isResubscribe: true }))
+        await dealStageUpdatedTrigger.onEnable(ctx({ store, propsValue: props, isResubscribe: true }))
         expect(ids(await dealStageUpdatedTrigger.run(ctx({ store, propsValue: props })))).toEqual(['d2'])
         expect(await dealStageUpdatedTrigger.run(ctx({ store, propsValue: props }))).toEqual([])
     })
@@ -373,8 +373,8 @@ describe('Updated Deal Stage on a custom pipeline stage without a date-entered p
         expect(hubspotTestKit.propertiesOf({ value: event })).toMatchObject({ dealstage: '6400883929', pipeline: 'default' })
         expect(await dealStageUpdatedTrigger.run(ctx({ store, propsValue: props }))).toEqual([])
         moveDeal({ id: 'c2', stage: '6400883929' })
-        await dealStageUpdatedTrigger.onDisable(ctx({ store, propsValue: props, isRepublish: true }))
-        await dealStageUpdatedTrigger.onEnable(ctx({ store, propsValue: props, isRepublish: true }))
+        await dealStageUpdatedTrigger.onDisable(ctx({ store, propsValue: props, isResubscribe: true }))
+        await dealStageUpdatedTrigger.onEnable(ctx({ store, propsValue: props, isResubscribe: true }))
         expect(ids(await dealStageUpdatedTrigger.run(ctx({ store, propsValue: props })))).toEqual(['c2'])
         expect(await dealStageUpdatedTrigger.run(ctx({ store, propsValue: props }))).toEqual([])
         expect(crm.propertyLookups).toBe(1)

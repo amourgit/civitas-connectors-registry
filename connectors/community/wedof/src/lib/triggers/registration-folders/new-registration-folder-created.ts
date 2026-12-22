@@ -8,7 +8,7 @@ export const newRegistrationFolderNotProcessed = createTrigger({
   classification: 'READ',
   displayName: 'Nouveau dossier de formation',
   description: 'Se déclenche quand un dossier de formation est créé (non traité).',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fires when a new Wedof training registration folder (dossier de formation) is created and is still in the unprocessed (non traité) state. Represents a newly received enrollment awaiting handling, and emits the full folder record.",
   },
@@ -201,16 +201,7 @@ export const newRegistrationFolderNotProcessed = createTrigger({
   },
 
   async onEnable(context) {
-    const flows = await context.flows.list();
-    const flow = flows.data.find(
-      (flow) => flow.id === context.flows.current.id
-    );
-    const name = `<a href="${context.webhookUrl
-      .split('/')
-      .slice(0, 3)
-      .join('/')}/projects/${context.project.id}/flows/${
-      context.flows.current.id
-    }">${flow?.version.displayName}</a>`;
+    const name = `Subscription ${context.subscriptionId}`;
 
     await wedofCommon.handleWebhookSubscription(
       ['registrationFolder.notProcessed'],

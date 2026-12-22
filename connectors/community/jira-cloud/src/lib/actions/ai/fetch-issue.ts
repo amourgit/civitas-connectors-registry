@@ -13,7 +13,7 @@ export const fetchIssueAiAction = createAction({
 	displayName: 'Fetch Issue',
 	description: 'Gets an issue by key or ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetch one issue by key or ID with its fields (status, assignee, priority, description, attachments, issue links, custom fields), optionally limited to chosen fields and expanded with rendered HTML, field names, transitions or changelog. Use it when you know the issue; to find issues by criteria use Search Issues by JQL. Read-only.',
 		idempotent: true,

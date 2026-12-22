@@ -13,7 +13,7 @@ export const getComponentContentAction = createAction({
 	description: 'Gets the content nodes of a component.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Gets a component's content as nodes (text, images, nested component instances) with their ids. Pages with limit and offset. Use Get Component Properties for its property defaults. Get the site id from List Sites and the component id from List Components.",
 		idempotent: true,

@@ -14,7 +14,7 @@ export const zohoDeskGetTicketResolutionAction = createAction({
 	description: 'Gets the resolution note of a ticket.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets the resolution note recorded on one ticket, with its author and last-modified time.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const updateSegmentAction = createAction({
   description: 'Change or archive a segment.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you set on a segment, with a revision message kept in its history. Archived = Yes hides it (recoverable). Needs an admin key.',
     idempotent: true,

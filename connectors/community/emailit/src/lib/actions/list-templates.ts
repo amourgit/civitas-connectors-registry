@@ -13,7 +13,7 @@ export const listTemplatesAction = createAction({
   description: 'List the published email templates of the workspace.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the published version of each Emailit template (id, name, alias, subject, editor), newest first, one page at a time {items, count, page, hasMore, totalRecords}. Pass a template\'s alias or id as Template when sending. Content is not included. Read-only; needs a Full Access key.',
     idempotent: true,

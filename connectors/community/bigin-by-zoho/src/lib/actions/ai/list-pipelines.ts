@@ -28,7 +28,7 @@ export const biginListPipelinesAi = createAction({
   description: 'List pipelines with their sub-pipelines and stages.',
   audience: 'ai',
   outputSchema: biginOutputSchemas.aiListPipelines,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Bigin pipelines (layouts of the Pipelines module) with their id, name, sub-pipeline names and stage names. Use before creating or moving a deal to get valid Pipeline ID, Sub-Pipeline and Stage values. Read-only and idempotent.',
     idempotent: true,

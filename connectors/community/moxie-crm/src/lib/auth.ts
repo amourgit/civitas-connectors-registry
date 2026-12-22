@@ -1,5 +1,5 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import {
   MOXIE_BASE_URL_EXAMPLE,
   MOXIE_SETTINGS_PATH,
@@ -8,7 +8,7 @@ import {
 } from './common/client';
 import { MoxieSimpleAccount } from './common/models';
 
-export const moxieCRMAuth = PieceAuth.CustomAuth({
+export const moxieCRMAuth = ConnectorAuth.CustomAuth({
   required: true,
   description: `
   To connect your Moxie workspace:
@@ -19,7 +19,7 @@ export const moxieCRMAuth = PieceAuth.CustomAuth({
   4. Copy the **API Key** and the **Base URL** (it looks like \`${MOXIE_BASE_URL_EXAMPLE}\`) and click **Save**.
   `,
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'The API Key of the Moxie CRM account',
       required: true,

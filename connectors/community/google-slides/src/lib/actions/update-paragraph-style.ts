@@ -14,7 +14,7 @@ export const updateParagraphStyle = createAction({
   displayName: 'Update Paragraph Style',
   description: 'Set alignment, line spacing, paragraph spacing and bullets in a shape or table cell.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Format the paragraphs of one shape, text box, placeholder or table cell: horizontal alignment, line spacing (percent, 100 = single), space above/below in pt, and bullets or numbering (Bullets = NONE removes them). Applies to every paragraph touched by all the text, by Match Text or by a Start/End Index range. Use Update Text Style for bold, font, size and colour; use Update Shape Properties for vertical alignment. The element must already have text. Idempotent.',
     idempotent: true,

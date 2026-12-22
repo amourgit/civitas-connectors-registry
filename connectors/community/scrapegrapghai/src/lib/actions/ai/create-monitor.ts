@@ -14,7 +14,7 @@ export const createMonitorAction = createAction({
 	description: 'Schedules a recurring fetch of a page with change detection.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Creates a monitor that fetches a URL on a cron schedule, captures it in the chosen formats and records what changed between runs, optionally posting each run to a webhook. Returns the monitor with its `cronId`. Uses one of the plan's monitor slots.",
 		idempotent: false,

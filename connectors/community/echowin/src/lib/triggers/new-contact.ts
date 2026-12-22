@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -14,7 +14,7 @@ import dayjs from 'dayjs';
 import { makeRequest } from '../common/client';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof echowinAuth>,
+  CredentialValueForAuthProperty<typeof echowinAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -51,7 +51,7 @@ export const newContact = createTrigger({
   name: 'newContact',
   displayName: 'New Contact',
   description: 'Trigger when a new contact is created in Echowin',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new contact is created in the Echowin CRM. Polls for contacts whose creation time is later than the last check, emitting one event per newly created contact.',
   },

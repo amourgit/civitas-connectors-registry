@@ -1,34 +1,36 @@
-import { I18nForPiece, PieceMetadataModel, PieceMetadataModelSummary } from "./piece-metadata"
+import { I18nForConnector, ConnectorMetadata, ConnectorMetadataSummary } from "./connector-metadata"
 import { LocalesEnum } from "@civitas/connector-utils"
-import { MAX_KEY_LENGTH_FOR_CORWDIN, PieceCategory } from "@civitas/connector-types"
+import { ConnectorCategory } from "@civitas/connector-types"
+
+const MAX_KEY_LENGTH_FOR_CORWDIN = 512
 import path from 'path';
 import fs from 'fs/promises';
 
-export const pieceTranslation = {
-  translatePiece: <T extends PieceMetadataModelSummary | PieceMetadataModel>({ piece, locale }: TranslatePieceParams<T>): T => {
-    const translations = locale ? piece.i18n?.[locale] : undefined
+export const connectorTranslation = {
+  translateConnector: <T extends ConnectorMetadataSummary | ConnectorMetadata>({ connector, locale }: TranslateConnectorParams<T>): T => {
+    const translations = locale ? connector.i18n?.[locale] : undefined
     if (!translations) {
-      return piece
+      return connector
     }
-    return translateNode({ node: piece, tree: translationTreeFor(piece.categories), translations })
+    return translateNode({ node: connector, tree: translationTreeFor(connector.categories), translations })
   },
 
-  translatableTextByJsonPath: ({ piece }: TranslatableTextByJsonPathParams): Record<string, string> => {
-    return Object.fromEntries(collectText({ node: piece, tree: translationTreeFor(piece.categories), jsonPath: '' }))
+  translatableTextByJsonPath: ({ connector }: TranslatableTextByJsonPathParams): Record<string, string> => {
+    return Object.fromEntries(collectText({ node: connector, tree: translationTreeFor(connector.categories), jsonPath: '' }))
   },
 
-  pathsToTranslate: (categories?: PieceCategory[]): string[] => {
-    return isCorePiece(categories) ? [...pieceTranslation.pathsToValuesToTranslate, 'displayName'] : pieceTranslation.pathsToValuesToTranslate
+  pathsToTranslate: (categories?: ConnectorCategory[]): string[] => {
+    return isCoreConnector(categories) ? [...connectorTranslation.pathsToValuesToTranslate, 'displayName'] : connectorTranslation.pathsToValuesToTranslate
   },
 
-  /**Gets the piece metadata regardles of piece location (node_modules or dist), wasn't included inside piece.metadata() for backwards compatibility issues (if an old ap version installs a new piece it would fail)*/
-  initializeI18n: async (pieceOutputPath: string): Promise<I18nForPiece | undefined> => {
+  /**Gets the connector metadata regardles of connector location (node_modules or dist), wasn't included inside connector.metadata() for backwards compatibility issues (if an old ap version installs a new connector it would fail)*/
+  initializeI18n: async (connectorOutputPath: string): Promise<I18nForConnector | undefined> => {
     try {
       const locales = Object.values(LocalesEnum);
-      const i18n: I18nForPiece = {};
+      const i18n: I18nForConnector = {};
       
       for (const locale of locales) {
-        const translations = await readLocaleFile(locale, pieceOutputPath);
+        const translations = await readLocaleFile(locale, connectorOutputPath);
         if (translations) {
           i18n[locale] = translations;
         }
@@ -37,7 +39,7 @@ export const pieceTranslation = {
       return Object.keys(i18n).length > 0 ? i18n : undefined;
     }
     catch (err) {
-      console.log(`Error initializing i18n for ${pieceOutputPath}:`, err)
+      console.log(`Error initializing i18n for ${connectorOutputPath}:`, err)
       return undefined
     }
   },
@@ -109,8 +111,8 @@ export const pieceTranslation = {
 
 const ANY_DEPTH = '**'
 
-const translationTree = buildTree(pieceTranslation.pathsToTranslate())
-const coreTranslationTree = buildTree(pieceTranslation.pathsToTranslate([PieceCategory.CORE]))
+const translationTree = buildTree(connectorTranslation.pathsToTranslate())
+const coreTranslationTree = buildTree(connectorTranslation.pathsToTranslate([ConnectorCategory.CORE]))
 
 function buildTree(paths: string[]): TranslationTree {
   return expandAnyDepth(paths.reduce<TranslationTree>((tree, path) => addPath({ tree, keys: path.split('.') }), {}))
@@ -134,12 +136,12 @@ function clashesWithAnyDepth({ named, everyDepth }: ClashesWithAnyDepthParams): 
   return '*' in everyDepth || Object.keys(named).some((key) => key === '*' || (key in everyDepth && (named[key] !== null || everyDepth[key] !== null)))
 }
 
-function isCorePiece(categories: PieceCategory[] | undefined): boolean {
-  return categories?.includes(PieceCategory.CORE) ?? false
+function isCoreConnector(categories: ConnectorCategory[] | undefined): boolean {
+  return categories?.includes(ConnectorCategory.CORE) ?? false
 }
 
-function translationTreeFor(categories: PieceCategory[] | undefined): TranslationTree {
-  return isCorePiece(categories) ? coreTranslationTree : translationTree
+function translationTreeFor(categories: ConnectorCategory[] | undefined): TranslationTree {
+  return isCoreConnector(categories) ? coreTranslationTree : translationTree
 }
 
 function addPath({ tree, keys: [key, ...rest] }: AddPathParams): TranslationTree {
@@ -232,8 +234,8 @@ async function fileExists(filePath: string) {
   }
 }
 
-const readLocaleFile = async (locale: LocalesEnum, pieceOutputPath: string) => {
-  const filePath = path.join(pieceOutputPath, 'src', 'i18n', `${locale}.json`);
+const readLocaleFile = async (locale: LocalesEnum, connectorOutputPath: string) => {
+  const filePath = path.join(connectorOutputPath, 'src', 'i18n', `${locale}.json`);
   if (!(await fileExists(filePath))) {
     return null;
   }
@@ -244,17 +246,17 @@ const readLocaleFile = async (locale: LocalesEnum, pieceOutputPath: string) => {
     if (typeof translations === 'object' && translations !== null) {
       return translations;
     }
-    throw new Error(`Invalid i18n file format for ${locale} in piece ${pieceOutputPath}`);
+    throw new Error(`Invalid i18n file format for ${locale} in connector ${connectorOutputPath}`);
   } catch (error) {
-    console.error(`Error reading i18n file for ${locale} in piece ${pieceOutputPath}:`, error);
+    console.error(`Error reading i18n file for ${locale} in connector ${connectorOutputPath}:`, error);
     return null;
   }
 }
 
 const ELEMENT_IDENTITY_FIELDS = ['value', 'key']
 
-type TranslatePieceParams<T extends PieceMetadataModelSummary | PieceMetadataModel> = {
-  piece: T
+type TranslateConnectorParams<T extends ConnectorMetadataSummary | ConnectorMetadata> = {
+  connector: T
   locale?: LocalesEnum
 }
 
@@ -284,7 +286,7 @@ type TranslateValueParams = {
 }
 
 type TranslatableTextByJsonPathParams = {
-  piece: { categories?: PieceCategory[] } & object
+  connector: { categories?: ConnectorCategory[] } & object
 }
 
 type TextAtJsonPath = [jsonPath: string, text: string]

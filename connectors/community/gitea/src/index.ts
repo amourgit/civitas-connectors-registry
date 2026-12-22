@@ -1,9 +1,9 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import {
-  createPiece,
+  createConnector,
   OAuth2PropertyValue,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { giteaAuth } from './lib/auth';
 import { newCommit } from './lib/triggers/new-commit';
 import { newIssue } from './lib/triggers/new-issue';
@@ -13,13 +13,12 @@ import { createIssue } from './lib/actions/create-issue';
 import { createComment } from './lib/actions/create-comment';
 import { updateRepoSync } from './lib/actions/update-repo';
 
-export const gitea = createPiece({
+export const gitea = createConnector({
   displayName: 'Gitea',
   description: 'Self-hosted Git service',
   auth: giteaAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/gitea.png',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   authors: ['Anmol202005'],
   actions: [
     createIssue,

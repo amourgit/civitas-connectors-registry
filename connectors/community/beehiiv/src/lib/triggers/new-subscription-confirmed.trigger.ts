@@ -13,7 +13,7 @@ export const newSubscriptionConfirmedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Subscription Confirmation',
 	description: 'Triggers when a new subscriber confirms their subscription. Requires a paid beehiiv plan.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires once per subscription confirmed in the selected beehiiv publication (subscription.confirmed event), after any double opt-in step, emitting the confirmed subscription record. Retried deliveries of the same event are ignored.',
 	},
 	props: {

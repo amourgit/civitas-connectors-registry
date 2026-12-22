@@ -10,7 +10,7 @@ export const clickupGetList = createAction({
   classification: 'READ',
   description: 'Get a single ClickUp list by its ID',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read-only: fetch the details of one ClickUp list (including its available statuses) by list ID. Use when you already know the list ID; to discover list IDs first, use Get Folder Lists or Get Folderless Lists. Safe to call repeatedly.',
     idempotent: true,

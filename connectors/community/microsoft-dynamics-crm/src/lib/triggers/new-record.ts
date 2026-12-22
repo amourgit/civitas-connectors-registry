@@ -11,7 +11,7 @@ export const newRecordTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Record',
   description: 'Triggers when a record is created in the selected table.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once per record created in the chosen Dynamics 365 table (checked every poll, ordered by createdon).',
   },
   props: {
@@ -36,7 +36,7 @@ export const newRecordTrigger = createTrigger({
       client: makeClient(context.auth),
       store: context.store,
       config: await newRecordConfig({ auth: context.auth, entitySet: context.propsValue.entityType }),
-      isRepublish: context.isRepublish,
+      isResubscribe: context.isResubscribe,
     });
   },
   async onDisable(context) {

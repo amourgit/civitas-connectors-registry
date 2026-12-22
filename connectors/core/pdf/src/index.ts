@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { extractText } from './lib/actions/extract-text';
 import { convertToImage } from './lib/actions/convert-to-image';
 import { textToPdf } from './lib/actions/text-to-pdf';
@@ -12,10 +12,9 @@ import { addImageToPdf } from './lib/actions/add-image-to-pdf';
 import { fillPdfForm } from './lib/actions/fill-pdf-form';
 import { inspectPdfForm } from './lib/actions/inspect-pdf-form';
 
-export const PDF = createPiece({
+export const PDF = createConnector({
   displayName: 'PDF',
-  auth: PieceAuth.None(),
-  minimumSupportedRelease: '0.88.2',
+  auth: ConnectorAuth.None(),
   logoUrl: 'https://cdn.activepieces.com/pieces/pdf.svg',
   authors: [
     'nyamkamunhjin',
@@ -25,7 +24,7 @@ export const PDF = createPiece({
     'danielpoonwj',
     'bertrandong',
   ],
-  categories: [PieceCategory.CORE],
+  categories: [ConnectorCategory.CORE],
   actions: [
     extractText,
     convertToImage,

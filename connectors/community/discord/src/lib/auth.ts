@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 const markdown = `
 1. Open https://discord.com/developers/applications and select or create an application.
@@ -7,7 +7,7 @@ const markdown = `
 4. In **OAuth2 → URL Generator**, pick the **bot** scope and the permissions you need, open the URL and add the bot to your server.
 `;
 
-export const discordAuth = PieceAuth.SecretText({
+export const discordAuth = ConnectorAuth.SecretText({
   displayName: 'Bot Token',
   description: markdown,
   required: true,

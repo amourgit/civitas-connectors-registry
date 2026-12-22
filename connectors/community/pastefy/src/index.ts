@@ -1,15 +1,14 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import actions from './lib/actions';
 import { pastefyAuth } from './lib/common/auth';
 import { pastefyCustomApiCallAction } from './lib/actions/custom-api-call';
 import triggers from './lib/triggers';
 
-export const pastefy = createPiece({
+export const pastefy = createConnector({
   displayName: 'Pastefy',
   description: 'Sharing code snippets platform',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/pastefy.png',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   authors: ['JanHolger', 'kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'OdaiAhmed99'],
   auth: pastefyAuth,
   actions: [

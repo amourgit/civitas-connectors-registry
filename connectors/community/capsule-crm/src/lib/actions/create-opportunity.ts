@@ -17,7 +17,7 @@ export const createOpportunityAction = createAction({
   displayName: 'Create Opportunity',
   description: 'Create a new Opportunity in Capsule CRM.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new sales opportunity in Capsule CRM linked to a party (contact) and a pipeline milestone, both required. Use to log a new deal once you have the target party and milestone IDs. Not idempotent: each call creates a separate opportunity, so repeating it produces duplicates.',
     idempotent: false,

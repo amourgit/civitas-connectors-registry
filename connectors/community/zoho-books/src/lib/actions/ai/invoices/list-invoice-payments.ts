@@ -15,7 +15,7 @@ export const listInvoicePaymentsAction = createAction({
   description: 'Lists the payments made for an invoice in Zoho Books.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the payments applied to one invoice, each with the invoice_payment_id that Delete Invoice Payment takes and the payment_id of the customer payment.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const getTask = createAction({
   description: 'Get a task by its ID.',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Nifty task by ID with its status, milestone/list, parent task, dates, completion, assignee IDs and subtask counts. Use after a trigger or search to read current details before updating. Read-only and idempotent.',
     idempotent: true,

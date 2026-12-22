@@ -1,9 +1,9 @@
-import type { AppConnectionType } from '@civitas/connector-sdk';
+import type { CredentialType } from '@civitas/connector-sdk';
 
 import type { Schemas } from '@qdrant/js-client-rest';
 
 export type QdrantAuthValue = {
-	type: AppConnectionType.CUSTOM_AUTH;
+	type: CredentialType.CUSTOM_AUTH;
 	props: { serverAddress: string; key: string };
 };
 

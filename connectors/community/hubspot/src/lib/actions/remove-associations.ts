@@ -18,7 +18,7 @@ export const removeAssociationsAction = createAction({
     displayName: 'Remove Associations',
     description: 'Unlinks a record from one or more linked records.',
     audience: 'both',
-    aiMetadata: { description: 'Remove the labeled association of a specific type between one source HubSpot object and one or more target objects, batching the targets. Removing an already-absent association is harmless, so it is idempotent on the end state. Use Create Associations to add links.', idempotent: true },
+    usageHints: { description: 'Remove the labeled association of a specific type between one source HubSpot object and one or more target objects, batching the targets. Removing an already-absent association is harmless, so it is idempotent on the end state. Use Create Associations to add links.', idempotent: true },
     outputSchema: removeAssociationsOutputSchema,
     propertyGroups: [
         {

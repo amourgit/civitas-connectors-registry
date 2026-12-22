@@ -14,7 +14,7 @@ export const findRowsAction = createAction({
   description:
     'Finds rows in a Unity Catalog table where a column matches a value.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Return rows from a Databricks Unity Catalog table whose column equals a value, or the first rows of the table when no filter is set. For joins, aggregates or other conditions use Run SQL Query. Read-only and safe to retry.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const addTextToPdf = createAction({
 	displayName: 'Add Text to PDF',
 	description: 'Write text onto a PDF at a set position.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Stamps a text annotation onto a source PDF (referenced by URL) at the given x/y coordinates, with optional font, size, color, and styling. Page indexes start at 0. Agents should use Edit PDF (AI), which adds several texts, images and form values in one call. Each call produces a new output PDF file and consumes credits, so it is not idempotent.',
 		idempotent: false,

@@ -1,13 +1,12 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { generateText } from './lib/actions/generate-text';
 import { cohereAuth } from './lib/auth';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const cohere = createPiece({
+export const cohere = createConnector({
   displayName: 'Cohere',
   description: 'Generate text using Cohere AI language models',
   auth: cohereAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl:
     'https://cdn.activepieces.com/pieces/cohere.png',
   authors: ['AhmadTash'],

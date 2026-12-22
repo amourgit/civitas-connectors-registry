@@ -1,9 +1,9 @@
 import * as z from "zod/mini";
-import { OnStartContext, TestOrRunHookContext, TriggerHookContext } from '../context';
+import { TestOrRunHookContext, TriggerHookContext } from '../context';
 import type { OutputSchema } from '../output-schema';
-import { ActionClassification, AiMetadata, PropertyGroup, TriggerBase } from '../piece-metadata';
+import { ActionClassification, AiMetadata, PropertyGroup, TriggerBase } from '../connector-metadata';
 import { InputPropertyMap } from '../property';
-import { ExtractPieceAuthPropertyTypeForMethods, PieceAuthProperty } from '../property/authentication';
+import { ExtractConnectorAuthPropertyTypeForMethods, ConnectorAuthProperty } from '../property/authentication';
 import { isNil } from '@civitas/connector-utils';
 import { TriggerStrategy, TriggerTestStrategy, WebhookHandshakeConfiguration, WebhookHandshakeStrategy } from '@civitas/connector-types';
 export { TriggerStrategy }
@@ -16,8 +16,6 @@ export enum WebhookRenewStrategy {
   CRON = 'CRON',
   NONE = 'NONE',
 }
-
-type OnStartRunner<PieceAuth extends PieceAuthProperty | undefined, TriggerProps extends InputPropertyMap> = (ctx: OnStartContext<PieceAuth, TriggerProps>) => Promise<unknown | void>
 
 
 
@@ -39,7 +37,7 @@ export interface WebhookResponse {
 }
 
 type BaseTriggerParams<
-  PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined,
+  ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined,
   TriggerProps extends InputPropertyMap,
   TS extends TriggerStrategy,
 > = {
@@ -47,43 +45,42 @@ type BaseTriggerParams<
   displayName: string
   description: string
   requireAuth?: boolean
-  auth?: PieceAuth
+  auth?: ConnectorAuth
   props: TriggerProps
   propertyGroups?: PropertyGroup[]
   type: TS
-  onEnable: (context: TriggerHookContext<ExtractPieceAuthPropertyTypeForMethods<PieceAuth>, TriggerProps, TS>) => Promise<void>
-  onDisable: (context: TriggerHookContext<ExtractPieceAuthPropertyTypeForMethods<PieceAuth>, TriggerProps, TS>) => Promise<void>
-  run: (context: TestOrRunHookContext<ExtractPieceAuthPropertyTypeForMethods<PieceAuth>, TriggerProps, TS>) => Promise<unknown[]>
-  test?: (context: TestOrRunHookContext<ExtractPieceAuthPropertyTypeForMethods<PieceAuth>, TriggerProps, TS>) => Promise<unknown[]>,
-  onStart?: OnStartRunner<ExtractPieceAuthPropertyTypeForMethods<PieceAuth>, TriggerProps>,
+  onEnable: (context: TriggerHookContext<ExtractConnectorAuthPropertyTypeForMethods<ConnectorAuth>, TriggerProps, TS>) => Promise<void>
+  onDisable: (context: TriggerHookContext<ExtractConnectorAuthPropertyTypeForMethods<ConnectorAuth>, TriggerProps, TS>) => Promise<void>
+  run: (context: TestOrRunHookContext<ExtractConnectorAuthPropertyTypeForMethods<ConnectorAuth>, TriggerProps, TS>) => Promise<unknown[]>
+  test?: (context: TestOrRunHookContext<ExtractConnectorAuthPropertyTypeForMethods<ConnectorAuth>, TriggerProps, TS>) => Promise<unknown[]>,
   sampleData: unknown
   outputSchema?: OutputSchema
-  aiMetadata?: AiMetadata
+  usageHints?: AiMetadata
   classification?: ActionClassification
 }
 
 type WebhookTriggerParams<
-PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined,
+ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined,
 TriggerProps extends InputPropertyMap,
 TS extends TriggerStrategy,
-> = BaseTriggerParams<PieceAuth, TriggerProps, TS> & {
+> = BaseTriggerParams<ConnectorAuth, TriggerProps, TS> & {
   handshakeConfiguration?: WebhookHandshakeConfiguration
-  onHandshake?: (context: TriggerHookContext<ExtractPieceAuthPropertyTypeForMethods<PieceAuth>, TriggerProps, TS>) => Promise<WebhookResponse>,
+  onHandshake?: (context: TriggerHookContext<ExtractConnectorAuthPropertyTypeForMethods<ConnectorAuth>, TriggerProps, TS>) => Promise<WebhookResponse>,
   renewConfiguration?: WebhookRenewConfiguration
-  onRenew?(context: TriggerHookContext<ExtractPieceAuthPropertyTypeForMethods<PieceAuth>, TriggerProps, TS>): Promise<void>,
+  onRenew?(context: TriggerHookContext<ExtractConnectorAuthPropertyTypeForMethods<ConnectorAuth>, TriggerProps, TS>): Promise<void>,
 }
 
 type CreateTriggerParams<
-  PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined,
+  ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined,
   TriggerProps extends InputPropertyMap,
   TS extends TriggerStrategy,
 > = TS extends TriggerStrategy.WEBHOOK
-    ? WebhookTriggerParams<PieceAuth, TriggerProps, TS>
-    : BaseTriggerParams<PieceAuth, TriggerProps, TS>
+    ? WebhookTriggerParams<ConnectorAuth, TriggerProps, TS>
+    : BaseTriggerParams<ConnectorAuth, TriggerProps, TS>
 
 export class ITrigger<
   TS extends TriggerStrategy,
-  PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined,
+  ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined,
   TriggerProps extends InputPropertyMap,
 > implements TriggerBase {
   constructor(
@@ -94,18 +91,17 @@ export class ITrigger<
     public readonly props: TriggerProps,
     public readonly type: TS,
     public readonly handshakeConfiguration: WebhookHandshakeConfiguration,
-    public readonly onHandshake: (ctx: TriggerHookContext<ExtractPieceAuthPropertyTypeForMethods<PieceAuth>, TriggerProps, TS>) => Promise<WebhookResponse>,
+    public readonly onHandshake: (ctx: TriggerHookContext<ExtractConnectorAuthPropertyTypeForMethods<ConnectorAuth>, TriggerProps, TS>) => Promise<WebhookResponse>,
     public readonly renewConfiguration: WebhookRenewConfiguration,
-    public readonly onRenew: (ctx: TriggerHookContext<ExtractPieceAuthPropertyTypeForMethods<PieceAuth>, TriggerProps, TS>) => Promise<void>,
-    public readonly onEnable: (ctx: TriggerHookContext<ExtractPieceAuthPropertyTypeForMethods<PieceAuth>, TriggerProps, TS>) => Promise<void>,
-    public readonly onDisable: (ctx: TriggerHookContext<ExtractPieceAuthPropertyTypeForMethods<PieceAuth>, TriggerProps, TS>) => Promise<void>,
-    public readonly onStart: OnStartRunner<ExtractPieceAuthPropertyTypeForMethods<PieceAuth>, TriggerProps>,
-    public readonly run: (ctx: TestOrRunHookContext<ExtractPieceAuthPropertyTypeForMethods<PieceAuth>, TriggerProps, TS>) => Promise<unknown[]>,
-    public readonly test: (ctx: TestOrRunHookContext<ExtractPieceAuthPropertyTypeForMethods<PieceAuth>, TriggerProps, TS>) => Promise<unknown[]>,
+    public readonly onRenew: (ctx: TriggerHookContext<ExtractConnectorAuthPropertyTypeForMethods<ConnectorAuth>, TriggerProps, TS>) => Promise<void>,
+    public readonly onEnable: (ctx: TriggerHookContext<ExtractConnectorAuthPropertyTypeForMethods<ConnectorAuth>, TriggerProps, TS>) => Promise<void>,
+    public readonly onDisable: (ctx: TriggerHookContext<ExtractConnectorAuthPropertyTypeForMethods<ConnectorAuth>, TriggerProps, TS>) => Promise<void>,
+    public readonly run: (ctx: TestOrRunHookContext<ExtractConnectorAuthPropertyTypeForMethods<ConnectorAuth>, TriggerProps, TS>) => Promise<unknown[]>,
+    public readonly test: (ctx: TestOrRunHookContext<ExtractConnectorAuthPropertyTypeForMethods<ConnectorAuth>, TriggerProps, TS>) => Promise<unknown[]>,
     public readonly sampleData: unknown,
     public readonly testStrategy: TriggerTestStrategy,
     public readonly outputSchema?: OutputSchema,
-    public readonly aiMetadata?: AiMetadata,
+    public readonly usageHints?: AiMetadata,
     public readonly classification?: ActionClassification,
     public readonly propertyGroups?: PropertyGroup[],
   ) { }
@@ -113,17 +109,17 @@ export class ITrigger<
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Trigger<
-  PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined = any,
+  ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined = any,
   TriggerProps extends InputPropertyMap = any,
   S extends TriggerStrategy = any,
-> = ITrigger<S, PieceAuth, TriggerProps>
+> = ITrigger<S, ConnectorAuth, TriggerProps>
 
 // TODO refactor and extract common logic
 export const createTrigger = <
   TS extends TriggerStrategy,
-  PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined ,
+  ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined ,
   TriggerProps extends InputPropertyMap,
->(params: CreateTriggerParams<PieceAuth, TriggerProps, TS>) => {
+>(params: CreateTriggerParams<ConnectorAuth, TriggerProps, TS>) => {
   switch (params.type) {
     case TriggerStrategy.WEBHOOK:
       return new ITrigger(
@@ -139,13 +135,12 @@ export const createTrigger = <
         params.onRenew ?? (async () => Promise.resolve()),
         params.onEnable,
         params.onDisable,
-        params.onStart ?? (async () => Promise.resolve()),
         params.run,
         params.test ?? (() => Promise.resolve([params.sampleData])),
         params.sampleData,
         params.test ? TriggerTestStrategy.TEST_FUNCTION : TriggerTestStrategy.SIMULATION,
         params.outputSchema,
-        params.aiMetadata,
+        params.usageHints,
         params.classification,
         params.propertyGroups,
       )
@@ -163,13 +158,12 @@ export const createTrigger = <
         (async () => Promise.resolve()),
         params.onEnable,
         params.onDisable,
-        params.onStart ?? (async () => Promise.resolve()),
         params.run,
         params.test ?? (() => Promise.resolve([params.sampleData])),
         params.sampleData,
         TriggerTestStrategy.TEST_FUNCTION,
         params.outputSchema,
-        params.aiMetadata,
+        params.usageHints,
         params.classification,
         params.propertyGroups,
       )
@@ -187,13 +181,12 @@ export const createTrigger = <
         (async () => Promise.resolve()),
         params.onEnable,
         params.onDisable,
-        params.onStart ?? (async () => Promise.resolve()),
         params.run,
         params.test ?? (() => Promise.resolve([params.sampleData])),
         params.sampleData,
         TriggerTestStrategy.TEST_FUNCTION,
         params.outputSchema,
-        params.aiMetadata,
+        params.usageHints,
         params.classification,
         params.propertyGroups,
       )
@@ -211,13 +204,12 @@ export const createTrigger = <
         (async () => Promise.resolve()),
         params.onEnable,
         params.onDisable,
-        params.onStart ?? (async () => Promise.resolve()),
         params.run,
         params.test ?? (() => Promise.resolve([params.sampleData])),
         params.sampleData,
         (isNil(params.sampleData) && isNil(params.test)) ? TriggerTestStrategy.SIMULATION : TriggerTestStrategy.TEST_FUNCTION,
         params.outputSchema,
-        params.aiMetadata,
+        params.usageHints,
         params.classification,
         params.propertyGroups,
       )

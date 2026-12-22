@@ -12,7 +12,7 @@ export const listBoards = createAction({
   displayName: 'List Boards',
   description: 'List the boards owned by the connected Pinterest account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the boards the connected account owns or collaborates on, returning each board id alongside its name, privacy and pin count. Use this to resolve a board name into the board_id that every pin and section action needs; prefer Search Boards when the account has many boards and part of the name is known. Results page through an opaque bookmark cursor, so pass the returned bookmark back in for the next page; read-only and idempotent.',
     idempotent: true,

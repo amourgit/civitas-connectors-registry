@@ -13,7 +13,7 @@ export const getTaskAction = createAction({
 	description: 'Gets one task of a project.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one project task by ID with its name, description, rate and status. Use List Projects for the project ID and List Tasks for the task ID.',
 		idempotent: true,

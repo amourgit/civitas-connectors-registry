@@ -12,7 +12,7 @@ export const aiListBrands = createAction({
   displayName: 'List Brands',
   description: 'Lists the Nuelink brands the API key can access, with their IDs and timezones.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Nuelink brands (workspaces) the API key can access, with each brand\'s timezone, which scheduled times are interpreted in. Call this first to get a brandId; on multi-brand accounts, match the brand by title instead of taking the first one. One page per call with hasMore. Read-only.',
     idempotent: true,

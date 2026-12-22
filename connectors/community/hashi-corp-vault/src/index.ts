@@ -1,9 +1,9 @@
 import {
-  createPiece,
-  PieceAuth,
+  createConnector,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod, createCustomApiCallAction } from '@civitas/connector-common';
 import { readSecret } from './lib/actions/read-secret';
 import { writeSecret } from './lib/actions/write-secret';
@@ -19,14 +19,13 @@ Connect to HashiCorp Vault to securely manage secrets.
 - **AppRole**: Use Role ID and Secret ID for machine authentication
 `;
 
-export const hashiCorpVault = createPiece({
+export const hashiCorpVault = createConnector({
   displayName: 'HashiCorp Vault',
   description: 'Securely manage secrets and sensitive data with HashiCorp Vault',
   auth: hashiCorpVaultAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/hashi-corp-vault.png',
   authors: ['onyedikachi-david'],
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   actions: [
     readSecret,
     writeSecret,

@@ -1,5 +1,5 @@
 import { HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { runGetEvents, getEvents } from '../src/lib/actions/get-events';
 import { aiListEvents } from '../src/lib/actions/ai-list-events';
@@ -56,7 +56,7 @@ describe('Preflight: Get Events output cap counts bytes', () => {
 
 describe('Preflight: truncation hint does not point at a page token', () => {
   it('both Get Events and List Events tell the agent to narrow the date range', () => {
-    for (const description of [getEvents.aiMetadata?.description ?? '', aiListEvents.aiMetadata?.description ?? '']) {
+    for (const description of [getEvents.usageHints?.description ?? '', aiListEvents.usageHints?.description ?? '']) {
       expect(description).toContain('narrow the date range to get the rest');
       expect(description).not.toContain('see nextPageToken');
     }
@@ -73,7 +73,7 @@ function mockGoogle(answer: (request: HttpRequest) => unknown): HttpRequest[] {
 }
 
 function auth() {
-  return Reflect.apply(() => ({ type: AppConnectionType.OAUTH2, access_token: 'token-123', data: {} }), undefined, []);
+  return Reflect.apply(() => ({ type: CredentialType.OAUTH2, access_token: 'token-123', data: {} }), undefined, []);
 }
 
 function context(propsValue: Record<string, unknown>) {
@@ -81,5 +81,5 @@ function context(propsValue: Record<string, unknown>) {
 }
 
 function fakeContext(propsValue: Record<string, unknown>) {
-  return { auth: { type: AppConnectionType.OAUTH2, access_token: 'token-123', data: {} }, propsValue, store: {}, files: {} };
+  return { auth: { type: CredentialType.OAUTH2, access_token: 'token-123', data: {} }, propsValue, store: {}, files: {} };
 }

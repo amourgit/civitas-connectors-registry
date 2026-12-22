@@ -1,14 +1,14 @@
-import { createAction, PieceAuth, Property } from '@civitas/connector-sdk';
+import { createAction, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { MEMPOOL_API_BASE_URL } from '../../common';
 
 export const getTransactionRbfTimeline = createAction({
- auth:PieceAuth.None(),
+ auth:ConnectorAuth.None(),
   name: 'get_transaction_rbf_timeline',
   displayName: 'Get Transaction RBF Timeline',
   description: 'Get the Replace-By-Fee (RBF) timeline for a transaction',
   audience: 'both',
-  aiMetadata: { description: 'Retrieve the Replace-By-Fee (RBF) history for a transaction ID, showing the chain of fee-bumping replacements over time. Pick this when investigating whether/how a transaction was replaced or fee-bumped. Read-only.', idempotent: true },
+  usageHints: { description: 'Retrieve the Replace-By-Fee (RBF) history for a transaction ID, showing the chain of fee-bumping replacements over time. Pick this when investigating whether/how a transaction was replaced or fee-bumped. Read-only.', idempotent: true },
   // category: 'Transactions',
   props: {
     txid: Property.ShortText({

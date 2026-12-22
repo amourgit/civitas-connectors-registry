@@ -11,7 +11,7 @@ export const deleteRecord = createAction({
     displayName: 'Delete Record',
     description: 'Deletes a record. It goes to the Recycle Bin.',
     audience: 'human',
-    aiMetadata: { description: 'Delete a single record of any object by its ID. Destructive and irreversible from here; not idempotent, since a repeat call on an already-deleted ID errors. Use this generic delete for objects without a dedicated one (Delete Opportunity exists separately).', idempotent: false },
+    usageHints: { description: 'Delete a single record of any object by its ID. Destructive and irreversible from here; not idempotent, since a repeat call on an already-deleted ID errors. Use this generic delete for objects without a dedicated one (Delete Opportunity exists separately).', idempotent: false },
     outputSchema: successOutputSchema,
     props: {
         recycle_info: Property.MarkDown({

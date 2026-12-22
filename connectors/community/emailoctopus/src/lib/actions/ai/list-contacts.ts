@@ -13,7 +13,7 @@ export const listContactsAction = createAction({
 	description: 'Lists contacts in a list, filtered by tag, status or dates.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists contacts in an EmailOctopus list, one page at a time, optionally filtered by tag, status and created or updated date ranges. Without a status filter EmailOctopus returns only subscribed contacts. Returns `paging.next.starting_after` to fetch the next page with the same filters.',
 		idempotent: true,

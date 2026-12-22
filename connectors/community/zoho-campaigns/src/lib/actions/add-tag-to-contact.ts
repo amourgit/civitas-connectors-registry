@@ -15,7 +15,7 @@ export const addTagToContactAction = createAction({
   description:
     "Apply a tag to a contact by email. Creates the tag if it doesn't exist.",
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Applies a tag to a contact identified by email address, first creating the tag in the account if it does not already exist. Use to label or segment a subscriber. Idempotent: re-applying the same tag to the same contact leaves the contact in the same tagged state.',
     idempotent: true,

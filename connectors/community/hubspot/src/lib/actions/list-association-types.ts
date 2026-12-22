@@ -11,7 +11,7 @@ export const listAssociationTypesAction = createAction({
 	description: 'Lists the association types available between two object types.',
 	audience: 'ai',
 	outputSchema: listAssociationTypesOutputSchema,
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the ways two CRM object types can be linked, returning each numeric typeId with its label and its category of HUBSPOT_DEFINED or USER_DEFINED. Use it before Create Associations or Remove Associations, which need the type id: a label such as "Billing Contact" corresponds to a number that cannot be guessed. Both the typeId and the category are needed to write an association. Read-only and idempotent.',
 		idempotent: true,

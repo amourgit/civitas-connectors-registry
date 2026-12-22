@@ -10,7 +10,7 @@ export const contactUnsubscribedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Contact Unsubscribed',
   description: 'Triggers when a contact unsubscribes from an audience.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a contact unsubscribes (opts out) from an audience. Retried deliveries with the same event ID are ignored. Represents a withdrawal of consent.',
   },
   type: TriggerStrategy.WEBHOOK,

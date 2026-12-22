@@ -11,7 +11,7 @@ export const clickupDeleteTimeEntry = createAction({
   displayName: 'Delete Time Entry',
   description: 'Delete a time entry by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently delete a tracked time entry by its time entry ID within a workspace. This is destructive and cannot be undone; a repeated call on an already-deleted entry errors (not idempotent). Use List Time Entries to confirm the entry ID before deleting.',
     idempotent: false,

@@ -4,10 +4,10 @@ import {
   QueryParams,
   httpClient,
 } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { zohoCrmAuth } from '../auth';
 
-export type ZohoAuth = AppConnectionValueForAuthProperty<typeof zohoCrmAuth>;
+export type ZohoAuth = CredentialValueForAuthProperty<typeof zohoCrmAuth>;
 
 const ZOHO_API_VERSION = 'v8';
 

@@ -20,7 +20,7 @@ export const runSelectQueryAction = createAction({
   description:
     'Run one read-only SQL query (SELECT, WITH, SHOW, DESCRIBE or EXPLAIN).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs exactly one read-only statement (SELECT, WITH, SHOW, DESCRIBE, EXPLAIN) and returns up to Limit rows plus a truncated flag and the query ID. Statements that change data, multiple statements and SYSTEM$ functions are rejected; use the row actions to write. Pass values through Parameters with ? placeholders. Safe to retry.',
     idempotent: true,

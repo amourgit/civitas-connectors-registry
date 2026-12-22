@@ -13,7 +13,7 @@ export const getFooterCommentAction = createAction({
 	description: 'Gets a footer comment by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one Confluence footer comment by ID, with its body, version and the page, blog post or parent comment it belongs to.',
 		idempotent: true,

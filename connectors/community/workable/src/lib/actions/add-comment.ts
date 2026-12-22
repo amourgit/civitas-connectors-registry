@@ -14,7 +14,7 @@ export const addComment = createAction({
   displayName: 'Add Comment',
   description: "Adds a comment to a candidate's timeline.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Add a comment to a Workable candidate's timeline on behalf of a hiring-team member (member ID from Get Members). Visibility limits which roles can see it; empty means everyone on the hiring team. Not idempotent: each call adds another comment.",
     idempotent: false,

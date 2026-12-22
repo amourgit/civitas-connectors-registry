@@ -14,7 +14,7 @@ export const getSharesByAuthorAction = createAction({
   description: 'Lists the app market shares created by a user.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Podio app market shares a user published, one page at a time with the total. The user id comes from the author of Get Share or from Get User.',
     idempotent: true,

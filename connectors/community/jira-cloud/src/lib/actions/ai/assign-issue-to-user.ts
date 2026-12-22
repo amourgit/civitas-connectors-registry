@@ -13,7 +13,7 @@ export const assignIssueToUserAiAction = createAction({
 	displayName: 'Assign Issue to User',
 	description: 'Assigns or unassigns an issue.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Assign an issue to a user by account ID, or unassign it by leaving the account ID empty. Resolve a name or email to an account ID with Find Users, or use Get Current User for yourself. The user must be assignable in the project. Idempotent: assigning the same user again changes nothing.',
 		idempotent: true,

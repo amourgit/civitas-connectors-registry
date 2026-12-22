@@ -12,7 +12,7 @@ export const movePageAction = createAction({
 	displayName: 'Move Page',
 	description: 'Moves a page inside, before or after another page.',
 	audience: 'human',
-	aiMetadata: { description: 'Repositions a Confluence page in the content tree relative to a target page: append it as the last child of the target, or place it as a sibling before or after the target. Use to re-parent or reorder a page. Requires the page ID and the target page ID. Effectively idempotent — re-running with the same position and target leaves the page in the same place.', idempotent: true },
+	usageHints: { description: 'Repositions a Confluence page in the content tree relative to a target page: append it as the last child of the target, or place it as a sibling before or after the target. Use to re-parent or reorder a page. Requires the page ID and the target page ID. Effectively idempotent — re-running with the same position and target leaves the page in the same place.', idempotent: true },
 	propertyGroups: [
 		{ key: 'page', display: 'section', label: 'Page', icon: 'file', props: ['spaceId', 'pageId'] },
 		{ key: 'destination', display: 'section', label: 'Destination', icon: 'location', props: ['targetPageId', 'position'] },

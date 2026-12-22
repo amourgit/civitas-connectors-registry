@@ -14,7 +14,7 @@ export const sendTextToCrmContactAction = createAction({
   displayName: 'Send a Message to a CRM Contact',
   description: 'Send a text message to a contact from your WhatsScale CRM',
   audience: 'human',
-  aiMetadata: { description: 'Sends a text message to a contact stored in the WhatsScale CRM, identified by CRM contact ID chosen from the dropdown. Pick this when the recipient is a managed CRM record; use the plain contact, group, manual-entry, or channel text variants for non-CRM recipients. Not idempotent: each call sends another message.', idempotent: false },
+  usageHints: { description: 'Sends a text message to a contact stored in the WhatsScale CRM, identified by CRM contact ID chosen from the dropdown. Pick this when the recipient is a managed CRM record; use the plain contact, group, manual-entry, or channel text variants for non-CRM recipients. Not idempotent: each call sends another message.', idempotent: false },
   outputSchema: sendMessageResultOutputSchema,
   props: {
     session: whatsscaleProps.session,

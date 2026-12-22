@@ -10,7 +10,7 @@ export const noteAddedToConversation = createTrigger({
 	classification: 'READ',
 	displayName: 'Note Added to Conversation',
 	description: 'Triggers when a note is added to a conversation.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when an internal note is added to a conversation in Intercom. Notes are private remarks visible only to admins and teammates, not to the contact. An optional keyword keeps only notes that contain that exact word (whole word, case-sensitive). Outputs the whole webhook notification (id, topic, created_at); the conversation, with the new parts, is under data.item.',
 	},
 	props: {

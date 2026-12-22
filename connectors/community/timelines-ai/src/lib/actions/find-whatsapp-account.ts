@@ -8,7 +8,7 @@ export const findWhatsappAccount = createAction({
   displayName: 'Find WhatsApp Account',
   description: 'Finds a connected WhatsApp account by ID or phone.',
   audience: 'both',
-  aiMetadata: { description: 'Lists the WhatsApp accounts connected to TimelinesAI, optionally narrowed by account ID and/or phone number; with neither supplied it returns all accounts. Use to resolve a whatsapp_account_id before sending a message from a specific number. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Lists the WhatsApp accounts connected to TimelinesAI, optionally narrowed by account ID and/or phone number; with neither supplied it returns all accounts. Use to resolve a whatsapp_account_id before sending a message from a specific number. Read-only and idempotent.', idempotent: true },
   propertyGroups: [
     {
       key: 'filters',

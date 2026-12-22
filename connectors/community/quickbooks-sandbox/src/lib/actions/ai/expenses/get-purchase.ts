@@ -12,7 +12,7 @@ export const getPurchaseAction = createAction({
 	description: 'Gets one purchase by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one purchase (an expense, check or credit card charge) with its payment type, account, lines and SyncToken. Get the id from List Purchases or Create Purchase.',
 		idempotent: true,

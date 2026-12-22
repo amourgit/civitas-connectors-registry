@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { useinboxClient } from './client';
 
-export const useinboxAuth = PieceAuth.BasicAuth({
+export const useinboxAuth = ConnectorAuth.BasicAuth({
   description: `Connect your INBOX account by entering the email and password you use to sign in at https://app.useinbox.com.
 
 Each request exchanges these credentials for a short-lived bearer token, so make sure the credentials belong to a user that has access to the API.`,

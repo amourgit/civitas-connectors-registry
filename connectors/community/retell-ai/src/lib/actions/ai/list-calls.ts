@@ -14,7 +14,7 @@ export const listCallsAction = createAction({
   displayName: 'List Calls',
   description: 'Lists calls newest first with optional filters.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Retell calls newest first, one page at a time, filtered by agent, status, direction, call type, numbers or start time. Items have no transcript or recording; use Get Call by ID for those. Pass pagination_key to read the next page. Read-only.',
     idempotent: true,

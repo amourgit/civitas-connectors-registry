@@ -11,7 +11,7 @@ export const getUserStatusAction = createAction({
   description: 'Gets the status (emoji, message, availability) of a user.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns a GitLab user's status: emoji, message, availability (busy or not set) and when it clears. Leave User empty for the connected user, or pass a numeric ID or username.",
     idempotent: true,

@@ -13,7 +13,7 @@ export const attioListListViewsAction = createAction({
 	description: 'Lists the saved views of a list.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists saved views for a list, with their IDs and titles.',
 		idempotent: true,
 	},

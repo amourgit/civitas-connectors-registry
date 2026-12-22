@@ -12,7 +12,7 @@ export const sendTestEmail = createAction({
   displayName: 'Send Test Email',
   description: 'Send a test version of a campaign to a few email addresses.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Sends a test copy of a campaign (campaign_id) to the given addresses only, not to the audience. Mailchimp limits how many tests an account can send per day (lower on the free plan). Not idempotent: every call sends another email.',
     idempotent: false,
   },

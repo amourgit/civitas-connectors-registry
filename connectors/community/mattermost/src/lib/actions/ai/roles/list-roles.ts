@@ -12,7 +12,7 @@ export const listRolesAction = createAction({
   description: 'Lists every role and its permissions.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns every role on the server (system, team and channel roles) with its permissions. Needs a system admin connection.',
     idempotent: true,

@@ -1,8 +1,8 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   OAuth2PropertyValue,
-  PieceAuth,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
@@ -16,7 +16,7 @@ export const bigQueryScopes = [
 ];
 
 export const bigQueryAuth = [
-  PieceAuth.OAuth2({
+  ConnectorAuth.OAuth2({
     description:
       'Sign in with your Google account. If you are using your own OAuth2 credentials, make sure to include the following scope: `https://www.googleapis.com/auth/bigquery`',
     authUrl: 'https://accounts.google.com/o/oauth2/auth',
@@ -24,7 +24,7 @@ export const bigQueryAuth = [
     required: true,
     scope: bigQueryScopes,
   }),
-  PieceAuth.CustomAuth({
+  ConnectorAuth.CustomAuth({
     displayName: 'Service Account',
     description:
       'Use a GCP service account for automated, server-to-server access — no user sign-in required. Recommended for production workflows.',
@@ -79,12 +79,12 @@ export const bigQueryAuth = [
   }),
 ];
 
-export type BigQueryAuthValue = AppConnectionValueForAuthProperty<
+export type BigQueryAuthValue = CredentialValueForAuthProperty<
   typeof bigQueryAuth
 >;
 
 export async function getAccessToken(auth: BigQueryAuthValue): Promise<string> {
-  if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+  if (auth.type === CredentialType.CUSTOM_AUTH) {
     const parsed = JSON.parse(auth.props.serviceAccountJson);
     const jwtClient = new JWT({
       email: parsed.client_email,

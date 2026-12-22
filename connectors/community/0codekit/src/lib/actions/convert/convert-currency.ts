@@ -10,7 +10,7 @@ export const convertCurrencyAction = createAction({
     displayName: 'Convert Currency',
     description: 'Convert an amount from one currency to another at the latest exchange rate.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Convert an amount between two currencies given as ISO 4217 codes (USD, EUR, GBP) using the most recent exchange rate 0CodeKit has, and return the date of that rate. Read-only and safe to retry, though the rate can change between calls.',
         idempotent: true,

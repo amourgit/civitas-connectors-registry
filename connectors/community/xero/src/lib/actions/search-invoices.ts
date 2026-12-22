@@ -12,7 +12,7 @@ export const xeroSearchInvoices = createAction({
   displayName: 'Search Invoices',
   description: 'Searches sales invoices and bills, one page at a time.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches sales invoices (ACCREC) and supplier bills (ACCPAY) by type, statuses, contact ID, invoice date range or a free-text term, newest first, and returns one page with a hasMore flag; request the next page to continue. Use Get Invoice when you already have the ID or number. Read-only and idempotent.',
     idempotent: true,

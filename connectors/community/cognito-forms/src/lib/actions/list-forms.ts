@@ -10,7 +10,7 @@ export const listFormsAction = createAction({
   displayName: 'List Forms',
   description: 'Lists the forms the API key can access.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists all non-archived Cognito Forms forms the API key can access, with each form ID, name and internal name. Use it to find the form ID other actions need. Read-only and idempotent.',
     idempotent: true,
   },

@@ -11,7 +11,7 @@ export const listDataAttributesAction = createAction({
 	displayName: 'List Data Attributes',
 	description: 'Lists the standard and custom attributes for contacts, companies or conversations.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the data attributes (standard and custom) for contacts, companies or conversations, with name, label, data type, options and whether the API can write them. Use to learn custom attribute names before Search Contacts or Update Contact. Read-only.',
 		idempotent: true,

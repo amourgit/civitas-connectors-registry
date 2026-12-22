@@ -14,7 +14,7 @@ export const getVerticalSectionAction = createAction({
   description: 'Gets the vertical section of a SharePoint site page.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the vertical section (the side column) of a SharePoint site page with its emphasis and web parts. Fails with 404 when the page has no vertical section.',
     idempotent: true,

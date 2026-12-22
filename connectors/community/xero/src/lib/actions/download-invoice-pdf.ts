@@ -13,7 +13,7 @@ export const xeroDownloadInvoicePdf = createAction({
   displayName: 'Download Invoice PDF',
   description: 'Downloads an invoice or bill as a PDF file for later steps.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads the Xero-rendered PDF of one invoice or bill by InvoiceID and stores it as a file for later steps (email attachment, cloud storage). Use Get Invoice for the invoice data itself. Read-only and idempotent: repeating the call returns the same document.',
     idempotent: true,

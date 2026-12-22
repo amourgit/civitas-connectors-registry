@@ -12,7 +12,7 @@ export const calcomListSchedules = createAction({
   description: 'List all of the connected user\'s availability schedules.',
   audience: 'ai',
   outputSchema: listSchedulesActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the authenticated user\'s availability schedules, including which one is marked default. Use to resolve a schedule id before Get Schedule, Update Schedule or Delete Schedule.',
     idempotent: true,

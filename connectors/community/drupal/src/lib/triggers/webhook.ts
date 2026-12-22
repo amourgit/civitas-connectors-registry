@@ -18,7 +18,7 @@ export const drupalWebhook = createTrigger({
   classification: 'READ',
   displayName: 'Webhook',
   description: 'Runs when your Drupal site calls this webhook by its name.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires in real time whenever the Drupal site calls the registered webhook URL (e.g. from an ECA action), emitting the request body sent by Drupal. Use for push-based events instead of polling; the webhook is registered on enable under the unique name supplied, which must match the name referenced on the Drupal side.',
   },
   props: {

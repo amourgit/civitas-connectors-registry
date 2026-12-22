@@ -15,7 +15,7 @@ export const biginListUsersAi = createAction({
   description: 'List users of the Bigin org.',
   audience: 'ai',
   outputSchema: biginOutputSchemas.aiListUsers,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists users of the Bigin org with id, name, email, role, profile and status. Use to resolve an Owner ID before creating or updating records. Read-only and idempotent.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const aiSearchContacts = createAction({
   displayName: 'Search Contacts',
   description: 'Searches contacts page by page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search NinjaPipe contacts by free text (name, email, phone) and filter by status, owner_id or assigned_to. Returns one page: items, total, hasMore and nextPage (pass it as page to continue). Use it to find a contact_id before get, update, note or delete steps. Read-only.',
     idempotent: true,

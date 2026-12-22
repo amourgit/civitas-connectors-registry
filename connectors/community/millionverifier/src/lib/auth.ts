@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const millionVerifierAuth = PieceAuth.SecretText({
+export const millionVerifierAuth = ConnectorAuth.SecretText({
   displayName: 'MillionVerifier API Key',
   description: `API Key for MillionVerifier.
 

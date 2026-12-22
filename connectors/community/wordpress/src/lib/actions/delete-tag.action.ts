@@ -11,7 +11,7 @@ export const deleteTagAction = createAction({
   displayName: 'Delete Tag',
   description: 'Permanently deletes a post tag. This cannot be undone.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a WordPress tag and removes it from every post; tags have no trash. To take a tag off one post only, use update_blog_post with the new tag list. A repeat call fails because the tag no longer exists.',
     idempotent: false,

@@ -17,7 +17,7 @@ export const updateContactAction = createAction({
   displayName: 'Update CRM Contact',
   description: 'Updates an existing contact in CRM.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates fields on an existing CRM account (contact) in Flowlu, identified by its account id. Use to change details such as name, contact info, or category on a known contact. Only the fields you fill are sent, so other fields keep their values; the account type is never changed. The id is required and must reference an existing contact. Idempotent: repeating the same update leaves the contact unchanged. For agents use flowlu_account_update.',
     idempotent: true,

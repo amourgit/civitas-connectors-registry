@@ -10,7 +10,7 @@ export const getCurrentUserAction = createAction({
   description: 'Gets the GitLab user the connection belongs to.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the GitLab user the connection authenticates as (ID, username, name, email, state, web URL). Use it to learn your own user ID for assignee, reviewer or author filters, or to confirm the connection works.',
     idempotent: true,

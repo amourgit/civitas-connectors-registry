@@ -12,7 +12,7 @@ export const getDatabaseMetadataAction = createAction({
   description: 'Get every table and field of a database.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a database with all of its tables and their fields (names, types, ids) in one call. Large for big warehouses; use List Schema Tables or Get Table Metadata to narrow down.',
     idempotent: true,

@@ -15,7 +15,7 @@ export const shopifyAiGetUrlRedirect = createAction({
   displayName: 'Get URL Redirect',
   description: 'Get one URL redirect.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one URL redirect: the old path visitors arrive on and the target they are sent to. Use list_url_redirects with "path:/old-page" to find one by path. Needs the read_online_store_navigation access scope. Read-only.',
     idempotent: true,

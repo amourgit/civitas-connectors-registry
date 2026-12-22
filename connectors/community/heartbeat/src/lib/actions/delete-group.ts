@@ -12,7 +12,7 @@ export const deleteGroupAction = createAction({
   displayName: 'Delete Group',
   description: 'Deletes a group. Members stay in the community.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a group by ID; its members stay in the community but lose the group. Use only when explicitly asked. Heartbeat refuses some deletions and the reason is returned as the error. A repeat call finds it gone and reports alreadyDeleted=true, so it is idempotent.',
     idempotent: true,
   },

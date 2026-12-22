@@ -13,7 +13,7 @@ export const sendDirectMessageAction = createAction({
   displayName: 'Send Direct Message',
   description: 'Sends a direct message from an admin to a member.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Sends a direct message from an admin (the API-key admin, or the admin in Sender) to one member by user ID; the member is notified. Get IDs from List Members. When Sender is set it also returns the chat ID, link and message ID. Not idempotent: each call sends another message.',
     idempotent: false,
   },

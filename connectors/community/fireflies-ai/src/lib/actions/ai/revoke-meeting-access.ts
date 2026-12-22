@@ -12,7 +12,7 @@ export const revokeMeetingAccessAction = createAction({
   displayName: 'Revoke Meeting Access',
   description: 'Removes shared access to a meeting for one email address.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the shared access that Share Meeting gave one email address. Needs the meeting owner or a team admin. Fails with object_not_found when that address has no shared access, including on a repeat call.',
     idempotent: false,

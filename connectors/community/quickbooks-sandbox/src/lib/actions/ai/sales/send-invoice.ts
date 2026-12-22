@@ -12,7 +12,7 @@ export const sendInvoiceAction = createAction({
 	description: 'Emails an invoice to the customer.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Emails one invoice as a PDF, to Send To or, when empty, to the billing email on the invoice. Each call sends another email. Get the id from List Invoices.',
 		idempotent: false,

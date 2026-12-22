@@ -14,7 +14,7 @@ export const refundCustomerPaymentAction = createAction({
 	description: 'Records a refund of the excess part of a customer payment.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Records a refund of the unapplied (excess) amount of a customer payment; it does not move money itself and fails when the payment has no excess. Use List Customer Payments to find the ID. Not idempotent: each call records another refund.',
 		idempotent: false,

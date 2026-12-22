@@ -10,7 +10,7 @@ export const getHolidaysAction = createAction({
     displayName: 'Holidays in Specific Country and Year',
     description: 'List the public holidays of a country, and optionally a state, for a year.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'List public holidays for a country (ISO 3166-1 alpha-2 code) and year, optionally narrowed to a state or region. Returns one row per holiday. Read-only and safe to retry.',
         idempotent: true,

@@ -9,7 +9,7 @@ export const deletePersonAction = createAction({
   displayName: 'Delete Person',
   description: 'Delete a person from Outseta CRM.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a CRM person (contact) by its UID. Use to remove a contact entirely; to only detach them from an account use Manage Account Membership. Destructive. Not idempotent: a repeat call errors because the person no longer exists.',
     idempotent: false,

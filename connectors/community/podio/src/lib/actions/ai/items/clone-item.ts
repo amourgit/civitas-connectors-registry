@@ -14,7 +14,7 @@ export const cloneItemAction = createAction({
   description: 'Creates a copy of an item with the same values in the same app.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new item in the same app with the same field values as the given item and returns its item id. To change values on the copy, read them with Get Item Clone and pass them to Create Item instead. The item id comes from Filter Items or Get Item.',
     idempotent: false,

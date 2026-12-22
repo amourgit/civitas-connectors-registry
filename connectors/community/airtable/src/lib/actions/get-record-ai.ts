@@ -11,7 +11,7 @@ export const airtableGetRecordAiAction = createAction({
   description: 'Retrieve a single Airtable record by its ID.',
   audience: 'ai',
   outputSchema: getRecordAiActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves a single record and its field values by record ID. Use when you already know the exact record ID; to find records by a field value instead use Search Records (Agent) or List Records (Agent). Read-only and idempotent.',
     idempotent: true,

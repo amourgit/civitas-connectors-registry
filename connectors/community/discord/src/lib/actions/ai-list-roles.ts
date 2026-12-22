@@ -23,7 +23,7 @@ export const discordListRoles = createAction({
   displayName: 'List Roles',
   description: 'List the roles of a guild.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the roles of a guild by guild ID (GET /guilds/{guild_id}/roles), returning role IDs and names. Use this resolver to turn a role name into the ID needed by Add Role, Remove Role, Update Role, or Delete Role. Read-only and idempotent.',
     idempotent: true,

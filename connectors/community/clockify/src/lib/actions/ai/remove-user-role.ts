@@ -13,7 +13,7 @@ export const removeUserRoleAction = createAction({
 	description: 'Removes an admin or manager role from a user.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes a Workspace Admin, Team Manager or Project Manager role from a workspace member, for the same Entity ID it was given on. Removing Workspace Admin takes away their control of the workspace. Needs workspace admin.',
 		idempotent: true,

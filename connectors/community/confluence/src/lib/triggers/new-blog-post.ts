@@ -1,5 +1,5 @@
 import {
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	createTrigger,
 	TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -13,7 +13,7 @@ const props = {
 	spaceId: confluenceProps.spaceId({ required: true }),
 };
 const polling: Polling<
-	AppConnectionValueForAuthProperty<typeof confluenceAuth>, { spaceId?: string }>  = {
+	CredentialValueForAuthProperty<typeof confluenceAuth>, { spaceId?: string }>  = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, propsValue }) {
 		const results = await confluenceApi.listSpaceBlogPosts({ auth, spaceId: propsValue.spaceId });
@@ -31,7 +31,7 @@ export const newBlogPostTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Blog Post',
 	description: 'Triggers when a new blog post is published in the selected space.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new blog post is created in the selected Confluence space. Each event represents one newly published blog post with its metadata.',
 	},
 	auth: confluenceAuth,

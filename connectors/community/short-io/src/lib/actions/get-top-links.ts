@@ -14,7 +14,7 @@ export const getTopLinksAction = createAction({
   description: 'Get the most-clicked link paths on a domain for a period.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the most-clicked link paths on a Short.io domain for a period, ordered by clicks (descending), with the click count of each. Custom period needs start and end dates (YYYY-MM-DD). Read-only.',
     idempotent: true,

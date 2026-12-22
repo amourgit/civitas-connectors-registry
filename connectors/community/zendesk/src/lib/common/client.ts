@@ -1,4 +1,4 @@
-import { AppConnectionType, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialType, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { AuthenticationType } from '@civitas/connector-common';
 import type { zendeskAuth } from '../auth';
 
@@ -38,11 +38,11 @@ export function getZendeskAuthorizationHeader(auth: ZendeskAuthValue): string {
 }
 
 function isCustomAuth(auth: ZendeskAuth): auth is ZendeskCustomAuthValue {
-  return auth.type === AppConnectionType.CUSTOM_AUTH;
+  return auth.type === CredentialType.CUSTOM_AUTH;
 }
 
 type ZendeskCustomAuthValue = {
-  type: AppConnectionType.CUSTOM_AUTH;
+  type: CredentialType.CUSTOM_AUTH;
   props: {
     email: string;
     token: string;
@@ -51,7 +51,7 @@ type ZendeskCustomAuthValue = {
 };
 
 type ZendeskOAuth2AuthValue = {
-  type: AppConnectionType.OAUTH2 | AppConnectionType.CLOUD_OAUTH2 | AppConnectionType.PLATFORM_OAUTH2;
+  type: CredentialType.OAUTH2;
   access_token: string;
   props?: {
     subdomain: string;
@@ -60,4 +60,4 @@ type ZendeskOAuth2AuthValue = {
 
 type ZendeskAuth = ZendeskCustomAuthValue | ZendeskOAuth2AuthValue;
 
-export type ZendeskAuthValue = AppConnectionValueForAuthProperty<typeof zendeskAuth>;
+export type ZendeskAuthValue = CredentialValueForAuthProperty<typeof zendeskAuth>;

@@ -16,7 +16,7 @@ export const outlookCalendarCreateEventAction = createAction({
   description: 'Creates a calendar event, optionally with attendees.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Creates an event in the user's default calendar, or in one calendar when Calendar ID is set (from List Calendars). When attendees are given, Outlook sends each of them a meeting invitation immediately. Not idempotent: every call creates a new event, so check Get Calendar View before retrying.",
     idempotent: false,

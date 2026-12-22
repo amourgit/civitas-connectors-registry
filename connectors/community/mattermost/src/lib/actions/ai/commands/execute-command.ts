@@ -13,7 +13,7 @@ export const executeCommandAction = createAction({
   description: 'Runs a slash command in a channel as the connected user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs a built-in or custom slash command in a channel as the connected user, exactly as if typed there, and returns the command\'s response. Use List Slash Commands to see which triggers exist in the team. Not idempotent: the command\'s effect happens again on each call.',
     idempotent: false,

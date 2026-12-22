@@ -1,6 +1,6 @@
 import { HttpMethod, httpClient, AuthenticationType } from '@civitas/connector-common';
 import { baseUrl } from './common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { textcortexAuth } from './auth';
 
 export interface TextCortexAuth {
@@ -15,7 +15,7 @@ export const textcortexCommon = {
         body,
         headers = {},
     }: {
-        auth: AppConnectionValueForAuthProperty<typeof textcortexAuth>;
+        auth: CredentialValueForAuthProperty<typeof textcortexAuth>;
         method: HttpMethod;
         resourceUri: string;
         body?: any;

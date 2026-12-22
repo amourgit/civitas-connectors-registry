@@ -12,7 +12,7 @@ export const getDocumentTextContent = createAction({
 	displayName: 'Get Document Text Content',
 	description: 'Get the text Mistral extracted from a library document (Beta).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the text Mistral extracted from a processed library document (Beta), optionally limited to a page range. The document must have finished processing; check Get Document Status first. Use OCR instead for files that are not in a library. Read-only; safe to retry.',
 		idempotent: true,

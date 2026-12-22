@@ -1,5 +1,5 @@
 import { HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { newEvent } from '../src/lib/triggers/new-event';
 
@@ -17,7 +17,7 @@ type FakeEvent = {
   originalStartTime?: { dateTime: string };
 };
 
-const AUTH = { type: AppConnectionType.OAUTH2, access_token: 'token-123', data: {} };
+const AUTH = { type: CredentialType.OAUTH2, access_token: 'token-123', data: {} };
 const CALENDAR_ID = 'team@example.com';
 
 function createFakeCalendar() {

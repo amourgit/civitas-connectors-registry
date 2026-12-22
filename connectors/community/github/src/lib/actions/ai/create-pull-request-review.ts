@@ -12,7 +12,7 @@ export const githubCreatePullRequestReviewAction = createAction({
   displayName: 'Create Pull Request Review (Agent)',
   description: 'Submits a review on a pull request.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Submits a review on a pull request (POST /repos/{owner}/{repo}/pulls/{pull_number}/reviews) with an event of APPROVE, REQUEST_CHANGES, or COMMENT and an optional summary body. Omit the event to create a PENDING review. Optional inline comments array each needs path + position/line. For a single inline comment use Create Pull Request Review Comment instead. Not idempotent: each call adds a new review.',
     idempotent: false,

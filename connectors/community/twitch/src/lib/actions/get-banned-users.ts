@@ -9,7 +9,7 @@ export const getBannedUsers = createAction({
   description: 'List users banned or timed out in your channel.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List users banned or timed out in the connected account\'s own Twitch channel (Twitch only allows the broadcaster). Requires moderator:manage:banned_users. Optionally filter by up to 100 user_ids. Returns banned[] (user_id, user_login, user_name, expires_at (empty for permanent bans), created_at, reason, moderator_id, moderator_login, moderator_name), count and next_cursor.',
     idempotent: true,

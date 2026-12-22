@@ -14,7 +14,7 @@ export const listAppsInSpaceAction = createAction({
   description: 'Lists the apps in a workspace, in their navigator order.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all visible apps in one Podio workspace, in the custom navigator order or else by name, with their ids, status and basic configuration. Inactive apps are left out unless Include Inactive is "true". The space id comes from List Organizations or Get Space.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const slackSearchMessagesAiAction = createAction({
   displayName: 'Search Messages',
   description: 'Search the workspace for messages matching a query.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search across the workspace for messages matching a query string, paging through every match; read-only and repeatable. Requires a user token (search is unavailable to bot tokens). Use this to find messages anywhere by content; use Get Channel History when you already know the channel, or Search All to also include files.',
     idempotent: true,

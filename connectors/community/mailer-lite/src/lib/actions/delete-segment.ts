@@ -11,7 +11,7 @@ export const deleteSegmentAction = createAction({
 	displayName: 'Delete Segment',
 	description: 'Delete a segment.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently delete a MailerLite segment by ID. Only the segment definition is removed; the subscribers it matched are kept. Cannot be undone, and segments cannot be recreated through the API. Get the ID from list_segments. Not idempotent: a repeat call returns a 404 error.',
 		idempotent: false,

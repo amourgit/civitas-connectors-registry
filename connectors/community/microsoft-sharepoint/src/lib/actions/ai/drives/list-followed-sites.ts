@@ -14,7 +14,7 @@ export const listFollowedSitesAction = createAction({
   description: 'Lists the SharePoint sites the signed-in user follows.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the SharePoint sites the signed-in user follows with their IDs, names and URLs, one page at a time. Use Find Site to search all sites; Follow Sites and Unfollow Sites change this list.',
     idempotent: true,

@@ -16,7 +16,7 @@ export const listChatMessages = createAction({
   description: 'Lists the messages in a chat, one page at a time.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the messages of one chat, most recently modified first, one page at a time; pass @odata.nextLink back as Next Page Link for the next page. Chat IDs come from List Chats.',
     idempotent: true,

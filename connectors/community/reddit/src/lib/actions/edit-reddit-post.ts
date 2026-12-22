@@ -12,7 +12,7 @@ export const editRedditPost = createAction({
   displayName: 'Edit Post',
   description: 'Replace the text of one of your text posts.',
   audience: 'human',
-  aiMetadata: { description: 'Replaces the text body of an existing self post owned by the authenticated account, identified by post ID. Use it to update a post you previously created; it only edits text posts, not link or media posts. Requires the post ID (with or without the t3_ prefix) and the new content. Idempotent — repeating with the same content leaves the post in the same state.', idempotent: true },
+  usageHints: { description: 'Replaces the text body of an existing self post owned by the authenticated account, identified by post ID. Use it to update a post you previously created; it only edits text posts, not link or media posts. Requires the post ID (with or without the t3_ prefix) and the new content. Idempotent — repeating with the same content leaves the post in the same state.', idempotent: true },
   props: {
     ownership_note: Property.MarkDown({
       value: "Only your own text posts can be edited, and the title cannot be changed.",

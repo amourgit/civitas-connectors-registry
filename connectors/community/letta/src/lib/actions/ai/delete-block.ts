@@ -12,7 +12,7 @@ export const lettaDeleteBlock = createAction({
   classification: 'DESTRUCTIVE',
   audience: 'ai',
   outputSchema: lettaSchemas.deletedBlock,
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Letta memory block; it is removed from every agent it was attached to. Cannot be undone. Not idempotent: a second delete returns not found.',
     idempotent: false,

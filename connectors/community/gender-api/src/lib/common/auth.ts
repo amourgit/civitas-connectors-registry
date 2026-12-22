@@ -1,5 +1,5 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { genderApiCommon } from './client';
 
 function readMessage(error: unknown): string {
@@ -14,7 +14,7 @@ function readMessage(error: unknown): string {
   return 'Invalid API key.';
 }
 
-export const genderApiAuth = PieceAuth.SecretText({
+export const genderApiAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description:
     'Your Gender API authentication token. Sign in at gender-api.com, open your account, go to Authentication Tokens and copy a token. New accounts must confirm their email before the token works.',

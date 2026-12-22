@@ -12,7 +12,7 @@ export const cropImageAction = createAction({
   description: 'Crop an image to a rectangle given in pixels.',
   audience: 'both',
   outputSchema: iloveSchemas.toolResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Crop an image with iLoveIMG to a rectangle of the given width and height in pixels, starting at the X/Y offset from the top-left corner (default 0,0). Each run creates a new file and spends credits.',
     idempotent: false,

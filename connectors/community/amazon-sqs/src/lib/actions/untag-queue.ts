@@ -11,7 +11,7 @@ export const untagQueue = createAction({
   auth: amazonSqsAuth,
   description: 'Removes tags from a queue by key.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the tags with the given keys (case-sensitive) from one Amazon SQS queue. The queue and its messages are not affected; keys that are not present are ignored, so repeating the call is safe. Use Tag Queue to add tags back and List Queue Tags to see current tags.',
     idempotent: true,

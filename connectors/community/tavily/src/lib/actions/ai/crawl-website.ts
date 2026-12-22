@@ -11,7 +11,7 @@ export const crawlWebsiteAction = createAction({
 	displayName: 'Crawl Website',
 	description: 'Crawl a website starting from a root URL and return the content of the pages found.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Explore a website starting from a root URL, following links up to a depth and breadth limit, and return the extracted content of each page visited. Use to gather content across a whole site or section rather than a single page. Use `tavily_map_website` instead when only the URL structure is needed, not page content. Not idempotent: page content and the set of URLs discovered can change between runs.",
 		idempotent: false,

@@ -13,7 +13,7 @@ export const deleteAttachmentAction = createAction({
 	description: 'Moves an attachment to the trash, or purges it.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes a Confluence attachment by ID. By default it moves it to the trash (recoverable); Purge permanently removes an attachment that is already in the trash. Not idempotent: deleting again returns an error.',
 		idempotent: false,

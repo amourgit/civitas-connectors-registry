@@ -13,7 +13,7 @@ export const checkGlobalSuppression = createAction({
   displayName: 'Check Global Unsubscribe Status',
   description: 'Check if an address is on the global unsubscribe list',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Checks whether an email address is currently on SendGrid's global suppression (unsubscribe) list. Use before Remove from Global Unsubscribe List to avoid a no-op call, or to branch a flow based on suppression status. Read-only and idempotent.",
     idempotent: true,

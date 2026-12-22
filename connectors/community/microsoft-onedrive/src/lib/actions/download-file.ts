@@ -16,7 +16,7 @@ export const downloadFile = createAction({
   classification: 'READ',
   description: 'Get a file and its content by ID or name.',
   audience: 'human',
-  aiMetadata: { description: 'Retrieve a single file from Microsoft OneDrive and download its content, looking it up either by its File ID or by its exact file name (a name lookup searches the drive and resolves to the matching file). Use when you need the file bytes plus its metadata; when only metadata is needed prefer a list action. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Retrieve a single file from Microsoft OneDrive and download its content, looking it up either by its File ID or by its exact file name (a name lookup searches the drive and resolves to the matching file). Use when you need the file bytes plus its metadata; when only metadata is needed prefer a list action. Read-only and idempotent.', idempotent: true },
   displayName: 'Get File',
   outputSchema: getFileOutputSchema,
   props: {

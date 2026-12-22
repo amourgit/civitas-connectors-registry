@@ -14,7 +14,7 @@ export const getObjectReferenceAction = createAction({
   description: 'Gets the title, link and creator of any Podio object by its type and id.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads a short summary of any Podio object by type and id: its title, link, creator, creation time and type-specific data, optionally with how many users can access it. Use it to describe an object found in a stream, notification or reference without knowing which get action fits.',
     idempotent: true,

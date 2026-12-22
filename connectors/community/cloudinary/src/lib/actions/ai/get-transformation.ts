@@ -12,7 +12,7 @@ export const cloudinaryGetTransformation = createAction({
   description: 'Gets a transformation\'s definition and the assets derived with it.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one transformation (by name, or by its transformation string such as "c_fill,w_200"), including whether it is named, allowed in strict mode, its parameters, and derived assets that use it.',
     idempotent: true,
   },

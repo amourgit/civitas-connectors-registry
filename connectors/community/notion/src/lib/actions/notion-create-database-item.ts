@@ -12,7 +12,7 @@ export const notionCreateDatabaseItem = createAction({
   description:
     'Creates a new row (page) in a Notion database, setting its property values from a raw Notion properties object, with optional body content.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new row (page) in a database. Supply property values as a raw Notion properties object (the same shape the API expects); call notion_get_database FIRST to learn the property names and types. Resolve database_id via notion_search. Not idempotent — each call creates a separate row, so guard against duplicates.',
     idempotent: false,

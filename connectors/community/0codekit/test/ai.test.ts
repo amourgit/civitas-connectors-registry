@@ -44,8 +44,8 @@ describe('actions metadata', () => {
         expect(action.displayName).toBe(displayName);
         expect(action.audience).toBe('both');
         expect(action.classification).toBe('READ');
-        expect(action.aiMetadata?.idempotent).toBe(true);
-        expect(action.aiMetadata?.description?.length).toBeGreaterThan(20);
+        expect(action.usageHints?.idempotent).toBe(true);
+        expect(action.usageHints?.description?.length).toBeGreaterThan(20);
     });
 });
 

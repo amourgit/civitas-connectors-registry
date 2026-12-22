@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { HttpError, HttpMethod, httpClient } from '@civitas/connector-common';
-import { AppConnectionType, AppConnectionValueForAuthProperty, InputPropertyMap, StaticPropsValue } from '@civitas/connector-sdk';
+import { CredentialType, CredentialValueForAuthProperty, InputPropertyMap, StaticPropsValue } from '@civitas/connector-sdk';
 import { createMockActionContext } from '@civitas/connector-sdk';
 import { braveSearch } from '../src';
 import { braveSearchAuth } from '../src/lib/auth';
@@ -11,8 +11,8 @@ import { searchImagesAction } from '../src/lib/actions/search-images';
 import { searchVideosAction } from '../src/lib/actions/search-videos';
 import { getLlmContextAction } from '../src/lib/actions/get-llm-context';
 
-const auth: AppConnectionValueForAuthProperty<typeof braveSearchAuth> = {
-  type: AppConnectionType.SECRET_TEXT,
+const auth: CredentialValueForAuthProperty<typeof braveSearchAuth> = {
+  type: CredentialType.SECRET_TEXT,
   secret_text: 'test-key',
 };
 

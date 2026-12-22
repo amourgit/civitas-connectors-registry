@@ -17,7 +17,7 @@ export const archiveList = createAction({
   description: 'Archive or unarchive a Trello list.',
   audience: 'ai',
   outputSchema: archiveListActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Archives (closed=true) or unarchives (closed=false) a Trello list identified by list_id. Obtain list_id from List Lists. Setting the same closed state again converges, so it is idempotent.',
     idempotent: true,

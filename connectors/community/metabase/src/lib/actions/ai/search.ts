@@ -13,7 +13,7 @@ export const searchAction = createAction({
   description: 'Search questions, dashboards, collections, tables and more.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Full-text search across Metabase items, returning ids, types and locations, one page at a time. Use it to find a card, dashboard, collection or table id by name.',
     idempotent: true,

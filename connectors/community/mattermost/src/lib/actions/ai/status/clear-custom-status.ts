@@ -12,7 +12,7 @@ export const clearCustomStatusAction = createAction({
   description: 'Removes the connected user\'s custom status message.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the connected user\'s current custom status; it stays in their recent custom statuses. Only works for the connected account. To set one use Set Custom Status.',
     idempotent: true,

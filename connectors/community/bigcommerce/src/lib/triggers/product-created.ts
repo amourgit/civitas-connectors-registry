@@ -12,7 +12,7 @@ export const productCreated = createTrigger({
   classification: 'READ',
   displayName: 'Product Created',
   description: 'Triggers when a new product is created',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new product is added to the BigCommerce store catalog. The event identifies the new product.',
   },

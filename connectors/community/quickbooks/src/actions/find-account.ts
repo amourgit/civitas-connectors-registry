@@ -10,7 +10,7 @@ export const findAccountAction = createAction({
 	displayName: 'Find Account',
 	description: 'Lists active accounts, optionally filtered by name or type.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'List QuickBooks chart-of-accounts entries to resolve an account name to its Id. Optionally filter by a name substring and/or account type (e.g. Expense, Bank, Accounts Payable). Use this to find the expense-account Id required by Create Bill / Create Expense line items. Read-only and idempotent.',
 		idempotent: true,
 	},

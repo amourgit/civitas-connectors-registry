@@ -12,7 +12,7 @@ export const listReports = createAction({
 	displayName: 'List Reports',
 	description: 'List reports, optionally filtered by name or folder.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists Salesforce analytics reports (id, name, folder, format, last run) filtered by name or exact folder name. Use it to find a report id, then Get Report to see its columns or Run Report Sync / Run Report Async to get data. Returns at most 200 reports per call. Read-only; safe to retry.',
 		idempotent: true,

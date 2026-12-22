@@ -13,7 +13,7 @@ export const replyToTicketAction = createAction({
 	displayName: 'Reply to Ticket',
 	description: 'Adds an admin reply or an internal note to a ticket.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds an admin reply (customer-visible on shared Customer tickets) or an internal note to a ticket by ticket ID. Tracker and unshared back-office tickets only accept notes. Each call adds another part, so retries duplicate.',
 		idempotent: false,

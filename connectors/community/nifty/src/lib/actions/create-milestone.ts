@@ -11,7 +11,7 @@ export const createMilestone = createAction({
   description: 'Create a dated milestone, or a plain task list, in a project.',
   audience: 'human',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a milestone (needs start and end dates) or a plain task list in a Nifty project picked from a dropdown (agents: use nifty_milestone_create). Not idempotent: each call creates another milestone.',
     idempotent: false,

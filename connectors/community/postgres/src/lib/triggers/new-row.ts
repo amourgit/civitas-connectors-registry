@@ -9,7 +9,7 @@ export const newRow = createTrigger({
     auth: postgresAuth,
     displayName: 'New Row',
     description: 'Triggers when a new row is added to a table',
-    aiMetadata: {
+    usageHints: {
       description: "Fires once for each new row in a PostgreSQL table, found by polling on an order column (a created timestamp or auto-increment ID). Each event is one row's column values. Rows that share an order value each fire; edits do not re-fire when the table has a primary key. Rows with an empty, infinite or NaN order value are skipped, and future timestamptz or date values wait until they are reached; at most 500 rows per check, oldest first.",
     },
     props: {
@@ -59,7 +59,7 @@ export const newRow = createTrigger({
     async onEnable(context) {
         const client = await pgClient(context.auth);
         try {
-            await newRowPoller.enable({ client, store: context.store, isRepublish: context.isRepublish === true, settings: { table: context.propsValue.table, orderBy: context.propsValue.order_by, direction: context.propsValue.order_direction } });
+            await newRowPoller.enable({ client, store: context.store, isResubscribe: context.isResubscribe === true, settings: { table: context.propsValue.table, orderBy: context.propsValue.order_by, direction: context.propsValue.order_direction } });
         } finally {
             await client.end();
         }

@@ -186,13 +186,13 @@ async function fakeDrivesList() {
 	return { data: { drives: [...new Set(ids)].map((id) => ({ id })) } };
 }
 
-function pollCtx<T>({ store, isRepublish }: { store: MemStore; isRepublish?: boolean }): T {
+function pollCtx<T>({ store, isResubscribe }: { store: MemStore; isResubscribe?: boolean }): T {
 	return engineContext({
 		context: {
 			auth: { type: 'OAUTH2', access_token: 'tok', props: {}, data: {} },
 			propsValue: { includeTeamDrives: true },
 			store,
-			isRepublish,
+			isResubscribe,
 			files: { write: async () => 'unused' },
 		},
 	});
@@ -268,8 +268,8 @@ describe('QA round 2: New Spreadsheet held window', () => {
 		drive.stuck = new Set(['shared-a']);
 		addFile({ id: 'mine-1' });
 		expect(await poll({ store })).toEqual(['mine-1']);
-		await newSpreadsheetTrigger.onDisable(pollCtx({ store, isRepublish: true }));
-		await newSpreadsheetTrigger.onEnable(pollCtx({ store, isRepublish: true }));
+		await newSpreadsheetTrigger.onDisable(pollCtx({ store, isResubscribe: true }));
+		await newSpreadsheetTrigger.onEnable(pollCtx({ store, isResubscribe: true }));
 		expect(await store.get('heldWindow')).not.toBeNull();
 		expect(await poll({ store })).toEqual([]);
 		await newSpreadsheetTrigger.onDisable(pollCtx({ store }));

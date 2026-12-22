@@ -11,7 +11,7 @@ export const removeTagsAction = createAction({
     displayName: 'Remove Tags from Alert',
     description: 'Remove one or more tags from an alert.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Removes the listed tags from a JSM Operations alert by ID or alias; the alert itself is kept. Use Add Tags to Alert to add them back. Needs an Atlassian account connection. Safe to retry.',
         idempotent: true,

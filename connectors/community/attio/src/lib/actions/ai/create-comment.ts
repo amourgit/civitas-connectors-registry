@@ -12,7 +12,7 @@ export const attioCreateCommentAction = createAction({
 	description: 'Comments on a record, a list entry, or replies in a thread.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Posts a comment as a workspace member (ID from List Workspace Members). Give exactly one target: Thread ID to reply, Object with Record ID for a record, or List with Entry ID for a list entry. Not idempotent.',
 		idempotent: false,
 	},

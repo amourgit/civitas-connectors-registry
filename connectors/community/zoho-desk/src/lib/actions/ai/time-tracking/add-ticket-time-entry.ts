@@ -14,7 +14,7 @@ export const zohoDeskAddTicketTimeEntryAction = createAction({
 	description: 'Logs time spent on a ticket.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Logs time spent on one ticket (hours, minutes, seconds and when it was done). Not idempotent: each call adds another entry.',
 		idempotent: false,

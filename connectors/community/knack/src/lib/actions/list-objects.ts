@@ -11,7 +11,7 @@ export const listObjectsAction = createAction({
   description: 'Lists the objects (tables) in the Knack app.',
   audience: 'ai',
   outputSchema: listObjectsOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every object (table) in the connected Knack app with its key (e.g. "object_1") and name. Call this first to resolve an object key for the other Knack tools. Read-only and idempotent.',
     idempotent: true,
   },

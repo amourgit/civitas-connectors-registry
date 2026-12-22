@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { HttpError, HttpMethod, HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType, InputPropertyMap, StaticPropsValue } from '@civitas/connector-sdk';
+import { CredentialType, InputPropertyMap, StaticPropsValue } from '@civitas/connector-sdk';
 import { createMockActionContext, createMockPollingTriggerContext } from '@civitas/connector-sdk';
 import { sageIntacct } from '../src';
 import { sageIntacctClient } from '../src/lib/common/client';
@@ -35,7 +35,7 @@ import { newPaymentReceivedTrigger } from '../src/lib/triggers/new-payment-recei
 
 const BASE = 'https://api.intacct.com/ia/api/v1';
 const auth = {
-  type: AppConnectionType.OAUTH2,
+  type: CredentialType.OAUTH2,
   access_token: 'tok-123',
   client_id: 'cid',
   data: {},
@@ -449,7 +449,7 @@ describe('review round 2 regressions', () => {
     const initial = { marker: '2026-11-20T10:00:00Z', seenKeys: ['7'] };
     const { store, data } = memoryStore({ initial: { k: initial } });
     const idle = vi.spyOn(httpClient, 'sendRequest');
-    await sageIntacctPoll.enable({ auth, store, storeKey: 'k', object: 'o', isRepublish: true });
+    await sageIntacctPoll.enable({ auth, store, storeKey: 'k', object: 'o', isResubscribe: true });
     expect(idle).not.toHaveBeenCalled();
     expect(data['k']).toEqual(initial);
     vi.restoreAllMocks();
@@ -461,7 +461,7 @@ describe('review round 2 regressions', () => {
   it('enableByKey keeps existing state on a republish and re-baselines on a plain enable', async () => {
     const { store, data } = memoryStore({ initial: { k: { lastKey: 100 } } });
     const idle = vi.spyOn(httpClient, 'sendRequest');
-    await sageIntacctPoll.enableByKey({ auth, store, storeKey: 'k', object: 'o', isRepublish: true });
+    await sageIntacctPoll.enableByKey({ auth, store, storeKey: 'k', object: 'o', isResubscribe: true });
     expect(idle).not.toHaveBeenCalled();
     expect(data['k']).toEqual({ lastKey: 100 });
     vi.restoreAllMocks();
@@ -497,7 +497,7 @@ describe('review round 2 regressions', () => {
     vi.restoreAllMocks();
     spy = vi.spyOn(httpClient, 'sendRequest');
     await newCustomerTrigger.onDisable(ctx);
-    await newCustomerTrigger.onEnable({ ...ctx, isRepublish: true });
+    await newCustomerTrigger.onEnable({ ...ctx, isResubscribe: true });
     expect(spy).not.toHaveBeenCalled();
     vi.restoreAllMocks();
     mockResponses({ bodies: [{ 'ia::result': [rec({ key: '2', at: '2026-11-20T10:00:00Z' }), rec({ key: '3', at: '2026-11-20T10:30:00Z' })], 'ia::meta': { next: null } }] });

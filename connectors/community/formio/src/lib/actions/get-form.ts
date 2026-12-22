@@ -11,7 +11,7 @@ export const getForm = createAction({
   description: 'Read one form definition, including its components',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads a single Form.io form definition, including the component tree that describes its fields. Use it to discover which field keys a form expects before creating or updating a submission. Read-only and idempotent.',
     idempotent: true,

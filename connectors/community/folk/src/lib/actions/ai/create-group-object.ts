@@ -15,7 +15,7 @@ export const createGroupObject = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: folkOutputSchemas.object,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates an object (for example a deal) of the given type in a Folk group, with a name, linked people and companies, and custom field values such as Status or Amount. Each call adds an object; pass an Idempotency Key so a retry returns the first one. Returns the object with its ID.',
     idempotent: false,

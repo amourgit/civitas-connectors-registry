@@ -11,7 +11,7 @@ export const asanaDeleteCommentAction = createAction({
   displayName: 'Delete Comment',
   description: 'Delete a comment from an Asana task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a comment story. Asana only lets users delete stories they created. Irreversible; repeating the call on the same comment fails.',
     idempotent: false,

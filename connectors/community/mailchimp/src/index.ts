@@ -1,4 +1,4 @@
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction, httpClient, HttpMethod } from '@civitas/connector-common';
 import { createAction } from '@civitas/connector-sdk';
 import { mailchimpCommon } from './lib/common';
@@ -51,7 +51,7 @@ import { resolveSegmentAi } from './lib/actions/ai/resolve-segment';
 import { resolveMergeFieldAi } from './lib/actions/ai/resolve-merge-field';
 import { resolveInterestAi } from './lib/actions/ai/resolve-interest';
 
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { mailChimpSubscribeTrigger } from './lib/triggers/subscribe-trigger';
 import { mailChimpUnsubscriberTrigger } from './lib/triggers/unsubscribe-trigger';
 import { mailChimpNewCampaignTrigger } from './lib/triggers/new-campaign-trigger';
@@ -62,7 +62,7 @@ import { mailChimpNewCustomerTrigger } from './lib/triggers/new-customer-trigger
 import { mailChimpNewOrderTrigger } from './lib/triggers/new-order-trigger';
 import { mailChimpNewSegmentTagSubscriberTrigger } from './lib/triggers/new-segment-tag-subscriber-trigger';
 
-export const mailchimpAuth = PieceAuth.OAuth2({
+export const mailchimpAuth = ConnectorAuth.OAuth2({
   description: '',
   authUrl: 'https://login.mailchimp.com/oauth2/authorize',
   tokenUrl: 'https://login.mailchimp.com/oauth2/token',
@@ -89,13 +89,12 @@ export const mailchimpAuth = PieceAuth.OAuth2({
   },
 });
 
-export const mailchimp = createPiece({
+export const mailchimp = createConnector({
   displayName: 'Mailchimp',
   description: 'All-in-One integrated marketing platform for managing audiences, sending campaigns, tracking engagement, and automating lifecycle communications.',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/mailchimp.png',
   authors: ["abdullahranginwala","TaskMagicKyle","kishanprmr","AbdulTheActivePiecer","khaledmashaly","abuaboud", "sparkybug", "onyedikachi-david"],
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   auth: mailchimpAuth,
   actions: [
     addMemberToList,

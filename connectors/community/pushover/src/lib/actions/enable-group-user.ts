@@ -11,7 +11,7 @@ export const enableGroupUser = createAction({
   displayName: 'Enable Group User',
   description: 'Resume group deliveries to a suspended group member',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Re-enable a member of a delivery group who was suspended with Disable Group User, so group messages reach them again. It only works on someone who is still a member: a user removed with Remove User from Delivery Group has to be re-added with Add User to Delivery Group. Safe to retry: enabling an already-enabled member converges on the same state.',
     idempotent: true,

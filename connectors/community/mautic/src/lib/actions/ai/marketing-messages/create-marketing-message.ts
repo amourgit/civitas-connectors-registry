@@ -13,7 +13,7 @@ export const mauticCreateMarketingMessageAction = createAction({
 	description: 'Creates a Mautic marketing message.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a marketing message. Name is required; link an email, text message or web push per channel.',
 		idempotent: false,

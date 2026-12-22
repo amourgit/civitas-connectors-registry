@@ -12,7 +12,7 @@ export const saveBlogPostAction = createAction({
   displayName: 'Create or Update Blog Post',
   description: 'Creates a blog post, or updates the post with the given ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Total CMS blog post, or updates only the fields you pass on an existing post when Post ID matches one. Leave Post ID empty to create a post whose ID is made from the title. Creating twice with an empty Post ID fails on the duplicate ID; updates are safe to repeat.',
     idempotent: false,

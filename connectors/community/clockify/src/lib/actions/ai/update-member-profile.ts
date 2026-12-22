@@ -23,7 +23,7 @@ export const updateMemberProfileAction = createAction({
 	description: "Updates a workspace member's profile.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Updates a workspace member's name, week start, daily work capacity or working days. Only the fields you set change. Needs workspace admin (or the member themself). Returns the updated profile.",
 		idempotent: true,

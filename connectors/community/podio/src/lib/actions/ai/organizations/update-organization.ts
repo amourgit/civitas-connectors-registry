@@ -12,7 +12,7 @@ export const updateOrganizationAction = createAction({
   description: 'Changes the name, URL label or logo of an organization.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the name, URL subdomain or logo of an organization; only the fields given are sent, and renaming does not change the URL. The organization id comes from List Organizations and the logo file id from Upload File.',
     idempotent: true,

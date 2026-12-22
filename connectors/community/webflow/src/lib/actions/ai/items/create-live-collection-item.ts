@@ -13,7 +13,7 @@ export const createLiveCollectionItemAction = createAction({
 	description: 'Creates an item in a CMS collection and publishes it to the live site.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates one CMS collection item and publishes it to the live site at once. Field Data is keyed by field slug (from Get Collection) and must include name and slug; Option fields take the option id, Reference fields the referenced item id, Image and File fields {"url": "..."}. Use Create Collection Item to create a draft without publishing. A collection created since the last site publish returns 404 here until a site publish finishes (Publish Site returns before the publish is done; retry after a few seconds). Get the collection id from List Collections.',
 		idempotent: false,

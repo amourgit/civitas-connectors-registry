@@ -14,7 +14,7 @@ export const mailjetListCampaignsAction = createAction({
 	description: 'Lists sent campaigns.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists sent campaigns (marketing and transactional groups) with their IDs and send dates. Filter by contact list, custom campaign name or deleted/starred state. Page with Limit and Offset.',
 		idempotent: true,

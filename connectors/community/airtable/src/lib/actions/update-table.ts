@@ -17,7 +17,7 @@ export const airtableUpdateTableAction = createAction({
   description: 'Rename or re-describe a table.',
   audience: 'ai',
   outputSchema: updateTableActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames a table and/or changes its description. Supply at least one of name or description. Requires a token with the schema.bases:write scope. Idempotent: setting the same name/description converges to the same state.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const createKbUrlDocument = createAction({
   description: 'Add a web page to the knowledge base',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Scrapes a web page and adds it as a knowledge base document, returning its id. Not idempotent: each call adds another document.',
     idempotent: false,
   },

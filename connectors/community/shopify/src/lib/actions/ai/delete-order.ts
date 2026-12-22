@@ -10,7 +10,7 @@ export const shopifyAiDeleteOrder = createAction({
   displayName: 'Delete Order',
   description: 'Permanently delete an archived or cancelled order.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one order. Shopify refuses orders it does not allow deleting, for example orders paid through an online gateway, POS or gift card that are not archived or cancelled; orders paid manually can be deleted even while open. Prefer archive_order or start_order_cancellation to keep records. Cannot be undone; a repeat call fails because the order is gone.',
     idempotent: false,

@@ -10,7 +10,7 @@ export const removeTaskAssignees = createAction({
   description: 'Unassign members from a task, keeping the other assignees.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Removes one or more members from a Nifty task's assignees and leaves the others in place; the task itself is kept. Requires task_id and at least one member ID. Idempotent: removing someone not assigned changes nothing.",
     idempotent: true,

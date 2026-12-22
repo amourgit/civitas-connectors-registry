@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   Property,
   TriggerStrategy,
@@ -37,7 +37,7 @@ type PropsValue = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof freeAgentAuth>,
+  CredentialValueForAuthProperty<typeof freeAgentAuth>,
   PropsValue
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -80,7 +80,7 @@ export const freeAgentNewUserTrigger = createTrigger({
   name: 'new_user',
   displayName: 'New User',
   description: 'Triggers when a new user is added',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new user is added to the FreeAgent account, detected by polling. Can be filtered by user type (staff, advisors, active staff/advisors) or left to watch all users.',
   },
   type: TriggerStrategy.POLLING,

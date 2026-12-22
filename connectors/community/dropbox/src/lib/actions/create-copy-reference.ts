@@ -10,7 +10,7 @@ export const dropboxCreateCopyReference = createAction({
   displayName: 'Create Copy Reference',
   description: 'Create a copy reference for a file or folder',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a copy reference for a Dropbox file or folder, which Save Copy Reference can then use to copy it into a different Dropbox account. Use only for cross-account copies; within one account use Copy Dropbox Entry instead. The response carries the reference and its expiry date. Not idempotent: each call mints a new reference.',
     idempotent: false,

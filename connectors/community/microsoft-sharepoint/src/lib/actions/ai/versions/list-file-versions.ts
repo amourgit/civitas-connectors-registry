@@ -14,7 +14,7 @@ export const listFileVersionsAction = createAction({
   description: 'Lists the versions of a file in a document library.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the versions of a file in a document library, newest first, with their version IDs, sizes and modification details, one page at a time. The first version is the current one. Use List Folder Children or Find File to get the file ID.',
     idempotent: true,

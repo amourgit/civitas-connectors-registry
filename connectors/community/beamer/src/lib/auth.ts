@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { beamerCommon } from './common';
 
-export const beamerAuth = PieceAuth.SecretText({
+export const beamerAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: 'API key acquired from your Beamer settings',

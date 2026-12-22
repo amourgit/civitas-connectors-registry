@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { sageAccountingAuth } from '../auth';
@@ -9,7 +9,7 @@ import { sageAccountingClient } from '../client';
 import { newContactPaymentTriggerOutputSchema } from '../output-schemas';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof sageAccountingAuth>,
+  CredentialValueForAuthProperty<typeof sageAccountingAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -37,7 +37,7 @@ export const newContactPaymentTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Contact Payment',
   description: 'Triggers when a new contact payment is created in Sage Accounting.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once for each new contact payment (received from a customer or made to a vendor) created in Sage Accounting.',
   },
   outputSchema: newContactPaymentTriggerOutputSchema,

@@ -8,7 +8,7 @@ export const generateTextToSpeech = createAction({
   displayName: 'Generate Text to Speech',
   description: 'Turn text into expressive speech, with up to 5 versions to pick from.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Synthesize expressive speech audio from text via Hume AI and return it as an audio file (mp3/wav/pcm). Optionally steer the voice with a natural-language description (omit to generate a dynamic voice) and request multiple generations in one call. Use to produce spoken audio from a text string. Each call generates fresh audio, so it is not idempotent.',
     idempotent: false,
   },

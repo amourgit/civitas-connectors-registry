@@ -10,7 +10,7 @@ export const getWhatsAppTemplates = createAction({
   displayName: 'Get WhatsApp Templates',
   description: 'List approved WhatsApp message templates for a sender.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the WhatsApp message templates registered to a given sender, defaulting to approved templates with an option to return all statuses. Use to discover which templates can be sent (e.g. to start a conversation outside the 24-hour session window). Read-only and idempotent.',
     idempotent: true,

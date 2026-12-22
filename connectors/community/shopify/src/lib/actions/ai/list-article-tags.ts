@@ -12,7 +12,7 @@ export const shopifyAiListArticleTags = createAction({
   displayName: 'List Article Tags',
   description: 'List the tags used on blog articles.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tags used across the store\'s blog articles, sorted alphabetically or by popularity. This list has no paging: limit sets how many tags come back (1 to 250), and truncated is true when the result filled the limit, meaning more tags may exist. For the tags of one blog use get_blog (recent_article_tags). Needs the read_content access scope. Read-only.',
     idempotent: true,

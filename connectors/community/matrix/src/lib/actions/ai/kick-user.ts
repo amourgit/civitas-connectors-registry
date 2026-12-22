@@ -12,7 +12,7 @@ export const kickUser = createAction({
   displayName: 'Kick User',
   description: 'Remove a user from a room.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Removes a user (@user:server) from a room (roomId !...), or revokes their pending invite. They can rejoin if the room allows it (use ban_user to stop that). Needs kick power level. Errors if the user is neither joined nor invited (e.g. on a repeat call).',
     idempotent: false,
   },

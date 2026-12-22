@@ -13,7 +13,7 @@ export const redditListPostComments = createAction({
   description: 'Gets a post and its comment thread, flattened with depth and parent ids.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a post and its comments as a flat list, each with `depth` and `parent_id` to rebuild the thread. Large threads are truncated: `more` lists placeholders whose `children` ids can be loaded with Expand More Comments. Accepts the post id with or without t3_. Pass Comment ID to focus on one comment\'s subthread.',
     idempotent: true,

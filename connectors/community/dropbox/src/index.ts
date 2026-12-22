@@ -1,8 +1,8 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import {
-  createPiece,
+  createConnector,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { dropboxCopyFile } from './lib/actions/copy-file';
 import { dropboxCopyFolder } from './lib/actions/copy-folder';
 import { dropboxCreateNewFolder } from './lib/actions/create-new-folder';
@@ -45,8 +45,7 @@ import { dropboxMoveEntry } from './lib/actions/move-entry';
 import { dropboxDeleteEntry } from './lib/actions/delete-entry';
 import { dropboxNewFolder } from './lib/triggers/new-folder';
 
-export const dropbox = createPiece({
-  minimumSupportedRelease: '0.88.2',
+export const dropbox = createConnector({
   logoUrl: 'https://cdn.activepieces.com/pieces/dropbox.png',
   actions: [
     dropboxSearch,
@@ -112,7 +111,7 @@ export const dropbox = createPiece({
     'khaledmashaly',
     'abuaboud',
   ],
-  categories: [PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.CONTENT_AND_FILES],
   triggers: [dropboxNewFolder],
   auth: dropboxAuth,
 });

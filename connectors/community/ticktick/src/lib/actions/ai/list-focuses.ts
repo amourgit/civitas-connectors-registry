@@ -13,7 +13,7 @@ export const listFocusesAction = createAction({
 	description: 'Lists focus (pomodoro or timing) records within a time range.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists focus records of one type (pomodoro or timing) between from and to. Ranges longer than 30 days are clamped to the 30 days before "to". Use to get the focusId for ticktick_get_focus or ticktick_delete_focus. Read-only.',
 		idempotent: true,

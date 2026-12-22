@@ -11,7 +11,7 @@ export const deleteBoardAction = createAction({
   displayName: 'Delete Board',
   description: 'Deletes a board and all of its items.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete a monday.com board together with all its groups, items and updates. Destructive: only use when the user explicitly asks to delete; prefer Archive Board, which is recoverable. Requires board-owner rights; a retry after success fails because the board is gone.',
     idempotent: false,

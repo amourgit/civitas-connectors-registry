@@ -1,21 +1,21 @@
 import {
 	ActionContext,
-	AppConnectionType,
-	AppConnectionValueForAuthProperty,
+	CredentialType,
+	CredentialValueForAuthProperty,
 	createMockActionContext,
 	InputPropertyMap,
 	StaticPropsValue,
 } from '@civitas/connector-sdk';
 import { TeableAuth } from '../src/lib/auth';
 
-export const PAT_AUTH: TeableConnectionValue = {
-	type: AppConnectionType.CUSTOM_AUTH,
+export const PAT_AUTH: TeableCredentialValue = {
+	type: CredentialType.CUSTOM_AUTH,
 	props: { token: 'teable_test_token', baseUrl: undefined },
 };
 
-export function patAuthWithBaseUrl(baseUrl: string): TeableConnectionValue {
+export function patAuthWithBaseUrl(baseUrl: string): TeableCredentialValue {
 	return {
-		type: AppConnectionType.CUSTOM_AUTH,
+		type: CredentialType.CUSTOM_AUTH,
 		props: { token: 'teable_test_token', baseUrl },
 	};
 }
@@ -26,7 +26,7 @@ export function runAction({ action, propsValue, auth }: RunActionParams): Promis
 	return action.run(context);
 }
 
-export type TeableConnectionValue = AppConnectionValueForAuthProperty<
+export type TeableCredentialValue = CredentialValueForAuthProperty<
 	(typeof TeableAuth)[number]
 >;
 
@@ -39,5 +39,5 @@ export type TestAction = {
 type RunActionParams = {
 	action: TestAction;
 	propsValue: StaticPropsValue<InputPropertyMap>;
-	auth?: TeableConnectionValue;
+	auth?: TeableCredentialValue;
 };

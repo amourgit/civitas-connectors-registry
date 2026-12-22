@@ -12,7 +12,7 @@ export const createContactProperty = createAction({
   outputSchema: createContactPropertyOutputSchema,
   description: 'Define a new custom field for contacts',
   audience: 'ai',
-  aiMetadata: { description: 'Creates a new custom contact property (a typed field, e.g. "plan_tier") that can be set per contact account-wide. Use this before referencing the property on a contact or template variable. The key and type are immutable after creation. Not idempotent — each call creates a new property even if the key matches an existing one.', idempotent: false },
+  usageHints: { description: 'Creates a new custom contact property (a typed field, e.g. "plan_tier") that can be set per contact account-wide. Use this before referencing the property on a contact or template variable. The key and type are immutable after creation. Not idempotent — each call creates a new property even if the key matches an existing one.', idempotent: false },
   props: {
     key: Property.ShortText({
       displayName: 'Key',

@@ -1,5 +1,5 @@
-import { createPiece } from "@civitas/connector-sdk";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from "@civitas/connector-sdk";
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from "@civitas/connector-common";
 import {
   housecallProAuth,
@@ -55,13 +55,12 @@ import {
   convertLeadToEstimateOrJob,
 } from "./lib/common";
 
-export const housecallPro = createPiece({
+export const housecallPro = createConnector({
   displayName: "Housecall Pro",
   description: "Manage your home service business with Housecall Pro CRM integration",
   auth: housecallProAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/housecall-pro.png",
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   authors: ["Activepieces"],
   actions: [
     // Customer actions

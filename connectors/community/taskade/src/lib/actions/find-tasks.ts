@@ -14,7 +14,7 @@ export const findTasksAction = createAction({
 	description: 'Finds tasks in a project whose text contains a phrase.',
 	classification: 'SEARCH',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Finds tasks in one Taskade project whose text contains the given words (case-insensitive), optionally only open or only completed ones, scanning up to 5,000 tasks per call (truncated=true and nextCursor when more remain). Use when the user names a task instead of giving its ID. Read-only and idempotent.',
 		idempotent: true,

@@ -17,7 +17,7 @@ export const shopifyAiUpsertExternalMarketingActivity = createAction({
   displayName: 'Upsert External Marketing Activity',
   description: 'Create or fully replace an external marketing activity, keyed by your remote id.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates an external marketing activity (a campaign, ad or email run outside Shopify) or, when one with the same remote_id already exists, REPLACES it, and returns the activity. Replace means every optional field you leave empty is REMOVED from the existing activity (UTM values, budget, ad spend, schedule, preview image and so on), so always send the complete desired activity; to change only a few fields of an existing activity use update_external_marketing_activity instead. An activity with no hierarchy level must carry either the three UTM values or a url_parameter_value; UTM values, the URL parameter, the channel handle, the parent and the hierarchy level cannot be changed after creation. Repeating the same call leaves the same state. Report engagement numbers afterwards with create_marketing_engagement. Needs the write_marketing_events access scope.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const createComment = createAction({
   displayName: 'Create a new comment',
   description: 'Create a new comment for a Feature request',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Posts a comment on an existing Beamer feature request, identified by its numeric feature request ID. Optionally attributes the comment to a user via user ID or email. Use to add discussion or replies to a feedback item. Appends a new comment on each call (not idempotent).',
     idempotent: false,
   },

@@ -15,7 +15,7 @@ export const subscriptionPlanDeleteAction = createAction({
   displayName: 'Resources - Subscription Plans - Delete',
   description: 'Delete a Subscription plan.',
   audience: 'both',
-  aiMetadata: { description: 'Permanently delete an AMPECO subscription plan by its numeric ID. Destructive; deleting an already-removed plan returns an error rather than succeeding silently. Use the listing action first to confirm the correct plan ID.', idempotent: false },
+  usageHints: { description: 'Permanently delete an AMPECO subscription plan by its numeric ID. Destructive; deleting an already-removed plan returns an error rather than succeeding silently. Use the listing action first to confirm the correct plan ID.', idempotent: false },
   props: {
         
   subscriptionPlan: Property.Number({

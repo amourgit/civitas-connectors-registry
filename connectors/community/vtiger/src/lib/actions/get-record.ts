@@ -12,7 +12,7 @@ export const getRecord = createAction({
   displayName: 'Get Record',
   description: 'Get one record by its ID.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves a single Vtiger record by its id within a given module (element type). Choose this when you already have the record id and need its current field values. Read-only and idempotent.',
     idempotent: true,

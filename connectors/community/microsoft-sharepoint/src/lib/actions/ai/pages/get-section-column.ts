@@ -14,7 +14,7 @@ export const getSectionColumnAction = createAction({
   description: 'Gets a column of a horizontal section on a SharePoint site page.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one column of a horizontal section on a SharePoint site page with its width and web parts. List Section Columns returns the column IDs.',
     idempotent: true,

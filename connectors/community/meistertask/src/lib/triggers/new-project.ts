@@ -1,8 +1,8 @@
 import {
   createTrigger,
   TriggerStrategy,
-  PiecePropValueSchema,
-  AppConnectionValueForAuthProperty,
+  ConnectorPropValueSchema,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -19,7 +19,7 @@ const getToken = (auth: any): string => {
 };
 
 const newProjectPolling: Polling<
-  AppConnectionValueForAuthProperty<typeof meistertaskAuth>,
+  CredentialValueForAuthProperty<typeof meistertaskAuth>,
   Record<string, any>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -45,7 +45,7 @@ export const newProject = createTrigger({
   classification: 'READ',
   displayName: 'New Project',
   description: 'Triggers when a new project is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new project is created in the connected MeisterTask account. Represents a newly added project board accessible to the connection.',
   },
   props: {},

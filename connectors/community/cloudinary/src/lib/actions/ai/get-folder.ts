@@ -13,7 +13,7 @@ export const cloudinaryGetFolder = createAction({
   description: 'Gets one folder\'s details by path or by folder ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one folder\'s name, path, external_id, created_at, resource_count, total_bytes, last_uploaded_at and ancestors, looked up by path or by folder external_id (not both). Folder IDs come from List Root Folders, List Subfolders or Search Folders.',
     idempotent: true,

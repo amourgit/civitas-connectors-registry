@@ -11,7 +11,7 @@ export const unstarProjectAction = createAction({
   description: 'Removes the connected user star from a project.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Removes the connected user star from a GitLab project. If it is not starred the call succeeds with unchanged true. Reverses Star Project.',
     idempotent: true,
   },

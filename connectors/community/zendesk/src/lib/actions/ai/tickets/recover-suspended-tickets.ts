@@ -12,7 +12,7 @@ export const zendeskRecoverSuspendedTickets = createAction({
   description: 'Turn up to 100 suspended tickets into regular tickets.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Recovers up to 100 suspended tickets, turning each held message into a regular ticket (or a comment on the ticket it replied to). Suspended ticket IDs come from List Suspended Tickets. Not idempotent: a recovered suspended ticket no longer exists. Requires an unrestricted agent.',
     idempotent: false,

@@ -32,7 +32,7 @@ export const listProjects = createAction({
   displayName: 'List Projects',
   description: 'List the projects in the current organization.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists PostHog projects in the organization of the API key (the current organization), with id, name, organizationId, timezone and isCurrentConnection (true for the project this connection is set to; every other action works only on that project). Paged with limit (1-100, default 50) and offset (use nextOffset). Read-only.',
     idempotent: true,
   },

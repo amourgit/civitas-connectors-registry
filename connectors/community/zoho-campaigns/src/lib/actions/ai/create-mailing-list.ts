@@ -14,7 +14,7 @@ export const createMailingListAction = createAction({
 	description: 'Creates a mailing list with its first contacts.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a mailing list and adds 1 to 10 contacts by email (the API requires at least one), returning the new list key. Add more contacts with Add Contacts to Mailing List or Subscribe Contact. Not idempotent: each call creates a new list.',
 		idempotent: false,

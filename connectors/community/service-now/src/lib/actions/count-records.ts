@@ -13,7 +13,7 @@ export const countRecordsAction = createAction({
   description:
     'Return the number of records in a table that match an optional encoded query (uses the Aggregate API)',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the count of records in a ServiceNow table via the Aggregate API; an encoded query filters the count, or leaving it empty counts every record in the table. Use when you only need a tally rather than the records themselves. Read-only and idempotent. Requires the table name.',
     idempotent: true,

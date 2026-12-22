@@ -10,7 +10,7 @@ export const setContactTagsAi = createAction({
   displayName: 'Add or Remove Contact Tags (AI)',
   description: 'Adds or removes tags on a contact.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds tags to, or removes tags from, one Tarvent contact. Give the audience ID, contact ID, the tag names (1-100, free text) and action ADD or REMOVE. Existing tags not listed are kept. Idempotent: tags behave as a set.',
     idempotent: true,

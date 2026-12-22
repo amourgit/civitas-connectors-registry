@@ -13,7 +13,7 @@ export const updateListAction = createAction({
 	description: 'Renames a mailing list.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Renames an EmailOctopus list. The name is the only list setting the API can change; manage fields and tags with their own actions.',
 		idempotent: true,

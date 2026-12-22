@@ -12,7 +12,7 @@ export const listEventsAction = createAction({
   displayName: 'List Events',
   description: 'Lists community events, optionally for one group or a time range.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists community events (ID, name, description, start/end time, recurring flag, invited users and groups), optionally only those for a group ID or starting within a time range. Use to find upcoming events or an event ID. Recurring events show their original start time. totalMatching counts all matches even when the list is cut at the limit. Read-only and idempotent.',
     idempotent: true,
   },

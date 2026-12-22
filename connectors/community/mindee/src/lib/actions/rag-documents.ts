@@ -13,7 +13,7 @@ export const uploadRagDocumentAction = createAction({
   description: 'Adds a reference document to an extraction model so it can learn from it (RAG).',
   classification: 'WRITE',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Upload a reference document to a Mindee extraction model for retrieval-augmented extraction. Creates a new RAG document on every run.',
     idempotent: false,
   },
@@ -38,7 +38,7 @@ export const uploadRagDocumentAiAction = createAction({
   description: 'Adds a reference document from a URL to an extraction model so it can learn from it (RAG).',
   classification: 'WRITE',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Upload a reference document (downloaded from a public https:// URL, max 50 MB; private or local addresses are refused) to a Mindee extraction model so runs with rag=true can match it. Needs the extraction model_id from List Models. Not idempotent: each call creates another RAG document; delete extras with Delete RAG Document.',
     idempotent: false,
@@ -62,7 +62,7 @@ export const getRagDocumentAction = createAction({
   description: 'Gets a RAG document of an extraction model.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Get one Mindee RAG document by ID with its status (Processing, Failed, Draft, Active), match count and field annotation. Read-only, safe to retry.',
     idempotent: true,
   },
@@ -87,7 +87,7 @@ export const updateRagDocumentAction = createAction({
   description: 'Activates or deactivates a RAG document, or replaces its field annotation.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update a Mindee RAG document: set status to Active (used in matching; Mindee requires at least one annotation field with "selected": true) or Draft (ignored), and/or replace its annotation ({"fields": {"<field>": {"value": ..., "selected": true}}}). Setting the same values again has the same effect, so it is safe to retry.',
     idempotent: true,
@@ -143,7 +143,7 @@ export const deleteRagDocumentAction = createAction({
   description: 'Permanently deletes a RAG document from an extraction model.',
   classification: 'DESTRUCTIVE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently delete a Mindee RAG document by ID. It can not be restored; a second call fails with not found.',
     idempotent: false,
   },
@@ -168,7 +168,7 @@ export const searchRagDocumentsAction = createAction({
   description: 'Lists the RAG documents of an extraction model, optionally by file name.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'List the RAG documents of one Mindee extraction model (model_id required), optionally filtered by file name, with paging. Read-only, safe to retry.',
     idempotent: true,
   },

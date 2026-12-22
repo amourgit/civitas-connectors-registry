@@ -16,7 +16,7 @@ export const shopifyAiUpdateAnalyticsAnnotation = createAction({
   displayName: 'Update Analytics Annotation',
   description: 'Change the type, title, description or dates of an analytics annotation this app created.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes one analytics annotation and returns it; every field you leave empty keeps its value. Pass the id returned by create_analytics_annotation (there is no action to list annotations). Only annotations this app created can be changed; any other id, or one already deleted, fails with NOT_FOUND. type must be one of the types apps may set; title at most 75 characters, description at most 150 (clear_description removes it). started_at/ended_at are ISO 8601 date-times with a time zone; make_open_ended removes the end so the event shows as still running (use ended_at to close it again). Repeating the same update leaves the same state. Needs the write_analytics_annotations access scope.',
     idempotent: true,

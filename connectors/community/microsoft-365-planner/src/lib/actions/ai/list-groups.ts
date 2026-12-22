@@ -12,7 +12,7 @@ export const listGroupsAction = createAction({
   description: 'Lists the Microsoft 365 groups that can own plans.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Microsoft 365 groups in the organization (only these can own Planner plans), with ID, name, email and visibility, one page at a time. Pass Next Cursor from the previous page to continue. Use a group ID with Create Plan, List Plans or List Group Members.',
     idempotent: true,

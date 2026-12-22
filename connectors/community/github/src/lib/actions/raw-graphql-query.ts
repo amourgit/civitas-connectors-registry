@@ -10,7 +10,7 @@ export const githubRawGraphqlQuery = createAction({
   displayName: 'Raw GraphQL Query',
   description: 'Sends a GraphQL query or mutation to GitHub.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Sends an arbitrary GraphQL query or mutation to GitHub's GraphQL API with optional variables. Use as an escape hatch when no dedicated action covers the needed operation. Idempotency depends entirely on the query you pass — a read query is safe to repeat, a mutation is not.",
     idempotent: false,

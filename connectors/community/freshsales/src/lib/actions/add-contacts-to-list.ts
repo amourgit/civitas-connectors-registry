@@ -12,7 +12,7 @@ export const addContactsToList = createAction({
   description: 'Add contacts to a marketing list',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one or more existing Freshsales contacts (numeric IDs) to a marketing list picked from the Marketing List options. Contacts already in the list stay there, so repeating the call is safe.',
     idempotent: true,

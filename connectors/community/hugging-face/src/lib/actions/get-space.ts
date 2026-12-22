@@ -13,7 +13,7 @@ export const getSpace = createAction({
   displayName: 'Get Space',
   description: 'Get the Hub metadata of one Space.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the Hub metadata of one Space: its SDK, runtime stage (for example RUNNING, BUILDING, SLEEPING or RUNTIME_ERROR), hardware, file list, tags and likes, optionally at a specific revision. Use it after Search Spaces to check whether a Space is up and how it is built. Read-only and safe to retry.",
     idempotent: true,

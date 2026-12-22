@@ -10,7 +10,7 @@ export const screenAction = createAction({
   description: 'Track a screen view event.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: { description: 'Sends a screen event to Dittofeed recording that a user viewed a named mobile or in-app screen, optionally with properties. Use for app screen views; use the page action for web pages. Provide exactly one of userId or anonymousId plus the screen name. Each call appends a new event with a fresh messageId, so it is not idempotent.', idempotent: false },
+  usageHints: { description: 'Sends a screen event to Dittofeed recording that a user viewed a named mobile or in-app screen, optionally with properties. Use for app screen views; use the page action for web pages. Provide exactly one of userId or anonymousId plus the screen name. Each call appends a new event with a fresh messageId, so it is not idempotent.', idempotent: false },
   props: {
     userId: dittofeedProps.userIdProp(),
     anonymousId: dittofeedProps.anonymousIdProp(),

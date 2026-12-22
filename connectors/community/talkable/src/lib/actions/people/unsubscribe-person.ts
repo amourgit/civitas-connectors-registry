@@ -10,7 +10,7 @@ export const unsubscribePerson = createAction({
   displayName: 'Unsubscribe person',
   description: 'Unsubscribe person by email',
   audience: 'both',
-  aiMetadata: { description: 'Mark a Talkable person, identified by email, as unsubscribed from referral/marketing communications. Use to honor an opt-out request. Idempotent: an already-unsubscribed person stays unsubscribed with no extra effect; the email is required.', idempotent: true },
+  usageHints: { description: 'Mark a Talkable person, identified by email, as unsubscribed from referral/marketing communications. Use to honor an opt-out request. Idempotent: an already-unsubscribed person stays unsubscribed with no extra effect; the email is required.', idempotent: true },
   props: {
     email: Property.ShortText({
       displayName: 'Person email',

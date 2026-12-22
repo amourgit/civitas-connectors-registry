@@ -1,6 +1,6 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { runUserVerificationProfileAction } from './lib/actions/run-user-verification-profile';
 import { getVerificationUrlAction } from './lib/actions/get-verification-url';
@@ -20,13 +20,12 @@ import { getBusinessProfileAction } from './lib/actions/get-business-profile';
 import { searchBusinessesAction } from './lib/actions/search-businesses';
 import { aipriseAuth } from './lib/common/auth';
 
-export const aiprise = createPiece({
+export const aiprise = createConnector({
   displayName: 'AiPrise',
   description:
     'KYC, KYB, and fraud prevention platform — verify user identities, onboard businesses, run AML/sanctions checks, and detect fraud signals.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/aiprise.png',
-  categories: [PieceCategory.BUSINESS_INTELLIGENCE],
+  categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   auth: aipriseAuth,
   authors: ['sanket-a11y'],
   actions: [

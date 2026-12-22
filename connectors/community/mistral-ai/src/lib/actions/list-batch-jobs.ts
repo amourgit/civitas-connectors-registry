@@ -12,7 +12,7 @@ export const listBatchJobs = createAction({
 	displayName: 'List Batch Jobs',
 	description: 'List batch inference jobs.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists batch inference jobs with their UUIDs, status, endpoint, model and request counts, newest first, optionally filtered by status or model, one page at a time. Use it to find a job id for Get Batch Job or Cancel Batch Job. Read-only; safe to retry.',
 		idempotent: true,

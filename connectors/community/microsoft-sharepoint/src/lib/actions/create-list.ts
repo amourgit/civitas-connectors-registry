@@ -14,7 +14,7 @@ export const createListAction = createAction({
   displayName: 'Create List',
   description: 'Creates a new list.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a new SharePoint list (with a display name and description) on a given site. Use when an agent needs a fresh list to hold structured items. Not idempotent: each call creates another list even if one with the same name already exists.',
     idempotent: false,
   },

@@ -9,7 +9,7 @@ export const newCampaignEventTrigger = createTrigger({
   name: 'new_campaign_event',
   classification: 'READ',
   displayName: 'New Campaign Event',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a selected event happens in one SmartLead campaign: email sent, opened, link clicked, replied, lead unsubscribed or lead category updated. Registers a webhook on the campaign when enabled and removes it when disabled. The payload carries event_type, campaign id and name, lead id and email, and the email subject.',
   },

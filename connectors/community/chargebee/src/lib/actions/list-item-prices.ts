@@ -19,7 +19,7 @@ export const listItemPrices = createAction({
   description:
     'List Chargebee item prices (plans, add-ons, charges) to find the Item Price ID for a subscription.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List Chargebee item prices from the product catalog, optionally filtered by item type, status (Active when empty, or Any Status for all) and a name prefix. Use to find the item_price_id required by Create Subscription. Prices are in minor currency units (e.g. cents). Returns one page of up to Limit results (1-100, default 25) plus next_offset; pass next_offset back as Offset for the next page, and stop when it is null. Read-only and idempotent.',
     idempotent: true,

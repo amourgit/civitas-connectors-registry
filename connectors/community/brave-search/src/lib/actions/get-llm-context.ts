@@ -12,7 +12,7 @@ export const getLlmContextAction = createAction({
   displayName: 'Get LLM Context',
   description: 'Get relevance-ranked page content for a query, ready to ground an AI answer.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves pre-extracted, relevance-ranked web content from Brave\'s LLM Context API for grounding answers (RAG), fact-checking or research. Unlike Search the Web, which returns links and short descriptions, this returns the substance of matching pages: one result per URL with url, title, hostname, age and snippets (text chunks, tables, code; some snippets are JSON-encoded strings, parse them when they start with { or [). Query up to 600 characters / 75 words. Tune with count (results considered, 1-50, default 20), maximum_number_of_urls (1-50, default 20), maximum_number_of_tokens (1024-32768, default 8192), maximum_number_of_tokens_per_url (512-8192, default 4096) and context_threshold_mode (balanced, strict, lenient, disabled). Cite the result url. Read-only; one billed Brave request per call.',
     idempotent: true,

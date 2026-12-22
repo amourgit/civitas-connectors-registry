@@ -209,8 +209,8 @@ function memoryStore(initial: Record<string, unknown> = {}) {
 }
 
 type Store = ReturnType<typeof memoryStore>
-const ctx = ({ store, propsValue, isRepublish }: { store: Store, propsValue: Record<string, unknown>, isRepublish?: boolean }) =>
-    hubspotTestKit.pollingContext({ store, propsValue, isRepublish })
+const ctx = ({ store, propsValue, isResubscribe }: { store: Store, propsValue: Record<string, unknown>, isResubscribe?: boolean }) =>
+    hubspotTestKit.pollingContext({ store, propsValue, isResubscribe })
 const ids = (events: unknown[]) => hubspotTestKit.ids({ events })
 
 beforeEach(() => {
@@ -240,8 +240,8 @@ describe.each(CASES)('QA probe: $name', ({ name, trigger, table, props, watched 
         const store = memoryStore({ lastPoll })
         expect(ids(await trigger.run(ctx({ store, propsValue: props })))).toEqual(['after-1', 'after-2'])
         expect(await trigger.run(ctx({ store, propsValue: props }))).toEqual([])
-        await trigger.onDisable(ctx({ store, propsValue: props, isRepublish: true }))
-        await trigger.onEnable(ctx({ store, propsValue: props, isRepublish: true }))
+        await trigger.onDisable(ctx({ store, propsValue: props, isResubscribe: true }))
+        await trigger.onEnable(ctx({ store, propsValue: props, isResubscribe: true }))
         add({ id: 'after-republish' })
         expect(ids(await trigger.run(ctx({ store, propsValue: props })))).toEqual(['after-republish'])
     })
@@ -346,8 +346,8 @@ describe.each(CASES.filter((c) => c.watched))('QA probe property change: $name',
         expect(await trigger.run(ctx({ store, propsValue: props }))).toEqual([])
         const otherProp = WATCHED.find((p) => p !== watched)!
         const otherProps = 'customObjectType' in props ? { ...props, propertyName: { values: otherProp } } : { ...props, propertyName: otherProp }
-        await trigger.onDisable(ctx({ store, propsValue: otherProps, isRepublish: true }))
-        await trigger.onEnable(ctx({ store, propsValue: otherProps, isRepublish: true }))
+        await trigger.onDisable(ctx({ store, propsValue: otherProps, isResubscribe: true }))
+        await trigger.onEnable(ctx({ store, propsValue: otherProps, isResubscribe: true }))
         expect(await trigger.run(ctx({ store, propsValue: otherProps }))).toEqual([])
         changeWatched({ table, id: 'x', prop: otherProp, value: 'new' })
         expect(ids(await trigger.run(ctx({ store, propsValue: otherProps })))).toEqual(['x'])

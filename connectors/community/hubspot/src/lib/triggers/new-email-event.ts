@@ -13,7 +13,7 @@ import {
 	Property,
 	TriggerStrategy,
 } from '@civitas/connector-sdk';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 type Props = {
 	eventType?: string;
@@ -25,7 +25,7 @@ type EmailEventResponse = {
 	offset: string;
 };
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof hubspotAuth>, Props> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof hubspotAuth>, Props> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, propsValue, lastFetchEpochMS }) {
 		const eventType = propsValue.eventType;
@@ -73,7 +73,7 @@ export const newEmailEventTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Email Event',
 	description: 'Triggers on new marketing email events, such as opens or clicks.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new marketing-email event occurs in HubSpot, optionally filtered to a single event type (sent, delivered, open, click, bounce, dropped, deferred, processed, status change, or spam report). Each event represents one email engagement record with its recipient and timestamp. Polls the email events API by timestamp.',
 	},

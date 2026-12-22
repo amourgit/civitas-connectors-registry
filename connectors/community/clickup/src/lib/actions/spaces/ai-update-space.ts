@@ -10,7 +10,7 @@ export const clickupUpdateSpace = createAction({
   classification: 'WRITE',
   description: 'Update an existing ClickUp space',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update properties of an existing ClickUp space (such as renaming it or toggling multiple-assignee support) by space ID. Pick this to modify a space you already have the ID for; use Create Space to make a new one. Only the fields you supply are changed, so repeating the same update yields the same end state.',
     idempotent: true,

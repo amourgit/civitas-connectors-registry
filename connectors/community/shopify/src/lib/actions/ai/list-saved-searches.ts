@@ -32,7 +32,7 @@ export const shopifyAiListSavedSearches = createAction({
   displayName: 'List Saved Searches',
   description: 'List the saved admin searches (saved filter views) of one resource type.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the saved searches of one admin resource list: the named filter views staff saved in the Shopify admin (for example "Unfulfilled orders over $100" on the orders list). Each item has id (what delete_saved_search takes), name, query (the full filter string), search_terms and resource_type. resource_type is required and picks the list: ORDER, DRAFT_ORDER, PRODUCT, COLLECTION, FILE, URL_REDIRECT, CODE_DISCOUNT, AUTOMATIC_DISCOUNT or DISCOUNT_REDEEM_CODE. Customer saved searches are not listed because Shopify replaced them with customer segments. Needs the read scope of that resource: read_orders, read_draft_orders, read_products (products and collections), read_files or read_themes (files), read_online_store_navigation (URL redirects) or read_discounts (redeem codes); for code and automatic discounts read_discounts is expected (not stated on the query pages; to be confirmed). Paged: pass end_cursor back as the cursor while has_next_page is true. Read-only.',
     idempotent: true,

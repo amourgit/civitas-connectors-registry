@@ -16,7 +16,7 @@ export const stripeListTransfers = createAction({
   displayName: 'List Transfers (Agent)',
   description: 'List transfers to connected accounts (Stripe Connect).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pages through transfers to connected accounts, newest first, optionally filtered by destination. Stripe Connect platforms only — on a standard (non-Connect) account this returns an empty list, which is expected, not an error. Read-only and idempotent.',
     idempotent: true,

@@ -1,4 +1,4 @@
-import { AppConnectionType, Property } from '@civitas/connector-sdk';
+import { CredentialType, Property } from '@civitas/connector-sdk';
 import { klaviyoAuth, KlaviyoAuthValue } from './auth';
 import {
   equalsFilter,
@@ -24,7 +24,7 @@ export async function metricOptions({ auth, searchValue }: { auth: KlaviyoAuthVa
   if (!auth) {
     return { disabled: true, placeholder: 'Connect your account', options: [] };
   }
-  if (auth.type !== AppConnectionType.SECRET_TEXT) {
+  if (auth.type !== CredentialType.SECRET_TEXT) {
     return { disabled: true, placeholder: privateKeyMessage(['metrics:read']), options: [] };
   }
   const search = textOf(searchValue?.trim())?.toLowerCase();

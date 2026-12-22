@@ -16,7 +16,7 @@ export const getClickupChannelMessages = createAction({
   classification: 'SEARCH',
   description: 'Get the latest messages in a chat channel.',
   audience: 'both',
-  aiMetadata: { description: 'Read-only: list the messages in a ClickUp Chat channel, given the workspace and channel IDs, with an optional limit (1-100) and markdown or plain-text content format. Use to read channel history; does not post anything. Safe to call repeatedly.', idempotent: true },
+  usageHints: { description: 'Read-only: list the messages in a ClickUp Chat channel, given the workspace and channel IDs, with an optional limit (1-100) and markdown or plain-text content format. Use to read channel history; does not post anything. Safe to call repeatedly.', idempotent: true },
   displayName: 'Get Channel Messages',
   props: {
     workspace_id: clickupCommon.workspace_id(),

@@ -20,7 +20,7 @@ export const newTimeEntryTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Time Entry',
 	description: 'Triggers when a new time entry is created.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new time entry is created, emitting the entry. Scope is narrowed by the optional project and task: with neither set it watches the whole workspace, with a project it watches that project, and with a task it watches that task.',
 	},

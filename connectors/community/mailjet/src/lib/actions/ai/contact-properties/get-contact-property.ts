@@ -13,7 +13,7 @@ export const mailjetGetContactPropertyAction = createAction({
 	description: 'Gets one contact property definition.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a contact property definition by its numeric ID or its name.',
 		idempotent: true,
 	},

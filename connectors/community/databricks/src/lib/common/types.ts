@@ -1,4 +1,4 @@
-import type { AppConnectionType } from '@civitas/connector-sdk';
+import type { CredentialType } from '@civitas/connector-sdk';
 
 export type DatabricksCredentials = {
   workspaceUrl: string;
@@ -7,7 +7,7 @@ export type DatabricksCredentials = {
 };
 
 export type DatabricksAuthValue = {
-  type: AppConnectionType.CUSTOM_AUTH;
+  type: CredentialType.CUSTOM_AUTH;
   access_token?: string;
   props: DatabricksCredentials;
 };

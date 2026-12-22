@@ -12,7 +12,7 @@ export const deleteRedditPost = createAction({
   displayName: 'Delete Post',
   description: 'Permanently delete one of your posts.',
   audience: 'human',
-  aiMetadata: { description: 'Deletes a post owned by the authenticated account, identified by post ID. Use it to permanently remove a post you previously created. Requires the post ID (with or without the t3_ prefix). Idempotent — once deleted, repeating the call leaves the same end state.', idempotent: true },
+  usageHints: { description: 'Deletes a post owned by the authenticated account, identified by post ID. Use it to permanently remove a post you previously created. Requires the post ID (with or without the t3_ prefix). Idempotent — once deleted, repeating the call leaves the same end state.', idempotent: true },
   props: {
     ownership_note: Property.MarkDown({
       value: "Only your own posts can be deleted. Anyone else's post is left as it is.",

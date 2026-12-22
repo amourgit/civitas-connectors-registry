@@ -18,7 +18,7 @@ export const eventOnData = createTrigger({
   classification: 'READ',
   displayName: 'Event On Data',
   description: 'Handle EventOnData events via webhooks',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a data event occurs on a chosen Kizeo Forms form, for any of up to five configurable event types selected together (data deleted, data saved/finished, data updated, push received, or push sent). Use this when you want one trigger to react to several event kinds on the same form; for a single event kind use the dedicated event-specific triggers instead.',
   },
   props: {

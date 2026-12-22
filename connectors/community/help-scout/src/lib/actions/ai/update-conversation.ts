@@ -11,7 +11,7 @@ export const updateConversation = createAction({
   displayName: 'Update Conversation',
   description: 'Changes status, assignee, subject or mailbox of a conversation.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes one or more attributes of a Help Scout conversation: status, assignee (user ID, or unassign "yes"), subject, or moves it to another mailbox. Only the supplied fields change, each applied as a separate update. Idempotent: repeating with the same values leaves the same state.',
     idempotent: true,

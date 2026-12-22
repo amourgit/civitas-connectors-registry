@@ -23,7 +23,7 @@ export const telegramGetFile = createAction({
   displayName: 'Get File',
   description: 'Resolve a Telegram file_id to its metadata and download URL.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Resolves a Telegram file_id (from a message the bot received) to its file metadata (size and Telegram file path), and optionally downloads the content as base64 when download is enabled. Use to retrieve a file attached to an incoming message. Read-only and safe to retry.',
     idempotent: true,

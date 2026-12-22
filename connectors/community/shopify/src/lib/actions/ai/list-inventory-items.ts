@@ -20,7 +20,7 @@ export const shopifyAiListInventoryItems = createAction({
   displayName: 'Search Inventory Items',
   description: 'Search inventory items by SKU or id, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches inventory items with Shopify search syntax (for example "sku:TSHIRT-RED-L", "sku:TSHIRT*" or "id:>=30322695") and returns one page with SKU, tracking, cost and the linked variant and product. Use it to turn a SKU into the inventory item id the inventory actions need. Paged: pass end_cursor back as the cursor while has_next_page is true. Needs the read_inventory access scope. Read-only.',
     idempotent: true,

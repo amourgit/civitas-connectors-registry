@@ -1,7 +1,7 @@
 import { httpClient } from '@civitas/connector-common';
 import {
-    AppConnectionType,
-    AppConnectionValueForAuthProperty,
+    CredentialType,
+    CredentialValueForAuthProperty,
     createMockActionContext,
     createMockPollingTriggerContext,
     InputPropertyMap,
@@ -50,7 +50,7 @@ describe('New Object trigger', () => {
     it('is registered and tagged for agents', () => {
         expect(Object.keys(jumpcloud.triggers())).toEqual(['new_object']);
         expect(newObjectTrigger.classification).toBe('READ');
-        expect(newObjectTrigger.aiMetadata?.description?.length ?? 0).toBeGreaterThan(40);
+        expect(newObjectTrigger.usageHints?.description?.length ?? 0).toBeGreaterThan(40);
     });
 
     it('emits only users created since the checkpoint, newest first', async () => {
@@ -144,7 +144,7 @@ describe('New Object trigger', () => {
         await pollingTrigger().onDisable(triggerContext<typeof newObjectTrigger.props>({ propsValue: { objectType: 'user' }, store }));
         expect(store.data.get('checkpoint')).toEqual(first);
 
-        await pollingTrigger().onEnable({ ...triggerContext<typeof newObjectTrigger.props>({ propsValue: { objectType: 'user' }, store }), isRepublish: true });
+        await pollingTrigger().onEnable({ ...triggerContext<typeof newObjectTrigger.props>({ propsValue: { objectType: 'user' }, store }), isResubscribe: true });
         expect(store.data.get('checkpoint')).toEqual(first);
     });
 
@@ -153,7 +153,7 @@ describe('New Object trigger', () => {
         const props = { propsValue: { objectType: 'user' }, store };
 
         await pollingTrigger().onDisable(triggerContext<typeof newObjectTrigger.props>(props));
-        await pollingTrigger().onEnable({ ...triggerContext<typeof newObjectTrigger.props>(props), isRepublish: true });
+        await pollingTrigger().onEnable({ ...triggerContext<typeof newObjectTrigger.props>(props), isResubscribe: true });
         sendRequest.mockResolvedValue({ status: 200, body: { totalCount: 1, results: [user('u9', LAST_POLL + 5000)] } });
 
         expect(await pollingTrigger().run(triggerContext<typeof newObjectTrigger.props>(props))).toEqual([expect.objectContaining({ id: 'u9' })]);
@@ -222,8 +222,8 @@ function memoryStore(initial: Record<string, unknown> = {}) {
     };
 }
 
-const CONNECTION: AppConnectionValueForAuthProperty<typeof jumpcloudAuth> = {
-    type: AppConnectionType.CUSTOM_AUTH,
+const CONNECTION: CredentialValueForAuthProperty<typeof jumpcloudAuth> = {
+    type: CredentialType.CUSTOM_AUTH,
     props: { apiKey: 'key', region: 'us', orgId: undefined },
 };
 

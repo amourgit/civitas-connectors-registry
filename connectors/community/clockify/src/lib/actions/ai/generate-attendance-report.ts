@@ -14,7 +14,7 @@ export const generateAttendanceReportAction = createAction({
 	description: 'Daily first-in, last-out and break times per user.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns per-user, per-day attendance in a period: first start, last end, tracked time, breaks and overtime. Needs a Clockify plan with attendance (Standard or higher). Clockify counts whole days: From is moved to the start of its day and To to the end of its day (UTC). Returns one page.',
 		idempotent: true,

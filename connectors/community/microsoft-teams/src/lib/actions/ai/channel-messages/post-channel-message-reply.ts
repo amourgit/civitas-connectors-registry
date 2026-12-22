@@ -14,7 +14,7 @@ export const postChannelMessageReply = createAction({
   description: 'Posts a reply in the thread of a channel message.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a reply in the thread of an existing top-level channel message; use Post Channel Message to start a new thread. Message IDs come from List Channel Messages or Post Channel Message. To @mention users, set Content Type to html, add each user to Mentions (user ID from List Team Members or List Users) and write mention N as <at id="N">displayName</at> in Content, N being its index in Mentions starting at 0; the action rejects mentions with text content or a missing tag. Team IDs come from List Joined Teams and channel IDs from List Channels.',
     idempotent: false,

@@ -20,7 +20,7 @@ export const createSubprojectAction = createAction({
   displayName: 'Create Subproject',
   description: 'Creates a new subproject under an existing project in Beebole.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a subproject inside an existing project (under its company) in Beebole. Use to break a project into work streams that time can be logged against. Not idempotent: each call creates a new subproject even with the same name.',
     idempotent: false,
   },

@@ -15,8 +15,8 @@ async function lifecycleScenario() {
   expect(ids(await trigger.run(ctx({ store })))).toEqual(['new-1']);
   advance();
   expect(await trigger.run(ctx({ store }))).toEqual([]);
-  await trigger.onDisable(ctx({ store, isRepublish: true }));
-  await trigger.onEnable(ctx({ store, isRepublish: true }));
+  await trigger.onDisable(ctx({ store, isResubscribe: true }));
+  await trigger.onEnable(ctx({ store, isResubscribe: true }));
   advance();
   expect(await trigger.run(ctx({ store }))).toEqual([]);
   complete({ id: 'new-2' });
@@ -159,13 +159,13 @@ describe('Todoist Task Completed behaviour', () => {
     const twoDaysAgo = now() - 2 * DAY;
     complete({ id: 'recent-a', at: now() - DAY, visibleFrom: 0 });
     const changed = memoryStore({ taskCompletedState: { cursor: twoDaysAgo, seen: [], projectId: 'project-a' } });
-    await trigger.onEnable(ctx({ store: changed, isRepublish: true, projectId: 'project-b' }));
+    await trigger.onEnable(ctx({ store: changed, isResubscribe: true, projectId: 'project-b' }));
     expect((await changed.get<{ projectId: string }>('taskCompletedState'))?.projectId).toBe('project-b');
     advance();
     expect(await trigger.run(ctx({ store: changed, projectId: 'project-b' }))).toEqual([]);
     expect(vendor.requests[vendor.requests.length - 1].project_id).toBe('project-b');
     const same = memoryStore({ taskCompletedState: { cursor: twoDaysAgo, seen: [], projectId: 'project-a' } });
-    await trigger.onEnable(ctx({ store: same, isRepublish: true, projectId: 'project-a' }));
+    await trigger.onEnable(ctx({ store: same, isResubscribe: true, projectId: 'project-a' }));
     expect(ids(await trigger.run(ctx({ store: same, projectId: 'project-a' })))).toEqual(['recent-a']);
   });
 

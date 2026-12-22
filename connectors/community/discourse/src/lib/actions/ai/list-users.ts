@@ -14,7 +14,7 @@ export const listUsersAction = createAction({
   displayName: 'List Users',
   description: 'Lists Discourse users by status, with an optional filter.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List Discourse users in one admin list (active, new, staff, suspended, silenced or staged), optionally filtered by username or email text, 100 per page starting at page 1. Needs an admin key. Emails are included only when Show Emails is on. Read-only.',
     idempotent: true,

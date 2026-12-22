@@ -12,7 +12,7 @@ export const systemeGetTag = createAction({
   displayName: 'Get Tag',
   description: 'Get a tag by id',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves one Systeme.io tag (id, name, created date) by its numeric id. Use to confirm a tag id still exists or read its name; use systeme_list_tags to find a tag by name. Read-only and idempotent.',
     idempotent: true,

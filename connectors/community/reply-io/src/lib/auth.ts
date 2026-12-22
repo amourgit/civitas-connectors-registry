@@ -1,9 +1,9 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 import { replyIoRequest } from './common/client';
 
-export const replyIoAuth = PieceAuth.SecretText({
+export const replyIoAuth = ConnectorAuth.SecretText({
   displayName: 'Reply.io',
   required: true,
   description: 'Your Reply.io API key. Find it in Reply.io under **Settings → API**.',

@@ -11,7 +11,7 @@ export const getPagePostsAction = createAction({
   displayName: 'Get Page Posts',
   description: 'Lists the posts published by a Facebook Page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the posts a Facebook Page has published, newest first, with each post ID (PageID_PostID), message, created and updated time, permalink and main picture. Does not include scheduled posts (use Get Scheduled Posts) or posts by other people that tag the Page. Paginated with After Cursor. Read-only.',
     idempotent: true,

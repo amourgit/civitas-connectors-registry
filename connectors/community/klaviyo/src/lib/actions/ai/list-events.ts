@@ -11,7 +11,7 @@ export const listEventsAi = createAction({
   displayName: 'List Events',
   description: 'List Klaviyo events, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Klaviyo events (activity such as orders, opens or tracked custom events) with their properties, optionally for one metric, one profile and a time range. Find the metric ID with List Metrics and the profile ID with Find Profile by Email/Phone. Times are the event time, not when Klaviyo received it. Pass next_cursor back as cursor for more. Read-only and idempotent.',
     idempotent: true,
   },

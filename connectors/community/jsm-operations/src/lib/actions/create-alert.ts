@@ -13,7 +13,7 @@ export const createAlertAction = createAction({
     displayName: 'Create Alert',
     description: 'Create a new alert and route it to teams, users or schedules.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Creates a JSM Operations (or Opsgenie) alert and waits up to about 10 seconds for it to be processed, returning the new alert ID. Works with both connection types. Set an alias to deduplicate: a second alert with an open alias only raises its count, so retries with the same alias are safe; without an alias each call creates a new alert.',
         idempotent: false,

@@ -11,7 +11,7 @@ export const smsRecipientOptOut = createTrigger({
   name: 'sms_recipient_opt_out',
   displayName: 'SMS Recipient Opt Out',
   description: 'Triggers when a recipient opts out of SMS notifications',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a delivery recipient opts out of receiving Onfleet SMS notifications (for example, by replying STOP). Represents a recipient withdrawing SMS consent, useful for updating communication preferences and suppressing future messages. The payload includes the recipient details.',
   },

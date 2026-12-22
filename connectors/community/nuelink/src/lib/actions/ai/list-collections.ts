@@ -12,7 +12,7 @@ export const aiListCollections = createAction({
   displayName: 'List Collections',
   description: 'Lists a brand\'s collections with their channels, queue slots and post counts.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists a brand\'s collections with their connected channels, weekly queue slots (brand timezone) and post counts. Use it to choose the collectionId for nuelink_create_post, nuelink_move_posts or nuelink_add_collection_channel, and to read queues[].id for nuelink_delete_collection_queue_slot; the collection\'s channels are where the post will go, and a collection with no channels publishes nowhere. The collection timezone may be an offset such as +03:00; queue slots are in the brand timezone. One page per call with hasMore. Read-only.',
     idempotent: true,

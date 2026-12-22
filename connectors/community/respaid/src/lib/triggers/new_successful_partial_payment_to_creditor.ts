@@ -22,7 +22,7 @@ export const newSuccessfulPartialPaymentToCreditor = createTrigger({
     classification: 'READ',
     displayName: 'New Successful Partial Payment to Creditor',
     description: "Triggers when the debt is partially paid directly to the creditor.",
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a debt is partially paid directly to the creditor (outside Respaid), carrying the debtor/invoice details, the paid amount, and the remaining balance. Use to react to a partial settlement that bypassed Respaid.',
     },
     auth: respaidAuth,

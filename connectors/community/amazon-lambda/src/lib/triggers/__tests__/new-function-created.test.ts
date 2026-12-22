@@ -164,7 +164,7 @@ describe('newFunctionCreated', () => {
 
     listFunctions.mockResolvedValue([billing, invoices]);
     await newFunctionCreated.onDisable({ auth, store, server, propsValue: {} } as never);
-    await newFunctionCreated.onEnable({ auth, store, server, propsValue: {}, isRepublish: true } as never);
+    await newFunctionCreated.onEnable({ auth, store, server, propsValue: {}, isResubscribe: true } as never);
 
     expect(savedArns(store)).toEqual([billing.FunctionArn]);
     expect(await newFunctionCreated.run({ auth, store, server, propsValue: {} } as never)).toEqual([invoices]);

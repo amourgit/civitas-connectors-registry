@@ -13,7 +13,7 @@ export const listCustomCodeBlocksAction = createAction({
 	description: 'Lists the scripts applied to a site and its pages.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every custom code block on a site, one per site or page that has scripts applied, each with its page id (for page blocks) and scripts. Pages with limit and offset. Get the site id from List Sites.',
 		idempotent: true,

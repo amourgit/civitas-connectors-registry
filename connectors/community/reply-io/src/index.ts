@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { replyIoAuth } from './lib/auth';
 import { REPLY_IO_API_ROOT, buildReplyIoHeaders } from './lib/common/client';
@@ -14,15 +14,14 @@ import { removeFromAllCampaignsAction } from './lib/actions/remove-from-all-camp
 import { getContactAction } from './lib/actions/get-contact';
 import { deleteContactAction } from './lib/actions/delete-contact';
 
-export const replyIo = createPiece({
+export const replyIo = createConnector({
   displayName: 'Reply.io',
   description:
     'Sales engagement platform for contacts, campaigns, and outbound outreach workflows.',
   auth: replyIoAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/reply-io.png',
   authors: ['Harmatta', 'sanket-a11y'],
-  categories: [PieceCategory.SALES_AND_CRM, PieceCategory.MARKETING],
+  categories: [ConnectorCategory.SALES_AND_CRM, ConnectorCategory.MARKETING],
   actions: [
     getContactAction,
     createOrUpdateContactAction,

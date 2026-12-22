@@ -11,7 +11,7 @@ export const listGroupsAction = createAction({
   displayName: 'List Groups',
   description: 'Lists the groups of a board.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the groups (sections that hold items) of a monday.com board with each group\'s ID, title, color and archived state. Use to resolve a group ID before creating, moving or filtering items. Read-only and safe to retry.',
     idempotent: true,

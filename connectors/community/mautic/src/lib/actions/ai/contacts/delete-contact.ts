@@ -13,7 +13,7 @@ export const mauticDeleteContactAction = createAction({
 	description: 'Permanently deletes a Mautic contact.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a contact and its history. Cannot be undone. Get the id from List Contacts.',
 		idempotent: false,

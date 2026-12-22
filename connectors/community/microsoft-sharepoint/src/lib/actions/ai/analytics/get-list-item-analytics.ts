@@ -16,7 +16,7 @@ export const getListItemAnalyticsAction = createAction({
   description: 'Gets view counts for an item in a SharePoint list.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets how many times a SharePoint list item was viewed and by how many people, for all time or the last seven days. Takes the numeric item ID from List List Items (or the listItemUniqueId GUID) and looks up the GUID that analytics needs. Use Get List Item Activity Stats for a custom date range.',
     idempotent: true,

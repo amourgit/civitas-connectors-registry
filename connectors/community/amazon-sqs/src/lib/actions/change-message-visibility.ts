@@ -12,7 +12,7 @@ export const changeMessageVisibility = createAction({
   description:
     'Extends or shortens how long a received message stays hidden. Set 0 to make it visible again right away.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the visibility timeout of one received Amazon SQS message, identified by its receipt handle. Use to get more processing time, or set 0 to release the message back to the queue immediately. The new timeout counts from now, so repeating the call with the same value restarts the timer rather than stacking.',
     idempotent: false,

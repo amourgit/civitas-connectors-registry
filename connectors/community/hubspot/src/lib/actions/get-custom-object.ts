@@ -14,7 +14,7 @@ export const getCustomObjectAction = createAction({
 	displayName: 'Get Custom Object',
 	description: 'Gets a custom object record by its ID.',
 	audience: 'both',
-	aiMetadata: { description: 'Fetches a single custom-object record by its ID for a chosen custom object type, returning the requested properties. Use when you already have the record ID and the custom object type; for standard CRM objects use the dedicated Get Contact / Deal / Company / Ticket actions instead. Read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'Fetches a single custom-object record by its ID for a chosen custom object type, returning the requested properties. Use when you already have the record ID and the custom object type; for standard CRM objects use the dedicated Get Contact / Deal / Company / Ticket actions instead. Read-only and idempotent.', idempotent: true },
 	outputSchema: crmObjectOutputSchema,
 	propertyGroups: [
 		{

@@ -20,7 +20,7 @@ export const createClickupSubtask = createAction({
   classification: 'WRITE',
   description: 'Create a subtask under an existing ClickUp task.',
   audience: 'both',
-  aiMetadata: { description: 'Create a child task nested under an existing parent task in a ClickUp list, with optional status, priority, assignees, dates, time estimate, and custom fields. Pick this when the new task must belong to a parent task; use Create Task for a standalone top-level task. Each call creates a new subtask, so it is not idempotent.', idempotent: false },
+  usageHints: { description: 'Create a child task nested under an existing parent task in a ClickUp list, with optional status, priority, assignees, dates, time estimate, and custom fields. Pick this when the new task must belong to a parent task; use Create Task for a standalone top-level task. Each call creates a new subtask, so it is not idempotent.', idempotent: false },
   displayName: 'Create Subtask',
   propertyGroups: [
     {

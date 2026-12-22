@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -17,7 +17,7 @@ import {
 } from '../common';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof granolaAuth>,
+  CredentialValueForAuthProperty<typeof granolaAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -49,7 +49,7 @@ export const updatedNoteTrigger = createTrigger({
   displayName: 'Updated Note',
   description:
     'Triggers when an existing meeting note is updated in Granola (e.g. summary edited, attendees changed).',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an already-existing Granola meeting note is modified (for example its summary is edited or attendees change), emitting the updated note. Detected by polling for notes whose updated time differs from their creation time, so brand-new notes do not fire this; use New Note for those.',
   },

@@ -14,7 +14,7 @@ export const getCategoryAction = createAction({
   displayName: 'Get Category',
   description: 'Returns a Discourse category by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Get one Discourse category by numeric category ID: name, slug, colors, description, parent and counts. Read-only.',
     idempotent: true,
   },

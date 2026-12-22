@@ -9,7 +9,7 @@ export const clickupDeleteChecklistItem = createAction({
   classification: 'DESTRUCTIVE',
   description: 'Delete a single item from a ClickUp checklist',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete one item from a ClickUp checklist, identified by its checklist ID and checklist item ID. To remove the whole checklist at once, use Delete Checklist instead. Each call targets a specific item ID that no longer exists after deletion, so it is not idempotent on retry.',
     idempotent: false,

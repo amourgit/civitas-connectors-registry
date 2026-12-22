@@ -15,7 +15,7 @@ export const xeroSendInvoiceEmail = createAction({
   displayName: 'Send Sales Invoice by Email',
   description: 'Emails a sales invoice to its contact from Xero.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Email an existing sales invoice to its contact via Xero, using the contact email and branding already on the invoice. Pick this to deliver an invoice that is created and ready to send. Not idempotent: each call sends the email again; the invoice must already exist and be in a sendable state.',
     idempotent: false,

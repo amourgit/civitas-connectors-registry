@@ -13,7 +13,7 @@ export const outlookCalendarDeleteEventAttachmentAction = createAction({
   description: 'Permanently removes an attachment from an event.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently removes one attachment from an event; it cannot be recovered. Deleting an attachment that is already gone also succeeds. The attachment ID comes from List Event Attachments or Add Event Attachment.',
     idempotent: false,

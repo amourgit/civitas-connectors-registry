@@ -10,7 +10,7 @@ export const setPublicAccess = createAction({
   classification: 'WRITE',
   description: 'Let anyone with the link open a file or folder.',
   audience: 'human',
-  aiMetadata: { description: 'Makes a Drive file or folder accessible to anyone with the link at the chosen role (reader, commenter, or writer) and returns its shareable view/download URL. Use to publish a resource publicly. Requires the file/folder ID. Not idempotent: each call adds a new anyone-with-link permission.', idempotent: false },
+  usageHints: { description: 'Makes a Drive file or folder accessible to anyone with the link at the chosen role (reader, commenter, or writer) and returns its shareable view/download URL. Use to publish a resource publicly. Requires the file/folder ID. Not idempotent: each call adds a new anyone-with-link permission.', idempotent: false },
   displayName: 'Set Public Access',
   props: {
     fileId: Property.ShortText({

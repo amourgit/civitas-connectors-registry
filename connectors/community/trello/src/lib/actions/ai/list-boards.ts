@@ -18,7 +18,7 @@ export const listBoards = createAction({
   description: 'List the Trello boards you can access.',
   audience: 'ai',
   outputSchema: listBoardsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Trello boards the connected user can access, returning each board id and name. This is the top-level resolver: start here to get a board_id, then use List Lists / List Board Labels / List Board Members to drill down. Defaults to the connected user (member "me"). Read-only and idempotent.',
     idempotent: true,

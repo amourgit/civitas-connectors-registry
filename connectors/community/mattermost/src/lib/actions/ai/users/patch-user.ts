@@ -13,7 +13,7 @@ export const patchUserAction = createAction({
   description: 'Updates fields of a user\'s profile.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the profile fields given (email, username, names, nickname, position, locale) and leaves the rest. Updating another user needs permission to edit other users. For roles use Update User Roles, for the picture Set User Image.',
     idempotent: true,

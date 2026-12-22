@@ -15,7 +15,7 @@ export const outlookCalendarListEventAttachmentsAction = createAction({
   description: 'Lists the attachments of an event.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the attachments of one event with their ID, name, content type, size and inline flag, without the file content. Use it to find the attachment ID that Get Event Attachment and Delete Event Attachment take; Get Event Attachment returns the content.',
     idempotent: true,

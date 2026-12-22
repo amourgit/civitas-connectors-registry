@@ -1,5 +1,5 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 import { KLENTY_API_BASE, KLENTY_DOCS_API_BASE } from './common/constants';
 
@@ -21,7 +21,7 @@ async function validateHost(
   return response.status >= 200 && response.status < 300;
 }
 
-export const klentyAuth = PieceAuth.CustomAuth({
+export const klentyAuth = ConnectorAuth.CustomAuth({
   required: true,
   description: `
 **Generating Klenty API Key**
@@ -39,7 +39,7 @@ To access the Klenty REST APIs, you need to authenticate your requests using the
         'The Klenty username or email used in the API URL path (for example: you@company.com).',
       required: true,
     }),
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Your Klenty API key.',
       required: true,

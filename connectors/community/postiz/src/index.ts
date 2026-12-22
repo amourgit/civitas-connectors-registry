@@ -1,6 +1,6 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createPost } from './lib/actions/create-post';
 import { listPosts } from './lib/actions/list-posts';
 import { deletePost } from './lib/actions/delete-post';
@@ -12,13 +12,12 @@ import { uploadFileFromUrl } from './lib/actions/upload-file-from-url';
 import { newPost } from './lib/triggers/new-post';
 import { postizAuth } from './lib/common/auth';
 
-export const postiz = createPiece({
+export const postiz = createConnector({
   displayName: 'Postiz',
   description:
     'Open-source social media scheduling tool supporting 30+ platforms',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/postiz.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   auth: postizAuth,
   authors: ['bst1n', 'onyedikachi-david'],
   actions: [

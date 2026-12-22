@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 export const googleAdsScopes = [
   'https://www.googleapis.com/auth/adwords',
@@ -18,7 +18,7 @@ Connect with an OAuth client from **your own** Google Cloud project:
 **Login Customer ID (Manager Account)**: fill it only when you reach the accounts through a **manager (MCC) account**: the manager's 10-digit ID. Leave it empty when you connect directly as the advertiser.
 `.trim();
 
-export const googleAdsAuth = PieceAuth.OAuth2({
+export const googleAdsAuth = ConnectorAuth.OAuth2({
   description: connectionInstructions,
   authUrl: 'https://accounts.google.com/o/oauth2/auth',
   tokenUrl: 'https://oauth2.googleapis.com/token',

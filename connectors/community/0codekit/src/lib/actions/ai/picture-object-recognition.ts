@@ -11,7 +11,7 @@ export const pictureObjectRecognitionAction = createAction({
     displayName: 'Picture Object Recognition',
     description: 'List the objects and things that appear in an image.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Look at an image reachable by a public URL and return a list of short labels describing the objects, scenes and concepts it shows (for example `dog`, `beach`, `sunset`). The image must be a publicly accessible link; files from earlier steps are not accepted by this endpoint. Nothing is stored; safe to retry, though labels can vary slightly between calls.',
         idempotent: true,

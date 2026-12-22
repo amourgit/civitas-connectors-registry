@@ -67,17 +67,17 @@ function fingerprint({ propsValue }: { propsValue: Record<string, unknown> }): s
 
 async function keepStateOnRepublish({
   store,
-  isRepublish,
+  isResubscribe,
   propsValue,
 }: {
   store: Store;
-  isRepublish: boolean | undefined;
+  isResubscribe: boolean | undefined;
   propsValue: Record<string, unknown>;
 }): Promise<boolean> {
   const current = fingerprint({ propsValue });
   const previous = await store.get<unknown>(INPUTS_FINGERPRINT_KEY);
   await store.put(INPUTS_FINGERPRINT_KEY, current);
-  const keep = isRepublish === true && (previous === null || previous === undefined || previous === current);
+  const keep = isResubscribe === true && (previous === null || previous === undefined || previous === current);
   if (!keep) await store.delete(LAST_POLL_KEY);
   return keep;
 }

@@ -13,7 +13,7 @@ export const pineconeStartImportAction = createAction({
 	description: 'Starts a bulk import of records from object storage into an index.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Starts an asynchronous import of Parquet (vectors indexes) or JSONL (documents indexes) files from an S3, GCS or Azure storage URI into a serverless index, and returns the import ID. Poll it with Get Import. The URI scheme must match the index cloud: s3:// for aws, gs:// for gcp, https:// (Azure Blob) for azure. The import cannot target an existing namespace. Private buckets need a storage integration ID.',
 		idempotent: false,

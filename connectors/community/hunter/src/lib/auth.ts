@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { HunterApiError, apiKeyOf, hunterApi } from './common/client';
 
-export const hunterAuth = PieceAuth.SecretText({
+export const hunterAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: 'Copy your API key from the [Hunter API page](https://hunter.io/api-keys) (Dashboard > API).',

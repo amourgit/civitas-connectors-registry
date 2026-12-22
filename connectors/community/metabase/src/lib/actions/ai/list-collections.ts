@@ -13,7 +13,7 @@ export const listCollectionsAction = createAction({
   description: 'List collections.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the collections (folders) the connection can see, with their ids and locations. Use Get Collection Tree for the nested hierarchy, or List Collection Items for what is inside one.',
     idempotent: true,

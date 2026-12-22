@@ -12,7 +12,7 @@ export const newReplyTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Reply',
   description: 'Triggers when someone replies to a post (comments and answers).',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per new reply (comment or answer) on a post, checked on a schedule, oldest first, optionally only in the given spaces. Each check looks at the 25 most recently active posts and their 20 newest direct replies. Replied To Post ID holds the parent post.',
   },
@@ -31,7 +31,7 @@ export const newReplyTrigger = createTrigger({
   sampleData: SAMPLE_REPLY,
   outputSchema: bettermodeSchemas.post,
   async onEnable(context) {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       const existing = await context.store.get<Checkpoint>(bettermodePolling.CHECKPOINT_KEY);
       if (existing !== null && existing !== undefined) {
         return;

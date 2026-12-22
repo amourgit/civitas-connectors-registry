@@ -10,7 +10,7 @@ export const transactionCreatedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Transaction Created',
   description: 'Triggers when a transactional email is created for a known or unknown contact.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a transactional email is created (queued) for a known or unknown contact, before it is sent. Retried deliveries with the same event ID are ignored. Represents a newly initiated transactional message.',
   },
   type: TriggerStrategy.WEBHOOK,

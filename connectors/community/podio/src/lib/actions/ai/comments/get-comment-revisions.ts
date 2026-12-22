@@ -13,7 +13,7 @@ export const getCommentRevisionsAction = createAction({
   description: 'Lists every revision of a comment, oldest first.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all revisions of one Podio comment, oldest first and including the current one, to see how it was edited. The comment id comes from List Comments or Create Comment.',
     idempotent: true,

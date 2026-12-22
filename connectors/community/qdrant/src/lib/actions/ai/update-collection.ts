@@ -13,7 +13,7 @@ export const updateCollectionAction = createAction({
 	description: 'Updates the parameters of a collection.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Change parameters of an existing collection: optimizer, HNSW, quantization, replication or per-vector settings. Only the keys you send change, and vector sizes and distances can't be changed. Repeating the same update is safe.",
 		idempotent: true,

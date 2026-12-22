@@ -17,7 +17,7 @@ export const amazonBedrockListFoundationModels = createAction({
   description: 'Lists the foundation models offered in the connected AWS region.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Amazon Bedrock foundation models offered in the connection\'s region, optionally filtered by provider, output modality, inference type or customization type. Returns each model\'s modelId, which Converse, Invoke Model, Count Tokens, Get Foundation Model and Get Foundation Model Availability take; a model listed here may still need access granted, which Get Foundation Model Availability reports. Models that only run through a cross-region inference profile are listed with inference type INFERENCE_PROFILE; call them with an id from List Inference Profiles.',
     idempotent: true,

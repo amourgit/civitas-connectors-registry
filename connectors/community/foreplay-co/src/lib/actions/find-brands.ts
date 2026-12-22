@@ -12,7 +12,7 @@ const findBrands = createAction({
   displayName: 'Find Brands',
   description: 'Search for brands by name. Costs 1 Foreplay credit per search.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Search Foreplay brands by name and return raw brand objects with their IDs and Facebook page IDs. Costs 1 credit per call.',
     idempotent: true,
   },

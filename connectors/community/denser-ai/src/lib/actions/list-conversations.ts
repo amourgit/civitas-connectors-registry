@@ -55,7 +55,7 @@ export const listConversations = createAction({
     'Lists conversations of your Denser.ai chatbot, with filters and cursor pagination. Does not use query quota.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists conversations of the connected Denser.ai chatbot, newest first by default, filtered by user ID, status, client type, creation date range (at most 90 days) or title text. Returns conversations with id, title, status, user ID and last message, plus next_cursor and has_more; pass next_cursor as cursor to get the next page. Use it to find a conversation id to continue with Ask Chatbot. Read-only and does not use query quota.',
     idempotent: true,

@@ -5,10 +5,10 @@ import {
   HttpMessageBody,
   QueryParams,
 } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { wufooAuth } from '../auth';
 
-export type WufooAuthProps = AppConnectionValueForAuthProperty<typeof wufooAuth>;
+export type WufooAuthProps = CredentialValueForAuthProperty<typeof wufooAuth>;
 
 export type WufooApiCallParams = {
   method: HttpMethod;

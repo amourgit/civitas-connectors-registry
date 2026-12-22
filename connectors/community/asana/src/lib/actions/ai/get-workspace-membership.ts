@@ -11,7 +11,7 @@ export const asanaGetWorkspaceMembershipAction = createAction({
   displayName: 'Get Workspace Membership',
   description: 'Get one Asana workspace membership.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one workspace membership: the user, the workspace and the is_active, is_admin, is_guest and is_view_only flags. Use List Workspace Memberships to find membership gids or to look up a user\'s membership directly. Read-only and safe to retry.',
     idempotent: true,

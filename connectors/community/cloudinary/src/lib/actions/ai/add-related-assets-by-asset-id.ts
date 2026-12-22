@@ -13,7 +13,7 @@ export const cloudinaryAddRelatedAssetsByAssetId = createAction({
   description: 'Links up to 10 assets to a source asset, all identified by asset ID.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates two-way relations between a source asset and up to 10 other assets, all identified by their immutable asset_id. Use Add Related Assets when you have public IDs. Returns success and failed lists.',
     idempotent: true,

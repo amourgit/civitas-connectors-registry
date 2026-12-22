@@ -12,7 +12,7 @@ export const searchRecordsSosl = createAction({
 	displayName: 'Search Records (SOSL)',
 	description: 'Full-text search for a term across objects.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Full-text searches a word or phrase across all searchable fields of one or more objects (e.g. find "Acme" in Accounts, Contacts and Leads) and returns matches tagged with their object type. Use it when you only know a name, email or phrase and not which object or field holds it; for exact field filters use Run SOQL Query. The term needs at least 2 characters and results are capped by Limit (default 50, max 200). Read-only; safe to retry.',
 		idempotent: true,

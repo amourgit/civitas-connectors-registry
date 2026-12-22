@@ -1,18 +1,18 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { getDatadogConfiguration } from './helpers';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { v1 } from '@datadog/datadog-api-client';
 
-export const datadogAuth = PieceAuth.CustomAuth({
+export const datadogAuth = ConnectorAuth.CustomAuth({
   description:
     'Datadog authentication requires an API key and a site (by default, US1).',
   required: true,
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'Datadog API key',
       required: true,
     }),
-    appKey: PieceAuth.SecretText({
+    appKey: ConnectorAuth.SecretText({
       displayName: 'Datadog App key (required for some endpoints)',
       required: false,
     }),
@@ -41,7 +41,7 @@ export const datadogAuth = PieceAuth.CustomAuth({
     try {
       const apiInstance = new v1.AuthenticationApi(
         getDatadogConfiguration({
-          type: AppConnectionType.CUSTOM_AUTH,
+          type: CredentialType.CUSTOM_AUTH,
           props: auth,
         })
       );

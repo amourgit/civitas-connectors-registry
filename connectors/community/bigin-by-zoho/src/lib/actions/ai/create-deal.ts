@@ -14,7 +14,7 @@ export const biginCreateDealAi = createAction({
   description: 'Create a new deal in Bigin.',
   audience: 'ai',
   outputSchema: biginOutputSchemas.aiCreateResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new deal (Pipelines record) in Bigin. Deal Name, Sub-Pipeline, Stage and Closing Date are required; get valid Pipeline ID, Sub-Pipeline and Stage values from List Pipelines (Agent). Not idempotent: each call creates a new deal. Returns the new id and the saved record.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const mailjetGetMessageHistoryAction = createAction({
 	description: 'Gets the event history of one sent message.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the events of a sent message (sent, opened, clicked, bounced, ...) with their times.',
 		idempotent: true,

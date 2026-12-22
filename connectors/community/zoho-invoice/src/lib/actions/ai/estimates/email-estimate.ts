@@ -14,7 +14,7 @@ export const emailEstimateAction = createAction({
 	description: 'Emails an estimate to the customer.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a real email with the estimate to the given recipients and marks it as sent. Use Get Estimate Email Content to preview the default subject and body, Mark Estimate as Sent to change the status without emailing, and Email Multiple Estimates for several at once. Not idempotent: each call sends another email.',
 		idempotent: false,

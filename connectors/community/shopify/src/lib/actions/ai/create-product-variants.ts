@@ -17,7 +17,7 @@ export const shopifyAiCreateProductVariants = createAction({
   displayName: 'Create Product Variants',
   description: 'Add one or more variants to a product.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds variants to an existing product in one call. Each variant needs a value for every product option (for example "Color=Red, Size=Large"); new values are added to the options automatically. Optionally stock each new variant at one location. With strategy REMOVE_STANDALONE_VARIANT the placeholder "Default Title" variant is removed. All-or-nothing: if one variant is invalid none is created. Each call creates new variants, so retries create duplicates or fail on existing option combinations.',
     idempotent: false,

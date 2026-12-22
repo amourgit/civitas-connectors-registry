@@ -12,7 +12,7 @@ export const lettaGetRun = createAction({
   classification: 'READ',
   audience: 'ai',
   outputSchema: lettaSchemas.run,
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves a Letta run by ID: status (created, running, completed, failed, cancelled), stop reason and timing. Use to check how a run that Send Message started ended (find run_id on its messages). Read-only.',
     idempotent: true,

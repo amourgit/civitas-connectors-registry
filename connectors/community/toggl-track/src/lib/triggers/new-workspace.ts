@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -14,7 +14,7 @@ import { togglModels } from '../common/models';
 import { togglOutputSchemas } from '../output-schemas';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof togglTrackAuth>,
+  CredentialValueForAuthProperty<typeof togglTrackAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -42,7 +42,7 @@ export const newWorkspace = createTrigger({
   classification: 'READ',
   displayName: 'New or Updated Workspace',
   description: 'Fires when a workspace is created or its settings change.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a workspace is created or modified, delivering the workspace record (API token removed). Polls Toggl. Classic only.',
   },

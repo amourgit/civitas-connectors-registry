@@ -10,7 +10,7 @@ export const createExtraction = createAction({
   description: 'Creates an extraction template (fields to extract, language, options) and returns its ID.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates an Extracta.ai extraction: a reusable template that says which fields to pull out of documents. Returns extractionId; then call Upload File with it to process documents and Get Extraction Results to read the data. fields is a JSON array; each item is {"key","description","type","example"} with type "string" (default; "example" is required for string fields), "object" (needs "properties": [fields]) or "array" (needs "items": {"type":"string","example"} (example required) or {"type":"object","properties":[fields]}). Keys must be unique at each level. Option flags are "yes"/"no" and default to the vendor default (off). Not idempotent: every call creates a new extraction; there is no list endpoint, so keep the returned ID.',
     idempotent: false,
   },

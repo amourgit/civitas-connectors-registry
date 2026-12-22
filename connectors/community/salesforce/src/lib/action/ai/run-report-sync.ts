@@ -13,7 +13,7 @@ export const runReportSync = createAction({
 	displayName: 'Run Report Sync',
 	description: 'Run a report now and return its rows.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs a Salesforce report by id and waits for the result, returning flat rows keyed by column label (grouping columns included), optionally with filters that override the saved ones for this run. Synchronous runs return at most 2,000 detail rows; for bigger reports use Run Report Async then Get Report Instance. Read-only; safe to retry.',
 		idempotent: true,

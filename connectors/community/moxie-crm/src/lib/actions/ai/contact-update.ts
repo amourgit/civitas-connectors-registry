@@ -13,7 +13,7 @@ export const moxieContactUpdateAction = createAction({
   displayName: 'Update Contact',
   description: 'Updates fields on an existing Moxie contact.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing Moxie contact by id: only the fields you pass change, Clear Fields blanks text fields, and Client ID moves the contact to another client. Use after finding the contact id with Search Contacts. Idempotent: repeating the same update leaves the contact unchanged.',
     idempotent: true,

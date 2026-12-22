@@ -12,7 +12,7 @@ export const createStockItemAction = createAction({
   displayName: 'Create Stock Item',
   description: 'Creates a new stock item in Sage Accounting.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new stock item in Sage Accounting, for use as a line item on invoices and quotes with quantity tracking. Each call creates a new stock item, so retries duplicate.',
     idempotent: false,

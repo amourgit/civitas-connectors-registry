@@ -13,7 +13,7 @@ export const createRecordsBatch = createAction({
 	displayName: 'Create Records Batch',
 	description: 'Create up to 200 records of one object in one call.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates up to 200 records of one Salesforce object in a single call and returns a per-record result (id or error) in input order. Use it instead of repeated Create Record calls; to create parents with nested children use Create Record Tree, and to avoid duplicates on an external id use Upsert Records Batch. With All or None on, one failure rolls back the whole batch. Not idempotent: every call creates new records.',
 		idempotent: false,

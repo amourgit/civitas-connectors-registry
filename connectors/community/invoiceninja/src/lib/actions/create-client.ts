@@ -11,7 +11,7 @@ export const createClient = createAction({
   displayName: 'Create Client',
   description: 'Creates a new client with a primary contact in Invoice Ninja.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates an Invoice Ninja client with one primary contact. Requires business name, contact email, address line 1 and city; contact names, phone, VAT number, notes, address line 2, state and postcode are optional. Returns {data: client} with the new client id at data.id. Not idempotent: each call creates a new client even if one with the same email exists, so use Find Clients first.',
     idempotent: false,
   },

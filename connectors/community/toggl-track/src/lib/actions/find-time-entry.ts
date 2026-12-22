@@ -17,7 +17,7 @@ export const findTimeEntry = createAction({
   displayName: 'Find Time Entry',
   description: 'Find your time entries by description and date.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the current user\'s time entries, optionally bounded by dates and filtered by description text. Agents: use Time Summary (Agent) for totals. On Toggl 2.0 the last 9 days are searched when no dates are given. Read-only.',
     idempotent: true,

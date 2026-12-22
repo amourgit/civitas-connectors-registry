@@ -2,7 +2,7 @@ import dayjs from 'dayjs';
 
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import {
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	TriggerStrategy,
 	createTrigger,
 } from '@civitas/connector-sdk';
@@ -12,7 +12,7 @@ import { workdayApi } from '../common/api';
 import { workdayUtils } from '../common/utils';
 
 const polling: Polling<
-	AppConnectionValueForAuthProperty<typeof workdayAuth>,
+	CredentialValueForAuthProperty<typeof workdayAuth>,
 	Record<string, never>
 > = {
 	strategy: DedupeStrategy.TIMEBASED,
@@ -41,7 +41,7 @@ export const expenseReportSubmittedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Expense Report Submitted',
 	description: 'Triggers when an expense report is submitted in Workday.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when an expense report is submitted in Workday, detected by polling Expense Report Event business process transactions by their initiation time. Represents an expense submission event. Use to start expense review or reimbursement automation.',
 	},

@@ -13,7 +13,7 @@ export const updatePipeline = createAction({
   displayName: 'Update Pipeline',
   description: 'Renames a pipeline or changes its type, description or status. Stages are not changed.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Update a NinjaPipe pipeline by ID: name, type, description or status. Only filled fields change; stages stay as they are. Re-running with the same input gives the same result.',
     idempotent: true,
   },

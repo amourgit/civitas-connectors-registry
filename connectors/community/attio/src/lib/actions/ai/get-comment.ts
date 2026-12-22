@@ -12,7 +12,7 @@ export const attioGetCommentAction = createAction({
 	description: 'Gets a comment by its ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one comment by ID, with its thread, author and the record or entry it is on.',
 		idempotent: true,
 	},

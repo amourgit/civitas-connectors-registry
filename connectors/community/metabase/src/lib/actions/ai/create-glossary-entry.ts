@@ -11,7 +11,7 @@ export const createGlossaryEntryAction = createAction({
   description: 'Add a term to the business glossary.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a term and its definition to the business glossary. Each call creates a new entry.',
     idempotent: false,

@@ -42,7 +42,7 @@ export const newEmail = createTrigger({
   displayName: 'New Email',
   description: 'Starts the flow when a new email arrives in a folder.',
   outputSchema: newEmailTriggerOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new email arrives in the selected IMAP mailbox folder. Polls the folder on an interval and emits one event per newly received message, including its parsed content and any attachments. Represents an inbound email landing in that mailbox.',
   },
   props,
@@ -64,7 +64,7 @@ export const newEmail = createTrigger({
   },
 
   async onEnable(context) {
-    if (context.isRepublish && !isNil(await context.store.get(LAST_POLL_KEY))) {
+    if (context.isResubscribe && !isNil(await context.store.get(LAST_POLL_KEY))) {
       return;
     }
     await context.store.put(LAST_POLL_KEY, Date.now());

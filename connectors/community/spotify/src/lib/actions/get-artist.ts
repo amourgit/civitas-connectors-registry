@@ -9,7 +9,7 @@ export default createAction({
   displayName: 'Get Artist',
   description: 'Gets an artist by ID, URI or link',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Fetches one Spotify artist (name, genres, images, link) by its ID, spotify:artist: URI or open.spotify.com link. For their releases use Get Artist Albums. Read-only and repeatable.",
     idempotent: true,
   },

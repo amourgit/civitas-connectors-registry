@@ -14,7 +14,7 @@ export const zohoDeskListDepartmentTeamsAction = createAction({
 	description: 'Lists the teams in a department.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the teams in one department; a team `id` feeds Get Team and List Team Members.',
 		idempotent: true,

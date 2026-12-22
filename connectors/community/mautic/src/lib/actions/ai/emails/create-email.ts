@@ -13,7 +13,7 @@ export const mauticCreateEmailAction = createAction({
 	description: 'Creates a Mautic email.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an email. Name and Subject are required; set Email Type to "list" with Segment Ids for a segment email. Mautic sends it from campaigns, or as a segment email from the Mautic app.',
 		idempotent: false,

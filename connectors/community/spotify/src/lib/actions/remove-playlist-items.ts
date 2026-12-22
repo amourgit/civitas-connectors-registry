@@ -9,7 +9,7 @@ export default createAction({
   displayName: 'Remove Items from Playlist',
   description: 'Removes tracks or episodes from the playlist',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Removes every occurrence of the given tracks or episodes (Spotify URIs or open.spotify.com links) from a playlist. Lists over 100 items are sent in batches of 100. Pass the playlist's snapshot id to remove only from that version. Idempotent in effect: removing items already absent leaves the same playlist contents.",
     idempotent: true,
   },

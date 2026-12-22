@@ -10,7 +10,7 @@ export const updateRecordAction = createAction({
   displayName: 'Update Record',
   description: 'Updates an existing record. Fails if the record does not exist.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing record of a chosen Dynamics 365 / Dataverse entity type by its record ID. Fails with 404 instead of creating a record when the ID does not exist. Idempotent for the same values.',
     idempotent: true,

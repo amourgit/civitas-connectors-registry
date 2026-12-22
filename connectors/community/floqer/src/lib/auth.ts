@@ -1,9 +1,9 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { floqerApi } from './common/client';
 import { FloqerUser } from './common/types';
 
-export const floqerAuth = PieceAuth.SecretText({
+export const floqerAuth = ConnectorAuth.SecretText({
     displayName: 'API Key',
     description:
         'Your Floqer API key. It starts with `floq_`. Create one from your workspace settings in [Floqer](https://app.floqer.com).',

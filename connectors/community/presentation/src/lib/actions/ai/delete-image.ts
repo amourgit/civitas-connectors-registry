@@ -12,7 +12,7 @@ export const deleteImage = createAction({
   description: 'Permanently delete an uploaded image.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes an uploaded image by id; this cannot be undone. Get the id from presentation_list_images or presentation_upload_image.',
     idempotent: true,

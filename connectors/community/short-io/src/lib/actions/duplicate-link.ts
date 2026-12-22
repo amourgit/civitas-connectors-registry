@@ -13,7 +13,7 @@ export const duplicateLinkAction = createAction({
   description: 'Create a copy of a short link with the same destination and settings.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new short link on the same domain that copies an existing link (destination URL, title, tags, UTM and redirect settings), optionally with a custom slug. Use to make a variant of a link, e.g. one per campaign channel, without re-entering its settings. Returns the new link and duplicatedFrom. Without a slug every call creates another copy; a repeat call with the same slug returns the existing copy.',
     idempotent: false,

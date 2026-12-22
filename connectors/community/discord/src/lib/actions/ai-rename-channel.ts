@@ -14,7 +14,7 @@ export const discordRenameChannelAi = createAction({
   displayName: 'Rename Channel',
   description: 'Change the name of an existing channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames a channel by channel ID (PATCH /channels/{channel_id} with the name field only). Idempotent: setting the same name repeatedly yields the same result. Requires the bot to have Manage Channels permission.',
     idempotent: true,

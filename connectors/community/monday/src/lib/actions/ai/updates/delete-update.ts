@@ -11,7 +11,7 @@ export const deleteUpdateAction = createAction({
   displayName: 'Delete Update',
   description: 'Permanently deletes an update or reply.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently delete a monday.com update or reply by its ID. Irreversible; prefer Edit Update to correct text. A retry after success fails because the update no longer exists.',
     idempotent: false,

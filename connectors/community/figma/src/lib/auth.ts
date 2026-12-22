@@ -1,6 +1,6 @@
-import { OAuth2AuthorizationMethod, PieceAuth } from '@civitas/connector-sdk';
+import { OAuth2AuthorizationMethod, ConnectorAuth } from '@civitas/connector-sdk';
 
-export const figmaAuth = PieceAuth.OAuth2({
+export const figmaAuth = ConnectorAuth.OAuth2({
   description: 'Connect your Figma account. Connections made before version 0.7.0 must be reconnected to use versions, library, current user and trigger steps.',
   authUrl: 'https://www.figma.com/oauth',
   tokenUrl: 'https://api.figma.com/v1/oauth/token',

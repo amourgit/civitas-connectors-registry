@@ -10,7 +10,7 @@ export const driveUntrashFile = createAction({
   displayName: 'Restore File from Trash',
   description: 'Restore a trashed Drive file by ID back to its original location.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Restores a trashed file by ID back to its original location. Use to undo a `drive_trash_file`; to permanently purge instead use `drive_empty_trash` or `drive_delete_file`. Safe to retry — re-restoring an active file is a no-op.',
     idempotent: true,

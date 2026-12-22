@@ -13,7 +13,7 @@ export const askGenieAction = createAction({
   description:
     'Asks a Genie space a question in plain language and returns the answer and query results.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Ask a Databricks AI/BI Genie space a natural-language question about its data; returns Genie's text answer, the SQL it generated and the result rows. Pass the returned conversation ID to ask a follow-up in the same conversation. Use Run SQL Query instead when you already know the SQL. Each call adds a message to the conversation.",
     idempotent: false,

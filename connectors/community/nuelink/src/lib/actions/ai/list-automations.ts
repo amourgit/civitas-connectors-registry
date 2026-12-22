@@ -13,7 +13,7 @@ export const aiListAutomations = createAction({
   displayName: 'List Feed Automations',
   description: 'Lists a brand\'s RSS and feed automations.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the brand\'s feed automations (id, name, collectionId, status, feed type, feedUrl, runCount, lastRun as a Unix timestamp, title/caption templates). Use it to find an automationId for nuelink_update_automation_status. status may read INACTIVE for a paused automation. One page per call with hasMore. Read-only.',
     idempotent: true,

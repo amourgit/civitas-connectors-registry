@@ -12,7 +12,7 @@ export const listAccountsAiAction = createAction({
 	description: 'Lists accounts, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists chart-of-accounts entries one page at a time, with an optional QuickBooks query filter (e.g. "AccountType = \'Bank\'" or "Name LIKE \'Office%\'") and sort. Inactive accounts are left out unless the filter asks for them (e.g. "Active = false"). Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

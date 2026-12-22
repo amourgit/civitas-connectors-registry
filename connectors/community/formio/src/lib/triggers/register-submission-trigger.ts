@@ -48,7 +48,7 @@ export function registerSubmissionTrigger({
     classification: 'READ',
     displayName,
     description,
-    aiMetadata: { description: aiDescription },
+    usageHints: { description: aiDescription },
     props: { formPath: formioProps.formPath },
     type: TriggerStrategy.WEBHOOK,
     outputSchema: submissionTriggerOutputSchema,

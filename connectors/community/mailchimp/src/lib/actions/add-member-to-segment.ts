@@ -12,7 +12,7 @@ export const addMemberToSegment = createAction({
   displayName: 'Add Member to Static Segment',
   description: 'Add an existing audience member to a static segment or tag.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Adds an existing member (list_id + email) to a static segment or tag by its numeric segment_id (from List Segments or Resolve Segment). The member must already be in the audience; saved (condition-based) segments cannot be edited this way. Idempotent: adding a member who is already in the segment succeeds and changes nothing.',
     idempotent: true,
   },

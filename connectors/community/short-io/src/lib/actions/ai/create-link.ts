@@ -15,7 +15,7 @@ export const createLinkAiAction = createAction({
   description: 'Create a short link on a domain given by hostname or ID.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a short link on a Short.io domain for a long URL, optionally with a custom slug, title, tags, UTM parameters, expiry date or scheduled deletion. Not idempotent: a repeat call with no slug creates another link; with the same slug it fails unless the URL matches.',
     idempotent: false,

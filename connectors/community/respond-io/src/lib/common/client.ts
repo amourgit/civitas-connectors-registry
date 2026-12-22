@@ -5,14 +5,14 @@ import {
   HttpMessageBody,
   AuthenticationType
 } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { respondIoAuth } from './auth';
 
 export type RespondIoApiCallParams = {
   method: HttpMethod;
   url: string;
   body?: unknown;
-  auth: AppConnectionValueForAuthProperty<typeof respondIoAuth>;
+  auth: CredentialValueForAuthProperty<typeof respondIoAuth>;
 };
 
 export async function respondIoApiCall<T extends HttpMessageBody>({

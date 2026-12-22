@@ -11,7 +11,7 @@ export const bexioListContacts = createAction({
   displayName: 'List Contacts',
   description: 'List contacts (companies and persons) in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists contacts (companies and persons) in Bexio; pass order_by=id_desc for newest first. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists contacts (companies and persons) in Bexio; pass order_by=id_desc for newest first. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.contactListOutputSchema,
   props: {
     ...bexioAi.listProps({ orderByHint: 'Sort field with optional _asc/_desc suffix, e.g. id_desc or updated_at_desc.' }),
@@ -29,7 +29,7 @@ export const bexioSearchContacts = createAction({
   displayName: 'Search Contacts',
   description: 'Search contacts in Bexio by field criteria.',
   audience: 'ai',
-  aiMetadata: { description: 'Finds contacts matching one or two field criteria (operators like, =, >, in, is_null, ...). Use this to resolve an ID by name or number. Read-only.', idempotent: true },
+  usageHints: { description: 'Finds contacts matching one or two field criteria (operators like, =, >, in, is_null, ...). Use this to resolve an ID by name or number. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.contactListOutputSchema,
   props: {
     ...bexioAi.searchProps({ fieldsHint: 'id, name_1, name_2, nr, address, mail, mail_second, postcode, city, country_id, contact_group_ids, contact_type_id (1 company, 2 person), updated_at, user_id, phone_fixed, phone_mobile, fax' }),
@@ -47,7 +47,7 @@ export const bexioGetContact = createAction({
   displayName: 'Get Contact',
   description: 'Get a single contact by ID.',
   audience: 'ai',
-  aiMetadata: { description: 'Fetches one contact by its numeric ID with all fields. Read-only.', idempotent: true },
+  usageHints: { description: 'Fetches one contact by its numeric ID with all fields. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.contactOutputSchema,
   props: {
     contact_id: bexioAi.idProp({ displayName: 'Contact ID', description: 'Numeric contact ID. Find it with bexio_search_contacts or bexio_list_contacts.', required: true }),
@@ -64,7 +64,7 @@ export const bexioCreateContact = createAction({
   displayName: 'Create Contact',
   description: 'Create a company or person contact.',
   audience: 'ai',
-  aiMetadata: { description: 'Creates a company (contact type 1) or person (contact type 2) contact. Needs the responsible user_id and owner_id from bexio_get_current_user. Search first with bexio_search_contacts to avoid duplicates; each call creates a new contact.', idempotent: false },
+  usageHints: { description: 'Creates a company (contact type 1) or person (contact type 2) contact. Needs the responsible user_id and owner_id from bexio_get_current_user. Search first with bexio_search_contacts to avoid duplicates; each call creates a new contact.', idempotent: false },
   outputSchema: bexioOutputSchemas.contactOutputSchema,
   props: {
     nr: Property.ShortText({ displayName: 'Number', description: 'Contact number, digits only (e.g. 1042). Leave empty to have Bexio assign the next number automatically.', required: false }),
@@ -108,7 +108,7 @@ export const bexioUpdateContact = createAction({
   displayName: 'Update Contact',
   description: 'Update fields on an existing contact.',
   audience: 'ai',
-  aiMetadata: { description: 'Changes only the given fields on an existing contact (company or person); omitted fields keep their value. To empty a field, name it in clear_fields. nr must be numeric and cannot be cleared; automatic numbering only applies when nr is left empty on create. Required fields Bexio needs on edit are read from the current contact. Safe to retry.', idempotent: true },
+  usageHints: { description: 'Changes only the given fields on an existing contact (company or person); omitted fields keep their value. To empty a field, name it in clear_fields. nr must be numeric and cannot be cleared; automatic numbering only applies when nr is left empty on create. Required fields Bexio needs on edit are read from the current contact. Safe to retry.', idempotent: true },
   outputSchema: bexioOutputSchemas.contactOutputSchema,
   props: {
     contact_id: bexioAi.idProp({ displayName: 'Contact ID', description: 'Numeric contact ID. Find it with bexio_search_contacts or bexio_list_contacts.', required: true }),
@@ -155,7 +155,7 @@ export const bexioDeleteContact = createAction({
   displayName: 'Delete Contact',
   description: 'Delete a contact (soft delete).',
   audience: 'ai',
-  aiMetadata: { description: 'Marks a contact as deleted in Bexio. It disappears from lists and searches; bexio_restore_contact brings it back. A second call on the same contact fails.', idempotent: false },
+  usageHints: { description: 'Marks a contact as deleted in Bexio. It disappears from lists and searches; bexio_restore_contact brings it back. A second call on the same contact fails.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     contact_id: bexioAi.idProp({ displayName: 'Contact ID', description: 'Numeric contact ID. Find it with bexio_search_contacts or bexio_list_contacts.', required: true }),
@@ -172,7 +172,7 @@ export const bexioRestoreContact = createAction({
   displayName: 'Restore Contact',
   description: 'Restore a deleted contact.',
   audience: 'ai',
-  aiMetadata: { description: 'Restores a contact previously deleted with bexio_delete_contact.', idempotent: false },
+  usageHints: { description: 'Restores a contact previously deleted with bexio_delete_contact.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     contact_id: bexioAi.idProp({ displayName: 'Contact ID', description: 'Numeric contact ID. Find it with bexio_search_contacts or bexio_list_contacts.', required: true }),
@@ -189,7 +189,7 @@ export const bexioListContactGroups = createAction({
   displayName: 'List Contact Groups',
   description: 'List contact groups in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists contact groups in Bexio; pass order_by=id_desc for newest first. Use the IDs in contact_group_ids on contacts. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists contact groups in Bexio; pass order_by=id_desc for newest first. Use the IDs in contact_group_ids on contacts. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.contactGroupListOutputSchema,
   props: {
     ...bexioAi.listProps({ orderByHint: 'Sort field with optional _asc/_desc suffix, e.g. id_desc or updated_at_desc.' }),
@@ -206,7 +206,7 @@ export const bexioListContactSectors = createAction({
   displayName: 'List Contact Sectors',
   description: 'List contact sectors (branches) in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists contact sectors (branches) in Bexio; pass order_by=id_desc for newest first. Use the IDs in contact_branch_ids on contacts. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists contact sectors (branches) in Bexio; pass order_by=id_desc for newest first. Use the IDs in contact_branch_ids on contacts. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.namedListOutputSchema,
   props: {
     ...bexioAi.listProps({ orderByHint: 'Sort field with optional _asc/_desc suffix, e.g. id_desc or updated_at_desc.' }),
@@ -223,7 +223,7 @@ export const bexioListSalutations = createAction({
   displayName: 'List Salutations',
   description: 'List salutations in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists salutations in Bexio. Use the IDs as salutation_id on persons. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists salutations in Bexio. Use the IDs as salutation_id on persons. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.namedListOutputSchema,
   props: {
     ...bexioAi.listProps({}),
@@ -240,7 +240,7 @@ export const bexioListTitles = createAction({
   displayName: 'List Titles',
   description: 'List titles in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists titles in Bexio; pass order_by=id_desc for newest first. Use the IDs as title_id on persons. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists titles in Bexio; pass order_by=id_desc for newest first. Use the IDs as title_id on persons. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.namedListOutputSchema,
   props: {
     ...bexioAi.listProps({ orderByHint: 'Sort field with optional _asc/_desc suffix, e.g. id_desc or updated_at_desc.' }),
@@ -257,7 +257,7 @@ export const bexioListContactRelations = createAction({
   displayName: 'List Contact Relations',
   description: 'List contact relations (links between a company and its persons) in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists contact relations (links between a company and its persons) in Bexio; pass order_by=id_desc for newest first. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists contact relations (links between a company and its persons) in Bexio; pass order_by=id_desc for newest first. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.contactRelationListOutputSchema,
   props: {
     ...bexioAi.listProps({ orderByHint: 'Sort field with optional _asc/_desc suffix, e.g. id_desc or updated_at_desc.' }),
@@ -274,7 +274,7 @@ export const bexioCreateContactRelation = createAction({
   displayName: 'Create Contact Relation',
   description: 'Link two contacts.',
   audience: 'ai',
-  aiMetadata: { description: 'Links two contacts, typically a person (contact_sub_id) to a company (contact_id). Each call creates another relation.', idempotent: false },
+  usageHints: { description: 'Links two contacts, typically a person (contact_sub_id) to a company (contact_id). Each call creates another relation.', idempotent: false },
   outputSchema: bexioOutputSchemas.contactRelationOutputSchema,
   props: {
     contact_id: Property.ShortText({ displayName: 'Contact ID', description: 'Main contact ID (usually the company). Find it with bexio_search_contacts.', required: true }),

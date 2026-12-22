@@ -12,7 +12,7 @@ export const getUserProfile = createAction({
   displayName: 'Get User Profile',
   description: 'Get the display name and avatar of a user.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the global display name and avatar mxc URI of a user ID (@user:server), on any server. Fails with not found when the user does not exist or hides their profile. Read-only.',
     idempotent: true,
   },

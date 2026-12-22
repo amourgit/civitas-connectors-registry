@@ -5,7 +5,7 @@ import {
   HttpRequest,
   QueryParams,
 } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 const DEFAULT_API_VERSION = '2022.01';
 const BASE_URL = 'https://api.clicdata.com';
@@ -13,17 +13,15 @@ const BASE_URL = 'https://api.clicdata.com';
 export type ClicdataAuth =
   | {
       type:
-        | AppConnectionType.OAUTH2
-        | AppConnectionType.CLOUD_OAUTH2
-        | AppConnectionType.PLATFORM_OAUTH2;
+        | CredentialType.OAUTH2;
       access_token: string;
     }
   | {
-      type: AppConnectionType.SECRET_TEXT;
+      type: CredentialType.SECRET_TEXT;
       secret_text: string;
     }
   | {
-      type: AppConnectionType.CUSTOM_AUTH;
+      type: CredentialType.CUSTOM_AUTH;
       props: {
         clientId: string;
         userEmail: string;
@@ -66,13 +64,13 @@ export type ClicdataApiCallParams = {
 };
 
 function getHeadersFromAuth(auth: ClicdataAuth): Record<string, string> {
-  if (auth.type === AppConnectionType.SECRET_TEXT) {
+  if (auth.type === CredentialType.SECRET_TEXT) {
     return {
       'CLICDATA-API-KEY': auth.secret_text,
     };
   }
 
-  if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+  if (auth.type === CredentialType.CUSTOM_AUTH) {
     const encodedEmailAndPassword = Buffer.from(
       `${auth.props.userEmail}:${auth.props.userPassword}`
     ).toString('base64');
@@ -90,15 +88,13 @@ function getHeadersFromAuth(auth: ClicdataAuth): Record<string, string> {
 
 function getAuthentication(auth: ClicdataAuth) {
   switch (auth.type) {
-    case AppConnectionType.OAUTH2:
-    case AppConnectionType.CLOUD_OAUTH2:
-    case AppConnectionType.PLATFORM_OAUTH2:
+    case CredentialType.OAUTH2:
       return {
         type: AuthenticationType.BEARER_TOKEN,
         token: auth.access_token,
       } as const;
-    case AppConnectionType.SECRET_TEXT:
-    case AppConnectionType.CUSTOM_AUTH:
+    case CredentialType.SECRET_TEXT:
+    case CredentialType.CUSTOM_AUTH:
       return undefined;
   }
 }

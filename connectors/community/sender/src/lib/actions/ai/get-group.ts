@@ -13,7 +13,7 @@ export const senderGetGroupAction = createAction({
 	description: 'Gets a group by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one subscriber group by ID, with its title and active, unsubscribed, bounced and phone subscriber counts.',
 		idempotent: true,

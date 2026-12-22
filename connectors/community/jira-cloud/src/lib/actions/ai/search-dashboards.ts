@@ -13,7 +13,7 @@ export const searchDashboardsAiAction = createAction({
 	displayName: 'Search Dashboards',
 	description: 'Searches the dashboards visible to the user.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Search the dashboards visible to the connected user by name or owner, returning each dashboard ID, name, owner and view URL. Read-only.',
 		idempotent: true,

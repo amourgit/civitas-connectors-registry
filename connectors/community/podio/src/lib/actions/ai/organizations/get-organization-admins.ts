@@ -13,7 +13,7 @@ export const getOrganizationAdminsAction = createAction({
   description: 'Lists the administrators of an organization.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the administrators of an organization with their user and profile ids. Requires organization admin rights. The organization id comes from List Organizations.',
     idempotent: true,

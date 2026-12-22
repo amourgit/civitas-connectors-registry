@@ -10,7 +10,7 @@ export const aiUpdateCampaignStatusAction = createAction({
   displayName: 'Update Campaign Status',
   description: 'Start, pause or stop a SmartLead campaign.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the status of a SmartLead campaign by numeric campaign_id. status is START (begins sending real emails to its leads), PAUSED (can be started again) or STOPPED (ends the campaign; cannot be restarted). Confirm with the user before START or STOPPED. Idempotent: repeating the same status leaves the campaign unchanged.',
     idempotent: true,

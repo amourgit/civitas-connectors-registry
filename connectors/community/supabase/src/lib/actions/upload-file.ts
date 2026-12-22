@@ -10,7 +10,7 @@ export const uploadFile = createAction({
   displayName: 'Upload File',
   description: 'Uploads a file to a Storage bucket.',
   audience: 'both',
-  aiMetadata: { description: 'Uploads a file (provided as base64 or a URL) to a Supabase Storage bucket at a given path, then returns its public URL. Use to persist binary content (images, documents, exports) in object storage rather than a database table. Not idempotent: each call writes the object and will error if the path already exists in the bucket.', idempotent: false },
+  usageHints: { description: 'Uploads a file (provided as base64 or a URL) to a Supabase Storage bucket at a given path, then returns its public URL. Use to persist binary content (images, documents, exports) in object storage rather than a database table. Not idempotent: each call writes the object and will error if the path already exists in the bucket.', idempotent: false },
   props: {
     bucket: Property.ShortText({
       displayName: 'Bucket',

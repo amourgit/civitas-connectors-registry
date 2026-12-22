@@ -11,7 +11,7 @@ export const listDatabases = createAction({
   description: 'Lists the databases the connection user can see.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the databases visible to the connection user (SHOW DATABASES), optionally filtered by a LIKE pattern. Use to find the database name that Describe Table, List Views and List Routines take. Read-only.',
     idempotent: true,
   },

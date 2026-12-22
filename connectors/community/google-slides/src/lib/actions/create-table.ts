@@ -15,7 +15,7 @@ export const createTable = createAction({
   displayName: 'Create Table',
   description: 'Add a table to a slide, optionally filled from a 2D array with a styled header row.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Add a table to one slide and fill it in the same call from Data, a JSON array of rows (e.g. [["Region","Q1"],["EMEA","12"]]); Rows/Columns default to the size of Data. Optionally bold and colour the first (header) row, and place it with X/Y and Width/Height in points (both pairs optional). Use Set Element Text with Row/Column to change one cell later, and Insert/Delete Table Rows or Columns to change its size. Returns the tableObjectId. Not idempotent: each call adds another table.',
     idempotent: false,

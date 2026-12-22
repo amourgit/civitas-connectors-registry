@@ -12,7 +12,7 @@ export const runBankSync = createAction({
   description:
     'Pulls new transactions from the bank for one linked account, or for all linked accounts.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs bank sync (GoCardless, SimpleFIN or Pluggy, as set up in Actual) for one account_id or, when empty, for every open linked account. New bank transactions are imported into the budget. Fails when the account (or every account) is not linked to a bank. Safe to repeat: Actual matches already-imported bank transactions.',
     idempotent: false,

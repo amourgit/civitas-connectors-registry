@@ -13,7 +13,7 @@ export const ghostCopyPost = createAction({
   displayName: 'Copy Post',
   description: 'Duplicate a post as a new draft.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Duplicates a post into a new draft with the same content, tags and authors and returns the copy. Each call creates another copy.',
     idempotent: false,

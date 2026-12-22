@@ -9,7 +9,7 @@ export const dispatchJobToEmployees = createAction({
   displayName: "Dispatch job to employees",
   description: "Dispatch a job to employees",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Dispatch a Housecall Pro job to a set of employees, identified by job ID and an array of employee IDs. The call sets the dispatched employees for the job, so re-sending the same list is idempotent.",
     idempotent: true,
   },

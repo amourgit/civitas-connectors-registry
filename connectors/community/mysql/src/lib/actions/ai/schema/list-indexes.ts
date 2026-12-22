@@ -11,7 +11,7 @@ export const listIndexes = createAction({
   description: 'Lists the indexes of a table and the columns each one covers.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the indexes of a table (PRIMARY first), each with whether it is unique, its type and its columns in order. Use to find the primary or unique key that Get Row by Key and Upsert Row rely on, or which filters are indexed. Table names come from Get Tables. Read-only.',
     idempotent: true,
   },

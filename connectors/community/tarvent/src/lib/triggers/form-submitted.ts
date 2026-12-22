@@ -10,7 +10,7 @@ export const formSubmittedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Form Submission Received',
   description: 'Triggers when a known or unknown contact submits a sign up, profile update, or other form.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a known or unknown contact submits a Tarvent form (sign-up, profile update, or other). Retried deliveries with the same event ID are ignored. Represents a form submission and its captured data.',
   },
   type: TriggerStrategy.WEBHOOK,

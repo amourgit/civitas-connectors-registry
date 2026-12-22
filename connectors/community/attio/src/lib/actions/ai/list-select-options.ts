@@ -13,7 +13,7 @@ export const attioListSelectOptionsAction = createAction({
 	description: 'Lists the options of a select attribute.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists the options of a select or multiselect attribute, with IDs and titles to use when writing values.',
 		idempotent: true,
 	},

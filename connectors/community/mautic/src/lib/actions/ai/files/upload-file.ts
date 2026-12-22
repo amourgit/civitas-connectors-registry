@@ -12,7 +12,7 @@ export const mauticUploadFileAction = createAction({
 	description: 'Uploads a file to the Mautic media folders.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Uploads a file to the images or media (asset uploads) folder. Mautic stores it under a new random name and returns that name, plus a public link for images, e.g. for use in email or page HTML. Only extensions allowed in Mautic settings are accepted.',
 		idempotent: false,

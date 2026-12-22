@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { makeRequest } from './client';
 import { HttpMethod } from '@civitas/connector-common';
 
-export const waitwhileAuth = PieceAuth.SecretText({
+export const waitwhileAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `
 To get your Waitwhile API Key:

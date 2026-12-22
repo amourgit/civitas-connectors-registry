@@ -13,7 +13,7 @@ export const ghostGetTag = createAction({
   displayName: 'Get Tag',
   description: 'Get a tag by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one tag by ID with its description, visibility and post count. Use Get Tag by Slug when only the slug is known.',
     idempotent: true,

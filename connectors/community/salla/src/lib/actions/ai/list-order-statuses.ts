@@ -12,7 +12,7 @@ export const aiListOrderStatusesAction = createAction({
   displayName: 'List Order Statuses',
   description: 'Lists the order statuses of the store, built-in and custom.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every order status of the Salla store, built-in (type original, with a slug such as shipped) and the merchant\'s custom sub-statuses (type custom, with a parent), each with its numeric id. Call it first to get the status IDs that List Orders filters by and that Update Order Status needs for custom statuses. Names come back in the connection language (Arabic by default).',
     idempotent: true,

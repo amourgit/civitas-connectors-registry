@@ -225,15 +225,15 @@ describe('trigger lifecycle', () => {
   const propsValue = { objectType: 'Account', triggerType: 'both' };
   const ts = '2026-11-01T10:00:00.500';
 
-  it('republish on self-hosted (onDisable without isRepublish, then onEnable with isRepublish) keeps the cursor', async () => {
+  it('republish on self-hosted (onDisable without isResubscribe, then onEnable with isResubscribe) keeps the cursor', async () => {
     const dataset = [rec({ id: 'a', modifiedon: ts })];
     fakeFireberry(dataset);
     const store = memoryStore();
-    await recordCreatedOrUpdatedTrigger.onEnable({ auth, propsValue, store, isRepublish: false });
+    await recordCreatedOrUpdatedTrigger.onEnable({ auth, propsValue, store, isResubscribe: false });
     const cursorBefore = store.data.get('fireberry_record_cursor');
     dataset.push(rec({ id: 'b', modifiedon: '2026-11-01T10:05:00.000' }));
     await recordCreatedOrUpdatedTrigger.onDisable({ auth, propsValue, store });
-    await recordCreatedOrUpdatedTrigger.onEnable({ auth, propsValue, store, isRepublish: true });
+    await recordCreatedOrUpdatedTrigger.onEnable({ auth, propsValue, store, isResubscribe: true });
     expect(store.data.get('fireberry_record_cursor')).toEqual(cursorBefore);
     const items = await recordCreatedOrUpdatedTrigger.run({ auth, propsValue, store });
     expect(items.map((r: Record<string, unknown>) => r['accountid'])).toEqual(['b']);
@@ -243,10 +243,10 @@ describe('trigger lifecycle', () => {
     const dataset = [rec({ id: 'a', modifiedon: ts })];
     fakeFireberry(dataset);
     const store = memoryStore();
-    await recordCreatedOrUpdatedTrigger.onEnable({ auth, propsValue, store, isRepublish: false });
+    await recordCreatedOrUpdatedTrigger.onEnable({ auth, propsValue, store, isResubscribe: false });
     dataset.push(rec({ id: 'b', modifiedon: '2026-11-01T10:05:00.000' }));
     await recordCreatedOrUpdatedTrigger.onDisable({ auth, propsValue, store });
-    await recordCreatedOrUpdatedTrigger.onEnable({ auth, propsValue, store, isRepublish: false });
+    await recordCreatedOrUpdatedTrigger.onEnable({ auth, propsValue, store, isResubscribe: false });
     expect(store.data.get('fireberry_record_cursor')).toEqual({ cursor: { timestamp: '2026-11-01T10:05:00.000', ids: ['b'] } });
   });
 

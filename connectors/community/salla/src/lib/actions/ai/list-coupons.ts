@@ -10,7 +10,7 @@ export const aiListCouponsAction = createAction({
   displayName: 'List Coupons',
   description: 'Lists store coupons that match the given filters.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Salla discount coupons matching an optional keyword and creation or expiry date ranges, returning each coupon with its id, code, status, type, amount and dates. Use it to find the coupon id for Get Coupon, which adds usage statistics, or to check a code is free before Create Coupon. Returns at most max_results coupons (cap 200) and truncated=true when more exist; needs the Marketing scope.',
     idempotent: true,

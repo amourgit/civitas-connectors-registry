@@ -13,7 +13,7 @@ export const markItemActiveAction = createAction({
 	description: 'Marks an inactive item as active.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reactivates an item so it can be used on invoices and estimates again. Use List Items to find the ID.',
 		idempotent: true,

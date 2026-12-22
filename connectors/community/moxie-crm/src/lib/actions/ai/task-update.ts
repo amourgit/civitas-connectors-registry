@@ -13,7 +13,7 @@ export const moxieTaskUpdateAction = createAction({
   displayName: 'Update Task',
   description: 'Updates fields on an existing Moxie task, including its stage.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing Moxie task by id: rename, change description, dates or priority, move it to another stage with Stage ID, or replace its assignees. Only the fields you pass change. Use after finding the task id with Search Tasks or List Tasks. Idempotent: repeating the same update leaves the task unchanged.',
     idempotent: true,

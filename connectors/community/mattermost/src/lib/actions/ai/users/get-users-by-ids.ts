@@ -12,7 +12,7 @@ export const getUsersByIdsAction = createAction({
   description: 'Gets several users by their IDs.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the profiles of several users in one call from their IDs; unknown IDs are left out. For one user use Get User, for usernames use Get Users By Usernames.',
     idempotent: true,

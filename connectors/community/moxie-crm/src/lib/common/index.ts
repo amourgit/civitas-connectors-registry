@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, DropdownOption, DropdownState } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, DropdownOption, DropdownState } from '@civitas/connector-sdk';
 import { moxieCRMAuth } from '../auth';
 import { MoxieCRMClient, responseStatusOf } from './client';
 import { MoxieCredentials } from './models';
@@ -68,4 +68,4 @@ export function stringField({ record, key }: { record: unknown; key: string }): 
   return typeof value === 'string' ? value : undefined;
 }
 
-export type MoxieAuthValue = AppConnectionValueForAuthProperty<typeof moxieCRMAuth>;
+export type MoxieAuthValue = CredentialValueForAuthProperty<typeof moxieCRMAuth>;

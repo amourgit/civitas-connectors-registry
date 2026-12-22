@@ -8,7 +8,7 @@ export const getSkuByProductId = createAction({
   displayName: 'Get SKU By Product ID',
   description: 'Find a Sku in your catalog by a Product id',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the SKUs (product variations) associated with a given product in a VTEX store catalog, identified by the numeric product ID. Use to enumerate a product\'s variants. Read-only and idempotent.',
     idempotent: true,

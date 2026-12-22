@@ -13,7 +13,7 @@ export const listMeetingRecordings = createAction({
   audience: 'ai',
   outputSchema: microsoftTeamsListMeetingRecordingsOutputSchema,
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the recordings of one online meeting organized by the signed-in user, with each recording ID, creation time and content URL. Takes the online meeting ID, not a join URL; the video itself is not downloaded.',
     idempotent: true,

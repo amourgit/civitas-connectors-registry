@@ -13,7 +13,7 @@ export const createFooterCommentAction = createAction({
 	description: 'Adds a footer comment to a page, blog post or attachment.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a top-level footer comment to a Confluence page, blog post or attachment; set exactly one of their IDs. To reply to an existing footer comment use Reply to Comment, and for comments on highlighted text use Create Inline Comment. Not idempotent: each call adds another comment.',
 		idempotent: false,

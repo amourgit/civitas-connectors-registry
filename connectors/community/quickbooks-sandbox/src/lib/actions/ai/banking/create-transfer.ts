@@ -13,7 +13,7 @@ export const createTransferAction = createAction({
 	description: 'Moves money between two accounts.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Records a transfer of an amount from one balance sheet account to another, such as between two bank accounts or from a bank to a credit card. Both account ids come from List Accounts. Not idempotent: each call records another transfer.',
 		idempotent: false,

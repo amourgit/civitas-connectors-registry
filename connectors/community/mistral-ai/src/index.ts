@@ -1,5 +1,5 @@
-import { createPiece } from "@civitas/connector-sdk";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from "@civitas/connector-sdk";
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createChatCompletion } from "./lib/actions/create-chat-completion";
 import { createEmbeddings } from "./lib/actions/create-embeddings";
 import { uploadFile } from "./lib/actions/upload-file";
@@ -51,14 +51,13 @@ import { mistralAuth } from "./lib/common/auth";
 import { mistralRequest, MISTRAL_API_BASE_URL } from "./lib/common/request";
 import { createCustomApiCallAction } from "@civitas/connector-common";
 
-export const mistralAi = createPiece({
+export const mistralAi = createConnector({
   displayName: "Mistral AI",
   description: "Mistral AI provides state-of-the-art open-weight and hosted language models for text generation, embeddings, and reasoning tasks.",
   auth: mistralAuth,
-  minimumSupportedRelease: "0.88.2",
   logoUrl: "https://cdn.activepieces.com/pieces/mistral-ai.png",
   authors: ["sparkybug"],
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   actions: [
     createChatCompletion,
     createEmbeddings,

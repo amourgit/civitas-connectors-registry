@@ -13,7 +13,7 @@ export const removeSpaceLabelAction = createAction({
 	description: 'Removes a label from a space.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes one label by name from a Confluence space identified by its key. Fails if the label is not on the space.',
 		idempotent: false,

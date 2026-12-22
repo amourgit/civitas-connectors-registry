@@ -49,7 +49,7 @@ export const mailChimpSubscriberUpdatedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Subscriber Updated',
   description: 'Fires on profile or email changes, new sign-ups and cleaned addresses',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires on subscriber-record changes in the selected audience (list) — covering profile/merge-field updates, new subscriptions, email-address changes, and cleaned addresses. The event carries the subscriber email, merge fields, and (for email changes) the old and new addresses.',
   },
   type: TriggerStrategy.WEBHOOK,

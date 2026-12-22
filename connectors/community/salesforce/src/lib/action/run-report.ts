@@ -12,7 +12,7 @@ export const runReport = createAction({
 	displayName: 'Run Report',
 	description: 'Runs a report and returns its rows.',
 	audience: 'human',
-	aiMetadata: { description: 'Run an existing Salesforce analytics report by its report Id and get back flattened rows (detail and grouping columns) instead of raw factMap structures. Optionally pass dynamic filters to override the report\'s saved filters for this run. Use to read aggregated/reported data rather than to query raw records. Read-only and idempotent — it executes the report without changing it.', idempotent: true },
+	usageHints: { description: 'Run an existing Salesforce analytics report by its report Id and get back flattened rows (detail and grouping columns) instead of raw factMap structures. Optionally pass dynamic filters to override the report\'s saved filters for this run. Use to read aggregated/reported data rather than to query raw records. Read-only and idempotent — it executes the report without changing it.', idempotent: true },
 	outputSchema: runReportSyncOutputSchema,
 	props: {
 		report_id: salesforcesCommon.report,

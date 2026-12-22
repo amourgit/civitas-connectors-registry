@@ -15,7 +15,7 @@ export const deleteContactPersonAction = createAction({
   description: 'Deletes a contact person of a Zoho Books customer or vendor.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a contact person. It cannot be undone; the contact itself is kept.',
     idempotent: false,

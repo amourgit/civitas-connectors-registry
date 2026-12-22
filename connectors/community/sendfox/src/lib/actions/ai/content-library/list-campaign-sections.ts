@@ -13,7 +13,7 @@ export const listCampaignSectionsAction = createAction({
   description: 'List your saved SendFox campaign sections',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page (20 per page) of saved campaign sections with their IDs, names and HTML. Optionally filters by name.',
     idempotent: true,

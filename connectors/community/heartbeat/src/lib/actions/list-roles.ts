@@ -11,7 +11,7 @@ export const listRolesAction = createAction({
   displayName: 'List Roles',
   description: 'Lists the roles in the community with their IDs.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every role in the community (ID and name, for example Administrator, Moderator, User). Use to get a role ID for Create Member, Pre-register Member or Create Invitation Link. Read-only and idempotent.',
     idempotent: true,
   },

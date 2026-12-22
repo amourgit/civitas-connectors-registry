@@ -26,7 +26,7 @@ export const sheetsAddRow = createAction({
 	displayName: 'Add Row',
 	description: 'Append a single new row to the end of a worksheet.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Appends a single new row to the end of a worksheet, mapping values to columns positionally or by header name. Use to record one new entry; for raw A1-array appends use sheets_append_values, for many rows at once use sheets_add_multiple_rows. Not idempotent — each call appends another row.',
 		idempotent: false,

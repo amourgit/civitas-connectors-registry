@@ -12,7 +12,7 @@ export const createTicketAction = createAction({
 	displayName: 'Create Ticket',
 	description: 'Creates a new ticket.',
 	audience: 'human',
-	aiMetadata: { description: 'Creates a new support ticket in a Zoho Desk organization. Use when an agent needs to log a new issue or request; requires the organization ID, a department ID, a subject, and a description, with optional contact, status, priority, channel, assignee, and custom fields. Not idempotent — each call creates a separate ticket.', idempotent: false },
+	usageHints: { description: 'Creates a new support ticket in a Zoho Desk organization. Use when an agent needs to log a new issue or request; requires the organization ID, a department ID, a subject, and a description, with optional contact, status, priority, channel, assignee, and custom fields. Not idempotent — each call creates a separate ticket.', idempotent: false },
 	propertyGroups: [
 		{ key: 'destination', display: 'section', label: 'Create in', icon: 'inbox', props: ['orgId', 'departmentId'] },
 		{ key: 'ticket', display: 'section', label: 'Ticket', icon: 'text', props: ['subject', 'description'] },

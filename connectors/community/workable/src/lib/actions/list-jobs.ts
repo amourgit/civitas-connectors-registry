@@ -12,7 +12,7 @@ export const listJobs = createAction({
   displayName: 'List Jobs',
   description: 'Lists jobs, optionally by state or date, one page at a time.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List Workable jobs with shortcode, title, state, department and location. Filter by state (draft, published, archived, closed), created after or updated after a date. Returns one page of up to 100 jobs; when hasMore is true pass nextCursor as Cursor. Use to find a job shortcode. Read-only.',
     idempotent: true,

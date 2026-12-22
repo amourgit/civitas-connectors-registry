@@ -12,7 +12,7 @@ export const githubRemoveAssigneesFromIssueAction = createAction({
   displayName: 'Remove Assignees from Issue (Agent)',
   description: 'Unassigns users from an issue or pull request.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the given users from an issue (DELETE /repos/{owner}/{repo}/issues/{issue_number}/assignees). Works on pull request numbers too. Idempotent: removing a user who is not assigned ends in the same state. Get current assignees via Get Issue.',
     idempotent: true,

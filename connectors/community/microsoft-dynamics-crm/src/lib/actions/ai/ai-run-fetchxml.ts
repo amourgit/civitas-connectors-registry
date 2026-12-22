@@ -10,7 +10,7 @@ export const aiRunFetchXmlAction = createAction({
   displayName: 'Run FetchXML',
   description: 'Runs a FetchXML query against a table.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs a FetchXML query (joins via link-entity, aggregates, complex filters) on one Dynamics 365 table. For paging set count on <fetch>, then pass page and pagingCookie from the previous result. Read-only.',
     idempotent: true,

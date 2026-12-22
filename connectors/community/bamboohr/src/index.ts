@@ -1,12 +1,11 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { reportFieldChanged } from './lib/triggers/report-field-changed';
 import { bambooHrAuth } from './lib/common/auth';
 
-export const bambooHr = createPiece({
+export const bambooHr = createConnector({
   displayName: 'BambooHR',
   auth: bambooHrAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/bamboohr.png',
   authors: ['AdamSelene'],
   actions: [

@@ -11,7 +11,7 @@ export const findMemberByEmail = createAction({
     displayName: 'Find Member by Email',
     description: 'Finds a community member by their email address.',
     audience: 'both',
-    aiMetadata: { description: 'Looks up a single community member by their exact email address. Use to resolve an email into a member record (e.g. to obtain the member ID) before acting on them. Read-only and idempotent.', idempotent: true },
+    usageHints: { description: 'Looks up a single community member by their exact email address. Use to resolve an email into a member record (e.g. to obtain the member ID) before acting on them. Read-only and idempotent.', idempotent: true },
     props: {
         email: Property.ShortText({
             displayName: 'Member Email',

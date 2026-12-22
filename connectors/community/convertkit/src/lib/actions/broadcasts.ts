@@ -38,7 +38,7 @@ export const listBroadcasts = createAction({
   displayName: 'List Broadcasts',
   description: 'Get one page of broadcasts.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves a page of broadcasts (one-off emails) in the ConvertKit account, 50 per page. Use it to find a broadcast ID before getting, updating, or deleting one. Read-only and idempotent; pass a page number to fetch beyond the first 50.',
     idempotent: true,
@@ -60,7 +60,7 @@ export const createBroadcast = createAction({
   displayName: 'Create Broadcast',
   description: 'Create a broadcast email, or schedule it.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new email broadcast (one-off email), optionally scheduled via the send-at field; without it the broadcast is saved unsent. Not idempotent — every call creates another broadcast, so do not retry blindly.',
     idempotent: false,
@@ -155,7 +155,7 @@ export const getBroadcastById = createAction({
   displayName: 'Get Broadcast',
   description: "Get one broadcast's details.",
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single broadcast by its ID, returning its content and settings. Use when the broadcast ID is already known (e.g. from List Broadcasts); for delivery metrics use Broadcast Stats instead. Read-only and idempotent.',
     idempotent: true,
@@ -190,7 +190,7 @@ export const updateBroadcast = createAction({
   displayName: 'Update Broadcast',
   description: "Change a broadcast's content, schedule or public post.",
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates the content, subject, scheduling, or other fields of an existing broadcast by broadcast ID. Idempotent — repeating the same update leaves the broadcast in the same state. Requires a valid broadcast ID from List Broadcasts.',
     idempotent: true,
@@ -303,7 +303,7 @@ export const broadcastStats = createAction({
   displayName: 'Broadcast Stats',
   description: 'Get open, click and unsubscribe stats for a broadcast.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves delivery and engagement statistics (recipients, opens, clicks, unsubscribes) for one broadcast by ID. Pick this over Get Broadcast when performance metrics are needed rather than content. Read-only and idempotent.',
     idempotent: true,
@@ -338,7 +338,7 @@ export const deleteBroadcast = createAction({
   displayName: 'Delete Broadcast',
   description: 'Delete a broadcast.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a broadcast by ID. Destructive and not retry-safe — a repeat call fails once the broadcast is gone, so confirm the ID via List Broadcasts first.',
     idempotent: false,

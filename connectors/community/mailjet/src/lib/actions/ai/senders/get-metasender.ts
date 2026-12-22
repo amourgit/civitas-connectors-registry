@@ -13,7 +13,7 @@ export const mailjetGetMetasenderAction = createAction({
 	description: 'Gets one metasender.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a metasender by its numeric ID.',
 		idempotent: true,
 	},

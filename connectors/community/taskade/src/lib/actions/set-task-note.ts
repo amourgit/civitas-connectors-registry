@@ -13,7 +13,7 @@ export const setTaskNoteAction = createAction({
 	description: 'Sets or clears the note attached to a task.',
 	classification: 'WRITE',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Replaces the note attached to a Taskade task (single line, Markdown or plain text), or removes it when Clear Note is on. Use for details that do not fit in the task text. Setting the same note again changes nothing, so it is idempotent.',
 		idempotent: true,

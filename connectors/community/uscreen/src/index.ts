@@ -1,7 +1,7 @@
 
 
-import { createPiece } from "@civitas/connector-sdk";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from "@civitas/connector-sdk";
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from "@civitas/connector-common";
 import { uscreenAuth } from "./lib/common/auth";
 import { uscreenPublisherApiUrl } from "./lib/common/client";
@@ -15,13 +15,12 @@ import { beganToPlayVideo } from "./lib/triggers/began-to-play-video";
 import { canceledSubscription } from "./lib/triggers/canceled-subscription";
 import { userUpdated } from "./lib/triggers/user-updated"; 
 
-export const uscreen = createPiece({
+export const uscreen = createConnector({
     displayName: "Uscreen",
      description: "All-in-one video monetization platform for creating, hosting, and selling online courses, memberships, and video content.",
     auth: uscreenAuth,
-    minimumSupportedRelease: '0.36.1',
     logoUrl: "https://cdn.activepieces.com/pieces/uscreen.png",
-    categories: [PieceCategory.COMMERCE, PieceCategory.MARKETING],
+    categories: [ConnectorCategory.COMMERCE, ConnectorCategory.MARKETING],
     authors: ['srimalleswari205','sanket-a11y'], 
     actions: [
         createUser,

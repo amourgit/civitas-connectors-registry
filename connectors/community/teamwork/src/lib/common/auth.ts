@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { AuthenticationType, HttpMethod, httpClient } from '@civitas/connector-common';
 
-export const teamworkAuth = PieceAuth.CustomAuth({
+export const teamworkAuth = ConnectorAuth.CustomAuth({
 	description: `
 	Enter your Teamwork username (email address) and password.
 	`,
@@ -11,7 +11,7 @@ export const teamworkAuth = PieceAuth.CustomAuth({
 			description: 'Your Teamwork email address.',
 			required: true,
 		}),
-		password: PieceAuth.SecretText({
+		password: ConnectorAuth.SecretText({
 			displayName: 'Password',
 			required: true,
 		}),

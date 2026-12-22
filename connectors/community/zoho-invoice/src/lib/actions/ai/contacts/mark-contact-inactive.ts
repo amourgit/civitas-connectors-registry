@@ -13,7 +13,7 @@ export const markContactInactiveAction = createAction({
 	description: 'Marks a customer contact as inactive.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deactivates a contact so it is hidden from new transactions while keeping its history; reversible with Mark Contact Active. Use List Contacts to find the ID.',
 		idempotent: true,

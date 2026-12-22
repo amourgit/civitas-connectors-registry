@@ -13,7 +13,7 @@ export const getContactAction = createAction({
 	description: 'Gets one contact in a list by ID or email address.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one contact in an EmailOctopus list by contact ID or email address, with its fields, tags and status. Fails with 404 when the contact is not in the list. Use List Contacts to browse or filter instead.',
 		idempotent: true,

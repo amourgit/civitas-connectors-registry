@@ -11,7 +11,7 @@ export const stockMarketDataSearch = createAction({
   description:
     'Get live stock prices, trades and financial news with AI insights.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Queries Dappier for real-time stock market data — financial news, live prices, and trades sourced from polygon.io — with AI-generated insights for a free-text query. Choose this for finance and equities questions specifically, rather than the general web search action. Requires a natural-language stock market query; read-only and safe to repeat.',
     idempotent: true,

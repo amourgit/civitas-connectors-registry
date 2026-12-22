@@ -10,7 +10,7 @@ export const gmailUntrashMessageAction = createAction({
   displayName: 'Untrash Message',
   description: 'Restore an email message from Trash.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the TRASH label from a single email message, taking it out of Trash. This does not re-add the INBOX label — the message lands back in All Mail, not necessarily the inbox; use Modify Labels to add INBOX back if it needs to reappear there. Use this to undo Trash Message. Obtain the message ID from Search Email or Get Message. Idempotent: true — untrashing a message that is not in Trash has no additional effect.',
     idempotent: true,

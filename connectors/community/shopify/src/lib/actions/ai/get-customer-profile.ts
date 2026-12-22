@@ -15,7 +15,7 @@ export const shopifyAiGetCustomerProfile = createAction({
   displayName: 'Get Customer',
   description: 'Get one customer with contact details, marketing state and default address.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one customer by id: name, email and its marketing state, phone, tags, note, account state, order count, amount spent and default address. Use search_customers to find a customer by email, name or phone first. Name, email, phone and address may be null on stores without protected customer data access; such fields are listed in redacted_fields.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const deleteProductAction = createAction({
   displayName: 'Delete Product',
   description: 'Permanently deletes a product from the store.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one Salla product, by its numeric product ID (1672932878), together with its variants and images. To take a product off the store but keep it, use Change Product Status with hidden instead. Cannot be undone, and a retry after a success fails because the product is gone.',
     idempotent: false,

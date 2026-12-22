@@ -11,7 +11,7 @@ export const unshareAppAction = createAction({
   description: 'Removes a share from the app market.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a Podio app market share so it can no longer be installed; apps already installed from it stay. It cannot be restored, only shared again with Share App. The share id comes from Get Own Shares.',
     idempotent: false,

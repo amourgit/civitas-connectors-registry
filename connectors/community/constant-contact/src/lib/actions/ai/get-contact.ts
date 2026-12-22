@@ -11,7 +11,7 @@ export const getContactAiAction = createAction({
   displayName: 'Get Contact',
   description: 'Gets one contact with its lists, tags, phones, addresses and custom fields.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one Constant Contact contact by contact_id or email, including email permission, list IDs, tag IDs, phone numbers, addresses and custom fields.',
     idempotent: true,

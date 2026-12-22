@@ -12,7 +12,7 @@ export const createPageAction = createAction({
 	displayName: 'Create Page',
 	description: 'Creates a new page in a space with the given title and body.',
 	audience: 'human',
-	aiMetadata: { description: 'Creates a new Confluence page in the given space with a title and body, optionally nested under a parent page, and either published (current) or saved as a draft. The body is interpreted in the chosen format (storage XHTML, wiki markup, or atlas doc format). Use to author a brand-new page. Not idempotent: each call creates another page even with identical input.', idempotent: false },
+	usageHints: { description: 'Creates a new Confluence page in the given space with a title and body, optionally nested under a parent page, and either published (current) or saved as a draft. The body is interpreted in the chosen format (storage XHTML, wiki markup, or atlas doc format). Use to author a brand-new page. Not idempotent: each call creates another page even with identical input.', idempotent: false },
 	propertyGroups: [
 		{ key: 'location', display: 'section', label: 'Location', icon: 'location', props: ['spaceId', 'parentId'] },
 		{ key: 'content', display: 'section', label: 'Content', icon: 'text', props: ['title', 'bodyFormat', 'body', 'status'] },

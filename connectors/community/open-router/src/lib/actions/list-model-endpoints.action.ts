@@ -11,7 +11,7 @@ export const listModelEndpointsAction = createAction({
   auth: openRouterAuth,
   displayName: 'List Providers for a Model',
   description: 'Lists every provider serving a specific model, with the pricing and uptime each one offers.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists every provider serving one model on OpenRouter, each with its own pricing, quantization, context length, and uptime. Use it to compare providers for a model discovered with List Models before pinning a request to one. Safe to retry: read-only.",
     idempotent: true,

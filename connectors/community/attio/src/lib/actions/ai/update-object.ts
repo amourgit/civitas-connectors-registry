@@ -13,7 +13,7 @@ export const attioUpdateObjectAction = createAction({
 	description: 'Updates the slug or names of an object.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Updates only the supplied fields of an object. Changing the slug breaks integrations that use the old one.',
 		idempotent: true,
 	},

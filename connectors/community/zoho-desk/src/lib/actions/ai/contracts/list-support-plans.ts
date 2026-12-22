@@ -14,7 +14,7 @@ export const zohoDeskListSupportPlansAction = createAction({
 	description: 'Lists the support plans of a department.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the support plans of one department with their IDs, names and linked SLAs. Use it to get the support plan ID that Create Contract needs.',
 		idempotent: true,

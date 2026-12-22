@@ -14,7 +14,7 @@ export const zohoDeskListBadgesAction = createAction({
 	description: 'Lists the community badges defined in the organization.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every community badge that can be awarded to help-center users, with its ID and name. Use it to get the badge IDs for Add User Badges.',
 		idempotent: true,

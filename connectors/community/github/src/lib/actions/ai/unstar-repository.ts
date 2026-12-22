@@ -11,7 +11,7 @@ export const githubUnstarRepositoryAction = createAction({
   displayName: 'Unstar Repository (Agent)',
   description: 'Removes a star from a repository for the connected user.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Removes the connected user's star from a repository (DELETE /user/starred/{owner}/{repo}). User-context — not available under GitHub App auth. Idempotent: unstarring an already-unstarred repo leaves it unstarred.",
     idempotent: true,

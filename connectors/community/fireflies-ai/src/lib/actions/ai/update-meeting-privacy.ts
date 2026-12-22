@@ -12,7 +12,7 @@ export const updateMeetingPrivacyAction = createAction({
   displayName: 'Update Meeting Privacy',
   description: 'Changes who can see a meeting.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets who can see one Fireflies meeting: anyone with the link, only the owner, participants, participating teammates, teammates and participants, or all teammates. Needs the meeting owner or a team admin. Setting the same value again changes nothing, so it is safe to retry.',
     idempotent: true,

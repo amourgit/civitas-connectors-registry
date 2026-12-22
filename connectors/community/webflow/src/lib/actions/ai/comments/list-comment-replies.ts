@@ -13,7 +13,7 @@ export const listCommentRepliesAction = createAction({
 	description: 'Lists the replies in a comment thread.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists the replies in a Designer comment thread with each reply's id, content, author and timestamps. Pages with limit and offset. Get the site id from List Sites and the thread id from List Comment Threads.",
 		idempotent: true,

@@ -15,7 +15,7 @@ export const listInvoiceCommentsAction = createAction({
   description: 'Lists the comments and history of a Zoho Books invoice.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the comments and activity history of an invoice with their comment_id, which Update Invoice Comment and Delete Invoice Comment take.',
     idempotent: true,

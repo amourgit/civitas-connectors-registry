@@ -21,7 +21,7 @@ export const generateImage = createAction({
   description:
     'Create an image from a text prompt with Stable Image Ultra (8 credits), Core (3 credits) or Stable Diffusion 3.5 (3.5 to 6.5 credits).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one image from an English text prompt with a current Stability AI model and saves it as a file. Pick Ultra for the highest quality (8 credits), Core for fast and cheap results (3 credits), or an SD 3.5 model (Large 6.5, Large Turbo 4, Medium 3.5 credits). To change an existing image use Image to Image. A CONTENT_FILTERED finish reason means the image was blurred by moderation and still charged. Each call is charged and returns a new image.',
     idempotent: false,

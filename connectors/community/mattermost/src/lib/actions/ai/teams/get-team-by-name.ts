@@ -12,7 +12,7 @@ export const getTeamByNameAction = createAction({
   description: 'Gets a team by its handle (the name in the team URL).',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the team whose handle (the name in its URL, e.g. "engineering") matches exactly; use it to turn a handle into a team ID. For partial matches use Search Teams.',
     idempotent: true,

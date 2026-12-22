@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   TriggerStrategy,
   createTrigger,
 } from '@civitas/connector-sdk';
@@ -15,7 +15,7 @@ import { zohoInvoiceApi } from '../common/api';
 import { newInvoiceOutputSchema } from '../output-schemas';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof zohoInvoiceAuth>,
+  CredentialValueForAuthProperty<typeof zohoInvoiceAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -38,7 +38,7 @@ export const newInvoiceTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Invoice',
   description: 'Trigger when a new invoice is received.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new invoice is created in Zoho Invoice. Polls periodically for invoices created since the last check and emits each newly created invoice, with the invoice record as the event payload.',
   },

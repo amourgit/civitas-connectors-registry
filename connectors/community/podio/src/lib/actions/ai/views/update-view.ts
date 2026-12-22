@@ -12,7 +12,7 @@ export const updateViewAction = createAction({
   description: 'Updates a saved view: its name, filters, sorting, layout, field settings or grouping.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a saved view of a Podio app; only the props you set are sent. Filters replace the view\'s whole filter list, so read the current ones with Get View first when adding one. The view id comes from List Views or Create View.',
     idempotent: true,

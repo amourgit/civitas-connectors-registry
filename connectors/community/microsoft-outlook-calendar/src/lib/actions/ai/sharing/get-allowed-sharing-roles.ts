@@ -15,7 +15,7 @@ export const outlookCalendarGetAllowedSharingRolesAction = createAction({
   description: 'Lists the roles a calendar can be shared with a person at.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the permission roles a calendar can be shared with or delegated to the given person at, before calling Create Calendar Permission. Calendar ID comes from List Calendars or Get Calendar.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const updateTeamMemberRolesAction = createAction({
   description: 'Makes a team member a team admin or a regular member.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets whether a team member is a team admin and whether they are a regular team user; pass "me" for the connected account. Usually Team Admin "true" plus Team User "true" for an admin, Team Admin "false" plus Team User "true" for a regular member. Needs the manage_team_roles permission.',
     idempotent: true,

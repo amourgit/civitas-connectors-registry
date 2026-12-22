@@ -14,7 +14,7 @@ export const getSlideThumbnail = createAction({
   displayName: 'Get Slide Thumbnail',
   description: 'Get a PNG image of a slide, as a link and optionally as a file.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Render one slide as a PNG thumbnail (LARGE 1600 px, MEDIUM 800 px or SMALL 200 px wide), chosen by slide number or object ID, and return its image link; turn on Save as File to also get a file that does not expire. The link expires after about 30 minutes, so save the file when a later step needs the image. Google counts this as an expensive read for quota. Read-only and idempotent.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const listHolidaysInPeriodAction = createAction({
 	description: 'Lists the holidays of a user between two dates.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the holidays that fall between two dates for one user (default: the connected user), including yearly repeats. Use it to check days off before planning or logging time.',
 		idempotent: true,

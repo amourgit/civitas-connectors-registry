@@ -10,7 +10,7 @@ export const listEnabledUsersAction = createAction({
     displayName: 'List Enabled Users',
     description: 'Lists all enabled users in the directory, following nextLink for pagination.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Lists every enabled user in the directory, automatically following pagination until all pages are fetched. Read-only and idempotent, but can be slow and return very large results in big tenants — use Get Enabled Users when a single bounded page is enough.',
         idempotent: true,

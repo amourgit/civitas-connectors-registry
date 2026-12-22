@@ -12,7 +12,7 @@ export const deleteTaskAction = createAction({
   displayName: 'Delete Task',
   description: 'Deletes an existing task.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a task in Flowlu by its task id. Use to permanently remove a task. Effectively idempotent in end state once removed, but it mutates data and a repeat call targets an already-deleted record. For agents use flowlu_task_delete.',
     idempotent: false,

@@ -14,7 +14,7 @@ export const zohoDeskSendTicketReplyAction = createAction({
 	description: 'Sends an email reply on a ticket.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Sends an email reply to the customer on one ticket, from one of the department's From addresses (List Reply Addresses). The email goes out immediately; use Create Draft Reply to leave it for a human to review. Not idempotent: each call sends another email.",
 		idempotent: false,

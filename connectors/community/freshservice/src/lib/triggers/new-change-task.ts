@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -14,7 +14,7 @@ import { freshserviceSchemas } from '../common/schemas';
 import { freshserviceCommon, FreshserviceChangeTask } from '../common/props';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof freshserviceAuth>,
+  CredentialValueForAuthProperty<typeof freshserviceAuth>,
   Props
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -50,7 +50,7 @@ export const newChangeTask = createTrigger({
   outputSchema: freshserviceSchemas.task,
   displayName: 'New Change Task',
   description: 'Triggers when a new task is created on a specific change request.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new task is added to one specific change request in Freshservice, representing a newly created unit of work on that change. Scoped to a single change id chosen in setup; polls every page since the last check, by creation time among that change\'s tasks.',
   },
   props: {
@@ -77,7 +77,7 @@ export const newChangeTask = createTrigger({
   async onEnable(context) {
     const hadCheckpoint = (await context.store.get<number>('lastPoll')) !== null;
     await pollingHelper.onEnable(polling, context);
-    if (!hadCheckpoint || !context.isRepublish) {
+    if (!hadCheckpoint || !context.isResubscribe) {
       await markPollStart({ store: context.store, epochMs: Number(await context.store.get<number>('lastPoll')) || Date.now() });
     }
   },

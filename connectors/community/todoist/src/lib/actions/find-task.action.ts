@@ -12,7 +12,7 @@ export const todoistFindTaskAction = createAction({
 	displayName: 'Find Task',
 	description: 'Find an open task by its exact title.',
 	audience: 'human',
-	aiMetadata: { description: 'Looks up an active Todoist task by exact content match, optionally scoped to one project (all projects if left blank). Use to resolve a task name to its full record (including its ID) before updating or completing it. Read-only and idempotent; errors if no task matches the name exactly.', idempotent: true },
+	usageHints: { description: 'Looks up an active Todoist task by exact content match, optionally scoped to one project (all projects if left blank). Use to resolve a task name to its full record (including its ID) before updating or completing it. Read-only and idempotent; errors if no task matches the name exactly.', idempotent: true },
 	outputSchema: findTaskActionOutputSchema,
 	propertyGroups: [
 		{

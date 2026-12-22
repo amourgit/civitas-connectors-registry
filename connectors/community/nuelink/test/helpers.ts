@@ -1,13 +1,13 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { vi } from 'vitest';
 import { createMockActionContext } from '@civitas/connector-sdk';
 
 export function apiKeyAuth() {
-  return { type: AppConnectionType.CUSTOM_AUTH as const, props: { apiKey: ' key_test ' } };
+  return { type: CredentialType.CUSTOM_AUTH as const, props: { apiKey: ' key_test ' } };
 }
 
 export function legacyAuth() {
-  return { type: AppConnectionType.SECRET_TEXT as const, secret_text: ' tok_legacy ' };
+  return { type: CredentialType.SECRET_TEXT as const, secret_text: ' tok_legacy ' };
 }
 
 export function runAction({

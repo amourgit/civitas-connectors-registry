@@ -15,7 +15,7 @@ export const getListItemChangesAction = createAction({
   description: 'Gets the items of a SharePoint list that were added, changed or deleted.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Tracks changes to the items of a SharePoint list, one page at a time. The first call returns every item; pass @odata.nextLink back while it is present, then keep @odata.deltaLink and pass it later to get only the items added, changed or deleted since. List Lists returns the list IDs.',
     idempotent: true,

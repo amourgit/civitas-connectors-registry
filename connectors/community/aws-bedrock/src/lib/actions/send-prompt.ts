@@ -149,7 +149,7 @@ export const sendPrompt = createAction({
     let messageHistory: Message[] = [];
     if (memoryKey) {
       messageHistory =
-        (await store.get<Message[]>(memoryKey, StoreScope.PROJECT)) ?? [];
+        (await store.get<Message[]>(memoryKey, StoreScope.SHARED)) ?? [];
     }
 
     const userContent: ContentBlock[] = [{ text: prompt }];
@@ -188,7 +188,7 @@ export const sendPrompt = createAction({
       }
 
       if (memoryKey) {
-        await store.put(memoryKey, messageHistory, StoreScope.PROJECT);
+        await store.put(memoryKey, messageHistory, StoreScope.SHARED);
       }
 
       return extractConverseTextResponse(response);

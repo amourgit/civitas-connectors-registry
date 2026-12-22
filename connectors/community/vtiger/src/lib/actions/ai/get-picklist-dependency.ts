@@ -20,7 +20,7 @@ export const getPicklistDependencyAction = createAction({
   description: 'Returns which target picklist values are allowed for each source picklist value.',
   classification: 'READ',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the picklist dependency between two picklist fields of a module: for each source value, the target values Vtiger allows. Use it before setting dependent picklists so the update is accepted. hasDependency is false and mappings is empty when no dependency is configured for the pair.',
     idempotent: true,

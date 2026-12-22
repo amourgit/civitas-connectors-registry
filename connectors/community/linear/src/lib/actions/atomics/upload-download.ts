@@ -11,7 +11,7 @@ export const linearUploadDownloadAtomic = createAction({
   displayName: 'Download Linear Upload (AI)',
   description: 'Download a file uploaded to Linear (an uploads.linear.app link from an issue or comment).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads a private file uploaded to Linear, such as an image or log embedded in an issue description or comment, from its https://uploads.linear.app/... link and returns it as a flow file. Only uploads.linear.app links are accepted, because the API key is sent with the request, and redirects are followed only to Linear file hosts. The file size limit of this Activepieces deployment applies. Read-only and idempotent: the same link returns the same file.',
     idempotent: true,

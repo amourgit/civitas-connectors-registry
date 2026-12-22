@@ -12,7 +12,7 @@ export const createContactListAiAction = createAction({
   displayName: 'Create Contact List',
   description: 'Creates a new contact list.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Constant Contact contact list and returns its list_id. Names must be unique: a repeat with the same name fails with HTTP 409, so check List Contact Lists first.',
     idempotent: false,

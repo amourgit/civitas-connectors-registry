@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { InvoiceNinjaApiError, invoiceNinjaClient } from './client';
 
-export const invoiceninjaAuth = PieceAuth.CustomAuth({
+export const invoiceninjaAuth = ConnectorAuth.CustomAuth({
   description: `
     To connect Invoice Ninja (v5):
 
@@ -16,7 +16,7 @@ export const invoiceninjaAuth = PieceAuth.CustomAuth({
       description: 'https://invoicing.co for the hosted service, or your self-hosted address such as https://invoices.example.com',
       required: true,
     }),
-    access_token: PieceAuth.SecretText({
+    access_token: ConnectorAuth.SecretText({
       displayName: 'API Token',
       description: 'Settings > Account Management > API Tokens in Invoice Ninja.',
       required: true,

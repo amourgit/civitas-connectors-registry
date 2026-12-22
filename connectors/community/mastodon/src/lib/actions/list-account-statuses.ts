@@ -11,7 +11,7 @@ export const listAccountStatuses = createAction({
   displayName: 'List Account Statuses',
   description: 'List the statuses posted by an account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of statuses posted or boosted by an account, newest first, with cursors for further pages; filter to media, pinned posts, a hashtag, or exclude replies and boosts. For your own posts, get your account ID from Get My Account. Read-only and safe to retry.',
     idempotent: true,

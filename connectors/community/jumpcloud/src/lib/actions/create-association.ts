@@ -11,7 +11,7 @@ export const createAssociationAction = createAction({
     displayName: 'Create Association',
     description: 'Link two JumpCloud objects, such as adding a user to a group or giving a user group access to an application or device.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Associates two JumpCloud objects: user group or device group membership, or access between users/user groups and devices, device groups and SSO applications. Errors when the pair cannot be associated and lists the valid targets. Re-adding an existing association may fail with a conflict, so check before retrying.',
         idempotent: false,

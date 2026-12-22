@@ -17,7 +17,7 @@ export const updateComment = createAction({
   description: 'Edit an existing comment on a Trello card.',
   audience: 'ai',
   outputSchema: updateCommentActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Edits the text of an existing comment on a Trello card, identified by card_id and comment_id (the action id). Obtain card_id from Search Cards and comment_id from List Card Comments. Setting the same text again converges to the same comment, so it is idempotent.',
     idempotent: true,

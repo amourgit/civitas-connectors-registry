@@ -10,7 +10,7 @@ export const dropboxGetSaveUrlStatus = createAction({
   displayName: 'Get Save URL Status',
   description: 'Check the status of a Save URL job',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the status of a Save URL job started by Save URL to Dropbox, returning in_progress, complete with the saved file metadata, or failed. Call it once per check rather than looping; re-run it after a delay while the status is in_progress. Read-only.',
     idempotent: true,

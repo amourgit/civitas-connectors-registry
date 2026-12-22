@@ -11,7 +11,7 @@ export const googleContactsModifyContactGroupMembersAction = createAction({
   displayName: 'Add Or Remove Contact Group Members',
   description: 'Add contacts to a contact group or remove them from it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds contacts to a Google Contacts group and removes contacts from it in one call, taking opaque people/{id} resource names resolved with List Contacts or Search Contacts and a contactGroups/{id} group resolved with List Contact Groups. Additions are accepted by user-created groups and by the system groups contactGroups/myContacts and contactGroups/starred only; other system groups accept removals only. Combined additions and removals are capped at 1000, and the response reports contacts that were not found. Safe to retry — re-applying the same membership changes converges.',
     idempotent: true,

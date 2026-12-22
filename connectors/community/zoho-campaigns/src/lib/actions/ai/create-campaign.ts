@@ -13,7 +13,7 @@ export const createCampaignAiAction = createAction({
 	description: 'Creates a draft email campaign.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a draft email campaign addressed to mailing lists (keys from List Mailing Lists) and/or segments, which must hold at least one contact, and returns its campaignKey for Send Campaign or Schedule Campaign. Give a public Content URL, or the campaign has no content and cannot be sent. Accounts using topic management also need a Topic ID (from List Topics). Not idempotent: each call creates a new campaign.',
 		idempotent: false,

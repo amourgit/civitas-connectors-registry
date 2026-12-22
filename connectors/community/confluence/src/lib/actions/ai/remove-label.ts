@@ -12,7 +12,7 @@ export const removeLabelAction = createAction({
 	description: 'Removes a label from a page, blog post or attachment.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes one label by name from a Confluence page, blog post or attachment. Fails if the label is not on that content.',
 		idempotent: false,

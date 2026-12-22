@@ -22,7 +22,7 @@ export const getCurrentUser = createAction({
   displayName: 'Get Current User',
   description: 'Get the PostHog user who owns the API key.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the PostHog user that owns the connection\'s Personal API Key: uuid, email, name, and the organization and project currently selected in their PostHog UI (which may differ from the connection project). Useful to check which account and organization the connection uses. Never returns keys or tokens. Read-only.',
     idempotent: true,
   },

@@ -1,20 +1,20 @@
 import {
   createAction,
-  PieceAuth,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { inspectPdfFormActionOutputSchema } from '../output-schemas';
 import { pdfForm } from '../pdf-form';
 
 export const inspectPdfForm = createAction({
-  auth: PieceAuth.None(),
+  auth: ConnectorAuth.None(),
   audience: 'both',
   name: 'inspectPdfForm',
   classification: 'READ',
   displayName: 'Inspect PDF Form',
   description:
     'List the fields of a PDF form with their current values, and check whether Fill PDF Form can fill it.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Opens a PDF and reports whether it is a fillable form and which fields it has. kind is acroform (fillable), xfa (an Adobe XFA form that cannot be filled), flat (no form fields) or encrypted (password-protected). For each field it returns the exact name to use in Fill PDF Form, its label, type, page, max length, allowed options and current value (text, true or false for a checkbox, the chosen option, or a list for a multi-select list; null when empty), plus emptyData: an object with every fillable field set to null. Call it before Fill PDF Form to learn the field names and allowed values; names are often codes like 1a, so read the label and page to tell fields apart. To check a fill, run it on a copy filled with Flatten Form off; a flattened copy has no fields left, so use Extract Text on it instead. It also reads the answers from a form someone else filled in. Read-only and idempotent.',
     idempotent: true,

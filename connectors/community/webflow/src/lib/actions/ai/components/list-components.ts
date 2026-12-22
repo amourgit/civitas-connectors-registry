@@ -13,7 +13,7 @@ export const listComponentsAction = createAction({
 	description: 'Lists the components of a site.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists the reusable components of a site with each component's id, name and group. Pages with limit and offset. Get the site id from List Sites.",
 		idempotent: true,

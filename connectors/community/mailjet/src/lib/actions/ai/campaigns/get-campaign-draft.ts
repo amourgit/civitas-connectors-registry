@@ -13,7 +13,7 @@ export const mailjetGetCampaignDraftAction = createAction({
 	description: 'Gets one campaign draft.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets a campaign draft by its numeric ID, including its list, sender, subject and status.',
 		idempotent: true,

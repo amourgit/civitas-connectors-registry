@@ -10,7 +10,7 @@ export const listSolutions = createAction({
 	displayName: 'List Solutions',
 	description: 'Lists the solutions (workspaces of tables) your account can access.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns every SmartSuite solution the connected user can access, with ID, name, status and table/record counts. Use first to find a Solution ID, then List Tables. Read-only and idempotent.',
 		idempotent: true,
 	},

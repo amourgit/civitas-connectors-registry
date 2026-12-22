@@ -14,7 +14,7 @@ export const uploadAttachmentAiAction = createAction({
 	displayName: 'Upload Attachment',
 	description: 'Attaches a file to an issue.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Upload a file and attach it to an issue, returning the new attachment ID, name, size and content URL. Attachments must be enabled and the file within the site size limit. Not idempotent: each call adds another copy of the file.',
 		idempotent: false,

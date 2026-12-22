@@ -1,15 +1,15 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { sendpulseApiCall } from './client';
 import { HttpMethod } from '@civitas/connector-common';
 
-export const sendpulseAuth = PieceAuth.CustomAuth({
+export const sendpulseAuth = ConnectorAuth.CustomAuth({
   description: 'Enter your SendPulse client credentials',
   props: {
-    clientId: PieceAuth.SecretText({
+    clientId: ConnectorAuth.SecretText({
       displayName: 'Client ID',
       required: true,
     }),
-    clientSecret: PieceAuth.SecretText({
+    clientSecret: ConnectorAuth.SecretText({
       displayName: 'Client Secret',
       required: true,
     }),

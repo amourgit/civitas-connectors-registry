@@ -14,7 +14,7 @@ export const createTaskAction = createAction({
 	description: 'Adds a task to a project.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a task to a project; time entries are logged against tasks. Use List Projects to find the project ID. Not idempotent: each call creates another task.',
 		idempotent: false,

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { AppConnectionType, AppConnectionValueForAuthProperty, Store, TriggerStrategy } from '@civitas/connector-sdk'
+import { CredentialType, CredentialValueForAuthProperty, Store, TriggerStrategy } from '@civitas/connector-sdk'
 import { createMockPollingTriggerContext } from '@civitas/connector-sdk'
 
 type FakeFile = { kind: string, id: string, name: string, mimeType: string, createdTime: string }
@@ -107,8 +107,8 @@ function memoryStore() {
     return { store, read }
 }
 
-const auth: AppConnectionValueForAuthProperty<typeof googleDocsAuth> = {
-    type: AppConnectionType.OAUTH2,
+const auth: CredentialValueForAuthProperty<typeof googleDocsAuth> = {
+    type: CredentialType.OAUTH2,
     access_token: 'ya29.test',
     refresh_token: 'refresh-test',
     client_id: 'client-test',
@@ -121,12 +121,12 @@ const auth: AppConnectionValueForAuthProperty<typeof googleDocsAuth> = {
     data: {},
 }
 
-const hookContext = ({ store, isRepublish }: { store: Store, isRepublish?: boolean }): TriggerContext => ({
+const hookContext = ({ store, isResubscribe }: { store: Store, isResubscribe?: boolean }): TriggerContext => ({
     ...createMockPollingTriggerContext({ propsValue: { folderId: undefined } }),
     auth,
     propsValue: { folderId: undefined },
     store,
-    isRepublish,
+    isResubscribe,
     files: {
         write: async () => 'file-url',
         upload: async () => ({ id: 'file-id', url: 'file-url' }),
@@ -197,8 +197,8 @@ describe('Google Docs New Document behaviour', () => {
         addDoc({ id: 'new-1' })
         expect(ids({ events: await trigger.run(hookContext({ store })) })).toEqual(['new-1'])
         expect(await trigger.run(hookContext({ store }))).toEqual([])
-        await trigger.onDisable(hookContext({ store, isRepublish: true }))
-        await trigger.onEnable(hookContext({ store, isRepublish: true }))
+        await trigger.onDisable(hookContext({ store, isResubscribe: true }))
+        await trigger.onEnable(hookContext({ store, isResubscribe: true }))
         expect(await trigger.run(hookContext({ store }))).toEqual([])
         addDoc({ id: 'new-2' })
         expect(ids({ events: await trigger.run(hookContext({ store })) })).toEqual(['new-2'])

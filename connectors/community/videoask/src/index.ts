@@ -1,10 +1,10 @@
 
-import { createPiece } from "@civitas/connector-sdk";
+import { createConnector } from "@civitas/connector-sdk";
 import { createContact } from "./lib/actions/create-contact";
 import { videoaskAuth } from "./lib/common/auth";
 import { createCustomApiCallAction, HttpMethod } from "@civitas/connector-common";
 import { makeRequest } from "./lib/common/client";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { formContactMessage } from "./lib/triggers/form-contact-message";
 import { formTranscribed } from "./lib/triggers/form-transcribed";
 import { newFormResponse } from "./lib/triggers/new-form-response";
@@ -15,13 +15,12 @@ import { searchForm } from "./lib/actions/search-form";
 import { updateContact } from "./lib/actions/update-contact";
 import { organizationIdDropdown } from "./lib/common/props";
 
-export const videoask = createPiece({
+export const videoask = createConnector({
   displayName: "VideoAsk",
   auth: videoaskAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/videoask.png",
   authors: ['sanket-a11y'],
-  categories: [PieceCategory.FORMS_AND_SURVEYS],
+  categories: [ConnectorCategory.FORMS_AND_SURVEYS],
   actions: [
     addTagToContact,
     createContact,

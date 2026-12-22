@@ -11,7 +11,7 @@ export const taskStarted = createTrigger({
   name: 'task_started',
   displayName: 'Task Started',
   description: 'Triggers when a task is started',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a worker begins an Onfleet task, meaning the assigned driver has started en route to the task destination. Represents the transition of a task into the active in-progress state, useful for starting live-tracking notifications. The payload includes the full task object.',
   },

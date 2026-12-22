@@ -1,5 +1,5 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { productboardAuth } from './auth';
 
 const PRODUCTBOARD_API_BASE_URL = 'https://api.productboard.com';
@@ -14,7 +14,7 @@ export const productboardCommon = {
         body = undefined,
         queryParams = undefined,
     }: {
-        auth: AppConnectionValueForAuthProperty<typeof productboardAuth>;
+        auth: CredentialValueForAuthProperty<typeof productboardAuth>;
         method: HttpMethod;
         resourceUri: string;
         body?: any;

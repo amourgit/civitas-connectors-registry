@@ -9,7 +9,7 @@ export const getTableRowsAction = createAction({
   classification: 'SEARCH',
   description: 'List rows of a table in a worksheet',
   audience: 'both',
-  aiMetadata: { description: 'List the data rows of a defined Excel table (by table id) in a worksheet, returning each row as an array of cell values. Use for structured tables; for arbitrary worksheet rows use Get Worksheet Rows, or a specific range with Get Cells in Range. Read-only and idempotent; an optional limit caps how many rows are returned.', idempotent: true },
+  usageHints: { description: 'List the data rows of a defined Excel table (by table id) in a worksheet, returning each row as an array of cell values. Use for structured tables; for arbitrary worksheet rows use Get Worksheet Rows, or a specific range with Get Cells in Range. Read-only and idempotent; an optional limit caps how many rows are returned.', idempotent: true },
   displayName: 'Get Table Rows',
   propertyGroups: [
     {

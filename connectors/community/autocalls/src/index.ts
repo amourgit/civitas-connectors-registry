@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from "@civitas/connector-sdk";
+import { createConnector, ConnectorAuth } from "@civitas/connector-sdk";
 import { makePhoneCall } from "./lib/actions/make-phone-call";
 import { phoneCallEnded } from "./lib/triggers/phone-call-ended";
 import { addLead } from "./lib/actions/add-lead";
@@ -11,7 +11,7 @@ import { deleteLead } from "./lib/actions/delete-lead";
 
 export const baseApiUrl = 'https://app.autocalls.ai/';
 
-export const autocallsAuth =  PieceAuth.SecretText({
+export const autocallsAuth =  ConnectorAuth.SecretText({
     displayName: 'API Key',
     description: 'Create an API key in your Autocalls account and paste the value here. Get API key here -> https://app.autocalls.ai.',
     required: true,
@@ -46,10 +46,9 @@ export const autocallsAuth =  PieceAuth.SecretText({
     }
   })
 
-export const autocalls = createPiece({
+export const autocalls = createConnector({
   displayName: "Autocalls",
   auth:autocallsAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/autocalls.png",
   description: "Automate phone calls using our AI calling platform.",
   authors: ['Zebi15'],

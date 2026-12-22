@@ -14,7 +14,7 @@ export const attioQueryRecordsAction = createAction({
 	description: 'Lists records in an object, with optional filter and sort.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists records of one object, optionally filtered and sorted with Attio filter syntax, e.g. {"name": "Acme"} or {"email_addresses": {"$contains": "@acme.com"}}. Use Search Records for fuzzy text search across objects. Paginate with Limit and Offset.',
 		idempotent: true,
 	},

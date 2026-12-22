@@ -10,7 +10,7 @@ export const getChannelTeams = createAction({
   description: 'List the teams a channel belongs to.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the Twitch teams a broadcaster is a member of (default: the connected account). Returns teams[] with id, team_name, team_display_name, info (HTML), thumbnail_url, banner, background_image_url, created_at and updated_at, plus broadcaster_id/login/name. A channel in no team returns an empty list.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const shopifyAiDeleteProductMedia = createAction({
   displayName: 'Remove Product Media',
   description: 'Remove images, videos or 3D models from a product.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Detaches media from a product: it disappears from the product gallery and from any variant that used it. The file itself stays in the store\'s Files library (it is not deleted there), except for media whose upload FAILED: Shopify cannot detach those, so they are deleted. Needs the write_files (or write_themes) access scope. Media ids come from list_product_media. A repeat call is not guaranteed to succeed once the media is detached.',
     idempotent: false,

@@ -14,7 +14,7 @@ export const updateTopicAction = createAction({
   displayName: 'Update Topic',
   description: 'Changes the title or category of a Discourse topic.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Rename a Discourse topic and/or move it to another category, by numeric topic ID. Omitted fields stay unchanged; at least one is required. To edit the body text use Update Post on the first post. Sets absolute values, so safe to retry.',
     idempotent: true,

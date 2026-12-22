@@ -14,7 +14,7 @@ export const getPersonalCalendarSummaryAction = createAction({
   description: 'Gets the events of today and the next six days from personal tasks and personal workspaces.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a short calendar overview limited to personal tasks and personal workspaces of the connected user: the events of today and of the next six days, each group with its total and its first events. Use Get Calendar Summary for all workspaces.',
     idempotent: true,

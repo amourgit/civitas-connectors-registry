@@ -14,7 +14,7 @@ export const zohoDeskGetContactsByIdsAction = createAction({
 	description: 'Gets several contacts by ID in one call.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets several contacts by ID in one call, in the same shape as Get Contact.',
 		idempotent: true,
 	},

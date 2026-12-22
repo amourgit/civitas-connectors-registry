@@ -1,8 +1,8 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { makeRequest } from './client';
 
-export const tidelyAuth = PieceAuth.SecretText({
+export const tidelyAuth = ConnectorAuth.SecretText({
   displayName: 'Tidely API Key',
   description: 'Your Tidely API Key. Get it from your Tidely account settings.',
   required: true,

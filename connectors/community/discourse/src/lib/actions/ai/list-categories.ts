@@ -13,7 +13,7 @@ export const listCategoriesAction = createAction({
   displayName: 'List Categories',
   description: 'Lists all Discourse categories, including subcategories.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List every Discourse category the API user can see, with subcategories flattened (parent_category_id set). Use it to find the numeric Category ID that other actions need. Read-only.',
     idempotent: true,

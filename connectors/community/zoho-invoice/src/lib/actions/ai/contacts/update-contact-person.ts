@@ -14,7 +14,7 @@ export const updateContactPersonAction = createAction({
 	description: "Changes a contact person's details.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes the fields you set on a contact person; fields left empty keep their current value. Use List Contacts for the contact ID and List Contact Persons for the person ID. Enabling portal access sends a real invitation email.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const lettaListTools = createAction({
   classification: 'SEARCH',
   audience: 'ai',
   outputSchema: lettaSchemas.toolList,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists tools in the Letta project (built-in and custom), optionally by exact name or a search text. Use to find a tool ID for Attach Tool or Create Agent. Returns one page plus next_cursor. Read-only.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const mauticGetTweetAction = createAction({
 	description: 'Gets one Mautic tweet by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a single tweet template by its numeric id. Needs the Social plugin.',
 		idempotent: true,
 	},

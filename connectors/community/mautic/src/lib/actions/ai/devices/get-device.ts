@@ -13,7 +13,7 @@ export const mauticGetDeviceAction = createAction({
 	description: 'Gets one Mautic device by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a single device by its numeric id, with its contact.',
 		idempotent: true,
 	},

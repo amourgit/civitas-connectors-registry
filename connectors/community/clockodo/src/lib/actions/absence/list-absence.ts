@@ -12,7 +12,7 @@ export default createAction({
   description: 'Fetches absences from Clockodo',
   audience: 'human',
   outputSchema: clockodoOutputSchemas.absences,
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches Clockodo absence records for a required year, optionally filtered to a single user. An absence is listed under the year it starts in, so one that runs from December into January is found under the December year. Use to list or report on time off; to read one absence by id instead, use Get Absence. Read-only and idempotent.',
     idempotent: true,

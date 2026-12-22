@@ -12,7 +12,7 @@ export const zoomDeleteMeeting = createAction({
   description: 'Delete a meeting, or one occurrence of a recurring meeting.',
   classification: 'DESTRUCTIVE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Deletes a Zoom meeting, or one occurrence of a recurring meeting, and can email the host and registrants a cancellation. Use only when the user asks to cancel a meeting; this cannot be undone. Not idempotent: a repeat call fails with meeting not found, because Zoom cannot tell an already-deleted meeting from a wrong ID.',
     idempotent: false,
   },

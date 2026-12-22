@@ -12,7 +12,7 @@ export const deleteSitemap = createAction({
   displayName: 'Delete a Sitemap',
   description: 'Removes a sitemap from the Sitemaps report of a site.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a sitemap picked from a list from the Sitemaps report of a property. Agents use Delete Sitemap (by Site URL). Deleting a sitemap that is already gone also succeeds, so it is safe to retry.',
     idempotent: true,

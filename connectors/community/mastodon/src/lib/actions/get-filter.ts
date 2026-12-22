@@ -11,7 +11,7 @@ export const getFilter = createAction({
   displayName: 'Get Filter',
   description: 'Get one of your content filters by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one of the connected account\'s content filters by ID, with its keywords, contexts and action. Use List Filters to find IDs. Requires Mastodon 4.0 or later. Read-only and safe to retry.',
     idempotent: true,

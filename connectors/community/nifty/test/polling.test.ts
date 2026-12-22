@@ -92,7 +92,7 @@ describe('New Task trigger', () => {
     sendRequest.mockResolvedValueOnce(ok({ tasks: [task({ id: 'old', created_at: T0 })] }));
     await hook({ fn: newTask.onEnable, ctx: triggerContext({ propsValue: props, store }) });
     await hook({ fn: newTask.onDisable, ctx: triggerContext({ propsValue: props, store }) });
-    await hook({ fn: newTask.onEnable, ctx: triggerContext({ propsValue: props, store, isRepublish: true }) });
+    await hook({ fn: newTask.onEnable, ctx: triggerContext({ propsValue: props, store, isResubscribe: true }) });
     expect(sendRequest).toHaveBeenCalledTimes(1);
     sendRequest.mockResolvedValueOnce(ok({ tasks: [task({ id: 'old', created_at: T0 }), task({ id: 'gap', created_at: T1 })] }));
     expect(await hook({ fn: newTask.run, ctx: triggerContext({ propsValue: props, store }) })).toEqual([task({ id: 'gap', created_at: T1 })]);
@@ -101,7 +101,7 @@ describe('New Task trigger', () => {
   it('reseeds on republish when the inputs changed, and on a plain re-enable', async () => {
     const store = new Map<string, string>([['nifty_new_task_cursor', JSON.stringify({ cp: T0, seen: ['x'], fp: '["p1",true]' })]]);
     sendRequest.mockResolvedValueOnce(ok({ tasks: [task({ id: 'y', created_at: T1 })] }));
-    await hook({ fn: newTask.onEnable, ctx: triggerContext({ propsValue: { project: 'p2' }, store, isRepublish: true }) });
+    await hook({ fn: newTask.onEnable, ctx: triggerContext({ propsValue: { project: 'p2' }, store, isResubscribe: true }) });
     expect(JSON.parse(store.get('nifty_new_task_cursor') ?? '{}')).toEqual({ cp: T1, seen: ['y'], fp: '["p2",true]' });
     sendRequest.mockResolvedValueOnce(ok({ tasks: [task({ id: 'z', created_at: T1 }), task({ id: 'y', created_at: T1 })] }));
     await hook({ fn: newTask.onEnable, ctx: triggerContext({ propsValue: { project: 'p2' }, store }) });
@@ -155,7 +155,7 @@ describe('Task Completed trigger', () => {
     const stored = { cp: T0, seen: [`t1:${T0}`], fp: '["p1",true]' };
     const store = new Map<string, string>([['nifty_task_completed_cursor', JSON.stringify(stored)]]);
     await hook({ fn: taskCompleted.onDisable, ctx: triggerContext({ propsValue: { project: 'p1' }, store }) });
-    await hook({ fn: taskCompleted.onEnable, ctx: triggerContext({ propsValue: { project: 'p1' }, store, isRepublish: true }) });
+    await hook({ fn: taskCompleted.onEnable, ctx: triggerContext({ propsValue: { project: 'p1' }, store, isResubscribe: true }) });
     expect(sendRequest).not.toHaveBeenCalled();
     expect(JSON.parse(store.get('nifty_task_completed_cursor') ?? '{}')).toEqual(stored);
   });
@@ -215,7 +215,7 @@ describe('New Project trigger', () => {
     sendRequest.mockResolvedValueOnce(ok({ projects: [{ id: 'p1', name: 'A' }] }));
     await hook({ fn: newProject.onEnable, ctx: triggerContext({ propsValue: {}, store }) });
     await hook({ fn: newProject.onDisable, ctx: triggerContext({ propsValue: {}, store }) });
-    await hook({ fn: newProject.onEnable, ctx: triggerContext({ propsValue: {}, store, isRepublish: true }) });
+    await hook({ fn: newProject.onEnable, ctx: triggerContext({ propsValue: {}, store, isResubscribe: true }) });
     sendRequest.mockResolvedValueOnce(ok({ projects: [{ id: 'p1', name: 'A' }, { id: 'p2', name: 'B' }] }));
     expect(await hook({ fn: newProject.run, ctx: triggerContext({ propsValue: {}, store }) })).toEqual([{ id: 'p2', name: 'B' }]);
     expect(sendRequest).toHaveBeenCalledTimes(2);

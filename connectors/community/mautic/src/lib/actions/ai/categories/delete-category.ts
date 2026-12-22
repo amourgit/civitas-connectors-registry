@@ -13,7 +13,7 @@ export const mauticDeleteCategoryAction = createAction({
 	description: 'Permanently deletes a Mautic category.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a category; items in it become uncategorized. Cannot be undone.',
 		idempotent: false,

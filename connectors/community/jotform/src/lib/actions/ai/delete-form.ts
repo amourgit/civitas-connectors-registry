@@ -12,7 +12,7 @@ export const deleteForm = createAction({
   displayName: 'Delete Form',
   description: 'Move a form to the trash.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Moves a form to the connected account's trash. Recoverable from the Jotform UI, not a hard delete. Pairs with Create Form. Re-deleting an already-trashed form is a no-op.",
     idempotent: true,

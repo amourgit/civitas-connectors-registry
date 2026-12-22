@@ -11,7 +11,7 @@ export const getEventTypeAction = createAction({
   displayName: 'Get Event Type',
   description: 'Gets one event type.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get one Calendly event type by URI or UUID: name, duration and duration options, kind, active flag, locations, custom questions, profile and scheduling URL. Read-only.',
     idempotent: true,

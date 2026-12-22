@@ -13,7 +13,7 @@ export const pineconeRerankDocumentsAction = createAction({
 	description: 'Orders documents by relevance to a query with a hosted reranking model.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Scores documents against a query with a hosted reranking model (from List Models) and returns them most relevant first with scores and original positions. Documents are strings, or objects whose Rank Fields hold the text.',
 		idempotent: true,

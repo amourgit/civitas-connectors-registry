@@ -13,7 +13,7 @@ export const listTasksAction = createAction({
 	description: 'Lists the tasks of a project.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the tasks of one project with task_id, name, rate and status, one page at a time. Use List Projects to find the project ID. Use it to find the task ID that time entries need.',
 		idempotent: true,

@@ -15,7 +15,7 @@ export const searchCatalogItemsAction = createAction({
   displayName: 'Search Catalog Items',
   description: 'Finds products and services in the Square catalog by name, category or location.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the Square item catalog by text (name, SKU, description), category ID and/or location ID, and returns one page of items with their variations (variation IDs, SKUs and prices). Use it to find the variation ID needed by Create Order, inventory and price updates. Read-only and safe to retry.',
     idempotent: true,

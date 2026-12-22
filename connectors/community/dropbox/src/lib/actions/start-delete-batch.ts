@@ -10,7 +10,7 @@ export const dropboxStartDeleteBatch = createAction({
   displayName: 'Start Delete Batch',
   description: 'Delete many files or folders in one job',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts a job deleting up to 1000 Dropbox files or folders in one call. Deleted entries go to trash and remain restorable, they are not erased. Small batches complete immediately; larger ones return an async job id that Get Delete Batch Status polls. Not idempotent: a second call fails on paths already deleted.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const deletePostAction = createAction({
   displayName: 'Delete Post',
   description: 'Deletes a Discourse post.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete one Discourse post by numeric post ID. Deleting the first post of a topic deletes the topic. Only call when the user clearly asked to delete. A post that was already soft-deleted is reported with already_deleted true, so retries are safe; an unknown ID fails with a not found error.',
     idempotent: true,

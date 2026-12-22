@@ -13,7 +13,7 @@ export const getIssueAction = createAction({
   displayName: 'Get Issue',
   description: 'Retrieves full details of an issue including all custom field values.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch the full details of a single issue by its ID (like "2-38" or "APT-5"), including summary, description, tags and all custom field values. It does not return attachments or comments; use List Attachments and List Comments for those. Read-only and idempotent.',
     idempotent: true,

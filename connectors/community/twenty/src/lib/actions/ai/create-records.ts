@@ -13,7 +13,7 @@ export const createRecordsAction = createAction({
 	description: 'Creates up to 60 records of one object in a single call.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates 1 to 60 records of the same object in one call, each a JSON object of field values (same format as Create Record). Prefer it over repeated Create Record calls for imports. The batch succeeds or fails as a whole. Not idempotent unless Upsert is on.',
 		idempotent: false,

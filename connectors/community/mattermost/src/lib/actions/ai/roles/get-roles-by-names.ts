@@ -12,7 +12,7 @@ export const getRolesByNamesAction = createAction({
   description: 'Gets several roles and their permissions by name.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the roles matching the given names with their permissions; names that match no role are left out. Use List Roles to see every role.',
     idempotent: true,

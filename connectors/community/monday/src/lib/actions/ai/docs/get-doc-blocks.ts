@@ -11,7 +11,7 @@ export const getDocBlocksAction = createAction({
   displayName: 'Get Doc Blocks',
   description: 'Gets the content blocks of a monday doc.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch the raw content blocks (ID, type, position, parent and JSON content) of a monday.com doc, paginated. Use when you need block IDs to update, delete or insert after a specific block; to read the doc as text prefer Export Doc as Markdown. Read-only and safe to retry.',
     idempotent: true,

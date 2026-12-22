@@ -14,7 +14,7 @@ export const dripTagAppliedEvent = createTrigger({
   classification: 'READ',
   displayName: 'Tag Applied',
   description: 'Triggers when a tag is applied to a subscriber.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a tag is applied to a subscriber in the selected Drip account (Drip event subscriber.applied_tag), optionally only for one tag; the payload has the subscriber and the tag in data.properties.tag.',
   },
   props: {

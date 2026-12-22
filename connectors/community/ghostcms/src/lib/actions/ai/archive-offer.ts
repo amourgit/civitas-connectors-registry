@@ -13,7 +13,7 @@ export const ghostArchiveOffer = createAction({
   displayName: 'Archive Offer',
   description: 'Archive an offer so it can no longer be redeemed.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Archives an offer: its link and code stop working for new redemptions, while members who already redeemed it keep their discount. Staff can reactivate it in Ghost Admin. Archiving an archived offer is a no-op.',
     idempotent: true,

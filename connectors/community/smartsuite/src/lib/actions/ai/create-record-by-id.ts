@@ -12,7 +12,7 @@ export const createRecordByIdAi = createAction({
 	displayName: 'Create Record (by Table ID)',
 	description: 'Creates a record from a JSON object keyed by field slug.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates one SmartSuite record. Fields is a JSON object keyed by field slug, in SmartSuite\'s value format: text/number as plain values, single select as the choice value, status as {"value":"<choice>"}, date as {"date":"2026-10-12T00:00:00Z","include_time":false}, linked records/users as arrays of IDs, emails and links as arrays of strings. Get slugs and choice values from Get Table Schema (by ID). Returns the created record with its id. Not idempotent: each call creates another record.',
 		idempotent: false,
 	},

@@ -10,7 +10,7 @@ export const findUserByNameAction = createAction({
 	displayName: 'Find Subscriber by Name',
 	description: 'Finds subscribers by full name. ManyChat returns at most 100 matches.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches ManyChat subscribers by full name and returns whether any matched plus up to 100 matches (ManyChat limit, no paging). Use when you only know the contact name; for email or phone use "Find Subscriber by Email or Phone". Read-only.',
 		idempotent: true,

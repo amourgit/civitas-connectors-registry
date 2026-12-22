@@ -13,7 +13,7 @@ export const mauticDeleteCampaignAction = createAction({
 	description: 'Permanently deletes a Mautic campaign.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a campaign and its event history. Cannot be undone.',
 		idempotent: false,
 	},

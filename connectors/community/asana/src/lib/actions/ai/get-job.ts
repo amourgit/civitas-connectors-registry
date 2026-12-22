@@ -11,7 +11,7 @@ export const asanaGetJobAction = createAction({
   displayName: 'Get Job',
   description: 'Check the status of an asynchronous Asana job.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the current status of an asynchronous job started by Duplicate Task or Duplicate Project: not_started, in_progress, succeeded or failed, plus the new_task or new_project it produced. A single status read, not a wait; call it again later while the job is still running. Read-only and safe to retry.',
     idempotent: true,

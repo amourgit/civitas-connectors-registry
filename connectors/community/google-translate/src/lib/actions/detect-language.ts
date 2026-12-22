@@ -10,7 +10,7 @@ export const detectLanguageAction = createAction({
 	displayName: 'Detect Language',
 	description: 'Detect the language of a text with Google Cloud Translation',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Detects the language of a text and returns Google's top guess as a language code, its English name and a 0 to 1 confidence. Use before branching on language; to translate, call Translate text directly since it detects the source on its own. Read only, safe to retry.",
 		idempotent: true,

@@ -11,7 +11,7 @@ export const createDraftEmailAction = createAction({
 	displayName: 'Create Draft Email',
 	description: 'Save a new email to your Drafts folder without sending it.',
 	audience: 'human',
-	aiMetadata: { description: 'Creates a new unsent draft email in the Outlook mailbox with recipients, subject, body, and optional attachments. Use this to stage a message for later review or sending (pair with Send Draft Email). Not idempotent: each call creates a separate draft.', idempotent: false },
+	usageHints: { description: 'Creates a new unsent draft email in the Outlook mailbox with recipients, subject, body, and optional attachments. Use this to stage a message for later review or sending (pair with Send Draft Email). Not idempotent: each call creates a separate draft.', idempotent: false },
 	outputSchema: draftMessageActionOutputSchema,
 	propertyGroups: [
 		{

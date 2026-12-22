@@ -12,7 +12,7 @@ export const deleteDubbing = createAction({
   description: 'Permanently delete a dubbing project',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a dubbing project and its results. Cannot be undone; a second call on the same id fails.',
     idempotent: false,
   },

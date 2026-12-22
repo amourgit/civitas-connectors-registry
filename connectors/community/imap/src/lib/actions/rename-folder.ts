@@ -16,7 +16,7 @@ export const renameFolder = createAction({
   displayName: 'Rename Folder',
   description: 'Renames or moves a folder to a new path.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames an IMAP folder, or moves it under another parent, by giving its full new path. INBOX and folders the server flags as special-use (Trash, Sent, Drafts and so on) cannot be renamed. Not idempotent: a repeat call fails because the old path no longer exists.',
     idempotent: false,

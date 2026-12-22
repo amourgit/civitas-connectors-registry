@@ -13,7 +13,7 @@ export const mauticListTweetsAction = createAction({
 	description: 'Lists Mautic tweets.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists tweet templates used by campaigns. Needs the Social plugin with Twitter configured. Page with Start and Limit; the response has the total count.',
 		idempotent: true,

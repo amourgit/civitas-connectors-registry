@@ -15,7 +15,7 @@ export const stripeGetPromotionCode = createAction({
   displayName: 'Get Promotion Code (Agent)',
   description: 'Retrieve a promotion code by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single promotion code by its ID (e.g., promo_...). Use List Promotion Codes to discover IDs. Read-only and idempotent.',
     idempotent: true,

@@ -1,7 +1,7 @@
-import { Property, DynamicPropsValue, PieceAuth, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { Property, DynamicPropsValue, ConnectorAuth, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { ServiceNowClient } from './client';
 
-export const servicenowAuth = PieceAuth.CustomAuth({
+export const servicenowAuth = ConnectorAuth.CustomAuth({
   required: true,
   props: {
     instanceUrl: Property.ShortText({
@@ -148,7 +148,7 @@ export const catalogItemDropdown = Property.Dropdown({
   },
 });
 
-export function createServiceNowClient(auth: AppConnectionValueForAuthProperty<typeof servicenowAuth>): ServiceNowClient {
+export function createServiceNowClient(auth: CredentialValueForAuthProperty<typeof servicenowAuth>): ServiceNowClient {
   return new ServiceNowClient({
     instanceUrl: auth.props.instanceUrl,
     auth: {

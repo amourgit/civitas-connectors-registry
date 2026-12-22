@@ -12,7 +12,7 @@ export const listTasks = createAction({
   description: 'List tasks by status (open, overdue, completed...)',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists one page of Freshsales tasks matching a filter (open, due today, due tomorrow, overdue or completed). Returns tasks, page and has_more; call again with Page + 1 while has_more is true.',
     idempotent: true,

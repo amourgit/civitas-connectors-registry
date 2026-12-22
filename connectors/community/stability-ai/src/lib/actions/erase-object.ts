@@ -11,7 +11,7 @@ export const eraseObject = createAction({
   displayName: 'Erase Object',
   description: 'Remove unwanted objects, blemishes or text from an image using a mask (5 credits).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the masked area of an image (objects, blemishes, text) and fills it in to match the surroundings; costs 5 credits. Needs a mask image, or an image whose transparent pixels mark the area. To replace something with new content use Inpaint or Search and Replace. Each call is charged.',
     idempotent: false,

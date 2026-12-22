@@ -13,7 +13,7 @@ export const getPostThreadAction = createAction({
   description: 'Gets a post together with every post in its thread.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the root post and all replies of the thread that contains the given post (root or any reply). Use Get Post for a single post.',
     idempotent: true,

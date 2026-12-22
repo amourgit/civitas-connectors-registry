@@ -13,7 +13,7 @@ export const regenerateTeamInviteIdAction = createAction({
   description: 'Replaces a team\'s invite ID, so old invite links stop working.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Issues a new invite ID for the team and returns the team with it; every earlier invite link stops working. Needs the manage_team permission. Not idempotent: each call issues a different ID.',
     idempotent: false,

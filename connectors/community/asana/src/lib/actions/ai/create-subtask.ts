@@ -11,7 +11,7 @@ export const asanaCreateSubtaskAction = createAction({
   displayName: 'Create Subtask',
   description: 'Create a subtask under an existing Asana task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new subtask under a parent task, with optional description, assignee, due date or due time, start date and followers. Use Create Project Task for a top-level task in a project. Each call creates a separate subtask, so retries duplicate.',
     idempotent: false,

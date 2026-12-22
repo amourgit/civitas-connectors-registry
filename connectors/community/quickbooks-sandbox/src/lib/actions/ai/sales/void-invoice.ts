@@ -12,7 +12,7 @@ export const voidInvoiceAction = createAction({
 	description: 'Voids an invoice, keeping it on record with zero amounts.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Voids one invoice: its amounts become zero and it stays on record marked Voided, unlike Delete Invoice which removes it. Cannot be undone. Get the id from List Invoices.',
 		idempotent: false,

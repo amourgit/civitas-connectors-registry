@@ -14,7 +14,7 @@ export const getReferencesToItemByFieldAction = createAction({
   description: 'Lists the items that reference an item through one app-reference field.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists, one page at a time, the items that link to the given item through one app-reference field, each with its item id, title and link. Use Get Item References for every field at once. The item id comes from Filter Items or Get Item; the field id (a field of the referencing app) from Get App.',
     idempotent: true,

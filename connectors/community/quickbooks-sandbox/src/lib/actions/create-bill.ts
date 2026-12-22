@@ -13,7 +13,7 @@ export const createBillAction = createAction({
 	displayName: 'Create Bill',
 	description: 'Creates a bill (accounts payable) in QuickBooks.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Record a new bill owed to a vendor, with one or more account-based line items (each needs an amount and an expense account Id, and optionally a Class Id on QuickBooks Plus/Advanced). Optionally set the bill date, due date, bill number, and memo. Not idempotent: each call creates a new bill, so guard against duplicates.',
 		idempotent: false,
 	},

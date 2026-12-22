@@ -11,7 +11,7 @@ export const deleteVotingAction = createAction({
   description: 'Deletes a voting from an app.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one voting from a Podio app. The voting id comes from Get App Votings or Create Voting.',
     idempotent: false,

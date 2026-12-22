@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { dripApi } from './common/client';
 
-export const dripAuth = PieceAuth.SecretText({
+export const dripAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: 'Your Drip API token. In Drip go to Settings → User Settings → API Token (https://www.getdrip.com/user/edit) and copy the token.',

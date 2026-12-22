@@ -13,7 +13,7 @@ export const getMeetingUrlAction = createAction({
   description: 'Gets the join URL of a meeting item; starts the meeting for its organizer.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the URL to join the online meeting on a meeting item. When the connected user is the organizer, Podio also starts the meeting. The item id comes from Filter Items or Get Item.',
     idempotent: true,

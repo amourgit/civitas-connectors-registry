@@ -122,17 +122,17 @@ function memoryStore() {
 
 function hookContext({
   store,
-  isRepublish,
+  isResubscribe,
 }: {
   store: ReturnType<typeof memoryStore>;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
 }) {
   return {
     auth: {},
     propsValue: {},
     files: { write: async () => 'https://files.test/x' },
     store,
-    isRepublish,
+    isResubscribe,
   };
 }
 
@@ -200,11 +200,11 @@ describe('New Email behaviour', () => {
     expect(await poll({ store })).toEqual([]);
     await callHook({
       hook: 'onDisable',
-      context: hookContext({ store, isRepublish: true }),
+      context: hookContext({ store, isResubscribe: true }),
     });
     await callHook({
       hook: 'onEnable',
-      context: hookContext({ store, isRepublish: true }),
+      context: hookContext({ store, isResubscribe: true }),
     });
     expect(await poll({ store })).toEqual([]);
     addMessage({ id: 'new-2' });

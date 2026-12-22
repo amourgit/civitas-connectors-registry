@@ -6,7 +6,7 @@ import {
   Property,
   MarkdownVariant,
   DropdownOption,
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
 } from '@civitas/connector-sdk';
 import { getGraphBaseUrl } from '../common/microsoft-cloud';
 import { microsoftSharePointCommon } from '../common';
@@ -23,7 +23,7 @@ export const newFileInSubfoldersTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New File in Subfolders',
   description: 'Triggers when a file is added to a direct subfolder of a folder.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new file is added to any of the immediate (first-level) subfolders of a chosen parent folder in a SharePoint drive. Each event represents one newly added file. Only subfolders that existed when the flow was activated are monitored; subfolders created later are not watched.',
   },
   props: {
@@ -43,7 +43,7 @@ export const newFileInSubfoldersTrigger = createTrigger({
             options: [],
           };
         }
-        const authValue = auth as PiecePropValueSchema<
+        const authValue = auth as ConnectorPropValueSchema<
           typeof microsoftSharePointAuth
         >;
         const cloud = (authValue as OAuth2PropertyValue).props?.['cloud'] as string | undefined;

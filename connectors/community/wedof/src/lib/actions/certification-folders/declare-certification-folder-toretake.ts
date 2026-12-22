@@ -11,7 +11,7 @@ export const declareCertificationFolderToRetake = createAction({
   displayName: 'Passer à « À repasser » le dossier de certification',
   description: "Enregistre que le candidat doit repasser l'examen, avec les nouvelles dates.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Transition a Wedof certification folder into the 'toRetake' state when the candidate must resit the exam, optionally recording the detailed result, European language level, re-exam dates, place, and type. Pick this for a retake rather than declaring success/failure outright; it follows the certification-folder state machine and is not idempotent. Requires the folder's externalId.",
     idempotent: false,

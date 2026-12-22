@@ -13,7 +13,7 @@ export const senderListGroupSubscribersAction = createAction({
 	description: 'Lists one page of the subscribers in a group.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists one page of the subscribers in one group, with their ID, email, name and statuses. Page through with Page and Limit using the returned meta. Sender answers an empty group with the error "This group has no active subscribers".',
 		idempotent: true,

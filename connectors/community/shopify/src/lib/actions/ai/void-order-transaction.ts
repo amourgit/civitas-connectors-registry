@@ -15,7 +15,7 @@ export const shopifyAiVoidOrderTransaction = createAction({
   displayName: 'Void Payment Authorization',
   description: 'Void an uncaptured payment authorization on an order.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes payment state: voids an authorization that has not been captured, releasing the hold on the customer\'s card so it can no longer be captured. Needs the AUTHORIZATION transaction id from list_order_transactions. Use create_refund instead for money that was already captured. Cannot be undone; a repeat call fails.',
     idempotent: false,

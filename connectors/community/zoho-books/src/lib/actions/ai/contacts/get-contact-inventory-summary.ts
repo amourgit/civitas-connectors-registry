@@ -15,7 +15,7 @@ export const getContactInventorySummaryAction = createAction({
   description: 'Gets the inventory summary of a Zoho Books contact.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the inventory summary of a contact (the quantities of items sold to or bought from it). Needs inventory tracking enabled in Zoho Books.',
     idempotent: true,

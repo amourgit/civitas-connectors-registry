@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   isNil,
   Property,
@@ -40,7 +40,7 @@ export const eventCancelled = createTrigger({
   classification: 'READ',
   displayName: 'Event Cancelled',
   description: 'Fires when an event is canceled or deleted.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an event in the selected calendar is cancelled or deleted, detected by polling. Each fired item is the cancelled event. Deleting a whole recurring series fires once for the series; cancelling one occurrence fires once for that occurrence. Optionally scoped to one specific event, and filtered by cancellation reason. Each cancellation has exactly one reason, checked in this order: rescheduled (the title or description contains "rescheduled"), declined (an attendee declined), deleted (you organize the event, or Google returned only its id), other (someone else cancelled a meeting you were invited to).',
   },
@@ -105,7 +105,7 @@ export const eventCancelled = createTrigger({
         calendarId: calendar_id,
         eventId: pinnedEventId,
         watchKey,
-        isRepublish: context.isRepublish,
+        isResubscribe: context.isResubscribe,
       });
       return;
     }
@@ -113,7 +113,7 @@ export const eventCancelled = createTrigger({
       store: context.store,
       storeKey: CHECKPOINT_STORE_KEY,
       watchKey,
-      isRepublish: context.isRepublish,
+      isResubscribe: context.isResubscribe,
       triggerName: TRIGGER_NAME,
     });
   },
@@ -259,7 +259,7 @@ async function pollPinnedEvent({
   eventId,
   watchKey,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof googleCalendarAuth>;
+  auth: CredentialValueForAuthProperty<typeof googleCalendarAuth>;
   store: Store;
   calendarId: string;
   eventId: string;
@@ -311,16 +311,16 @@ async function restoreOrBaselinePinned({
   calendarId,
   eventId,
   watchKey,
-  isRepublish,
+  isResubscribe,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof googleCalendarAuth>;
+  auth: CredentialValueForAuthProperty<typeof googleCalendarAuth>;
   store: Store;
   calendarId: string;
   eventId: string;
   watchKey: string;
-  isRepublish: boolean | undefined;
+  isResubscribe: boolean | undefined;
 }): Promise<void> {
-  if (isRepublish) {
+  if (isResubscribe) {
     const saved = await store.get<PinnedState>(PINNED_STORE_KEY);
     if (!isNil(saved) && saved.watchKey === watchKey) {
       return;
@@ -353,7 +353,7 @@ async function fetchPinnedEvent({
   calendarId,
   eventId,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof googleCalendarAuth>;
+  auth: CredentialValueForAuthProperty<typeof googleCalendarAuth>;
   calendarId: string;
   eventId: string;
 }): Promise<PinnedFetch> {

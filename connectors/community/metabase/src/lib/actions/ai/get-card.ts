@@ -13,7 +13,7 @@ export const getCardAction = createAction({
   description: 'Get a saved question, model or metric by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one saved question (card), model or metric with its query definition, visualization, collection and filter parameters. Use Run Card Query to get its result rows.',
     idempotent: true,

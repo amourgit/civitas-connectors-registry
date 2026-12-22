@@ -10,7 +10,7 @@ export const contactNoteAddedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Contact Note Added',
   description: 'Triggers when a note is added to a contact.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a note is added to a contact in Tarvent. Retried deliveries with the same event ID are ignored. Represents new annotation activity logged against a contact.',
   },
   type: TriggerStrategy.WEBHOOK,

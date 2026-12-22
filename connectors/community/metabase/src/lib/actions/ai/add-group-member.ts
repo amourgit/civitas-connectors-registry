@@ -12,7 +12,7 @@ export const addGroupMemberAction = createAction({
   description: 'Add a user to a permission group.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Adds a user to a permission group and returns the group's memberships. Needs an admin key; fails if the user is already a member.",
     idempotent: false,

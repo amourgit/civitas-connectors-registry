@@ -13,7 +13,7 @@ export const updateLeadAction = createAction({
   displayName: 'Update Lead',
   description: 'Modify existing lead data. Empty fields are left unchanged; use Clear Fields to blank them.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates the fields you set on one lead picked from a dropdown, blanks the fields listed in Clear Fields, leaves the rest unchanged, and returns the updated lead. Re-sending the same values gives the same result.',
     idempotent: true,

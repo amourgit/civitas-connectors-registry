@@ -1,8 +1,8 @@
 import {
   createTrigger,
   TriggerStrategy,
-  PiecePropValueSchema,
-  AppConnectionValueForAuthProperty,
+  ConnectorPropValueSchema,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import {
@@ -54,7 +54,7 @@ interface MollieOrderResponse {
 }
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof mollieAuth>,
+  CredentialValueForAuthProperty<typeof mollieAuth>,
   Record<string, unknown>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -149,7 +149,7 @@ export const mollieNewOrder = createTrigger({
   name: 'new_order',
   displayName: 'New Order',
   description: 'Fires when a new order is created in Mollie',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new order is created in Mollie via the legacy Orders API. Polls the order list and emits each newly created order. Relevant only for the deprecated Orders API; for current payment flows use the New Payment trigger.',
   },

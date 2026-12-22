@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { imageToBase64 } from './lib/actions/image-to-base64.action';
 import { getMetaData } from './lib/actions/get-metadata.action';
 import { cropImage } from './lib/actions/crop-image.action';
@@ -8,15 +8,14 @@ import { resizeImage } from './lib/actions/resize-Image.action';
 import { compressImage } from './lib/actions/compress-image.actions';
 import { convertImageFormat } from './lib/actions/convert-image.action';
 
-export const imageHelper = createPiece({
+export const imageHelper = createConnector({
   displayName: 'Image Helper',
   description: 'Crop, resize, rotate, compress and convert images.',
 
-  auth: PieceAuth.None(),
-  minimumSupportedRelease: '0.88.2',
+  auth: ConnectorAuth.None(),
   logoUrl: 'https://cdn.activepieces.com/pieces/new-core/image-helper.svg',
   authors: ["AbdullahBitar","kishanprmr","abuaboud"],
-  categories: [PieceCategory.CORE],
+  categories: [ConnectorCategory.CORE],
   actions: [imageToBase64, getMetaData, cropImage, rotateImage, resizeImage, compressImage, convertImageFormat],
   triggers: [],
 });

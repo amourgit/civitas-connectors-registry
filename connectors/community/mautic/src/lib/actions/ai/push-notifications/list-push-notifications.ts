@@ -13,7 +13,7 @@ export const mauticListPushNotificationsAction = createAction({
 	description: 'Lists Mautic push notifications.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists web push notifications with their sent counts. Page with Start and Limit; the response has the total count.',
 		idempotent: true,

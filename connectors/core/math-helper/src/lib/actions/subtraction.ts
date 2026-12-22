@@ -1,6 +1,6 @@
 import {
   createAction,
-  PieceAuth,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { subtractionActionOutputSchema } from '../output-schemas';
@@ -10,10 +10,10 @@ export const subtraction = createAction({
   name: 'subtraction_math',
   classification: 'READ',
   outputSchema: subtractionActionOutputSchema,
-  auth: PieceAuth.None(),
+  auth: ConnectorAuth.None(),
   displayName: 'Subtraction',
   description: 'Subtract one number from another.',
-  aiMetadata: { description: 'Compute the difference of two numbers. It returns second_number - first_number: first_number is the amount being subtracted (labelled "Number to Subtract") and second_number is the value it is subtracted from (labelled "Starting Number"). Pick this for a two-operand subtraction only, using the sibling Addition, Multiplication, Division, or Modulo actions for other operations and the Code piece for multi-term formulas; read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Compute the difference of two numbers. It returns second_number - first_number: first_number is the amount being subtracted (labelled "Number to Subtract") and second_number is the value it is subtracted from (labelled "Starting Number"). Pick this for a two-operand subtraction only, using the sibling Addition, Multiplication, Division, or Modulo actions for other operations and the Code piece for multi-term formulas; read-only and idempotent.', idempotent: true },
   propertyGroups: [
     {
       key: 'numbers',

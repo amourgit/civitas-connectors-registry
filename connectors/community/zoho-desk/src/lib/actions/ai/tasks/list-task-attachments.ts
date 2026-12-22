@@ -14,7 +14,7 @@ export const zohoDeskListTaskAttachmentsAction = createAction({
 	description: 'Lists the files attached to a task.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the files attached to one task, with name, size and download link (`href`).',
 		idempotent: true,

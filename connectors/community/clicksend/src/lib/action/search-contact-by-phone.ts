@@ -13,7 +13,7 @@ export const clicksendFindContactByPhoneAction = createAction({
   classification: 'READ',
   description: 'Finds contact by phone number.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches a specific ClickSend contact list for a contact whose phone number exactly matches the given value, paging through the whole list until a match is found. Choose this to look up or verify a contact by phone before updating or messaging them. Requires a valid phone number and the target list id; read-only and idempotent.',
     idempotent: true,

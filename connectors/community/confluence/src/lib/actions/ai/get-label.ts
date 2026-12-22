@@ -12,7 +12,7 @@ export const getLabelAction = createAction({
 	description: 'Looks up a label by name, with the content that uses it.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Looks up a Confluence label by name and returns its ID plus a page of the content carrying it. Use the label ID with List Pages for Label or List Blog Posts for Label.',
 		idempotent: true,

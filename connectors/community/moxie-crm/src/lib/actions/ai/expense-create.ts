@@ -13,7 +13,7 @@ export const moxieExpenseCreateAction = createAction({
   displayName: 'Create Expense',
   description: 'Records an expense in Moxie.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Records an expense with amount, date, vendor, category and billing flags, optionally billed to a client matched by exact name. Use to sync receipts or bills from another tool; vendor names come from List Vendors. Not idempotent: each call records another expense.',
     idempotent: false,

@@ -11,7 +11,7 @@ export const updateEventTypeAction = createAction({
   displayName: 'Update Event Type',
   description: 'Updates a one-on-one event type.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update a one-on-one (solo) Calendly event type: name, duration, description, color, active status or locations. Only the fields you set are changed, except Locations, which replaces the whole location list when set. Group, collective and round-robin event types cannot be updated through the API.',
     idempotent: true,

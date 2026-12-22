@@ -12,7 +12,7 @@ export const airtableFindRecordAction = createAction({
   description: 'Returns up to 1000 records whose field contains a value.',
   audience: 'human',
   outputSchema: findRecordActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches a table for records whose chosen field contains the given search value, using a substring (FIND) match, and optionally limits the search to a specific view. Use to look up records by a field value when you do not have the record ID. The search field and a non-empty search value are required; read-only and idempotent.',
     idempotent: true,

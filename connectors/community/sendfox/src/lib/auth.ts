@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const sendfoxAuth = PieceAuth.SecretText({
+export const sendfoxAuth = ConnectorAuth.SecretText({
   displayName: 'Personal Access Token',
   description: `To get your personal access token:
 1. In SendFox, open **Settings → Connections → API tokens**, or go to [sendfox.com/account/oauth](https://sendfox.com/account/oauth).

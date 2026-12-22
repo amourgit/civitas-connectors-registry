@@ -13,7 +13,7 @@ export const getConversationAction = createAction({
   description: 'Gets one conversation with its subject and participants.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Podio conversation: its subject, the object it is attached to and its participants, without the messages (use Get Conversation Events for those). Only participants can read a conversation. The conversation id comes from Get Conversations, Search Conversations or Create Conversation.',
     idempotent: true,

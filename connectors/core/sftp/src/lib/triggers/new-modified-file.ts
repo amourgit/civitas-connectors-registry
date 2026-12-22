@@ -1,4 +1,4 @@
-import { Property, createTrigger, TriggerStrategy, AppConnectionValueForAuthProperty, isNil, tryCatch } from '@civitas/connector-sdk';
+import { Property, createTrigger, TriggerStrategy, CredentialValueForAuthProperty, isNil, tryCatch } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { getClient, getProtocolBackwardCompatibility, endClient } from '../common';
 import { sftpAuth } from '../auth';
@@ -46,7 +46,7 @@ async function serverCanTimestampEntries({ client, protocol, files }: { client: 
   return features.has('MDTM');
 }
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof sftpAuth>, { path: string; ignoreHiddenFiles?: boolean }> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof sftpAuth>, { path: string; ignoreHiddenFiles?: boolean }> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ auth, propsValue, lastFetchEpochMS }) => {
     let client: Client | FTPClient | null = null;
@@ -90,7 +90,7 @@ export const newOrModifiedFile = createTrigger({
   classification: 'READ',
   displayName: 'New File',
   description: 'Triggers when a file is added or changed in a folder.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires for each file in a watched directory on an FTP, FTPS or SFTP server whose modification time is newer than the previous poll, so it covers both newly added files and edits to existing ones. Each event represents one such file. Polls a single directory only, without recursing into subfolders, and can optionally skip hidden dotfiles.',
   },
   props: {

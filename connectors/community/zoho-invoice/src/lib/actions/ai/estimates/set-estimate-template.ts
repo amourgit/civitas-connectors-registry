@@ -13,7 +13,7 @@ export const setEstimateTemplateAction = createAction({
 	description: 'Changes the PDF template of an estimate.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Switches the PDF template used to render an estimate. Use List Estimates for the estimate ID and List Estimate Templates for the template ID.',
 		idempotent: true,

@@ -10,7 +10,7 @@ export const gmailTrashMessageAction = createAction({
   displayName: 'Trash Message',
   description: 'Move an email message to Trash.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves a single email message to Trash by message ID. This is recoverable (via Untrash Message or from the Trash folder for 30 days) and is not a permanent delete. Obtain the message ID from Search Email or Get Message. Idempotent: true — trashing an already-trashed message has no additional effect.',
     idempotent: true,

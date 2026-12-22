@@ -1,9 +1,9 @@
 import {
-  PieceAuth,
+  ConnectorAuth,
 } from '@civitas/connector-sdk';
 
 export const ensCommon = {
-  auth: PieceAuth.SecretText({
+  auth: ConnectorAuth.SecretText({
     displayName: 'API Key',
     description: '*Get your api Key: https://thegraph.com/studio/apikeys',
     required: true,

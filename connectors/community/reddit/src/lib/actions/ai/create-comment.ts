@@ -12,7 +12,7 @@ export const redditCreateComment = createAction({
   description: 'Replies to a post, a comment or a private message.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a reply: to a post (t3_ parent), a comment (t1_ parent) or a private message (t4_ parent). The parent id must carry its type prefix; it is the `name` field of the item. Fails on locked or archived threads. Not idempotent: every call posts a new reply.',
     idempotent: false,

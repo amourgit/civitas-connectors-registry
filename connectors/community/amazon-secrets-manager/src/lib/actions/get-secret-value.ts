@@ -13,7 +13,7 @@ export const getSecretValue = createAction({
   displayName: 'Get Secret Value',
   description: 'Retrieves a secret value.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves the stored value of a secret in AWS Secrets Manager, identified by name or ARN (selectable from a list or passed directly). Use when a flow needs the current credential/config held in a secret. Optionally targets a specific version ID or staging label, defaulting to the current (AWSCURRENT) version. Read-only and idempotent.',
     idempotent: true,

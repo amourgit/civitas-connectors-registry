@@ -11,7 +11,7 @@ export const deleteClient = createAction({
   displayName: 'Delete Client',
   description: 'Permanently delete a client from a workspace.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a client by ID. Returns { success, id }; a second call fails because it is already gone. Cannot be undone.',
     idempotent: false,

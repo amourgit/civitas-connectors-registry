@@ -10,7 +10,7 @@ export const aiSearchParties = createAction({
   displayName: 'Search Contacts',
   description: 'Searches people and organisations.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Searches Capsule CRM parties (people and organisations) by free text such as a name, email or phone, one page at a time. Leave Query empty to list all parties. Results include both people and organisations; each item has type (person or organisation), so filter by type yourself if you need only one kind. Use the returned id as Party ID in other tools. Read-only.',
     idempotent: true,
   },

@@ -13,7 +13,7 @@ export const deleteTaxAction = createAction({
 	description: 'Deletes a tax from a Zoho Invoice organization.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a tax; a tax used on transactions cannot be deleted. Use List Taxes to find the ID; use Delete Tax Group for a tax group. Needs the Admin role. Cannot be undone.',
 		idempotent: false,

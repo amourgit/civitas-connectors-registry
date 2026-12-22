@@ -17,7 +17,7 @@ export const listBoardMemberships = createAction({
   description: "List a board's members together with their roles.",
   audience: 'ai',
   outputSchema: listBoardMembershipsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the members of a board with the role each one holds, such as admin, normal or observer, alongside their username. Use it when the role matters, for example before an action that needs board admin rights; List Board Members returns the same people without their roles. Read-only and idempotent.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const getAsset = createAction({
   displayName: 'Get Asset',
   description: 'Get the details of an image or video in your Canva library, including name, tags, dates and thumbnail.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Gets one Canva library asset by ID. Human step; agents use canva_get_asset. Read-only.',
     idempotent: true,
   },

@@ -22,7 +22,7 @@ export const discordListArchivedThreads = createAction({
   displayName: 'List Archived Threads',
   description: 'List public archived threads in a channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists PUBLIC archived threads in a channel by channel ID (GET /channels/{channel_id}/threads/archived/public). Read-only and idempotent. Requires Read Message History access to the channel.',
     idempotent: true,

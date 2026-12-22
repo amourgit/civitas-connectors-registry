@@ -13,7 +13,7 @@ export const mauticBatchDeleteContactsAction = createAction({
 	description: 'Permanently deletes several Mautic contacts.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes up to 200 contacts by id in one request. Cannot be undone.',
 		idempotent: false,
 	},

@@ -13,7 +13,7 @@ export const driveSaveFileAsPdf = createAction({
   displayName: 'Save File as PDF',
   description: 'Save a document as PDF in a Google Drive folder',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Exports a native Google document to PDF and saves it as a new file in a target Drive folder. Use to produce a PDF rendition of a Google Doc/Sheet/Slides for sharing or archival (resolve the source and folder IDs via `drive_search_files`). Each call creates a new PDF file.',
     idempotent: false,

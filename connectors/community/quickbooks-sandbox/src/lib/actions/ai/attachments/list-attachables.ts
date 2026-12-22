@@ -12,7 +12,7 @@ export const listAttachablesAction = createAction({
 	description: 'Lists attachments and notes, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists attachables (uploaded files and notes) one page at a time, with an optional QuickBooks query filter and sort; filter by the linked record with e.g. "AttachableRef.EntityRef.Type = \'Invoice\' AND AttachableRef.EntityRef.value = \'130\'". Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

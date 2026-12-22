@@ -15,7 +15,7 @@ export const getUsageAction = createAction({
   description:
     'Gets audio hours, requests, characters and tokens used by a Deepgram project, optionally grouped.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns usage totals of a Deepgram project for a date range (audio hours, requests, text-to-speech characters, tokens), split per day or grouped by endpoint, model, method, tag, key, feature set or deployment. Use for usage reports; use deepgram_get_billing_breakdown for dollars. Read-only and idempotent.',
     idempotent: true,

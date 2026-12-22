@@ -11,7 +11,7 @@ export const asanaRemoveProjectMembersAction = createAction({
   displayName: 'Remove Project Members',
   description: 'Revoke users\' membership of an Asana project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes users from the members of a project, revoking the access that membership gave them (a private project becomes invisible to them), and returns the updated project. Use Remove Project Followers to only stop notifications. Users who are not members are ignored, so repeating the call converges.',
     idempotent: true,

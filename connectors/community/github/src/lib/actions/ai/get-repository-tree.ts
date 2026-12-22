@@ -12,7 +12,7 @@ export const githubGetRepositoryTreeAction = createAction({
   displayName: 'Get Repository Tree (Agent)',
   description: 'Lists the full file tree at a given ref.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the git tree at a tree SHA or branch name (GET /repos/{owner}/{repo}/git/trees/{tree_sha}). Set recursive=true for the full nested file inventory. Complements Get File Content (single path/dir). The tree_sha can be a branch name like "main". Read-only and idempotent.',
     idempotent: true,

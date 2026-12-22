@@ -6,11 +6,11 @@ import {
   httpClient,
 } from '@civitas/connector-common';
 import {
-  PieceAuth,
+  ConnectorAuth,
   Property,
-  createPiece,
+  createConnector,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createWordPressPage } from './lib/actions/create-page.action';
 import { createWordPressPost } from './lib/actions/create-post.action';
 import { getWordPressPost } from './lib/actions/get-post.action';
@@ -58,7 +58,7 @@ Connect with a WordPress **application password**:
 Your site must use HTTPS: the password travels with every request. On WordPress older than 5.6, install the [Basic Auth plugin](https://github.com/WP-API/Basic-Auth) and use your login password instead, still over HTTPS.
 `;
 
-export const wordpressAuth = PieceAuth.CustomAuth({
+export const wordpressAuth = ConnectorAuth.CustomAuth({
   description: markdownPropertyDescription,
   required: true,
   props: {
@@ -67,7 +67,7 @@ export const wordpressAuth = PieceAuth.CustomAuth({
       required: true,
       description: 'The WordPress user the flow acts as.',
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       required: true,
       description:
@@ -128,13 +128,12 @@ export const wordpressAuth = PieceAuth.CustomAuth({
   },
 });
 
-export const wordpress = createPiece({
+export const wordpress = createConnector({
   displayName: 'WordPress',
   description: 'Open-source website creation software',
 
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/wordpress.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   auth: wordpressAuth,
   authors: [
     'pfernandez98',

@@ -16,7 +16,7 @@ export const shopifyAiListOrderFulfillments = createAction({
   displayName: 'List Order Fulfillments',
   description: 'List the fulfillments (shipments) of an order with their tracking.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the fulfillments (shipments already recorded) of one order, up to 50, with status, shipment status, tracking company, numbers and URLs, location and dates. Returns the list in one call (no paging): total_count is Shopify\'s count of fulfillments on the order, and truncated=true means total_count is larger than the number returned, so only the first 50 are listed. Use get_fulfillment_details for the shipped line items of one fulfillment. Needs the read_orders access scope. Read-only.',
     idempotent: true,

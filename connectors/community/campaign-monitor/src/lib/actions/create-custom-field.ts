@@ -12,7 +12,7 @@ export const createCustomFieldAction = createAction({
   displayName: 'Create Custom Field',
   description: 'Adds a custom field to a list.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a custom field on a Campaign Monitor list and returns its key (the field name in square brackets) for use when adding or updating subscribers. Data Type is Text, Number, Date, MultiSelectOne, MultiSelectMany, Country or USState; Options are required for the two multi-select types. Not idempotent: a second call with the same name fails because the field already exists.',
     idempotent: false,

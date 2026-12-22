@@ -12,7 +12,7 @@ export const deleteFormSubmissionAction = createAction({
 	description: 'Permanently deletes a form submission.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a form submission; it cannot be restored. Get the submission id from List Form Submissions or List Site Form Submissions. Webflow answers 409 until the site has been published, so run Publish Site first if it does.',
 		idempotent: false,

@@ -13,7 +13,7 @@ export const getPdfFormFields = createAction({
 	description: 'List the fillable form fields of a PDF with their exact names.',
 	audience: 'both',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the fillable form fields of a PDF (public URL or file): exact field name, type, page (0-based), current value and position, so Fill PDF Form can target them by name. Costs 8 credits per call. Read-only and idempotent.',
 		idempotent: true,

@@ -23,7 +23,7 @@ export const discordListInvites = createAction({
   displayName: 'List Invites',
   description: 'List the active invites of a guild.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the active invites of a guild by guild ID (GET /guilds/{guild_id}/invites), returning invite codes and their usage. Read-only and idempotent. Requires the bot to have Manage Guild permission.',
     idempotent: true,

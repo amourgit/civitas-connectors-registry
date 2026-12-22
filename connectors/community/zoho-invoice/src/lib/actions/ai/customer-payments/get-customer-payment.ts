@@ -13,7 +13,7 @@ export const getCustomerPaymentAction = createAction({
 	description: 'Gets one customer payment by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one customer payment by ID with amount, mode, date, customer and the invoices it was applied to. Use List Customer Payments to find the ID.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const listLinksAiAction = createAction({
   description: 'List one page of links on a domain, newest first by default.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists one page (up to 150) of short links on a domain, optionally in one folder or created before/after a date. Returns items, nextPageToken and hasMore; pass nextPageToken back as Page Token for the next page. Read-only.',
     idempotent: true,

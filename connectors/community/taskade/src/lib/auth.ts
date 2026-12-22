@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { taskadeApi } from './common/client';
 
-export const taskadeAuth = PieceAuth.SecretText({
+export const taskadeAuth = ConnectorAuth.SecretText({
 	displayName: 'Personal Token',
 	required: true,
 	description: `

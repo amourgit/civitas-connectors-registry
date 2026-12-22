@@ -12,7 +12,7 @@ export const cloudinaryGetUsage = createAction({
   description: 'Gets account usage and plan limits: storage, bandwidth, transformations, requests and credits.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the plan name and usage against limits for storage, bandwidth, transformations, objects, requests and credits, for today or a given date within the last 3 months. Use to check remaining quota before heavy uploads or transformations.',
     idempotent: true,

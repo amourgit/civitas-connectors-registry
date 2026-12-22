@@ -13,7 +13,7 @@ export const getMessage = createAction({
   displayName: 'Get Message',
   description: 'Get one event (message) from a room by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one event by roomId (!...) and eventId ($...) and returns sender, type, body, formattedBody, timestamp and relation fields. Encrypted events come back with encrypted true and no body (this piece cannot decrypt). Read-only.',
     idempotent: true,

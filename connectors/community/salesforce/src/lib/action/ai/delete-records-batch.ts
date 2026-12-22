@@ -12,7 +12,7 @@ export const deleteRecordsBatch = createAction({
 	displayName: 'Delete Records Batch',
 	description: 'Delete up to 200 records in one call.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes up to 200 Salesforce records by id in a single call (ids may belong to different objects) and returns a per-record result in input order; deleted records go to the Recycle Bin. For a single record use Delete Record. With All or None on, one failure rolls back every delete. Not idempotent: already-deleted ids fail on a second call.',
 		idempotent: false,

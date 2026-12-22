@@ -14,7 +14,7 @@ export const updateTaskAiAction = createAction({
   description: 'Updates fields of a Planner task.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes any of a Planner task’s title, bucket (same plan), assignees (add or remove), dates (set or clear), priority, percent complete and label categories (add or remove), and returns the updated task. Only the fields you set change. For a single change prefer Complete Task, Assign Task or Move Task; for description and checklist use Update Task Details.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const mauticCreateAssetAction = createAction({
 	description: 'Creates a Mautic asset.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an asset that points to a file at a remote URL. Title and Remote URL are required.',
 		idempotent: false,

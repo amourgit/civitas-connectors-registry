@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const constantContactAuth = PieceAuth.OAuth2({
+export const constantContactAuth = ConnectorAuth.OAuth2({
   description:
     'Sign in to Constant Contact and allow access to contacts, email campaigns and account sender addresses. Connections created before version 0.4.0 of this piece must be reconnected to use the campaign and sender-address actions.',
   required: true,

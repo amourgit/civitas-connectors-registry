@@ -13,7 +13,7 @@ export const listChannels = createAction({
   description: 'Lists the channels of a team.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the channels the signed-in user can see in one team, with each channel ID and membership type. Team IDs come from List Joined Teams. Use List All Channels to also include channels shared into the team.',
     idempotent: true,

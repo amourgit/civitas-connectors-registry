@@ -16,7 +16,7 @@ export const chargePointGetSecurityLogAction = createAction({
   displayName: 'Actions - Charge Point - Get Security Log',
   description: 'Charge Point / Get Security Log. ',
   audience: 'both',
-  aiMetadata: { description: 'Send an OCPP GetLog (security log) command instructing a charge point to upload its security log to the given remote URL, optionally bounded by a start/stop time window and with retry settings. Use to collect security/audit logs from a station for investigation. Each call triggers a fresh upload, so it is not idempotent.', idempotent: false },
+  usageHints: { description: 'Send an OCPP GetLog (security log) command instructing a charge point to upload its security log to the given remote URL, optionally bounded by a start/stop time window and with retry settings. Use to collect security/audit logs from a station for investigation. Each call triggers a fresh upload, so it is not idempotent.', idempotent: false },
   props: {
         
   chargePoint: Property.Number({

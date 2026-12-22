@@ -21,7 +21,7 @@ export const convertPdfToStructuredFormat = createAction({
 	displayName: 'Convert PDF to JSON/CSV/XML/Excel/HTML',
 	description: 'Convert PDF content into structured formats (JSON, CSV, XML, Excel or HTML).',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Converts a source PDF (referenced by URL) to a JSON, CSV, XML, XLSX, XLS or HTML file and returns a temporary link to the result file; optional OCR language handles scanned documents and page indexes start at 0. Agents wanting the content inline should use Convert PDF (AI). Not idempotent: each call runs a new conversion job and consumes credits.',
 		idempotent: false,

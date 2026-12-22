@@ -12,7 +12,7 @@ export const findContactByEmail = createAction({
   description: 'Look up a contact by exact email address',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up a Freshsales contact by exact email address. Returns found true with the first matching contact, or found false with contact null when nobody has that email. Use it to get a contact ID before Update Contact or Add Note.',
     idempotent: true,

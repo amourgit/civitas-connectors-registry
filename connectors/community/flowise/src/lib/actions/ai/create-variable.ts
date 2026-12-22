@@ -12,7 +12,7 @@ export const createVariableAction = createAction({
 	description: 'Creates a workspace variable.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a workspace variable that flows read as `$vars.<name>`. A static variable stores the value; a runtime variable reads the environment variable of the same name. Each call creates another variable.',
 		idempotent: false,

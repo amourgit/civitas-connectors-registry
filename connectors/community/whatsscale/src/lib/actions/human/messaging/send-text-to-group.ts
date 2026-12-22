@@ -15,7 +15,7 @@ export const sendTextToGroupAction = createAction({
   description:
     'Send a text message to a WhatsApp group selected from your group list',
   audience: 'human',
-  aiMetadata: { description: 'Sends a text message to a WhatsApp group whose chat ID is chosen from the session group list. Pick this when the recipient is a known group; use the manual-entry text action for a raw group ID, or the contact/CRM/channel text variants for other recipient types. Not idempotent: each call sends another message.', idempotent: false },
+  usageHints: { description: 'Sends a text message to a WhatsApp group whose chat ID is chosen from the session group list. Pick this when the recipient is a known group; use the manual-entry text action for a raw group ID, or the contact/CRM/channel text variants for other recipient types. Not idempotent: each call sends another message.', idempotent: false },
   outputSchema: sendMessageResultOutputSchema,
   props: {
     session: whatsscaleProps.session,

@@ -12,7 +12,7 @@ export const uploadFileDocumentAction = createAction({
   description: 'Uploads a file into a mailbox for parsing.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a file (PDF, image, Word, spreadsheet, email file) to a Parseur mailbox, which parses it and uses credits. Returns the new document ID under attachments[].DocumentID; parsing is asynchronous, so read the result later with Get Document. Every call creates another document.',
     idempotent: false,

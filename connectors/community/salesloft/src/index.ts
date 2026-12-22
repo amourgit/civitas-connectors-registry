@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { salesloftAuth } from './lib/auth';
 import { SALESLOFT_API_BASE } from './lib/common/client';
@@ -12,15 +12,14 @@ import { listCadencesAction } from './lib/actions/list-cadences';
 import { listPeopleAction } from './lib/actions/list-people';
 import { updatePersonAction } from './lib/actions/update-person';
 
-export const salesloft = createPiece({
+export const salesloft = createConnector({
   displayName: 'Salesloft',
   description:
     'Sales engagement platform for cadences, people, and revenue workflows.',
   auth: salesloftAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/salesloft.png',
   authors: ['Harmatta'],
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   actions: [
     createPersonAction,
     updatePersonAction,

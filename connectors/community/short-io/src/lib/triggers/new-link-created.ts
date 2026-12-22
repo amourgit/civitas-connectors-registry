@@ -189,7 +189,7 @@ export const newLinkCreatedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Link Created',
   description: 'Fires when a short link is created on the selected domain.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fires once for each new short link created on the selected Short.io domain, detected by polling the domain's link list. Each event is one link (short URL, original URL, path, title, tags); the link password is never included.",
   },
@@ -221,14 +221,14 @@ export const newLinkCreatedTrigger = createTrigger({
   },
   async onEnable(context) {
     const domain = shortIoLinks.parseDomainProp(context.propsValue.domain);
-    if (context.isRepublish && (!isNil(await context.store.get(STATE_KEY)) || !isNil(await context.store.get(LEGACY_IDS_KEY)))) {
+    if (context.isResubscribe && (!isNil(await context.store.get(STATE_KEY)) || !isNil(await context.store.get(LEGACY_IDS_KEY)))) {
       return;
     }
     await context.store.delete(LEGACY_IDS_KEY);
     await baseline({ auth: context.auth, domain, store: context.store });
   },
   async onDisable(context) {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       return;
     }
     await context.store.delete(STATE_KEY);

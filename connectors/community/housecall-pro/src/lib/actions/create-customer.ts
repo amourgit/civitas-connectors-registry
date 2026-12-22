@@ -12,7 +12,7 @@ export const createCustomer = createAction({
   displayName: 'Create Customer',
   description: 'Creates a new customer in Housecall Pro.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Create a new Housecall Pro customer record with contact details, tags, and optional inline addresses. Not idempotent: each call creates a separate customer, so repeating it can produce duplicates. At least one of first name, last name, email, mobile/home/work number is required. To change an existing customer use Update Customer.',
     idempotent: false,
   },

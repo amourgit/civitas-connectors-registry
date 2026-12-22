@@ -13,7 +13,7 @@ export const upsertContact = createAction({
   displayName: 'Create or Update Contact',
   description: 'Finds a contact by exact email. Updates it when found, creates it when not.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Create-or-update a NinjaPipe contact keyed on an exact, case-insensitive email match. Use it when an email may already exist (sync, form submissions); safe to retry because a second call updates the same contact. Custom fields are merged. Output action is "created" or "updated".',
     idempotent: true,
   },

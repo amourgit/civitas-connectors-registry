@@ -15,7 +15,7 @@ export const wooCreateOrder = createAction({
   displayName: 'Create Order',
   description: 'Create an order with one or more line items',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new order in a WooCommerce store from a list of product IDs and quantities, with an optional customer, status, billing email, and payment gateway (payment method id, with an optional display title). Use when an agent needs to place an order on a customer behalf. Not idempotent: each call creates a separate order.',
     idempotent: false,

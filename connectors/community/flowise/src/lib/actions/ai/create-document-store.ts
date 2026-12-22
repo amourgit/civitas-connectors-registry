@@ -12,7 +12,7 @@ export const createDocumentStoreAction = createAction({
 	description: 'Creates an empty document store.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an empty document store. Add documents to it with Upsert Document. Each call creates another store.',
 		idempotent: false,

@@ -9,7 +9,7 @@ export const listPayouts = createAction({
   displayName: 'List Payouts',
   description: 'List all payouts in your PromoteKit account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Retrieve a paginated list of payouts to affiliates in the PromoteKit account. Use to enumerate or browse payouts rather than look one up by a known ID. Supports page and per-page limit (max 100); read-only and safe to repeat.',
     idempotent: true,
   },

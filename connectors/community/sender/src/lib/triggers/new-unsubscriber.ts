@@ -13,7 +13,7 @@ export const newUnsubscriberTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Unsubscriber',
   description: 'Fires when someone unsubscribes from all emails',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a subscriber unsubscribes globally from the connected Sender account, representing the contact that opted out of all communications.',
   },
   type: TriggerStrategy.WEBHOOK,

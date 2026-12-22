@@ -11,7 +11,7 @@ export const getTemplateAction = createAction({
   displayName: 'Get Template',
   description: 'Get a template with its HTML, test data and page settings.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one PDFMonkey template by template ID, including its published HTML/Liquid body and its sample (test) data. Read the sample data to learn which payload fields Generate Document expects. Read-only.',
     idempotent: true,

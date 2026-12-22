@@ -12,7 +12,7 @@ export const xeroListAccounts = createAction({
   displayName: 'List Accounts',
   description: 'Lists the chart of accounts, with optional filters.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists accounts from the chart of accounts with their code, name, type, class, tax type and whether payments are enabled, optionally filtered by type (e.g. BANK, REVENUE, EXPENSE), class or status. Use it to find the AccountCode for line items or the bank account for payments. Read-only and idempotent.',
     idempotent: true,

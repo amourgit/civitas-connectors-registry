@@ -1,8 +1,8 @@
-import { AppConnectionType, PieceAuth, Property, tryCatch } from '@civitas/connector-sdk';
+import { CredentialType, ConnectorAuth, Property, tryCatch } from '@civitas/connector-sdk';
 
 import { confluenceApi } from './common/api';
 
-export const confluenceAuth = PieceAuth.CustomAuth({
+export const confluenceAuth = ConnectorAuth.CustomAuth({
   description: 'Create an API token at https://id.atlassian.com/manage-profile/security/api-tokens, then enter it below with your Atlassian account email and your Confluence domain.',
   required: true,
   props: {
@@ -12,7 +12,7 @@ export const confluenceAuth = PieceAuth.CustomAuth({
       description: 'The email you sign in to Atlassian with.',
       placeholder: 'you@example.com',
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'API Token',
       required: true,
       description: 'The token you created in your Atlassian account settings.',
@@ -26,7 +26,7 @@ export const confluenceAuth = PieceAuth.CustomAuth({
   },
   validate: async ({ auth }) => {
     const { data, error } = await tryCatch(() =>
-      confluenceApi.getCurrentUser({ auth: { type: AppConnectionType.CUSTOM_AUTH, props: auth } }),
+      confluenceApi.getCurrentUser({ auth: { type: CredentialType.CUSTOM_AUTH, props: auth } }),
     );
     if (error || data?.type !== 'known') {
       return {

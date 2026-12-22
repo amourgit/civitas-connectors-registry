@@ -83,7 +83,7 @@ export const updatedOrganizationTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Updated Organization',
 	description: 'Triggers when an existing organization is updated.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when any field of an existing organization (company) record changes in Pipedrive, such as its name, owner, address, labels, or custom fields. Use to react to edits on company records in the CRM.',
 	},

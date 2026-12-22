@@ -7,7 +7,7 @@ export const stripHtmlContent = createAction({
   classification: 'READ',
   displayName: 'Remove HTML Tags',
   description: 'Remove every HTML tag and return the plain text.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Strips all HTML tags from a string and returns only the plain text content. Use it when you need readable text from markup (an email body to summarise, a notification line); prefer HTML to Markdown when structure should survive as markup, or Extract from HTML when you want specific elements or attributes instead of the whole document. Requires the HTML content and offers no options; deterministic and idempotent.',
     idempotent: true,

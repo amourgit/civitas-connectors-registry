@@ -27,7 +27,7 @@ export const generateMagicLink = createAction({
 	displayName: 'Generate Magic Link',
 	description: 'Generates a magic login link for a user of a Softr app.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a magic login link for an existing user of a published Softr app and returns it, so you can send it another way. Needs the app domain and user email. Each call makes a new link.',
 		idempotent: false,

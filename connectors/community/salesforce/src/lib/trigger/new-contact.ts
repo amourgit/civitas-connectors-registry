@@ -4,7 +4,7 @@ import {
     pollingHelper,
 } from '@civitas/connector-common';
 import {
-    AppConnectionValueForAuthProperty,
+    CredentialValueForAuthProperty,
     TriggerStrategy,
     createTrigger,
 } from '@civitas/connector-sdk';
@@ -19,7 +19,7 @@ export const newContact = createTrigger({
     classification: 'READ',
     displayName: 'New Contact',
     description: 'Fires when a new Contact record is created in Salesforce.',
-    aiMetadata: {
+    usageHints: {
         description: 'Fires once for each new Contact record created in Salesforce, emitting all fields of the created Contact. Detected by polling for records whose CreatedDate is later than the last poll. Does not fire on updates to existing Contacts.',
     },
     outputSchema: newContactTriggerOutputSchema,
@@ -35,7 +35,7 @@ export const newContact = createTrigger({
         return await pollingHelper.test(polling, ctx);
     },
     async onEnable(ctx) {
-        await salesforcePolling.resetScanCursor({ store: ctx.store, isRepublish: ctx.isRepublish });
+        await salesforcePolling.resetScanCursor({ store: ctx.store, isResubscribe: ctx.isResubscribe });
         await pollingHelper.onEnable(polling, ctx);
     },
     async onDisable(ctx) {
@@ -46,7 +46,7 @@ export const newContact = createTrigger({
     },
 });
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof salesforceAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof salesforceAuth>, Record<string, never>> = {
     strategy: DedupeStrategy.TIMEBASED,
     items: async ({ auth, store, lastFetchEpochMS }) => {
         const { items: windowItems, part } = await salesforcePolling.fetchWindow({

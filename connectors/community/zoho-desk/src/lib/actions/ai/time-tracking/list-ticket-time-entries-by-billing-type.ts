@@ -14,7 +14,7 @@ export const zohoDeskListTicketTimeEntriesByBillingTypeAction = createAction({
 	description: 'List Ticket Time Entries By Billing Type.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: "Lists one ticket's time entries priced under one billing model.",
 		idempotent: true,
 	},

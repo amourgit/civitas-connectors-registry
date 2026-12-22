@@ -13,7 +13,7 @@ export const aiListTasks = createAction({
   displayName: 'List Tasks',
   description: 'Lists the tasks of a project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List every task of one NinjaPipe project (project_id from ai_list_projects), optionally only a status (To Do, In Progress, Done, Cancelled), a priority (High, Medium, Low) the subtasks of parent_id, or only top-level tasks with root_only. Returns all matching tasks in one call. Read-only.',
     idempotent: true,

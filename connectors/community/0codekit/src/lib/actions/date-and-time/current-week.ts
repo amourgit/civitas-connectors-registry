@@ -11,7 +11,7 @@ export const currentWeekAction = createAction({
     displayName: 'Current Week',
     description: 'Get the calendar week number and the first and last day of the current week.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Return the calendar week number of today plus the first and last day of this week. Use the "Current Week from Date" or "from Unix Timestamp" actions for another day. Read-only and safe to retry.',
         idempotent: true,

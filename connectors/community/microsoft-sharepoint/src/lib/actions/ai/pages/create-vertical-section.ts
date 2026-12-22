@@ -14,7 +14,7 @@ export const createVerticalSectionAction = createAction({
   description: 'Creates the vertical section of a SharePoint site page.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates the vertical section (the side column) of a SharePoint site page, with at least one web part, each given a new GUID as its id (Microsoft Graph rejects an empty section). A page has at most one vertical section; use Update Vertical Section to change its emphasis and Add Vertical Section Web Part to add content later. Changes stay in draft until Publish Page.',
     idempotent: false,

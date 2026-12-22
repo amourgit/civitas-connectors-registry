@@ -11,7 +11,7 @@ export const generateEmbeddingsAction = createAction({
   auth: googleGeminiAuth,
   displayName: 'Generate Embeddings',
   description: 'Turns text into a list of numbers for search and similarity.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Converts input text into a numerical embedding vector for semantic search, similarity comparison, clustering, or classification. Set Task Type to the intended use (e.g. retrieval_document when indexing content, retrieval_query when searching it) for a better-tuned vector. Idempotent: the same text and settings always produce the same vector.',
     idempotent: true,

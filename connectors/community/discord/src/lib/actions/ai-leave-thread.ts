@@ -14,7 +14,7 @@ export const discordLeaveThread = createAction({
   displayName: 'Leave Thread',
   description: 'Have the bot leave a thread.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the bot itself from a thread by channel (thread) ID (DELETE /channels/{channel_id}/thread-members/@me). Idempotent: leaving a thread the bot is not in returns success (alreadyAbsent).',
     idempotent: true,

@@ -11,7 +11,7 @@ export const uploadFileAction = createAction({
   description:
     'Uploads a file from a link, ready to put in a file column.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads a file from a public URL and uploads it into Baserow user files, producing a file reference you can then assign to a file field via Create/Update Row. Use as the first step before attaching files to rows. Not idempotent — each call uploads a new file copy.',
     idempotent: false,

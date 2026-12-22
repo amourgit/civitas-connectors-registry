@@ -52,8 +52,8 @@ function memoryStore() {
 }
 
 type Store = ReturnType<typeof memoryStore>
-const ctx = ({ store, articleState = 'BOTH', isRepublish }: { store: Store, articleState?: string, isRepublish?: boolean }) =>
-    hubspotTestKit.pollingContext({ store, propsValue: { articleState }, isRepublish })
+const ctx = ({ store, articleState = 'BOTH', isResubscribe }: { store: Store, articleState?: string, isResubscribe?: boolean }) =>
+    hubspotTestKit.pollingContext({ store, propsValue: { articleState }, isResubscribe })
 const ids = (events: unknown[]) => hubspotTestKit.ids({ events })
 
 beforeEach(() => {
@@ -82,8 +82,8 @@ describe('New Blog Post behaviour (Both)', () => {
         expect(ids(await trigger.run(ctx({ store })))).toEqual(['new-draft'])
         expect(await trigger.run(ctx({ store }))).toEqual([])
         publish({ id: 'old-draft' })
-        await trigger.onDisable(ctx({ store, isRepublish: true }))
-        await trigger.onEnable(ctx({ store, isRepublish: true }))
+        await trigger.onDisable(ctx({ store, isResubscribe: true }))
+        await trigger.onEnable(ctx({ store, isResubscribe: true }))
         expect(ids(await trigger.run(ctx({ store })))).toEqual(['old-draft'])
         expect(await trigger.run(ctx({ store }))).toEqual([])
     })

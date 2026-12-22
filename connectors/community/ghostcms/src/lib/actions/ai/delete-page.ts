@@ -13,7 +13,7 @@ export const ghostDeletePage = createAction({
   displayName: 'Delete Page',
   description: 'Permanently delete a page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a static page by ID; it cannot be restored. Prefer Update Page with Status Draft to take it off the site. A retry fails with not found.',
     idempotent: false,

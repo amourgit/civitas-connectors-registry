@@ -14,7 +14,7 @@ export const updateRowsAction = createAction({
   description:
     'Updates the rows of a Unity Catalog table where a column matches a value.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update every row of a Databricks Unity Catalog table whose match column equals the given value, setting only the columns you fill in. Use Upsert Row instead when the row may not exist yet. Setting the same values again is safe to retry.',
     idempotent: true,

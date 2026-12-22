@@ -11,7 +11,7 @@ export const slackSearchAllAction = createAction({
   displayName: 'Search All',
   description: 'Search the workspace for both messages and files.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search across the workspace for both messages and files matching a query string; read-only and repeatable. Requires a user token (search is unavailable to bot tokens). Use this when results may be either messages or files; use Search Messages when you only want messages.',
     idempotent: true,

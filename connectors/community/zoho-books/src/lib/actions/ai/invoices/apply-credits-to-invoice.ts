@@ -15,7 +15,7 @@ export const applyCreditsToInvoiceAction = createAction({
   description: 'Applies customer credits to an invoice in Zoho Books.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Applies the customer's excess payments and/or credit notes to an invoice, reducing its balance; Get Contact Unused Credits lists what is available. Each call applies the amounts again. List Invoice Credits Applied shows the result.",
     idempotent: false,

@@ -10,7 +10,7 @@ export const getAccounts = createAction({
   displayName: 'Get Accounts',
   description: 'Gets every account in the budget (open and closed).',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Builder version of List Accounts: returns the raw array of all accounts (id, name, offbudget, closed) without balances. Read-only and idempotent.',
     idempotent: true,

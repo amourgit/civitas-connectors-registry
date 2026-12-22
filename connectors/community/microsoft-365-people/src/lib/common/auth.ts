@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { microsoftCloudProperty } from './microsoft-cloud';
 
 const authDesc = `
@@ -7,7 +7,7 @@ If you’d like to use your own custom Azure app instead of the default app, fol
  - Contacts.ReadWrite
  - offline_access`;
 
-export const microsoft365PeopleAuth = PieceAuth.OAuth2({
+export const microsoft365PeopleAuth = ConnectorAuth.OAuth2({
   description: authDesc,
   props: {
     cloud: microsoftCloudProperty,

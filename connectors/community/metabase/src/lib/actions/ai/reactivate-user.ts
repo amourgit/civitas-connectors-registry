@@ -12,7 +12,7 @@ export const reactivateUserAction = createAction({
   description: 'Reactivate a deactivated user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Restores a deactivated user's access. Fails if the user is already active. Needs an admin key.",
     idempotent: false,

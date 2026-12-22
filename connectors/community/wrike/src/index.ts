@@ -1,7 +1,7 @@
 
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceAuth } from "@civitas/connector-sdk";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from "@civitas/connector-sdk";
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { wrikeAuth } from './lib/common/auth';
 import { createTask } from './lib/actions/create-task';
 import { updateTask } from './lib/actions/update-task';
@@ -15,12 +15,11 @@ import { newTask } from './lib/triggers/new-task';
 import { newFolder } from './lib/triggers/new-folder';
 import { newSubtask } from './lib/triggers/new-subtask';
 
-export const wrike = createPiece({
+export const wrike = createConnector({
   displayName: "Wrike",
   auth: wrikeAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/wrike.png",
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ['owuzo','sanket-a11y'],
   actions: [
     createTask,

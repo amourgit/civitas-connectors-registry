@@ -11,7 +11,7 @@ export const listOwnersAction = createAction({
 	description: 'Lists the CRM owners in the account.',
 	audience: 'ai',
 	outputSchema: listOwnersOutputSchema,
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the CRM owners (users records can be assigned to), returning each owner id, email and name. Use it to resolve an owner id when only a person name is known, or to enumerate who exists; use Get Owner by Email when the email is already known, which is the cheaper lookup. Read-only and idempotent.',
 		idempotent: true,

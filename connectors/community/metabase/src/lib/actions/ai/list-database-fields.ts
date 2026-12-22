@@ -12,7 +12,7 @@ export const listDatabaseFieldsAction = createAction({
   description: 'List every field of a database.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every field (column) of a connected database with its id, table and type. Field ids feed the field actions.',
     idempotent: true,

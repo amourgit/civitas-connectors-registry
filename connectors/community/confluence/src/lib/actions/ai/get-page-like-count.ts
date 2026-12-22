@@ -13,7 +13,7 @@ export const getPageLikeCountAction = createAction({
 	description: 'Gets how many likes a page has.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns the number of likes on a Confluence page.',
 		idempotent: true,
 	},

@@ -12,7 +12,7 @@ export const ghostGetMemberByEmail = createAction({
   displayName: 'Get Member by Email',
   description: 'Find a member by exact email address.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up a member by exact email address and returns found true with the member, or found false when no member has that email. Use it to check whether someone is already a member before Create Member.',
     idempotent: true,

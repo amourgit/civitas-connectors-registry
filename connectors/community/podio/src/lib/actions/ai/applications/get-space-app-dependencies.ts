@@ -13,7 +13,7 @@ export const getSpaceAppDependenciesAction = createAction({
   description: 'Gets the active apps of a workspace with the apps each one depends on.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the active apps in a Podio workspace and, for each, the apps it references one level deep. For the full dependency chain of one app, use Get App Dependencies. The space id comes from List Organizations or Get Space.',
     idempotent: true,

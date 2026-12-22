@@ -13,7 +13,7 @@ export const ghostUnpublishPost = createAction({
   displayName: 'Unpublish Post',
   description: 'Move a published or scheduled post back to draft.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets a published or scheduled post back to draft, which removes it from the site and cancels a pending scheduled publish and its email. An email that was already sent cannot be recalled. Safe to retry.',
     idempotent: true,

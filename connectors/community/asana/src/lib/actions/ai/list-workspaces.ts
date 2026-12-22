@@ -10,7 +10,7 @@ export const asanaListWorkspacesAction = createAction({
   displayName: 'List Workspaces',
   description: 'List the workspaces and organizations the connected user can access.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the workspaces and organizations visible to the connected user, with is_organization (teams exist only in organizations). Use it to find the workspace gid that projects, tags, typeahead search and assigned-task listing require. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

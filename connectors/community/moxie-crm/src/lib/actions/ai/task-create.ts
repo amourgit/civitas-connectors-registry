@@ -13,7 +13,7 @@ export const moxieTaskCreateAction = createAction({
   displayName: 'Create Task',
   description: 'Creates a task inside an existing Moxie project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a task (deliverable) in a project identified by exact client and project names, with optional stage label, dates, priority, subtasks, assignee emails and custom values. Use to add work items to a known project; resolve names with Search Projects and stage labels with List Task Stages. Not idempotent: each call creates a separate task.',
     idempotent: false,

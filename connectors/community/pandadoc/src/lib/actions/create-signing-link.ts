@@ -12,7 +12,7 @@ export const createSigningLink = createAction({
   displayName: 'Create Signing Link',
   description: 'Creates a temporary link a recipient can open to view and sign a sent document.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a temporary signing session link for one recipient (by email) of a PandaDoc document that has already been sent (silent send is fine). Share the URL with that recipient only; it expires after Lifetime seconds (default 3600). Each call creates a new session.',
     idempotent: false,

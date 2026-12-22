@@ -13,7 +13,7 @@ export const mailjetCheckDnsAction = createAction({
 	description: 'Re-checks the SPF and DKIM records of a sending domain.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Runs a fresh SPF and DKIM check on a sending domain and returns the result.',
 		idempotent: true,
 	},

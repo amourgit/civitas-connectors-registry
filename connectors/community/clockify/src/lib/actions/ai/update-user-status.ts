@@ -13,7 +13,7 @@ export const updateUserStatusAction = createAction({
 	description: 'Activates or deactivates a workspace member.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets a workspace member to ACTIVE or INACTIVE. Inactive users keep their data but cannot track time in the workspace. Needs workspace admin. Returns the updated workspace.',
 		idempotent: true,

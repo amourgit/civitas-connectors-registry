@@ -1,11 +1,11 @@
-import { PieceProperty, PiecePropertyMap } from ".";
-import { PieceAuthProperty } from "./authentication";
+import { ConnectorProperty, ConnectorPropertyMap } from ".";
+import { ConnectorAuthProperty } from "./authentication";
 import { PropertyType } from "./input/property-type";
 import * as z from "zod/mini";
 import { isEmpty, isNil, parseToJsonIfPossible } from "@civitas/connector-utils";
 import { AUTHENTICATION_PROPERTY_NAME } from "@civitas/connector-types";
 
-function buildSchema(props: PiecePropertyMap, auth: PieceAuthProperty | PieceAuthProperty[] | undefined, requireAuth: boolean | undefined = true) {
+function buildSchema(props: ConnectorPropertyMap, auth: ConnectorAuthProperty | ConnectorAuthProperty[] | undefined, requireAuth: boolean | undefined = true) {
     const entries = Object.entries(props);
     const propsSchema: Record<string, z.ZodMiniType> = {};
     for (const [name, property] of entries) {
@@ -118,11 +118,11 @@ function buildSchema(props: PiecePropertyMap, auth: PieceAuthProperty | PieceAut
     return z.object(propsSchema);
   }
 
-function coerceInput({ props, input }: { props: PiecePropertyMap, input: Record<string, unknown> }): Record<string, unknown> {
+function coerceInput({ props, input }: { props: ConnectorPropertyMap, input: Record<string, unknown> }): Record<string, unknown> {
   return Object.fromEntries(Object.entries(input).map(([name, value]) => [name, isNil(props[name]) ? value : coerceValue({ property: props[name], value })]));
 }
 
-function coerceValue({ property, value }: { property: PieceProperty, value: unknown }): unknown {
+function coerceValue({ property, value }: { property: ConnectorProperty, value: unknown }): unknown {
   switch (property.type) {
     case PropertyType.CHECKBOX: {
       const parsed = parseToJsonIfPossible(value);
@@ -146,7 +146,7 @@ function isScalar(value: unknown): value is number | boolean {
   return typeof value === 'number' || typeof value === 'boolean';
 }
 
-  export const piecePropertiesUtils = {
+  export const connectorPropertiesUtils = {
     buildSchema,
     coerceInput,
     coerceValue,

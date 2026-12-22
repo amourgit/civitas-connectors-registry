@@ -13,7 +13,7 @@ export const createContactAi = createAction({
   displayName: 'Create Contact (AI)',
   description: 'Creates a new PandaDoc contact.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new contact in the PandaDoc address book. Check Find Contacts by email first: this always creates a new record and is not idempotent. To change an existing contact use Update Contact.',
     idempotent: false,

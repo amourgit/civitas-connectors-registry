@@ -11,7 +11,7 @@ export const asanaCreateAccessRequestAction = createAction({
   displayName: 'Request Access',
   description: 'Ask for access to a private Asana project or portfolio.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Submits a request, as the connected user, to join a private project or portfolio, with an optional message for its owners, and returns the request with its approval_status. Use it when a project returns a permission error. Asana may treat this as a paid feature on some plans. Not idempotent: a repeat call while the connected user already has a pending request for the same target fails with an "already requested" error instead of creating a second request, so treat that error as meaning a request is already pending.',
     idempotent: false,

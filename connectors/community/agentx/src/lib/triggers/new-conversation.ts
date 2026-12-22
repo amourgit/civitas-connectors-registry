@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from "@civitas/connector-sdk";
 import {
   DedupeStrategy,
@@ -22,7 +22,7 @@ type Conversation = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof AgentXAuth>,
+  CredentialValueForAuthProperty<typeof AgentXAuth>,
   { agentId?: string }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -61,7 +61,7 @@ export const newConversation = createTrigger({
   classification: 'READ',
   displayName: "New Conversation",
   description: "Fires when a new conversation starts with the selected agent.",
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new conversation begins with the configured AgentX agent (selected by agent ID), emitting the new conversation. Polls periodically and only detects conversations created after the trigger was enabled.',
   },
   type: TriggerStrategy.POLLING,

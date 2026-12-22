@@ -8,7 +8,7 @@ import { createHubspotClient } from '../common/client';
 import { hubspotPolling } from '../common/polling';
 import { MarkdownVariant } from '@civitas/connector-sdk';
 import { OBJECT_TYPE } from '../common/constants';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 type Props = {
 	additionalPropertiesToRetrieve?: string | string[];
@@ -32,7 +32,7 @@ const polling = {
 			properties: propertiesToRetrieve,
 		});
 	},
-} satisfies Polling<AppConnectionValueForAuthProperty<typeof hubspotAuth>, Props>;
+} satisfies Polling<CredentialValueForAuthProperty<typeof hubspotAuth>, Props>;
 
 export const newTicketTrigger = createTrigger({
 	auth: hubspotAuth,
@@ -40,7 +40,7 @@ export const newTicketTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Ticket',
 	description: 'Triggers when a new ticket is created.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new support ticket is created in HubSpot. Polls the CRM tickets API for tickets sorted by creation date and emits each newly created ticket, including default ticket properties (subject, content, source type, pipeline, pipeline stage, priority, owner, etc.) plus any additional properties configured. Represents a freshly opened customer service case or request.',
 	},

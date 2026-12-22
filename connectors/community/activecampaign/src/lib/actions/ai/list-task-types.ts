@@ -11,7 +11,7 @@ export const listTaskTypesAction = createAction({
 	displayName: 'List Task Types',
 	description: 'Lists the task types.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists the task types (such as Call or Email) with their IDs. Create Task needs one. Read-only and safe to repeat.',
 		idempotent: true,
 	},

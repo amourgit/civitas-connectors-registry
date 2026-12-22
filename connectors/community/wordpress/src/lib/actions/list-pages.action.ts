@@ -12,7 +12,7 @@ export const listPagesAction = createAction({
   displayName: 'List Pages',
   description: 'Lists site pages, optionally filtered by keyword, status or parent page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists WordPress static pages with full page fields, filtered by keyword, status or parent page. Use it to find page IDs for get_page, update_page or trash_page; use list_posts for blog posts. Read-only and safe to retry.',
     idempotent: true,

@@ -1,10 +1,9 @@
-import { ExecutionType } from '@civitas/connector-types'
+import { availability as computeAvailability } from '@civitas/connector-sdk'
+import type { HostPorts } from '@civitas/connector-sdk'
 import type { ConnectorRegistry } from './registry'
 import { jsonSafe } from './registry'
-import type { HostPorts } from '@civitas/connector-sdk'
-import { availability as computeAvailability } from '@civitas/connector-sdk'
 import { createInMemoryPorts } from './ports'
-import { legacyContext, legacyServer } from './legacy-context'
+import { buildContext, buildServer, type ContextExtras } from './legacy-context'
 import { HostCapabilityError, RegistryError } from './errors'
 
 export type PortsFactory = (request: { connector: string }) => HostPorts
@@ -18,17 +17,13 @@ export type ExecuteActionRequest = {
   auth?: unknown
   /** Valeurs des propriétés de l'action. */
   input?: Json
-  /** Reprise après attente : payload de reprise. */
-  resumePayload?: unknown
+  requestId?: string
+  idempotencyKey?: string
 }
 
 export type ExecuteActionResult = {
   output: unknown
-  /** Réponse HTTP demandée par l'action (stop / respond), si présente. */
-  stopResponse?: unknown
-  respondResponse?: unknown
-  /** Vrai si l'action a demandé une pause (non supportée sans hôte compatible). */
-  paused?: boolean
+  requestId: string
   durationMs: number
 }
 
@@ -51,9 +46,14 @@ export type TriggerRequest = {
   operation: TriggerOperation
   auth?: unknown
   input?: Json
+  /** Identifiant stable de l'abonnement (portée du kv `SUBSCRIPTION`). */
+  subscriptionId?: string
+  /** Vrai si l'abonnement est réactivé alors qu'un état existe déjà. */
+  isResubscribe?: boolean
   /** Payload d'un webhook entrant (opérations run / handshake). */
   payload?: { body?: unknown; headers?: Record<string, string>; queryParams?: Record<string, string> }
   webhookUrl?: string
+  requestId?: string
 }
 
 const isNil = (v: unknown): v is null | undefined => v === null || v === undefined
@@ -76,6 +76,9 @@ function sharedInMemoryPorts(): PortsFactory {
   const ports = createInMemoryPorts()
   return () => ports
 }
+
+const wrap = (error: unknown, details?: unknown): RegistryError =>
+  error instanceof RegistryError ? error : new RegistryError('EXECUTION_FAILED', error instanceof Error ? error.message : String(error), details)
 
 export class ConnectorRuntime {
   constructor(
@@ -102,58 +105,30 @@ export class ConnectorRuntime {
   }
 
   async executeAction(req: ExecuteActionRequest): Promise<ExecuteActionResult> {
-    const { piece, action } = await this.registry.getAction(req.connector, req.action)
-    if (!isNil(piece.auth) && action.requireAuth && isNil(req.auth)) {
+    const { connector, action } = await this.registry.getAction(req.connector, req.action)
+    if (!isNil(connector.auth) && action.requireAuth && isNil(req.auth)) {
       throw new RegistryError('AUTH_REQUIRED', `L'action ${req.connector}/${req.action} requiert une authentification`)
     }
     const ports = this.portsFactory({ connector: req.connector })
     await this.assertAvailable(req.connector, ports)
     const propsValue = resolveProps(action.props as Record<string, unknown>, req.input, `${req.connector}/${req.action}`)
-    const state: { stop?: unknown; respond?: unknown; paused: boolean } = { paused: false }
-    const context = {
-      ...legacyContext(ports, req.auth, propsValue),
-      executionType: isNil(req.resumePayload) ? ExecutionType.BEGIN : ExecutionType.RESUME,
-      resumePayload: req.resumePayload,
-      run: {
-        id: `run-${Date.now()}`,
-        canPause: false,
-        stop: (p?: { response?: unknown }) => { state.stop = p?.response ?? true },
-        respond: (p?: { response?: unknown }) => { state.respond = p?.response ?? true },
-        pause: () => { state.paused = true },
-        createWaitpoint: async () => { throw new HostCapabilityError('waitpoint') },
-        waitForWaitpoint: () => { state.paused = true },
-      },
-      generateResumeUrl: () => { throw new HostCapabilityError('resume') },
-    }
+    const extras: ContextExtras = { requestId: req.requestId, idempotencyKey: req.idempotencyKey }
+    const context = buildContext(ports, req.auth, propsValue, extras)
     const started = Date.now()
     try {
       const output = await action.run(context as never)
-      return {
-        output: jsonSafe(output),
-        ...(state.stop !== undefined ? { stopResponse: jsonSafe(state.stop) } : {}),
-        ...(state.respond !== undefined ? { respondResponse: jsonSafe(state.respond) } : {}),
-        ...(state.paused ? { paused: true } : {}),
-        durationMs: Date.now() - started,
-      }
+      return { output: jsonSafe(output), requestId: context.requestId, durationMs: Date.now() - started }
     } catch (error) {
-      if (error instanceof RegistryError) throw error
-      throw new RegistryError('EXECUTION_FAILED', error instanceof Error ? error.message : String(error), {
-        connector: req.connector, action: req.action,
-      })
+      throw wrap(error, { connector: req.connector, action: req.action, requestId: context.requestId })
     }
   }
 
   async validateAuth(connector: string, auth: unknown, authIndex = 0): Promise<{ valid: boolean; error?: string }> {
-    const piece = await this.registry.load(connector)
-    const def = Array.isArray(piece.auth) ? piece.auth[authIndex] : piece.auth
-    if (!def) return { valid: true }
-    if (typeof def.validate !== 'function') return { valid: true }
+    const loaded = await this.registry.load(connector)
+    const def = Array.isArray(loaded.auth) ? loaded.auth[authIndex] : loaded.auth
+    if (!def || typeof def.validate !== 'function') return { valid: true }
     const ports = this.portsFactory({ connector })
-    const server = legacyServer(ports)
-    const result = await def.validate({
-      auth: auth as never,
-      server: { ...server, mintOidcToken: (server as { mintOidcToken?: (p: { audience: string }) => Promise<string> }).mintOidcToken ?? (async () => { throw new HostCapabilityError('identity:oidc') }) },
-    })
+    const result = await def.validate({ auth: auth as never, server: buildServer(ports) })
     return result.valid ? { valid: true } : { valid: false, error: result.error }
   }
 
@@ -166,14 +141,13 @@ export class ConnectorRuntime {
     const prop = (props as Record<string, any>)[req.property] // eslint-disable-line @typescript-eslint/no-explicit-any
     if (!prop) throw new RegistryError('PROPERTY_NOT_FOUND', `Propriété inconnue : ${req.property}`)
     const ports = this.portsFactory({ connector: req.connector })
-    const base = legacyContext(ports, req.auth, {})
-    const ctx = { auth: req.auth, server: base.server, project: base.project, flows: base.flows, connections: base.connections, searchValue: req.searchValue }
-    const input = req.input ?? {}
+    const ctx = { auth: req.auth, server: buildServer(ports), searchValue: req.searchValue }
+    const input = { ...(req.input ?? {}), auth: req.auth }
     try {
-      if (typeof prop.options === 'function') return jsonSafe(await prop.options({ ...input, auth: req.auth }, ctx))
-      if (typeof prop.props === 'function') return jsonSafe(await prop.props({ ...input, auth: req.auth }, ctx))
+      if (typeof prop.options === 'function') return jsonSafe(await prop.options(input, ctx))
+      if (typeof prop.props === 'function') return jsonSafe(await prop.props(input, ctx))
     } catch (error) {
-      throw new RegistryError('EXECUTION_FAILED', error instanceof Error ? error.message : String(error))
+      throw wrap(error)
     }
     throw new RegistryError('INVALID_INPUT', `La propriété ${req.property} n'est pas dynamique`)
   }
@@ -183,11 +157,14 @@ export class ConnectorRuntime {
     const ports = this.portsFactory({ connector: req.connector })
     await this.assertAvailable(req.connector, ports)
     const propsValue = resolveProps(trigger.props as Record<string, unknown>, req.input, `${req.connector}/${req.trigger}`)
+    const subscriptionId = req.subscriptionId ?? `${req.connector}:${req.trigger}`
     const schedule: unknown[] = []
     const listeners: unknown[] = []
     const webhookUrl = req.webhookUrl ?? `${ports.publicUrl ?? ''}/webhooks/${req.connector}/${req.trigger}`
     const context = {
-      ...legacyContext(ports, req.auth, propsValue),
+      ...buildContext(ports, req.auth, propsValue, { requestId: req.requestId, subscriptionId }),
+      subscriptionId,
+      isResubscribe: req.isResubscribe ?? false,
       webhookUrl,
       payload: { body: req.payload?.body ?? {}, headers: req.payload?.headers ?? {}, queryParams: req.payload?.queryParams ?? {} },
       setSchedule: (s: unknown) => { schedule.push(s) },
@@ -211,8 +188,9 @@ export class ConnectorRuntime {
           throw new RegistryError('INVALID_INPUT', `Opération de trigger inconnue : ${String(req.operation)}`)
       }
     } catch (error) {
-      if (error instanceof RegistryError) throw error
-      throw new RegistryError('EXECUTION_FAILED', error instanceof Error ? error.message : String(error))
+      throw wrap(error)
     }
   }
 }
+
+export { HostCapabilityError }

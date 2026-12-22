@@ -8,7 +8,7 @@ export const registrationFolderUpdated = createTrigger({
   classification: 'READ',
   displayName: 'Dossier de formation mis à jour',
   description: 'Se déclenche quand un dossier de formation est mis à jour.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires whenever a Wedof training registration folder (dossier de formation) is updated, regardless of which field changed. Emits the full updated folder record including attendee, state, billing, and training details.',
   },
@@ -201,16 +201,7 @@ export const registrationFolderUpdated = createTrigger({
   type: TriggerStrategy.WEBHOOK,
 
   async onEnable(context) {
-    const flows = await context.flows.list();
-    const flow = flows.data.find(
-      (flow) => flow.id === context.flows.current.id
-    );
-    const name = `<a href="${context.webhookUrl
-      .split('/')
-      .slice(0, 3)
-      .join('/')}/projects/${context.project.id}/flows/${
-      context.flows.current.id
-    }">${flow?.version.displayName}</a>`;
+    const name = `Subscription ${context.subscriptionId}`;
 
     await wedofCommon.handleWebhookSubscription(
       ['registrationFolder.updated'],

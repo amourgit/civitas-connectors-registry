@@ -12,7 +12,7 @@ export const attioDeleteCommentAction = createAction({
 	description: 'Permanently deletes a comment.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a comment. Deleting the first comment of a thread deletes the whole thread. Cannot be undone.',
 		idempotent: false,
 	},

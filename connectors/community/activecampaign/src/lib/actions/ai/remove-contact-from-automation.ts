@@ -13,7 +13,7 @@ export const removeContactFromAutomationAction = createAction({
 	displayName: 'Remove Contact from Automation',
 	description: 'Ends a contact\'s active runs of an automation.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Ends the contact\'s in-progress runs of one automation (contact by ID or email, automation from List Automations); completed runs are left alone. Safe to repeat: when the contact has no active run, nothing changes and removed is false.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const canvaUploadAssetFromUrlAi = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: canvaOutputSchemas.job,
-  aiMetadata: {
+  usageHints: {
     description:
       "Adds an image or video from a public URL to the user's Canva library (videos up to 100MB). Starts an upload job and waits up to about 25 seconds. If status is success, asset holds the new asset and its ID. If still in_progress, call canva_get_asset_upload_job with job_id. Fails when Canva reports the upload failed (file_too_big, fetch_failed, import_failed). Each call creates another asset. To turn a document into an editable design use canva_import_design_from_url instead.",
     idempotent: false,

@@ -13,7 +13,7 @@ export const youtubeGetVideoRatingAction = createAction({
   description:
     'Read the rating the connected account has given to one or more videos.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the authenticated account own rating (like, dislike, none, or unspecified) for up to 50 videos via videos.getRating. Use it before Rate Video to avoid re-applying a rating the account already gave. It reports only the connected account rating, never the public like count, which Get Video Details returns. Read-only and idempotent.',
     idempotent: true,

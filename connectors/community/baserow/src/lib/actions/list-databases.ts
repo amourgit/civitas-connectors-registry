@@ -11,7 +11,7 @@ export const listDatabasesAction = createAction({
   displayName: 'List Databases',
   description: 'Lists the databases the user can access.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every Baserow database the connected user can access across workspaces, with its ID, name, workspace and tables. Use to get the Database ID for Create Table; to just find a table use List Tables. Requires an Email & Password connection. Read-only and idempotent.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const microsoftTodoDeleteTaskAttachmentAction = createAction({
   description: 'Permanently remove a file attached to a task.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently delete one file attached to a Microsoft To Do task; this cannot be undone. Get the attachment ID from List Task Attachments. A retry after success fails with not found.',
     idempotent: false,

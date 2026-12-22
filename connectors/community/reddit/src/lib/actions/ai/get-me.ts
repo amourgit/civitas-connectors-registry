@@ -12,7 +12,7 @@ export const redditGetMe = createAction({
   description: 'Gets the connected Reddit account: username, karma and inbox status.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the connected account\'s profile: username (`name`), id, karma, account age, verification and unread inbox count. Use it to learn which username the agent acts as, e.g. before List User Content on yourself.',
     idempotent: true,

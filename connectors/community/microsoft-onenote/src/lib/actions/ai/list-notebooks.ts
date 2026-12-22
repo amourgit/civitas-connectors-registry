@@ -16,7 +16,7 @@ export const listNotebooksAction = createAction({
   description: 'Lists OneNote notebooks.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists your own OneNote notebooks with their IDs, names and links, one page at a time. Use Get Recent Notebooks for notebooks you opened recently, including shared ones.',
     idempotent: true,

@@ -15,7 +15,7 @@ export const zohoDeskListAgentsAction = createAction({
 	description: 'Lists agents.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists agents, optionally by department, role, status or a name/email search. Agent `id` values feed assignee, owner and follower inputs. Page with From and Limit.',
 		idempotent: true,

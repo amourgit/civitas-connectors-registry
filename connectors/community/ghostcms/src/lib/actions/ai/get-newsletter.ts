@@ -13,7 +13,7 @@ export const ghostGetNewsletter = createAction({
   displayName: 'Get Newsletter',
   description: 'Get a newsletter by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one newsletter by ID with its slug, status, sender and design settings.',
     idempotent: true,
   },

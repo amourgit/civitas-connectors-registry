@@ -12,7 +12,7 @@ export const updateTaskDueAction = createAction({
   description: 'Changes the due date and time of a task.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes when one Podio task is due: give Due On as a UTC date and time, or Due Date with an optional Due Time in the user\'s local time; set at least one. The task id comes from List Tasks, List Object Tasks or Create Task.',
     idempotent: true,

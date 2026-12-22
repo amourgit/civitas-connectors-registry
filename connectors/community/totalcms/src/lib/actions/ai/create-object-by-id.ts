@@ -11,7 +11,7 @@ export const createObjectByIdAction = createAction({
   displayName: 'Create Object (by Collection ID)',
   description: 'Creates a new object in any collection.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new object in a Total CMS collection, given its ID (from List Collections), from a JSON object of field values (names from Get Collection Fields (by ID)). Fails if the object ID already exists; leave it empty to let Total CMS make one from the title when the schema allows it. Each call creates a new object.',
     idempotent: false,

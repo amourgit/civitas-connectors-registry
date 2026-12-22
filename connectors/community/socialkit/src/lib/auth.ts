@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { socialkitCommon } from './common';
 
-export const socialkitAuth = PieceAuth.SecretText({
+export const socialkitAuth = ConnectorAuth.SecretText({
   displayName: 'Access Key',
   description: `
     To get your Access Key:

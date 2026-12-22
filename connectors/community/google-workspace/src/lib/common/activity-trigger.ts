@@ -45,7 +45,7 @@ function createActivityTrigger<Props extends InputPropertyMap>(spec: ActivityTri
     classification: spec.classification,
     displayName: spec.displayName,
     description: spec.description,
-    aiMetadata: spec.aiMetadata,
+    usageHints: spec.usageHints,
     auth: googleWorkspaceAuth,
     props: spec.props,
     type: TriggerStrategy.WEBHOOK,
@@ -54,7 +54,7 @@ function createActivityTrigger<Props extends InputPropertyMap>(spec: ActivityTri
     outputSchema: activityEventOutputSchema,
 
     async onEnable(context) {
-      const keys = channelKeys(context.flows.current.version.id);
+      const keys = channelKeys(context.subscriptionId);
       await context.store.delete(keys.disabled);
       const stale = await context.store.get<StoredChannel>(keys.channel);
       const failures = await stopChannels({
@@ -75,7 +75,7 @@ function createActivityTrigger<Props extends InputPropertyMap>(spec: ActivityTri
     },
 
     async onRenew(context) {
-      const keys = channelKeys(context.flows.current.version.id);
+      const keys = channelKeys(context.subscriptionId);
       const current = await context.store.get<StoredChannel>(keys.channel);
       const saved = await openChannel({
         auth: context.auth,
@@ -98,7 +98,7 @@ function createActivityTrigger<Props extends InputPropertyMap>(spec: ActivityTri
     },
 
     async onDisable(context) {
-      const keys = channelKeys(context.flows.current.version.id);
+      const keys = channelKeys(context.subscriptionId);
       await context.store.put(keys.disabled, true);
       const current = await context.store.get<StoredChannel>(keys.channel);
       failOnUnstopped(
@@ -117,7 +117,7 @@ function createActivityTrigger<Props extends InputPropertyMap>(spec: ActivityTri
       ) {
         return [];
       }
-      const keys = channelKeys(context.flows.current.version.id);
+      const keys = channelKeys(context.subscriptionId);
       if (!(await isKnownToken({ store: context.store, keys, token, now: Date.now() }))) {
         return [];
       }
@@ -588,7 +588,7 @@ type ActivityTriggerSpec<Props extends InputPropertyMap> = {
   classification: ActionClassification;
   displayName: string;
   description: string;
-  aiMetadata: AiMetadata;
+  usageHints: AiMetadata;
   props: Props;
   query: (props: StaticPropsValue<Props>) => GoogleWorkspaceActivityQuery;
   accept?: (params: {

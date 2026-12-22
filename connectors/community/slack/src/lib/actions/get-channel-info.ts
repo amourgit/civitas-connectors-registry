@@ -11,7 +11,7 @@ export const getChannelInfoAction = createAction({
   displayName: 'Get Channel Info',
   description: 'Gets details about a single channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get the full detail of one channel by its ID — topic, purpose, privacy, archived state, creator and optionally the member count. Use this when you already have a channel ID and need its metadata; use Find Channel to resolve a name to an ID first, or List Channel Members to get the member list. Read-only and repeatable.',
     idempotent: true,

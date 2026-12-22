@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth, Property } from "@civitas/connector-sdk";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth, Property } from "@civitas/connector-sdk";
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { downloadView } from './lib/actions/download-view';
 import { runExtractRefreshTask } from './lib/actions/run-extract-refresh-task';
 import { refreshWorkbook } from './lib/actions/refresh-workbook';
@@ -43,13 +43,12 @@ Choose **either** Username/Password **or** Personal Access Token:
 **Security Note:** Personal Access Tokens are recommended for production use as they provide better security and can be revoked individually.
 `;
 
-export const tableau = createPiece({
+export const tableau = createConnector({
   displayName: "Tableau",
   description: "Business intelligence and analytics platform for data visualization",
   auth: tableauAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/tableau.png",
-  categories: [PieceCategory.BUSINESS_INTELLIGENCE],
+  categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   authors: ["onyedikachi-david"],
   actions: [downloadView, runExtractRefreshTask, refreshWorkbook, findView, findWorkbook],
   triggers: [

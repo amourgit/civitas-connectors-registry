@@ -9,7 +9,7 @@ export const newTimeOffRequest = createTrigger({
   classification: 'READ',
   displayName: 'New OOO Request',
   description: 'Triggers when a new OOO request is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new time-off (out-of-office) request is created in Assembled, polling for time-off requests updated since the last check. Use to react to newly submitted OOO requests, for example to route them for approval.',
   },
   type: TriggerStrategy.POLLING,
@@ -25,7 +25,7 @@ export const newTimeOffRequest = createTrigger({
     activity_type_id: '<uuid>',
   },
   async onEnable(context) {
-    if (context.isRepublish && !isNil(await context.store.get('lastCheck'))) {
+    if (context.isResubscribe && !isNil(await context.store.get('lastCheck'))) {
       return;
     }
     await context.store.put('lastCheck', Math.floor(Date.now() / 1000));

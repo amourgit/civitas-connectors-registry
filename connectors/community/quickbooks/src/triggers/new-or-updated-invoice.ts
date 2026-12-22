@@ -15,7 +15,7 @@ export const newOrUpdatedInvoice = createTrigger({
 	classification: 'READ',
 	displayName: 'New or Updated Invoice',
 	description: 'Triggers when an invoice is created or updated in QuickBooks.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when an invoice is created or changed (e.g. line items, balance, or status updated) in the connected QuickBooks company, emitting the invoice record. Use to keep an external system in sync with invoice changes, not just creation.',
 	},
 	props: {},

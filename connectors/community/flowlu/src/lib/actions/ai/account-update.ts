@@ -13,7 +13,7 @@ export const flowluAccountUpdate = createAction({
   displayName: 'Update CRM Account',
   description: 'Updates fields on a CRM contact or organization.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you pass on one Flowlu CRM account (contact or organization), identified by account_id; omitted fields keep their value and the account type never changes. Use to correct names, phones, website, owner or address. Requires at least one field. Idempotent: repeating the same update leaves the account unchanged.',
     idempotent: true,

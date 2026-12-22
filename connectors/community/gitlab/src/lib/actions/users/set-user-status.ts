@@ -13,7 +13,7 @@ export const setUserStatusAction = createAction({
     'Sets the status of the connected user. Fields left empty keep their current value.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Sets the connected GitLab user's status emoji, message, availability and auto-clear time. Fields you leave empty keep their current value (the action reads the status first and merges); use Clear Message, Clear Emoji or Clear Whole Status to blank them. GitLab shows the speech_balloon emoji when a message has no emoji, and any earlier auto-clear time is removed unless Clear Status After is set again.",
     idempotent: true,

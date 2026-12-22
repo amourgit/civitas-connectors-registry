@@ -11,7 +11,7 @@ export const getAttachmentInfo = createAction({
   displayName: 'Get Attachment Info',
   description: 'Check whether a file uploaded with a notification is still on the ntfy server, and its size.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Checks a file attachment that was uploaded to the ntfy server with a message (not attachment URLs) without downloading it, returning whether it still exists, its size and its download URL. Use before sharing an attachment link; uploaded files expire (3 hours by default). Read-only and idempotent.',
     idempotent: true,

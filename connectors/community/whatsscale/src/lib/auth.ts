@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
-export const whatsscaleAuth = PieceAuth.SecretText({
+export const whatsscaleAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: `

@@ -12,7 +12,7 @@ export const banUser = createAction({
   displayName: 'Ban User',
   description: 'Ban a user from a room.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Bans a user (@user:server) from a room (roomId !...): removes them if present and blocks rejoining until unban_user. Needs ban power level. Banning an already banned user succeeds and changes nothing.',
     idempotent: true,
   },

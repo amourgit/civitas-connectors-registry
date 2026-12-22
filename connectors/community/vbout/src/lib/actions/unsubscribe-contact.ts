@@ -10,7 +10,7 @@ export const unsubscribeContactAction = createAction({
   displayName: 'Unsubscribe Contact',
   description: 'Unsubscribes an existing contact in a given email list.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Sets an existing VBOUT contact to unsubscribed status within a given email list, looking the contact up by email first. Use to opt a contact out of a list. Requires the contact email and list ID; idempotent, since re-running leaves the contact in the same unsubscribed state.',
     idempotent: true,
   },

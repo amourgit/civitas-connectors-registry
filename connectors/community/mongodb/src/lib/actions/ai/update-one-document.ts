@@ -15,7 +15,7 @@ export const updateOneDocumentAction = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: updateDocumentsOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Applies update operators such as $set or $inc to at most one document, the first that matches the filter; with upsert it inserts one when nothing matches. Pick it over Update Documents when exactly one record should change, e.g. by _id ({"_id": {"$oid": "<id>"}}). Not idempotent: $inc and upsert change state on each call.',
     idempotent: false,
   },

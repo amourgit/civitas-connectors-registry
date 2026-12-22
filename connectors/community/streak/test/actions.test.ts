@@ -200,12 +200,12 @@ describe('existing actions', () => {
 });
 
 describe('piece metadata', () => {
-  it('every action except custom API call has an outputSchema and ai/both actions have aiMetadata', () => {
+  it('every action except custom API call has an outputSchema and ai/both actions have usageHints', () => {
     for (const [name, action] of Object.entries(streak.actions())) {
       if (name === 'custom_api_call') continue;
       expect(action.outputSchema, name).toBeDefined();
       if (action.audience !== 'human') {
-        expect(action.aiMetadata?.idempotent, name).toBeTypeOf('boolean');
+        expect(action.usageHints?.idempotent, name).toBeTypeOf('boolean');
       }
     }
   });

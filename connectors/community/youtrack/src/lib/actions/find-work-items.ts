@@ -12,7 +12,7 @@ export const findWorkItemsAction = createAction({
   displayName: 'Find Work Items',
   description: 'Finds time tracking work items by issue query, author and date range.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Find logged time (work items) across YouTrack: filter by an issue query (e.g. "issue id: APT-5" or "project: APT"), by author login ("me" for the token user) and by a date range (YYYY-MM-DD). Each row has the work item ID (for Delete Work Item), date, duration in minutes and as text, work type, author and issue. Returns items plus hasMore. Read-only and idempotent.',
     idempotent: true,

@@ -1,6 +1,6 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { voipstudioAuth } from './lib/common/auth';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createContact } from './lib/actions/create-contact';
 import { makeACallToLead } from './lib/actions/make-a-call-to-lead';
 import { makeACall } from './lib/actions/make-a-call';
@@ -16,12 +16,11 @@ import { smsReceived } from './lib/triggers/sms-received';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { BASE_URL } from './lib/common/client';
 
-export const voipstudio = createPiece({
+export const voipstudio = createConnector({
   displayName: 'VoIPstudio',
   auth: voipstudioAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/voipstudio.png',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   description:
     'VoIPstudio is a complete business phone system and scalable call center',
   authors: ['sanket-a11y'],

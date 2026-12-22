@@ -9,7 +9,7 @@ export const sendPrivateMessage = createAction({
   classification: 'WRITE',
   description: 'Send a private message to users, and optionally to groups.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Start a new private message conversation with one or more Discourse users (by username) and/or groups (by group name), with a title and Markdown body. Use to message members directly instead of posting publicly; to reply inside an existing message use Reply to Topic with its topic ID. Recipients get a notification and possibly an email. Each call starts a new conversation, so retries duplicate.',
     idempotent: false,

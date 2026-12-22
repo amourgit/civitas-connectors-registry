@@ -13,7 +13,7 @@ export const redditListDuplicates = createAction({
   description: 'Lists other submissions of the same link, including crossposts of a post.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists where else a post was shared: other submissions of the same link and crossposts of it. Set Crossposts Only to Yes for crossposts alone. Pages with the returned `after` cursor.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const runQuickAction = createAction({
 	displayName: 'Run Quick Action',
 	description: 'Run a global or object-specific quick action with the given field values.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Executes a quick action (e.g. LogACall, NewContact) and returns the id of the record it created or updated. Find names with List Quick Actions and pre-filled fields with Get Quick Action Defaults; pass the name exactly as listed (Object.Action or a bare global name) and a Context Record ID when the action acts on a parent record. Not idempotent: each call creates again.',
 		idempotent: false,

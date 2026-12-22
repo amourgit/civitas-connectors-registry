@@ -12,7 +12,7 @@ export const createContactAction = createAction({
   displayName: 'Create Contact',
   description: 'Creates a new contact (a person you do business with).',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Dynamics 365 contact from common fields. Each call creates a new contact, so retries create duplicates.',
     idempotent: false,

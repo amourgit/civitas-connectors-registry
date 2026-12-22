@@ -11,7 +11,7 @@ export const getImageAction = createAction({
   description: 'Retrieves an image and its generated alt text by asset ID.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one AltText.ai image record (URL, alt text in each language, tags, created date) by its asset ID. Use to read alt text that was already generated without spending a credit. Get asset IDs from Generate Alt Text, List Images or Search Images. Read-only and idempotent.',
     idempotent: true,

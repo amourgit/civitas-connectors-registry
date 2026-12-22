@@ -11,7 +11,7 @@ export const getScheduledEventAction = createAction({
   displayName: 'Get Event',
   description: 'Gets a booked event by its URI or ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get one booked Calendly meeting by URI or UUID: name, status, start and end time, event type, location (join URL for video calls), hosts, invitee counts and cancellation details when canceled. Invitees are not included; use List Event Invitees. Read-only.',
     idempotent: true,

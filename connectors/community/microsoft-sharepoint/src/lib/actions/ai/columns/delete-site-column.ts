@@ -14,7 +14,7 @@ export const deleteSiteColumnAction = createAction({
   description: 'Deletes a column from a SharePoint site.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a column from a SharePoint site; lists and content types using it lose it. Cannot be undone, and repeating it fails because the column is gone. List Site Columns returns the column IDs.',
     idempotent: false,

@@ -14,7 +14,7 @@ export const zohoDeskDeleteContactCommentAction = createAction({
 	description: 'Deletes a comment from a contact.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: { description: 'Permanently deletes one comment from a contact.', idempotent: false },
+	usageHints: { description: 'Permanently deletes one comment from a contact.', idempotent: false },
 	props: {
 		orgId: zohoDeskProps.orgId({
 			required: true,

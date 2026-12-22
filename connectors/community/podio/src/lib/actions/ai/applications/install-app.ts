@@ -14,7 +14,7 @@ export const installAppAction = createAction({
   description: 'Installs a copy of an app into a workspace.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Installs a copy of an existing Podio app into a workspace and returns the new app_id; each call creates another copy. Without Features, everything except the items is copied. The app id comes from List Apps or Get App, the space id from List Organizations or Get Space.',
     idempotent: false,

@@ -11,7 +11,7 @@ export const findContactAiAction = createAction({
   displayName: 'Find Contact (AI)',
   description: 'Finds a Formbricks contact by email or user ID in a workspace ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Look up one Formbricks contact by exact email (case-insensitive) or exact userId within a workspace and return its ID and attributes. found is false when nothing matches. Read-only, safe to retry.',
     idempotent: true,

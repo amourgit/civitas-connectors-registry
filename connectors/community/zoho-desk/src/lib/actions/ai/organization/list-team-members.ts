@@ -13,7 +13,7 @@ export const zohoDeskListTeamMembersAction = createAction({
 	description: 'Lists the agents in a team.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: { description: 'Lists the agents who are members of one team.', idempotent: true },
+	usageHints: { description: 'Lists the agents who are members of one team.', idempotent: true },
 	props: {
 		orgId: zohoDeskProps.orgId({
 			required: true,

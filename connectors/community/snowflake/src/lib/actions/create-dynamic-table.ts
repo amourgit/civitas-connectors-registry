@@ -13,7 +13,7 @@ export const createDynamicTableAction = createAction({
   description:
     'Create a dynamic table, replacing any dynamic table with the same name.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'CREATE OR REPLACE DYNAMIC TABLE from a SELECT query with a target lag and warehouse. Human-only DDL. Re-running with the same inputs recreates the same definition (REPLACE drops and rebuilds the table).',
     idempotent: true,

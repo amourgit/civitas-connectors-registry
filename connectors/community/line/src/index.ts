@@ -1,12 +1,12 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { pushMessage } from './lib/actions/push-message';
 import { newMessage } from './lib/trigger/new-message';
 
 const lineApiBaseUrl = 'https://api.line.me/v2';
 
-export const lineAuth2 = PieceAuth.SecretText({
+export const lineAuth2 = ConnectorAuth.SecretText({
   displayName: 'Channel Access Token',
   description: `
 To get your channel access token:
@@ -17,14 +17,13 @@ To get your channel access token:
   required: true,
 });
 
-export const line = createPiece({
+export const line = createConnector({
   displayName: 'Line Bot',
   description: 'Build chatbots for LINE',
 
   auth: lineAuth2,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/line.png',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   authors: ["kishanprmr","MoShizzle","abuaboud"],
   actions: [
     pushMessage,

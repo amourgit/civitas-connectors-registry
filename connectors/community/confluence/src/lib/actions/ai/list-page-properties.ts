@@ -13,7 +13,7 @@ export const listPagePropertiesAction = createAction({
 	description: 'Lists the content properties stored on a page.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the content properties (key/value JSON metadata) stored on a Confluence page, optionally filtered by key. Each result has the property ID and version that Update Page Property needs. Pass nextCursor back as Cursor for the next page.',
 		idempotent: true,

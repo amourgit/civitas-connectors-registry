@@ -1,12 +1,12 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
-  PieceAuth,
+  CredentialValueForAuthProperty,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
-const selfHostedAuth = PieceAuth.CustomAuth({
+const selfHostedAuth = ConnectorAuth.CustomAuth({
   displayName: 'Self-hosted (Username & Password)',
   description:
     'Connect to your own Umami instance using the same credentials you use to log in to your dashboard.',
@@ -23,7 +23,7 @@ const selfHostedAuth = PieceAuth.CustomAuth({
       description: 'Your Umami login username.',
       required: true,
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       description: 'Your Umami login password.',
       required: true,
@@ -62,7 +62,7 @@ const selfHostedAuth = PieceAuth.CustomAuth({
   },
 });
 
-const cloudAuth = PieceAuth.SecretText({
+const cloudAuth = ConnectorAuth.SecretText({
   displayName: 'Umami Cloud (API Key)',
   description:
     'Connect to Umami Cloud using an API key. Create one in **Settings → API Keys**.',
@@ -88,7 +88,7 @@ const cloudAuth = PieceAuth.SecretText({
 
 export const umamiAuth = [selfHostedAuth, cloudAuth];
 
-export type UmamiAuthValue = AppConnectionValueForAuthProperty<
+export type UmamiAuthValue = CredentialValueForAuthProperty<
   typeof umamiAuth
 >;
 
@@ -96,14 +96,14 @@ export type UmamiAuthValue = AppConnectionValueForAuthProperty<
 
 export function getBaseUrl(auth: UmamiAuthValue): string {
 
-  if (auth.type === AppConnectionType.SECRET_TEXT) {
+  if (auth.type === CredentialType.SECRET_TEXT) {
     return 'https://api.umami.is/v1';
   }
   return auth.props.baseUrl.replace(/\/+$/, '') + '/api';
 }
 
 export function getAuthHeaders(auth: UmamiAuthValue): Record<string, string> {
-  if (auth.type === AppConnectionType.SECRET_TEXT) {
+  if (auth.type === CredentialType.SECRET_TEXT) {
     return { 'x-umami-api-key': auth.secret_text };
   }
   return { Authorization: `Bearer ${auth.access_token}` };

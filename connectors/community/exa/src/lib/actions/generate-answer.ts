@@ -10,7 +10,7 @@ export const generateAnswerAction = createAction({
   displayName: 'Ask AI',
   description: 'Provides direct answers to queries by summarizing results.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Asks Exa a natural-language question and returns a synthesized answer grounded in live web search results. Use when an agent wants a direct factual answer rather than a list of links to triage itself; choose the exa, exa-pro or exa-fast model and optionally add instructions or a country. Requires a query string. Read-only lookup; repeating the same query is safe though phrasing and live web data may vary the wording.',
     idempotent: true,
   },

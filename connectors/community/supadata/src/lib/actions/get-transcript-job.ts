@@ -9,7 +9,7 @@ export const getTranscriptJobAction = createAction({
   description: 'Checks the status and result of an asynchronous transcript job.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Reads the status of a transcript job started by supadata_get_transcript and returns the content once completed. Call once per check; it does not wait. Read-only.',
     idempotent: true,
   },

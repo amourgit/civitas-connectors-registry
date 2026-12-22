@@ -12,7 +12,7 @@ export const youtubeRemoveVideoFromPlaylistAction = createAction({
   displayName: 'Remove Video From Playlist',
   description: 'Remove one entry from a playlist owned by the connected account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a single entry from a playlist via playlistItems.delete. It takes the playlist item ID, not the video ID — get it from List Playlist Videos or from the output of Add Video To Playlist. Use Delete Playlist to remove the whole playlist; a repeated call fails because the entry is gone.',
     idempotent: false,

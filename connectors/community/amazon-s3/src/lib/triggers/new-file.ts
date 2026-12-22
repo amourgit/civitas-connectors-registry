@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, Property, TriggerStrategy, createTrigger } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, Property, TriggerStrategy, createTrigger } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { ListObjectsV2CommandInput, S3 } from '@aws-sdk/client-s3';
 import { MarkdownVariant } from '@civitas/connector-sdk';
@@ -7,7 +7,7 @@ import { amazonS3CombinedAuth, S3AuthProps } from '../auth';
 import { resolveS3Client } from '../common';
 import { newFileOutputSchema } from '../output-schemas';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof amazonS3CombinedAuth>, { folderPath?: string }> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof amazonS3CombinedAuth>, { folderPath?: string }> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ auth, propsValue, lastFetchEpochMS, server }) => {
     if (!server) {
@@ -32,7 +32,7 @@ export const newFile = createTrigger({
   classification: 'READ',
   displayName: 'New or Updated File',
   description: 'Triggers when a file is added or updated in your bucket.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an object is added or modified in the configured S3 bucket, optionally scoped to a folder prefix. Polls the bucket and emits each new or updated file based on its last-modified time. The watched bucket/folder must contain no more than 10,000 files.',
   },
   propertyGroups: [

@@ -13,7 +13,7 @@ export const setElementText = createAction({
   displayName: 'Set Element Text',
   description: 'Replace all text in a shape, text box, placeholder or table cell.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replace the whole text of one shape, text box, placeholder (e.g. a slide title) or table cell (set Row and Column) with new text, or empty it with Clear Text. Pick it to rewrite one element; use Insert Text to add to existing text and Replace Text to swap a phrase everywhere. Character styling of the old text is not kept: re-apply with Update Text Style. The objectId comes from List Slide Elements or Get Presentation Outline. Idempotent: sends nothing when the text already matches.',
     idempotent: true,

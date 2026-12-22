@@ -12,7 +12,7 @@ export const xeroGetProfitAndLoss = createAction({
   displayName: 'Get Profit and Loss',
   description: 'Runs the Profit and Loss for a date range, with optional comparisons.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs the Profit and Loss report for a date range (defaults to the current month) and returns it as flat rows with a section, a label and one value per column, optionally compared with earlier months, quarters or years. Read-only and idempotent.',
     idempotent: true,

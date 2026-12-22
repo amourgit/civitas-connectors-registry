@@ -12,7 +12,7 @@ export const onedriveResolveSharingLink = createAction({
   audience: 'ai',
   outputSchema: onedriveResolveSharingLinkOutputSchema,
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Turns a OneDrive (1drv.ms, onedrive.live.com) or SharePoint sharing URL, or an existing share token, into the item it points to, including its item ID and drive ID. Use it when a user pastes a link and you need the item for other actions; it only peeks at the link and does not add the item to the user\'s drive, and an item in someone else\'s drive has a different drive ID that the other item actions here cannot address.',
     idempotent: true,

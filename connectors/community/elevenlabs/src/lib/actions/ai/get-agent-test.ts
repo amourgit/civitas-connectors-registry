@@ -12,7 +12,7 @@ export const getAgentTest = createAction({
   description: 'Get an agent test',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one agent test with its type, success condition and examples.',
     idempotent: true,
   },

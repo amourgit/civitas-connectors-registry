@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
 const markdownDescription = `
@@ -8,7 +8,7 @@ To connect re:tune:
 3. Go to [Settings](https://retune.so/settings), scroll to **re:tune API Keys** and copy your key.
 `;
 
-export const retuneAuth = PieceAuth.CustomAuth({
+export const retuneAuth = ConnectorAuth.CustomAuth({
   description: markdownDescription,
   required: true,
   props: {
@@ -18,7 +18,7 @@ export const retuneAuth = PieceAuth.CustomAuth({
       placeholder: 'acewocwe-123123-123123-123123',
       required: true,
     }),
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Under re:tune API Keys in your re:tune settings.',
       required: true,

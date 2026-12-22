@@ -20,7 +20,7 @@ export const wooUpdateProduct = createAction({
   displayName: 'Update Product',
   description: 'Update a product, for example its price or stock level',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing WooCommerce product by ID. Commonly used to change price, sale price, stock quantity, or publish status. Only the fields provided are changed; everything else is left untouched. Idempotent: sending the same values twice leaves the product in the same state.',
     idempotent: true,

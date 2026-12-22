@@ -13,7 +13,7 @@ export const createVendorCreditAction = createAction({
 	description: 'Creates a vendor credit.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a vendor credit, a refund or credit a vendor owes you that reduces what you owe on bills. Needs the vendor id (from List Vendors) and at least one line; expense account ids come from List Accounts and item ids from List Items. Not idempotent: each call creates a new vendor credit.',
 		idempotent: false,

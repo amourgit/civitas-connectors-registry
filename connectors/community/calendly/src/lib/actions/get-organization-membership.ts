@@ -11,7 +11,7 @@ export const getOrganizationMembershipAction = createAction({
   displayName: 'Get Organization Membership',
   description: 'Gets one organization membership.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Get one Calendly organization membership by its URI or UUID (from List Organization Members): the member's role and user profile. Read-only.",
     idempotent: true,

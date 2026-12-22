@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { AppConnectionType, PieceAuth } from '@civitas/connector-sdk';
+import { CredentialType, ConnectorAuth } from '@civitas/connector-sdk';
 import { FolkApiError, folkClient } from './client';
 
-export const folkAuth = PieceAuth.SecretText({
+export const folkAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description:
     'Your Folk API key. You can view and manage your API keys in your workspace settings under the "API" section at https://app.folk.app/apps/contacts/network/settings/api-keys',
@@ -10,7 +10,7 @@ export const folkAuth = PieceAuth.SecretText({
   validate: async ({ auth }) => {
     try {
       await folkClient.request<unknown>({
-        auth: { secret_text: auth, type: AppConnectionType.SECRET_TEXT },
+        auth: { secret_text: auth, type: CredentialType.SECRET_TEXT },
         method: HttpMethod.GET,
         path: '/v1/users/me',
       });

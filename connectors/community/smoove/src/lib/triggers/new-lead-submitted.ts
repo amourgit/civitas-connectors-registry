@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy, PiecePropValueSchema, Property, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, ConnectorPropValueSchema, Property, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { DedupeStrategy, HttpMethod, Polling, pollingHelper } from '@civitas/connector-common';
 import { smooveAuth } from '../common/auth';
 import { makeRequest } from '../common/client';
@@ -24,7 +24,7 @@ interface LeadSubmission {
     customFields?: Record<string, any>;
 }
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof smooveAuth>, any> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof smooveAuth>, any> = {
     strategy: DedupeStrategy.TIMEBASED,
     items: async ({ auth, propsValue, lastFetchEpochMS }) => {
         try {
@@ -93,7 +93,7 @@ const polling: Polling<AppConnectionValueForAuthProperty<typeof smooveAuth>, any
 };
 
 async function fetchSubmissionsForPage(
-    auth: AppConnectionValueForAuthProperty<typeof smooveAuth>, 
+    auth: CredentialValueForAuthProperty<typeof smooveAuth>, 
     pageId: string, 
     includeCustomFields: boolean,
     includeContactDetails: boolean,
@@ -153,7 +153,7 @@ export const newLeadSubmitted = createTrigger({
     classification: 'READ',
     displayName: 'New Lead Submitted',
     description: 'Fires when a lead submits via form, popup, or mobile campaign',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a new lead is submitted through a Smoove form or landing page, with submission and contact details; the Monitoring Mode prop selects between watching all forms or a single specified landing page.',
     },
     props: {

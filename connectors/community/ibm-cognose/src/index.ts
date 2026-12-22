@@ -1,6 +1,6 @@
 import {
-  createPiece,
-  PieceAuth,
+  createConnector,
+  ConnectorAuth,
   Property
 } from '@civitas/connector-sdk';
 import {
@@ -8,7 +8,7 @@ import {
   httpClient,
   createCustomApiCallAction
 } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { CognosClient } from './lib/common/cognos-client';
 import { createDataSourceAction } from './lib/actions/create-data-source';
 import { updateDataSourceAction } from './lib/actions/update-data-source';
@@ -20,14 +20,13 @@ import { moveContentObjectAction } from './lib/actions/move-content-object';
 import { copyContentObjectAction } from './lib/actions/copy-content-object';
 import { ibmCognoseAuth } from './lib/auth';
 
-export const ibmCognose = createPiece({
+export const ibmCognose = createConnector({
   displayName: 'IBM Cognos Analytics',
   description:
     'Business intelligence and performance management suite for data analysis and reporting',
   auth: ibmCognoseAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/ibm-cognose.png',
-  categories: [PieceCategory.BUSINESS_INTELLIGENCE],
+  categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   authors: ['fortunamide', 'onyedikachi-david'],
   actions: [
     createDataSourceAction,

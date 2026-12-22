@@ -13,7 +13,7 @@ export const deleteCollectionAction = createAction({
   description: 'Permanently delete a trashed collection.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a collection that is already in the trash (archive it first with Update Collection); this cannot be undone.',
     idempotent: false,

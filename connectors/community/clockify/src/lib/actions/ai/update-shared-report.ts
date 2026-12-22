@@ -21,7 +21,7 @@ export const updateSharedReportAction = createAction({
 	description: 'Renames a shared report or changes who can see it.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes a shared report name, public flag, fixed period or the users and groups it is visible to. Only the fields you set change: the action reads the report and sends the rest back. Its filters and type cannot be changed.',
 		idempotent: true,

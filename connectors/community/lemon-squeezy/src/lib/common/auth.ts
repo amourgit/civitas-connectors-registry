@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { LemonSqueezyApiError, RATE_LIMIT_WAITS, lsRequest } from './client';
 
-export const lemonSqueezyAuth = PieceAuth.SecretText({
+export const lemonSqueezyAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `
 To get your API Key:

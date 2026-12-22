@@ -15,7 +15,7 @@ export const updateBusinessProfile = createAction({
 	displayName: 'Update Business Profile',
 	description: 'Updates the public business profile for a phone number. Empty fields are left unchanged.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates the WhatsApp business profile of a phone number: about, address, description, email, websites and vertical. Only the fields you fill are sent, so existing values you leave empty are kept. Use Get Business Profile first to see the current values. Idempotent — resending the same values leaves the profile unchanged.',
 		idempotent: true,

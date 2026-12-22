@@ -10,7 +10,7 @@ export const resolveInterestAi = createAction({
   displayName: 'Resolve Interest (Group)',
   description: 'Find a group (interest) ID in an audience from its name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Turns a Mailchimp group (interest) name into its interest ID and category ID within one audience (list_id). Optionally narrow by the group category title. Exact name matches win over partial ones. Returns found:false (not an error) when nothing matches and ambiguous:true with candidates when several match. Read-only.',
     idempotent: true,
   },

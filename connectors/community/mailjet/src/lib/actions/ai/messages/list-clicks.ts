@@ -14,7 +14,7 @@ export const mailjetListClicksAction = createAction({
 	description: 'Lists link click events.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists click events with the message, contact, URL and time. Filter by campaign, list, message or period. Page with Limit and Offset.',
 		idempotent: true,

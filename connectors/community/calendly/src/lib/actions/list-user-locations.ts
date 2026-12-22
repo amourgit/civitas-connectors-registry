@@ -11,7 +11,7 @@ export const listUserLocationsAction = createAction({
   displayName: 'List User Meeting Locations',
   description: 'Lists the meeting location types a user has set up.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the meeting location kinds a Calendly user can use (zoom_conference, google_conference, physical, ...) and whether each one is connected. Check this before choosing a location for Create Event Type or Create One-Off Meeting Link. Defaults to the connected user. Read-only.',
     idempotent: true,

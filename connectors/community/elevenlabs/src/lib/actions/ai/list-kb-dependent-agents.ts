@@ -12,7 +12,7 @@ export const listKbDependentAgents = createAction({
   description: 'List agents using a document',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the agents that use a knowledge base document. Check this before deleting a document.',
     idempotent: true,
   },

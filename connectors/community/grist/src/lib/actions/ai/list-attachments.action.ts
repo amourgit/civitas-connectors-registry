@@ -13,7 +13,7 @@ export const gristListAttachmentsAction = createAction({
   description: 'Lists the attachments stored in a document.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns metadata (ID, file name, size, upload time) of the attachments in a document. Use it to get the attachment ID for **Download Attachment**.',
     idempotent: true,

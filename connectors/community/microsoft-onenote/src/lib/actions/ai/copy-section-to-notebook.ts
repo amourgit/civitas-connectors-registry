@@ -15,7 +15,7 @@ export const copySectionToNotebookAction = createAction({
   description: 'Starts copying a OneNote section to a notebook.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts copying a section (ID from List Sections) into a notebook (ID from List Notebooks). Returns the copy operation; poll Get Operation with its id until it succeeds to get the new section.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const getBaseSchemaAi = createAction({
   displayName: 'Get Base Schema (Agent)',
   description: 'Gets every table and field in a Teable base.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns every table in a Teable base with all its fields: field ID, name, type, primary/computed flags, and select options. Call this first, before you create, update, or search records. Needs the base ID from List Bases. Read-only.',
     idempotent: true,

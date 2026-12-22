@@ -16,7 +16,7 @@ export const createTask = createAction({
   displayName: 'Create Task',
   description: 'Create a new task under a project.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a task under a project. Needs the workspace, project, and a name; external reference and the Active flag are Classic only. Returns the new task. A retry creates a duplicate.',
     idempotent: false,

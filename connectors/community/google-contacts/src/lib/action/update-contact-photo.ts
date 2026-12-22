@@ -13,7 +13,7 @@ export const googleContactsUpdateContactPhotoAction = createAction({
   displayName: 'Update Contact Photo',
   description: 'Set the photo of an existing contact from base64 image bytes.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces the photo of one Google Contacts person with the supplied base64-encoded JPEG, PNG or WebP image. Supply the opaque resourceName from List Contacts or Search Contacts; use Delete Contact Photo to remove a photo instead. Safe to retry — re-sending the same bytes converges on the same photo.',
     idempotent: true,

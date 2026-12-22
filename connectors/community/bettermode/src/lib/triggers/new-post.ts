@@ -12,7 +12,7 @@ export const newPostTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Post',
   description: 'Triggers when a new post is published, optionally only in some spaces.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per new top-level post (checked on a schedule), oldest first, optionally only in the given spaces. Replies do not fire this trigger; use New Reply.',
   },
@@ -27,7 +27,7 @@ export const newPostTrigger = createTrigger({
   sampleData: SAMPLE_POST,
   outputSchema: bettermodeSchemas.post,
   async onEnable(context) {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       const existing = await context.store.get<Checkpoint>(bettermodePolling.CHECKPOINT_KEY);
       if (existing !== null && existing !== undefined) {
         return;

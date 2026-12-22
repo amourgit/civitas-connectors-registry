@@ -14,7 +14,7 @@ export const startCrawlAction = createAction({
 	description: 'Starts an asynchronous multi-page crawl and returns its job ID.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Starts an asynchronous crawl from a URL and returns the job `id` immediately, without waiting. Poll it with Get Crawl until status is completed or failed (a crawl halted with Stop Crawl reads paused), then read content with List Crawl Pages. Uses one of the plan's crawl job slots and 2 credits plus the per-page scrape cost.",
 		idempotent: false,

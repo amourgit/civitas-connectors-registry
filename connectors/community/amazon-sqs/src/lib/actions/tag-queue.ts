@@ -12,7 +12,7 @@ export const tagQueue = createAction({
   auth: amazonSqsAuth,
   description: 'Adds or updates cost allocation tags on a queue.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds or overwrites key/value tags on one Amazon SQS queue (a queue holds at most 50 tags; keys are case-sensitive). Tags not mentioned are kept. Idempotent: repeating with the same tags leaves the queue unchanged. To remove tags use Untag Queue; to read them use List Queue Tags.',
     idempotent: true,

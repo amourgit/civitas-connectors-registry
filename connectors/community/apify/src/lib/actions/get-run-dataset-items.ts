@@ -11,7 +11,7 @@ export const apifyGetRunDatasetItems = createAction({
   description: 'Retrieves the dataset items of an Actor run directly by run ID.',
   audience: 'ai',
   outputSchema: getRunDatasetItemsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Read the result rows of a run\'s default dataset directly by run ID, with optional offset/limit paging. Use this when you have a run ID (from Run Actor) but not a dataset ID — it saves a Get Actor Run call. If you already have the dataset ID, use Get Dataset Items. Read-only and idempotent.',
     idempotent: true,

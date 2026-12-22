@@ -13,7 +13,7 @@ export const createDashboardAction = createAction({
   description: 'Create an empty dashboard.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new, empty dashboard in a collection. Add cards afterwards with Update Dashboard (dashcards). Each call creates a new dashboard.',
     idempotent: false,

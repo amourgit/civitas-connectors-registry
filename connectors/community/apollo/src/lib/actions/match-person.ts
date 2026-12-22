@@ -12,7 +12,7 @@ export const matchPerson = createAction({
   displayName: 'Match Person',
   description: "Get a person's profile from their email address.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Look up and enrich a single person in the Apollo database by their email address, returning their profile data. Use when you have an email and need the matching contact/profile details. Read-only and idempotent; an optional project-store cache may return a previously fetched result for the same email.',
     idempotent: true,
   },
@@ -45,7 +45,7 @@ export const matchPerson = createAction({
     if (propsValue.cacheResponse) {
       const cachedResult = await store.get(
         `_apollo_person_${propsValue.email}`,
-        StoreScope.PROJECT
+        StoreScope.SHARED
       );
       if (cachedResult) {
         return cachedResult;
@@ -69,7 +69,7 @@ export const matchPerson = createAction({
       await store.put(
         `_apollo_person_${propsValue.email}`,
         personResult,
-        StoreScope.PROJECT
+        StoreScope.SHARED
       );
     }
     return personResult;

@@ -15,7 +15,7 @@ export const stripeFinalizeInvoice = createAction({
   displayName: 'Finalize Invoice (Agent)',
   description: 'Finalize a draft invoice so it becomes payable.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finalizes a draft Stripe invoice, locking its line items and making it payable. Use after adding all line items and before Send Invoice. auto_advance takes true, false or unchanged; leave it out or pass unchanged to keep the current automatic collection setting. Not idempotent: it errors if the invoice is already finalized.',
     idempotent: false,

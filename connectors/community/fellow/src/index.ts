@@ -1,16 +1,15 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { fellowAuth, getBaseUrl } from './lib/common/auth';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { getNoteAction } from './lib/actions/get-note';
 import { newRecordingTrigger } from './lib/triggers/new-recording';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const fellow = createPiece({
+export const fellow = createConnector({
   displayName: 'Fellow.ai',
   description: 'AI Meeting Assistant and Notetaker',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE, PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE, ConnectorCategory.PRODUCTIVITY],
   auth: fellowAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/fellow.png',
   authors: ['kishanprmr'],
   actions: [getNoteAction,

@@ -32,7 +32,7 @@ export const listMailboxesAction = createAction({
   description: 'Lists the mailboxes (parsers) in the account.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Parseur mailboxes (parsers) in the account with their ID, name, email_prefix and document counts per status. Use it to find the mailbox ID every other mailbox, document and template action takes.',
     idempotent: true,

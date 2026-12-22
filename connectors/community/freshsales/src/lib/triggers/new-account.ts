@@ -10,7 +10,7 @@ export const newAccount = createTrigger({
   displayName: 'New Account',
   description: 'Triggers when a new account is created',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new account (company) is created in Freshsales. Polls the All accounts view sorted by creation time; each event is one new account record.',
   },

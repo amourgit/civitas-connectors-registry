@@ -18,20 +18,20 @@ describe('salla piece', () => {
     expect(triggers.length).toBe(14);
   });
 
-  it('gives every hand-written action an audience, a classification, aiMetadata and an output schema', () => {
+  it('gives every hand-written action an audience, a classification, usageHints and an output schema', () => {
     for (const action of handWritten) {
       expect(action.audience, action.name).toMatch(/^(human|ai|both)$/);
       expect(action.classification, action.name).toMatch(/^(READ|SEARCH|WRITE|DESTRUCTIVE)$/);
-      expect(action.aiMetadata?.description, action.name).toBeTruthy();
-      expect(typeof action.aiMetadata?.idempotent, action.name).toBe('boolean');
+      expect(action.usageHints?.description, action.name).toBeTruthy();
+      expect(typeof action.usageHints?.idempotent, action.name).toBe('boolean');
       expect(action.outputSchema, action.name).toBeDefined();
     }
   });
 
-  it('gives every trigger a READ classification, aiMetadata, sample data and an output schema', () => {
+  it('gives every trigger a READ classification, usageHints, sample data and an output schema', () => {
     for (const trigger of triggers) {
       expect(trigger.classification, trigger.name).toBe('READ');
-      expect(trigger.aiMetadata?.description, trigger.name).toBeTruthy();
+      expect(trigger.usageHints?.description, trigger.name).toBeTruthy();
       expect(trigger.sampleData, trigger.name).toBeDefined();
       expect(trigger.outputSchema, trigger.name).toBeDefined();
     }

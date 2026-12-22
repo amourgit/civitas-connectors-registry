@@ -11,7 +11,7 @@ export const getLemurResponse = createAction({
   displayName: 'Get LeMUR Response',
   description: 'Get the answer to an earlier LeMUR request.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a previously generated LeMUR response by its request ID. Use this to read back the result of an earlier LeMUR task without re-running the LLM. Requires a valid LeMUR request ID; read-only and idempotent.',
     idempotent: true,

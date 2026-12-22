@@ -13,7 +13,7 @@ export const getDealAction = createAction({
 	displayName: 'Get Deal',
 	description: 'Gets a deal.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Reads one deal by ID: title, value, currency, status, pipeline, stage, owner, contact and account. Find the ID with List Deals. Read-only and safe to repeat.',
 		idempotent: true,
 	},

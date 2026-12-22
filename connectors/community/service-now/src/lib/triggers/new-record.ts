@@ -2,8 +2,8 @@ import {
   createTrigger,
   TriggerStrategy,
   Property,
-  PiecePropValueSchema,
-  AppConnectionValueForAuthProperty,
+  ConnectorPropValueSchema,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -15,7 +15,7 @@ import { servicenowAuth } from '../common/props';
 import { tableDropdown, createServiceNowClient } from '../common/props';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof servicenowAuth>,
+  CredentialValueForAuthProperty<typeof servicenowAuth>,
   { table: string; filter?: string }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -44,7 +44,7 @@ export const newRecordTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Record',
   description: 'Triggers when a new record is created in a table',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new record is created in the selected ServiceNow table, optionally narrowed by an encoded filter query. Polls by sys_created_on, so each emitted item represents a freshly inserted record.',
   },

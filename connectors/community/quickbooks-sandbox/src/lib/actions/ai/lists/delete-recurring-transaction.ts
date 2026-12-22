@@ -15,7 +15,7 @@ export const deleteRecurringTransactionAction = createAction({
 	description: 'Permanently deletes a recurring transaction template.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one recurring template so no further occurrences are created; transactions it already created stay. Reads the latest SyncToken first. Needs QuickBooks Online Essentials or higher. Get the id and its transaction type (the key wrapping it, e.g. Bill) from List Recurring Transactions.',
 		idempotent: false,

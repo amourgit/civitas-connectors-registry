@@ -13,7 +13,7 @@ export const listPipelinesAction = createAction({
   description: 'Lists the CI/CD pipelines of a project, newest first, one page at a time.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists GitLab CI/CD pipelines of a project with optional filters (status, branch or tag, commit SHA, source, triggering username, updated after/before). Returns one page plus nextPage/hasMore. Use to find a pipeline ID for Get Pipeline, Retry Pipeline or Cancel Pipeline.',
     idempotent: true,
   },

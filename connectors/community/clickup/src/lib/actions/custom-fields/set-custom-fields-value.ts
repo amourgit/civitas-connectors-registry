@@ -10,7 +10,7 @@ export const setClickupCustomFieldValue = createAction({
   displayName: 'Set Custom Field Value',
   description: 'Set the value of one custom field on a task.',
   audience: 'both',
-  aiMetadata: { description: 'Set the value of a specific custom field on a ClickUp task, given the task ID and field ID. This overwrites the field with the supplied value, so repeating with the same value leaves the task in the same state (upsert by field). Use get-accessible-custom-fields first to find the field ID and its expected value format.', idempotent: true },
+  usageHints: { description: 'Set the value of a specific custom field on a ClickUp task, given the task ID and field ID. This overwrites the field with the supplied value, so repeating with the same value leaves the task in the same state (upsert by field). Use get-accessible-custom-fields first to find the field ID and its expected value format.', idempotent: true },
   propertyGroups: [
     {
       key: 'target',

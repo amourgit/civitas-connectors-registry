@@ -17,7 +17,7 @@ export const amazonBedrockPutSessionInvocationStep = createAction({
   description: 'Stores a step of text and images in a Bedrock session invocation.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Stores one step (text and/or images) in an invocation of an ACTIVE Amazon Bedrock session; takes the sessionId from Create Session or List Sessions and the invocationId from Create Session Invocation or List Session Invocations. Set Text for a plain text step; at least one of Text and Content Blocks is required. Not idempotent: without an Invocation Step ID each call adds a new step.',
     idempotent: false,

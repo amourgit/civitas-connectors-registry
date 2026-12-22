@@ -10,7 +10,7 @@ export const aiDeleteLeadFromCampaignAction = createAction({
   displayName: 'Delete Lead from Campaign',
   description: 'Remove a lead from a SmartLead campaign.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one lead from a SmartLead campaign by numeric campaign_id and lead_id, dropping its progress in that campaign. Cannot be undone; to only stop emails use Update Lead Status in Campaign with pause or unsubscribe. Not idempotent: a second call fails because the lead is no longer in the campaign.',
     idempotent: false,

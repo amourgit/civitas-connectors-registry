@@ -12,7 +12,7 @@ export const xeroGetAgedReceivables = createAction({
   displayName: 'Get Aged Receivables for Contact',
   description: 'What one customer owes you, by invoice and age.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs the Aged Receivables by Contact report for one customer ContactID: each outstanding sales invoice with its amount due and how overdue it is. Use it to chase a customer; use Get Contact for the totals only. Needs a connection created with Xero piece 0.8.0 or later. Read-only and idempotent.',
     idempotent: true,

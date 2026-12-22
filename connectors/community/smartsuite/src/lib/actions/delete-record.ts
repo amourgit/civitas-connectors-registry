@@ -11,7 +11,7 @@ export const deleteRecord = createAction({
 	displayName: 'Delete a Record',
 	description: 'Deletes a record from the specified table',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Moves one SmartSuite record to the solution trash (it can be brought back with Restore Record). Agents should use Delete Record (by ID). Idempotent: deleting a record that is already in the trash succeeds again, and a record that no longer exists at all (404) succeeds with alreadyDeleted true.',
 		idempotent: true,
 	},

@@ -10,7 +10,7 @@ export const getQueueUrl = createAction({
   auth: amazonSqsAuth,
   description: 'Finds the URL of a queue from its exact name.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the full URL of one Amazon SQS queue in the connection region, looked up by its exact name (FIFO names end in ".fifo"). Optionally give the 12-digit AWS account ID that owns the queue to look up a queue shared from another account. Use the URL as the queue for other actions. Read-only; fails with QueueDoesNotExist if no queue has that name.',
     idempotent: true,

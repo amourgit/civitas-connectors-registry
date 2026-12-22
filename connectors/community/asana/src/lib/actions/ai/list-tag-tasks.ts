@@ -10,7 +10,7 @@ export const asanaListTagTasksAction = createAction({
   displayName: 'List Tag Tasks',
   description: 'List the tasks that carry an Asana tag.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tasks carrying one tag, across all projects of the workspace. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

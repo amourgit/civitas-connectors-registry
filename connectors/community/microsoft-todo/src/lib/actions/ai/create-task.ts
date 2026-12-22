@@ -14,7 +14,7 @@ export const microsoftTodoCreateTaskAction = createAction({
   description: 'Create a task in a task list.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a task in a Microsoft To Do task list (ID from List Task Lists) with a title and optional notes, importance, status, due, start and reminder times (UTC) and categories. Setting a reminder turns the reminder on. Not idempotent: every call adds another task, even with the same title.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const opnformListWorkspaceInvitesAction = createAction({
 	description: 'Lists the pending and accepted invites of a workspace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the invites of a workspace with their id, email, role, status and expiry. Requires workspace admin.',
 		idempotent: true,

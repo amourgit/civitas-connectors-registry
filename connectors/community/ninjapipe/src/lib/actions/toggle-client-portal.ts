@@ -14,7 +14,7 @@ export const toggleClientPortal = createAction({
   description:
     'Enables or disables client portal access for a contact. Enabling generates a new portal password and returns it in the step output, where anyone who can see the run can read it.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Turn client portal access on (enable: true) or off (enable: false) for a NinjaPipe contact by contact ID. Disabling revokes the login. Enabling sets a fresh auto-generated password every time and returns it as generated_password, so a repeated enable rotates the password. Not idempotent.',
     idempotent: false,

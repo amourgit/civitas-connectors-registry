@@ -10,7 +10,7 @@ export const manageEmailListSubscriptionAction = createAction({
   displayName: 'Manage Email List Subscription',
   description: 'Subscribe a person to an email list, or unsubscribe them from it.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Subscribes or unsubscribes a person on an email list, by email and list. Use to manage list membership in a single action. Idempotent: re-subscribing an existing subscriber or unsubscribing a non-subscriber is a no-op.',
     idempotent: true,

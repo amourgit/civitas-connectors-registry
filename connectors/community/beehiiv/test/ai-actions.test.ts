@@ -26,8 +26,8 @@ describe('AI atomics metadata', () => {
     expect(beehiivAiActions).toHaveLength(22);
     for (const action of beehiivAiActions) {
       expect(action.audience).toBe('ai');
-      expect(action.aiMetadata?.description?.length ?? 0).toBeGreaterThan(40);
-      expect(typeof action.aiMetadata?.idempotent).toBe('boolean');
+      expect(action.usageHints?.description?.length ?? 0).toBeGreaterThan(40);
+      expect(typeof action.usageHints?.idempotent).toBe('boolean');
       expect(action.outputSchema).toBeDefined();
       for (const prop of Object.values(action.props)) {
         expect(['CHECKBOX', 'DROPDOWN', 'MULTI_SELECT_DROPDOWN', 'DYNAMIC']).not.toContain(Reflect.get(Object(prop), 'type'));
@@ -47,7 +47,7 @@ describe('AI atomics metadata', () => {
   });
 
   test('idempotent flags match the live repeat calls', () => {
-    const flags = Object.fromEntries(beehiivAiActions.map((action) => [action.name, action.aiMetadata?.idempotent]));
+    const flags = Object.fromEntries(beehiivAiActions.map((action) => [action.name, action.usageHints?.idempotent]));
     expect(flags['create_subscription_ai']).toBe(false);
     expect(flags['unsubscribe_subscription']).toBe(true);
     expect(flags['add_subscription_tags']).toBe(true);

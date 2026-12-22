@@ -12,7 +12,7 @@ export const updateSubscriptionAction = createAction({
 	displayName: 'Update Subscription',
 	description: 'Update an existing subscription. Fields you leave empty are not changed.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates an existing beehiiv subscription by publication and subscription ID: tier, Stripe customer ID, custom fields, or unsubscribe. Fields left empty are not changed. Repeating the same update leaves the same end state.',
 		idempotent: true,

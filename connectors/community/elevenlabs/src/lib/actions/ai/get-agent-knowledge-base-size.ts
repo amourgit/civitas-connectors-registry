@@ -12,7 +12,7 @@ export const getAgentKnowledgeBaseSize = createAction({
   description: 'Get the knowledge base size of an agent',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the number of pages in the knowledge base attached to an agent.',
     idempotent: true,
   },

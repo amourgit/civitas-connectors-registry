@@ -15,7 +15,7 @@ export const updateInvoiceShippingAddressAction = createAction({
   description: 'Updates the shipping address of one invoice in Zoho Books.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the shipping address printed on one invoice only; the address of the customer stays as it is. Only the fields given are sent.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const updateFormAction = createAction({
   description: 'Changes the settings, domains or fields of a web form.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a Podio web form: only the inputs you set change, the rest is kept from the current form. A Field IDs list replaces the form fields, keeping the settings of fields already on it. The form id comes from List Forms or Create Form and field ids from Get App.',
     idempotent: true,

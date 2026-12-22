@@ -14,7 +14,7 @@ export const aiRequestTicketApproval = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: freshserviceSchemas.approval,
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends an approval request on a Freshservice Service Request ticket (numeric ticket id; approvals fail on incidents) to one approver agent (numeric agent id from List Agents). approval_type: "any" (default) one approval is enough, "all" everyone must approve, "majority" most must approve, "first_responder" the first response decides. Optional email_content is HTML sent to the approver. Not idempotent — each call raises a new approval request.',
     idempotent: false,

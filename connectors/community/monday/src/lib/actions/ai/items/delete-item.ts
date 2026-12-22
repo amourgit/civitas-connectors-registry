@@ -11,7 +11,7 @@ export const deleteItemAction = createAction({
   displayName: 'Delete Item',
   description: 'Deletes an item.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete a monday.com item or subitem; it moves to the account trash and cannot be restored through the API. Prefer Archive Item when the item may be needed later. A retry on an already-deleted item fails.',
     idempotent: false,

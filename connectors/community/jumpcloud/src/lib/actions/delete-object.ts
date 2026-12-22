@@ -12,7 +12,7 @@ export const deleteObjectAction = createAction({
     displayName: 'Delete Object',
     description: 'Permanently delete a user, device, group or application.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Permanently deletes one JumpCloud user, system (device), user group, device group or SSO application by ID. Deleting a system removes it from management; deleting a user removes their access everywhere JumpCloud provisions it. Prefer Lock User to suspend access reversibly. Not safe to retry: a second call fails with not found.',
         idempotent: false,

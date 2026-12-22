@@ -1,5 +1,5 @@
 import { pdfcrowdAuth } from './auth';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 export const BASE_URL = 'https://api.pdfcrowd.com/api';
 export const DEFAULT_CONVERTER_VERSION = '24.04';
@@ -8,6 +8,6 @@ export function getConvertUrl(version?: string): string {
     return `https://api.pdfcrowd.com/convert/${version || DEFAULT_CONVERTER_VERSION}/`;
 }
 
-export function getAuthHeader(auth: AppConnectionValueForAuthProperty<typeof pdfcrowdAuth>): string {
+export function getAuthHeader(auth: CredentialValueForAuthProperty<typeof pdfcrowdAuth>): string {
     return 'Basic ' + Buffer.from(`${auth.username}:${auth.password}`).toString('base64');
 }

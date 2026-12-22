@@ -11,7 +11,7 @@ export const findChannelAction = createAction({
   displayName: 'Find Channel',
   description: 'Finds a channel by name and returns its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Resolve a channel #name to its channel ID by scanning public and private channels. This is the channel name-to-ID resolver every other channel action needs, since they take a channel ID. Use List Channels to enumerate all channels instead of matching one. Only public and private channels have names; direct messages cannot be matched here. Read-only and repeatable.',
     idempotent: true,

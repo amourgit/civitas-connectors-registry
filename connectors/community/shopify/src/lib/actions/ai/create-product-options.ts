@@ -16,7 +16,7 @@ export const shopifyAiCreateProductOptions = createAction({
   displayName: 'Create Product Options',
   description: 'Add new options (such as Size or Color) and their values to a product.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one or more options with their values to a product (a product can have up to 3 options). With variant_strategy LEAVE_AS_IS (the default) existing variants get the first value of each new option and no variants are added; CREATE also creates a variant for every new value combination. Returns the product with its options and variants. Adding an option that already exists fails, so do not blindly retry.',
     idempotent: false,

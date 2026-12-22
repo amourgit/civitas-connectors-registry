@@ -10,7 +10,7 @@ export const newRequestTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Request',
 	description: 'Triggers when a new request is created in a service desk.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires once for each new request created in the chosen Jira Service Management service desk, with its status, reporter, request type and form fields. Polling-based, so a request arrives on the next poll, not instantly.',
 	},
@@ -43,7 +43,7 @@ export const newRequestTrigger = createTrigger({
 		},
 	},
 	async onEnable(context) {
-		await newRequestPolling.onEnable({ store: context.store, isRepublish: context.isRepublish });
+		await newRequestPolling.onEnable({ store: context.store, isResubscribe: context.isResubscribe });
 	},
 	async onDisable() {
 		return;

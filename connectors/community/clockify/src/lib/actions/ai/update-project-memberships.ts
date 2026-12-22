@@ -13,7 +13,7 @@ export const updateProjectMembershipsAction = createAction({
 	description: 'Replaces the whole member list of a project.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Replaces the member list of a project with exactly the given users: anyone left out loses access to the project. To add or remove a few users without touching the rest, use Assign Project Users instead.',
 		idempotent: true,

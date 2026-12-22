@@ -13,7 +13,7 @@ export const mauticGetDashboardWidgetDataAction = createAction({
 	description: 'Gets the data of a Mautic dashboard widget.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets the chart or table data of one dashboard widget type for a date range, e.g. contacts created per day. Widget types come from List Dashboard Widget Types.',
 		idempotent: true,

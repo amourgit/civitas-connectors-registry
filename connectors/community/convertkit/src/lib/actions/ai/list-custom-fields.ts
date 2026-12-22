@@ -13,7 +13,7 @@ export const kitListCustomFields = createAction({
   displayName: 'List Custom Fields',
   description: 'List the custom subscriber fields defined on the account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every custom field with its ID, label and key. Use the key when setting Custom Fields on subscribers, and the ID for Update or Delete Custom Field.',
     idempotent: true,

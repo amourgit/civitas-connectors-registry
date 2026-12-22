@@ -13,7 +13,7 @@ export const ghostListLabels = createAction({
   displayName: 'List Labels',
   description: 'List member labels.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists member labels (not post tags) with member counts and pagination totals. Use it to find the label ID that Add Member Label and Remove Member Label need.',
     idempotent: true,

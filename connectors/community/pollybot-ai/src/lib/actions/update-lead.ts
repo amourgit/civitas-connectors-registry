@@ -15,7 +15,7 @@ export const updateLead = createAction({
   displayName: 'Update Lead',
   description: 'Updates an existing lead. Supports partial updates.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update an existing lead in the configured PollyBot chatbot. Replaces provided fields, leaves omitted fields intact. Requires at least one field to change.',
     idempotent: true,

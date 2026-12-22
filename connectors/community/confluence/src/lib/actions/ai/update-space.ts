@@ -13,7 +13,7 @@ export const updateSpaceAction = createAction({
 	description: 'Updates the name, description, homepage or status of a space.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates a Confluence space identified by its key, changing only the name, description, homepage or status you set. Needs space admin. Idempotent: repeating the same update leaves the space unchanged.',
 		idempotent: true,

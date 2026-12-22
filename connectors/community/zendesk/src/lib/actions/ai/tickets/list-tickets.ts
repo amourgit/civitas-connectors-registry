@@ -13,7 +13,7 @@ export const zendeskListTickets = createAction({
   description: 'List tickets in the account, newest or oldest first.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists tickets across the account one page at a time, optionally filtered by External ID. Use Search for filtering by status, requester, tag, text or dates; use this to page through all tickets or to find a ticket by your own external ID. Pass next_cursor back as Cursor while has_more is true.',
     idempotent: true,

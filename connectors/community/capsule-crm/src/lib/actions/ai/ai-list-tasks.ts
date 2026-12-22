@@ -10,7 +10,7 @@ export const aiListTasks = createAction({
   displayName: 'List Tasks',
   description: 'Lists tasks.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Capsule CRM tasks visible to the connected user, one page at a time, filtered by status (open by default). Use the returned id as Task ID in Complete Task. Read-only.',
     idempotent: true,
   },

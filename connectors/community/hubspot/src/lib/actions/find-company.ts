@@ -17,7 +17,7 @@ export const findCompanyAction = createAction({
     displayName: 'Find Company',
     description: 'Finds up to 200 companies matching one or two property values.',
     audience: 'both',
-    aiMetadata: { description: 'Searches companies via the HubSpot CRM search API, matching on one or two property name/value pairs (exact match, combined as AND), and returns matching companies. Use to locate a company by domain, name, or another property before reading or updating it; prefer Get Company when you already have the company ID. Read-only and idempotent.', idempotent: true },
+    usageHints: { description: 'Searches companies via the HubSpot CRM search API, matching on one or two property name/value pairs (exact match, combined as AND), and returns matching companies. Use to locate a company by domain, name, or another property before reading or updating it; prefer Get Company when you already have the company ID. Read-only and idempotent.', idempotent: true },
     outputSchema: companySearchOutputSchema,
     propertyGroups: [
         {

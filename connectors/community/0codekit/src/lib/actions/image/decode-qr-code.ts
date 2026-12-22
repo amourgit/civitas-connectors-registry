@@ -11,7 +11,7 @@ export const decodeQrCodeAction = createAction({
     displayName: 'Decode a QRCode',
     description: 'Read the text or link stored in a QR code image.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Decode a QR code image and return the text it contains (often a URL). Provide the image either as a file from an earlier step or as a public image URL; if both are given the file is used. Supported formats: JPG, PNG, BMP, TIFF, GIF. Read-only and safe to retry.',
         idempotent: true,

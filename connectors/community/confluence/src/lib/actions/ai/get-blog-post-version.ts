@@ -13,7 +13,7 @@ export const getBlogPostVersionAction = createAction({
 	description: 'Gets the details of one version of a blog post.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets the details of one version of a Confluence blog post: author, date, message, minor-edit flag and the neighbouring versions. Get version numbers from List Blog Post Versions.',
 		idempotent: true,

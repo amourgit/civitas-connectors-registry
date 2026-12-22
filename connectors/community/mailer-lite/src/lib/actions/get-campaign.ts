@@ -11,7 +11,7 @@ export const getCampaignAction = createAction({
 	displayName: 'Get Campaign',
 	description: 'Get a campaign by ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Get one MailerLite campaign by ID, including status (draft, ready, sent), audience, emails and stats. Get the ID from list_campaigns. Read-only; returns a 404 error if the ID does not exist.',
 		idempotent: true,

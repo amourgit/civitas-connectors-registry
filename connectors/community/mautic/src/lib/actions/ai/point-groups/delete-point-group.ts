@@ -13,7 +13,7 @@ export const mauticDeletePointGroupAction = createAction({
 	description: 'Permanently deletes a Mautic point group.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a point group and every contact score in it. Needs Mautic 5.1 or later. Cannot be undone.',
 		idempotent: false,

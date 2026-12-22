@@ -11,7 +11,7 @@ export const listGroupsAction = createAction({
   description: 'List permission groups.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists permission groups with their ids and member counts. Needs an admin key.',
     idempotent: true,

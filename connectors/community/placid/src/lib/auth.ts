@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { AuthenticationType, httpClient, HttpMethod } from '@civitas/connector-common';
 import { PLACID_BASE_URL } from './common';
 
-export const placidAuth = PieceAuth.SecretText({
+export const placidAuth = ConnectorAuth.SecretText({
 	description: `
 To obtain your Placid API token:
 

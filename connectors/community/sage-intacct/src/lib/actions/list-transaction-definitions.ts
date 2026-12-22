@@ -9,7 +9,7 @@ export const listTransactionDefinitionsAction = createAction({
   description: 'List Order Entry or Purchasing transaction definitions (document types) in Sage Intacct.',
   classification: 'READ',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Sage Intacct transaction definitions (document types such as "Sales Invoice" or "Vendor Invoice", named per company) for one module: module is "order-entry" or "purchasing". Returns up to 1000 items with key, id (the document type name used on order-entry and purchasing documents) and status. Read-only.',
     idempotent: true,

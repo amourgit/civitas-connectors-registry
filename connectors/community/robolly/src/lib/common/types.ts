@@ -1,6 +1,6 @@
-import type { AppConnectionType } from '@civitas/connector-sdk';
+import type { CredentialType } from '@civitas/connector-sdk';
 
-export type RobollyAuthValue = { type: AppConnectionType.SECRET_TEXT; secret_text: string };
+export type RobollyAuthValue = { type: CredentialType.SECRET_TEXT; secret_text: string };
 
 export type RobollyTemplate = { id: string; name: string };
 export type RobollyAcceptedModification = { key: string; type: string };

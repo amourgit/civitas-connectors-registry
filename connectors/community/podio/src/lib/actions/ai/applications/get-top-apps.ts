@@ -14,7 +14,7 @@ export const getTopAppsAction = createAction({
   description: 'Lists the apps the user has interacted with the most.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Podio apps the connected user has interacted with the most, across all workspaces. To search apps by name use List Apps; within one organization use Get Top Apps for Organization. Podio returns 4 apps unless Limit is set.',
     idempotent: true,

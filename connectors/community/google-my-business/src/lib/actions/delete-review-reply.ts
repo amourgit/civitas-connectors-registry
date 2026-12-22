@@ -11,7 +11,7 @@ export const deleteReviewReply = createAction({
   displayName: 'Delete Review Reply',
   description: 'Deletes the owner reply to a review.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the business owner reply from a customer review of a Google Business Profile location. The review itself is not deleted. Use only when the user asks to take a reply down.',
     idempotent: false,

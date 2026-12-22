@@ -11,7 +11,7 @@ export const exportObjectEmailContactAction = createAction({
   description: 'Adds the email-in address of a workspace, app, organization or item to a linked address book.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds the Podio email-in address of a workspace, app, organization or item (the address that creates tasks, statuses, items or comments by email) as a contact in a linked external address book. Needs a linked account with the "addressbook" capability, from Get Linked Accounts. The id comes from List Org Spaces, List Apps, List Organizations or Filter Items, depending on the name.',
     idempotent: false,

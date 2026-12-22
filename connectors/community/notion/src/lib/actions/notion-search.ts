@@ -12,7 +12,7 @@ export const notionSearch = createAction({
   description:
     'Searches the workspace by title for pages and/or databases shared with the integration, with exact or partial matching.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the workspace by title for pages and/or databases shared with the integration, with exact or partial matching. Use this FIRST to resolve a human-readable name into a page or database id before acting on it. Only returns items shared with the integration. Read-only.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const updatePageAction = createAction({
 	displayName: 'Update Page',
 	description: 'Renames, hides or shows a page, and adds to or replaces its content.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Changes a Coda page\'s name, subtitle, icon or hidden state, and can append, prepend or replace its content with Markdown or HTML. Use Replace only when the user wants the page overwritten. Append and Prepend are not idempotent: each call adds the content again.',
 		idempotent: false,
 	},

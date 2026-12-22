@@ -14,7 +14,7 @@ export const createExpenseAction = createAction({
 	description: 'Records an expense.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Records an expense under an expense category, optionally billable to a customer or project. Use List Expense Categories for the category ID. Not idempotent: each call records a new expense, so use List Expenses first to avoid duplicates.',
 		idempotent: false,

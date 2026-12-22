@@ -11,7 +11,7 @@ export const deleteResponsesAction = createAction({
   displayName: 'Delete Responses',
   description: 'Permanently deletes responses from a form.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently delete up to 1000 responses from a Typeform form by response ID (the response_id or token from Find Responses). Typeform deletes them in the background, so the result only means the request was accepted; unknown IDs are ignored. Check with Find Responses afterwards. Cannot be undone; confirm with the user first.',
     idempotent: false,

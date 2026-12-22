@@ -12,7 +12,7 @@ export const updateOrderStateAction = createAction({
   displayName: 'Complete or Cancel Order',
   description: 'Marks an open order as completed or canceled.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves an OPEN Square order to COMPLETED (needs all its payments completed) or CANCELED. Canceling cannot be undone. It reads the current version first. A retried step in the same run returns the same order; a later run on an order that is no longer OPEN fails without changing it.',
     idempotent: true,

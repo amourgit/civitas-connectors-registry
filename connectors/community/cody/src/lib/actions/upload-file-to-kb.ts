@@ -10,7 +10,7 @@ export const uploadFileToKbAction = createAction({
     displayName: 'Upload File to Knowledge Base (AI)',
     description: 'Upload a binary file into a Cody knowledge-base folder.',
     audience: 'ai',
-    aiMetadata: {
+    usageHints: {
         description:
             'Uploads a binary file (e.g. txt, md, rtf, pdf, ppt, docx) into a Cody knowledge-base folder and registers it as a document. Use when ingesting an existing file rather than inline text (use Create Text Document) or a web page (use Create Document From Webpage). Resolve the folder ID first via List Folders. This is a composite operation (mint a signed upload URL, PUT the bytes to storage, then register the document); ingestion is asynchronous, so poll Get Document for status. Requires a folder ID and the file; creates a new document each call, so it is not idempotent.',
         idempotent: false,

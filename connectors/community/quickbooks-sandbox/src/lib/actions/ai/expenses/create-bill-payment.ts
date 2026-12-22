@@ -13,7 +13,7 @@ export const createBillPaymentAiAction = createAction({
 	description: 'Records a payment of one or more vendor bills.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Records a payment to a vendor by check (from a bank account) or credit card, applied to the bills in Lines. Needs the vendor id (from List Vendors), bill ids (from List Bills) and the paying account id (from List Accounts). Not idempotent: each call records a new payment.',
 		idempotent: false,

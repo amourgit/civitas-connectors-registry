@@ -14,7 +14,7 @@ export const discordClearReactions = createAction({
   displayName: 'Clear All Reactions',
   description: 'Remove all reactions from a message.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes ALL reactions from a message by channel ID and message ID (DELETE /channels/{channel_id}/messages/{message_id}/reactions). This is a destructive bulk operation. Not idempotent: it is not a stable single-target set-by-key. Requires the bot to have Manage Messages permission.',
     idempotent: false,

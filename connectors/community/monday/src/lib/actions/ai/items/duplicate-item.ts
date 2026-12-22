@@ -12,7 +12,7 @@ export const duplicateItemAction = createAction({
   displayName: 'Duplicate Item',
   description: 'Creates a copy of an item on the same board.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Duplicate a monday.com item on its board, copying its column values and optionally its updates; returns the new item. Use Create Board Item to start from scratch instead. Each call creates another copy, so retries duplicate.',
     idempotent: false,

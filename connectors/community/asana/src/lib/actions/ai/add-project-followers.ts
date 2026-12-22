@@ -11,7 +11,7 @@ export const asanaAddProjectFollowersAction = createAction({
   displayName: 'Add Project Followers',
   description: 'Subscribe users to "task added" notifications of an Asana project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds users as followers of a project so they are notified when tasks are added, and returns the updated project. Users who are not yet members also become members. Existing followers are unaffected, so repeating the call converges and is safe to retry.',
     idempotent: true,

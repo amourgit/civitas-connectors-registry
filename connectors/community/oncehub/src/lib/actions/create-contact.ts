@@ -11,7 +11,7 @@ export const createContact = createAction({
   description:
     'Create a new contact in Oncehub. Either email or mobile_phone is required.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new contact record in OnceHub with name, contact details, company, and status fields. First name and last name are required, plus at least one of email or mobile phone. Not idempotent: each call creates another contact, so look up the contact first if you need to avoid duplicates.',
     idempotent: false,

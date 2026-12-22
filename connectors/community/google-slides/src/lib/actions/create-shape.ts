@@ -15,7 +15,7 @@ export const createShape = createAction({
   displayName: 'Create Shape or Text Box',
   description: 'Add a text box or shape to a slide, optionally with text and a fill colour.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Add a text box (default) or another shape (rectangle, ellipse, arrow, callout…) to one slide at X/Y with Width/Height in points (a standard 16:9 slide is 720 x 405 pt; List Slide Elements gives the exact size and what is already there), optionally with its text and fill colour in the same call. Use it to put new text or boxes on a slide; to fill an existing placeholder use Set Element Text, and for pictures use Insert Image. Returns the new objectId for styling calls (Update Text Style, Update Shape Properties). Not idempotent: each call adds another shape.',
     idempotent: false,

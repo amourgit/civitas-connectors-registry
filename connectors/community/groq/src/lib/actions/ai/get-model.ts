@@ -13,7 +13,7 @@ export const getModelAction = createAction({
   description: 'Get the details of one Groq model.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one model by ID: owner, context window, creation time and whether it is active. Model IDs come from List Models.',
     idempotent: true,

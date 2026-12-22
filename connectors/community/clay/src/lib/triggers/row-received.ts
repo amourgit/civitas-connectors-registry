@@ -10,7 +10,7 @@ export const rowReceivedTrigger = createTrigger({
     classification: 'READ',
     displayName: 'Row Received from Clay',
     description: 'Triggers when Clay sends a row to this flow.',
-    aiMetadata: {
+    usageHints: {
         description:
             'Fires when Clay posts a row to this flow, carrying whatever fields the Clay side was configured to send. Clay has no API for registering webhooks, so somebody has to point a Clay webhook or an HTTP API enrichment column at this trigger\'s URL by hand before it receives anything.',
     },

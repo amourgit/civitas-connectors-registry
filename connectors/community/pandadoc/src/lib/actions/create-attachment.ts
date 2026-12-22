@@ -13,7 +13,7 @@ export const createAttachment = createAction({
   displayName: 'Create Attachment',
   description: 'Adds an attachment to a document, from a file URL or an uploaded file.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Attach a file to an existing PandaDoc document, from a public URL or a file. Not idempotent: each call adds another attachment.',
     idempotent: false,
   },

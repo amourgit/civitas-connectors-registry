@@ -9,7 +9,7 @@ export const getTweet = createAction({
   displayName: 'Get Tweet',
   description: 'Look up a public X/Twitter post by ID',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves a single public X/Twitter post by its numeric post ID. Use when you already have a tweet ID and need its full details. Read-only and idempotent.',
     idempotent: true,

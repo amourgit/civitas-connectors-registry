@@ -13,7 +13,7 @@ export const attioUpdateAttributeAction = createAction({
 	description: 'Updates or archives an attribute.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Updates only the supplied fields of an attribute. Set Archived to Yes to archive it (the API has no delete).',
 		idempotent: true,
 	},

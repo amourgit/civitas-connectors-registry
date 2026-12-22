@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { telegramAnswerCallbackQueryAction } from './lib/action/answer-callback-query.action';
 import { telegramCreateInviteLinkAction } from './lib/action/create-invite-link';
 import { telegramDeleteMessageAction } from './lib/action/delete-message.action';
@@ -10,7 +10,6 @@ import { telegramGetChatAction } from './lib/action/get-chat.action';
 import { telegramGetChatMemberAction } from './lib/action/get-chat-member';
 import { telegramGetFileAction } from './lib/action/get-file.action';
 import { telegramPinMessageAction } from './lib/action/pin-message.action';
-import { telegramRequestApprovalMessageAction } from './lib/action/request-approval-message';
 import { telegramSendAudioAction } from './lib/action/send-audio.action';
 import { telegramSendChatActionAction } from './lib/action/send-chat-action.action';
 import { telegramSendDocumentAction } from './lib/action/send-document.action';
@@ -54,18 +53,17 @@ const markdownDescription = `
 5. Copy the token BotFather sends and paste it here.
 `;
 
-export const telegramBotAuth = PieceAuth.SecretText({
+export const telegramBotAuth = ConnectorAuth.SecretText({
   displayName: 'Bot Token',
   description: markdownDescription,
   required: true,
 });
 
-export const telegramBot = createPiece({
+export const telegramBot = createConnector({
   displayName: 'Telegram Bot',
   description: 'Build chatbots for Telegram',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/telegram_bot.png',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   auth: telegramBotAuth,
   actions: [
     telegramSendMessageAction,
@@ -86,7 +84,6 @@ export const telegramBot = createPiece({
     telegramGetFileAction,
     telegramCreateInviteLinkAction,
     telegramAnswerCallbackQueryAction,
-    telegramRequestApprovalMessageAction,
     telegramAnswerCallbackQuery,
     telegramCreateInviteLink,
     telegramDeleteMessage,

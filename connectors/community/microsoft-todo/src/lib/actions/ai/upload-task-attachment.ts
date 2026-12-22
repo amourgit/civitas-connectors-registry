@@ -15,7 +15,7 @@ export const microsoftTodoUploadTaskAttachmentAction = createAction({
   description: 'Attach a file (up to 25 MB) to a task.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Attach a file of up to 25 MB to a Microsoft To Do task, identified by list ID and task ID from List Tasks. Files under 3 MB are sent in one request and larger ones through an upload session. Not idempotent: every call adds another attachment, even for the same file.',
     idempotent: false,

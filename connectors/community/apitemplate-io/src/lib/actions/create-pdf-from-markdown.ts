@@ -12,7 +12,7 @@ export const createPdfFromMarkdown = createAction({
   displayName: 'Create PDF From Markdown',
   description: 'Creates a PDF from Markdown content.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renders a new PDF from raw Markdown text (with optional CSS and templating data). Use when the source is Markdown rather than a saved template, raw HTML, or a live URL. Requires the Markdown body. Not idempotent: each call generates and stores a new PDF.',
     idempotent: false,

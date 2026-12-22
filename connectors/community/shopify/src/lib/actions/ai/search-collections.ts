@@ -20,7 +20,7 @@ export const shopifyAiSearchCollections = createAction({
   displayName: 'Search Collections',
   description: 'Search collections with Shopify search syntax, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches collections with Shopify search syntax (for example "title:Summer*", "handle:summer-sale", "collection_type:custom" for manual collections or "collection_type:smart" for rule-based ones) and returns one page of collection summaries with product counts. Use get_collection for sources and conditions. Paged: pass end_cursor back as the cursor while has_next_page is true. Read-only.',
     idempotent: true,

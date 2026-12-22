@@ -10,7 +10,7 @@ export const changeUserTrustLevel = createAction({
   classification: 'WRITE',
   description: "Set a user's trust level. The API Username must be staff.",
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Set a Discourse user to a trust level picked from a dropdown, by numeric user ID. Agents should use Set User Trust Level. Sets an absolute level, so repeating the call leaves the user unchanged.',
     idempotent: true,

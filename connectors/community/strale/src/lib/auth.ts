@@ -1,11 +1,11 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import {
   AuthenticationType,
   httpClient,
   HttpMethod,
 } from '@civitas/connector-common';
 
-export const straleAuth = PieceAuth.SecretText({
+export const straleAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description:
     'Your Strale API key (starts with sk_live_). Get one free at https://strale.dev/signup — includes 2.00 EUR trial credits. Some actions (Search, Trust Profile) work without a key.',

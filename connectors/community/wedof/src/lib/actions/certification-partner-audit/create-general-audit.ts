@@ -10,7 +10,7 @@ export const createGeneralAudit = createAction({
   displayName: "Générer un audit général des partenaires",
   description: "Génère un audit pour chaque partenariat actif d'une certification.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Generate (and optionally auto-close) an audit for every active partnership of a Wedof certification in one bulk operation, with options to update each partner's compliance and auto-suspend non-compliant partners. Pick this for a certification-wide sweep; use create-certification-partner-audit to audit a single partner by SIRET. Each call creates new audits, so it is not idempotent. Requires the certification's certifInfo and an audit template id.",
     idempotent: false,

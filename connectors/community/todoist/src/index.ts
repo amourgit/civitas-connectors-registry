@@ -1,6 +1,6 @@
 import { createCustomApiCallAction, httpClient, HttpMethod } from '@civitas/connector-common';
-import { OAuth2PropertyValue, PieceAuth, createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { OAuth2PropertyValue, ConnectorAuth, createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { todoistCreateTaskAction } from './lib/actions/create-task-action';
 import { todoistTaskCompletedTrigger } from './lib/triggers/task-completed-trigger';
 import { todoistUpdateTaskAction } from './lib/actions/update-task.action';
@@ -49,7 +49,7 @@ import { todoistGetCurrentUserAction } from './lib/actions/get-current-user.acti
 import { todoistGetProductivityStatsAction } from './lib/actions/get-productivity-stats.action';
 import { todoistListActivityLogAction } from './lib/actions/list-activity-log.action';
 
-export const todoistAuth = PieceAuth.OAuth2({
+export const todoistAuth = ConnectorAuth.OAuth2({
 	required: true,
 	authUrl: 'https://todoist.com/oauth/authorize',
 	tokenUrl: 'https://todoist.com/oauth/access_token',
@@ -69,13 +69,12 @@ export const todoistAuth = PieceAuth.OAuth2({
 	},
 });
 
-export const todoist = createPiece({
+export const todoist = createConnector({
 	displayName: 'Todoist',
 	description: 'To-do list and task manager',
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/todoist.png',
 	authors: ['MyWay', 'kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'sanket-a11y', 'OdaiAhmed99'],
-	categories: [PieceCategory.PRODUCTIVITY],
+	categories: [ConnectorCategory.PRODUCTIVITY],
 	auth: todoistAuth,
 	actions: [
 		todoistCreateTaskAction,

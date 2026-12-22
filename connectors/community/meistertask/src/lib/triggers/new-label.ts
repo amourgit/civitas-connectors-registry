@@ -1,8 +1,8 @@
 import {
   createTrigger,
   TriggerStrategy,
-  PiecePropValueSchema,
-  AppConnectionValueForAuthProperty,
+  ConnectorPropValueSchema,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -19,7 +19,7 @@ const getToken = (auth: any): string => {
 };
 
 const newLabelPolling: Polling<
-  AppConnectionValueForAuthProperty<typeof meistertaskAuth>,
+  CredentialValueForAuthProperty<typeof meistertaskAuth>,
   { project: unknown }
 > = {
   strategy: DedupeStrategy.LAST_ITEM,
@@ -45,7 +45,7 @@ export const newLabel = createTrigger({
   classification: 'READ',
   displayName: 'New Label',
   description: 'Triggers when a label is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new label is created in the selected MeisterTask project. Represents a newly defined tag available to apply to that project\'s tasks.',
   },
   props: {

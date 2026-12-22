@@ -11,7 +11,7 @@ export const createBlogPostAction = createAction({
 	displayName: 'Create Blog Post',
 	description: 'Creates a draft or published post on a HubSpot blog.',
 	audience: 'both',
-	aiMetadata: { description: 'Create a post in a HubSpot CMS (COS) blog with title, slug and body (featured image and meta description are optional), then optionally publish it immediately when Status is set to publish rather than draft. Each call creates a new post, so it is not idempotent.', idempotent: false },
+	usageHints: { description: 'Create a post in a HubSpot CMS (COS) blog with title, slug and body (featured image and meta description are optional), then optionally publish it immediately when Status is set to publish rather than draft. Each call creates a new post, so it is not idempotent.', idempotent: false },
 	outputSchema: createBlogPostOutputSchema,
 	propertyGroups: [
 		{

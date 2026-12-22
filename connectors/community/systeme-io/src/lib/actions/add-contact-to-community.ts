@@ -12,7 +12,7 @@ export const addContactToCommunity = createAction({
   displayName: 'Add Contact to Community',
   description: 'Make a contact a member of a community',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Requests membership of a Systeme.io community for a contact. Systeme.io queues the request (HTTP 202), so the membership may take a moment to appear in the community member list. Use to grant community access after a purchase or signup. Not idempotent: repeat behaviour is undocumented.',
     idempotent: false,

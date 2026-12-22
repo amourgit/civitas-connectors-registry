@@ -1,9 +1,9 @@
-import { AppConnectionValueForAuthProperty, createAction, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, createAction, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { fountainAuth } from '../auth';
 import { getAuthHeaders, getApiUrl } from '../common/auth';
 
-async function getApplicantsDropdown(auth: AppConnectionValueForAuthProperty<typeof fountainAuth>): Promise<{ label: string; value: string }[]> {
+async function getApplicantsDropdown(auth: CredentialValueForAuthProperty<typeof fountainAuth>): Promise<{ label: string; value: string }[]> {
   try {
     const response = await httpClient.sendRequest({
       method: HttpMethod.GET,
@@ -28,7 +28,7 @@ export const fountainUpdateApplicant = createAction({
   displayName: 'Update Applicant Info',
   description: 'Update an applicant\'s information',
   audience: 'both',
-  aiMetadata: { description: 'Updates an existing applicant by their applicant ID, setting any of name, email, phone number, custom data, secure data, or rejection reason (only supplied fields are sent). Use to edit a candidate\'s record. Effectively idempotent: re-sending the same field values leaves the applicant in the same state.', idempotent: true },
+  usageHints: { description: 'Updates an existing applicant by their applicant ID, setting any of name, email, phone number, custom data, secure data, or rejection reason (only supplied fields are sent). Use to edit a candidate\'s record. Effectively idempotent: re-sending the same field values leaves the applicant in the same state.', idempotent: true },
   props: {
     id: Property.Dropdown({
       displayName: 'Applicant',

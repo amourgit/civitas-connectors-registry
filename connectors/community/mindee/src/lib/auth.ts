@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { detectKeyType, vendorDetail, toMindeeError } from './common/client';
 
-export const mindeeAuth = PieceAuth.SecretText({
+export const mindeeAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `To get your API key:
 1. Sign in to the Mindee platform at [app.mindee.com](https://app.mindee.com).

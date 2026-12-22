@@ -12,7 +12,7 @@ export const getCompanyAi = createAction({
   audience: 'ai',
   classification: 'READ',
   outputSchema: folkOutputSchemas.company,
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Folk company by ID (com_...): name, description, industry, employee range, foundation year, funding, emails, phones, URLs, addresses, groups and custom field values. Use Search Companies to find the ID from a name. Read-only.',
     idempotent: true,

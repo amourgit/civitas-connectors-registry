@@ -12,7 +12,7 @@ export const moveMeetingsToChannelAction = createAction({
   displayName: 'Move Meetings to Channel',
   description: 'Moves up to 5 meetings into a channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves 1 to 5 Fireflies meetings into one channel, replacing the channel they were in. All or nothing: if one meeting cannot be moved, none are. Get channel IDs from List Channels. Repeating the call leaves the same result.',
     idempotent: true,

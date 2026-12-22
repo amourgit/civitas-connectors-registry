@@ -12,7 +12,7 @@ export const createAgent = createAction({
   description: 'Create a conversational AI agent',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a conversational AI agent from a conversation_config JSON (prompt, first message, voice, language) and returns its agent_id. Start from the config of an existing agent via Get Agent. Not idempotent: each call creates another agent.',
     idempotent: false,
   },

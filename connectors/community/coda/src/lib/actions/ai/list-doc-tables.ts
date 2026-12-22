@@ -12,7 +12,7 @@ export const listDocTablesAction = createAction({
 	displayName: 'List Tables (by Doc ID)',
 	description: 'Lists the tables and views in a doc, one page at a time.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists the tables (and optionally views) in a Coda doc given its ID or link, with each table ID, name, type and page, one page at a time. Use to find a table ID before List Columns or List Rows; pass Next Page Token to continue. Read-only and idempotent.',
 		idempotent: true,
 	},

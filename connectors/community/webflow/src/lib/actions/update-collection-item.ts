@@ -15,7 +15,7 @@ export const updateCollectionItemAction = createAction({
 	description: 'Changes the fields of an existing CMS collection item.',
 	displayName: 'Update Collection Item',
 	audience: 'human',
-	aiMetadata: { description: 'Updates an existing Webflow CMS collection item, identified by collection ID and item ID, overwriting the supplied field values (keyed by field slug) and the archived/draft flags. Use to edit existing CMS content. Idempotent: applying the same field values repeatedly yields the same item state.', idempotent: true },
+	usageHints: { description: 'Updates an existing Webflow CMS collection item, identified by collection ID and item ID, overwriting the supplied field values (keyed by field slug) and the archived/draft flags. Use to edit existing CMS content. Idempotent: applying the same field values repeatedly yields the same item state.', idempotent: true },
 	propertyGroups: [
 		{ key: 'target', display: 'section', label: 'Item to Update', icon: 'inbox', props: ['site_id', 'collection_id', 'collection_item_id'] },
 		{ key: 'values', display: 'section', label: 'New Values', icon: 'text', props: ['collection_fields'] },

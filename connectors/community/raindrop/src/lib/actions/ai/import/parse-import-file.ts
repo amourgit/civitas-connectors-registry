@@ -13,7 +13,7 @@ export const raindropParseImportFileAction = createAction({
   description: 'Converts an HTML bookmarks export file into JSON folders and bookmarks.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Converts an HTML bookmarks file (Netscape browser export, Pocket or Instapaper format) into a JSON tree of folders and bookmarks. Nothing is saved: create the bookmarks afterwards with Create Bookmark.',
     idempotent: true,

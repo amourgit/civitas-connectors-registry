@@ -12,7 +12,7 @@ export const attioDeleteTaskAction = createAction({
 	description: 'Permanently deletes a task.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a task by ID. Cannot be undone.',
 		idempotent: false,
 	},

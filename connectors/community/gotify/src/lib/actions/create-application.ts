@@ -11,7 +11,7 @@ export const createApplication = createAction({
   displayName: 'Create Application',
   description: 'Create a Gotify application.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Gotify application (name, optional description, optional default priority 0-10) and returns it with its id and its secret app token. Needs the Client Token. Not idempotent: each call creates another application, even with the same name.',
     idempotent: false,

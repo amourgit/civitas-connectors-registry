@@ -11,7 +11,7 @@ export const updateNoteAction = createAction({
   displayName: 'Update Note',
   description: 'Replace the full content of a note. The first line becomes the new title.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Replaces the entire Markdown body of a Mem note (not a partial patch); the first line becomes the title. Mem requires the note\'s current version: pass it from Get Note to guard against overwriting concurrent edits, or leave it empty to fetch the current version first. A stale version is rejected. Trashed notes cannot be updated. Repeating the same content leaves the note unchanged apart from its version and updated_at.',
     idempotent: false,
   },

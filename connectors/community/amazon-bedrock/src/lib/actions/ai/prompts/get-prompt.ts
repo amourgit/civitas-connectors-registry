@@ -12,7 +12,7 @@ export const amazonBedrockGetPrompt = createAction({
   description: 'Gets one prompt from Bedrock Prompt Management.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one Amazon Bedrock Prompt Management prompt by the id or ARN from Create Prompt or List Prompts: its variants with the template text (variables appear as {{name}}), model id, inference settings, default variant and version. Reads the working DRAFT unless a version number from Create Prompt Version or List Prompts is given.',
     idempotent: true,

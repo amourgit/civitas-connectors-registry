@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const voipstudioAuth = PieceAuth.SecretText({
+export const voipstudioAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `VoIPstudio API Key
 

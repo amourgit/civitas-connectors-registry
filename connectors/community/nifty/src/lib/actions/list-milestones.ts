@@ -11,7 +11,7 @@ export const listMilestones = createAction({
   description: 'List the milestones and task lists of a project.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the dated milestones and plain task lists of a Nifty project, or only one kind. Use to get the milestone_id for creating or moving tasks. Requires project_id. Read-only and idempotent.',
     idempotent: true,

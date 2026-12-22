@@ -1,16 +1,16 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { DEFAULT_BASE_URL, SCREENSHOT_CONVERT_PATH } from './constants';
 
 const AUTH_GUIDE = `Get an API key from the PolyDoc dashboard (dashboard.polydoc.tech, API Keys). It is sent as Authorization: Bearer <key>.
 
 Turn on **Sandbox** to test against sandbox quota (output is watermarked). Leave it off for production conversions.`;
 
-export const polydocAuth = PieceAuth.CustomAuth({
+export const polydocAuth = ConnectorAuth.CustomAuth({
   description: AUTH_GUIDE,
   required: true,
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Your PolyDoc API key from dashboard.polydoc.tech.',
       required: true,

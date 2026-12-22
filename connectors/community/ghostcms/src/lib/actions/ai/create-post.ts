@@ -12,7 +12,7 @@ export const ghostCreatePost = createAction({
   displayName: 'Create Post',
   description: 'Create a post as a draft, published or scheduled.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a post from a title and optional HTML, tags (by name, created if missing) and authors. It is saved as a draft unless Status says otherwise; this never emails subscribers, so use Publish Post with a newsletter to send it. Each call creates a new post.',
     idempotent: false,

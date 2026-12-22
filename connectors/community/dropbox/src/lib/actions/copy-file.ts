@@ -13,7 +13,7 @@ export const dropboxCopyFile = createAction({
   classification: 'WRITE',
   description: 'Copy a file to a new path in Dropbox',
   audience: 'human',
-  aiMetadata: { description: 'Copies the file at the source path to a new destination path within Dropbox, leaving the original in place; optionally autorenames on conflict. Use to duplicate a single file. Not idempotent: each call creates a copy, so repeating it errors on conflict or, with autorename, produces additional duplicates.', idempotent: false },
+  usageHints: { description: 'Copies the file at the source path to a new destination path within Dropbox, leaving the original in place; optionally autorenames on conflict. Use to duplicate a single file. Not idempotent: each call creates a copy, so repeating it errors on conflict or, with autorename, produces additional duplicates.', idempotent: false },
   displayName: 'Copy File',
   outputSchema: fileMetadataOutputSchema,
   props: {

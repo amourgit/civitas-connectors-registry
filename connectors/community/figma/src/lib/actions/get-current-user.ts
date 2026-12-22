@@ -11,7 +11,7 @@ export const getCurrentUserAction = createAction({
   displayName: 'Get Current User',
   description: 'Gets the Figma user of this connection.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the connected Figma user {id, handle, email, img_url}. Use the id to recognise your own comments or reactions. Needs the current_user:read scope. Read-only and idempotent.',
     idempotent: true,
   },

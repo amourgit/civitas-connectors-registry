@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { LinearClient, LinearDocument } from '@linear/sdk';
 import { linearAuth } from '../..';
 
@@ -96,6 +96,6 @@ export class LinearClientWrapper {
   }
 }
 
-export function makeClient(auth: AppConnectionValueForAuthProperty<typeof linearAuth>): LinearClientWrapper {
+export function makeClient(auth: CredentialValueForAuthProperty<typeof linearAuth>): LinearClientWrapper {
   return new LinearClientWrapper(auth.secret_text);
 }

@@ -11,7 +11,7 @@ export const getNotification = createAction({
   displayName: 'Get Notification',
   description: 'Get a single notification by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one notification of the connected account by ID, including its type, the account that triggered it and the related status. Use List Notifications to find IDs. Read-only and safe to retry.',
     idempotent: true,

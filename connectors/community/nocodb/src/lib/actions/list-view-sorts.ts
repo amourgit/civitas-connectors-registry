@@ -11,7 +11,7 @@ export const listViewSortsAction = createAction({
 	displayName: 'List View Sorts',
 	description: 'Returns the sort rules configured on the given view.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the field/direction sort rules applied to a view. Use to inspect a view\'s current ordering before changing it. Idempotent read-only query.',
 		idempotent: true,

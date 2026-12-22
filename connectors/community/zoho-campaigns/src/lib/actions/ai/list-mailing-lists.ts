@@ -14,7 +14,7 @@ export const listMailingListsAction = createAction({
 	description: 'Lists mailing lists with their keys, sizes and segments.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the mailing lists in the account with their list keys, names, contact, unsubscribe and bounce counts, and their segments (segment IDs). Paged with From Index and Range. Use it to find the list key other actions need.',
 		idempotent: true,

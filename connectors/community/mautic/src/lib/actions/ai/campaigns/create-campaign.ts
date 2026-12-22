@@ -13,7 +13,7 @@ export const mauticCreateCampaignAction = createAction({
 	description: 'Creates a Mautic campaign.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a campaign. Name, at least one event and a contact source (a segment in "lists" or a form in "forms") are required; Mautic rejects a campaign without them. Events, source segments and forms go in Additional Fields, e.g. {"events": [{"id": "new1", "name": "Add points", "type": "lead.changepoints", "eventType": "action", "order": 1, "properties": {"points": 1}, "triggerMode": "immediate"}], "lists": [{"id": 1}], "canvasSettings": {"nodes": [...], "connections": [...]}}.',
 		idempotent: false,

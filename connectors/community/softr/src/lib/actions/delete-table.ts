@@ -12,7 +12,7 @@ export const deleteTable = createAction({
 	displayName: 'Delete Table',
 	description: 'Permanently deletes a Softr table.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a Softr table. With Force Delete it also deletes all its records; without it, Softr refuses while the table still has records. Only use when the user clearly asked for it: this cannot be undone.',
 		idempotent: false,

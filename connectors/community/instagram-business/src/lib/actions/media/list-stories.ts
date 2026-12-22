@@ -12,7 +12,7 @@ export const listStories = createAction({
   displayName: 'List Stories',
   description: 'List the stories currently live on the connected Instagram account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the stories that are currently live on the connected Instagram professional account. Stories expire after 24 hours and disappear from this list once they do, so an empty result means nothing is live rather than that something failed. Read-only and idempotent.',
     idempotent: true,

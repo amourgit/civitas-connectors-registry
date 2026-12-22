@@ -14,7 +14,7 @@ export const setRetentionLabelAction = createAction({
   description: 'Applies a retention label to a file or folder.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Applies a Purview retention label, by name, to a file or folder; on a folder every item inside gets the same label. Replaces any label already applied. Changing a label that marks content as a record needs Sites.FullControl.All, which this connection does not request. Get Retention Label shows the current label.',
     idempotent: true,

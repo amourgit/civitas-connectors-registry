@@ -12,7 +12,7 @@ export const slackScheduleMessageAction = createAction({
   displayName: 'Schedule Message',
   description: 'Schedule a message to be sent to a channel at a future time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Queue a message to be posted to a channel at a future Unix timestamp (post_at, in seconds, must be in the future and within 120 days). Pass a channel ID (e.g. C0123ABCD); resolve a #name with Find Channel. Returns a scheduled_message_id you can later cancel with Delete Scheduled Message or review with List Scheduled Messages. Use Post Message to send immediately. Each call queues a new send, so it is not idempotent.',
     idempotent: false,

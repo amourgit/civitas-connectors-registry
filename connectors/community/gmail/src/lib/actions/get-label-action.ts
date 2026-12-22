@@ -11,7 +11,7 @@ export const gmailGetLabelAction = createAction({
   description:
     'Get a single label by its ID, including message and thread counts.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single label by its label ID, returning its name, type, visibility, color, and message/thread counts. Use this to inspect a label or read how many messages carry it; obtain the label ID from List Labels. Idempotent: a read-only lookup that does not modify the mailbox.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const listResponsesAction = createAction({
   displayName: 'Find Responses',
   description: 'Looks up responses to a form.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List responses to one Typeform form, newest first by default, with answers (each tied to a field ID from Get Form), hidden fields, score, submitted and landed time. Filter by text in the answers, a submitted time range, response type and response IDs. Responses from the last ~30 minutes may be missing; use the New Submission trigger for real-time data. Page Size up to 1000; for the next page pass the last token as Before. Read-only.',
     idempotent: true,

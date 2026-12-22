@@ -10,7 +10,7 @@ export const updateOpportunity = createAction({
 	displayName: 'Update Opportunity',
 	description: 'Update fields on an existing opportunity.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates an existing Salesforce Opportunity by id, e.g. to move its stage, change the amount or push the close date (YYYY-MM-DD); only the fields you supply change. Use Create Opportunity for new deals and Search Opportunities to find the id. At least one field is required; custom fields go in Additional Fields (null clears a value). Safe to retry with the same values.',
 		idempotent: true,

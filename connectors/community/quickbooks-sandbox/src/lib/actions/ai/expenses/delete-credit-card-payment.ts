@@ -12,7 +12,7 @@ export const deleteCreditCardPaymentAction = createAction({
 	description: 'Permanently deletes a credit card payment.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one credit card payment; it cannot be restored. Reads the latest SyncToken first. Get the id from List Credit Card Payments.',
 		idempotent: false,

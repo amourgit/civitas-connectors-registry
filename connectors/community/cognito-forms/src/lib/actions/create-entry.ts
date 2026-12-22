@@ -12,7 +12,7 @@ export const createEntryAction = createAction({
   displayName: 'Create Entry',
   description: 'Creates a new entry in a form.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a new entry (form submission) in a Cognito Forms form using fields picked from the form. Not idempotent: each call creates a separate entry.',
     idempotent: false,
   },

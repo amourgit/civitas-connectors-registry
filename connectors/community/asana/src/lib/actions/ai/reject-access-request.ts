@@ -11,7 +11,7 @@ export const asanaRejectAccessRequestAction = createAction({
   displayName: 'Reject Access Request',
   description: 'Decline a pending request to access an Asana project or portfolio.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Rejects one pending access request; the requester does not get access and can ask again later. Only people who can manage the target\'s members can reject. Find request gids with List Access Requests; use Approve Access Request to grant access instead. Not idempotent: a request that was already handled cannot be rejected again.',
     idempotent: false,

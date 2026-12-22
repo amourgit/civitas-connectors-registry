@@ -11,7 +11,7 @@ export const getDesign = createAction({
   displayName: 'Get Design',
   description: 'Get the details of a design, including owner, edit and view links, and thumbnail.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Gets one Canva design by ID. Human step; agents use canva_get_design. Read-only.',
     idempotent: true,
   },

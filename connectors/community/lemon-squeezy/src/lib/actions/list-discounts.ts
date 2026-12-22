@@ -11,7 +11,7 @@ export const listDiscounts = createAction({
   description: 'List discount codes.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Lemon Squeezy discount codes, optionally for one store, with page-based pagination. Use to check whether a code exists or find a discount ID to delete. Read-only and idempotent.',
     idempotent: true,

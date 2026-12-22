@@ -14,7 +14,7 @@ export const deleteMailboxAction = createAction({
   description: 'Permanently deletes a mailbox and all its documents.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Parseur mailbox with all its documents, templates and parsed data; it cannot be restored. Get the ID from List Mailboxes.',
     idempotent: false,

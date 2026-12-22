@@ -2,8 +2,8 @@ import {
   createCustomApiCallAction,
   HttpMethod,
 } from '@civitas/connector-common';
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { makeRequest } from './lib/common';
 import { sendMessage } from './lib/actions/send-message';
 import { createChatbot } from './lib/actions/create-chatbot';
@@ -21,13 +21,12 @@ To obtain your API key:
 5. Copy the key (it's only shown once)
 `;
 
-export const chatling = createPiece({
+export const chatling = createConnector({
   displayName: 'Chatling',
   description: 'Build AI chatbots trained on your data.',
   auth: chatlingAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/chatling.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['onyedikachi-david'],
   actions: [
     sendMessage,

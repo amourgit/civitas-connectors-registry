@@ -1,10 +1,10 @@
 import {
-	PieceAuth,
+	ConnectorAuth,
 	Property,
-	createPiece,
+	createConnector,
 	OAuth2PropertyValue,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction, httpClient, HttpMethod } from '@civitas/connector-common';
 
 import { addContactToCampaign } from './lib/action/add-contact-to-campaign';
@@ -121,7 +121,7 @@ import { uploadFile } from './lib/action/ai/upload-file';
 import { upsertRecordByExternalId } from './lib/action/ai/upsert-record-by-external-id';
 import { upsertRecordsBatch } from './lib/action/ai/upsert-records-batch';
 
-export const salesforceAuth = PieceAuth.OAuth2({
+export const salesforceAuth = ConnectorAuth.OAuth2({
 	props: {
 		environment: Property.ShortText({
 			displayName: 'Salesforce Domain',
@@ -161,10 +161,9 @@ export const salesforceAuth = PieceAuth.OAuth2({
 	},
 });
 
-export const salesforce = createPiece({
+export const salesforce = createConnector({
 	displayName: 'Salesforce',
 	description: 'CRM software solutions and enterprise cloud computing',
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/salesforce.png',
 	authors: [
 		'HKudria',
@@ -176,7 +175,7 @@ export const salesforce = createPiece({
 		'Pranith124',
 		'sanket-a11y',
 	],
-	categories: [PieceCategory.SALES_AND_CRM],
+	categories: [ConnectorCategory.SALES_AND_CRM],
 	auth: salesforceAuth,
 	actions: [
 		addContactToCampaign,

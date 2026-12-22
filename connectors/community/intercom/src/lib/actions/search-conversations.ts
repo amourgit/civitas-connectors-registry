@@ -15,7 +15,7 @@ export const searchConversationsAction = createAction({
 	displayName: 'Search Conversations',
 	description: 'Finds conversations by state, assignee, contact, tag, text or date.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Finds conversations by state, assigned admin or team, contact, tag, author email, words in the first message or subject, and created/updated dates, one page at a time. Returns conversations without their replies; use Get Conversation (by ID) for the messages. Read-only.',
 		idempotent: true,

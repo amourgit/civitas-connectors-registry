@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { newRegistrationFolderNotProcessed } from './lib/triggers/registration-folders/new-registration-folder-created';
 import { registrationFolderUpdated } from './lib/triggers/registration-folders/registration-folder-updated';
 import { registrationFolderAccepted } from './lib/triggers/registration-folders/registration-folder-accepted';
@@ -69,23 +69,21 @@ import { certificationPartnerActive } from './lib/triggers/certification-partner
 import { certificationPartnerRefused } from './lib/triggers/certification-partner/certificationPartner-refused';
 import { certificationPartnerRevoked } from './lib/triggers/certification-partner/certificationPartner-revoked';
 import { certificationPartnerSuspended } from './lib/triggers/certification-partner/certificationPartner-suspended';
-import { addExecutionTag } from './lib/actions/add-execution-tag';
 import { listPartnerStats } from './lib/actions/certification/certification-partner-stats';
 import { createCertificationFolder } from './lib/actions/certification-folders/create-certification-folder';
 import { createRegistrationFolder } from './lib/actions/registration-folders/create-registration-folder';
 import { wedofAuth } from './lib/auth';
 
-export const wedof = createPiece({
+export const wedof = createConnector({
   displayName: 'Wedof',
   auth: wedofAuth,
   description:
     'Automatisez la gestion de vos dossiers de formations (CPF, EDOF, Kairos, AIF, OPCO et autres)',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/wedof.svg',
   categories: [
-    PieceCategory.SALES_AND_CRM,
-    PieceCategory.CONTENT_AND_FILES,
-    PieceCategory.PRODUCTIVITY,
+    ConnectorCategory.SALES_AND_CRM,
+    ConnectorCategory.CONTENT_AND_FILES,
+    ConnectorCategory.PRODUCTIVITY,
   ],
   authors: ['vbarrier','obenazouz'],
   actions: [
@@ -127,7 +125,6 @@ export const wedof = createPiece({
     sendFile,
     me,
     myOrganism,
-    addExecutionTag,
     ///////////// certificationFoldersSurvey ///////
     getCertificationFolderSurvey,
     listCertificationFolderSurveys,

@@ -9,7 +9,7 @@ export const certificationFolderSurveyInitialExperienceAnswered = createTrigger(
     classification: 'READ',
     displayName: 'Enquête « Situation professionnelle en début de cursus » répondue',
     description: 'Se déclenche quand une enquête de début de cursus est répondue.',
-    aiMetadata: {
+    usageHints: {
       description:
         "Fires when the candidate answers the Wedof start-of-program professional-situation survey (enquête de situation professionnelle en début de cursus) on a certification folder. Emits the certification-folder survey record with the submitted initial-experience answers.",
     },
@@ -71,16 +71,7 @@ export const certificationFolderSurveyInitialExperienceAnswered = createTrigger(
     },
 
     async onEnable(context) {
-      const flows = await context.flows.list();
-      const flow = flows.data.find(
-        (flow) => flow.id === context.flows.current.id
-      );
-      const name = `<a href="${context.webhookUrl
-        .split('/')
-        .slice(0, 3)
-        .join('/')}/projects/${context.project.id}/flows/${
-        context.flows.current.id
-      }">${flow?.version.displayName}</a>`;
+      const name = `Subscription ${context.subscriptionId}`;
 
       await wedofCommon.handleWebhookSubscription(
         ['certificationFolderSurvey.initialExperienceAnswered'],

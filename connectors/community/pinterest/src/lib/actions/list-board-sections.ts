@@ -12,7 +12,7 @@ export const listBoardSections = createAction({
   displayName: 'List Board Sections',
   description: 'List the sections of a board.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the sections of one board, returning each section id and name. Use it to resolve a section name into the board_section_id that Create Pin and List Pins on Board Section take. A section id is only meaningful together with its board id, so always carry both; results page through an opaque bookmark cursor. Read-only and idempotent.',
     idempotent: true,

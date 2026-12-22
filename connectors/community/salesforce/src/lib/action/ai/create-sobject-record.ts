@@ -12,7 +12,7 @@ export const createSobjectRecord = createAction({
 	displayName: 'Create Record',
 	description: 'Create one record of any object.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a single record of any Salesforce object (standard or custom) from a JSON object of field API names to values. Use it for one record; for up to 200 records in one call use Create Records Batch, and to create-or-update on an external id use Upsert Record by External ID. Required fields depend on the object (see Describe Object). Not idempotent: every call creates a new record.',
 		idempotent: false,

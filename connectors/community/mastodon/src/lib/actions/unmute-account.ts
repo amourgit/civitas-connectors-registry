@@ -11,7 +11,7 @@ export const unmuteAccount = createAction({
   displayName: 'Unmute Account',
   description: 'Unmute an account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a mute on an account so its posts and notifications show again. Safe to retry. Returns the updated relationship.',
     idempotent: true,

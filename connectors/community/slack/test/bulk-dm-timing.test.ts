@@ -1,4 +1,4 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const SIMULATED_SLACK_LATENCY_MS = 120;
@@ -39,7 +39,7 @@ async function timeRun({ count, concurrency }: { count: number; concurrency: num
 
   const started = Date.now();
   const output = await slackSendMessageToMultipleUsersAction.run({
-    auth: { type: AppConnectionType.CUSTOM_AUTH, props: { botToken: 'xoxb-test' } },
+    auth: { type: CredentialType.CUSTOM_AUTH, props: { botToken: 'xoxb-test' } },
     propsValue: {
       mode: 'same_message',
       recipients: { userIds: userIdsFor(count), text: 'standup in 5' },

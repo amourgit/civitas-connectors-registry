@@ -1,8 +1,8 @@
 import {
   createTrigger,
   TriggerStrategy,
-  PiecePropValueSchema,
-  AppConnectionValueForAuthProperty,
+  ConnectorPropValueSchema,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -19,7 +19,7 @@ const getToken = (auth: any): string => {
 };
 
 const newAttachmentPolling: Polling<
-  AppConnectionValueForAuthProperty<typeof meistertaskAuth>,
+  CredentialValueForAuthProperty<typeof meistertaskAuth>,
   { project: unknown; section: unknown }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -61,7 +61,7 @@ export const newAttachment = createTrigger({
   classification: 'READ',
   displayName: 'New Attachment',
   description: 'Triggers when an attachment is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new attachment is added to any task within the selected MeisterTask project section. Represents a file newly uploaded to one of that section\'s tasks.',
   },
   props: {

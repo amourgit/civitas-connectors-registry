@@ -10,7 +10,7 @@ export const shopifyAiDeleteCollection = createAction({
   displayName: 'Delete Collection',
   description: 'Permanently delete a collection. The products in it are not deleted.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one collection (manual or rule-based) and its membership rules. The products themselves are kept. Cannot be undone; a repeat call fails because the collection is gone.',
     idempotent: false,

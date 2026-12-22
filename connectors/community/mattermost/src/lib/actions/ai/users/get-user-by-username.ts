@@ -12,7 +12,7 @@ export const getUserByUsernameAction = createAction({
   description: 'Gets a user by username.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one user\'s profile, including the user ID other actions take, from their exact username (without "@"). To match part of a name use Search Users.',
     idempotent: true,

@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, PieceAuth } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
 const markdownDescription = `
@@ -11,7 +11,7 @@ const markdownDescription = `
 5. Paste the key below.
 `;
 
-export const wafeqAuth = PieceAuth.SecretText({
+export const wafeqAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: markdownDescription,
   required: true,
@@ -36,4 +36,4 @@ export const wafeqAuth = PieceAuth.SecretText({
 });
 
 export const WAFEQ_API_BASE_URL = 'https://api.wafeq.com/v1';
-export type WafeqAuth = AppConnectionValueForAuthProperty<typeof wafeqAuth>;
+export type WafeqAuth = CredentialValueForAuthProperty<typeof wafeqAuth>;

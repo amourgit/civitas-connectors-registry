@@ -11,7 +11,7 @@ export const purgeLemurRequestData = createAction({
   displayName: 'Purge LeMUR Request Data',
   description: 'Delete the prompt, context and answer of a LeMUR request.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes the data of a previously submitted LeMUR request, identified by its request ID, including the LLM response and any context from the original request. Use this to purge LeMUR data for privacy or compliance; this is a destructive mutation. Requires a valid LeMUR request ID and is not idempotent.',
     idempotent: false,

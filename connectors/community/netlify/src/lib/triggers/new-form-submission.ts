@@ -10,7 +10,7 @@ export const newFormSubmission = createTrigger({
   classification: 'READ',
   displayName: 'New Form Submission',
   description: 'Fires when someone submits a form on your Netlify site.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new form submission is received on the selected Netlify site (the submission_created event); the payload includes the submitted field data and submitter metadata. Use it to process or route contact/lead form entries.',
   },
   props: {

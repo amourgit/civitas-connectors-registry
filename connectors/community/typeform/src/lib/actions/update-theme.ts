@@ -13,7 +13,7 @@ export const updateThemeAction = createAction({
   displayName: 'Update Theme',
   description: 'Changes some settings of a custom theme.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Change a private Typeform theme's name, font, colors, alignment or font sizes; only the settings you set change. Typeform's public preset themes cannot be edited. All forms using the theme change with it. Returns the updated theme.",
     idempotent: true,

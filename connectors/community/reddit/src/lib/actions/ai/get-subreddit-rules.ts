@@ -13,7 +13,7 @@ export const redditGetSubredditRules = createAction({
   description: 'Gets a subreddit\'s posting rules.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a subreddit\'s rules in priority order (short name, description, and whether each applies to posts, comments or both), plus Reddit\'s site-wide rules. Check before posting or commenting; rule short names are also valid report reasons.',
     idempotent: true,

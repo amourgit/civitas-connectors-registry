@@ -11,7 +11,7 @@ export const unsubscribeALead = createAction({
   displayName: 'Unsubscribe a Lead',
   description: 'Unsubscribe a lead from a campaign.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Unsubscribes a lead, identified by email, from one Lemlist campaign so it gets no more messages from it. Cannot be undone from this piece.',
     idempotent: true,

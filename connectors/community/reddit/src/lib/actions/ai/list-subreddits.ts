@@ -13,7 +13,7 @@ export const redditListSubreddits = createAction({
   description: 'Lists popular, new or default subreddits.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists subreddits Reddit-wide: the most popular, the newest, or the defaults. Use Search Subreddits to find by topic and List My Subreddits for the ones you joined. Pages with the returned `after` cursor.',
     idempotent: true,

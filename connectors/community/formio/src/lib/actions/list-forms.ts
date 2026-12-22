@@ -10,7 +10,7 @@ export const listForms = createAction({
   description: 'List the forms in the Form.io project',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the forms in a Form.io project, each with its title, path and id. Use it to discover which forms exist, or to resolve a form title to the path the submission actions need. Set the type to resource to list resources instead of forms. Read-only and idempotent.',
     idempotent: true,

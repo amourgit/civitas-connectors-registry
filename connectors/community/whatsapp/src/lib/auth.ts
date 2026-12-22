@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 const markdown = `
 You need the WhatsApp Business Account ID and a permanent System User access token from Meta.
@@ -11,11 +11,11 @@ You need the WhatsApp Business Account ID and a permanent System User access tok
 Optional: to have Activepieces verify that webhook deliveries really come from Meta, also paste your **App Secret** (App settings > Basic > App Secret). Triggers then reject any request that is not signed with it.
 `;
 
-export const whatsappAuth = PieceAuth.CustomAuth({
+export const whatsappAuth = ConnectorAuth.CustomAuth({
 	required: true,
 	description: markdown,
 	props: {
-		access_token: PieceAuth.SecretText({
+		access_token: ConnectorAuth.SecretText({
 			displayName: 'System User Access Token',
 			description: 'Permanent token of a System User with access to the app.',
 			required: true,
@@ -26,7 +26,7 @@ export const whatsappAuth = PieceAuth.CustomAuth({
 			placeholder: '102290129340398',
 			required: true,
 		}),
-		app_secret: PieceAuth.SecretText({
+		app_secret: ConnectorAuth.SecretText({
 			displayName: 'App Secret',
 			description: 'Optional. Your Meta app secret (App settings > Basic). When set, every webhook delivery must carry a valid X-Hub-Signature-256 or it is ignored.',
 			required: false,

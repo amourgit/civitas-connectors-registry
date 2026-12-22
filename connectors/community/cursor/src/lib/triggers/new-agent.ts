@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy, PiecePropValueSchema, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, ConnectorPropValueSchema, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper, HttpMethod } from '@civitas/connector-common';
 import { cursorAuth } from '../common/auth';
 import { makeCursorRequest } from '../common/client';
@@ -28,7 +28,7 @@ interface ListAgentsResponse {
   nextCursor?: string;
 }
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof cursorAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof cursorAuth>, Record<string, never>> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ auth, lastFetchEpochMS }) => {
     const isTest = lastFetchEpochMS === 0;
@@ -70,7 +70,7 @@ export const newAgentTrigger = createTrigger({
   name: 'new_agent',
   displayName: 'New Agent',
   description: 'Triggers when a new Cursor agent is created or when agent status changes',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new Cursor cloud agent appears in the account, polling the agent list to detect recently created agents.',
   },
   type: TriggerStrategy.POLLING,

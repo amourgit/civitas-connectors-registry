@@ -1,5 +1,5 @@
 import { ApiClient } from 'docusign-esign';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { docusignAuth } from './auth';
 
 function normalizePrivateKey(key: string): string {
@@ -26,7 +26,7 @@ function normalizePrivateKey(key: string): string {
 }
 
 export async function createApiClient(
-  auth: AppConnectionValueForAuthProperty<typeof docusignAuth>
+  auth: CredentialValueForAuthProperty<typeof docusignAuth>
 ) {
   const oAuthBasePath =
     auth.props.environment === 'demo'

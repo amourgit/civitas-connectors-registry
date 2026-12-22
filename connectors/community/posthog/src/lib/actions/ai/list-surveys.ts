@@ -58,7 +58,7 @@ export const listSurveys = createAction({
   displayName: 'List Surveys',
   description: 'List surveys in the project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists PostHog surveys in the project, optionally filtered by name with search. Returns id (use with Get Survey / Get Survey Stats), name, type, status (draft, running, complete, archived), questionCount and dates, plus hasMore/nextOffset for paging (limit 1-100). Read-only.',
     idempotent: true,
   },

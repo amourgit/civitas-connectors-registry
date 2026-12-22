@@ -13,7 +13,7 @@ export const zendeskListOrganizationMemberships = createAction({
   description: 'List which users belong to which organizations.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists organization memberships, each linking a user to an organization and flagging the default one. Pass User ID for one user organizations, or Organization ID for one organization members; omit both for the whole account. Membership IDs feed Delete Organization Membership.',
     idempotent: true,

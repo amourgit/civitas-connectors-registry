@@ -14,7 +14,7 @@ export const dripSubscribedToCampaignEvent = createTrigger({
   classification: 'READ',
   displayName: 'Subscribed to Email Series',
   description: 'Triggers when a subscriber subscribes to an Email Series.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a subscriber is subscribed to an Email Series Campaign in the selected Drip account (Drip event subscriber.subscribed_to_campaign), optionally only for one campaign; data.properties has campaign_id and campaign_name.',
   },
   props: {

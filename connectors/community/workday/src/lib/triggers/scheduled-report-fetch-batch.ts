@@ -2,7 +2,7 @@ import dayjs from 'dayjs';
 
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import {
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	StaticPropsValue,
 	TriggerStrategy,
 	createTrigger,
@@ -19,7 +19,7 @@ const props = {
 };
 
 const polling: Polling<
-	AppConnectionValueForAuthProperty<typeof workdayAuth>,
+	CredentialValueForAuthProperty<typeof workdayAuth>,
 	StaticPropsValue<typeof props>
 > = {
 	strategy: DedupeStrategy.TIMEBASED,
@@ -58,7 +58,7 @@ export const scheduledReportFetchBatchTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Scheduled Report Fetch (Batch)',
 	description: 'Polls a Workday report on a schedule and returns all rows as a batch.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires on every poll with the full row set of a Workday custom report enabled as a web service (RaaS), identified by its RaaS URL or `owner/report_name` and optionally given prompt values keyed by prompt XML alias. The whole report is re-fetched each cycle rather than only changed rows, so treat it as a scheduled extract, not a change feed. Use Scheduled Report Fetch using WQL (Batch) instead when the data comes from a WQL query.',
 	},

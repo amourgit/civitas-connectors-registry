@@ -9,7 +9,7 @@ export const newPersonEventTrigger = createTrigger({
   displayName: 'New Person Event',
   description: 'Triggers on person-scoped events (lifecycle, login, email engagement, list, segment, support ticket).',
   type: TriggerStrategy.WEBHOOK,
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires on any person-scoped Outseta event (lifecycle, login, email engagement, list, segment, support ticket). Each webhook delivers one Person object; the specific event\'s details are nested in its ActivityEventData.',
   },

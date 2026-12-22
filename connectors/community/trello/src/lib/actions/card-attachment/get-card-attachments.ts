@@ -16,7 +16,7 @@ export const getCardAttachments = createAction({
   description: 'Gets all attachments on a card.',
   audience: 'human',
   outputSchema: getCardAttachmentsActionOutputSchema,
-  aiMetadata: { description: 'Lists all attachments on a Trello card identified by card_id. Use to enumerate the files and links attached to a card, e.g. to find an attachment id before fetching or deleting it. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Lists all attachments on a Trello card identified by card_id. Use to enumerate the files and links attached to a card, e.g. to find an attachment id before fetching or deleting it. Read-only and idempotent.', idempotent: true },
   props: {
     card_id: Property.ShortText({
       description: "From an earlier step, or the code after /c/ in the card's URL.",

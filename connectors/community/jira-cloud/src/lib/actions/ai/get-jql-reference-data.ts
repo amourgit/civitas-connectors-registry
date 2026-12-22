@@ -12,7 +12,7 @@ export const getJqlReferenceDataAiAction = createAction({
 	displayName: 'Get JQL Reference Data',
 	description: 'Lists the fields, functions and reserved words usable in JQL.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Return the field names (with their operators and types), functions and reserved words usable in JQL on this site, optionally filtered by field name. Use it to write a valid JQL clause for a custom field, then Get JQL Field Suggestions for its values. Read-only.',
 		idempotent: true,

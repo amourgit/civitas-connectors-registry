@@ -10,7 +10,7 @@ export const gmailListLabelsAction = createAction({
   displayName: 'List Labels',
   description: 'List all labels in the mailbox.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every label in the mailbox (both system labels like INBOX/UNREAD/STARRED and user-created labels) with their IDs, names, and types. This is the primary resolver for label IDs — look up a label ID by name here before passing it to Get Label or any label-aware action. Idempotent: a read-only listing that does not modify the mailbox.',
     idempotent: true,

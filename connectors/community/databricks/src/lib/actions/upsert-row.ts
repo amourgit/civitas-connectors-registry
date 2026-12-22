@@ -14,7 +14,7 @@ export const upsertRowAction = createAction({
   description:
     'Updates the row with a matching key, or inserts it if no row matches (MERGE).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Insert or update one row in a Databricks Unity Catalog table using MERGE, matched on a key column. Use this when you do not know whether the row exists; the key column value is required. Keyed on a stable value, so safe to retry.',
     idempotent: true,

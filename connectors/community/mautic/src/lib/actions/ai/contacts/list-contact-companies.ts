@@ -13,7 +13,7 @@ export const mauticListContactCompaniesAction = createAction({
 	description: 'Lists the companies of a Mautic contact.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists the companies a contact is linked to, including which one is primary.',
 		idempotent: true,
 	},

@@ -1,9 +1,9 @@
-import type { AppConnectionType } from '@civitas/connector-sdk';
+import type { CredentialType } from '@civitas/connector-sdk';
 
 import type { NativeCreateIndexOptions } from '@pinecone-database/pinecone';
 
 export type PineconeAuthValue = {
-	type: AppConnectionType.CUSTOM_AUTH;
+	type: CredentialType.CUSTOM_AUTH;
 	props: { apiKey: string };
 };
 

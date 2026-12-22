@@ -17,7 +17,7 @@ export const airtableDeleteRecordsBatchAction = createAction({
   description: 'Delete up to 10 records by ID in one call.',
   audience: 'ai',
   outputSchema: deleteRecordsBatchActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes up to 10 records from a table in one call, given their record IDs. Use to remove several rows at once; to delete a single record use Delete Record (Agent). Effectively idempotent: the end state is the records gone (a repeat call reports the already-deleted IDs).',
     idempotent: true,

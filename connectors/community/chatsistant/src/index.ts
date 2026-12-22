@@ -1,13 +1,12 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { sendMessage } from './lib/actions/send-message';
 import { formSubmission } from './lib/triggers/form-submission';
 import { chatsistantAuth } from './lib/common/auth';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const chatsistant = createPiece({
+export const chatsistant = createConnector({
   displayName: 'Chatsistant',
   auth: chatsistantAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/chatsistant.png',
   authors: ['sanket-a11y'],
   actions: [

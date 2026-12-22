@@ -13,7 +13,7 @@ export const reopenRecordAction = createAction({
   description: 'Reopens a closed Vtiger record such as a won or lost deal.',
   classification: 'WRITE',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reopens a closed record by webservice ID, for example a deal in Closed Won or Closed Lost (its isclosed field is 1). Vtiger returns HTTP 400 when the record is not closed, including a Case whose status was only set to Closed. Requires permission to edit the record.',
     idempotent: false,

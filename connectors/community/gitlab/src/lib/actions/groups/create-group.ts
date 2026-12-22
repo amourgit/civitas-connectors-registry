@@ -12,7 +12,7 @@ export const createGroupAction = createAction({
   description: 'Creates a group or a subgroup.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a GitLab group, or a subgroup when Parent Group ID is set. On gitlab.com new top-level groups usually cannot be created through the API, so create subgroups under a group where the connected user is Owner or Maintainer. A path already taken fails with 400.',
     idempotent: false,
   },

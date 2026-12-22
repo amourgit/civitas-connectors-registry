@@ -1,16 +1,15 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { livesessionAuth } from './lib/common/auth';
 import { sessionEvent } from './lib/triggers/session-event';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const livesession = createPiece({
+export const livesession = createConnector({
   displayName: 'LiveSession',
   auth: livesessionAuth,
-  minimumSupportedRelease: '0.36.1',
   description:
     'LiveSession is the analytics platform that helps businesses scale up based on data.',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   logoUrl: 'https://cdn.activepieces.com/pieces/livesession.png',
   authors: ['sanket-a11y'],
   actions: [

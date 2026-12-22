@@ -15,7 +15,7 @@ export const markContactAddressAsShippingAction = createAction({
   description: 'Makes an address the shipping address of a Zoho Books contact.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Makes one of the contact addresses its shipping address. Address IDs come from List Contact Addresses, List All Contact Addresses or Add Contact Address.',
     idempotent: true,

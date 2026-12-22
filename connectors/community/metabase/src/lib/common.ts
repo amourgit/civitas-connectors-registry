@@ -6,7 +6,7 @@ import {
   QueryParams,
 } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   CustomAuthProps,
   StaticPropsValue,
 } from '@civitas/connector-sdk';
@@ -21,7 +21,7 @@ export async function queryMetabaseApi(
     body?: object;
     responseType?: 'arraybuffer' | 'json' | 'blob' | 'text';
   },
-  auth: AppConnectionValueForAuthProperty<typeof metabaseAuth>
+  auth: CredentialValueForAuthProperty<typeof metabaseAuth>
 ) {
   const request: HttpRequest = {
     method: params.method,

@@ -14,7 +14,7 @@ export const zohoDeskMergeContactsAction = createAction({
 	description: 'Merges other contacts into one contact.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Merges the listed contacts into the target contact, moving their tickets to it; the merged contacts are removed. This cannot be undone.',
 		idempotent: false,

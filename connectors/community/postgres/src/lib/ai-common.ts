@@ -1,5 +1,5 @@
 import { randomUUID } from 'crypto';
-import { AppConnectionValueForAuthProperty, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, Property } from '@civitas/connector-sdk';
 import { Client, QueryConfig, QueryResultRow } from 'pg';
 import format from 'pg-format';
 import { postgresAuth } from './auth';
@@ -313,7 +313,7 @@ export const postgresAiProps = {
     }),
 };
 
-type PostgresAuthValue = AppConnectionValueForAuthProperty<typeof postgresAuth>;
+type PostgresAuthValue = CredentialValueForAuthProperty<typeof postgresAuth>;
 
 type FilterOperator = (typeof FILTER_OPERATORS)[number];
 

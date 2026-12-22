@@ -32,7 +32,7 @@ export const googleDriveSearchFolder = createAction({
   displayName: 'Find File or Folder',
   description: 'Find files or folders by name, content or type.',
   audience: 'human',
-  aiMetadata: { description: 'Searches Google Drive for files or folders matching a name, full-text, or MIME-type query, optionally scoped to a parent folder and filtered to files or folders only. Use to resolve a file/folder ID from a human-readable name before acting on it. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Searches Google Drive for files or folders matching a name, full-text, or MIME-type query, optionally scoped to a parent folder and filtered to files or folders only. Use to resolve a file/folder ID from a human-readable name before acting on it. Read-only and idempotent.', idempotent: true },
   propertyGroups: [
     {
       key: 'search',

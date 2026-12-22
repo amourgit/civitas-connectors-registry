@@ -12,7 +12,7 @@ export const calcomCreateBooking = createAction({
   description: 'Book a Cal.com event type at a specific start time for one attendee.',
   audience: 'ai',
   outputSchema: bookingActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a standard (non-recurring, non-instant) booking for an event type at an exact start time. Use Get Available Slots first to find a valid start time. The booking status is ACCEPTED, or PENDING if the event type requires host confirmation (use Confirm Booking / Decline Booking to resolve it). Not idempotent: each call creates a new booking, so retries duplicate.',
     idempotent: false,

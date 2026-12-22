@@ -13,7 +13,7 @@ export const contactTagRemoved = createTrigger({
   classification: 'READ',
   displayName: 'Tag Removed from Contact',
   description: 'Fires when a tag is removed from a contact',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a tag is removed from a Systeme.io contact, once per removal, delivering the contact (with its remaining tags) and the removed tag. Fires for every tag unless the optional tag filter is set. Use to react to a contact leaving a tag-based segment.',
   },

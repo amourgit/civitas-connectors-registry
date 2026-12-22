@@ -14,7 +14,7 @@ export const listAllChannelsAction = createAction({
   description: 'Lists public and private channels across all teams.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a page of public and private channels across every team. Needs the manage_system permission; to list one team\'s channels use List Public Channels, or Search All Channels to filter by text.',
     idempotent: true,

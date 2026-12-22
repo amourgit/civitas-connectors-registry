@@ -15,7 +15,7 @@ export const ghostUpdateNewsletter = createAction({
   displayName: 'Update Newsletter',
   description: 'Update the name or settings of a newsletter.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edits a newsletter by ID; only the inputs you supply change, and Clear Fields blanks the description or sender name. It cannot archive the newsletter (use Archive Newsletter) or change the sender email, which Ghost must verify by email first.',
     idempotent: true,

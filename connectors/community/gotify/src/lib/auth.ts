@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { GotifyApiError, gotifyClient } from './common/client';
 
-export const gotifyAuth = PieceAuth.CustomAuth({
+export const gotifyAuth = ConnectorAuth.CustomAuth({
   description: `Connect your self-hosted Gotify server.
 
 1. Log in to your Gotify web UI.
@@ -15,12 +15,12 @@ export const gotifyAuth = PieceAuth.CustomAuth({
       placeholder: 'https://gotify.example.com',
       required: true,
     }),
-    app_token: PieceAuth.SecretText({
+    app_token: ConnectorAuth.SecretText({
       displayName: 'App Token',
       description: 'Token of a Gotify application. Used to send notifications.',
       required: true,
     }),
-    client_token: PieceAuth.SecretText({
+    client_token: ConnectorAuth.SecretText({
       displayName: 'Client Token',
       description: 'Needed by every action except sending and server health.',
       required: false,

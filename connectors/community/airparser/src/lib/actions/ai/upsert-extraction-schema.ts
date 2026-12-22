@@ -10,7 +10,7 @@ export const upsertExtractionSchemaAiAction = createAction({
 	displayName: 'Set Extraction Schema',
 	description: 'Replace the extraction schema of an inbox.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates or replaces the extraction schema of an Airparser inbox: the full list of fields to extract from future documents. Send every field you want to keep; fields left out are removed. Each field is {"type":"scalar|list|object|enum","data":{...}}, e.g. {"type":"scalar","data":{"name":"total","description":"Invoice total","type":"decimal","default_value":""}}. Use Get Inbox first to read the current schema. Idempotent: the same fields give the same schema.',
 		idempotent: true,

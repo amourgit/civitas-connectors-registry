@@ -12,7 +12,7 @@ export const listAccounts = createAction({
   displayName: 'List Accounts',
   description: 'List the social accounts connected to your organization',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every connected account, returning each id, platform, display name and profile, optionally only for some platforms (bluesky, twitter for X, linkedin, instagram, facebook, threads, pinterest, tiktok). Use to discover which accounts are available and to resolve the account id required by Publish or Schedule a Post, Reply to a Post or Get an Account. Optionally narrow to one profile. Idempotent, a read-only lookup.',
     idempotent: true,

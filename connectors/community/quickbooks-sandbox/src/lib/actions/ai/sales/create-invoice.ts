@@ -13,7 +13,7 @@ export const createInvoiceAiAction = createAction({
 	description: 'Creates a invoice.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an invoice for a customer, which they owe until a payment from Create Payment is applied to it. Needs the customer id (from List Customers) and at least one line; item ids come from List Items. Not idempotent: each call creates a new invoice.',
 		idempotent: false,

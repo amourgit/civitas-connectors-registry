@@ -13,7 +13,7 @@ export const zohoBookingsGetAvailableSlotsAction = createAction({
 	description: 'Get the free time slots for a service on a date.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Get the open time slots on one date for a service, for a staff member, resource or staff group (one is required). Use it before Book Appointment or Reschedule Appointment. Slot times use the time format set in the Zoho Bookings account.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const deleteRecordsAction = createAction({
   description: 'Permanently deletes every record that matches filters.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes every record of a table that matches all the filters, in one transaction, and returns the deleted records. Fails without deleting anything when more records match than Max Rows (default 100). Filters are required; use Delete Record for one id. There is no trash.',
     idempotent: false,
   },

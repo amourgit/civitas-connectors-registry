@@ -10,7 +10,7 @@ export const validateRegistrationFolder = createAction({
   displayName: 'Valider le dossier de formation',
   description: 'Valide le dossier de formation, avec sa durée et son intensité.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Transitions a training registration folder into the 'validated' state, optionally supplying total training duration and weekly intensity. Not idempotent: it advances the folder's lifecycle and should be called once. The duration field is mandatory for France Travail (Pôle Emploi) funded folders.",
     idempotent: false,

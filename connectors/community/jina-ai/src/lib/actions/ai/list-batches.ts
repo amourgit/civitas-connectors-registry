@@ -12,7 +12,7 @@ export const listBatchesAction = createAction({
   description: 'List batch embedding jobs.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'List recent batch embedding jobs with their ids and statuses; use it to find a batch id for Get Batch.',
     idempotent: true,

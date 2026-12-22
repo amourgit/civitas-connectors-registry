@@ -12,7 +12,7 @@ export const aiQualifyLeadAction = createAction({
   displayName: 'Qualify Lead',
   description: 'Qualifies a lead into an account, contact and opportunity.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Qualifies an open Dynamics 365 lead: closes it as Qualified and creates the chosen account, contact and opportunity, returning their IDs (accountId is null when the lead already had a parent account and none was created; with existingAccountId it is that account, set as the opportunity customer). Not idempotent: a qualified lead cannot be qualified again.',
     idempotent: false,

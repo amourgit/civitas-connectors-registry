@@ -12,7 +12,7 @@ export const githubListLanguagesAction = createAction({
   displayName: 'List Languages (Agent)',
   description: 'Returns the language byte-count map for a repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the languages detected in a repository (GET /repos/{owner}/{repo}/languages) as a map of language name to byte count. Read-only and idempotent.',
     idempotent: true,

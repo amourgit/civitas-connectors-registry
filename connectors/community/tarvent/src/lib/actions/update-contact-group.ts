@@ -11,7 +11,7 @@ export const updateContactGroup = createAction({
   displayName: 'Add/Remove Contact From Audience Group',
   description: 'Adds or removes a contact from an audience group.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one Tarvent contact to, or removes it from, one audience group (by audience ID, group ID and contact ID). Use to manage group membership for segmentation. Returns the contact ID, group ID and action. Not marked idempotent: Tarvent may reject adding a contact that is already in the group.',
     idempotent: false,

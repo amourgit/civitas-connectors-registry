@@ -6,7 +6,7 @@ import {
 import {
   TriggerStrategy,
   createTrigger,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { lettaAuth } from '../common/auth';
 import { lettaApi } from '../common/client';
@@ -18,7 +18,7 @@ import type {
 } from '../common/types';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof lettaAuth>,
+  CredentialValueForAuthProperty<typeof lettaAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -55,7 +55,7 @@ export const newAgent = createTrigger({
   classification: 'READ',
   displayName: 'New Agent',
   description: 'Triggers when a new agent is created',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new agent is created in the Letta project, emitting a summary of the newly created agent (ID, name, type, model, tags, timestamps, system prompt); secrets and environment variables are never included. Polls the agent list and detects agents whose creation timestamp is later than the last poll.',
   },
   type: TriggerStrategy.POLLING,

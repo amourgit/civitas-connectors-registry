@@ -11,7 +11,7 @@ export const deleteEvent = createAction({
   description: 'Remove an event\'s custom currency (Fathom\'s delete call). An event only registered here leaves List Events; a tracked event stays.',
   audience: 'both',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Call Fathom\'s delete-event endpoint for a site ID and exact event name. Fathom documents it as removing the custom currency set for the event, so the event goes back to the site\'s default currency. An event that exists only because Create Event registered it disappears from List Events; an event your site tracks keeps its name and its conversions. Fathom reports deleted: true even when the name does not exist or was already deleted, so the output only echoes what Fathom said. Repeating the call changes nothing further.',
     idempotent: true,

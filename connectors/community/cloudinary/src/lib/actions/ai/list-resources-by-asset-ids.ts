@@ -13,7 +13,7 @@ export const cloudinaryListResourcesByAssetIds = createAction({
   description: 'Fetches several assets at once by their immutable asset IDs.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches up to 100 assets in one call by their asset IDs (the immutable 32-character asset_id returned by upload, list and search). Use for a known set of IDs; for a single asset with full details use Get Resource by Asset ID.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const getChannel = createAction({
   displayName: 'Get a Channel',
   description: 'Get one Buffer channel with its posting schedule and service settings.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Buffer channel by Channel ID, adding what List Channels leaves out: the weekly posting schedule (queue slot times), posting goal, link shortening, allowed actions and service settings such as Pinterest boards (needed as metadata.pinterest.boardServiceId when pinning) or the Mastodon server. Read-only.',
     idempotent: true,

@@ -49,7 +49,7 @@ export const createTopicAction = createAction({
   displayName: 'Create Topic',
   description: 'Creates a standard or FIFO topic. Returns the existing topic if one with the same name and settings already exists.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates an SNS topic and returns its ARN. FIFO topics need a name ending in ".fifo" and keep strict ordering; content-based deduplication only applies to FIFO. Idempotent: creating a topic with an existing name and the same settings returns the existing ARN; different settings for an existing name fail.',
     idempotent: true,

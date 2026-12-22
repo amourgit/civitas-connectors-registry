@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { addEventAuth } from './lib/auth';
 import { addEventCreateEventAction } from './lib/actions/create-event';
 import { addEventUpdateEventAction } from './lib/actions/update-event';
@@ -14,14 +14,13 @@ import { addEventNewCalendarSubscriberTrigger } from './lib/triggers/new-calenda
 import { addEventNewRsvpAttendeeTrigger } from './lib/triggers/new-rsvp-attendee';
 import { addEventApi } from './lib/common/client';
 
-export const addEvent = createPiece({
+export const addEvent = createConnector({
   displayName: 'AddEvent',
   description:
     'Create and manage calendars, events, and RSVPs with AddEvent — the add-to-calendar service.',
   auth: addEventAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/add-event.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ['onyedikachi-david'],
   actions: [
     addEventCreateEventAction,

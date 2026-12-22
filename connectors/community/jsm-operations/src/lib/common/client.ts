@@ -1,5 +1,5 @@
 import { httpClient, HttpError, HttpMethod } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import {
     AccountAuthProps,
     AccountRoute,
@@ -56,8 +56,8 @@ export const REQUEST_TIMEOUT_MS = 15_000;
 export const POLL_TIMEOUT_MS = 4_000;
 export const POLL_DELAYS_MS = [500, 1_000, 2_000, 3_000, 4_000];
 
-function isKeyConnection<T extends { type: AppConnectionType }>(auth: T): auth is Extract<T, { type: AppConnectionType.BASIC_AUTH }> {
-    return auth.type === AppConnectionType.BASIC_AUTH;
+function isKeyConnection<T extends { type: CredentialType }>(auth: T): auth is Extract<T, { type: CredentialType.BASIC_AUTH }> {
+    return auth.type === CredentialType.BASIC_AUTH;
 }
 
 function keyProps({ username, password }: { username: string; password: string }): KeyAuthProps {
@@ -440,7 +440,7 @@ function describeError(error: unknown): string {
 
 async function validateAccount(props: AccountAuthProps): Promise<ValidationResult> {
     try {
-        const route = await routeFor({ type: AppConnectionType.CUSTOM_AUTH, props });
+        const route = await routeFor({ type: CredentialType.CUSTOM_AUTH, props });
         await send<unknown>({ route, method: HttpMethod.GET, path: '/alerts', queryParams: { size: '1' } });
         return { valid: true };
     } catch (error) {
@@ -451,7 +451,7 @@ async function validateAccount(props: AccountAuthProps): Promise<ValidationResul
 async function validateKey({ username, password }: { username: string; password: string }): Promise<ValidationResult> {
     let route: Route;
     try {
-        route = await routeFor({ type: AppConnectionType.BASIC_AUTH, username, password });
+        route = await routeFor({ type: CredentialType.BASIC_AUTH, username, password });
     } catch (error) {
         return { valid: false, error: describeError(error) };
     }

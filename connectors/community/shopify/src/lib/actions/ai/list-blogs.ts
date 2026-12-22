@@ -20,7 +20,7 @@ export const shopifyAiListBlogs = createAction({
   displayName: 'List Blogs',
   description: 'List or search the blogs of the online store.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the online store\'s blogs with title, handle, comment policy, article count and feed. Optionally filter with Shopify search syntax such as "title:News" or "handle:news". Paged: pass end_cursor back as the cursor while has_next_page is true. Use get_blog for the recent article tags of one blog. Needs the read_content access scope. Read-only.',
     idempotent: true,

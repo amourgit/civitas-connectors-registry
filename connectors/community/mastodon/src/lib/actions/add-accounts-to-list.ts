@@ -11,7 +11,7 @@ export const addAccountsToList = createAction({
   displayName: 'Add Accounts to List',
   description: 'Add accounts you follow to one of your lists.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one or more accounts to one of the connected account\'s lists. The connected account must already follow each of them (use Follow Account first), otherwise Mastodon rejects the call. Adding an account that is already in the list may be rejected, so check List Accounts in List before retrying.',
     idempotent: false,

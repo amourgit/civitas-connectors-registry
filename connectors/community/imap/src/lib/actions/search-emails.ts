@@ -24,7 +24,7 @@ export const searchEmails = createAction({
   displayName: 'Search Emails',
   description: 'Searches a folder and returns matching email summaries, newest first.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches one IMAP folder and returns envelope summaries (uid, subject, from, to, date, flags, size) newest first, without bodies. This is the source of message UIDs for every other IMAP email tool; pass the returned uid_validity along to detect stale UIDs. All filters are combined with AND; with no filters it lists the newest messages. Use get_email to read a full message. Read-only, safe to retry.',
     idempotent: true,

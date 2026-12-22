@@ -4,7 +4,7 @@ import {
     pollingHelper,
 } from '@civitas/connector-common';
 import {
-    AppConnectionValueForAuthProperty,
+    CredentialValueForAuthProperty,
     createTrigger,
     TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -13,7 +13,7 @@ import { microsoft365PeopleAuth } from '../common/auth';
 import { microsoft365PeopleCommon } from '../common/common';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof microsoft365PeopleAuth>,
+  CredentialValueForAuthProperty<typeof microsoft365PeopleAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -38,7 +38,7 @@ export const newOrUpdatedContact = createTrigger({
   displayName: 'New or Updated Contact',
   description:
     'Triggers when a contact is created or updated in Microsoft 365 People.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a contact in the authenticated user\'s Microsoft 365 People (Outlook) address book is created or modified. Polls periodically and emits each contact whose last-modified time is newer than the previous check, so both brand-new contacts and edits to existing ones surface through this single trigger.',
   },
   props: {},

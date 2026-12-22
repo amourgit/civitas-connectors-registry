@@ -11,7 +11,7 @@ export const outlookSendDraftAction = createAction({
 	displayName: 'Send Draft',
 	description: 'Sends an existing draft message.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a draft that already exists in the mailbox, identified by its message ID. Use this after Create Draft, Create Reply Draft, Create Reply-All Draft or Create Forward Draft. Not idempotent: the draft stops existing once sent, so a repeat call with the same ID fails.',
 		idempotent: false,

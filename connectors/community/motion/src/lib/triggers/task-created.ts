@@ -1,7 +1,7 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
 import { motionAuth } from '../auth';
@@ -17,7 +17,7 @@ import { BASE_URL, workspaceId } from '../common/props';
 import dayjs from 'dayjs';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof motionAuth>,
+  CredentialValueForAuthProperty<typeof motionAuth>,
   { workspaceId: string }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -68,7 +68,7 @@ export const taskCreated = createTrigger({
   classification: 'READ',
   displayName: 'Task Created',
   description: 'Triggers when a new task is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new task is created in the specified Motion workspace, emitting one event per newly created task. Polls the workspace tasks and deduplicates by creation time.',
   },
   type: TriggerStrategy.POLLING,

@@ -12,7 +12,7 @@ export const exportPresentation = createAction({
   description: 'Export a presentation as PPTX, PDF or PNG.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Exports an existing presentation to a downloadable file and returns its path. Get the presentation id from presentation_list_presentations. Consumes credits on every call, so it is not idempotent.',
     idempotent: false,

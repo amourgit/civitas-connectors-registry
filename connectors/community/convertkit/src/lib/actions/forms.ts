@@ -22,7 +22,7 @@ export const listForms = createAction({
   displayName: 'List Forms',
   description: 'Get every form in your account.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all forms and landing pages in the account with their IDs and names. Use it to find a form ID before adding subscribers to a form or listing form subscriptions. Takes no inputs; read-only and idempotent.',
     idempotent: true,
@@ -48,7 +48,7 @@ export const addSubscriberToForm = createAction({
   displayName: 'Add Subscriber To Form',
   description: 'Subscribe an email address to a form.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Subscribes an email address to a specific form, optionally setting first name, tags, and custom field values. This is the standard way to add a new subscriber in ConvertKit. Effectively idempotent — re-subscribing the same email to the same form upserts rather than creating a duplicate.',
     idempotent: true,
@@ -113,7 +113,7 @@ export const listFormSubscriptions = createAction({
   displayName: 'List Form Subscriptions',
   description: 'Get the subscribers of a form.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the subscriptions for one form by form ID, one entry per subscriber who signed up through it. Use it to audit who joined via a given form. Read-only and idempotent.',
     idempotent: true,

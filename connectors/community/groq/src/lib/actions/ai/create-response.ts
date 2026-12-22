@@ -13,7 +13,7 @@ export const createResponseAction = createAction({
   description: 'Generate a model response with the Responses API.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Generates a reply from a Groq model through the OpenAI-compatible Responses API (beta), from text input plus optional instructions, tools and a JSON schema for structured output. Responses are not stored, so there is no follow-up by ID: pass the context again each call. Prefer Create Chat Completion for message-list conversations; model IDs come from List Models.',
     idempotent: false,

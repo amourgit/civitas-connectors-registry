@@ -10,7 +10,7 @@ export const listTopTopicsAction = createAction({
   displayName: 'List Top Topics',
   description: 'Lists the most popular Discourse topics for a period.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the most popular Discourse topics for a period (daily, weekly, monthly, quarterly, yearly or all time), 30 per page starting at page 0. Use List Latest Topics for recency. Read-only.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const getRefundReceiptPdfAction = createAction({
 	description: 'Downloads a refund receipt as a PDF file.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Downloads one refund receipt as a PDF and returns it as a file reference. Get the id from List Refund Receipts.',
 		idempotent: true,

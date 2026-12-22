@@ -10,7 +10,7 @@ export const spamEmailDetectedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Spam Email Detected',
   description: 'Triggers when a new email is marked as SPAM by Greip',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when Greip marks an email address as spam/invalid, carrying the score and the reason it failed. Delivered via a Greip webhook (spam_email event) that must be configured manually in the Greip dashboard.',
   },
   auth: greipAuth,

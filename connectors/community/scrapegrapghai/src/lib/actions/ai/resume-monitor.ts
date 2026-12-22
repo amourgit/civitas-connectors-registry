@@ -13,7 +13,7 @@ export const resumeMonitorAction = createAction({
 	description: 'Resumes a paused monitor.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Puts a paused monitor back on its schedule immediately.',
 		idempotent: true,
 	},

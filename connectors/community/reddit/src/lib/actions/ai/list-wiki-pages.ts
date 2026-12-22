@@ -13,7 +13,7 @@ export const redditListWikiPages = createAction({
   description: 'Lists the wiki pages of a subreddit.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the names of a subreddit\'s wiki pages (e.g. "index", "faq"); read one with Get Wiki Page. Fails with 403 or 404 when the wiki is disabled or private. Needs the `wikiread` scope: older connections must reconnect.',
     idempotent: true,

@@ -9,7 +9,7 @@ export const clearWorksheetAction = createAction({
   classification: 'DESTRUCTIVE',
   description: 'Clear the values of a worksheet or a range in it.',
   audience: 'both',
-  aiMetadata: { description: 'Clear cell contents from a worksheet — either a specific A1-notation range (e.g. A2:B2) or, when no range is given, the entire used range. Removes values only (not formatting) and does not delete rows or shift cells. Idempotent — re-running over the same area has no further effect.', idempotent: true },
+  usageHints: { description: 'Clear cell contents from a worksheet — either a specific A1-notation range (e.g. A2:B2) or, when no range is given, the entire used range. Removes values only (not formatting) and does not delete rows or shift cells. Idempotent — re-running over the same area has no further effect.', idempotent: true },
   displayName: 'Clear Worksheet',
   propertyGroups: [
     {

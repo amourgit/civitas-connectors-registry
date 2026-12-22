@@ -14,7 +14,7 @@ export const microsoftTodoListTaskListsAction = createAction({
   description: 'List the task lists of the connected account, optionally filtered by name.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the connected user\'s Microsoft To Do task lists with their IDs, optionally filtered by name (contains, starts with or exact match). Use it to resolve a list ID from a name before working with tasks; the built-in "Tasks" list has wellknownListName "defaultList". Returns one page; pass nextPageToken back as Page Token for more.',
     idempotent: true,

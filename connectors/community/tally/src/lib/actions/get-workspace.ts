@@ -13,7 +13,7 @@ export const getWorkspaceAction = createAction({
 	description: 'Get a single workspace by id',
 	audience: 'ai',
 	outputSchema: getWorkspaceActionOutputSchema,
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetches one workspace by id with its members, pending invites, and folders. Use List Workspaces first to resolve a workspace id. Read-only, safe to retry.',
 		idempotent: true,

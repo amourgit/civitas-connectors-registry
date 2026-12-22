@@ -13,7 +13,7 @@ export const listSpacePropertiesAction = createAction({
 	description: 'Lists the content properties stored on a space.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the content properties (key/value JSON metadata) stored on a Confluence space, optionally filtered by key. Each result has the property ID and version that Update Space Property needs. Pass nextCursor back as Cursor for the next page.',
 		idempotent: true,

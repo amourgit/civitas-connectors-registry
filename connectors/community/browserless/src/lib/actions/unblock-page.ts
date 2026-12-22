@@ -17,7 +17,7 @@ export const unblockPage = createAction({
         { key: 'protection', display: 'section', label: 'Bot protection', icon: 'user', props: ['solveCaptchas', 'proxyInfo', 'proxy', 'proxyCountry'] },
     ],
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Opens a bot-protected URL in a stealth browser, solving CAPTCHAs when enabled, and returns the unblocked HTML (cut to Maximum Characters, default 100000), the session cookies and optionally a screenshot file. Use only when Get Page Content or Smart Scrape is blocked, because it is slower and costs more (residential proxy 6 units/MB, 10 units per solved CAPTCHA). Each call stores a new screenshot file.',
         idempotent: false,

@@ -13,7 +13,7 @@ export const addRecord = createAction({
   displayName: 'Add Record',
   description: 'Create a user, group, group member, organizational unit or role assignment',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one Google Workspace directory record (user, group, group member, organizational unit or role assignment) from the Fields of the chosen type and/or Extra Fields, a JSON body in the Admin SDK Directory API shape. Use to provision a new entry; to change an existing one use Update Record. Each call creates a new record, so a retry fails with a conflict or creates a duplicate.',
     idempotent: false,

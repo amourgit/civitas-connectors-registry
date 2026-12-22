@@ -13,7 +13,7 @@ export const mailjetDeleteContactDataAction = createAction({
 	description: 'Deletes the contact property values of one contact.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes the property values stored for one contact. The contact itself stays; to erase it use Delete Contact.',
 		idempotent: false,

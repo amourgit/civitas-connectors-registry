@@ -16,7 +16,7 @@ export const gristCreateRecordAction = createAction({
   displayName: 'Create Record',
   description: 'Adds a new record to a table.',
   audience: 'human',
-  aiMetadata: { description: 'Adds one new row to a Grist table, mapping the values you supply onto that table\'s columns. Use it to append data to a known document/table; requires the document and table identifiers. Not idempotent — each call inserts another record even with identical input.', idempotent: false },
+  usageHints: { description: 'Adds one new row to a Grist table, mapping the values you supply onto that table\'s columns. Use it to append data to a known document/table; requires the document and table identifiers. Not idempotent — each call inserts another record even with identical input.', idempotent: false },
   propertyGroups: [
     {
       key: 'location',

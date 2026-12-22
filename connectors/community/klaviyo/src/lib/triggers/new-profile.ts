@@ -19,7 +19,7 @@ export const newProfileTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Profile',
   description: 'Triggers when a new profile is created in Klaviyo.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new profile (contact) is created in the Klaviyo account, polling for profiles by their created timestamp. Each event represents one newly added profile across the whole account, regardless of list or segment membership.',
   },
   props: {},
@@ -55,7 +55,7 @@ export const newProfileTrigger = createTrigger({
     return await pollingHelper.test(polling, context);
   },
   async onEnable(context) {
-    if (!context.isRepublish) {
+    if (!context.isResubscribe) {
       await klaviyoApi.clearPollCursor(context.store);
     }
     await pollingHelper.onEnable(polling, context);

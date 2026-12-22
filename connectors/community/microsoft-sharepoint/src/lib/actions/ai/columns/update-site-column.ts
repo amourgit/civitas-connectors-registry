@@ -15,7 +15,7 @@ export const updateSiteColumnAction = createAction({
   description: 'Updates a column of a SharePoint site.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the name, description, flags or type settings of a column of a SharePoint site, sending only the fields given. Set Column Type to send Type Settings. List Site Columns returns the column IDs.',
     idempotent: true,

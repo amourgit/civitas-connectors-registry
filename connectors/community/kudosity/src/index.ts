@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { kudosityAuth } from './lib/common/auth';
 import { addUpdateContact } from './lib/actions/add-update-contact';
 import { deleteContact } from './lib/actions/delete-contact';
@@ -10,17 +10,16 @@ import { linkHit } from './lib/triggers/link-hit';
 import { smsReceived } from './lib/triggers/sms-received';
 import { smsSent } from './lib/triggers/sms-sent';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const kudosity = createPiece({
+export const kudosity = createConnector({
   displayName: 'Kudosity',
   auth: kudosityAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/kudosity.png',
   authors: ['sanket-a11y'],
   description:
     'Kudosity is a cloud-based SMS platform that enables businesses to send and receive text messages globally.',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   actions: [
     addUpdateContact,
     deleteContact,

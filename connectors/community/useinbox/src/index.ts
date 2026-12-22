@@ -1,6 +1,6 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { useinboxAuth } from './lib/common/auth';
 import { useinboxClient } from './lib/common/client';
 import { addContactToListAction } from './lib/actions/add-contact-to-list';
@@ -16,14 +16,13 @@ import { emailSpamReportedTrigger } from './lib/triggers/email-spam-reported';
 import { emailOpenedTrigger } from './lib/triggers/email-opened';
 import { emailClickedTrigger } from './lib/triggers/email-clicked';
 
-export const useinbox = createPiece({
+export const useinbox = createConnector({
   displayName: 'Inbox',
   description:
     'Email marketing and transactional email automation with INBOX (useinbox.com). Manage contacts, lists, campaigns, and react to delivery events.',
   auth: useinboxAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/useinbox.png',
-  categories: [PieceCategory.MARKETING, PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.MARKETING, ConnectorCategory.COMMUNICATION],
   authors: ['sanket-a11y'],
   actions: [
     addContactToListAction,

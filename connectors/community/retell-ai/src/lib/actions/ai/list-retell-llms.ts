@@ -13,7 +13,7 @@ export const listRetellLlmsAction = createAction({
   displayName: 'List Retell LLMs',
   description: 'Lists Retell LLM response engines.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Retell LLM response engines (prompt + model configs that agents use) with model, prompt and begin message. An agent links to one via llm_id. Pass pagination_key for the next page. Read-only.',
     idempotent: true,

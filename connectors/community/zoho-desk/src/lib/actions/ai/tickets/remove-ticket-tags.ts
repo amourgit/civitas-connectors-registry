@@ -15,7 +15,7 @@ export const zohoDeskRemoveTicketTagsAction = createAction({
 	description: 'Removes tags from a ticket.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Removes the named tags from one ticket; other tags stay.',
 		idempotent: true,
 	},

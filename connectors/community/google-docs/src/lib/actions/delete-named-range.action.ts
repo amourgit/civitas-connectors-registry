@@ -11,7 +11,7 @@ export const deleteNamedRange = createAction({
   displayName: 'Delete Named Range',
   description: 'Delete a named range from a Google Docs document by ID or name',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a named range from a Google Docs document. Provide either namedRangeId (targets one specific range — obtain from Read Document gdocs_get_document, cannot be guessed) or name (deletes all named ranges with that name). Re-deleting an already-gone range or name is a no-op, so this call is idempotent.',
     idempotent: true,

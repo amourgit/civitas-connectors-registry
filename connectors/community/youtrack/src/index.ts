@@ -1,6 +1,6 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { youtrackAuth } from './lib/auth';
 import { youtrackClient } from './lib/common/client';
@@ -51,12 +51,11 @@ import { updatedIssueTrigger } from './lib/triggers/updated-issue';
 
 export { youtrackAuth };
 
-export const youtrack = createPiece({
+export const youtrack = createConnector({
   displayName: 'YouTrack',
   description: 'JetBrains project management and issue tracking for agile teams.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/youtrack.png',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   auth: youtrackAuth,
   authors: ['cumonvip1', 'OdaiAhmed99'],
   actions: [

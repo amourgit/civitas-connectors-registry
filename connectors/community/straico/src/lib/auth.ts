@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { AuthenticationType, httpClient, HttpMethod } from '@civitas/connector-common';
 import { baseUrlv1 } from './common/common';
 
@@ -9,7 +9,7 @@ Follow these instructions to get your Straico API Key:
 2. Once on the website, locate "Connect with Straico API" and click on the copy API Key.
 `;
 
-export const straicoAuth = PieceAuth.SecretText({
+export const straicoAuth = ConnectorAuth.SecretText({
   description: markdownDescription,
   displayName: 'API Key',
   required: true,

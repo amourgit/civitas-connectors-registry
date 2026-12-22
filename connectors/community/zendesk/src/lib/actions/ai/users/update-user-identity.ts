@@ -13,7 +13,7 @@ export const zendeskUpdateUserIdentity = createAction({
   description: 'Change the value or verification of a user identity.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates one identity of a user: corrects its value (email or phone) or marks it verified. Omitted fields keep their values. Identity IDs come from List User Identities.',
     idempotent: true,

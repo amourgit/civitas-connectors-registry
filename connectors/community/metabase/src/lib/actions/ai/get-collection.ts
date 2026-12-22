@@ -13,7 +13,7 @@ export const getCollectionAction = createAction({
   description: 'Get a collection by ID, or the root collection.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one collection (name, location, permissions); leave Collection ID empty for the root collection ("Our analytics").',
     idempotent: true,

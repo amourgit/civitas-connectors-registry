@@ -11,7 +11,7 @@ export const createCandidate = createAction({
   displayName: 'Create Candidate',
   description: 'Adds a candidate to a job, or to the talent pool when no job is selected.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a Workable candidate in a job and stage picked from dropdowns, or in the talent pool when no job is picked. Sourced by default, so no email is sent. A second run with the same email on the same job fails with a duplicate error instead of creating a copy.',
     idempotent: false,

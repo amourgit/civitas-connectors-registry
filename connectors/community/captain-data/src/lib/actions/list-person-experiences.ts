@@ -13,7 +13,7 @@ export const listPersonExperiences = createAction({
   description:
     "Lists the experiences on a person's LinkedIn profile, by Person UID or LinkedIn profile URL. Returns up to 20 entries; Captain Data does not page this list, so longer histories are cut at 20. Costs 1 credit plus 1 credit per 20 results.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the experiences entries on one person's LinkedIn profile. Returns up to 20 entries; Captain Data does not page this list, so longer histories are cut at 20. Identify the person with exactly one of people_uid (uid from Find Person, Search People or Find Company Employees) or li_profile_url (some profiles resolve only by people_uid; if the URL is not found, use people_uid from Find Person or Search People). Costs 1 credit plus 1 per 20 results.",
     idempotent: true,

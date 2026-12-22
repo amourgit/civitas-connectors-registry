@@ -32,7 +32,7 @@ export const uploadAttachmentAction = createAction({
   displayName: 'Upload Attachment',
   description: 'Uploads one or more files as attachments to an existing issue.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Attach one or more files to an existing issue, given the issue ID plus a file name and file for each entry; the file can be a URL, a file from an earlier step, or a base64 data URL (data:<type>;base64,...). Use to add screenshots, logs, or documents to an issue. Not idempotent: each call appends new attachments.',
     idempotent: false,

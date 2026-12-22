@@ -14,7 +14,7 @@ export const getContactsByIdAction = createAction({
   description: 'Gets the full details of one or more contacts by profile id.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the full details of one or more Podio contacts (user or space) by profile id. Profile ids come from List Contacts, Get Space Contacts, or Get Organization Contacts.',
     idempotent: true,

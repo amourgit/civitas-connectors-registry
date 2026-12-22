@@ -11,7 +11,7 @@ export const getServerInfo = createAction({
   description: 'Returns the server version, edition and the connection\'s database, login and user.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the SQL Server version and edition (engine_edition 5 is Azure SQL Database), server name, collation, the connection database with its compatibility level, the login, database user and default schema, and the server time. Use first to learn which T-SQL features are available. Read-only.',
     idempotent: true,
   },

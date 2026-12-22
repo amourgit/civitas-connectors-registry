@@ -10,7 +10,7 @@ export const driveCreateComment = createAction({
   displayName: 'Create Comment',
   description: 'Add a new comment to a Drive file.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a new top-level comment to a file. Use to leave feedback or a note on a file (resolve the file ID via drive_search_files); to respond to an existing comment use drive_create_reply instead. Each call creates a new comment, so retries duplicate.',
     idempotent: false,

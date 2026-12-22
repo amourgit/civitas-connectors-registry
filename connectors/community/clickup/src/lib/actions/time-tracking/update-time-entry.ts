@@ -12,7 +12,7 @@ export const clickupUpdateTimeEntry = createAction({
   displayName: 'Update Time Entry',
   description: 'Update an existing time entry by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update fields on an existing tracked time entry (description, start, duration, billable flag) by its time entry ID. This sets the entry to the supplied values, so repeating with the same values leaves it unchanged (idempotent). Use Get Time Entry or List Time Entries first to obtain the entry ID.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const findUserAction = createAction({
 	displayName: 'Find User',
 	description: 'Finds Confluence users by name or account ID.',
 	audience: 'both',
-	aiMetadata: { description: 'Searches Confluence users by a keyword matched against full name or account ID (via CQL), returning matching user records plus a found flag and count. Use to resolve a person\'s name to a Confluence account ID (email search is not supported). Read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'Searches Confluence users by a keyword matched against full name or account ID (via CQL), returning matching user records plus a found flag and count. Use to resolve a person\'s name to a Confluence account ID (email search is not supported). Read-only and idempotent.', idempotent: true },
 	propertyGroups: [
 		{ key: 'search', display: 'section', label: 'Search', icon: 'user', props: ['keyword', 'limit'] },
 	],

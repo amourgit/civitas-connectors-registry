@@ -11,7 +11,7 @@ export const deleteCategoryAction = createAction({
   displayName: 'Delete Category',
   description: 'Permanently deletes a post category. This cannot be undone.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a WordPress category; categories have no trash. Posts in it keep their other categories, and posts left with none move to the default category. The site\'s default category (usually "Uncategorized") cannot be deleted and returns a 403. A repeat call fails because the category no longer exists.',
     idempotent: false,

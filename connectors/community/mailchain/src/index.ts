@@ -1,14 +1,13 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { mailchainCommon } from './lib/common/common';
 import { getAuthenticatedUser } from './lib/actions/get-authenticated-user';
 import { sendEmail } from './lib/actions/send-email';
 
-export const mailchain = createPiece({
+export const mailchain = createConnector({
   displayName: 'Mailchain',
   description:
     'Mailchain is a simple, secure, and decentralized communications protocol that enables blockchain-based email.',
   auth: mailchainCommon.auth,
-  minimumSupportedRelease: '0.20.0',
   categories: [],
   logoUrl:
     'https://cdn.activepieces.com/pieces/mailchain.png',

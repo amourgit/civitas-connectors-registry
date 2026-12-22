@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { extractaAiAuth } from './lib/common';
 import { extractaApi } from './lib/common/client';
@@ -13,12 +13,11 @@ import { getCredits } from './lib/actions/get-credits';
 import { newDocumentProcessed } from './lib/triggers/new-document-processed';
 import { extractionFailed } from './lib/triggers/extraction-failed';
 
-export const extractaAi = createPiece({
+export const extractaAi = createConnector({
   displayName: 'Extracta.ai',
   description: 'An AI document extraction & content analysis platform that transforms unstructured files (PDFs, images, URLs, etc.) into structured data.',
   auth: extractaAiAuth,
-  minimumSupportedRelease: '0.86.4',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   logoUrl: 'https://cdn.activepieces.com/pieces/extracta-ai.png',
   authors: ['fortunamide', 'onyedikachi-david', 'OdaiAhmed99'],
   actions: [

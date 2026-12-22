@@ -12,7 +12,7 @@ export const getTableDataAction = createAction({
   description: 'Get rows from a table.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns rows and columns from a table without writing a query. Metabase caps the rows returned; use Run Query with a LIMIT for precise control.',
     idempotent: true,

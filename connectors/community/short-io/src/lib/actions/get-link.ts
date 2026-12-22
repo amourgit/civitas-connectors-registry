@@ -11,7 +11,7 @@ export const getLinkAction = createAction({
   description: 'Get a short link and its settings by link ID.',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one short link (short URL, original URL, path, title, tags, expiry, folder) by its link ID. Returns found=false when no link has that ID. The link password is never returned. Read-only.',
     idempotent: true,

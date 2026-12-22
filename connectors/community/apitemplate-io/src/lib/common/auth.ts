@@ -1,9 +1,9 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { makeRequest, ApitemplateAuthConfig } from './client';
 import { regionDropdown } from './props';
 import { HttpMethod } from '@civitas/connector-common';
 
-export const ApitemplateAuth = PieceAuth.CustomAuth({
+export const ApitemplateAuth = ConnectorAuth.CustomAuth({
   description: `
 To obtain your API key:
 1. Go to https://app.apitemplate.io/.

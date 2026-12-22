@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { ActiveCampaignApiError, ActiveCampaignClient } from './common/client';
 
 const authGuide = `
@@ -24,7 +24,7 @@ async function validateConnection({ apiUrl, apiKey }: { apiUrl: string; apiKey: 
 	}
 }
 
-export const activeCampaignAuth = PieceAuth.CustomAuth({
+export const activeCampaignAuth = ConnectorAuth.CustomAuth({
 	required: true,
 	description: authGuide,
 	props: {
@@ -34,7 +34,7 @@ export const activeCampaignAuth = PieceAuth.CustomAuth({
 			placeholder: 'https://youraccount.api-us1.com',
 			required: true,
 		}),
-		apiKey: PieceAuth.SecretText({
+		apiKey: ConnectorAuth.SecretText({
 			displayName: 'API Key',
 			description: 'Shown next to the API URL in Settings > Developer.',
 			required: true,

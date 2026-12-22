@@ -12,7 +12,7 @@ export const pineconeListModelsAction = createAction({
 	description: 'Lists the hosted embedding and reranking models.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the Pinecone-hosted models with their type (embed or rerank), vector type, dimensions and limits. Use a model name with Generate Embeddings, Rerank Documents or Create Index for Embedding Model.',
 		idempotent: true,

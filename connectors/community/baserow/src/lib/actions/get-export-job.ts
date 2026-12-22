@@ -11,7 +11,7 @@ export const getExportJobAction = createAction({
   displayName: 'Get Export Job',
   description: 'Gets the state and download URL of an export job.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the state (pending, exporting, finished, failed, cancelled), progress and — once finished — the download URL of a Baserow export job started by Export Table. Call again later while the state is pending or exporting; it does not wait. Requires an Email & Password connection. Read-only and idempotent.',
     idempotent: true,

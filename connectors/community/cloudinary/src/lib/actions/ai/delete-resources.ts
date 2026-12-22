@@ -13,7 +13,7 @@ export const cloudinaryDeleteResources = createAction({
   description: 'Permanently deletes assets by public IDs or by public ID prefix.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes up to 100 assets of one resource type and delivery type, given either a list of public IDs or a public ID prefix (not both). Irreversible unless backups are enabled. Returns a deleted map of public_id to "deleted" or "not_found", and partial=true when more remain for a prefix (call again). To delete by tag use Delete Resources by Tag.',
     idempotent: false,

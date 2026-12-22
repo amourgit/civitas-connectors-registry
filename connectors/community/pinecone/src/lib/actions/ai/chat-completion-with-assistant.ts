@@ -13,7 +13,7 @@ export const pineconeChatCompletionWithAssistantAction = createAction({
 	description: 'Asks an assistant a question and gets an OpenAI-style chat completion.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Same as Chat with Assistant but returns an OpenAI-compatible chat completion (choices, usage) without citations. Use it when the next step expects OpenAI's format.",
 		idempotent: false,

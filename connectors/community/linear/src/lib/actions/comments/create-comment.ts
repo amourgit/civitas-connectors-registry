@@ -12,7 +12,7 @@ export const linearCreateComment = createAction({
   displayName: 'Create Comment',
   description: 'Post a comment on an issue.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Posts a new comment on a Linear issue identified by its issue ID. Use to add a note, reply, or status update to an existing issue. Requires the issue ID and comment body; not idempotent, each call appends a new comment.',
     idempotent: false,
   },

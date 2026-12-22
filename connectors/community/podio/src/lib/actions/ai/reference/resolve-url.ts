@@ -13,7 +13,7 @@ export const resolveUrlAction = createAction({
   description: 'Finds the Podio object (item, task, app, space, file, status or user) behind a Podio URL.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Turns a Podio web URL into the object it points at, with its type and id, so a link a user pasted can be passed to other actions. Supports item, task, file and status permalinks, app, space, user profile and app market URLs; fails with not found or access denied otherwise.',
     idempotent: true,

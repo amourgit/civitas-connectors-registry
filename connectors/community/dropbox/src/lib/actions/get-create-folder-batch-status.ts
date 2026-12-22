@@ -10,7 +10,7 @@ export const dropboxGetCreateFolderBatchStatus = createAction({
   displayName: 'Get Create Folder Batch Status',
   description: 'Check the status of a create folder batch job',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the status of a folder batch started by Start Create Folder Batch, returning in_progress, complete with one result per folder, or failed. Check each entry as well as the overall status, since individual folders can fail inside a complete job. Call once per check rather than looping. Read-only.',
     idempotent: true,

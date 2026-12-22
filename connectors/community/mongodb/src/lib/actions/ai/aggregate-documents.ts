@@ -15,7 +15,7 @@ export const aggregateDocumentsAiAction = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: aggregateDocumentsOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Runs an aggregation pipeline (an array of stages such as $match, $group, $sort, $lookup) over a collection and returns the resulting documents. Use it for grouping, joins, computed fields or totals; use Find Documents for a plain filtered read. Stages $out and $merge write to another collection, so leave them out unless asked.',
     idempotent: false,
   },

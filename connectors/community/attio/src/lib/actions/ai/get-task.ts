@@ -12,7 +12,7 @@ export const attioGetTaskAction = createAction({
 	description: 'Gets a task by its ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one task by ID, with its content, deadline, assignees and linked records.',
 		idempotent: true,
 	},

@@ -11,7 +11,7 @@ export const unfavouriteStatus = createAction({
   displayName: 'Unfavourite Status',
   description: 'Remove a status from your favourites.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the connected account\'s favourite from a status. Safe to retry; unfavouriting a status that is not favourited changes nothing. Returns the updated status.',
     idempotent: true,

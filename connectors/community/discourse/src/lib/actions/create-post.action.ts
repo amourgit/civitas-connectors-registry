@@ -10,7 +10,7 @@ export const createPost = createAction({
   classification: 'WRITE',
   description: 'Reply to an existing topic.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Add a reply post to an existing Discourse topic picked from a dropdown of recently active topics. Agents should use Reply to Topic, which takes the topic ID as text. Each call creates a new post, so retries duplicate.',
     idempotent: false,

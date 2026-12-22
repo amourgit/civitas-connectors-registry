@@ -11,7 +11,7 @@ export const deleteSpaceVariable = createAction({
   displayName: 'Delete Space Variable',
   description: 'Delete an environment variable from a Hugging Face Space.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Permanently deletes a public environment variable from a Space; code that reads it will stop working. Deleting a variable restarts the Space. Only delete variables the user asked to remove. Do not blindly retry: the key is already gone after a success. Requires a write-role token.",
     idempotent: false,

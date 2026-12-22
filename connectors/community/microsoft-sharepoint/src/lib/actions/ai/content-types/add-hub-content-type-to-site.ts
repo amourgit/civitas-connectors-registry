@@ -15,7 +15,7 @@ export const addHubContentTypeToSiteAction = createAction({
   description: 'Adds or syncs a Content Type Hub content type to a SharePoint site.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds or syncs a content type published in the Content Type Hub to a site. It may finish at once (status completed, with the content type) or run in the background for up to 70 minutes (status inProgress): then poll Get Site Operation with the returned operationId. List Compatible Hub Content Types returns the content type IDs.',
     idempotent: false,

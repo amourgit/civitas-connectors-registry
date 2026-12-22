@@ -16,7 +16,7 @@ export const shopifyAiSendDraftOrderInvoice = createAction({
   displayName: 'Send Draft Order Invoice',
   description: 'Email the checkout invoice of a draft order to the customer.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends an email with the draft order invoice and its checkout link so the customer can pay; the draft status becomes invoice sent. Goes to the draft email unless a recipient is given. Each call sends another email, so do not repeat it.',
     idempotent: false,

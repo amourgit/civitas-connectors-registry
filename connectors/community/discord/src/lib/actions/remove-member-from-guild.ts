@@ -14,7 +14,7 @@ export const discordRemoveMemberFromGuild = createAction({
   classification: 'DESTRUCTIVE',
   description: 'Kick a member; they can rejoin with an invite.',
   audience: 'both',
-  aiMetadata: { description: 'Kicks a member from a guild, identified by guild ID and user ID; the user may rejoin later via an invite. Use to remove someone without a permanent ban. Requires the bot to have Kick Members permission; idempotent, since removing an absent member yields the same end state.', idempotent: true },
+  usageHints: { description: 'Kicks a member from a guild, identified by guild ID and user ID; the user may rejoin later via an invite. Use to remove someone without a permanent ban. Requires the bot to have Kick Members permission; idempotent, since removing an absent member yields the same end state.', idempotent: true },
   outputSchema: discordSuccessActionOutputSchema,
   displayName: 'Remove Member from Server',
   propertyGroups: [

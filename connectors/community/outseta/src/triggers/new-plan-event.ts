@@ -9,7 +9,7 @@ export const newPlanEventTrigger = createTrigger({
   displayName: 'New Plan Event',
   description: 'Triggers when a billing plan is created or updated in the Outseta catalog.',
   type: TriggerStrategy.WEBHOOK,
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a billing plan is created or updated in the Outseta catalog (admin configuration), not when a customer\'s subscription changes. Each webhook delivers one Plan object.',
   },

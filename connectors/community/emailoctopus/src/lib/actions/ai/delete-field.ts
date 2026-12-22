@@ -13,7 +13,7 @@ export const deleteFieldAction = createAction({
 	description: 'Deletes a custom field from a list.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Permanently deletes a custom field from an EmailOctopus list, along with every contact's value for it. Cannot be undone.",
 		idempotent: false,

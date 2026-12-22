@@ -14,7 +14,7 @@ export const getAppCalendarAction = createAction({
   description: 'Lists the calendar events (dated items and tasks) of an app.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the calendar entries of one Podio app: its items that have a date field and, unless turned off, tasks related to the app. Use Filter App Calendar to keep only items matching a view or filters. The app id comes from Get App or List Apps in Space.',
     idempotent: true,

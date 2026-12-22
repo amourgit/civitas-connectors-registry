@@ -12,7 +12,7 @@ export const reprocessDocument = createAction({
 	displayName: 'Reprocess Document',
 	description: 'Run text extraction and indexing again for a library document (Beta).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Queues a library document (Beta) to be processed again, re-extracting and re-indexing its text, for example after a processing error. It returns once queued; poll Get Document Status for the result. Not idempotent: each call starts a new processing run.',
 		idempotent: false,

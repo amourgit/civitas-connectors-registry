@@ -11,7 +11,7 @@ export const listAudiences = createAction({
   displayName: 'List Audiences',
   description: 'List the audiences (lists) in your Mailchimp account with their member counts.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the audiences (lists) in the Mailchimp account, one page at a time, with ID, name and member counts. Use it to find the list_id that every member, segment and campaign action needs. Check has_more and raise offset to read the next page. Read-only.',
     idempotent: true,
   },

@@ -14,7 +14,7 @@ export const outlookCalendarGetSupportedTimeZonesAction = createAction({
   description: "Lists the time zones supported by the user's mailbox server.",
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the time zones the signed-in user's mailbox supports, each with its alias and display name. Use an alias as the time zone of event and schedule actions; pick the standard to get Windows names or IANA names.",
     idempotent: true,

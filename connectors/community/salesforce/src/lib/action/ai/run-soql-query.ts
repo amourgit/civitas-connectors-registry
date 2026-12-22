@@ -12,7 +12,7 @@ export const runSoqlQuery = createAction({
 	displayName: 'Run SOQL Query',
 	description: 'Run a SOQL query and return the matching records.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs a SOQL query (e.g. SELECT Id, Name FROM Account WHERE Industry = \'Technology\' LIMIT 50) and returns the matching records, excluding deleted and archived ones. Use it for filtered, sorted, related or aggregate reads; to include the Recycle Bin use Run SOQL Query All, for keyword search across objects use Search Records (SOSL), and for setup metadata use Run Tooling Query. Always add a LIMIT; if next_records_url is not null, fetch more with Get Next Query Page. Read-only; safe to retry.',
 		idempotent: true,

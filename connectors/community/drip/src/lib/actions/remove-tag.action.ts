@@ -12,7 +12,7 @@ export const removeTagAction = createAction({
   description: 'Removes a tag from a subscriber.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a tag from a Drip subscriber identified by email or subscriber ID and reports whether the tag had been applied; fails if there is no such subscriber. Removing a tag the subscriber does not have changes nothing, so it is idempotent.',
     idempotent: true,

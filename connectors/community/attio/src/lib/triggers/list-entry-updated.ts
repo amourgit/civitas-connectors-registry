@@ -15,7 +15,7 @@ export const listEntryUpdatedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'List Entry Updated',
 	description: 'Triggers when an entry in the chosen list is updated.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when an existing entry in the selected Attio list is updated (e.g. its list-specific attribute values change). Represents a change to a record\'s entry within a list; scoped to one list chosen per trigger.',
 	},
 	auth: attioAuth,

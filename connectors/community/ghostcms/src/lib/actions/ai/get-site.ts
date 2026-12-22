@@ -12,7 +12,7 @@ export const ghostGetSite = createAction({
   displayName: 'Get Site',
   description: 'Get the site title, URL and Ghost version.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns basic site information: title, description, public URL, logo, icon, accent color and Ghost version. Use it to confirm which publication the connection points at.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const cloudinaryListResources = createAction({
   description: 'Lists assets of one resource type and delivery type, optionally filtered by public ID prefix.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists assets of one resource type (image, video or raw) and delivery type, newest first, optionally narrowed by a public ID prefix or start date. Use for browsing; prefer Search Assets for filtering by tags, format, size or other attributes. Pages with next_cursor (max 500 per page).',
     idempotent: true,

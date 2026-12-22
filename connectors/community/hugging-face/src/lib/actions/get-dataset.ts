@@ -13,7 +13,7 @@ export const getDataset = createAction({
   displayName: 'Get Dataset',
   description: 'Get the Hub metadata of one dataset repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the Hub repository metadata of one dataset: card data, tags, file list (siblings), gating, downloads and likes, optionally at a specific revision. Use it after Search Datasets to inspect a dataset repository; its README or other text files can then be read with Read Repo File. Read-only and safe to retry.",
     idempotent: true,

@@ -11,7 +11,7 @@ export const updateManualSegmentAction = createAction({
   description: 'Add users to a manual segment. The segment must be started (Running) in Dittofeed for membership to apply. Needs an Admin API Key.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: { description: 'Adds one or more user ids to a Dittofeed manual segment, keeping the users already in it. Only works on segments created as Manual; use list_segments to find one. Adding users can start journeys that use the segment as an entry. Adding the same users again leaves the same membership, so it is idempotent. Up to 1000 user ids per call. Requires the Admin API Key on the connection.', idempotent: true },
+  usageHints: { description: 'Adds one or more user ids to a Dittofeed manual segment, keeping the users already in it. Only works on segments created as Manual; use list_segments to find one. Adding users can start journeys that use the segment as an entry. Adding the same users again leaves the same membership, so it is idempotent. Up to 1000 user ids per call. Requires the Admin API Key on the connection.', idempotent: true },
   props: {
     segmentId: dittofeedProps.manualSegmentId({ description: 'The manual segment to add users to. Only Manual segments are listed.' }),
     userIds: Property.Array({

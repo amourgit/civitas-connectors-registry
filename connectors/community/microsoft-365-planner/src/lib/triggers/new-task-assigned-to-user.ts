@@ -4,7 +4,7 @@ import {
     pollingHelper,
 } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
     createTrigger,
     StaticPropsValue,
     TriggerStrategy,
@@ -20,7 +20,7 @@ const props = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof microsoft365PlannerAuth>,
+  CredentialValueForAuthProperty<typeof microsoft365PlannerAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -56,7 +56,7 @@ export const newTaskAssignedToUserTrigger = createTrigger({
   displayName: 'New Task Assigned to User',
   description:
     'Triggers when a Task is assigned to the authenticated user in Microsoft 365 Planner.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a task within a specified Planner plan is assigned to the authenticated (connected) user. Polls periodically and emits each new task in that plan where the current user is among the assignees.',
   },
   props,

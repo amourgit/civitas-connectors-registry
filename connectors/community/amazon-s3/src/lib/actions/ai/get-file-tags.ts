@@ -13,7 +13,7 @@ export const amazonS3GetFileTags = createAction({
 	description: 'Gets the tags on a file.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets the key-value tags on a file in the connected S3 bucket (at most 10 per file); a file with no tags returns an empty list. Read these before Set File Tags when adding a tag, since setting replaces the whole set.',
 		idempotent: true,

@@ -8,7 +8,7 @@ export const conversationRated = createTrigger({
 	classification: 'READ',
 	displayName: 'Conversation Rated',
 	description: 'Triggers when a conversation is rated.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a customer submits a rating for a conversation in Intercom, such as a CSAT score and optional remark left after the conversation. Outputs the conversation object including its conversation_rating details.',
 	},
 	props: {},

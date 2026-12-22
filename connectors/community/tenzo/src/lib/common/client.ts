@@ -5,24 +5,22 @@ import {
   HttpRequest,
   QueryParams,
 } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 const BASE_URL = 'https://api.gotenzo.com/v1.0';
 
 export type TenzoAuth =
   | {
       type:
-        | AppConnectionType.OAUTH2
-        | AppConnectionType.CLOUD_OAUTH2
-        | AppConnectionType.PLATFORM_OAUTH2;
+        | CredentialType.OAUTH2;
       access_token: string;
     }
   | {
-      type: AppConnectionType.SECRET_TEXT;
+      type: CredentialType.SECRET_TEXT;
       secret_text: string;
     }
   | {
-      type: AppConnectionType.CUSTOM_AUTH;
+      type: CredentialType.CUSTOM_AUTH;
       props: {
         appId: string;
         apiSecret: string;
@@ -38,13 +36,13 @@ export type TenzoApiCallParams = {
 };
 
 function getHeadersFromAuth(auth: TenzoAuth): Record<string, string> {
-  if (auth.type === AppConnectionType.SECRET_TEXT) {
+  if (auth.type === CredentialType.SECRET_TEXT) {
     return {
       Authorization: `Token ${auth.secret_text}`,
     };
   }
 
-  if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+  if (auth.type === CredentialType.CUSTOM_AUTH) {
     return {
       'X-APP-ID': auth.props.appId,
       'X-API-SECRET': auth.props.apiSecret,
@@ -56,15 +54,13 @@ function getHeadersFromAuth(auth: TenzoAuth): Record<string, string> {
 
 function getAuthentication(auth: TenzoAuth) {
   switch (auth.type) {
-    case AppConnectionType.OAUTH2:
-    case AppConnectionType.CLOUD_OAUTH2:
-    case AppConnectionType.PLATFORM_OAUTH2:
+    case CredentialType.OAUTH2:
       return {
         type: AuthenticationType.BEARER_TOKEN,
         token: auth.access_token,
       } as const;
-    case AppConnectionType.SECRET_TEXT:
-    case AppConnectionType.CUSTOM_AUTH:
+    case CredentialType.SECRET_TEXT:
+    case CredentialType.CUSTOM_AUTH:
       return undefined;
   }
 }

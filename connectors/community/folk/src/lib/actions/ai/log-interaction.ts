@@ -20,7 +20,7 @@ export const logInteraction = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: folkOutputSchemas.interaction,
-  aiMetadata: {
+  usageHints: {
     description:
       'Logs a past interaction (call, meeting, message, coffee, lunch, event, drink, or a channel such as linkedin, whatsapp, slack) on a Folk person (per_...) or company (com_...), with a title, content and date-time; it updates their last-interaction stats. Folk marks this API as beta. Each call adds an entry; pass an Idempotency Key so a retry returns the first one.',
     idempotent: false,

@@ -17,7 +17,7 @@ export const queryDatastoretAction = createAction({
   auth: chaindeskAuth,
   description: 'Asks question to your Datastore.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs a semantic search against a specific Chaindesk (Askli) datastore and returns the matching chunks, each with its text, relevance score, source and datasource ID/name. Use to retrieve knowledge-base content for a question without invoking an agent. Read-only and idempotent.',
     idempotent: true,

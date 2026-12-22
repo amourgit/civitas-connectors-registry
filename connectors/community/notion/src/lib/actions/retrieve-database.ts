@@ -16,7 +16,7 @@ export const retrieveDatabase = createAction({
   displayName: 'Retrieve Database Structure',
   description: "Get a database's properties, field types and options.",
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves a Notion database schema: its properties, field types, and select/status/relation options. Use when an agent needs to discover what fields exist and their valid values before creating, updating, or filtering items in that database; requires the database_id. Idempotent read-only lookup.',
     idempotent: true,

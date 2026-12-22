@@ -11,7 +11,7 @@ export const getIssueAction = createAction({
   description: 'Gets one issue of a project by its IID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one GitLab issue (title, description, state, labels, assignees, milestone, dates, web URL) by project ID/path and issue IID. Use when the issue number is known; use List Issues to find it by text or filters.',
     idempotent: true,

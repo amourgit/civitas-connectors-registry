@@ -1,8 +1,8 @@
 import * as http from 'http';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
-    AppConnectionType,
-    AppConnectionValueForAuthProperty,
+    CredentialType,
+    CredentialValueForAuthProperty,
     createMockActionContext,
     createMockPollingTriggerContext,
 } from '@civitas/connector-sdk';
@@ -57,8 +57,8 @@ async function countRunsForDoubleEntry({ newestFirst }: { newestFirst: boolean }
         throw new Error('new_case trigger not found');
     }
     const store = memoryStore();
-    const auth: AppConnectionValueForAuthProperty<typeof salesforceAuth> = {
-        type: AppConnectionType.OAUTH2,
+    const auth: CredentialValueForAuthProperty<typeof salesforceAuth> = {
+        type: CredentialType.OAUTH2,
         access_token: 'token',
         refresh_token: 'refresh',
         client_id: 'client',

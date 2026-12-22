@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpError, HttpMethod } from '@civitas/connector-common';
 import { addEventApi } from './common/client';
 
@@ -12,7 +12,7 @@ const markdownDescription = `
 Note: API access requires a paid AddEvent plan — the free Hobby plan does not support the API.
 `;
 
-export const addEventAuth = PieceAuth.SecretText({
+export const addEventAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: markdownDescription,
   required: true,

@@ -13,7 +13,7 @@ export const getBulkIngestJob = createAction({
 	displayName: 'Get Bulk Ingest Job',
 	description: 'Get the status and counters of a Bulk API 2.0 ingest job.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the state and processed/failed record counts of a Bulk API 2.0 ingest job started by Run Bulk Ingest Job. Poll it until the state is JobComplete, Failed or Aborted, then call Get Bulk Ingest Results. For query jobs use Get Bulk Query Job. Read-only; safe to retry.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const publishSiteAction = createAction({
 	description: 'Publishes a site, or one page of it, to its webflow.io subdomain and custom domains.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Publishes the current version of a site live, to its webflow.io subdomain and/or the custom domains given (ids from List Custom Domains). Set Page ID to publish one page only. At least one target is required. Webflow allows one publish per minute per site.',
 		idempotent: true,

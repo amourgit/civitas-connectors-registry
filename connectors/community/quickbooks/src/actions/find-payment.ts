@@ -53,7 +53,7 @@ export const findPaymentAction = createAction({
 	displayName: 'Find Payment',
 	description: 'Lists up to 100 payments recorded for a customer.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'List all QuickBooks payments belonging to a given customer, identified by the customer Id (not name). Use to retrieve a customer\'s payment history or to check whether they have any payments on record. Read-only and idempotent.',
 		idempotent: true,
 	},

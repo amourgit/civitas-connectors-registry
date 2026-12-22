@@ -12,7 +12,7 @@ export const runAgentTests = createAction({
   description: 'Run tests against an agent',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Starts a run of the given tests against an agent and returns a test invocation. Poll Get Test Invocation until the runs finish. Not idempotent: each call starts a new run.',
     idempotent: false,
   },

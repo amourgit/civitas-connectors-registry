@@ -12,7 +12,7 @@ export const xeroListTaxRates = createAction({
   displayName: 'List Tax Rates',
   description: 'Lists the tax rates of the organisation and the TaxType codes to use on line items.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the organisation\'s tax rates with the TaxType code to put on invoice, bill and transaction lines, the effective rate and which account types each applies to. Use it before creating documents with tax. Read-only and idempotent.',
     idempotent: true,

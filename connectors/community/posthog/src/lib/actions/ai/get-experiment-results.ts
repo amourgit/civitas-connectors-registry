@@ -64,7 +64,7 @@ export const getExperimentResults = createAction({
   displayName: 'Get Experiment Results',
   description: 'Get the current results of an experiment for its primary metrics.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Computes current results of one PostHog experiment (numeric id from List Experiments) for its first 5 primary metrics. Per metric: control and each test variant with exposures (samples), metric sum, chanceToWin (Bayesian) or pValue (frequentist), significant, interval and validationFailures (e.g. not-enough-exposures). A metric that fails to compute returns error instead of failing the action. Draft experiments return zero exposures. Read-only but runs a query per metric, so it can take several seconds.',
     idempotent: true,
   },

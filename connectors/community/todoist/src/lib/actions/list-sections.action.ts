@@ -11,7 +11,7 @@ export const todoistListSectionsAction = createAction({
   displayName: 'List Sections',
   description: 'List Todoist sections, optionally filtered to one project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Todoist sections with id, name and project_id, optionally restricted to a single project via project_id (all sections across all projects if left blank). Use to resolve a section name to its ID before a section-scoped operation; to match by a name fragment use Search Sections, for archived ones use List Archived Sections. Read-only and idempotent.',
     idempotent: true,

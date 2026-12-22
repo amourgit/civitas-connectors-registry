@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { chatGemini } from './lib/actions/chat-gemini.action';
 import { countTokensAction } from './lib/actions/count-tokens.action';
 import { createVideoAction } from './lib/actions/create-video.action';
@@ -13,13 +13,12 @@ import { textToSpeechAction } from './lib/actions/text-to-speech.action';
 import { generateContentWithFileSearchAction } from './lib/actions/generate-content-with-file-search';
 import { googleGeminiAuth } from './lib/auth';
 
-export const googleGemini = createPiece({
+export const googleGemini = createConnector({
   displayName: 'Google Gemini',
   auth: googleGeminiAuth,
   description: 'Generate text, images, video and speech with Google Gemini.',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/google-gemini.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ["pfernandez98","kishanprmr","MoShizzle","AbdulTheActivePiecer","abuaboud"],
   actions: [
     generateContentAction,

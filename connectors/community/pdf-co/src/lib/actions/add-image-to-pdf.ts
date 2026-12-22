@@ -12,7 +12,7 @@ export const addImageToPdf = createAction({
 	displayName: 'Add Image to PDF',
 	description: 'Add an image to a PDF at a set position.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Overlays an image (referenced by URL) onto a source PDF (referenced by URL) at the given x/y coordinates, optionally on specific pages (first page is 0). Agents should use Edit PDF (AI), which adds several images, texts and form values in one call. Each call produces a new output PDF file and consumes credits, so it is not idempotent.',
 		idempotent: false,

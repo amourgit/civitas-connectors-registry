@@ -13,7 +13,7 @@ export const deleteSpacePropertyAction = createAction({
 	description: 'Deletes a content property from a space.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a content property from a Confluence space. Get the property ID from List Space Properties. Not idempotent: deleting again returns an error.',
 		idempotent: false,

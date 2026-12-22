@@ -10,7 +10,7 @@ export const clickupCreateChecklist = createAction({
   classification: 'WRITE',
   description: 'Create a new checklist on a ClickUp task',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new checklist on a ClickUp task. The response contains the new checklist ID, which you then pass to Create Checklist Item to add items. Each call creates a separate checklist, so it is not idempotent.',
     idempotent: false,

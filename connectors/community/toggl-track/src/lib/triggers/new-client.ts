@@ -19,7 +19,7 @@ export const newClient = createTrigger({
   classification: 'READ',
   displayName: 'New Client',
   description: 'Fires when a new client is created in a workspace.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a client is created in the workspace, delivering the client. Needs a webhook created manually in Toggl. Classic only.',
   },
   props: {

@@ -14,7 +14,7 @@ export const updateExchangeRateAction = createAction({
 	description: "Changes an exchange rate's value or effective date.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Changes an exchange rate's value or effective date. Fields left empty keep their current value. Use List Currencies for the currency ID and List Exchange Rates for the exchange rate ID. Needs the Admin role. Zoho echoes a new effective date in the response but may keep the old one; confirm with Get Exchange Rate.",
 		idempotent: true,

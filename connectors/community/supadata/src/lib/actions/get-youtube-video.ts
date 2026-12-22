@@ -10,7 +10,7 @@ export const getYoutubeVideoAction = createAction({
   description: 'Fetches metadata of a YouTube video.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns metadata of one YouTube video (title, description, duration, channel, view and like counts, transcript languages) by id or URL. Read-only.',
     idempotent: true,
   },

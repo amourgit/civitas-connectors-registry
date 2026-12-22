@@ -12,7 +12,7 @@ export const notionUpdateDatabaseItem = createAction({
   description:
     'Overwrites property values on an existing Notion database row, identified by its page id, from a raw Notion properties object.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Overwrites property fields on an existing database row identified by its page id. Supply the changed values as a raw Notion properties object (only the properties you include are changed); call notion_get_database to learn names/types. Resolve the row's page id via notion_query_database or notion_find_database_item. Safe to retry — re-applying the same values converges.",
     idempotent: true,

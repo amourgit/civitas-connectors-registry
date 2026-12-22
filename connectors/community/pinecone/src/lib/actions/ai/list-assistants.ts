@@ -12,7 +12,7 @@ export const pineconeListAssistantsAction = createAction({
 	description: 'Lists the assistants in the project.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every assistant in the project with its name, status, host, instructions and metadata. Use the name with the other assistant actions.',
 		idempotent: true,

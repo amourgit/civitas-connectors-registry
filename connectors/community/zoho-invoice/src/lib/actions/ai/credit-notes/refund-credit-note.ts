@@ -14,7 +14,7 @@ export const refundCreditNoteAction = createAction({
 	description: "Records a refund from a credit note's balance.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Records a refund paid to the customer out of a credit note's open balance; it does not move money itself. Use List Credit Notes to find the ID. Not idempotent: each call records another refund.",
 		idempotent: false,

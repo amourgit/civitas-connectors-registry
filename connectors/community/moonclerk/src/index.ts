@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { moonclerkAuth } from './lib/common/auth';
 import { retrivePlan } from './lib/actions/retrive-plan';
 import { newPlan } from './lib/triggers/new-plan';
@@ -7,16 +7,15 @@ import { newPayment } from './lib/triggers/new-payment';
 import { planEnded } from './lib/triggers/plan-ended';
 import { planPaymentFailed } from './lib/triggers/plan-payment-failed';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const moonclerk = createPiece({
+export const moonclerk = createConnector({
   displayName: 'Moonclerk',
   auth: moonclerkAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/moonclerk.png',
   authors: ['sanket-a11y'],
   description: 'MoonClerk is an easy-to-use payment form builder for Stripe.',
-  categories: [PieceCategory.COMMERCE],
+  categories: [ConnectorCategory.COMMERCE],
   actions: [
     retrivePlan,
     createCustomApiCallAction({

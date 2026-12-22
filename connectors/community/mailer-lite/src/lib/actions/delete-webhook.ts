@@ -11,7 +11,7 @@ export const deleteWebhookAction = createAction({
 	displayName: 'Delete Webhook',
 	description: 'Delete a webhook.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently delete a MailerLite webhook by ID. Warning: webhooks created by Activepieces MailerLite triggers are listed too, and deleting one silently breaks that flow. Get the ID from list_webhooks. Not idempotent: a repeat call returns a 404 error.',
 		idempotent: false,

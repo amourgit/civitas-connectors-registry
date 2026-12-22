@@ -16,7 +16,7 @@ export const createPageAction = createAction({
   description: 'Creates a page in a SharePoint site.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a modern page in the Site Pages library of a SharePoint site, optionally with its full canvas layout. The page is created as an unpublished draft; use Publish Page to make it visible, and Create Horizontal Section or Add Section Web Part to add content later.',
     idempotent: false,

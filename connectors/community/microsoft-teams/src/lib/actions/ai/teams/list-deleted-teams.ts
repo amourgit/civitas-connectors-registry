@@ -12,7 +12,7 @@ export const listDeletedTeams = createAction({
   description: 'Lists teams that were deleted and can still be restored.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists deleted teams that are still within their restore window, with each team ID. Read-only: restoring a team is not available.',
     idempotent: true,

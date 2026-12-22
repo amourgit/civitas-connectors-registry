@@ -160,7 +160,7 @@ describe('polling helper', () => {
     await blueskyPolling.onEnable({ store, storeKey: 'k', fetchPage: async () => pageOf({ items: many }) });
     const state = await store.get<{ seen: string[] }>('k');
     expect(state?.seen.length).toBe(blueskyPolling.SEEN_CAP);
-    await blueskyPolling.onEnable({ store, storeKey: 'k', fetchPage: async () => pageOf({ items: [item({ key: 'new', time: 20_000 })] }), isRepublish: true });
+    await blueskyPolling.onEnable({ store, storeKey: 'k', fetchPage: async () => pageOf({ items: [item({ key: 'new', time: 20_000 })] }), isResubscribe: true });
     expect((await store.get<{ seen: string[] }>('k'))?.seen.length).toBe(blueskyPolling.SEEN_CAP);
   });
 

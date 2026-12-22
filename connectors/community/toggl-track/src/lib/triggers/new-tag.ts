@@ -19,7 +19,7 @@ export const newTag = createTrigger({
   classification: 'READ',
   displayName: 'New Tag',
   description: 'Fires when a new tag is created in a workspace.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a tag is created in the workspace, delivering the tag. Needs a webhook created manually in Toggl. Classic only.',
   },
   props: {

@@ -13,7 +13,7 @@ export const mauticDeleteFormAction = createAction({
 	description: 'Permanently deletes a Mautic form.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a form and its submissions. Cannot be undone.',
 		idempotent: false,
 	},

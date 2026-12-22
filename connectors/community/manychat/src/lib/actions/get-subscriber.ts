@@ -11,7 +11,7 @@ export const getSubscriberAction = createAction({
 	displayName: 'Get Subscriber',
 	description: 'Gets a subscriber by ID, with their tags and custom field values.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one ManyChat subscriber by subscriber ID, including contact details, opt-ins, last interaction, tags and custom field values. Use when you already have the ID; to look one up by email or phone use "Find Subscriber by Email or Phone". Read-only.',
 		idempotent: true,

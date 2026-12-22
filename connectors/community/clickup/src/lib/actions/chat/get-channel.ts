@@ -10,7 +10,7 @@ export const getClickupChannel = createAction({
   classification: 'READ',
   description: 'Get one ClickUp chat channel.',
   audience: 'both',
-  aiMetadata: { description: 'Read-only: fetch the details of a single ClickUp Chat channel by its workspace and channel IDs. Use when you already know the channel ID; to discover channels first, use Get Channels. Safe to call repeatedly.', idempotent: true },
+  usageHints: { description: 'Read-only: fetch the details of a single ClickUp Chat channel by its workspace and channel IDs. Use when you already know the channel ID; to discover channels first, use Get Channels. Safe to call repeatedly.', idempotent: true },
   displayName: 'Get Channel',
   props: {
     workspace_id: clickupCommon.workspace_id(),

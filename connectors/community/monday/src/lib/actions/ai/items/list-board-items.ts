@@ -12,7 +12,7 @@ export const listBoardItemsAction = createAction({
   displayName: 'List Board Items',
   description: 'Lists items on a board (or one group) with cursor pagination.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List items on a monday.com board, or only one group, with their column values, one page (up to 500) at a time; pass the returned cursor to get the next page (cursors expire 60 minutes after the first request). Supports server-side filtering and sorting via Query Params. For an exact match on a column value prefer Search Items by Column Values; for known IDs use Get Items. Read-only and safe to retry.',
     idempotent: true,

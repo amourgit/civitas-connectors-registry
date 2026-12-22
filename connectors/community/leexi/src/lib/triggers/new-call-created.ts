@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -10,7 +10,7 @@ import { leexiApi } from '../common/client';
 import { leexiOutputFields, MAX_TRIGGER_PAGES } from '../common/constants';
 import { LeexiCall, LeexiListResponse } from '../common/types';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof leexiAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof leexiAuth>, Record<string, never>> = {
   strategy: DedupeStrategy.TIMEBASED,
   async items({ auth, lastFetchEpochMS }) {
     const isTestMode = lastFetchEpochMS === 0;
@@ -55,7 +55,7 @@ export const newCallCreatedTrigger = createTrigger({
   auth: leexiAuth,
   displayName: 'New Call Created',
   description: 'Triggers when a new call is created.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new call (recording/transcription session) appears in the Leexi account. Polls the calls list on an interval and emits one event per newly created call.',
   },
@@ -174,4 +174,4 @@ export const newCallCreatedTrigger = createTrigger({
   },
 });
 
-export const newCallCreatedPolling: Polling<AppConnectionValueForAuthProperty<typeof leexiAuth>, Record<string, never>> = polling;
+export const newCallCreatedPolling: Polling<CredentialValueForAuthProperty<typeof leexiAuth>, Record<string, never>> = polling;

@@ -11,7 +11,7 @@ export const findLinkByPathAiAction = createAction({
   description: 'Find a short link from its full short URL, or from a domain plus slug.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up a short link from its public short URL (e.g. https://link.example.com/promo) or from a domain plus slug, returning the link ID and settings. Returns found=false when the slug does not exist. Read-only.',
     idempotent: true,

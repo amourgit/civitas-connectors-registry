@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   TriggerStrategy
 } from '@civitas/connector-sdk';
@@ -11,7 +11,7 @@ import {
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { simplybookAuth, getAccessToken } from '../common';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof simplybookAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof simplybookAuth>, Record<string, never>> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ auth, lastFetchEpochMS }) => {
     const authData = auth;
@@ -88,7 +88,7 @@ export const newInvoice = createTrigger({
   classification: 'READ',
   displayName: 'New Invoice',
   description: 'Triggers when a new invoice is generated/paid in SimplyBook.me (requires Accept Payments feature)',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new invoice/order is generated in SimplyBook.me, representing a billing record for a booking. Polls invoices by creation date; requires the Accept Payments feature to be enabled.',
   },
   type: TriggerStrategy.POLLING,

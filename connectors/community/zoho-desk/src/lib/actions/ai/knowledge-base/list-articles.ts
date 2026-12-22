@@ -15,7 +15,7 @@ export const zohoDeskListArticlesAction = createAction({
 	description: 'Lists knowledge-base articles.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists knowledge-base articles, optionally in one category or with a given status. Use Search Articles to find articles about a topic.',
 		idempotent: true,

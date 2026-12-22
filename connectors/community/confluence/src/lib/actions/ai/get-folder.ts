@@ -12,7 +12,7 @@ export const getFolderAction = createAction({
 	description: 'Gets a folder by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one Confluence folder by ID, with its title, space, parent, owner and version.',
 		idempotent: true,

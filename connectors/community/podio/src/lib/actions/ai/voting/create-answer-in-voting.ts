@@ -13,7 +13,7 @@ export const createAnswerInVotingAction = createAction({
   description: 'Adds an answer option to an answer-type voting.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one answer option to an answer-type Podio voting. The voting id comes from Get App Votings or Create Voting.',
     idempotent: false,

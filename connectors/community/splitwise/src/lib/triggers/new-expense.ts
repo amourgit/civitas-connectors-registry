@@ -2,7 +2,7 @@ import {
   createTrigger,
   Property,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   StaticPropsValue,
 } from '@civitas/connector-sdk';
 import { splitwiseAuth } from '../auth';
@@ -51,7 +51,7 @@ const props = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof splitwiseAuth>,
+  CredentialValueForAuthProperty<typeof splitwiseAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -74,7 +74,7 @@ export const newExpenseTrigger = createTrigger({
   name: 'new_expense',
   displayName: 'New Expense',
   description: 'Triggers when a new expense is created. Optionally, filter for a specific group.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new expense appears in the connected Splitwise account, representing a freshly recorded shared bill. Optionally scope to a single group; leave the group unset to watch expenses across all groups.',
   },
   props,

@@ -13,7 +13,7 @@ export const mailjetGetSubscriptionStatisticsAction = createAction({
 	description: 'Gets engagement counts of one subscription.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets the sent, opened, clicked and bounced counts of one subscription, from List Subscriptions.',
 		idempotent: true,

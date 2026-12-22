@@ -35,7 +35,7 @@ export const findRecordsByEmailOrPhoneAction = createAction({
   description: 'Finds Contacts, Leads or Accounts that have a given email address or phone number.',
   classification: 'SEARCH',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up records by an email address or phone number across every email or phone field of the chosen modules (default Contacts, Leads, Accounts). Prefer it over Search Module Records when you only have an email or phone and do not know which field or module holds it.',
     idempotent: true,

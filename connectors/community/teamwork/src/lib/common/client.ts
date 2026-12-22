@@ -4,7 +4,7 @@ import {
 	HttpMethod,
 	QueryParams,
 } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { teamworkAuth } from './auth';
 
 const MAX_RETRIES = 5;
@@ -32,7 +32,7 @@ async function sleep(ms: number) {
 }
 
 export async function teamworkRequest(
-	auth: AppConnectionValueForAuthProperty<typeof teamworkAuth>,
+	auth: CredentialValueForAuthProperty<typeof teamworkAuth>,
 	options: TeamworkRequestOptions,
 ) {
 	const base = `https://${auth.props.subdomain}.teamwork.com`;

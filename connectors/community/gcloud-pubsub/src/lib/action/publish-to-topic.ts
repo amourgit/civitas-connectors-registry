@@ -9,7 +9,7 @@ export const publishToTopic = createAction({
   displayName: 'Publish Message',
   description: 'Sends a message to a Pub/Sub topic.',
   audience: 'both',
-  aiMetadata: { description: 'Publishes a message to a Google Cloud Pub/Sub topic, base64-encoding the provided JSON object as the message payload. Use to emit an event or hand data to downstream Pub/Sub subscribers. The topic must already exist (selected from the project), and each call delivers a new message, so it is not idempotent.', idempotent: false },
+  usageHints: { description: 'Publishes a message to a Google Cloud Pub/Sub topic, base64-encoding the provided JSON object as the message payload. Use to emit an event or hand data to downstream Pub/Sub subscribers. The topic must already exist (selected from the project), and each call delivers a new message, so it is not idempotent.', idempotent: false },
   props: {
     topic: Property.Dropdown({
       displayName: 'Topic',

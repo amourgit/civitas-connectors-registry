@@ -12,7 +12,7 @@ export const getTransaction = createAction({
   displayName: 'Get Transaction',
   description: 'Retrieve a Chargebee transaction by ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch one Chargebee transaction (payment, refund or authorization) by its ID, including status, amount in minor currency units, gateway and error text. Use List Transactions to find IDs. Read-only and idempotent.',
     idempotent: true,

@@ -15,7 +15,7 @@ export const shopifyAiListConsentPolicyRegions = createAction({
   displayName: 'List Consent Policy Regions',
   description: 'List the countries and regions a privacy consent policy can be set for.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the countries and regions (ISO 3166 country code plus optional region code) for which Shopify lets the store create or update a customer privacy consent policy. It does not say which policies exist; use list_consent_policies for that. Returns the full list in one call (no paging). The read_privacy_settings access scope is expected (not stated on the query page; to be confirmed). Read-only.',
     idempotent: true,

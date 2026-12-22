@@ -14,7 +14,7 @@ export const mailjetListSegmentsAction = createAction({
 	description: 'Lists the contact segments of the account.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists segments (contact filters) with their IDs, names and expressions. Segment IDs are used as the segment of a campaign draft. Page with Limit and Offset.',
 		idempotent: true,

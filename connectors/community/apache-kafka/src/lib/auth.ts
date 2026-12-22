@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk'
+import { ConnectorAuth, Property } from '@civitas/connector-sdk'
 import { kafkaClient } from './common/client'
 
-export const kafkaAuth = PieceAuth.CustomAuth({
+export const kafkaAuth = ConnectorAuth.CustomAuth({
   description: 'Connect with bootstrap servers and SASL or SSL credentials.',
   required: true,
   props: {
@@ -47,7 +47,7 @@ export const kafkaAuth = PieceAuth.CustomAuth({
       description: 'SASL username. Required for SASL_SSL and SASL_PLAINTEXT.',
       required: false,
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       description: 'SASL password. Required for SASL_SSL and SASL_PLAINTEXT.',
       required: false,

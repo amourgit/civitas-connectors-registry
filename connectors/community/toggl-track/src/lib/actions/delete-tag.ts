@@ -11,7 +11,7 @@ export const deleteTag = createAction({
   displayName: 'Delete Tag',
   description: 'Permanently delete a tag from a workspace.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a tag by ID and removes it from every time entry. Returns { success, id }; a second call fails because it is already gone. Cannot be undone.',
     idempotent: false,

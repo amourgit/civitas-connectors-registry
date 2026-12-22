@@ -1,5 +1,5 @@
 import { HttpError } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { rendex } from '../src/index';
 import { rendexAuth } from '../src/lib/common/auth';
@@ -33,7 +33,7 @@ vi.mock('@civitas/connector-common', async (importOriginal) => {
   };
 });
 
-const AUTH = { type: AppConnectionType.SECRET_TEXT, secret_text: ' rdx_testkey ' };
+const AUTH = { type: CredentialType.SECRET_TEXT, secret_text: ' rdx_testkey ' };
 const IMAGE = Buffer.from('png-bytes').toString('base64');
 const SECRET_HTML = '<p>secret-customer-ssn-123</p>';
 const EXTRACTED = { format: 'markdown', content: '## Report\n\nHello **world**.', excerpt: 'Hello world.', length: 23 };
@@ -105,7 +105,6 @@ beforeEach(() => {
 
 describe('piece metadata', () => {
   it('requires the 0.86.4 floor and registers every action and the trigger', () => {
-    expect(rendex.minimumSupportedRelease).toBe('0.86.4');
     expect(Object.keys(rendex.actions()).sort()).toEqual([
       'create_artifact', 'create_render_link', 'create_watch', 'custom_api_call', 'delete_watch', 'extract_content',
       'get_account', 'get_watch', 'list_watch_runs', 'list_watches', 'render_screenshot', 'render_to_image',
@@ -127,7 +126,7 @@ describe('piece metadata', () => {
     expect(renderScreenshot.audience).toBe('ai');
   });
 
-  it('names only registered display names in aiMetadata prose', () => {
+  it('names only registered display names in usageHints prose', () => {
     const names = new Set([
       ...Object.values(rendex.actions()).map((action) => action.displayName),
       ...Object.values(rendex.triggers()).map((trigger) => trigger.displayName),
@@ -209,7 +208,7 @@ describe('client', () => {
   });
 
   it('refuses an empty API key before sending', async () => {
-    await expect(call({ fn: getAccount.run, ctx: { ...actionContext({ propsValue: {} }), auth: { type: AppConnectionType.SECRET_TEXT, secret_text: '  ' } } })).rejects.toThrow('no API key');
+    await expect(call({ fn: getAccount.run, ctx: { ...actionContext({ propsValue: {} }), auth: { type: CredentialType.SECRET_TEXT, secret_text: '  ' } } })).rejects.toThrow('no API key');
     expect(sendRequest).not.toHaveBeenCalled();
   });
 
@@ -654,7 +653,7 @@ describe('new_watch_change trigger', () => {
 
   it('onEnable forgets an old marker unless the flow is only republished', async () => {
     const { store, data } = seeded({ scannedThrough: 1, seen: ['x'] });
-    await call({ fn: newWatchChange.onEnable, ctx: { ...triggerContext({ store }), isRepublish: true } });
+    await call({ fn: newWatchChange.onEnable, ctx: { ...triggerContext({ store }), isResubscribe: true } });
     expect(stateIn({ data })).toEqual({ since: NOW, scannedThrough: 1, seen: ['x'] });
     await call({ fn: newWatchChange.onEnable, ctx: triggerContext({ store }) });
     expect(stateIn({ data }).seen).toEqual([]);

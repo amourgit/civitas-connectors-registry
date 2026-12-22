@@ -15,7 +15,7 @@ export const shopifyAiCalculateRequestedOrderEdit = createAction({
   displayName: 'Calculate Requested Order Edit',
   description: 'Preview the money effect of removing line items from an order, without changing anything.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Previews the financial outcome of a buyer-style order edit that removes unfulfilled line items: the subtotal, order-level discounts, tax and total of the removed items (shop and presentment currency) plus the per-line-item amounts. Nothing is saved and no one is notified. Take the line item ids and unfulfilled quantities from get_order; the quantity per line item cannot exceed its unfulfilled quantity. Run it before create_requested_order_edit to show the buyer or merchant the impact. Needs the read_orders access scope. Without the read_all_orders scope only orders from the last 60 days are visible. Read-only, safe to repeat.',
     idempotent: true,

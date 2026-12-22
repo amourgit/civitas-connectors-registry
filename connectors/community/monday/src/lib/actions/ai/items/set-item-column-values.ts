@@ -13,7 +13,7 @@ export const setItemColumnValuesAction = createAction({
   displayName: 'Set Item Column Values',
   description: 'Updates several column values of an item at once.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update several column values on an existing monday.com item in one call, given a JSON map of column ID to value; only the listed columns change. Prefer Change Simple Column Value for a single text/status/dropdown label, and Change Column Value for one complex column. File columns cannot be set here (use Upload File). Safe to retry: re-applying the same values converges on the same state.',
     idempotent: true,

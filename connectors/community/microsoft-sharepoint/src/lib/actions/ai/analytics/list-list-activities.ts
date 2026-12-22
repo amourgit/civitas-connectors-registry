@@ -14,7 +14,7 @@ export const listListActivitiesAction = createAction({
   description: 'Lists recent activities in a SharePoint list.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the recent activities (views, edits, deletes and more, with who and when) across a whole SharePoint list, one page at a time. Use List List Item Activities for one item; List Lists returns the list ID.',
     idempotent: true,

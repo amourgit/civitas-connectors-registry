@@ -1,7 +1,7 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { wooAddOrderNote } from './lib/actions/add-order-note';
 import { wooCreateOrder } from './lib/actions/create-order';
 import { wooFindCoupon } from './lib/actions/find-coupon';
@@ -59,14 +59,13 @@ import { wooAiUpdateProductVariation } from './lib/actions/ai/update-product-var
 import { triggers } from './lib/triggers';
 import { wooAuth } from './lib/auth';
 
-export const woocommerce = createPiece({
+export const woocommerce = createConnector({
   displayName: 'WooCommerce',
   description: 'E-commerce platform built on WordPress',
 
   logoUrl: 'https://cdn.activepieces.com/pieces/woocommerce.png',
-  categories: [PieceCategory.COMMERCE],
+  categories: [ConnectorCategory.COMMERCE],
   auth: wooAuth,
-  minimumSupportedRelease: '0.88.2',
   authors: ["TaskMagicKyle","kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
   actions: [
     wooCreateCustomer,

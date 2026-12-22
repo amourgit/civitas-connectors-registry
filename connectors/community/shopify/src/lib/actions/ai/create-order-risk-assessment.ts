@@ -10,7 +10,7 @@ export const shopifyAiCreateOrderRiskAssessment = createAction({
   displayName: 'Create Order Risk Assessment',
   description: 'Record a fraud risk assessment with supporting facts on an order.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a fraud-risk assessment from this app to one order: a risk level (high, medium, low, none, pending) and at least one fact explaining it. It is shown to staff in the order\'s risk panel and feeds the order\'s risk recommendation; it does not cancel or hold the order. Each call adds another assessment, so do not repeat it.',
     idempotent: false,

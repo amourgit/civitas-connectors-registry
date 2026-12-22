@@ -13,7 +13,7 @@ export const deleteBucketAiAction = createAction({
   description: 'Permanently deletes a Planner bucket.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Planner bucket (Bucket ID from List Buckets) and the tasks in it. Cannot be undone; repeating the call fails because the bucket no longer exists.',
     idempotent: false,

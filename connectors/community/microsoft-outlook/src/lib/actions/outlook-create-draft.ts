@@ -12,7 +12,7 @@ export const outlookCreateDraftAction = createAction({
 	displayName: 'Create Draft',
 	description: 'Creates an unsent draft message.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an unsent draft email in the mailbox (optionally inside a specific folder) and returns its message ID. Use this to stage a message for review, to attach files with Add Attachment to Draft, or before Send Draft; use Send Email to send in one step. Not idempotent: every call creates another draft.',
 		idempotent: false,

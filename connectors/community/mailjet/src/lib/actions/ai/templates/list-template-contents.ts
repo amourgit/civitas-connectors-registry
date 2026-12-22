@@ -14,7 +14,7 @@ export const mailjetListTemplateContentsAction = createAction({
 	description: 'Lists the content versions of a template.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists the draft and published content versions of a template.',
 		idempotent: true,
 	},

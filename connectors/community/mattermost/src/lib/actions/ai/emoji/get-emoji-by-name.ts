@@ -12,7 +12,7 @@ export const getEmojiByNameAction = createAction({
   description: 'Gets a custom emoji by its name.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one custom emoji (ID, name, creator) by its exact name. Built-in emoji like "thumbsup" are not found. Use Get Custom Emojis By Names for several at once.',
     idempotent: true,

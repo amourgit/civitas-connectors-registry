@@ -14,7 +14,7 @@ export const mailjetGetGeoStatisticsAction = createAction({
 	description: 'Gets open and click counts per country.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets open and click counts per country for the account, a campaign or a list.',
 		idempotent: true,
 	},

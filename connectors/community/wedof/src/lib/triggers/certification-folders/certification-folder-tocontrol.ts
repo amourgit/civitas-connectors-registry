@@ -8,7 +8,7 @@ export const certificationFolderToControl = createTrigger({
   classification: 'READ',
   displayName: 'Dossier de certification à contrôler',
   description: 'Se déclenche quand un dossier de certification est à contrôler.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fires when a Wedof certification folder (dossier de certification) transitions to the 'to control' (à contrôler) state, meaning it is awaiting review or verification. Emits the full certification-folder record.",
   },
@@ -194,16 +194,7 @@ export const certificationFolderToControl = createTrigger({
   type: TriggerStrategy.WEBHOOK,
 
   async onEnable(context) {
-    const flows = await context.flows.list();
-    const flow = flows.data.find(
-      (flow) => flow.id === context.flows.current.id
-    );
-    const name = `<a href="${context.webhookUrl
-      .split('/')
-      .slice(0, 3)
-      .join('/')}/projects/${context.project.id}/flows/${
-      context.flows.current.id
-    }">${flow?.version.displayName}</a>`;
+    const name = `Subscription ${context.subscriptionId}`;
 
     await wedofCommon.handleWebhookSubscription(
       ['certificationFolder.toControl'],

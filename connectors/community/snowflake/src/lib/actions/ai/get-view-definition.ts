@@ -10,7 +10,7 @@ export const getViewDefinitionAction = createAction({
   displayName: 'Get View Definition',
   description: 'Get the CREATE VIEW statement (DDL) of a view.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the full CREATE VIEW statement of a view (GET_DDL), to understand how a view is built before querying it. Secure views only return DDL to their owner role. Safe to retry.',
     idempotent: true,

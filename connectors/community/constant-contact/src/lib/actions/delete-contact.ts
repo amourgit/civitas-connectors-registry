@@ -12,7 +12,7 @@ export const deleteContact = createAction({
   description:
     'Deletes a contact. Constant Contact keeps deleted contacts for a while and they can be restored in the app, but they stop receiving email and are removed from lists.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Deletes one Constant Contact contact by email or ID. A repeat fails because the contact is already deleted.',
     idempotent: false,
   },

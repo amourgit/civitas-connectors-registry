@@ -13,7 +13,7 @@ export const patchRecordAction = createAction({
   description: 'Applies JSON Patch operations to an existing record.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Applies a JSON Patch (RFC 6902) array to an existing record: add, remove, replace, move, copy or test, with paths like "/tags/0". Use it to remove fields or edit arrays; Merge Record is simpler for setting fields. Fails when the record does not exist. Not idempotent for array appends.',
     idempotent: false,
   },

@@ -12,7 +12,7 @@ export default createAction({
   description: 'Starts the Clockodo stopwatch for a customer and service',
   audience: 'human',
   outputSchema: clockodoOutputSchemas.entry,
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts the Clockodo stopwatch for the connection user on a customer and service, optionally a project, description and billable flag, and returns the running entry. If a clock is already running, Clockodo stops it at this start time and the new entry starts. Not idempotent: each call starts a new entry.',
     idempotent: false,

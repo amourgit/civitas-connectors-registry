@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HumeClient } from 'hume';
 
-export const humeAiAuth = PieceAuth.SecretText({
+export const humeAiAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Copy your API key from [Settings → API Keys](https://platform.hume.ai/settings/keys) in the Hume portal.',
   required: true,

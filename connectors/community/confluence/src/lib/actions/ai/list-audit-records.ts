@@ -12,7 +12,7 @@ export const listAuditRecordsAction = createAction({
 	description: 'Lists site audit records, optionally by date range or text.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists Confluence audit log records (who changed what, and when), optionally within a date range or matching a search string. Needs Confluence admin and a paid plan. Page with Start and Limit.',
 		idempotent: true,

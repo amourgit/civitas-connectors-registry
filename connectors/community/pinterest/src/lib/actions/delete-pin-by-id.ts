@@ -12,7 +12,7 @@ export const deletePinById = createAction({
   displayName: 'Delete Pin by ID',
   description: 'Permanently delete a Pin.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one Pin by id. Pinterest has no trash for Pins, so this cannot be undone; confirm the Pin with Get Pin first, and use Update Pin to move a Pin to another board when the goal is to tidy up rather than destroy. Deleting an already-deleted Pin returns an error rather than succeeding, so it is not idempotent.',
     idempotent: false,

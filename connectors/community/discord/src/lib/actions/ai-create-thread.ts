@@ -14,7 +14,7 @@ export const discordCreateThread = createAction({
   displayName: 'Create Thread',
   description: 'Create a standalone thread (or forum post) in a channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a standalone thread or forum post in a channel by channel ID (POST /channels/{channel_id}/threads). Use Create Thread from Message instead to anchor a thread to a specific message. Each call creates a new thread, so it is not idempotent. Requires Create Threads permission.',
     idempotent: false,

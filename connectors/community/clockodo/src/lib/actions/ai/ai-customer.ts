@@ -24,7 +24,7 @@ export const aiCreateCustomer = createAction({
   description: 'Creates a customer in Clockodo',
   audience: 'ai',
   outputSchema: clockodoOutputSchemas.customer,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Clockodo customer and returns it with its numeric id. Only name is required; active and billable take "yes"/"no", color takes a named color. Not idempotent: each call adds another customer, so check Get Customers first.',
     idempotent: false,
@@ -55,7 +55,7 @@ export const aiGetCustomer = createAction({
   description: 'Retrieves a single customer from Clockodo',
   audience: 'ai',
   outputSchema: clockodoOutputSchemas.customer,
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Clockodo customer by its numeric customer id (find ids with Get Customers). Read-only and idempotent.',
     idempotent: true,
@@ -77,7 +77,7 @@ export const aiUpdateCustomer = createAction({
   description: 'Updates a customer in Clockodo',
   audience: 'ai',
   outputSchema: clockodoOutputSchemas.customer,
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you give on a Clockodo customer identified by its numeric customer id; omitted fields are left as they are. Idempotent: the same values give the same result.',
     idempotent: true,
@@ -111,7 +111,7 @@ export const aiDeleteCustomer = createAction({
   description: 'Deletes a customer in Clockodo',
   audience: 'ai',
   outputSchema: clockodoOutputSchemas.deleted,
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Clockodo customer by its numeric customer id. Clockodo only deletes inactive customers: set active "no" with Update Customer first, otherwise it fails with "The resource must be inactive". Not idempotent: a second call for the same id fails because the customer is gone.',
     idempotent: false,

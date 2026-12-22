@@ -11,7 +11,7 @@ export const wooAiListCoupons = createAction({
   displayName: 'List Coupons',
   description: 'List coupons, or find one by its exact code.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists discount coupons with their codes, amounts, limits and usage counts. Pass code to look up one coupon by its exact code (the way to get a coupon id for get_coupon, update_coupon or delete_coupon, and to check that a code is free before create_coupon). Paged: if a page returns exactly per_page items, request the next page.',
     idempotent: true,

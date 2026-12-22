@@ -12,7 +12,7 @@ export const sendEmailAction = createAction({
 	displayName: 'Send Email',
 	description: 'Sends an email.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a new email from a Zoho Mail account to one recipient, with optional CC/BCC, read receipt, and a single file attachment; body is sent as HTML or plain text per the chosen format. Use to dispatch outbound mail. Not idempotent: each call sends a separate message.',
 		idempotent: false,

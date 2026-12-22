@@ -9,7 +9,7 @@ export const findChat = createAction({
   displayName: 'Find Chat',
   description: 'Finds chats that match the filters you add.',
   audience: 'both',
-  aiMetadata: { description: 'Searches TimelinesAI WhatsApp chats, optionally filtered by labels, WhatsApp account, name, group/read/closed/autoresponse flags, responsible user, and creation date range; with no filters supplied it returns all chats (paginated). Use to find a chat or its chat_id before sending or closing. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Searches TimelinesAI WhatsApp chats, optionally filtered by labels, WhatsApp account, name, group/read/closed/autoresponse flags, responsible user, and creation date range; with no filters supplied it returns all chats (paginated). Use to find a chat or its chat_id before sending or closing. Read-only and idempotent.', idempotent: true },
   propertyGroups: [
     { key: 'chat', display: 'section', label: 'Chat', icon: 'inbox', props: ['name', 'whatsapp_account_id', 'label'] },
     { key: 'status', display: 'section', label: 'Status', icon: 'filter', props: ['closed', 'read', 'group', 'chatgpt_autoresponse_enabled'] },

@@ -13,7 +13,7 @@ export const createTimeActivityAction = createAction({
 	description: 'Records time worked by an employee or vendor.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Records time worked by an employee (id from List Employees) or vendor (id from List Vendors), optionally for a customer (List Customers) and service item (List Items). Give the duration as Hours and Minutes or as Start Time and End Time. Not idempotent: each call records another entry.',
 		idempotent: false,

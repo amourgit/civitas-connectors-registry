@@ -12,7 +12,7 @@ export const listAlertsAction = createAction({
   description: 'List question alerts.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists alerts on questions (cards), optionally for one card or creator, with their schedule, condition and recipients. Dashboard subscriptions are listed by List Dashboard Subscriptions.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const listPinnedPostsAction = createAction({
   description: 'Lists the pinned posts of a channel.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns every pinned post in a channel. Pin or unpin a post with Pin Post or Unpin Post.',
     idempotent: true,

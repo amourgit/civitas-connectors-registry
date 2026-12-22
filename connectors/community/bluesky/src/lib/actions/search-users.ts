@@ -13,7 +13,7 @@ export const searchUsers = createAction({
   description: 'Search Bluesky accounts by name, handle or bio',
   audience: 'both',
   outputSchema: profileListOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Bluesky accounts whose name, handle or bio match a query and returns one page of profiles with a cursor for the next page. Use to find an account when you do not know its exact handle; use Get Profile when you do. Read-only and idempotent.',
     idempotent: true,

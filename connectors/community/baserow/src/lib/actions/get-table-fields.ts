@@ -12,7 +12,7 @@ export const getTableFieldsAction = createAction({
   displayName: 'Get Table Fields',
   description: 'Lists the fields (columns) of a table.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns every field of a Baserow table with its ID, name, type, primary/read-only flags and select options. Call before creating, updating or filtering rows to learn exact field names, types and valid select values. Works with Database Token and Email & Password connections. Read-only and idempotent.',
     idempotent: true,

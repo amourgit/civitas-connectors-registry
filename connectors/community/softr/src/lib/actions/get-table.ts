@@ -11,7 +11,7 @@ export const getTable = createAction({
 	displayName: 'Get Table',
 	description: 'Retrieves a table and its field definitions.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one Softr table with all its columns: field IDs, names, types, select options, read-only and required. Use it before writing or searching records; agents can use Get Database Schema (Agent) to see every table in one call. Read-only.',
 		idempotent: true,

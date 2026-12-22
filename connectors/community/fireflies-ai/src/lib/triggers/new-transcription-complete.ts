@@ -10,7 +10,7 @@ export const newTranscriptionCompletedTrigger = createTrigger({
   displayName: 'New Transcription Completed',
   description:
     'Triggered when a new meeting is transcribed. The summary may still be processing at this point; use Meeting Summarized if you need it. A resend from Fireflies after notes change fires again, and in rare cases a delivery may fire twice.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per meeting when Fireflies finishes transcribing it (Webhooks V2 meeting.transcribed, or a legacy V1 webhook), emitting the meeting with speakers, attendees, media URLs and whatever summary exists yet. Requires a manually added Fireflies webhook.',
   },

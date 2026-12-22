@@ -1,5 +1,5 @@
 import { HttpError, HttpMethod, HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType, createMockActionContext } from '@civitas/connector-sdk';
+import { CredentialType, createMockActionContext } from '@civitas/connector-sdk';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createNoteAction } from '../src/lib/actions/create-note';
 import { deleteNoteAction } from '../src/lib/actions/delete-note';
@@ -14,8 +14,8 @@ import { updatedNoteTrigger } from '../src/lib/triggers/updated-note';
 import { memAuth } from '../src/lib/auth';
 import { MemApiError, memClient } from '../src/lib/common';
 
-const auth: { type: AppConnectionType.SECRET_TEXT; secret_text: string } = {
-  type: AppConnectionType.SECRET_TEXT,
+const auth: { type: CredentialType.SECRET_TEXT; secret_text: string } = {
+  type: CredentialType.SECRET_TEXT,
   secret_text: 'key-123',
 };
 

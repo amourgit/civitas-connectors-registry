@@ -10,7 +10,7 @@ export const getCredits = createAction({
   description: 'Returns the remaining credit balance of the account (1 credit = 1 processed page).',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the remaining Extracta.ai credit balance. One credit processes one page, so check this before uploading large documents. Read-only.',
     idempotent: true,
   },

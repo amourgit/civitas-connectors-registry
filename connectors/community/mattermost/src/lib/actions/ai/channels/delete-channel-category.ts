@@ -13,7 +13,7 @@ export const deleteChannelCategoryAction = createAction({
   description: 'Deletes a custom sidebar category of a user.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a custom sidebar category of a user in a team; its channels move back to the default Channels category and no channel is affected. Only custom categories can be deleted; pass "me" for the connected account.',
     idempotent: false,

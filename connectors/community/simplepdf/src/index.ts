@@ -1,15 +1,14 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { simplePDFNewSubmission } from './lib/triggers/new-submission';
 
-export const simplepdf = createPiece({
+export const simplepdf = createConnector({
   displayName: 'SimplePDF',
   description: 'PDF editing and generation tool',
-  auth: PieceAuth.None(),
-  minimumSupportedRelease: '0.30.0',
+  auth: ConnectorAuth.None(),
   logoUrl: 'https://cdn.activepieces.com/pieces/simplepdf.png',
   authors: ["bendersej","kishanprmr","khaledmashaly","abuaboud"],
-  categories: [PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.CONTENT_AND_FILES],
   actions: [],
   triggers: [simplePDFNewSubmission],
 });

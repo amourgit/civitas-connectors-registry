@@ -12,7 +12,7 @@ export const invalidateEmailInvitesAction = createAction({
   description: 'Cancels every pending email invitation on the server.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Invalidates every email invitation not yet accepted, across all teams on the server; the links in those emails stop working and cannot be revived. Needs a system admin connection.',
     idempotent: false,

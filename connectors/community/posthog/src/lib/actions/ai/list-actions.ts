@@ -46,7 +46,7 @@ export const listActions = createAction({
   displayName: 'List Actions',
   description: 'List action definitions (named groups of events).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists PostHog actions in the project: saved definitions that group events by rules (e.g. "Signed up" = $pageview on /welcome or a click on a button). Optionally filtered by name with search. Returns id, name, description, tags, stepCount (number of match rules) and a link, plus hasMore/nextOffset (limit 1-100). Use Get Action for the rules. Read-only.',
     idempotent: true,
   },

@@ -14,7 +14,7 @@ export const completeTaskAction = createAction({
   description: 'Marks a task as completed.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks one Podio task as completed; for a recurring task Podio creates the next occurrence and returns its id. Use Reopen Task to undo. The task id comes from List Tasks, List Object Tasks or Create Task.',
     idempotent: true,

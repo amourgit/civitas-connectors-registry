@@ -13,7 +13,7 @@ export const getFieldRangesAction = createAction({
   description: 'Gets the minimum and maximum value of a number, calculation or money field.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the minimum and maximum value of a number, calculation or money field across the app's items. The field id comes from Get App.",
     idempotent: true,

@@ -20,7 +20,7 @@ export const replyToConversation = createAction({
   displayName: 'Reply to conversation',
   description: 'Send reply to existing conversation',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Post a new message to an existing Dust conversation, mentioning a chosen assistant, then return the conversation content once the assistant responds. Requires the target conversation ID and the query text. Each call appends a message, so it is not idempotent.',
     idempotent: false,

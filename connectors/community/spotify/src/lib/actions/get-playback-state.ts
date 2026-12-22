@@ -8,7 +8,7 @@ export default createAction({
   displayName: 'Get Playback State',
   description: 'Retrieves the current playback state of the player',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Reads the current user's playback state: whether something is playing, the current track or episode, progress, device, volume, shuffle and repeat. Use it to answer \"what is playing\" or to inspect the device before issuing playback commands. When nothing is playing it returns is_playing false with device and item null. Read-only and repeatable; works without Premium.",
     idempotent: true,
   },

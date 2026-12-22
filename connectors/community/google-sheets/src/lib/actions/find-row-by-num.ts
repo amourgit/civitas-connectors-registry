@@ -12,7 +12,7 @@ export const findRowByNumAction = createAction({
 	displayName: 'Get Row by Number',
 	description: 'Retrieve one row by its row number.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads a single row from a worksheet by its row number, optionally keyed by header names instead of column letters. Use when an agent already knows the exact row to fetch. Read-only and idempotent.',
 		idempotent: true,

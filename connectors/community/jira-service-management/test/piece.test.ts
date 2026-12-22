@@ -30,14 +30,14 @@ describe('jira-service-management piece', () => {
 	it('tags every action for agents and the piece selector', () => {
 		for (const action of handWritten) {
 			expect(action.audience, action.name).toBe('both');
-			expect(action.aiMetadata?.description?.length ?? 0, action.name).toBeGreaterThan(40);
-			expect(typeof action.aiMetadata?.idempotent, action.name).toBe('boolean');
+			expect(action.usageHints?.description?.length ?? 0, action.name).toBeGreaterThan(40);
+			expect(typeof action.usageHints?.idempotent, action.name).toBe('boolean');
 			expect(action.classification, action.name).toMatch(/^(READ|SEARCH|WRITE)$/);
 			expect(action.outputSchema, action.name).toBeDefined();
 		}
 		for (const trigger of triggers) {
 			expect(trigger.classification).toBe('READ');
-			expect(trigger.aiMetadata?.description).toBeTruthy();
+			expect(trigger.usageHints?.description).toBeTruthy();
 			expect(trigger.sampleData).toBeTruthy();
 		}
 	});

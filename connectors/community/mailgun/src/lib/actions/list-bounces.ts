@@ -10,7 +10,7 @@ export const listBounces = createAction({
   description:
     'Retrieve the list of bounced email addresses for a Mailgun domain. Useful for cleanup after delivery issues or spam attacks.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the addresses on a Mailgun domain\'s bounce suppression list, up to a result cap. Use to review or export bounced recipients, often before cleaning up the suppression list. Idempotent: a read-only listing.',
     idempotent: true,

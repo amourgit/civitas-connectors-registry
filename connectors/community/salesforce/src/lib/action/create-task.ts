@@ -11,7 +11,7 @@ export const createTask = createAction({
     displayName: 'Create Task',
     description: 'Creates a task.',
     audience: 'human',
-    aiMetadata: { description: 'Create a new activity Task with a required Subject and optional owner, status, priority, and links to a Contact/Lead (WhoId) or other object (WhatId). Not idempotent — each call creates a separate task.', idempotent: false },
+    usageHints: { description: 'Create a new activity Task with a required Subject and optional owner, status, priority, and links to a Contact/Lead (WhoId) or other object (WhatId). Not idempotent — each call creates a separate task.', idempotent: false },
     outputSchema: sobjectCreateResponseOutputSchema,
     propertyGroups: [
         { key: 'task', display: 'section', label: 'Task', icon: 'text', props: ['Subject', 'Description'] },

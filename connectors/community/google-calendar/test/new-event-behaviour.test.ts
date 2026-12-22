@@ -1,5 +1,5 @@
 import { HttpError, HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType, DEDUPE_KEY_PROPERTY, Store } from '@civitas/connector-sdk';
+import { CredentialType, DEDUPE_KEY_PROPERTY, Store } from '@civitas/connector-sdk';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { newEvent as trigger } from '../src/lib/triggers/new-event';
 
@@ -62,9 +62,9 @@ describe('New Event behaviour', () => {
     const { store } = memoryStore();
     await trigger.onEnable(hookContext({ store }));
     createEvent({ id: 'queued-before-publish' });
-    await trigger.onDisable(hookContext({ store, isRepublish: true }));
+    await trigger.onDisable(hookContext({ store, isResubscribe: true }));
     createEvent({ id: 'during-publish' });
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
     expect(liveChannelIds()).toHaveLength(1);
     expect((await pushFromEveryChannel({ store })).sort()).toEqual(['during-publish', 'queued-before-publish']);
     createEvent({ id: 'after-publish' });
@@ -76,8 +76,8 @@ describe('New Event behaviour', () => {
     const { store } = memoryStore();
     await trigger.onEnable(hookContext({ store }));
     createEvent({ id: 'on-old-calendar' });
-    await trigger.onDisable(hookContext({ store, isRepublish: true }));
-    await trigger.onEnable(hookContext({ store, isRepublish: true, calendarId: 'team@example.com' }));
+    await trigger.onDisable(hookContext({ store, isResubscribe: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true, calendarId: 'team@example.com' }));
     expect(await pushFromEveryChannel({ store })).toEqual([]);
   });
 
@@ -525,15 +525,15 @@ function memoryStore(): { store: Store } {
   return { store };
 }
 
-function hookContext({ store, headers, isRepublish, calendarId }: { store: Store; headers?: Record<string, string>; isRepublish?: boolean; calendarId?: string }): Parameters<typeof trigger.run>[0] {
-  return Reflect.apply(fakeContext, undefined, [{ store, headers, isRepublish, calendarId }]);
+function hookContext({ store, headers, isResubscribe, calendarId }: { store: Store; headers?: Record<string, string>; isResubscribe?: boolean; calendarId?: string }): Parameters<typeof trigger.run>[0] {
+  return Reflect.apply(fakeContext, undefined, [{ store, headers, isResubscribe, calendarId }]);
 }
 
-function fakeContext({ store, headers, isRepublish, calendarId }: { store: Store; headers?: Record<string, string>; isRepublish?: boolean; calendarId?: string }) {
+function fakeContext({ store, headers, isResubscribe, calendarId }: { store: Store; headers?: Record<string, string>; isResubscribe?: boolean; calendarId?: string }) {
   return {
     store,
-    isRepublish,
-    auth: { type: AppConnectionType.OAUTH2, access_token: 'token-123', data: {} },
+    isResubscribe,
+    auth: { type: CredentialType.OAUTH2, access_token: 'token-123', data: {} },
     propsValue: { calendar_id: calendarId ?? 'primary', event_types: undefined, search_filter: undefined, exclude_all_day: false },
     webhookUrl: 'https://cloud.example.com/api/v1/webhooks/flow-1',
     payload: { headers: headers ?? {}, body: {}, queryParams: {} },
